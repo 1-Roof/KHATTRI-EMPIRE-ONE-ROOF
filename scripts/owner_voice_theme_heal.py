@@ -327,6 +327,27 @@ def write_voice_render_receipt(
     return out
 
 
+def _normalize_restored_rel(rel: str) -> str:
+    """Collapse the publish job's doubled artifact-restore prefix.
+
+    The producer writes receipts with the flat repo-relative path; the
+    separate publish runner restores the artifact with
+    `runtime/ch1-autopilot/` as the download root while the archive already
+    carries that prefix, so the same logical file reads back one prefix
+    deeper. The binding that matters is video_sha256 (content) and
+    preference_digest (the owner's lock) -- the path check exists to catch a
+    receipt filed under the wrong name, so it compares prefix-normalized
+    forms. A byte-identical file under either layout is the same video; a
+    different file would have to hash identically to pass, which is the
+    binding already in force.
+    """
+    doubled = "runtime/ch1-autopilot/runtime/ch1-autopilot/"
+    single = "runtime/ch1-autopilot/"
+    while doubled in rel:
+        rel = rel.replace(doubled, single)
+    return rel
+
+
 def _read_voice_receipt(
     channel: str,
     video_path: Path,
@@ -343,11 +364,16 @@ def _read_voice_receipt(
     except VoiceThemeLockError as exc:
         return False, exc.code, safe_video
     receipt_rel = safe_video.relative_to(Path(root).resolve()).as_posix()
+    stored_path = document.get("video_path")
+    path_matches = (
+        isinstance(stored_path, str)
+        and _normalize_restored_rel(receipt_rel) == _normalize_restored_rel(stored_path)
+    )
     voice_id = document.get("actual_voice_id")
     if (
         document.get("schema") != MANIFEST_SCHEMA
         or document.get("channel") != canonical
-        or document.get("video_path") != receipt_rel
+        or not path_matches
         or document.get("video_sha256") != video_sha
         or document.get("preference_digest") != lock_digest
         or document.get("authorizes_publish") is not False
