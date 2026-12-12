@@ -27,7 +27,36 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 CHANNEL_HANDLE = "@unfortunatelyhuman_"
-TARGET_VIDEO_IDS = frozenset({"UwPbacH_t4g", "F0A3hMI4J60"})
+TARGET_VIDEO_IDS = frozenset({
+    # Legacy off-brand pair (applied kit STEP 1 / prior owner unlist request).
+    "UwPbacH_t4g",
+    "F0A3hMI4J60",
+    # Dec10-12 batch: RSS-confirmed public autopilot shorts (post-anchor
+    # quality order, S05 5VBw0eW-dvA benchmark).
+    "fTKHPsljndw",
+    "wsmvgOUfWts",
+    "7bPxwrclaLg",
+    "l6t1wWAqCUY",
+    "A5aMSWekIaw",
+    "ZS4aqK-ZlAQ",
+    "eoYSg_SN-wU",
+    "pJZYe4mns08",
+    "E0VJYaM06Ds",
+    "Dwi8-JMDFSc",
+    "GOWj5E_WFRQ",
+    "Llf4gteso3Y",
+    "9NyWQokSQMI",
+    "A3dDOcB8ZFk",
+    "Vf5jsB1sKmQ",
+    # Dec7-era shorts confirmed public via Invidious the same day.
+    "qMh-RtQNG7k",
+    "8l4Uoz1_65Y",
+    "nAfytzm4Ae0",
+    "KbUtSfCYha0",
+    "Ek_r8hR4HWA",
+    "O5CJibTdi6s",
+    "jwpUGXAhKrA",
+})
 VIDEO_ID_RE = re.compile(r"[A-Za-z0-9_-]{11}\Z")
 CHANNEL_ID_RE = re.compile(r"UC[A-Za-z0-9_-]{22}\Z")
 RUN_ID_RE = re.compile(r"[0-9]{1,20}\Z")
