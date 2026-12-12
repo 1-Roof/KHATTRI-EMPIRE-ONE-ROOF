@@ -1045,6 +1045,28 @@ class PublishApprovedMustNotReportSilentSuccessTests(unittest.TestCase):
         self.assertIn("::notice title=CH1 PUBLISH manifest_empty_no_pending::", output)
         self.assertNotIn("::error", output)
 
+    def test_refusal_reasons_surface_in_the_annotation(self):
+        # The job log lives on a blob host the operator cannot reach, so the
+        # annotation is the only channel where a held video's exact gate
+        # reason can be seen. Counts alone left the fresh-render holds
+        # (refused_variety=3 / unwritable_voice=3) undiagnosable.
+        import io
+        from contextlib import redirect_stdout
+        buffer = io.StringIO()
+        with redirect_stdout(buffer):
+            autopilot._emit_verdict_annotation({
+                "ok": True, "reason": "ok",
+                "published": [], "still_pending": [], "quota_deferred": [],
+                "already_published": [], "failed": [],
+                "refused_variety": [{"video_sha256": "a" * 64,
+                                     "reason": "unproven_source_variety"}],
+                "unwritable_voice": [{"video_sha256": "b" * 64,
+                                      "reason": "voice_lock:VOICE_RECEIPT_INVALID"}],
+            })
+        output = buffer.getvalue()
+        self.assertIn("refused_variety_detail=unproven_source_variety", output)
+        self.assertIn("unwritable_voice_detail=voice_lock:VOICE_RECEIPT_INVALID", output)
+
     def test_the_verdict_names_its_reason(self):
         # A caller must be able to tell "nothing was visible" apart from
         # "everything succeeded" without re-deriving it from four lists.
