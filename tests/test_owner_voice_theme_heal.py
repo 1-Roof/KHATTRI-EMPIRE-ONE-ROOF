@@ -270,3 +270,48 @@ def test_stale_approval_digest_and_disabled_autoheal_fail_closed(tmp_path: Path)
             "CH1", tmp_path / "missing.mp4", rerender=None, root=root
         )
     assert disabled_error.value.code == "AUTO_HEAL_DISABLED"
+
+
+def test_receipt_written_flat_verifies_under_the_doubled_restore_prefix(
+    tmp_path: Path,
+) -> None:
+    # The producer writes the receipt beside the video with the flat
+    # repo-relative path; the separate publish runner restores the artifact
+    # one prefix deeper (download root + archived prefix). Content and lock
+    # are unchanged, so the voice gate must still pass -- this is exactly the
+    # fresh-render hold the poller reported as VOICE_RECEIPT_INVALID x3.
+    root = _approved_root(tmp_path)
+    flat_rel = "runtime/ch1-autopilot/render.mp4"
+    video = _write_video(root, flat_rel, b"fresh render bytes")
+    expected = heal.approved_voice_id("CH3", root=root)
+    receipt = heal.write_voice_render_receipt("CH3", video, expected, root=root)
+
+    # The artifact restore lays the same files out one prefix deeper; the
+    # receipt document keeps the producer's flat video_path, unchanged.
+    nested_dir = root / "runtime/ch1-autopilot/runtime/ch1-autopilot"
+    nested_dir.mkdir(parents=True, exist_ok=True)
+    nested_video = nested_dir / "render.mp4"
+    nested_video.write_bytes(video.read_bytes())
+    nested_receipt = heal.voice_receipt_path(nested_video)
+    nested_receipt.write_bytes(receipt.read_bytes())
+    video.unlink()
+    receipt.unlink()
+
+    # Same bytes, same lock, same voice -- only the restore layout differs.
+    assert heal.verify_voice_render("CH3", nested_video, root=root) == nested_video
+
+
+def test_a_receipt_filed_under_a_wrong_name_still_fails(tmp_path: Path) -> None:
+    # Prefix normalization must not vacate the path check: a receipt whose
+    # stored path is a genuinely different file (not a restore-layout
+    # variant of this one) still refuses, even with a matching sha and lock.
+    root = _approved_root(tmp_path)
+    video = _write_video(root, "renders/actual.mp4", b"actual video bytes")
+    expected = heal.approved_voice_id("CH3", root=root)
+    receipt_path = heal.write_voice_render_receipt("CH3", video, expected, root=root)
+    document = json.loads(receipt_path.read_text(encoding="utf-8"))
+    document["video_path"] = "renders/some-other-file.mp4"
+    receipt_path.write_text(json.dumps(document), encoding="utf-8")
+    with pytest.raises(heal.VoiceThemeLockError) as error:
+        heal.verify_voice_render("CH3", video, root=root)
+    assert error.value.code == "VOICE_RECEIPT_INVALID"
