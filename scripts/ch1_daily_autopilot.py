@@ -1945,6 +1945,15 @@ def _emit_verdict_annotation(result: dict[str, Any]) -> None:
     failures = result.get("failed") or []
     if failures and isinstance(failures[0], dict):
         parts.append("first_failure=%s" % str(failures[0].get("reason", ""))[:180])
+    # Refusal reasons, bounded: the blob-hosted log is unreachable from the
+    # operator's side, so the annotation is the ONLY place a held video's
+    # exact gate reason can surface. Three entries, ninety chars each -- enough
+    # to act on, short enough to stay one annotation line.
+    for bucket in ("refused_variety", "refused_style", "unwritable_voice"):
+        entries = result.get(bucket) or []
+        if entries and isinstance(entries[0], dict):
+            detail = " | ".join(str(e.get("reason", ""))[:90] for e in entries[:3])
+            parts.append("%s_detail=%s" % (bucket, detail[:260]))
     probe = result.get("artifact_probe") or {}
     if isinstance(probe, dict) and probe:
         found = probe.get("pending_manifests_on_disk") or []
