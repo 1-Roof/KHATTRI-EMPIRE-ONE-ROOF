@@ -1,14 +1,16 @@
 {
   "schema": "OWNER_PUBLISH_LOCK_V1",
   "version": 1,
-  "state": "LOCKED",
+  "state": "OPEN",
   "locked_at_utc": "2026-12-12T06:20:00Z",
   "locked_by": "owner instruction (in-conversation, 2026-12-12)",
+  "reopened_at_utc": "2026-12-12T20:23:07Z",
+  "reopened_by": "owner direction (in-conversation, 2026-12-12): 'auto pe chahiye', 'zero manuall', 'mera system toh khud krega ab sab3 wale ki tarah' -- CH1 lane only, one lane per change; every refuse-only gate, the per-video Telegram tap and the reviewed AUTOAPPROVE switch all stay in force",
   "why": "The owner found low-quality videos published on CH1 today and yesterday. Automatically approving and publishing renders is no longer permitted on any platform until the owner explicitly reopens it, one lane at a time.",
   "owner_instruction": "Bina mere alag GO ke kisi bhi platform par public publish mat karna.",
   "rule": "No lane may publish while this file says LOCKED. A lane is reopened only by the owner editing this file in a reviewed pull request, one lane per change.",
   "lanes": {
-    "ch1": {"authorized": false, "note": "was auto-approving every produced video and published 6 videos on 2026-12-12"},
+    "ch1": {"authorized": true, "note": "reopened by owner direction (in-conversation, 2026-12-12) for quality-gated CH1 only; publish still passes every refuse-only gate plus the Telegram tap or the AUTOAPPROVE Actions variable, and rights-QC-pending slots S01-S03 stay out of scope"},
     "ch2": {"authorized": false, "note": "no publisher is wired; stays unwired"},
     "ch3": {"authorized": false, "note": "was publishing a synthetic-tone render"},
     "facebook": {"authorized": false, "note": "no Page binding approved"},

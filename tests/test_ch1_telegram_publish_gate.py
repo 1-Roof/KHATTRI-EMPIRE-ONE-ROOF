@@ -184,14 +184,32 @@ class Ch1TelegramPublishGateTests(unittest.TestCase):
             self.assertTrue(gate.auto_approve_enabled())
 
     def test_the_switch_yields_to_the_owner_lock(self):
-        """Switch on + lock LOCKED is not an approval.
+        """Switch on + a lane the owner has NOT opened is not an approval.
 
         The switch is a GitHub Actions variable with no reviewable record, and it
         was confirmed live as AUTOAPPROVE=true while the owner had said no public
-        publishing. The lock is the reviewed decision, so it wins.
+        publishing. The lock is the reviewed decision, so it wins -- proven here
+        against a locked verdict, independent of which lanes the shipped file
+        currently opens (that file's state is pinned in
+        tests/test_owner_publish_lock.py).
+        """
+        from scripts import owner_publish_lock
+        with mock.patch.dict("os.environ", {gate.AUTO_APPROVE_ENV: "true"}, clear=False), \
+                mock.patch.object(
+                    owner_publish_lock, "evaluate",
+                    return_value={"authorized": False, "state": "LOCKED_BY_OWNER",
+                                  "reason": "lane not opened"}):
+            self.assertFalse(gate.auto_approve_enabled())
+
+    def test_the_switch_is_active_for_the_owner_reopened_lane(self):
+        """Shipped file (ch1 reopened, owner direction 2026-12-12) + switch on.
+
+        The yield mechanism above is unchanged; what changed is the reviewed
+        file the mechanism reads, so this pins the new shipped state: the
+        switch is live exactly for the lane the owner reopened.
         """
         with mock.patch.dict("os.environ", {gate.AUTO_APPROVE_ENV: "true"}, clear=False):
-            self.assertFalse(gate.auto_approve_enabled())
+            self.assertTrue(gate.auto_approve_enabled())
 
     def test_an_unreadable_lock_is_not_an_approval(self):
         from scripts import owner_publish_lock

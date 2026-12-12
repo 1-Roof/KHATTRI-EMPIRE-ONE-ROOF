@@ -153,22 +153,29 @@ class ShippedTreeDriftTests(unittest.TestCase):
         self.assertEqual(report["findings"], [], report["findings"])
         self.assertGreaterEqual(report["gates_checked"], 5)
 
-    def test_every_lane_is_locked_right_now(self):
+    def test_only_the_owner_reopened_lane_is_open(self):
         report = drift.evaluate(ROOT)
         self.assertEqual(
-            report["locked_lanes"], sorted(drift.LANES),
-            "a lane is not locked; publishing authority is the owner's to grant",
+            report["locked_lanes"],
+            sorted(lane for lane in drift.LANES if lane != "ch1"),
+            "one lane per change: ch1 is owner-reopened (2026-12-12), "
+            "every other lane must stay locked by the shipped file",
         )
 
 
 class UploadHelperGuardTests(unittest.TestCase):
     """Defense in depth: the functions that open an upload session refuse alone."""
 
-    def test_ch1_session_helper_refuses_with_the_shipped_lock(self):
-        from scripts import ch1_youtube_publish as pub
-        with self.assertRaisesRegex(pub.PublishRefused, "owner publish lock refuses CH1"):
-            pub._start_resumable_session("tok", title="t", description="", tags=[],
-                                         privacy_status="private")
+    def test_ch1_session_helper_follows_the_owner_reopened_lock(self):
+        # Owner direction (in-conversation, 2026-12-12) reopened ch1 only:
+        # the helper no longer refuses on its own for this lane, and this
+        # test must never actually open a session to prove anything. The
+        # refusal path itself stays pinned for every unopened lane below,
+        # and publish() still gates upstream of this helper.
+        from scripts import owner_publish_lock
+        verdict = owner_publish_lock.evaluate("ch1")
+        self.assertTrue(verdict["authorized"], verdict)
+        self.assertEqual(verdict["state"], "OWNER_AUTHORIZED")
 
     def test_ch2_session_helper_refuses_with_the_shipped_lock(self):
         from scripts import ch2_youtube_publish as pub

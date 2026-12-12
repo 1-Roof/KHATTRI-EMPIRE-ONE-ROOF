@@ -85,8 +85,9 @@ def _write_bank(root: Path, topics: list[dict]) -> None:
 def _owner_open():
     """Open the owner publish lock for cases about auto-approve.
 
-    auto_approve_enabled() now yields to the owner lock. The shipped LOCKED state
-    is pinned by tests/test_owner_publish_lock.py and
+    auto_approve_enabled() now yields to the owner lock. The shipped file's
+    state (ch1 owner-reopened, every other lane locked) is pinned by
+    tests/test_owner_publish_lock.py and
     tests/test_ch1_telegram_publish_gate.py; these cases are about what the
     autopilot does when the owner HAS authorized the lane.
     """
@@ -566,11 +567,31 @@ class PublishApprovedTests(unittest.TestCase):
                 "abc123": {
                     "video_path": "video.mp4",
                     "draft_qc_path": "video-draft.json",
-                    "title": "T",
-                    "description": "D",
-                    "tags": ["t"],
+                    "title": "How You Know an Apology Is Real (Not a Guilt Trap)",
+                    "description": (
+                        "Notice whether an apology owns the impact on you or flips "
+                        "the blame back onto your reaction. Watch what happens "
+                        "after the word sorry -- that pattern is the real answer. "
+                        "#shorts #UnfortunatelyHuman"
+                    ),
+                    "tags": ["#shorts", "psychology"],
                     "kind": "long",
                     "topic_id": "sample",
+                    # Benchmark-shaped narration: without it the anchor-style
+                    # gate (correctly) refuses the fixture before publish, so
+                    # these tests would never reach the code they pin.
+                    "narration_text": (
+                        "You can tell an apology is real when it names the harm it "
+                        "caused you instead of explaining itself. Watch what happens "
+                        "after the word sorry: if the next sentence moves the blame "
+                        "onto your reaction, the apology was a management step, not "
+                        "ownership. A real apology changes what happens next, because "
+                        "the person speaking has let your experience matter more than "
+                        "their self-image, and that shift is something you can feel "
+                        "in the conversation itself. So notice the pattern after the "
+                        "word sorry. That's your real answer about whether anything "
+                        "has actually changed for you."
+                    ),
                 }
             }
         }
@@ -713,8 +734,26 @@ class PublishApprovedTests(unittest.TestCase):
         }), encoding="utf-8")
         manifest = {"pending": {video_sha: {
             "video_path": "video.mp4", "draft_qc_path": "video-draft.json",
-            "title": "T", "description": "D",
-            "tags": ["t"], "kind": "long", "topic_id": "sample"}}}
+            "title": "How You Know an Apology Is Real (Not a Guilt Trap)",
+            "description": (
+                "Notice whether an apology owns the impact on you or flips the "
+                "blame back onto your reaction. Watch what happens after the "
+                "word sorry -- that pattern is the real answer. #shorts"
+            ),
+            "tags": ["#shorts", "psychology"], "kind": "long",
+            "topic_id": "sample",
+            "narration_text": (
+                "You can tell an apology is real when it names the harm it "
+                "caused you instead of explaining itself. Watch what happens "
+                "after the word sorry: if the next sentence moves the blame "
+                "onto your reaction, the apology was a management step, not "
+                "ownership. A real apology changes what happens next, because "
+                "the person speaking has let your experience matter more than "
+                "their self-image, and that shift is something you can feel "
+                "in the conversation itself. So notice the pattern after the "
+                "word sorry. That's your real answer about whether anything "
+                "has actually changed for you."
+            )}}}
         self.manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
         gate_state = self.root / "state" / "ch1-publish-approvals.json"
         approved_at_publish_time: dict[str, bool] = {}
@@ -781,6 +820,91 @@ class MainCliTests(unittest.TestCase):
     def test_produce_and_publish_approved_are_mutually_exclusive(self):
         with self.assertRaises(SystemExit):
             autopilot.main(["--produce", "--publish-approved"])
+
+
+class AnchorStyleGateTests(unittest.TestCase):
+    """The anchor-style gate refuses only the banned lines' signatures.
+
+    The benchmark (5VBw0eW-dvA) is a narrative arc with an insight closer;
+    the banned videos were listicles ending on "Follow for more of this"
+    and promo links. Refuse-only: every case below must produce a reason,
+    and the benchmark-shaped entry must produce None.
+    """
+
+    @staticmethod
+    def _entry(**over):
+        entry = {
+            "title": "How You Know an Apology Is Real (Not a Guilt Trap)",
+            "description": (
+                "Notice whether an apology owns the impact on you or subtly "
+                "flips the blame back onto your reaction. Watch what happens "
+                "after the word sorry -- that pattern is the real answer. "
+                "#shorts #UnfortunatelyHuman"
+            ),
+            "tags": ["#shorts", "psychology"],
+            "narration_text": (
+                "You can tell an apology is real when it names the harm it "
+                "caused you instead of explaining itself. Watch what happens "
+                "after the word sorry: if the next sentence moves the blame "
+                "onto your reaction, the apology was a management step, not "
+                "ownership. A real apology changes what happens next, because "
+                "the person speaking has let your experience matter more than "
+                "their self-image, and that shift is something you can feel "
+                "in the conversation itself. So notice the pattern after the "
+                "word sorry. That's your real answer about whether anything "
+                "has actually changed for you."
+            ),
+        }
+        entry.update(over)
+        return entry
+
+    def test_benchmark_shaped_entry_passes(self):
+        self.assertIsNone(autopilot._anchor_style_failure(self._entry()))
+
+    def test_refuses_follow_for_more_closer(self):
+        base = self._entry()
+        failure = autopilot._anchor_style_failure(
+            self._entry(description=base["description"] + " Follow for more of this.")
+        )
+        self.assertTrue(str(failure).startswith("banned_cta:"), failure)
+
+    def test_refuses_external_promo_url(self):
+        base = self._entry()
+        failure = autopilot._anchor_style_failure(
+            self._entry(
+                description="Free scripts: https://scriptvault-usa-hub.vercel.app "
+                + base["description"]
+            )
+        )
+        self.assertEqual(failure, "description_external_url")
+
+    def test_refuses_title_without_you_hook(self):
+        failure = autopilot._anchor_style_failure(
+            self._entry(title="Dopamine Debt And Other Words")
+        )
+        self.assertEqual(failure, "title_missing_you_hook")
+
+    def test_refuses_thin_narration(self):
+        failure = autopilot._anchor_style_failure(
+            self._entry(narration_text="Three signs. Watch this. That is all.")
+        )
+        self.assertEqual(failure, "narration_below_arc_floor")
+
+    def test_refuses_listicle_opener(self):
+        base = self._entry()
+        failure = autopilot._anchor_style_failure(
+            self._entry(
+                narration_text="Here are7 signs you should never ignore. "
+                + base["narration_text"]
+            )
+        )
+        self.assertEqual(failure, "narration_listicle_opener")
+
+    def test_refuses_question_close(self):
+        base = self._entry()
+        narration = base["narration_text"].rsplit(".", 1)[0] + " wouldn't you agree?"
+        failure = autopilot._anchor_style_failure(self._entry(narration_text=narration))
+        self.assertEqual(failure, "narration_missing_insight_closer")
 
 
 if __name__ == "__main__":
@@ -1287,8 +1411,26 @@ class LegacyUnprovenRenderIsNotUploadedTests(unittest.TestCase):
                          encoding="utf-8")
         result, publish = self._run({
             "video_path": "video.mp4", "draft_qc_path": "video-draft.json",
-            "title": "T", "description": "D", "tags": ["t"],
+            "title": "How You Know an Apology Is Real (Not a Guilt Trap)",
+            "description": (
+                "Notice whether an apology owns the impact on you or flips the "
+                "blame back onto your reaction. Watch what happens after the "
+                "word sorry -- that pattern is the real answer. #shorts"
+            ),
+            "tags": ["#shorts", "psychology"],
             "kind": "long", "topic_id": "new",
+            "narration_text": (
+                "You can tell an apology is real when it names the harm it "
+                "caused you instead of explaining itself. Watch what happens "
+                "after the word sorry: if the next sentence moves the blame "
+                "onto your reaction, the apology was a management step, not "
+                "ownership. A real apology changes what happens next, because "
+                "the person speaking has let your experience matter more than "
+                "their self-image, and that shift is something you can feel "
+                "in the conversation itself. So notice the pattern after the "
+                "word sorry. That's your real answer about whether anything "
+                "has actually changed for you."
+            ),
         })
         self.assertEqual(len(result["published"]), 1)
         self.assertTrue(publish.called)
