@@ -1045,6 +1045,53 @@ class PublishApprovedMustNotReportSilentSuccessTests(unittest.TestCase):
         self.assertIn("::notice title=CH1 PUBLISH manifest_empty_no_pending::", output)
         self.assertNotIn("::error", output)
 
+    def test_angle_titles_are_repaired_with_the_topics_you_address(self):
+        # Render-then-refuse burned a full cycle: three fresh renders were
+        # held with title_missing_you_hook because the shorts angle path
+        # tails the mechanism point ("Note asks, refusals, ..."), which has
+        # no you/your. The topic bank's hook line carries the address, so
+        # composition rebuilds the tail from it -- before the render.
+        metadata = {
+            "long": {"title": "The Relationship Audit: What one week of evidence shows you"},
+            "shorts": [
+                {"title": "The Relationship Audit: Note asks, refusals, repairs "
+                          "and reactions for seven days #shorts"},
+                {"title": "The Relationship Audit: Compare what was requested "
+                          "against what was honoured #shorts"},
+                {"title": "Already Has You: keep this one #shorts"},
+            ],
+        }
+        topic = {
+            "title": "The Relationship Audit",
+            "hook": "What one week of evidence shows you.",
+        }
+        autopilot._enforce_title_you_hooks(metadata, topic)
+        self.assertEqual(
+            metadata["shorts"][0]["title"],
+            "The Relationship Audit: What one week of evidence shows you #shorts",
+        )
+        self.assertEqual(
+            metadata["shorts"][1]["title"],
+            "The Relationship Audit: What one week of evidence shows you #shorts",
+        )
+        # Titles that already carry the address are left exactly as composed.
+        self.assertEqual(
+            metadata["shorts"][2]["title"], "Already Has You: keep this one #shorts"
+        )
+        self.assertEqual(
+            metadata["long"]["title"],
+            "The Relationship Audit: What one week of evidence shows you",
+        )
+
+    def test_a_hook_with_no_you_is_left_for_the_gate_to_refuse(self):
+        # The repair must never invent an address the topic never made; a
+        # hookless topic stays hookless and the publish gate refuses it
+        # honestly, exactly as before.
+        metadata = {"long": {"title": "Cold Topic: some line"}, "shorts": []}
+        topic = {"title": "Cold Topic", "hook": "A generic line about habits."}
+        autopilot._enforce_title_you_hooks(metadata, topic)
+        self.assertEqual(metadata["long"]["title"], "Cold Topic: some line")
+
     def test_refusal_reasons_surface_in_the_annotation(self):
         # The job log lives on a blob host the operator cannot reach, so the
         # annotation is the only channel where a held video's exact gate
