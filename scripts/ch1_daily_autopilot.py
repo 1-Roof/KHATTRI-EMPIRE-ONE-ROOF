@@ -114,6 +114,28 @@ def _load_manifest() -> dict[str, Any]:
     return {"pending": merged}
 
 
+def _valid_manifest_visible() -> bool:
+    """True when at least one candidate manifest parses as a real queue file.
+
+    The split matters: a missing or corrupt manifest means the restore never
+    delivered the owner's queue to this runner -- the silent-success hole,
+    still red. A valid file whose pending map is empty means the queue itself
+    says there is nothing to do: the producer's own in-run publish consumes
+    everything before the artifact is uploaded, so an empty queue is the
+    normal terminal state of a healthy cycle, not a restore failure. Locking
+    that distinction into the verdict is what keeps the auto lane green after
+    a fully-consumed cycle without reopening the hole this gate exists for.
+    """
+    for path in _manifest_candidates():
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if isinstance(data, dict) and isinstance(data.get("pending"), dict):
+            return True
+    return False
+
+
 def _resolve_artifact_path(rel_path: str) -> Path:
     """A manifest-relative path resolved against every layout a restore produces.
 
@@ -1597,6 +1619,11 @@ def publish_approved() -> dict[str, Any]:
         approval_gate.resend_stale_pending(token, chat_id)
 
     manifest = _load_manifest()
+    # Captured BEFORE the loop: _save_manifest() below rewrites the queue file
+    # unconditionally, so asking "was a valid manifest visible?" after the save
+    # would always answer yes -- even when the restore delivered nothing, which
+    # is exactly the silent-success hole this verdict exists to keep red.
+    queue_was_visible = _valid_manifest_visible()
     pending = manifest.get("pending", {})
     published: list[dict[str, Any]] = []
     still_pending: list[str] = []
@@ -1793,16 +1820,24 @@ def publish_approved() -> dict[str, Any]:
     #                                             approved were never visible to
     #                                             this runner, which is a real
     #                                             failure, not a quiet no-op
-    #   * had a manifest but nothing approved  -> ok, and says so plainly
+    #   * manifest visible, queue empty        -> ok, and says so plainly: the
+    #                                             producer consumed everything
+    #                                             in-run before uploading the
+    #                                             artifact, so an empty queue is
+    #                                             a healthy cycle's normal end
     nothing_to_do = not (published or still_pending or quota_deferred
                          or already_published or refused_variety
                          or refused_style or failed
                          or unwritable_voice)
     probe: dict[str, Any] = {}
     if nothing_to_do:
-        reason = "no_pending_videos_manifest"
-        ok = False
         probe = _artifact_disk_probe()
+        if queue_was_visible:
+            reason = "manifest_empty_no_pending"
+            ok = True
+        else:
+            reason = "no_pending_videos_manifest"
+            ok = False
     elif quota_deferred and not published and not failed:
         # Every approved video was held back only by the daily quota. That is a
         # deferral, not a failure -- but it must be visible, never a silent pass.

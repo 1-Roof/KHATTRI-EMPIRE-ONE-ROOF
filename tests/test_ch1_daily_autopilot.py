@@ -1007,11 +1007,43 @@ class PublishApprovedMustNotReportSilentSuccessTests(unittest.TestCase):
         self.assertTrue(result["nothing_to_do"])
         self.assertEqual(result["published"], [])
 
-    def test_an_empty_manifest_is_still_a_failure(self):
+    def test_a_valid_empty_manifest_is_an_honest_no_op_not_a_failure(self):
+        # The producer's in-run publish consumes every entry before the
+        # artifact is uploaded, so a valid file with an empty queue is the
+        # NORMAL terminal state of a healthy cycle (observed on run 48936897067
+        # and the first lock-open poller runs). Reporting that red would paint
+        # the auto lane failed after every success. It must be green -- but
+        # with its own reason, never the generic "ok", so an operator can tell
+        # "queue genuinely empty" from "videos published" at a glance.
         autopilot.MANIFEST_PATH.write_text('{"pending": {}}', encoding="utf-8")
+        result = autopilot.publish_approved()
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["reason"], "manifest_empty_no_pending")
+        self.assertTrue(result["nothing_to_do"])
+        self.assertEqual(result["published"], [])
+
+    def test_a_corrupt_manifest_is_still_a_failure(self):
+        # Present-but-unparseable means the restore delivered a broken queue:
+        # the owner's approvals are not provably visible. Same red as missing.
+        autopilot.MANIFEST_PATH.write_text('{"pending": {', encoding="utf-8")
         result = autopilot.publish_approved()
         self.assertFalse(result["ok"])
         self.assertEqual(result["reason"], "no_pending_videos_manifest")
+        self.assertTrue(result["nothing_to_do"])
+
+    def test_an_empty_queue_verdict_is_a_notice_with_its_own_reason(self):
+        import io
+        from contextlib import redirect_stdout
+        buffer = io.StringIO()
+        with redirect_stdout(buffer):
+            autopilot._emit_verdict_annotation({
+                "ok": True, "reason": "manifest_empty_no_pending",
+                "published": [], "still_pending": [], "quota_deferred": [],
+                "already_published": [], "failed": [],
+            })
+        output = buffer.getvalue()
+        self.assertIn("::notice title=CH1 PUBLISH manifest_empty_no_pending::", output)
+        self.assertNotIn("::error", output)
 
     def test_the_verdict_names_its_reason(self):
         # A caller must be able to tell "nothing was visible" apart from
