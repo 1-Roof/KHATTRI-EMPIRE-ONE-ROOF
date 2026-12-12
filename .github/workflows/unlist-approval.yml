@@ -38,6 +38,18 @@ on:
           - Ek_r8hR4HWA
           - O5CJibTdi6s
           - jwpUGXAhKrA
+          - OQ243hwYBI4
+          - 2XUBvg_zhLE
+          - kJ0ZTSWngrw
+          - xT751qYfe0I
+          - 8bUadcWmexQ
+          - BzVwFvZ1CvQ
+          - 4NZIV44rObE
+          - rSKE8yP1mH4
+          - TAL_WpzGQSq
+          - k1ku4h14FOY
+          - rNgR4a5RaR8
+          - 9l1_gG0DRJU
       confirm_phrase:
         description: Type exactly UNLIST-CONFIRM-<videoId> to approve this one change
         required: true
