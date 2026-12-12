@@ -28,6 +28,14 @@ on:
         required: false
         default: ""
         type: string
+      channel:
+        description: Which channel to re-consent (ch3 = the isolated CH3 pair)
+        required: true
+        default: ch1
+        type: choice
+        options:
+          - ch1
+          - ch3
 
 permissions:
   contents: read
@@ -67,13 +75,17 @@ jobs:
         continue-on-error: true
         env:
           YT_CREDENTIALS: ${{ secrets.YT_CREDENTIALS }}
+          CH3_YT_CREDENTIALS: ${{ secrets.CH3_YT_CREDENTIALS }}
+          CONSENT_CHANNEL: ${{ inputs.channel }}
         run: |
           set -euo pipefail
           python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
-          import sys
+          import os, sys
           sys.path.insert(0, "scripts")
           import ch1_youtube_consent_handoff as handoff
-          cid, _ = handoff._creds_parts()
+          channel = (os.environ.get("CONSENT_CHANNEL") or "ch1").strip()
+          creds_env = "CH3_YT_CREDENTIALS" if channel == "ch3" else "YT_CREDENTIALS"
+          cid, _ = handoff._creds_parts(creds_env)
           url = handoff.build_consent_url(cid)
           print("### Step 1 - open this on your phone")
           print()
@@ -86,14 +98,16 @@ jobs:
           # The annotation carries the same public URL. The URL holds only the
           # public client id -- no credential -- so it is safe here, and it gives
           # a channel that survives this environment's unreadable job logs.
-          print(f"::notice title=CH1 consent URL::{url}")
+          print(f"::notice title={channel.upper()} consent URL::{url}")
           PY
 
       - name: Step 2 - exchange the code and store the refresh token
         if: ${{ inputs.mode == 'exchange' }}
         env:
           YT_CREDENTIALS: ${{ secrets.YT_CREDENTIALS }}
+          CH3_YT_CREDENTIALS: ${{ secrets.CH3_YT_CREDENTIALS }}
           GH_SECRETS_SYNC_TOKEN: ${{ secrets.GH_SECRETS_SYNC_TOKEN }}
+          CONSENT_CHANNEL: ${{ inputs.channel }}
           CH1_CONSENT_CODE: ${{ inputs.code }}
         run: |
           set -euo pipefail
@@ -105,24 +119,27 @@ jobs:
           if not code:
               print("BLOCKED=no code passed")
               raise SystemExit(1)
-          token, diag = handoff.exchange_code(code)
+          channel = (os.environ.get("CONSENT_CHANNEL") or "ch1").strip()
+          creds_env = "CH3_YT_CREDENTIALS" if channel == "ch3" else "YT_CREDENTIALS"
+          secret_name = "CH3_YT_TOKENS_MAIN" if channel == "ch3" else "YT_TOKENS_MAIN"
+          token, diag = handoff.exchange_code(code, creds_env=creds_env)
           if not token:
               print(json.dumps({"ok": False, **diag}, indent=2))
               # Surface the reason as an annotation too: the step summary needs a
               # signed-in browser and job logs can be unreadable in this setup,
               # so without this a failed exchange reports only "exit code 1".
               reason = str(diag.get("detail") or diag.get("mode") or "unknown")[:400]
-              print(f"::error title=CH1 consent exchange failed::{reason}")
+              print(f"::error title={channel.upper()} consent exchange failed::{reason}")
               raise SystemExit(1)
-          stored = handoff.store_refresh_token(token)
+          stored = handoff.store_refresh_token(token, secret_name=secret_name)
           if not stored:
-              print("::error title=CH1 secret write failed::token exchanged but "
+              print(f"::error title={channel.upper()} secret write failed::token exchanged but "
                     "GH_SECRETS_SYNC_TOKEN is missing or lacked repo-secret write access")
           # The token itself is never printed, only whether the write landed.
           print(json.dumps({
               "ok": stored,
               "mode": "STORED" if stored else "EXCHANGED_BUT_NOT_STORED",
-              "secret": handoff.SECRET_NAME,
+              "secret": secret_name,
           }, indent=2))
           raise SystemExit(0 if stored else 1)
           PY
