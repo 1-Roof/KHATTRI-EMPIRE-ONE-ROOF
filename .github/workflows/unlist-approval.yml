@@ -1,6 +1,8 @@
 name: Owner-confirmed YouTube unlist
 
-# Owner 2-tap lane for the two pre-authorized CH1 videos only.
+# Owner 2-tap lane for the pre-authorized CH1 unlist set only (legacy pair +
+# the owner's 2026-12-12 post-anchor quality set: the Dec10-12 and Dec7-era
+# public shorts confirmed via RSS/Invidious).
 # Manual dispatch, exact phrase UNLIST-CONFIRM-<videoId>, dry-run first, then one
 # ETag-bound videos.update, an independent read-back, and a before/after privacy
 # receipt artifact + committed state file. No upload, no delete, no schedule.
@@ -14,6 +16,28 @@ on:
         options:
           - UwPbacH_t4g
           - F0A3hMI4J60
+          - fTKHPsljndw
+          - wsmvgOUfWts
+          - 7bPxwrclaLg
+          - l6t1wWAqCUY
+          - A5aMSWekIaw
+          - ZS4aqK-ZlAQ
+          - eoYSg_SN-wU
+          - pJZYe4mns08
+          - E0VJYaM06Ds
+          - Dwi8-JMDFSc
+          - GOWj5E_WFRQ
+          - Llf4gteso3Y
+          - 9NyWQokSQMI
+          - A3dDOcB8ZFk
+          - Vf5jsB1sKmQ
+          - qMh-RtQNG7k
+          - 8l4Uoz1_65Y
+          - nAfytzm4Ae0
+          - KbUtSfCYha0
+          - Ek_r8hR4HWA
+          - O5CJibTdi6s
+          - jwpUGXAhKrA
       confirm_phrase:
         description: Type exactly UNLIST-CONFIRM-<videoId> to approve this one change
         required: true

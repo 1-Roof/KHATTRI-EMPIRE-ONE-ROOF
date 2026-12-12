@@ -27,7 +27,36 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 CHANNEL_HANDLE = "@unfortunatelyhuman_"
-TARGET_VIDEO_IDS = frozenset({"UwPbacH_t4g", "F0A3hMI4J60"})
+TARGET_VIDEO_IDS = frozenset({
+    # Legacy off-brand pair (applied kit STEP 1 / prior owner unlist request).
+    "UwPbacH_t4g",
+    "F0A3hMI4J60",
+    # Dec10-12 batch: RSS-confirmed public autopilot shorts (post-anchor
+    # quality order, S05 5VBw0eW-dvA benchmark).
+    "fTKHPsljndw",
+    "wsmvgOUfWts",
+    "7bPxwrclaLg",
+    "l6t1wWAqCUY",
+    "A5aMSWekIaw",
+    "ZS4aqK-ZlAQ",
+    "eoYSg_SN-wU",
+    "pJZYe4mns08",
+    "E0VJYaM06Ds",
+    "Dwi8-JMDFSc",
+    "GOWj5E_WFRQ",
+    "Llf4gteso3Y",
+    "9NyWQokSQMI",
+    "A3dDOcB8ZFk",
+    "Vf5jsB1sKmQ",
+    # Dec7-era shorts confirmed public via Invidious the same day.
+    "qMh-RtQNG7k",
+    "8l4Uoz1_65Y",
+    "nAfytzm4Ae0",
+    "KbUtSfCYha0",
+    "Ek_r8hR4HWA",
+    "O5CJibTdi6s",
+    "jwpUGXAhKrA",
+})
 VIDEO_ID_RE = re.compile(r"[A-Za-z0-9_-]{11}\Z")
 CHANNEL_ID_RE = re.compile(r"UC[A-Za-z0-9_-]{22}\Z")
 RUN_ID_RE = re.compile(r"[0-9]{1,20}\Z")
@@ -100,6 +129,39 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+def _refusal_from_http_error(exc: urllib.error.HTTPError) -> str:
+    """Carry YouTube's own reason identifier into the refusal string.
+
+    A bare api_http_403 cannot say WHY the request was refused; YouTube's
+    camelCase reason (quotaExceeded, uploadLimitExceeded, ...) names the
+    fix. Fall back to the status code whenever the body is unreadable,
+    unstructured, or the reason is not a plain identifier.
+    """
+    try:
+        raw = exc.read(65536)
+    except Exception:  # noqa: BLE001
+        raw = b""
+    reason = ""
+    try:
+        doc = json.loads(raw.decode("utf-8", errors="replace"))
+    except (UnicodeError, json.JSONDecodeError, TypeError):
+        doc = None
+    if isinstance(doc, dict):
+        err = doc.get("error")
+        if isinstance(err, dict):
+            entries = err.get("errors")
+            if isinstance(entries, list):
+                for entry in entries:
+                    if isinstance(entry, dict):
+                        candidate = entry.get("reason")
+                        if isinstance(candidate, str) and candidate.strip():
+                            reason = candidate.strip()
+                            break
+    if reason and re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", reason):
+        return f"api_http_{exc.code}_{reason}"
+    return f"api_http_{exc.code}"
+
+
 def _open_json(request: urllib.request.Request, *, max_bytes: int = MAX_RESPONSE_BYTES) -> dict[str, Any]:
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect())
     try:
@@ -108,7 +170,7 @@ def _open_json(request: urllib.request.Request, *, max_bytes: int = MAX_RESPONSE
                 raise UnlistRefused("api_request_rejected")
             raw = response.read(max_bytes + 1)
     except urllib.error.HTTPError as exc:
-        raise UnlistRefused(f"api_http_{exc.code}") from None
+        raise UnlistRefused(_refusal_from_http_error(exc)) from None
     except (OSError, urllib.error.URLError, TimeoutError):
         raise UnlistRefused("api_unavailable") from None
     if len(raw) > max_bytes:
