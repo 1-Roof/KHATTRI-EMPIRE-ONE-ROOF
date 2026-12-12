@@ -57,6 +57,21 @@ TARGET_VIDEO_IDS = frozenset({
     "Ek_r8hR4HWA",
     "O5CJibTdi6s",
     "jwpUGXAhKrA",
+    # Dec3-7 shorts batch: the RSS feed (authoritative public inventory)
+    # still listed these after the first wave; Invidious search had missed
+    # them.  Titles match the Dec7-era published-takes records.
+    "OQ243hwYBI4",
+    "2XUBvg_zhLE",
+    "kJ0ZTSWngrw",
+    "xT751qYfe0I",
+    "8bUadcWmexQ",
+    "BzVwFvZ1CvQ",
+    "4NZIV44rObE",
+    "rSKE8yP1mH4",
+    "TAL_WpzGQSq",
+    "k1ku4h14FOY",
+    "rNgR4a5RaR8",
+    "9l1_gG0DRJU",
 })
 # YouTube's read-after-write on videos.list can lag the accepted update:
 # run 49009018611 applied the unlist (proven by the later idempotent receipt
