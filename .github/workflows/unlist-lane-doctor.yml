@@ -77,10 +77,49 @@ jobs:
                   os.environ.get("YT_CREDENTIALS", ""), os.environ.get("YT_TOKENS_MAIN", ""))
               return "token_refreshed"
 
+          def read_scope():
+              # Second refresh purely to read the granted scope NAMES (public
+              # OAuth identifiers, never token values) so the annotation can
+              # say whether youtube.force-ssl is actually on this token.
+              import urllib.parse
+              import urllib.request
+              creds = json.loads(os.environ.get("YT_CREDENTIALS", ""))
+              tok_raw = os.environ.get("YT_TOKENS_MAIN", "")
+              toks = json.loads(tok_raw) if tok_raw.lstrip().startswith("{") else {"refresh_token": tok_raw}
+              form = urllib.parse.urlencode({
+                  "client_id": creds["client_id"],
+                  "client_secret": creds["client_secret"],
+                  "refresh_token": toks["refresh_token"],
+                  "grant_type": "refresh_token",
+              }).encode()
+              req = urllib.request.Request(
+                  "https://oauth2.googleapis.com/token", data=form, method="POST",
+                  headers={"Content-Type": "application/x-www-form-urlencoded"})
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  payload = json.loads(resp.read().decode())
+              granted = payload.get("scope")
+              if not isinstance(granted, str) or not granted.strip():
+                  return "scope_field_absent"
+              names = sorted(part.rsplit("/", 1)[-1] for part in granted.split())
+              if "youtube.force-ssl" in names:
+                  return "write_scope_present " + ",".join(names)
+              return "write_scope_ABSENT " + ",".join(names)
+
           stage("token_refresh", refresh)
+          stage("refresh_scope", read_scope)
           if "value" in token:
               api = ex.YouTubeDataApi(token["value"])
               stage("channel_handle", lambda: "resolved" if api.channel_id_for_handle() else "unresolved")
+
+              def expected_matches_handle():
+                  expected = os.environ.get("EXPECTED_CHANNEL_ID", "")
+                  got = api.channel_id_for_handle()
+                  if got != expected:
+                      raise ex.UnlistRefused(
+                          "expected_channel_mismatch handle=%s expected=%s" % (got, expected))
+                  return "match"
+
+              stage("expected_vs_handle", expected_matches_handle)
               for vid in sorted(ex.TARGET_VIDEO_IDS):
                   def read(vid=vid):
                       snap = api.get_video(vid)
@@ -99,7 +138,8 @@ jobs:
               if "reason" in row:
                   print("::error title=unlist_diagnose_%s::%s" % (row["stage"], row["reason"]))
               else:
-                  print("::notice title=unlist_diagnose_%s::ok" % row["stage"])
+                  print("::notice title=unlist_diagnose_%s::%s"
+                        % (row["stage"], json.dumps(row.get("result"), sort_keys=True)))
           if failing:
               print("read-only diagnosis: one or more stages refused", file=sys.stderr)
               sys.exit(1)

@@ -79,10 +79,50 @@ jobs:
         run: python3 -m unittest tests.test_youtube_unlist_executor -v
 
       - name: Apply exact phrase-confirmed unlist and verify API read-back
-        run: >-
-          python3 scripts/youtube_unlist_executor.py "$UNLIST_VIDEO_ID"
-          --confirm-phrase "$UNLIST_CONFIRM_PHRASE"
-          --run-id "$UNLIST_RUN_ID"
+        run: |
+          set +e
+          python3 scripts/youtube_unlist_executor.py "$UNLIST_VIDEO_ID" \
+            --confirm-phrase "$UNLIST_CONFIRM_PHRASE" \
+            --run-id "$UNLIST_RUN_ID" 2>apply-stderr.txt
+          rc=$?
+          if [ -s apply-stderr.txt ]; then
+            cat apply-stderr.txt >&2
+          fi
+          if [ "$rc" -ne 0 ]; then
+            # Run logs are not retrievable in this repo: surface the fail-closed
+            # reason as a check-run annotation and keep it in the artifact.
+            python3 - "$UNLIST_VIDEO_ID" "$UNLIST_RUN_ID" <<'PYEOF'
+          import json, re, sys, pathlib
+          vid, run = sys.argv[1], sys.argv[2]
+          raw = pathlib.Path("apply-stderr.txt").read_text(errors="replace")
+          reason = None
+          for line in reversed(raw.strip().splitlines()):
+              line = line.strip()
+              if line.startswith("{"):
+                  try:
+                      doc = json.loads(line)
+                  except ValueError:
+                      continue
+                  if isinstance(doc, dict) and doc.get("reason"):
+                      reason = str(doc["reason"])
+                      break
+          if reason is None:
+              tail = raw.strip().splitlines()[-1] if raw.strip() else "unknown_failure"
+              reason = re.sub(r"[^A-Za-z0-9_:,.\- ]", " ", tail)
+          reason = " ".join(reason.split())[:300]
+          print("::error title=unlist_apply_%s::%s" % (vid, reason))
+          path = pathlib.Path("state/youtube-unlist-receipts") / ("%s-%s.json" % (vid, run))
+          path.parent.mkdir(parents=True, exist_ok=True)
+          path.write_text(json.dumps({
+              "schema": "YOUTUBE_UNLIST_RECEIPT_V1",
+              "ok": False,
+              "video_id": vid,
+              "run_id": run,
+              "reason": reason,
+          }, sort_keys=True) + "\n")
+          PYEOF
+          fi
+          exit "$rc"
 
       - name: Upload before/after privacy receipt
         if: always()
