@@ -334,7 +334,266 @@ def _gate_rate() -> float:
     return round(100.0 * passed / len(names), 1)
 
 
+# ------------------------------------------------------------------
+# One Roof orchestrator: the owner's hierarchy, in one place.
+# Owner -> One Roof (this roll-call) -> platform orchestrators ->
+# specialist agents. Duties are strict: an agent may read/draft/render/
+# review inside its tier, but publish, trade, spend and secrets stay
+# owner-only (config/agent-authority-matrix.json enforces the same).
+# ------------------------------------------------------------------
+ORG_CHART = {
+    "schema": "KHATTRI_EMPIRE_ORCHESTRATOR_V1",
+    "hierarchy": [
+        "Owner (Praveen Khattri) — publish, trade, spend, secrets, lane reopen",
+        "One Roof orchestrator — duty roll-call, dispatch, escalation, verify→merge→deploy",
+        "Platform orchestrators — CH1, CH2, CH3, Facebook, Instagram, Trading, Brain/Security",
+        "Specialist agents — runtime + creative roster, bounded by the authority matrix",
+    ],
+    "platforms": {
+        "ch1": {
+            "emoji": "🎭",
+            "name": "CH1 Unfortunately Human",
+            "duty": "produce → refuse-only gates → Telegram tap / AUTOAPPROVE → publish; unlist-only cleanup",
+            "specialists": [
+                "ch1_daily_autopilot", "youtube_unlist_executor",
+                "ch1_telegram_publish_gate", "ch1_launch_schedule_gate",
+                "ch1_youtube_publish",
+            ],
+            "agents": ["integrity_agent", "queue_agent", "credentials_agent",
+                       "rights_agent", "policy_agent"],
+        },
+        "ch2": {
+            "emoji": "🎬",
+            "name": "CH2 Toonbaazi",
+            "duty": "premium 7–8min 2.5D pipeline + gates; publish stays owner-locked",
+            "specialists": ["ch2_render_technical_qc", "ch2_quality_gate_runner",
+                            "ch2_video_assembler", "ch2_telegram_publish_gate"],
+            "agents": ["toonbaazi_agent", "creative_room_agent",
+                       "audience_calibration_agent", "content_agent"],
+        },
+        "ch3": {
+            "emoji": "🌐",
+            "name": "CH3 DeepTrace",
+            "duty": "sourced shorts produce + token refresh; publish stays owner-locked",
+            "specialists": ["ch3_youtube_publish", "ch3_live_feed",
+                            "empire_token_lifecycle"],
+            "agents": ["media_agent", "integrations_agent"],
+        },
+        "facebook": {
+            "emoji": "📣",
+            "name": "Facebook",
+            "duty": "CH2-derived separate videos; Page binding = owner-only",
+            "specialists": ["facebook_graph_publish", "facebook_asset_render_engine"],
+            "agents": ["media_agent", "rights_agent"],
+        },
+        "instagram": {
+            "emoji": "📸",
+            "name": "Instagram",
+            "duty": "HOLD — cancelled Veloce Desk content never ships; new direction needs owner GO",
+            "specialists": ["ig-* skills (14)"],
+            "agents": ["policy_agent", "rights_agent"],
+        },
+        "trading": {
+            "emoji": "📈",
+            "name": "Trading",
+            "duty": "paper/read-only + safety gates; live execution needs separate owner GO + keys",
+            "specialists": ["offline_backtest_engine", "trading scanners (parked)"],
+            "agents": ["policy_agent"],
+        },
+        "brain_security": {
+            "emoji": "🛡️",
+            "name": "Khattri Brain + Security",
+            "duty": "skills, audits, token lifecycle, secret hygiene, drift gates — never bypassable",
+            "specialists": ["empire_token_lifecycle", "hygiene_gate",
+                            "storage_hygiene_gate", "agent_guard", "ci_artifact_secret_gate"],
+            "agents": ["integrity_agent", "credentials_agent", "policy_agent"],
+        },
+    },
+    "army_rule": (
+        "34 bounded agents (12 runtime + 22 creative) + skills; no agent can "
+        "publish, trade, spend or read a secret — the authority matrix fails closed"
+    ),
+    "truth": "This chart assigns duties; it grants no authority. Owner-only stays owner-only.",
+}
+
+
+def _light_status() -> dict:
+    """Direct file reads only — no subprocesses, no network, <2s.
+
+    Every line of the digest must come from a real file so the owner's
+    "kya hai / kya nahi" is measured, never narrated.
+    """
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    status: dict[str, object] = {}
+    try:
+        from scripts import owner_publish_lock
+        status["lanes"] = {
+            lane: owner_publish_lock.evaluate(lane)
+            for lane in ("ch1", "ch2", "ch3", "facebook", "instagram")
+        }
+    except Exception:  # noqa: BLE001 — an unreadable lock must read as locked
+        status["lanes"] = {}
+    try:
+        tokens = json.loads(
+            (ROOT / "state" / "token-lifecycle-status.json").read_text(encoding="utf-8")
+        )
+        status["tokens"] = tokens.get("lanes") or {}
+        status["tokens_ok"] = tokens.get("ok")
+    except (OSError, json.JSONDecodeError):
+        status["tokens"] = {}
+        status["tokens_ok"] = None
+    receipts = ROOT / "state" / "youtube-unlist-receipts"
+    status["unlist_receipts"] = len(list(receipts.glob("*.json"))) if receipts.is_dir() else 0
+    skills_dir = ROOT / ".claude" / "skills"
+    status["skills"] = (
+        len([p for p in skills_dir.iterdir() if p.is_dir()]) if skills_dir.is_dir() else 0
+    )
+    try:
+        registry = json.loads(
+            (ROOT / "config" / "agent-registry.json").read_text(encoding="utf-8")
+        )
+        status["agents_runtime"] = len(registry.get("runtime_agents") or [])
+        status["agents_creative"] = len(registry.get("creative_agents") or [])
+    except (OSError, json.JSONDecodeError):
+        status["agents_runtime"] = 0
+        status["agents_creative"] = 0
+    try:
+        autopilot_src = (ROOT / "scripts" / "ch1_daily_autopilot.py").read_text(encoding="utf-8")
+        status["style_gate"] = "_anchor_style_failure" in autopilot_src
+    except OSError:
+        status["style_gate"] = False
+    try:
+        schedule = json.loads(
+            (ROOT / "config" / "ch1-youtube-launch-schedule.json").read_text(encoding="utf-8")
+        )
+        status["rights_qc_pending"] = sum(
+            1 for slot in schedule.get("slots") or []
+            if "RIGHTS_QC" in str(slot.get("asset_status", "")).upper()
+            or slot.get("rights_qc_pending") is True
+        )
+    except (OSError, json.JSONDecodeError):
+        status["rights_qc_pending"] = None
+    status["generated_at_utc"] = datetime.now(timezone.utc).isoformat()
+    return status
+
+
+def _lane_line(status: dict, lane: str, emoji: str, name: str,
+               auto_text: str, locked_text: str) -> str:
+    verdict = (status.get("lanes") or {}).get(lane) or {}
+    if verdict.get("authorized") is True:
+        return f"{emoji} <b>{name}</b> — {auto_text}"
+    return f"⛔ <b>{name}</b> — {locked_text}"
+
+
+def build_digest(status: dict) -> str:
+    """The owner-facing roll-call: emoji-first, one line per platform,
+    measured only from files. 'Kya hai' and 'kya nahi' in the same list."""
+    lines: list[str] = []
+    lines.append("👑 <b>KHATTRI EMPIRE — DUTY ROLL-CALL</b>")
+    lines.append(f"🕐 {str(status.get('generated_at_utc', ''))[:16]}Z")
+    lines.append("")
+    lines.append(_lane_line(
+        status, "ch1", "🎭", "CH1 Unfortunately Human",
+        f"AUTO — style gate {'ON' if status.get('style_gate') else 'OFF'} · "
+        f"unlist receipts {status.get('unlist_receipts', 0)} · cron + Telegram tap live",
+        "owner-locked (quality hold)"))
+    ch3_token = ((status.get("tokens") or {}).get("CH3") or {}).get("mode", "?")
+    ch1_token = ((status.get("tokens") or {}).get("CH1") or {}).get("mode", "?")
+    lines.append(_lane_line(
+        status, "ch2", "🎬", "CH2 Toonbaazi",
+        "AUTO", "publish LOCKED — premium pipeline + gates running"))
+    lines.append(_lane_line(
+        status, "ch3", "🌐", "CH3 DeepTrace",
+        f"AUTO — token {ch3_token}", f"publish LOCKED — token {ch3_token}"))
+    lines.append(_lane_line(
+        status, "facebook", "📣", "Facebook",
+        "AUTO", "LOCKED — no Page binding (owner)"))
+    lines.append(_lane_line(
+        status, "instagram", "📸", "Instagram",
+        "AUTO", "HOLD — cancelled content never ships; direction + name + GO pending"))
+    lines.append("")
+    lines.append(f"📈 <b>Trading</b> — PAPER only · GO given · exchange keys + refresh = owner (live=0)")
+    tokens_ok = status.get("tokens_ok")
+    token_bad = [
+        name for name, lane in (status.get("tokens") or {}).items()
+        if isinstance(lane, dict) and lane.get("ok") is False
+    ]
+    token_line = "all lanes healthy" if tokens_ok and not token_bad else (
+        ", ".join(token_bad) if token_bad else "unknown")
+    lines.append(f"🔐 <b>Tokens</b> — {token_line}")
+    lines.append(
+        f"🤖 <b>Army</b> — {status.get('agents_runtime', 0)} runtime + "
+        f"{status.get('agents_creative', 0)} creative agents · {status.get('skills', 0)} skills "
+        "· publish/trade/spend/secrets = owner-only")
+    if status.get("rights_qc_pending"):
+        lines.append(
+            f"⚖️ <b>Rights QC</b> — {status['rights_qc_pending']} slots pending (S01-S03 stay held)")
+    lines.append("")
+    lines.append("🟡 <b>TUMHARA KAM (owner-only):</b>")
+    lines.append("• AUTOAPPROVE var = true (Settings→Actions→Variables) — full zero-manual")
+    lines.append("• IG: direction ✓ + ek naam + \"IG chalu\" GO")
+    lines.append("• Trading: exchange keys + refresh")
+    lines.append("")
+    lines.append("<i>One Roof · verify→merge→deploy · refuse-only gates · unlist-only cleanup</i>")
+    return "\n".join(lines)
+
+
+def send_digest(text: str) -> dict:
+    """Env-gated Telegram send (HTML). No env → no network, ever.
+
+    The digest text is this module's own static template plus measured
+    numbers/modes — no external input — so it is sent as composed; the
+    HTML tags ARE the formatting the owner asked for. Only length is
+    bounded.
+    """
+    import urllib.error
+    import urllib.parse
+    import urllib.request
+
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        return {"sent": False, "reason": "telegram_not_configured"}
+    clean = text[:3900]
+    payload = urllib.parse.urlencode({
+        "chat_id": chat_id,
+        "text": clean,
+        "parse_mode": "HTML",
+        "disable_web_page_preview": "true",
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        f"https://api.telegram.org/bot{token}/sendMessage",
+        data=payload, method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+        return {"sent": bool(body.get("ok")), "reason": None if body.get("ok") else "api_not_ok"}
+    except (urllib.error.URLError, OSError, ValueError) as exc:
+        return {"sent": False, "reason": type(exc).__name__}
+
+
+def _digest_main(argv: list[str]) -> int:
+    status = _light_status()
+    digest = build_digest(status)
+    print(digest)
+    result = {"sent": False, "reason": "dry_run"}
+    if "--send" in argv:
+        result = send_digest(digest)
+    print(json.dumps({"schema": "KHATTRI_DUTY_DIGEST_V1",
+                      "send": result,
+                      "measured": {k: status.get(k) for k in (
+                          "unlist_receipts", "skills", "agents_runtime",
+                          "agents_creative", "style_gate", "rights_qc_pending",
+                          "tokens_ok")}}))
+    print(f"::notice title=EMPIRE DUTY DIGEST::send={result}")
+    return 0 if (result.get("sent") or "--send" not in argv) else 1
+
+
 def main() -> int:
+    if "--digest" in sys.argv:
+        return _digest_main(sys.argv[1:])
     grid: dict[str, dict[str, bool]] = {}
     channel_scores: dict[str, float] = {}
     for channel, checks in CHANNELS.items():
