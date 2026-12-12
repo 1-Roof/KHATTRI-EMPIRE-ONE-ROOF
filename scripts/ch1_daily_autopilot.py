@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -1513,6 +1514,78 @@ def _slideshow_evidence(video_path: Path, assembly: object) -> dict[str, Any]:
     return evidence
 
 
+_ANCHOR_BANNED_CTA = (
+    "follow for more",
+    "subscribe — new breakdowns",
+    "subscribe - new breakdowns",
+    "link in bio",
+    "smash that",
+    "like and subscribe",
+    "tap the bell",
+)
+_LISTICLE_OPENER_RE = re.compile(
+    r"(?is)\b(here\s+are|here'?s\s+(the|a|what)|top\s+\d+|\d+\s+"
+    r"(signs|ways|things|reasons|habits|traits|mistakes)\b)"
+)
+
+
+def _anchor_style_failure(entry: dict[str, Any]) -> str | None:
+    """Refuse metadata/narration that carries the banned lines' signatures.
+
+    The owner's benchmark short (5VBw0eW-dvA) is a narrative arc that lands
+    an insight; the videos the owner banned were bare listicles closing on
+    "Follow for more of this" and promo links. This reads only what the
+    manifest already carries (title, description, tags, narration_text).
+    It can only ever return a refusal reason or None -- it never approves
+    anything, and every existing gate still runs regardless of what it
+    returns. Refusing here keeps a video pending/visible, never deleted.
+    """
+    title = str(entry.get("title") or "").strip()
+    description = str(entry.get("description") or "").strip()
+    tags_raw = entry.get("tags") or []
+    tags = (
+        " ".join(str(t) for t in tags_raw)
+        if isinstance(tags_raw, list)
+        else str(tags_raw)
+    )
+    narration = str(entry.get("narration_text") or "").strip()
+    if not title:
+        return "missing_title"
+    if not re.search(r"\b(you|your)\b", title, flags=re.IGNORECASE):
+        return "title_missing_you_hook"
+    if re.search(r"https?://|www\.", description, flags=re.IGNORECASE):
+        return "description_external_url"
+    lowered = f"{description} {narration}".lower()
+    for phrase in _ANCHOR_BANNED_CTA:
+        if phrase in lowered:
+            return f"banned_cta:{phrase}"
+    if len(description) < 120:
+        return "description_too_thin"
+    if not re.search(r"[.!?][\"')\]]?\s+[A-Z]", description):
+        return "description_single_beat"
+    if not re.search(r"#shorts\b", f"{description} {tags}", flags=re.IGNORECASE):
+        return "missing_shorts_tag"
+    if not narration:
+        return "missing_narration"
+    # ~380 characters is roughly a 30-second read: the floor the schedule's
+    # vision rules already set for a Short. A thinner narration is the
+    # listicle's natural length, so it is refused as style, not as length.
+    if len(narration) < 380:
+        return "narration_below_arc_floor"
+    if not re.search(r"\b(you|your)\b", narration[:160], flags=re.IGNORECASE):
+        return "narration_missing_opening_hook"
+    if _LISTICLE_OPENER_RE.search(narration[:200]):
+        return "narration_listicle_opener"
+    # The benchmark closer is a landed insight ("...That's your real
+    # answer."), never a question and never a CTA. A question-close is bait;
+    # a missing period means the narration just stops.
+    if not narration.endswith((".", "!", "…")) or narration.endswith("?"):
+        return "narration_missing_insight_closer"
+    if narration[-90:].count(".") + narration[-90:].count("!") < 1:
+        return "narration_missing_insight_closer"
+    return None
+
+
 def publish_approved() -> dict[str, Any]:
     """Publishes every pending video the owner has already approved on
     Telegram. Videos still awaiting a tap are left untouched -- there is
@@ -1531,6 +1604,10 @@ def publish_approved() -> dict[str, Any]:
     already_published: list[str] = []
     failed: list[dict[str, Any]] = []
     refused_variety: list[dict[str, Any]] = []
+    # Anchor-style refusals (narration/title/description carry the banned
+    # lines' signatures). Same honesty rules as refused_variety: visible,
+    # never deleted, never counted as this run failing.
+    refused_style: list[dict[str, Any]] = []
     # Permanently unpublishable artifacts (voice receipt can never be bound
     # to them). Refused, not retried, and not counted as this run failing.
     unwritable_voice: list[dict[str, Any]] = []
@@ -1636,6 +1713,16 @@ def publish_approved() -> dict[str, Any]:
                 {"video_sha256": video_sha256, "reason": f"voice_lock:{exc.code}"}
             )
             continue
+        # Anchor-style refusal, after every technical gate and immediately
+        # before the upload budget: a video that reads like the banned
+        # listicles (no You-hook, promo links, "Follow for more", thin or
+        # listicle narration, no insight closer) never reaches the channel,
+        # no matter how clean its file evidence is. Refuse-only, like the
+        # guards above.
+        style_failure = _anchor_style_failure(entry)
+        if style_failure:
+            refused_style.append({"video_sha256": video_sha256, "reason": style_failure})
+            continue
         # YouTube's default daily API quota caps uploads at ~6/day; stop
         # attempting new ones once today's safe budget is used instead of
         # letting a quotaExceeded error crash this step. The video stays
@@ -1708,7 +1795,8 @@ def publish_approved() -> dict[str, Any]:
     #                                             failure, not a quiet no-op
     #   * had a manifest but nothing approved  -> ok, and says so plainly
     nothing_to_do = not (published or still_pending or quota_deferred
-                         or already_published or refused_variety or failed
+                         or already_published or refused_variety
+                         or refused_style or failed
                          or unwritable_voice)
     probe: dict[str, Any] = {}
     if nothing_to_do:
@@ -1738,6 +1826,7 @@ def publish_approved() -> dict[str, Any]:
         "quota_deferred": quota_deferred,
         "already_published": already_published,
         "refused_variety": refused_variety,
+        "refused_style": refused_style,
         "unwritable_voice": unwritable_voice,
         "failed": failed,
     }
@@ -1814,6 +1903,7 @@ def _emit_verdict_annotation(result: dict[str, Any]) -> None:
         "quota_deferred=%d" % len(result.get("quota_deferred") or []),
         "already_published=%d" % len(result.get("already_published") or []),
         "refused_variety=%d" % len(result.get("refused_variety") or []),
+        "refused_style=%d" % len(result.get("refused_style") or []),
         "unwritable_voice=%d" % len(result.get("unwritable_voice") or []),
         "failed=%d" % len(result.get("failed") or []),
     ]

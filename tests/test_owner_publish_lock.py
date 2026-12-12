@@ -40,24 +40,37 @@ def _document(state="LOCKED", lanes=None):
 
 
 class ShippedLockTests(unittest.TestCase):
-    """The file that actually ships must be locked, for every lane."""
+    """The shipped file opens exactly the owner-reopened lane, nothing else."""
 
-    def test_the_committed_lock_is_locked_for_every_known_lane(self):
+    def test_the_committed_lock_opens_only_the_owner_reopened_lane(self):
         document = json.loads((ROOT / LOCK_REL).read_text(encoding="utf-8"))
         self.assertEqual(document["schema"], lock.SCHEMA)
-        self.assertEqual(document["state"], "LOCKED")
+        self.assertEqual(document["state"], "OPEN")
         self.assertEqual(set(document["lanes"]), set(lock.KNOWN_LANES))
         for lane in sorted(lock.KNOWN_LANES):
             with self.subTest(lane=lane):
                 verdict = lock.evaluate(lane)
-                self.assertIs(verdict["authorized"], False)
-                self.assertEqual(verdict["state"], "LOCKED_BY_OWNER")
+                if lane == "ch1":
+                    # Owner direction (in-conversation, 2026-12-12): one lane
+                    # reopened, quality-gated, recorded in reopened_by.
+                    self.assertIs(verdict["authorized"], True)
+                    self.assertEqual(verdict["state"], "OWNER_AUTHORIZED")
+                else:
+                    self.assertIs(verdict["authorized"], False)
+                    self.assertEqual(verdict["state"], "LANE_NOT_AUTHORIZED")
 
-    def test_the_lock_never_claims_to_grant_anything(self):
+    def test_the_lock_claims_exactly_one_named_lane_and_no_more(self):
         document = json.loads((ROOT / LOCK_REL).read_text(encoding="utf-8"))
         text = json.dumps(document).lower()
         self.assertIn("never grants publishing", document["truth"].lower())
-        self.assertNotIn('"authorized": true', text)
+        # Exactly one lane may be authorized in the shipped file -- the
+        # owner-reopened ch1 -- and only inside the named lanes map: no
+        # wildcard, no "all", nothing wider than the owner's one-lane change.
+        authorized = [
+            lane for lane, entry in document["lanes"].items()
+            if isinstance(entry, dict) and entry.get("authorized") is True
+        ]
+        self.assertEqual(authorized, ["ch1"])
 
 
 class LockSemanticsTests(unittest.TestCase):
@@ -178,15 +191,25 @@ class EveryPublisherConsultsTheLockTests(unittest.TestCase):
 
 
 class LiveRefusalTests(unittest.TestCase):
-    """The real publisher modules must refuse with the shipped lock."""
+    """The shipped lock reopens CH1 only; every other lane still refuses."""
 
-    def test_ch1_publisher_refuses_before_it_can_read_a_file(self):
+    def test_ch1_is_owner_reopened_and_still_fails_closed(self):
+        from scripts import owner_publish_lock
         from scripts import ch1_youtube_publish as pub
 
+        # Owner direction (in-conversation, 2026-12-12): CH1 reopened for
+        # quality-gated publishing, one lane per change. This pins BOTH
+        # halves of that decision: ch1 open, and the other four still shut.
+        verdict = owner_publish_lock.evaluate("ch1")
+        self.assertTrue(verdict["authorized"], verdict)
+        # With the lock no longer the refuser, CH1 must still fail closed on
+        # the very next check -- the file cannot exist -- and never reach an
+        # upload session.
         with self.assertRaises(pub.PublishRefused) as caught:
             pub.publish(Path("/does/not/exist.mp4"), title="t", description="d", tags=[])
-        self.assertIn("owner publish lock refuses CH1", str(caught.exception))
-        self.assertIn("LOCKED", str(caught.exception))
+        self.assertNotIn("owner publish lock refuses CH1", str(caught.exception))
+        for lane in ("ch2", "ch3", "facebook", "instagram"):
+            self.assertFalse(owner_publish_lock.evaluate(lane)["authorized"], lane)
 
     def test_ch3_publisher_refuses_with_the_shipped_lock(self):
         from scripts import ch3_youtube_publish as pub
