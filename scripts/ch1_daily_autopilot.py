@@ -629,6 +629,7 @@ def produce(
 
     topic = _load_topic(scripts_result["topic_id"])
     metadata = metadata_builder.build_metadata_bundle(scripts_result, topic)
+    _enforce_title_you_hooks(metadata, topic or {})
     METADATA_PATH.parent.mkdir(parents=True, exist_ok=True)
     METADATA_PATH.write_text(json.dumps(metadata, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
@@ -1606,6 +1607,46 @@ def _anchor_style_failure(entry: dict[str, Any]) -> str | None:
     if narration[-90:].count(".") + narration[-90:].count("!") < 1:
         return "narration_missing_insight_closer"
     return None
+
+
+def _enforce_title_you_hooks(metadata: dict[str, Any], topic: dict[str, Any]) -> None:
+    """Repair hookless titles at composition time, in place.
+
+    The publish gate refuses any title without you/your, but two composition
+    paths can legally produce one: the shorts angle path tails the mechanism
+    point ("Note asks, refusals, repairs..."), and an SEO rewrite can drop
+    the address. Rendering first and refusing at upload burns a whole cycle
+    -- observed as three fresh renders held with title_missing_you_hook.
+    The topic bank's hook line already carries the you-address (it passed
+    the strong-first-line check on the way in), so rebuild the tail from it.
+    The gate stays refuse-only; this is producer-side quality, and a hook
+    with no you/your at all is left untouched so the gate still refuses it
+    honestly instead of inventing an address the topic never made.
+    """
+    hook = str((topic or {}).get("hook") or "")
+    you_clause = None
+    for sentence in re.split(r"(?<=[.!?])\s+", hook.strip()):
+        if re.search(r"\b(you|your)\b", sentence, flags=re.IGNORECASE):
+            you_clause = sentence.strip().rstrip(" .!?")
+            break
+    if not you_clause:
+        return
+    topic_title = str((topic or {}).get("title") or "")
+    entries: list[dict[str, Any]] = []
+    if isinstance(metadata.get("long"), dict):
+        entries.append(metadata["long"])
+    entries.extend(
+        s for s in (metadata.get("shorts") or []) if isinstance(s, dict)
+    )
+    for entry in entries:
+        title = str(entry.get("title") or "")
+        if not title or re.search(r"\b(you|your)\b", title, flags=re.IGNORECASE):
+            continue
+        suffix = " #shorts" if "#shorts" in title else ""
+        rebuilt = f"{topic_title}: {you_clause}{suffix}" if topic_title else (
+            f"{you_clause}{suffix}"
+        )
+        entry["title"] = rebuilt[: metadata_builder.MAX_TITLE_CHARS]
 
 
 def publish_approved() -> dict[str, Any]:
