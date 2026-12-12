@@ -41,6 +41,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # One Roof duty roll-call -> owner's Telegram. File-measured only (lock
+  # lanes, tokens, receipts, skills, agents), <2s, no render deps, so the
+  # owner's "kya hai / kya nahi" lands even when the produce job is gated
+  # off by vars. Owner's format: emoji-first, one line per platform,
+  # owner-only todos at the bottom.
+  duty_digest:
+    if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+
+      - name: Telegram duty roll-call digest
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/overall_empire_score.py --digest --send
+
   produce:
     if: ${{ github.event_name == 'workflow_dispatch' || vars.CH1_AUTOPILOT_PRODUCE_ENABLED == 'true' }}
     runs-on: ubuntu-latest

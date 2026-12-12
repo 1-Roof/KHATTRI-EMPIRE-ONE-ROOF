@@ -237,3 +237,73 @@ class Ch1QcReceiptCellTests(unittest.TestCase):
 
         with mock.patch.object(scoring, "_run", return_value={}):
             self.assertFalse(scoring.CHANNELS["CH1"]["qc_receipts"]())
+
+
+class DutyOrchestratorTests(unittest.TestCase):
+    """The owner's hierarchy and the Telegram roll-call digest."""
+
+    def test_org_chart_covers_every_lock_lane(self):
+        from scripts import overall_empire_score as scoring
+
+        chart = scoring.ORG_CHART
+        self.assertEqual(
+            chart["hierarchy"][0].startswith("Owner"), True,
+            "Owner must be the first level of the hierarchy",
+        )
+        self.assertIn("One Roof", chart["hierarchy"][1])
+        for lane in ("ch1", "ch2", "ch3", "facebook", "instagram"):
+            self.assertIn(lane, chart["platforms"], lane)
+        for name, platform in chart["platforms"].items():
+            self.assertTrue(platform.get("duty"), name)
+            self.assertTrue(platform.get("specialists"), name)
+        self.assertIn("no agent can publish", chart["army_rule"])
+
+    def test_digest_refuses_and_reports_from_measured_status(self):
+        from scripts import overall_empire_score as scoring
+
+        locked = {
+            "generated_at_utc": "2026-12-12T21:00:00+00:00",
+            "lanes": {
+                "ch1": {"authorized": False},
+                "ch2": {"authorized": False},
+                "ch3": {"authorized": False},
+                "facebook": {"authorized": False},
+                "instagram": {"authorized": False},
+            },
+            "tokens": {"CH1": {"mode": "ACTIVE_REFRESHED", "ok": True},
+                       "CH3": {"mode": "ACTIVE_REFRESHED", "ok": True}},
+            "tokens_ok": True,
+            "unlist_receipts": 36,
+            "skills": 17,
+            "agents_runtime": 12,
+            "agents_creative": 22,
+            "style_gate": True,
+            "rights_qc_pending": 3,
+        }
+        digest = scoring.build_digest(locked)
+        self.assertIn("👑", digest)
+        self.assertIn("DUTY ROLL-CALL", digest)
+        self.assertIn("⛔", digest)
+        self.assertIn("TUMHARA KAM", digest)
+        self.assertIn("3 slots pending", digest)
+        # ch1 reopened → the AUTO line replaces the lock line
+        opened = dict(locked, lanes=dict(locked["lanes"], ch1={"authorized": True}))
+        digest2 = scoring.build_digest(opened)
+        self.assertIn("AUTO", digest2)
+        self.assertNotIn("⛔ <b>CH1", digest2)
+        self.assertIn("unlistreceipts36", digest2.replace(" ", ""))
+        self.assertIn("stylegateON", digest2.replace(" ", ""))
+
+    def test_send_without_env_never_opens_a_socket(self):
+        from scripts import overall_empire_score as scoring
+
+        with mock.patch.dict("os.environ", {}, clear=True):
+            result = scoring.send_digest("hello")
+        self.assertEqual(result, {"sent": False, "reason": "telegram_not_configured"})
+
+    def test_digest_main_is_a_dry_run_by_default(self):
+        from scripts import overall_empire_score as scoring
+
+        with mock.patch.dict("os.environ", {}, clear=True):
+            rc = scoring._digest_main(["--digest"])
+        self.assertEqual(rc, 0)
