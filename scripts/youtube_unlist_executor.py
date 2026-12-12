@@ -17,6 +17,7 @@ import os
 import re
 import stat
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -57,6 +58,13 @@ TARGET_VIDEO_IDS = frozenset({
     "O5CJibTdi6s",
     "jwpUGXAhKrA",
 })
+# YouTube's read-after-write on videos.list can lag the accepted update:
+# run 49009018611 applied the unlist (proven by the later idempotent receipt
+# privacy_before=unlisted) yet refused on an immediate read-back.  Bounded
+# retries turn that false refusal into a proven read-back without ever
+# widening what may be written.
+READBACK_ATTEMPTS = 6
+READBACK_DELAY_SECONDS = 2.0
 VIDEO_ID_RE = re.compile(r"[A-Za-z0-9_-]{11}\Z")
 CHANNEL_ID_RE = re.compile(r"UC[A-Za-z0-9_-]{22}\Z")
 RUN_ID_RE = re.compile(r"[0-9]{1,20}\Z")
@@ -319,8 +327,13 @@ def execute_unlist(video_id: str, api: Any, *, expected_channel_id: str,
             or current.etag != snapshot.etag or current.title != snapshot.title):
         raise UnlistRefused("video_changed_before_update")
     api.update_unlisted(current)
-    result = api.get_video(video_id)
-    if result.channel_id != expected_channel_id or result.privacy_status != "unlisted":
+    for attempt in range(READBACK_ATTEMPTS):
+        if attempt:
+            time.sleep(READBACK_DELAY_SECONDS)
+        result = api.get_video(video_id)
+        if result.channel_id == expected_channel_id and result.privacy_status == "unlisted":
+            break
+    else:
         raise UnlistRefused("unlist_readback_failed")
     return {"ok": True, "status": "unlisted", "video_id": video_id,
             "channel_id": expected_channel_id, "channel_handle": CHANNEL_HANDLE,

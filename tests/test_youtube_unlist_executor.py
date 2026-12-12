@@ -125,6 +125,63 @@ class YouTubeUnlistExecutorTests(unittest.TestCase):
         self.assertEqual(update[2], '"etag-v1"')
         self.assertEqual(update[3]["privacyStatus"], "public")
 
+    def test_stale_read_back_retries_until_unlisted(self):
+        # Run 49009018611: the update landed but the immediate read-back saw
+        # the old public view.  The lane must retry, not refuse.
+        api = FakeYouTube(snapshot())
+        real_get = api.get_video
+        real_update = api.update_unlisted
+        state = {"updated": False, "stale_left": 2}
+
+        def get_video(video_id):
+            result = real_get(video_id)
+            if state["updated"] and state["stale_left"] > 0 and result.privacy_status == "unlisted":
+                state["stale_left"] -= 1
+                return snapshot(video_id)
+            return result
+
+        def update(before):
+            real_update(before)
+            state["updated"] = True
+
+        api.get_video = get_video
+        api.update_unlisted = update
+        with patch.object(unlist.time, "sleep") as sleep:
+            result = unlist.execute_unlist(
+                VIDEO_A, api, expected_channel_id=CHANNEL,
+                confirm_phrase=f"UNLIST-CONFIRM-{VIDEO_A}",
+            )
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["status"], "unlisted")
+        self.assertEqual(result["writes"], 1)
+        self.assertEqual(sleep.call_count, 2)
+
+    def test_persistent_stale_read_back_refuses_after_bounded_retries(self):
+        api = FakeYouTube(snapshot())
+        real_get = api.get_video
+        real_update = api.update_unlisted
+        state = {"updated": False}
+
+        def get_video(video_id):
+            result = real_get(video_id)
+            if state["updated"]:
+                return snapshot(video_id)
+            return result
+
+        def update(before):
+            real_update(before)
+            state["updated"] = True
+
+        api.get_video = get_video
+        api.update_unlisted = update
+        with patch.object(unlist.time, "sleep") as sleep:
+            with self.assertRaisesRegex(unlist.UnlistRefused, "unlist_readback_failed"):
+                unlist.execute_unlist(
+                    VIDEO_A, api, expected_channel_id=CHANNEL,
+                    confirm_phrase=f"UNLIST-CONFIRM-{VIDEO_A}",
+                )
+        self.assertEqual(sleep.call_count, unlist.READBACK_ATTEMPTS - 1)
+
     def test_video_change_between_reads_aborts_without_update(self):
         api = FakeYouTube(snapshot())
         api.change_before_second_read = True
