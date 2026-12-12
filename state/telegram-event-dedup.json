@@ -198,6 +198,12 @@
       "status": "ERROR",
       "ts": 1796828959.163502
     },
+    "7051dd1f57981afc96dbb8bb": {
+      "event": "Pipeline Error",
+      "lane": "INSTAGRAM (@VELOCE_DESK)",
+      "status": "ERROR",
+      "ts": 1797102090.503656
+    },
     "75ba0aa1ee2c5ebf1ba0a3fe": {
       "event": "100% L5 GOD TIER \u2022 Reel",
       "lane": "INSTAGRAM",
