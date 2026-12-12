@@ -1,0 +1,14 @@
+{
+  "channel_handle": "@unfortunatelyhuman_",
+  "channel_id": "UCuy4vdFV3fHUmbhXCKmSHtg",
+  "executed_at_utc": "2026-12-12T19:21:53.045920Z",
+  "ok": true,
+  "privacy_after": "unlisted",
+  "privacy_before": "public",
+  "request_sha256": "c94002f0640b3f649029592085fdaf3529d564219481c7b030ec4159d1383c52",
+  "run_id": "49015610515",
+  "schema": "YOUTUBE_UNLIST_RECEIPT_V1",
+  "status": "unlisted",
+  "video_id": "9l1_gG0DRJU",
+  "writes": 1
+}
