@@ -186,14 +186,6 @@ jobs:
           python scripts/build_active_animatic_review.py > /dev/null 2>&1
           python scripts/build_active_table_read.py > /dev/null 2>&1
           python scripts/build_animatic_retention_packet.py > /dev/null 2>&1
-      - name: Telegram duty roll-call digest
-        if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          set -euo pipefail
-          python scripts/overall_empire_score.py --digest --send
       - name: One-source truth verification
         run: python scripts/toonbaazi_truth.py --verify > /dev/null 2>&1
       - name: Creative lineage and score-scope guard
