@@ -1,7 +1,5 @@
 {
   "used_topic_ids": [
-    "anchoring-bias",
-    "scarcity-principle",
     "cognitive-dissonance",
     "social-proof",
     "door-in-the-face",
@@ -82,6 +80,8 @@
     "negging",
     "confirmation-bias",
     "dunning-kruger",
-    "zeigarnik-effect"
+    "zeigarnik-effect",
+    "anchoring-bias",
+    "scarcity-principle"
   ]
 }
