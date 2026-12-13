@@ -963,6 +963,11 @@ def produce(
                 "title": meta["title"],
                 "description": meta["description"],
                 "tags": meta["tags"],
+                # The anchor-style gate reads exactly this field. Without it
+                # on the entry, every render -- however clean -- was refused
+                # as `missing_narration` the moment it reached the poller
+                # (run49108732773: refused_style_detail=missing_narration).
+                "narration_text": script["narration_text"],
                 "kind": kind,
                 "topic_id": scripts_result["topic_id"],
                 "actual_voice_id": actual_voice_id,
@@ -1587,7 +1592,24 @@ def _anchor_style_failure(entry: dict[str, Any]) -> str | None:
     if not re.search(r"[.!?][\"')\]]?\s+[A-Z]", description):
         return "description_single_beat"
     if not re.search(r"#shorts\b", f"{description} {tags}", flags=re.IGNORECASE):
-        return "missing_shorts_tag"
+        # Long-form descriptions never carry the shorts tag -- requiring it
+        # there refused every long video as missing_shorts_tag (run
+        # 49108732773 fired exactly that on a compliant long). The tag rule
+        # is a shorts rule; entries without a kind keep the old behaviour.
+        if str(entry.get("kind") or "").lower() != "long":
+            return "missing_shorts_tag"
+    if not narration:
+        # Entries written before the field existed still carry their draft
+        # sidecar, which always records the narration that was rendered.
+        # Falling back to it lets an already-rendered video clear this gate
+        # instead of sitting refused forever for a field nobody wrote.
+        draft_ref = str(entry.get("draft_qc_path") or "")
+        if draft_ref:
+            try:
+                draft_doc = json.loads((ROOT / draft_ref).read_text(encoding="utf-8"))
+                narration = str((draft_doc or {}).get("narration_text") or "").strip()
+            except (OSError, ValueError, AttributeError):
+                narration = ""
     if not narration:
         return "missing_narration"
     # ~380 characters is roughly a 30-second read: the floor the schedule's

@@ -154,6 +154,27 @@ class ProduceTests(unittest.TestCase):
         self.assertEqual(len(result["requested"]), 3)
         self.assertEqual(req.call_count, 3)
 
+    def test_pending_entries_carry_the_narration_the_style_gate_reads(self):
+        """Every pending entry must ship narration_text on the entry itself.
+
+        The publish-side style gate reads entry["narration_text"] only. The
+        writer used to omit the field, so every video that finally cleared
+        the render gates was refused as missing_narration at the poller
+        (run49108732773). Pin the field onto the entry at the source.
+        """
+        env = {"TELEGRAM_BOT_TOKEN": "tok", "TELEGRAM_CHAT_ID": "chat"}
+        with _owner_open(), mock.patch.dict("os.environ", env, clear=True), \
+             mock.patch.object(approval_gate, "request_approval", return_value=True):
+            autopilot.produce(FakeVoiceover(), FakeVideoAssembler())
+        manifest_path = self.root / "runtime" / "ch1-autopilot" / "pending-videos.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        pending = manifest.get("pending") or {}
+        self.assertEqual(len(pending), 3, pending.keys())
+        for sha, entry in pending.items():
+            self.assertTrue(str(entry.get("narration_text") or "").strip(),
+                            f"pending entry {sha[:12]} has no narration_text")
+            self.assertIn(entry.get("kind"), ("long", "short"))
+
     def test_failed_telegram_send_is_reported_not_silently_dropped(self):
         """A video whose approval request never reached Telegram is a failure.
 
@@ -860,6 +881,53 @@ class AnchorStyleGateTests(unittest.TestCase):
 
     def test_benchmark_shaped_entry_passes(self):
         self.assertIsNone(autopilot._anchor_style_failure(self._entry()))
+
+    def test_long_entries_do_not_have_to_carry_the_shorts_tag(self):
+        """A long description never contains #shorts -- and must not need to.
+
+        Run49108732773 refused a compliant long video as missing_shorts_tag:
+        the gate is anchor-style (a Shorts benchmark) but ran its tag rule on
+        every kind. Longs keep every other rule; only the tag rule is kind-
+        aware.
+        """
+        base = self._entry()
+        long_description = (
+            base["description"].replace("#shorts", "")
+            .replace("#UnfortunatelyHuman", "")
+            .strip()
+        )
+        failure = autopilot._anchor_style_failure(
+            self._entry(kind="long", description=long_description,
+                        tags=["psychology"])
+        )
+        self.assertIsNone(failure, failure)
+
+    def test_missing_narration_without_a_draft_is_refused(self):
+        entry = self._entry()
+        entry.pop("narration_text")
+        self.assertEqual(autopilot._anchor_style_failure(entry), "missing_narration")
+
+    def test_missing_narration_falls_back_to_the_draft_sidecar(self):
+        """Entries written before the field existed still have their draft.
+
+        The produce loop writes narration_text into the draft QC sidecar on
+        every render; an entry that lacks the field directly must read the
+        sidecar instead of staying refused forever (run49108732773: two
+        approved renders stuck on missing_narration).
+        """
+        base = self._entry()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "draft.json").write_text(
+                json.dumps({"narration_text": base["narration_text"]}),
+                encoding="utf-8",
+            )
+            entry = self._entry()
+            entry.pop("narration_text")
+            entry["draft_qc_path"] = "draft.json"
+            with mock.patch.object(autopilot, "ROOT", root):
+                failure = autopilot._anchor_style_failure(entry)
+        self.assertIsNone(failure, failure)
 
     def test_refuses_follow_for_more_closer(self):
         base = self._entry()
