@@ -929,6 +929,37 @@ class AnchorStyleGateTests(unittest.TestCase):
                 failure = autopilot._anchor_style_failure(entry)
         self.assertIsNone(failure, failure)
 
+    def test_narration_fallback_survives_the_nested_artifact_restore(self):
+        """The poller's artifact restore nests the draft one level deeper.
+
+        upload-artifact archives relative to the workspace root, so a
+        `runtime/ch1-autopilot/` upload downloaded back into
+        `runtime/ch1-autopilot/` lands the draft at
+        `runtime/ch1-autopilot/runtime/ch1-autopilot/<slug>-draft.json`
+        while the entry records the flat path. The raw ROOT/flat read then
+        raised OSError and run49112205316 refused all three videos as
+        missing_narration. The fallback must resolve through the same
+        layout-aware helper the variety gate uses.
+        """
+        base = self._entry()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = root / "runtime" / "ch1-autopilot" / "pending-videos.json"
+            manifest.parent.mkdir(parents=True, exist_ok=True)
+            nested = (manifest.parent / "runtime" / "ch1-autopilot")
+            nested.mkdir(parents=True, exist_ok=True)
+            (nested / "x-draft.json").write_text(
+                json.dumps({"narration_text": base["narration_text"]}),
+                encoding="utf-8",
+            )
+            entry = self._entry()
+            entry.pop("narration_text")
+            entry["draft_qc_path"] = "runtime/ch1-autopilot/x-draft.json"
+            with mock.patch.object(autopilot, "ROOT", root), \
+                 mock.patch.object(autopilot, "MANIFEST_PATH", manifest):
+                failure = autopilot._anchor_style_failure(entry)
+        self.assertIsNone(failure, failure)
+
     def test_refuses_follow_for_more_closer(self):
         base = self._entry()
         failure = autopilot._anchor_style_failure(

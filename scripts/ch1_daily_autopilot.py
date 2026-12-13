@@ -1601,12 +1601,18 @@ def _anchor_style_failure(entry: dict[str, Any]) -> str | None:
     if not narration:
         # Entries written before the field existed still carry their draft
         # sidecar, which always records the narration that was rendered.
-        # Falling back to it lets an already-rendered video clear this gate
-        # instead of sitting refused forever for a field nobody wrote.
+        # The poller restores the producer artifact NESTED (upload-artifact
+        # archives relative to the workspace root), so the flat path the
+        # entry records does not exist there -- resolve through the same
+        # layout-aware helper the variety gate already uses, or every
+        # pre-field entry stays refused as missing_narration forever
+        # (run49112205316: refused_style x3 with the flat read).
         draft_ref = str(entry.get("draft_qc_path") or "")
         if draft_ref:
             try:
-                draft_doc = json.loads((ROOT / draft_ref).read_text(encoding="utf-8"))
+                draft_doc = json.loads(
+                    _resolve_artifact_path(draft_ref).read_text(encoding="utf-8")
+                )
                 narration = str((draft_doc or {}).get("narration_text") or "").strip()
             except (OSError, ValueError, AttributeError):
                 narration = ""
