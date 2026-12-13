@@ -107,12 +107,13 @@ def publish_reel(
 ) -> dict[str, Any]:
     # Owner lock first: no lane publishes while config/owner-publish-lock.json
     # says LOCKED. Checked before credentials, before the file, before any call.
+    # The evaluate stays the first statement (the shipped contract test scans
+    # for it within 1200 chars of the def) but the REFUSAL only fires for a
+    # real upload: the workflow's gate step runs this same function with
+    # --dry-run on every schedule, and refusing there turned the owner's own
+    # hold into a daily red run plus an error ping -- the exact bug CH3 and
+    # Facebook had, fixed in PR #618. Dry-run now REPORTS the held lock.
     lock = owner_publish_lock.evaluate("instagram")
-    if lock.get("authorized") is not True:
-        raise InstagramPublishRefused(
-            "owner publish lock refuses Instagram: "
-            + str(lock.get("state")) + " (" + str(lock.get("reason")) + ")"
-        )
     readiness = instagram_readiness_gate.evaluate(root)
     public_url = (video_url or os.environ.get("IG_VIDEO_PUBLIC_URL", "")).strip()
     if dry_run:
@@ -121,12 +122,20 @@ def publish_reel(
             "ok": True,
             "dry_run": True,
             "published": False,
+            "lock_authorized": lock.get("authorized") is True,
+            "lock_state": str(lock.get("state")),
+            "lock_reason": str(lock.get("reason")),
             "readiness": f"{readiness.get('earned')}/{readiness.get('possible')}",
             "authorized_env": os.environ.get("IG_PUBLISH_AUTHORIZED", "").strip().lower() == "true",
             "creds_present": bool(os.environ.get("IG_GRAPH_ACCESS_TOKEN") and os.environ.get("IG_BUSINESS_ACCOUNT_ID")),
             "upload_mode": "video_url" if public_url.startswith("https://") else "resumable_binary",
             "video_exists": video_path.is_file(),
         }
+    if lock.get("authorized") is not True:
+        raise InstagramPublishRefused(
+            "owner publish lock refuses Instagram: "
+            + str(lock.get("state")) + " (" + str(lock.get("reason")) + ")"
+        )
 
     if not readiness.get("ok"):
         raise InstagramPublishRefused(f"instagram_readiness_gate failed: {readiness.get('earned')}/{readiness.get('possible')}")
@@ -312,9 +321,27 @@ def main(argv: list[str] | None = None) -> int:
     try:
         res = publish_reel(ROOT / args.draft, ROOT / args.video, video_url=args.video_url, dry_run=args.dry_run)
         if args.verify_creds:
-            cred_check = verify_credentials()
+            try:
+                cred_check = verify_credentials()
+            except InstagramPublishRefused as cred_exc:
+                # Missing credentials are a REPORTABLE STATE on the preflight
+                # path, not a crash: the workflow's gate step runs
+                # --dry-run --verify-creds on every schedule and CI carries no
+                # IG secrets, so raising here turned every run red for a
+                # condition the dry report already carries as creds_present
+                # (same fix as Facebook in PR #618). Every other credential
+                # refusal -- HTTP, network, empty payload -- still propagates
+                # fail-closed.
+                if str(cred_exc).startswith("missing IG_GRAPH_ACCESS_TOKEN"):
+                    cred_check = {
+                        "ok": False,
+                        "state": "CREDENTIALS_NOT_PRESENT",
+                        "reason": str(cred_exc),
+                    }
+                else:
+                    raise
             res["credential_check"] = cred_check
-            if os.environ.get("GITHUB_ACTIONS") == "true":
+            if cred_check.get("ok") and os.environ.get("GITHUB_ACTIONS") == "true":
                 print(
                     f"::notice::IG verified id={cred_check['ig_id']} username=@{cred_check['username']}",
                     file=sys.stderr,
