@@ -127,6 +127,67 @@ class AssembleVideoTests(unittest.TestCase):
             self.assertTrue(out_path.is_file() and out_path.stat().st_size > 0)
 
 
+class SplitScenesTests(unittest.TestCase):
+    """Scene count IS the luxury tier's picture rate.
+
+    The fixed targets (5 vertical / 8 landscape) made the2.0-pictures-per-minute
+    floor unreachable for any long over four minutes -- every long died at
+    `same_picture_wall ~1.35/min` on 2026-12-13 (runs 49081798755,
+    49083603926, 49085412071). The target must scale with the script, and the
+    split must actually REACH it (the old uniform ceil() grouping undershot:
+    20 sentences against a target of9 grouped by3 -> only7 scenes).
+    """
+
+    @staticmethod
+    def _long_text(words: int) -> str:
+        # ~14-word sentences, the shape real narration scripts have.
+        sentence = "This sentence explains one small point about how people behave under pressure and why."
+        n = max(1, words // len(sentence.split()))
+        return " ".join([sentence] * n)
+
+    def test_long_scene_count_clears_the_luxury_floor_at_slow_tts(self) -> None:
+        for words in (450, 630, 900, 1200):
+            text = self._long_text(words)
+            scenes = assembler._split_scenes(text, is_vertical=False)
+            # Worst realistic narration rate =110 wpm; the floor is2.0/min.
+            duration_min = len(text.split()) / 110.0
+            rate = len(scenes) / duration_min
+            self.assertGreaterEqual(
+                rate, 2.0,
+                f"{len(text.split())} words -> {len(scenes)} scenes = {rate:.2f}/min "
+                "below the2.0 luxury floor at110 wpm",
+            )
+
+    def test_long_target_scales_well_past_the_old_fixed_eight(self) -> None:
+        text = self._long_text(900)
+        scenes = assembler._split_scenes(text, is_vertical=False)
+        self.assertGreater(len(scenes), 8, "a900-word long stuck at8 scenes is the exact bug")
+
+    def test_split_reaches_the_target_instead_of_ceil_grouping_undershooting(self) -> None:
+        #20 short sentences: target = max(8, ceil(80/45)) =8. The old uniform
+        # grouping (ceil(20/8)=3 -> ceil(20/3)=7) delivered7; exact
+        # distribution must deliver the target itself.
+        text = " ".join(f"S{i} is short." for i in range(20))
+        scenes = assembler._split_scenes(text, is_vertical=False)
+        self.assertEqual(len(scenes), 8)
+        self.assertTrue(all(s.strip() for s in scenes), "empty scene slice")
+
+    def test_short_keeps_its_floor_and_scales_for_longer_shorts(self) -> None:
+        # A short short stays at the old minimum; a longer one scales so the
+        #4.0/min short floor stays reachable.
+        tiny = assembler._split_scenes("One sentence for a tiny short.", is_vertical=True)
+        self.assertEqual(len(tiny), 1)
+        text = self._long_text(180)
+        scenes = assembler._split_scenes(text, is_vertical=True)
+        duration_min = len(text.split()) / 150.0
+        self.assertGreaterEqual(len(scenes) / duration_min, 4.0)
+
+    def test_empty_and_single_sentence_behaviour_is_unchanged(self) -> None:
+        self.assertEqual(assembler._split_scenes("", is_vertical=False), [])
+        self.assertEqual(assembler._split_scenes("Only one sentence here.", is_vertical=False),
+                         ["Only one sentence here."])
+
+
 class ProceduralNoirSceneTests(unittest.TestCase):
     """Offline fallback frames must look like different pictures, not one plate.
 

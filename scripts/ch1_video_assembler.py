@@ -310,11 +310,34 @@ def _split_scenes(narration_text: str, is_vertical: bool) -> list[str]:
     sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", cleaned) if s.strip()]
     if not sentences:
         return [cleaned] if cleaned else []
-    target_scenes = 5 if is_vertical else 8
+    # Scene count IS the picture rate the luxury tier measures. The old fixed
+    # targets (5 vertical /8 landscape) made the tier mathematically
+    # unreachable for any long:8 pictures over a five-minute narration is
+    # 1.6/min against a2.0/min floor, so every long died at
+    # `same_picture_wall ~1.35/min` no matter how good the render was
+    # (runs 49081798755 / 49083603926 / 49085412071,2026-12-13). Scale the
+    # target from the script length instead -- one scene per ~45 words for a
+    # long (~20-27s at any realistic TTS rate) and per ~30 words for a short
+    # -- so a900-word long gets ~20 scenes (2.4-3.8/min) and clears the floor
+    # even at a slow110 wpm. Both floors stay exactly where the owner set
+    # them; only the render's ability to reach them changes.
+    words = len(cleaned.split())
+    if is_vertical:
+        target_scenes = max(5, math.ceil(words / 30))
+    else:
+        target_scenes = max(8, math.ceil(words / 45))
     if len(sentences) <= target_scenes:
         return sentences
-    group_size = max(1, math.ceil(len(sentences) / target_scenes))
-    return [" ".join(sentences[i : i + group_size]) for i in range(0, len(sentences), group_size)]
+    # Distribute sentences into EXACTLY target_scenes groups. The previous
+    # uniform ceil() grouping undershot its own target (20 sentences against
+    # a target of9 grouped by3 -> only7 scenes), which silently pulled the
+    # picture rate back below the floor for shorter longs.
+    n = min(target_scenes, len(sentences))
+    total = len(sentences)
+    return [
+        " ".join(sentences[(i * total) // n : ((i + 1) * total) // n])
+        for i in range(n)
+    ]
 
 
 def _prepare_ch1_scenes(scenes: list[str], size: tuple[int, int], cache_dir: Path) -> tuple[list[Any], list[dict[str, Any]]]:

@@ -337,5 +337,102 @@ class GitPersistStateTests(unittest.TestCase):
                           f"{name} does not persist the CH1 approval ledger")
 
 
+    def test_fetch_failure_never_commits_or_pushes(self) -> None:
+        """No fresh remote tip -> no commit, no push, loud failure.
+
+        The2026-12-13 history rewrite (root commit7191b57) happened because a
+        persist ran its commit against a checkout whose HEAD never got bound
+        to the remote. This pins the invariant that makes that unreachable:
+        when `git fetch` fails, the loop must retry and fail without ever
+        running `git commit` or `git push`.
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repo = root / "repo"
+            repo.mkdir()
+            _git(["init", "-b", "main"], repo)
+            _git(["config", "user.name", "Test"], repo)
+            _git(["config", "user.email", "test@example.com"], repo)
+            (repo / "state").mkdir()
+            state_file = repo / "state" / "x.json"
+            state_file.write_text('{"version": 1}\n', encoding="utf-8")
+            _git(["add", "."], repo)
+            _git(["commit", "-m", "init"], repo)
+            # A remote that cannot be fetched: every attempt must abort early.
+            _git(["remote", "add", "origin", str(root / "missing-upstream.git")], repo)
+            before_head = _git(["rev-parse", "HEAD"], repo)
+            before_count = len(_git(["log", "--oneline"], repo).splitlines())
+            # A local change, so the only reason NOT to commit is the guard.
+            state_file.write_text('{"version": 2}\n', encoding="utf-8")
+
+            result = persist_state(
+                cwd=repo, branch="main", message="persist state",
+                files=["state/x.json"], max_attempts=2, sleep_seconds=0,
+            )
+
+            self.assertFalse(result["ok"])
+            self.assertTrue(str(result["reason"]).startswith("fetch_failed"), result)
+            self.assertEqual(_git(["rev-parse", "HEAD"], repo), before_head)
+            self.assertEqual(len(_git(["log", "--oneline"], repo).splitlines()), before_count)
+            # The working tree still holds the uncommitted change; nothing was
+            # staged or committed behind our back.
+            self.assertIn('{"version": 2}', state_file.read_text(encoding="utf-8"))
+
+    def test_a_root_commit_is_refused_and_rolled_back(self) -> None:
+        """A parentless commit must never be pushed: roll back and fail.
+
+        Second layer of the history-rewrite defense. Even if the fetch+reset
+        chain is somehow bypassed, the post-commit parent probe refuses a root
+        commit, resets back to the pre-commit tip, and reports
+        ``refused_root_commit`` instead of pushing.
+        """
+        from unittest import mock
+
+        from scripts import git_persist_state as persist_module
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bare = root / "remote.git"
+            bare.mkdir()
+            _git(["init", "--bare", "-b", "main"], bare)
+            seed = root / "seed"
+            _git(["clone", str(bare), str(seed)], root)
+            _git(["config", "user.name", "Test"], seed)
+            _git(["config", "user.email", "test@example.com"], seed)
+            (seed / "state").mkdir()
+            (seed / "state" / "x.json").write_text('{"version": 1}\n', encoding="utf-8")
+            _git(["add", "."], seed)
+            _git(["commit", "-m", "init"], seed)
+            _git(["push", "origin", "main"], seed)
+
+            work = root / "work"
+            _git(["clone", str(bare), str(work)], root)
+            _git(["config", "user.name", "Test"], work)
+            _git(["config", "user.email", "test@example.com"], work)
+            (work / "state" / "x.json").write_text('{"version": 2}\n', encoding="utf-8")
+            remote_tip_before = _git(["rev-parse", "main"], bare)
+
+            real_run = persist_module._run
+
+            def _fake_root_parent(cmd, *, cwd, check=True):
+                if cmd[:3] == ["git", "rev-parse", "--verify"] and cmd[-1] == "HEAD^":
+                    return subprocess.CompletedProcess(cmd, 1, "", "")
+                return real_run(cmd, cwd=cwd, check=check)
+
+            with mock.patch.object(persist_module, "_run", side_effect=_fake_root_parent):
+                result = persist_state(
+                    cwd=work, branch="main", message="persist state",
+                    files=["state/x.json"], max_attempts=2, sleep_seconds=0,
+                )
+
+            self.assertFalse(result["ok"])
+            self.assertEqual(result["reason"], "refused_root_commit")
+            # Local HEAD rolled back to the remote tip: no root in the log.
+            self.assertEqual(_git(["rev-parse", "HEAD"], work), remote_tip_before)
+            self.assertEqual(_git(["rev-parse", "main"], bare), remote_tip_before)
+            # Remote received no new commits at all.
+            self.assertEqual(len(_git(["log", "--oneline"], bare).splitlines()), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
