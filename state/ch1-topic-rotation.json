@@ -1,6 +1,5 @@
 {
   "used_topic_ids": [
-    "triangulation",
     "intermittent-reinforcement",
     "negging",
     "confirmation-bias",
@@ -82,6 +81,7 @@
     "credible-threat",
     "forgone-conclusion",
     "foot-in-the-door",
-    "sunk-cost-fallacy"
+    "sunk-cost-fallacy",
+    "triangulation"
   ]
 }
