@@ -81,6 +81,7 @@
     "tone-policing",
     "reward-drift",
     "asymmetric-transparency",
-    "credible-threat"
+    "credible-threat",
+    "forgone-conclusion"
   ]
 }
