@@ -50,6 +50,7 @@ on:
           - k1ku4h14FOY
           - rNgR4a5RaR8
           - 9l1_gG0DRJU
+          - sfgfzPJPLJ0
       confirm_phrase:
         description: Type exactly UNLIST-CONFIRM-<videoId> to approve this one change
         required: true

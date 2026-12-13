@@ -726,20 +726,25 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
         self.assertNotEqual(seen_seeds[0], seen_seeds[1], "retry repeated the failed seed")
         sleep.assert_called_once()
 
-    def test_second_round_searches_the_backdrop_not_the_topic_prose(self):
-        """The topic clause varies but is prose; the backdrop is a photo subject.
+    def test_editorial_search_uses_the_backdrop_photo_subject_never_topic_prose(self):
+        """With Pollinations paywalled the editorial leg is the only visual source.
 
-        Commons has no file described as "The door opens slowly and the
-        visitor", so the editorial leg returned empty for exactly the scenes
-        that needed it while the workflow probe -- which searches backdrop
-        phrasing -- fetched and validated a real photograph on the same run.
-        Round two must switch queries, not repeat the one that failed.
+        Commons full-text search matches ANY file whose description mentions
+        the searched words, so the varying topic clause ("The door opens
+        slowly and the visitor") stopped coming back empty and started
+        returning loosely-related JPEGs: sfgfzPJPLJ0 shipped8/8 of them on
+        2026-12-13, premium scored the run100/100, and the owner called the
+        video garbage. Both rounds must search the backdrop -- a real photo
+        subject the workflow probe fetches on the same run -- while the
+        scene-seeded variant rotates candidates so scenes do not collide
+        (the anti-slideshow protection that made the topic clause attractive
+        in the first place).
         """
-        seen_queries = []
+        seen = []
 
         def _wiki(query, timeout=15.0, variant=0):
-            seen_queries.append(query)
-            return None if len(seen_queries) == 1 else b"x" * 20_000
+            seen.append((query, variant))
+            return None if len(seen) == 1 else b"x" * 20_000
 
         prompt = (
             "lone silhouette under a streetlight in a rainy alley, noir, "
@@ -752,13 +757,15 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
              mock.patch.object(self.studio.time, "sleep"):
             result = self.studio.fetch_cinematic_visual(prompt, self._spec(), seed=4242)
         self.assertTrue(result["ok"], result)
-        self.assertEqual(len(seen_queries), 2)
-        self.assertNotEqual(seen_queries[0], seen_queries[1])
-        # Round one keeps the varying topic clause (the slideshow guard).
-        self.assertIn("door", seen_queries[0])
-        # Round two falls back to the backdrop photo subject.
-        self.assertIn("silhouette", seen_queries[1])
-        self.assertNotIn("visitor", seen_queries[1])
+        self.assertEqual(len(seen), 2)
+        for query, _variant in seen:
+            # The backdrop photo subject, never the topic prose.
+            self.assertIn("silhouette", query)
+            self.assertNotIn("visitor", query)
+            self.assertNotIn("door", query)
+        # Round two re-asks with a fresh variant instead of repeating the
+        # candidate the first round already refused.
+        self.assertNotEqual(seen[0][1], seen[1][1], "round two repeated the failed variant")
 
     def test_pollinations_timeout_has_room_for_a_queued_generation(self) -> None:
         import inspect
