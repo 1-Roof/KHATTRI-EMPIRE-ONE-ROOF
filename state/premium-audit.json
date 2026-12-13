@@ -6,15 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-08T18:01:15.137843+00:00",
-   "subject": "guilt-tripping-short-1",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-08T18:06:03.657170+00:00",
    "subject": "silent-treatment-long-0",
    "failed_criteria": []
@@ -2259,7 +2250,16 @@
     "images_per_shot": 1.0,
     "reuse_suspected": false
    }
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-13T16:38:33.742642+00:00",
+   "subject": "draft",
+   "failed_criteria": []
   }
  ],
- "updated_at_utc": "2026-12-13T16:19:57.883130+00:00"
+ "updated_at_utc": "2026-12-13T16:38:33.742879+00:00"
 }
