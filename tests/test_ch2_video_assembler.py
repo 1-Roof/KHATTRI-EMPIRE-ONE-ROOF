@@ -649,6 +649,12 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
         import tempfile
         self.studio = studio
         self.tmp = Path(tempfile.mkdtemp(prefix="editorial-fallback-"))
+        # Openverse sits in the cascade between Pollinations and Wikimedia.
+        # Default it to a miss so no test ever reaches the network for it;
+        # tests that exercise the Openverse leg re-patch it inside their own
+        # with-block (the inner patch wins).
+        self.enterContext(mock.patch.object(self.studio, "_fetch_openverse_image",
+                                            return_value=None))
 
     def _spec(self):
         return self.tmp / "scene.png"
@@ -668,6 +674,59 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
         # The query must be a subject phrase, not the styling vocabulary.
         self.assertIn("silhouette", calls[0])
         self.assertNotIn("noir", calls[0])
+
+    def test_openverse_serves_a_real_photo_when_pollinations_is_out(self):
+        """The CH1 real-photo leg: Openverse CC0, subject phrase, no wiki.
+
+        The owner banned Wikimedia for CH1 (2026-12-13) and Pollinations is
+        paywalled, so the scene must come from the Openverse leg -- before
+        any Wikimedia request is even made.
+        """
+        with mock.patch.object(self.studio, "_fetch_pollinations_image", return_value=None), \
+             mock.patch.object(self.studio, "_fetch_openverse_image",
+                               return_value=b"x" * 20_000) as ov, \
+             mock.patch.object(self.studio, "_fetch_wikimedia_image") as wiki, \
+             mock.patch.object(self.studio, "_validate_and_fit_image", return_value=True):
+            result = self.studio.fetch_cinematic_visual(
+                "lone silhouette under a streetlight in a rainy alley, noir", self._spec()
+            )
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(result["source"], "openverse_cc0")
+        wiki.assert_not_called()
+        ov.assert_called_once()
+        # The query must be the subject phrase, never the styling vocabulary.
+        self.assertIn("silhouette", ov.call_args.args[0])
+        self.assertNotIn("noir", ov.call_args.args[0])
+
+    def test_ch1_scene_prep_never_requests_wikimedia(self):
+        """The CH1 assembler wires the ban into the batch call itself."""
+        from scripts import ch1_video_assembler as assembler_mod
+        captured = {}
+
+        def _fake_batch(specs, **kwargs):
+            captured.update(kwargs)
+            return [{"ok": False} for _ in specs]
+
+        with mock.patch.object(assembler_mod.studio, "fetch_cinematic_visuals_batch",
+                               side_effect=_fake_batch):
+            assembler_mod._prepare_ch1_scenes(
+                ["A dark room.", "A quiet street."], (1280, 720), self.tmp,
+            )
+        self.assertIs(captured.get("allow_wikimedia"), False)
+
+    def test_ch1_style_calls_can_forbid_the_wikimedia_leg(self):
+        """allow_wikimedia=False must not touch Commons even as a last resort."""
+        with mock.patch.object(self.studio, "_fetch_pollinations_image", return_value=None), \
+             mock.patch.object(self.studio, "_fetch_openverse_image", return_value=None), \
+             mock.patch.object(self.studio, "_fetch_wikimedia_image") as wiki, \
+             mock.patch.object(self.studio, "_validate_and_fit_image", return_value=True), \
+             mock.patch.object(self.studio.time, "sleep"):
+            result = self.studio.fetch_cinematic_visual(
+                "dark alley", self._spec(), allow_wikimedia=False,
+            )
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["reason"], "remote_visual_unavailable")
+        wiki.assert_not_called()
 
     def test_nasa_is_not_asked_without_an_editorial_query(self):
         """NASA's corpus is space science; a noir prompt would return nonsense."""
@@ -1065,6 +1124,9 @@ class CachedImageValidationTests(unittest.TestCase):
         import tempfile
         self.studio = studio
         self.tmp = Path(tempfile.mkdtemp(prefix="cache-valid-"))
+        # Never let a cascade test reach the network for the Openverse leg.
+        self.enterContext(mock.patch.object(self.studio, "_fetch_openverse_image",
+                                            return_value=None))
 
     def _write(self, name, *, size, colour=None, noise=False):
         from PIL import Image
