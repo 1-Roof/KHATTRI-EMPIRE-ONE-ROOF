@@ -731,6 +731,7 @@ class SpeechContentInspectionTests(unittest.TestCase):
         fake_module = types.ModuleType("faster_whisper")
         fake_module.WhisperModel = _Model
         with mock.patch.dict(sys.modules, {"faster_whisper": fake_module}), \
+             mock.patch.object(render_qc, "_ensure_asr_capability"), \
              mock.patch.object(render_qc, "_extract_speech_wav", return_value=extract_ok):
             return render_qc.inspect_speech_content(
                 self.video,
@@ -755,9 +756,11 @@ class SpeechContentInspectionTests(unittest.TestCase):
         self.assertIn("speech_missing_or_too_short", report["reason"])
 
     def test_missing_asr_capability_holds_the_output(self):
+        """No ASR stack (and no way to provision one) = hold, honestly."""
         import sys
 
         with mock.patch.dict(sys.modules, {"faster_whisper": None}), \
+             mock.patch.object(render_qc, "_ensure_asr_capability"), \
              mock.patch.object(render_qc, "_extract_speech_wav", return_value=True):
             report = render_qc.inspect_speech_content(
                 self.video, self.EXPECTED, ffmpeg="/fake/ffmpeg",

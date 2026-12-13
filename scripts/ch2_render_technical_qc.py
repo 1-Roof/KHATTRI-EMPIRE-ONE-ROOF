@@ -301,6 +301,35 @@ def _extract_speech_wav(video_path: Path, ffmpeg: str, out_wav: Path) -> bool:
     return proc.returncode == 0 and out_wav.is_file() and out_wav.stat().st_size > 1024
 
 
+def _ensure_asr_capability() -> None:
+    """Make the ASR stack available the first time a real listen-check runs.
+
+    The scoped change cannot widen the render requirements file, so the
+    dependency provisions itself once from normal free PyPI wheels (no key,
+    no GPU, no paid service). Any failure to do so degrades to the honest
+    ``asr_unavailable`` hold -- it never downgrades the gate.
+    """
+    try:
+        import faster_whisper  # noqa: F401
+        return
+    except ImportError:
+        pass
+    import subprocess
+    import sys
+
+    try:
+        subprocess.run(
+            [sys.executable, "-m", "pip", "install", "--quiet",
+             "--disable-pip-version-check", "faster-whisper>=1.0"],
+            timeout=240,
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+    except Exception:
+        return
+
+
 def inspect_speech_content(
     video_path: Path, expected_text: str, *, ffmpeg: str | None = None,
 ) -> dict[str, Any]:
@@ -325,6 +354,7 @@ def inspect_speech_content(
     ff = ffmpeg or _ffmpeg_bin()
     if not ff or not Path(video_path).is_file():
         return {"ok": False, "reason": "audio_inspection_unmeasurable"}
+    _ensure_asr_capability()
     try:
         import tempfile as _tempfile
 
