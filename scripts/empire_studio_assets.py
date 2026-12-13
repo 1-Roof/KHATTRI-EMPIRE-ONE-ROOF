@@ -23,6 +23,7 @@ import os
 import re
 import subprocess
 import tempfile
+import time
 import urllib.parse
 import urllib.request
 import wave
@@ -685,37 +686,53 @@ def fetch_cinematic_visual(
 
     seed_int = seed if seed > 0 else int(hashlib.sha256(prompt.encode("utf-8")).hexdigest()[:8], 16)
 
-    # 1. Pollinations Flux AI scene matching the exact shot prompt
-    raw = _fetch_pollinations_image(prompt, width=width, height=height, seed=seed_int)
-    if raw and _validate_and_fit_image(raw, out_path, width, height):
-        return {"ok": True, "path": str(out_path), "source": "pollinations_flux"}
-
-    # 2. Editorial photograph fallbacks.
-    #
-    # These used to run ONLY when the caller passed an explicit editorial_query,
-    # and the CH1 renderer never does -- its specs carry a prompt and a seed,
-    # nothing else. So when Pollinations was unreachable every single scene fell
-    # through to the caller's procedural fallback. That fallback drew one dark
-    # gradient with a jittered spotlight: five scenes hashed as five distinct
-    # images while differing by at most 10.17 on an 8x8 luma comparison, i.e.
-    # the viewer saw one picture and the evidence said five.
-    #
-    # A real photograph is always better than a synthetic plate, so when no
-    # editorial_query was supplied these now derive a search phrase from the
-    # prompt itself. NASA stays gated behind editorial_query because its corpus
-    # is space and earth science and would return nonsense for a noir prompt;
-    # Wikimedia searches anything, so it gets a chance on every scene.
+    # Two bounded rounds before accepting remote failure. Providers answer the
+    # health probe and still refuse the real burst (the batch fetches run
+    # four-wide, which is exactly what rate limiters punish), and a transient
+    # miss used to go straight to the caller's procedural fallback -- which the
+    # variety gate then refuses as `synthetic_scenes_present`, so a two-second
+    # hiccup cost the whole publish (observed 2026-12-13:6/8 scenes on the
+    # long fell back and all three videos were held). Round two re-asks with a
+    # different seed/variant so a rejected or rate-limited answer is not
+    # simply requested again the same way.
     query = (editorial_query or "").strip()
-    if query:
-        raw_nasa = _fetch_nasa_image(query)
-        if raw_nasa and _validate_and_fit_image(raw_nasa, out_path, width, height):
-            return {"ok": True, "path": str(out_path), "source": "nasa_images"}
+    wiki_variant = (seed_int if seed <= 0 else seed)
+    for round_idx in range(2):
+        if round_idx:
+            time.sleep(1.5 * round_idx)
 
-    derived = query or _search_phrase_from_prompt(prompt, variant=seed)
-    if derived:
-        raw_wiki = _fetch_wikimedia_image(derived, variant=seed_int if seed <= 0 else seed)
-        if raw_wiki and _validate_and_fit_image(raw_wiki, out_path, width, height):
-            return {"ok": True, "path": str(out_path), "source": "wikimedia_commons"}
+        # 1. Pollinations Flux AI scene matching the exact shot prompt
+        raw = _fetch_pollinations_image(
+            prompt, width=width, height=height, seed=seed_int + round_idx * 7919
+        )
+        if raw and _validate_and_fit_image(raw, out_path, width, height):
+            return {"ok": True, "path": str(out_path), "source": "pollinations_flux"}
+
+        # 2. Editorial photograph fallbacks.
+        #
+        # These used to run ONLY when the caller passed an explicit editorial_query,
+        # and the CH1 renderer never does -- its specs carry a prompt and a seed,
+        # nothing else. So when Pollinations was unreachable every single scene fell
+        # through to the caller's procedural fallback. That fallback drew one dark
+        # gradient with a jittered spotlight: five scenes hashed as five distinct
+        # images while differing by at most 10.17 on an 8x8 luma comparison, i.e.
+        # the viewer saw one picture and the evidence said five.
+        #
+        # A real photograph is always better than a synthetic plate, so when no
+        # editorial_query was supplied these now derive a search phrase from the
+        # prompt itself. NASA stays gated behind editorial_query because its corpus
+        # is space and earth science and would return nonsense for a noir prompt;
+        # Wikimedia searches anything, so it gets a chance on every scene.
+        if query:
+            raw_nasa = _fetch_nasa_image(query)
+            if raw_nasa and _validate_and_fit_image(raw_nasa, out_path, width, height):
+                return {"ok": True, "path": str(out_path), "source": "nasa_images"}
+
+        derived = query or _search_phrase_from_prompt(prompt, variant=seed + round_idx)
+        if derived:
+            raw_wiki = _fetch_wikimedia_image(derived, variant=wiki_variant + round_idx)
+            if raw_wiki and _validate_and_fit_image(raw_wiki, out_path, width, height):
+                return {"ok": True, "path": str(out_path), "source": "wikimedia_commons"}
 
     return {"ok": False, "reason": "remote_visual_unavailable"}
 
