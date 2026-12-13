@@ -3,6 +3,11 @@ edge-tts>=7.4.2
 kokoro-onnx>=0.4.9
 soundfile>=0.12.1
 gTTS>=2.5.0
+# Independent speech-content inspection at the CH1 upload boundary
+# (scripts/ch2_render_technical_qc.inspect_speech_content): CPU-only ASR so
+# an unlistenable or wrong-narration render is HELD instead of published.
+# Free offline model (tiny.en, downloaded at first use), no API key, no GPU.
+faster-whisper>=1.0
 
 # CH3/Instagram/Facebook asset-render pipeline (scripts/viseme_timing_engine.py,
 # scripts/ch3_asset_render_engine.py). Chosen because every one of these is a
