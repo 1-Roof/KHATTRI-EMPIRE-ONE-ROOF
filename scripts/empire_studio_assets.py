@@ -828,18 +828,22 @@ def fetch_cinematic_visual(
                 return {"ok": True, "path": str(out_path), "source": "nasa_images"}
 
         derived = query or _search_phrase_from_prompt(prompt, variant=seed + round_idx)
-        if not query and round_idx == 1:
-            # Round two searches the BACKDROP clause instead of the topic
-            # clause. The topic clause varies per scene -- which is exactly
-            # why it is preferred -- but it is a prose fragment ("The door
-            # opens slowly and the visitor") and Commons has no file described
-            # that way, so the editorial leg kept coming back empty for
-            # precisely the scenes that needed it (2026-12-13:7/8 scenes on
-            # the long fell to the synthetic plate while the workflow probe,
+        if not query:
+            # The editorial leg searches the BACKDROP clause in BOTH rounds,
+            # never the topic prose. The topic clause varies per scene, which
+            # is why it used to be preferred, but it is prose ("The door opens
+            # slowly and the visitor") and Commons full-text search matches
+            # ANY file whose description mentions those words -- so once
+            # Pollinations was paywalled (http402) that leg stopped coming
+            # back empty and started shipping loosely-related JPEGs:
+            # sfgfzPJPLJ0 published2026-12-13 with8/8 topic-clause matches,
+            # premium scored the run100/100, and the owner called the video
+            # garbage. The backdrop IS a photo subject (the workflow probe,
             # which searches backdrop phrasing, fetched and validated a real
-            # photograph on the same run). The backdrop IS a photo subject;
-            # variant stays topic-seeded, so scenes still rotate to different
-            # candidates instead of all landing on one top hit.
+            # photograph on the same run), it rotates per scene
+            # (CH1_NOIR_BACKDROPS[idx % 8]), and the scene-seeded variant
+            # keeps consecutive fetches on different candidates, so the
+            # anti-slideshow protections hold without the prose search.
             backdrop = _backdrop_phrase(prompt)
             if backdrop:
                 derived = backdrop
