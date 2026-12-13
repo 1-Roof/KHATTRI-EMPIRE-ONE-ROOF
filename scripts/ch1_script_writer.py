@@ -1060,8 +1060,19 @@ def build_short_script(topic: dict[str, Any], mechanism_point: str, index: int) 
 def build_scripts_for_topic(topic: dict[str, Any]) -> dict[str, Any]:
     points = topic["mechanism_points"]
     # Two shorts drawn from two different mechanism points so they are not
-    # near-duplicates of each other.
-    short_points = [points[0], points[1] if len(points) > 1 else points[0]]
+    # near-duplicates of each other. A one-point topic used to fall back to
+    # points[0] for BOTH shorts, which made the narrations byte-identical:
+    # the publish dedup then refused the second take outright (run49131218088
+    # on 2026-12-13 -- "this narration was already published"). Give the
+    # second short the topic's core_concept as its distinct middle section
+    # instead; only an unusable concept keeps the old repeat, which the
+    # dedup refuses honestly rather than shipping a duplicate.
+    if len(points) > 1:
+        short_points = [points[0], points[1]]
+    else:
+        concept = str(topic.get("core_concept") or "").strip()
+        second = concept if concept and concept != str(points[0]).strip() else points[0]
+        short_points = [points[0], second]
     return {
         "schema": SCHEMA,
         "topic_id": topic["id"],
