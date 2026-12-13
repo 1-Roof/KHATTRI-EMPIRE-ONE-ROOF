@@ -603,6 +603,32 @@
       "script_sha256": "991d865f8110a83b197089c964193c2bdb8eeff942427134c0c7f5444580f84f",
       "video_sha256": "e0d99f706460c64728d99854690f042dc8367b05d0338ac3365e38ca2d4c4d3f",
       "voice_cues_count": 0
+    },
+    {
+      "base_assets_count": 5,
+      "base_assets_fingerprint": "99a70fbc763c8696d592f3dc00da34600929f68f8b88662cd9dfc26eeb87e35c",
+      "channel": "ch1",
+      "neural_cues_count": 0,
+      "neural_upgrade_fingerprint": "ce865765a702d3c854c2253f29a71390f388650a59799859089669508bb5b6c8",
+      "quality_verdict": "PASS",
+      "recorded_at_utc": "2026-12-13T19:44:29.645006+00:00",
+      "script_id": "dunning-kruger-short-1:4f8f7356748e",
+      "script_sha256": "4f8f7356748eced24333c32d7000e739f0d148e947c6fa3bab0f41745654f51a",
+      "video_sha256": "8cb0cb98086b51409ae59d1c930a977c8bc898358233f30a747171b4d78834ba",
+      "voice_cues_count": 0
+    },
+    {
+      "base_assets_count": 5,
+      "base_assets_fingerprint": "582e7eb3e4f832b74a5e5595e6ed19d258116c4fa436be4c5c4589e121d4b0ba",
+      "channel": "ch1",
+      "neural_cues_count": 0,
+      "neural_upgrade_fingerprint": "ce865765a702d3c854c2253f29a71390f388650a59799859089669508bb5b6c8",
+      "quality_verdict": "PASS",
+      "recorded_at_utc": "2026-12-13T19:46:08.549342+00:00",
+      "script_id": "dunning-kruger-short-2:f7cbd8848ab0",
+      "script_sha256": "f7cbd8848ab059a8a344b1608458d842ba5e94134e7b0df1d636a4ee08a1f463",
+      "video_sha256": "ed9ee1eda0ced5a8dfddafbc98d45d7b0a036de6e11784a9b9a56ee2d0fb712c",
+      "voice_cues_count": 0
     }
   ],
   "version": 1
