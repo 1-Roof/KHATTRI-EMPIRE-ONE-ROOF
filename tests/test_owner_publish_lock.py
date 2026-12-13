@@ -232,6 +232,30 @@ class LiveRefusalTests(unittest.TestCase):
             pub.publish_video(Path("/no/video.mp4"))
         self.assertIn("owner publish lock refuses Facebook", str(caught.exception))
 
+    def test_preflight_dry_runs_report_the_held_lock_instead_of_refusing(self):
+        """The workflow's intended hold is 'produce but not publish'.
+
+        The gate steps write dry-run preflight reports for the operator;
+        refusing there turned a held lane into a daily red run plus an
+        owner error ping on every schedule tick. Real uploads still refuse
+        -- pinned by the three tests above -- and the preflight's own
+        report carries the state the operator needs.
+        """
+        from scripts import ch3_youtube_publish as ch3
+        from scripts import facebook_graph_publish as fb
+
+        ch3_res = ch3.publish_video(
+            Path("/no/draft.json"), Path("/no/video.mp4"), dry_run=True
+        )
+        self.assertTrue(ch3_res["ok"])
+        self.assertTrue(ch3_res["dry_run"])
+        self.assertFalse(ch3_res["published"])
+
+        fb_res = fb.publish_video(dry_run=True)
+        self.assertTrue(fb_res["ok"])
+        self.assertTrue(fb_res["dry_run"])
+        self.assertFalse(fb_res["published"])
+
 
 if __name__ == "__main__":
     unittest.main()

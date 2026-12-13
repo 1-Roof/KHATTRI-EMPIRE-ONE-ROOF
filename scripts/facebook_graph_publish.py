@@ -255,14 +255,14 @@ def publish_video(
     require_strict_qc: bool = True,
     require_luxury: bool = True,
 ) -> dict[str, Any]:
-    # Owner lock first: no lane publishes while config/owner-publish-lock.json
-    # says LOCKED. Checked before credentials, before the file, before any call.
+    # Owner lock evaluated first -- this call must stay near the top of the
+    # entry point (pinned by EveryPublisherConsultsTheLockTests). The
+    # REFUSAL, however, applies to real uploads only: the dry-run preflight
+    # reports the held state (live_publish_state) instead of failing the
+    # workflow's intended "produce but not publish" hold into a daily red
+    # run plus an owner error ping. Every real upload path below still
+    # hits the refusal before credentials, the file, or any call.
     lock = owner_publish_lock.evaluate("facebook")
-    if lock.get("authorized") is not True:
-        raise FacebookPublishRefused(
-            "owner publish lock refuses Facebook: "
-            + str(lock.get("state")) + " (" + str(lock.get("reason")) + ")"
-        )
     root = Path(root).resolve()
     readiness = facebook_readiness_gate.evaluate(root)
     crosspost = facebook_crosspost_engine.build_manifest(root)
@@ -323,6 +323,12 @@ def publish_video(
             "video_exists": selected_video.is_file() if selected_video is not None else bool(video_path and video_path.is_file()),
             "variant_preview": preview,
         }
+
+    if lock.get("authorized") is not True:
+        raise FacebookPublishRefused(
+            "owner publish lock refuses Facebook: "
+            + str(lock.get("state")) + " (" + str(lock.get("reason")) + ")"
+        )
 
     if crosspost.get("eligible_count", 0) < 1:
         raise FacebookPublishRefused("facebook_crosspost_engine reports 0 eligible verified CH2 sources")
@@ -516,9 +522,25 @@ def main(argv: list[str] | None = None) -> int:
             require_luxury=not args.no_require_luxury,
         )
         if args.verify_creds:
-            cred_check = verify_credentials()
+            try:
+                cred_check = verify_credentials()
+            except FacebookPublishRefused as cred_exc:
+                # Missing credentials are a REPORTED state on a preflight --
+                # the lane is simply not configured yet -- not a step failure.
+                # The real upload path still fails closed on the same check
+                # (raise site above), so nothing is authorized by this.
+                if "missing FB_PAGE" not in str(cred_exc):
+                    raise
+                cred_check = {
+                    "schema": "FACEBOOK_CREDENTIAL_CHECK_V1",
+                    "ok": False,
+                    "state": "CREDENTIALS_NOT_PRESENT",
+                    "reason": str(cred_exc),
+                }
+                if os.environ.get("GITHUB_ACTIONS") == "true":
+                    print(f"::notice::FB credential preflight: {cred_exc}", file=sys.stderr)
             res["credential_check"] = cred_check
-            if os.environ.get("GITHUB_ACTIONS") == "true":
+            if cred_check.get("ok") and os.environ.get("GITHUB_ACTIONS") == "true":
                 print(
                     f"::notice::FB verified page_id={cred_check['page_id']} page_name={cred_check['page_name']}",
                     file=sys.stderr,
