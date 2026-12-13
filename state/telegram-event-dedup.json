@@ -108,6 +108,12 @@
       "status": "OK",
       "ts": 1796503006.727957
     },
+    "41d3ce027fab4661d3f76900": {
+      "event": "Pipeline Error",
+      "lane": "INSTAGRAM (@VELOCE_DESK)",
+      "status": "ERROR",
+      "ts": 1797153543.112114
+    },
     "452330cee04508fb1c554424": {
       "event": "Pipeline Error",
       "lane": "CH1 (UNFORTUNATELY HUMAN)",
@@ -167,6 +173,12 @@
       "lane": "CH1 (UNFORTUNATELY HUMAN)",
       "status": "ERROR",
       "ts": 1797013688.771283
+    },
+    "570a68e343485ca21cf1aa96": {
+      "event": "Pipeline Error",
+      "lane": "CH1 (UNFORTUNATELY HUMAN)",
+      "status": "ERROR",
+      "ts": 1797148660.216708
     },
     "59246bcf60f78c7881e1ccdf": {
       "event": "100% L5 GOD TIER \u2022 Reel",
@@ -318,6 +330,12 @@
       "status": "OK",
       "ts": 1796476280.448929
     },
+    "ad010d41818d348164e28c03": {
+      "event": "Pipeline Error",
+      "lane": "CH1 (UNFORTUNATELY HUMAN)",
+      "status": "ERROR",
+      "ts": 1797149979.663559
+    },
     "ad66319914cf72d1b78fdcdb": {
       "event": "Pipeline Error",
       "lane": "CH1 (UNFORTUNATELY HUMAN)",
@@ -360,6 +378,12 @@
       "status": "ERROR",
       "ts": 1796826832.33735
     },
+    "c3edf823c22e5e4f20addf3b": {
+      "event": "Pipeline Error",
+      "lane": "CH1 (UNFORTUNATELY HUMAN)",
+      "status": "ERROR",
+      "ts": 1797147651.233912
+    },
     "cba6e18d7219f22985ca43ec": {
       "event": "Auto-Audit Attention Required",
       "lane": "EMPIRE AUTO-UPDATE",
@@ -383,6 +407,12 @@
       "lane": "CH1 (UNFORTUNATELY HUMAN)",
       "status": "ERROR",
       "ts": 1797016747.856605
+    },
+    "d32efcfd643078a23bdbd33c": {
+      "event": "Pipeline Error",
+      "lane": "CH1 (UNFORTUNATELY HUMAN)",
+      "status": "ERROR",
+      "ts": 1797153593.509562
     },
     "d6a9f9095181966787e5bb61": {
       "event": "100% L5 GOD TIER \u2022 Reel",
