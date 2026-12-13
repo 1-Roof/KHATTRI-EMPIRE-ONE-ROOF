@@ -1,6 +1,5 @@
 {
   "used_topic_ids": [
-    "intermittent-reinforcement",
     "negging",
     "confirmation-bias",
     "dunning-kruger",
@@ -82,6 +81,7 @@
     "forgone-conclusion",
     "foot-in-the-door",
     "sunk-cost-fallacy",
-    "triangulation"
+    "triangulation",
+    "intermittent-reinforcement"
   ]
 }
