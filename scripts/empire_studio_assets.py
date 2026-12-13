@@ -578,22 +578,24 @@ def _fetch_wikimedia_image(
     times -- which is a slideshow even though every fetch succeeded. Rotating by
     the scene index is what makes consecutive scenes differ.
     """
-    q = urllib.parse.quote(query.strip()[:100], safe="")
-    # gsrlimit25 not5: the mime filter rejects svg/gif/webm/pdf files that the
-    # file-namespace search happily returns, and five candidates were often
-    # ALL rejected -- the dominant wiki failure was
-    # `wikimedia:no_usable_candidate` (15 hits in one run,2026-12-13). More
-    # candidates give the filter something to accept and still leave variant
-    # rotation meaningful.
+    # filemime: photos only. The file-namespace search matches description
+    # text, so a prose phrase happily returns svg/gif/webm/pdf documents and
+    # the mime filter rejects every one of them -- `wikimedia:no_usable_candidate`
+    # stayed the dominant failure even at gsrlimit25 (9 hits, run49104622706).
+    raw_search = f"{query.strip()[:100]} filemime:image/jpeg"
+    q = urllib.parse.quote(raw_search, safe="")
+    # gsrlimit25 not5: when a phrase does match documents, more candidates
+    # still leave the filter something to accept and keep variant rotation
+    # meaningful.
     url = (
         f"https://commons.wikimedia.org/w/api.php?action=query&generator=search"
         f"&gsrnamespace=6&gsrsearch={q}&gsrlimit=25&prop=imageinfo&iiprop=url|mime"
         f"&iiurlwidth=1280&format=json"
     )
     # Wikimedia rate-limits concurrent bursts hard (http429 appeared even with
-    # the batch already reduced to two workers). One search per second per
-    # process is well inside their documented courtesy range and costs a
-    # scene batch only tens of seconds.
+    # the batch already reduced to two workers, and again on thumb fetches
+    # after the search itself was throttled). Every request to commons -- search
+    # or thumb -- takes the one-per-second slot.
     _wait_for_wikimedia_slot()
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "KhattriEmpireStudio/1.0"})
@@ -614,12 +616,24 @@ def _fetch_wikimedia_image(
                 if mime not in ("image/jpeg", "image/png", "image/webp"):
                     continue
                 thumb = str(info.get("thumburl") or info.get("url") or "")
-                if thumb.startswith("https://"):
+                if not thumb.startswith("https://"):
+                    continue
+                _wait_for_wikimedia_slot()
+                try:
                     r2 = urllib.request.Request(thumb, headers={"User-Agent": "KhattriEmpireStudio/1.0"})
                     with urllib.request.urlopen(r2, timeout=timeout) as ir:
                         data = ir.read(16_000_000)
                         if len(data) > 12_000:
                             return data
+                except urllib.error.HTTPError as thumb_exc:
+                    # One throttled thumb must not abort the other24
+                    # candidates -- that was turning a single429 into a
+                    # whole-scene fallback.
+                    _note_fetch_failure(f"wikimedia:thumb_http{thumb_exc.code}")
+                    continue
+                except Exception as thumb_exc:
+                    _note_fetch_failure(f"wikimedia:thumb_{type(thumb_exc).__name__}")
+                    continue
         _note_fetch_failure("wikimedia:no_usable_candidate")
         return None
     except urllib.error.HTTPError as exc:

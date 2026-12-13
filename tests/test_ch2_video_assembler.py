@@ -792,6 +792,61 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
              mock.patch.object(self.studio.time, "sleep"):
             self.studio._fetch_wikimedia_image("lone silhouette under a streetlight")
         self.assertIn("gsrlimit=25", captured["url"])
+        # Photos only: prose matches used to return svg/gif/webm documents
+        # that the mime filter then rejected wholesale.
+        self.assertIn("filemime%3Aimage%2Fjpeg", captured["url"])
+
+    def test_one_throttled_thumb_does_not_abort_the_remaining_candidates(self):
+        """A single thumb429 must cost one candidate, not the whole scene.
+
+        Run49104622706 showed wikimedia:http429 alongside no_usable: the
+        thumb fetch sat inside the search try-block, so one throttled image
+        abandoned the other24 candidates and sent the scene to the synthetic
+        plate.
+        """
+        import io as _io
+        import json as _json
+        import urllib.error as _urllib_error
+
+        search_doc = _json.dumps({
+            "query": {"pages": {
+                "1": {"imageinfo": [{"mime": "image/jpeg",
+                                     "thumburl": "https://a.example/1.jpg"}]},
+                "2": {"imageinfo": [{"mime": "image/jpeg",
+                                     "thumburl": "https://a.example/2.jpg"}]},
+            }},
+        }).encode()
+
+        class _Resp:
+            def __init__(self, payload):
+                self._payload = payload
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def read(self, *a, **k):
+                return self._payload
+
+        thumbs = {"n": 0}
+
+        def _urlopen(req, timeout=15.0):
+            if "api.php" in req.full_url:
+                return _Resp(search_doc)
+            thumbs["n"] += 1
+            if thumbs["n"] == 1:
+                raise _urllib_error.HTTPError(
+                    req.full_url, 429, "limited", {}, _io.BytesIO(b"")
+                )
+            return _Resp(b"x" * 20_000)
+
+        with mock.patch.object(self.studio.urllib.request, "urlopen", side_effect=_urlopen), \
+             mock.patch.object(self.studio.time, "sleep"):
+            data = self.studio._fetch_wikimedia_image("lone silhouette", variant=0)
+        self.assertEqual(len(data), 20_000, "second candidate should have answered")
+        self.assertIn("wikimedia:thumb_http429", self.studio.take_fetch_failures())
 
     def test_fetch_failures_are_recorded_and_drained_for_the_annotation(self):
         """`synthetic_scenes_present:N/M` alone cannot tell a timeout from an
