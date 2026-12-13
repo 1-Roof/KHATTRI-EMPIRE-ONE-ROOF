@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-13T04:34:15+00:00",
+  "updated_at_utc": "2026-12-13T21:46:10+00:00",
   "ok": true,
   "repository_ok": true,
   "cloud_host": {
@@ -14,7 +14,7 @@
     "overall_pct": 94,
     "overall_level": "L4 AUTO-PRO"
   },
-  "view_only_summary": "94% L4 AUTO-PRO \u2022 301 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
+  "view_only_summary": "94% L4 AUTO-PRO \u2022 303 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
   "render_probe": {
     "ok": true,
     "skipped": false,
@@ -30,7 +30,7 @@
   "auto_test": {
     "ok": true,
     "skipped": false,
-    "tests_ran": 301,
+    "tests_ran": 303,
     "returncode": 0
   },
   "ci_contract_audit": {
@@ -46,10 +46,11 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-13T04:33:56.760947+00:00",
+    "generated_at_utc": "2026-12-13T21:46:05.771175+00:00",
     "ok": true,
     "gates_checked": 6,
     "locked_lanes": [
+      "ch1",
       "ch2",
       "ch3",
       "facebook",
@@ -81,13 +82,13 @@
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
     "tracked_videos": 41,
-    "total_video_views": 2729
+    "total_video_views": 2808
   },
   "live_signal_count": 7,
   "top_live_signals": [
     {
       "source": "NASA Breaking",
-      "title": "APOD: 2026 December 12 \u2013 Phaethon\u2019s Brood"
+      "title": "Kazakhstan Joins Artemis Accords as NASA Reaches Record Signing Year"
     },
     {
       "source": "BBC Technology",
@@ -95,7 +96,7 @@
     },
     {
       "source": "Hacker News",
-      "title": "OpenAI's proof of the Extended Riemann Hypothesis passes lean checks"
+      "title": "AI is writing the equivalent of the public internet every 15 days"
     },
     {
       "source": "MIT News AI & Tech",
@@ -111,7 +112,7 @@
     },
     {
       "source": "NASA Breaking",
-      "title": "Historical Wind Tunnel Gallery"
+      "title": "APOD: 2026 December 13 \u2013 Geminid Meteors over MAGIC Telescopes"
     }
   ],
   "honesty_boundaries": {
