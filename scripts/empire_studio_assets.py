@@ -557,12 +557,17 @@ def _fetch_nasa_image(query: str, timeout: float = 15.0) -> bytes | None:
 
 
 # Function words a full-text photo search must not be forced to satisfy.
-# A backdrop phrase like "lone silhouette standing under flickering
-# streetlight raining alley" is seven terms; on the CC0/public-domain subset
-# the combination matched nothing at all (run 49165512866: fourteen
-# openverse:empty_results in a row,7/8 scenes then refused by the variety
-# gate). The ladder below re-asks with these dropped, then with the densest
-# subject window, so a long phrase degrades into a shorter one instead of
+# Openverse matches EVERY term (AND), so a long backdrop phrase like "lone
+# silhouette standing under flickering streetlight raining alley" needs all
+# seven words in one document's title/description/tags -- on the
+# CC0/public-domain subset that combination matches nothing at all (run
+# 49165512866: fourteen openverse:empty_results in a row,7/8 scenes then
+# refused by the variety gate). Probed live against the API on2026-12-13:
+# the six-word phrase returns result_count=0, "lone silhouette" returns52
+# (top hit literally "distant shot lone silhouette standing"), and
+# "streetlight alley" returns15 (top hit a foggy backstreet with both tags).
+# So the ladder below walks full phrase -> first two subject words -> last
+# two setting words, and a long phrase degrades into a short one instead of
 # into a procedural plate.
 _OPENVERSE_STOPWORDS = frozenset({
     "a", "an", "the", "in", "on", "of", "with", "under", "over", "at", "by",
@@ -571,23 +576,25 @@ _OPENVERSE_STOPWORDS = frozenset({
 
 
 def _openverse_query_ladder(q: str) -> list[str]:
-    """Search phrases from the full backdrop phrase down to a short subject.
+    """Search phrases from the full query down to two-word windows.
 
-    Entry order is preserved and duplicates are dropped; the first entry is
-    always the original query so existing callers and tests see no change in
-    the happy path.
+    Order: the original query first (callers and tests see no change in the
+    happy path), then the first two content words (the photo subject, e.g.
+    "lone silhouette"), then the last two (the setting, e.g. "raining
+    alley"). Duplicates are dropped, so short queries collapse to one entry.
     """
     words = [w for w in str(q or "").split() if w]
     if not words:
         return []
     ladder: list[str] = [" ".join(words)]
     core = [w for w in words if w.casefold() not in _OPENVERSE_STOPWORDS]
-    if core:
-        condensed = " ".join(core)
-        if condensed.casefold() != ladder[0].casefold():
-            ladder.append(condensed)
-        if len(core) > 3:
-            ladder.append(" ".join(core[:3]))
+    if not core:
+        core = words
+    if len(core) >= 2:
+        ladder.append(" ".join(core[:2]))
+        ladder.append(" ".join(core[-2:]))
+    elif core:
+        ladder.append(core[0])
     seen: set[str] = set()
     out: list[str] = []
     for item in ladder:

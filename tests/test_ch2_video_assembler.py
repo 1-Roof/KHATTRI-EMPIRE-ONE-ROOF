@@ -709,11 +709,15 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
             "lone silhouette standing under flickering streetlight raining alley",
         )
         self.assertGreaterEqual(len(ladder), 2)
-        # The condensed entry drops function words but keeps the subject.
-        self.assertNotIn("under", ladder[1].split())
-        self.assertIn("silhouette", ladder[1])
-        # The window entry is three words or fewer.
-        self.assertLessEqual(len(ladder[-1].split()), 3)
+        # The subject window drops function words and keeps the photo subject
+        # (live probe2026-12-13: "lone silhouette" ->52 CC0 results while
+        # the full phrase ->0).
+        self.assertEqual(ladder[1], "lone silhouette")
+        # The setting window takes the tail of the content words.
+        self.assertEqual(ladder[-1], "raining alley")
+        self.assertNotIn("under", " ".join(ladder[1:]).split())
+        # Two words per window is what the AND match can actually satisfy.
+        self.assertLessEqual(len(ladder[-1].split()), 2)
         # No duplicates even when the phrase is already short.
         self.assertEqual(
             studio._openverse_query_ladder("dark alley"), ["dark alley"],
