@@ -730,7 +730,14 @@ class SpeechContentInspectionTests(unittest.TestCase):
 
         fake_module = types.ModuleType("faster_whisper")
         fake_module.WhisperModel = _Model
-        with mock.patch.dict(sys.modules, {"faster_whisper": fake_module}), \
+
+        class _Data:
+            ndim = 1
+
+        fake_sf = types.ModuleType("soundfile")
+        fake_sf.read = lambda path, dtype=None: (_Data(), 16000)
+        with mock.patch.dict(sys.modules,
+                             {"faster_whisper": fake_module, "soundfile": fake_sf}), \
              mock.patch.object(render_qc, "_ensure_asr_capability"), \
              mock.patch.object(render_qc, "_extract_speech_wav", return_value=extract_ok):
             return render_qc.inspect_speech_content(
