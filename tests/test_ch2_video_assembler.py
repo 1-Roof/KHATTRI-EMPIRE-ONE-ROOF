@@ -690,10 +690,62 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
 
     def test_everything_failing_still_reports_honestly(self):
         with mock.patch.object(self.studio, "_fetch_pollinations_image", return_value=None), \
-             mock.patch.object(self.studio, "_fetch_wikimedia_image", return_value=None):
+             mock.patch.object(self.studio, "_fetch_wikimedia_image", return_value=None), \
+             mock.patch.object(self.studio.time, "sleep"):
             result = self.studio.fetch_cinematic_visual("dark alley", self._spec())
         self.assertFalse(result["ok"])
         self.assertEqual(result["reason"], "remote_visual_unavailable")
+
+    def test_a_transient_pollinations_miss_retries_with_a_fresh_seed(self):
+        """A rate-limited first answer must not become a permanent synthetic plate.
+
+        The batch fetches run four-wide -- exactly what rate limiters punish --
+        and one refused round used to send the scene straight to the procedural
+        fallback the variety gate refuses as `synthetic_scenes_present`
+        (observed 2026-12-13:6/8 scenes on the long, all three videos held).
+        Round two re-asks with a different seed instead of repeating the same
+        request that just failed.
+        """
+        seen_seeds = []
+
+        def _pollinations(prompt, width, height, seed, timeout=24.0):
+            seen_seeds.append(seed)
+            return None if len(seen_seeds) == 1 else b"x" * 20_000
+
+        with mock.patch.object(self.studio, "_fetch_pollinations_image",
+                               side_effect=_pollinations), \
+             mock.patch.object(self.studio, "_validate_and_fit_image", return_value=True), \
+             mock.patch.object(self.studio.time, "sleep") as sleep:
+            result = self.studio.fetch_cinematic_visual(
+                "lone silhouette under a streetlight in a rainy alley, noir",
+                self._spec(), seed=12345,
+            )
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(result["source"], "pollinations_flux")
+        self.assertEqual(len(seen_seeds), 2)
+        self.assertNotEqual(seen_seeds[0], seen_seeds[1], "retry repeated the failed seed")
+        sleep.assert_called_once()
+
+    def test_a_transient_wikimedia_miss_retries_with_a_different_variant(self):
+        """Wikimedia's ordered results make an identical retry useless anyway."""
+        seen_variants = []
+
+        def _wiki(query, timeout=15.0, variant=0):
+            seen_variants.append(variant)
+            return None if len(seen_variants) == 1 else b"x" * 20_000
+
+        with mock.patch.object(self.studio, "_fetch_pollinations_image", return_value=None), \
+             mock.patch.object(self.studio, "_fetch_wikimedia_image", side_effect=_wiki), \
+             mock.patch.object(self.studio, "_validate_and_fit_image", return_value=True), \
+             mock.patch.object(self.studio.time, "sleep"):
+            result = self.studio.fetch_cinematic_visual(
+                "lone silhouette under a streetlight in a rainy alley, noir",
+                self._spec(), seed=777,
+            )
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(result["source"], "wikimedia_commons")
+        self.assertEqual(len(seen_variants), 2)
+        self.assertNotEqual(seen_variants[0], seen_variants[1])
 
     def test_the_search_phrase_drops_style_words_and_keeps_the_subject(self):
         phrase = self.studio._search_phrase_from_prompt(
