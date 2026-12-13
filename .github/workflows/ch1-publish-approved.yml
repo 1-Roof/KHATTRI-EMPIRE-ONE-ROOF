@@ -106,6 +106,15 @@ jobs:
         with:
           python-version: "3.12"
 
+      # The upload boundary runs the media QC, which needs an ffmpeg binary.
+      # Produce installs requirements-render.txt (imageio-ffmpeg ships one);
+      # this poller never installed anything and relied on a system ffmpeg
+      # that was not there -- motion_and_depth came back empty and run
+      # 49114506782 refused the long render as an unmeasurable "still". Same
+      # requirements file as produce, same versions.
+      - name: Install render requirements (same as produce)
+        run: pip install -r requirements-render.txt
+
       # Note: the pending videos this job publishes are produced (and kept
       # as files) by ch1-daily-produce.yml's own runtime/ workspace. Both
       # jobs intentionally run on ephemeral runners with no shared disk, so

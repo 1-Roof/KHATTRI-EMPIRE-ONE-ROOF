@@ -1671,10 +1671,56 @@ def _enforce_title_you_hooks(metadata: dict[str, Any], topic: dict[str, Any]) ->
         if not title or re.search(r"\b(you|your)\b", title, flags=re.IGNORECASE):
             continue
         suffix = " #shorts" if "#shorts" in title else ""
-        rebuilt = f"{topic_title}: {you_clause}{suffix}" if topic_title else (
-            f"{you_clause}{suffix}"
-        )
-        entry["title"] = rebuilt[: metadata_builder.MAX_TITLE_CHARS]
+        # The full sentence often cannot survive the100-char cap alongside a
+        # long topic-title prefix: the clip lands before "you" and the
+        # rebuilt title fails the gate all over again (observed on darvo,
+        # moving-the-goalposts and false-dichotomy). Prefer the shortest
+        # clause of that sentence that itself carries you/your so both the
+        # topic name and the address fit; drop the prefix only as a last
+        # resort; and if nothing containing you fits, leave the title
+        # untouched so the gate still refuses honestly instead of shipping
+        # a clipped address.
+        you_re = r"\b(you|your)\b"
+        clauses = [
+            part.strip()
+            for part in re.split(r"[,;:]+|\s--\s|—", you_clause)
+            if part and part.strip()
+        ]
+        you_parts = [
+            part for part in clauses
+            if re.search(you_re, part, flags=re.IGNORECASE)
+        ] or [you_clause]
+        you_parts.sort(key=len)
+        limit = metadata_builder.MAX_TITLE_CHARS
+        rebuilt = None
+        for part in you_parts:
+            bases = ([f"{topic_title}: {part}"] if topic_title else []) + [part]
+            for base in bases:
+                # Full forms first: with the #shorts convention tag, then
+                # without it -- the publish gate reads #shorts from the
+                # description and tags, never the title, so dropping a tag
+                # that does not fit beats losing the you-address (a hook
+                # whose you sits at the very end cannot survive a clip).
+                for candidate in (f"{base}{suffix}", base):
+                    if (len(candidate) <= limit
+                            and re.search(you_re, candidate, flags=re.IGNORECASE)):
+                        rebuilt = candidate
+                        break
+                if rebuilt is not None:
+                    break
+                # Clip with an ellipsis the way the builder does, but only
+                # while you/your itself survives the cut.
+                room = limit - len(suffix) - 1
+                if room > 0:
+                    head = base[:room].rstrip()
+                    if re.search(you_re, head, flags=re.IGNORECASE):
+                        rebuilt = f"{head}…{suffix}"
+                        break
+            if rebuilt is not None:
+                break
+        if rebuilt is None:
+            continue
+        entry["title"] = rebuilt
 
 
 def publish_approved() -> dict[str, Any]:

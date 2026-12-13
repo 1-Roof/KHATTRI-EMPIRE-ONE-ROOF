@@ -576,3 +576,52 @@ class VerticalDurationFloorTests(unittest.TestCase):
         with mock.patch.object(media_qc, "_run_ffprobe", side_effect=RuntimeError("no ffprobe")):
             self.assertEqual(
                 publisher._orientation_from_probe(media_qc, Path("/nope")), "landscape")
+
+
+class UploadRefusalMeasurementTests(unittest.TestCase):
+    """'Not measured' and 'measured still' are different answers.
+
+    Run49114506782 got an empty motion_and_depth (no ffmpeg on the poller)
+    and the refusal read "still slideshow: motion None" -- a false
+    accusation that sent the investigation after a slideshow that was really
+    an unavailable probe. Both outcomes refuse; only one may claim a still.
+    """
+
+    def setUp(self):
+        self._tmpdir = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmpdir.cleanup)
+        self.video = Path(self._tmpdir.name) / "ep.mp4"
+        # Over1 KB so the placeholder guard lets the measurement run.
+        self.video.write_bytes(b"x" * 2048)
+
+    @staticmethod
+    def _report(motion, failures):
+        return {"ok": False, "failures": failures, "motion_and_depth": motion}
+
+    def test_empty_motion_reports_unmeasurable_not_a_still(self):
+        report = self._report({}, ["ffmpeg_unavailable_for_strict_quality_gate"])
+        with mock.patch(
+            "scripts.ch2_render_technical_qc.evaluate_channel_media_qc",
+            return_value=report,
+        ), mock.patch.object(
+            pub, "_orientation_from_probe", return_value="landscape"
+        ):
+            reason = pub.upload_refusal_reason(self.video)
+        self.assertIsNotNone(reason)
+        self.assertIn("could not measure", reason)
+        self.assertNotIn("still slideshow", reason)
+
+    def test_measured_still_still_reports_the_slideshow(self):
+        report = self._report(
+            {"interframe_motion_variance": 0.1, "scene_diversity_variance": 0.4},
+            ["low_motion_variance:0.1<0.75"],
+        )
+        with mock.patch(
+            "scripts.ch2_render_technical_qc.evaluate_channel_media_qc",
+            return_value=report,
+        ), mock.patch.object(
+            pub, "_orientation_from_probe", return_value="landscape"
+        ):
+            reason = pub.upload_refusal_reason(self.video)
+        self.assertIsNotNone(reason)
+        self.assertIn("still slideshow", reason)
