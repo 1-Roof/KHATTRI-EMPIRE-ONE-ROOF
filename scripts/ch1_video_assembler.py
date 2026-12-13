@@ -390,7 +390,13 @@ def _prepare_ch1_scenes(scenes: list[str], size: tuple[int, int], cache_dir: Pat
         # (the workflow probe -- a single request -- succeeds on the same run
         # that sees the four-wide burst refused), and a refused burst lands
         # the scene on the synthetic plate the variety gate holds.
-        studio.fetch_cinematic_visuals_batch(specs, width=width, height=height, max_workers=2)
+        # allow_wikimedia=False: the owner banned Wikimedia scene images for
+        # CH1 ("wikimedia chiii ... channel kharab karega", 2026-12-13). The
+        # real-photo leg for this channel is Openverse CC0 (see
+        # empire_studio_assets.fetch_cinematic_visual).
+        studio.fetch_cinematic_visuals_batch(
+            specs, width=width, height=height, max_workers=2, allow_wikimedia=False
+        )
         if allow_remote
         else [{"ok": False} for _ in specs]
     )

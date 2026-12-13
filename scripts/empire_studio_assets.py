@@ -556,6 +556,59 @@ def _fetch_nasa_image(query: str, timeout: float = 15.0) -> bytes | None:
     return None
 
 
+def _fetch_openverse_image(query: str, variant: int = 0, timeout: float = 20.0) -> bytes | None:
+    """Real, freely-licensed photographs from the Openverse API (no key).
+
+    The CH1 owner banned Wikimedia Commons outright ("wikimedia chiii ...
+    channel kharab karega") and Pollinations is paywalled (http402), so the
+    scene pipeline needs a real-photo leg that is free, needs no account, and
+    carries no attribution burden: only CC0 and public-domain marks are
+    requested. `variant` rotates which acceptable result is taken so
+    consecutive scenes built on the same backdrop still get different
+    photographs instead of the first one every time. Every candidate goes
+    through the same download validator as the other legs.
+    """
+    q = " ".join(str(query or "").split())
+    if not q:
+        return None
+    params = urllib.parse.urlencode({
+        "q": q[:120],
+        "license": "cc0,pdm",
+        "page_size": "20",
+        "mature": "false",
+    })
+    api_url = f"https://api.openverse.org/v1/images/?{params}"
+    try:
+        req = urllib.request.Request(api_url, headers={"User-Agent": "KhattriEmpireStudio/1.0"})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            doc = json.loads(resp.read().decode("utf-8"))
+    except Exception as exc:  # noqa: BLE001 - a missing source is an honest miss
+        _note_fetch_failure(f"openverse:http{getattr(exc, 'code', 0) or 'x'}")
+        return None
+    results = doc.get("results") if isinstance(doc, dict) else None
+    if not isinstance(results, list) or not results:
+        _note_fetch_failure("openverse:empty_results")
+        return None
+    for offset in range(len(results)):
+        pick = results[(int(variant) + offset) % len(results)]
+        if not isinstance(pick, dict):
+            continue
+        href = str(pick.get("url") or "")
+        if not href.startswith("https://"):
+            continue
+        try:
+            r2 = urllib.request.Request(href, headers={"User-Agent": "KhattriEmpireStudio/1.0"})
+            with urllib.request.urlopen(r2, timeout=timeout) as ir:
+                data = ir.read(16_000_000)
+            if len(data) > 12_000:
+                return data
+        except Exception as exc:  # noqa: BLE001 - try the next candidate
+            _note_fetch_failure(f"openverse:img_http{getattr(exc, 'code', 0) or 'x'}")
+            continue
+    _note_fetch_failure("openverse:no_usable_image")
+    return None
+
+
 _WIKI_SLOT = {"at": 0.0}
 _WIKI_MIN_INTERVAL = 1.0
 # Live interval the slot waits on: starts at the courtesy minimum and grows
@@ -824,6 +877,7 @@ def fetch_cinematic_visual(
     height: int = 1920,
     seed: int = 1,
     editorial_query: str | None = None,
+    allow_wikimedia: bool = True,
 ) -> dict[str, Any]:
     """Fetch & cache a crisp real AI or editorial photograph at out_path."""
     out_path = Path(out_path)
@@ -911,6 +965,18 @@ def fetch_cinematic_visual(
             if backdrop:
                 derived = backdrop
         if derived:
+            # 3. Openverse: free CC0/public-domain photographs, no key and no
+            #    attribution burden. This is the real-photo leg for callers
+            #    that banned Wikimedia (CH1, owner verdict 2026-12-13) and for
+            #    any run where Commons is rate-limiting -- same subject phrase,
+            #    same download validator as every other leg.
+            raw_ov = _fetch_openverse_image(derived, variant=wiki_variant + round_idx)
+            if raw_ov and _validate_and_fit_image(raw_ov, out_path, width, height):
+                return {"ok": True, "path": str(out_path), "source": "openverse_cc0"}
+
+        if derived and allow_wikimedia:
+            # 4. Wikimedia stays last for the channels that still allow it;
+            #    CH1 passes allow_wikimedia=False and never reaches this leg.
             raw_wiki = _fetch_wikimedia_image(derived, variant=wiki_variant + round_idx)
             if raw_wiki and _validate_and_fit_image(raw_wiki, out_path, width, height):
                 return {"ok": True, "path": str(out_path), "source": "wikimedia_commons"}
@@ -924,6 +990,7 @@ def fetch_cinematic_visuals_batch(
     width: int = 1080,
     height: int = 1920,
     max_workers: int = 4,
+    allow_wikimedia: bool = True,
 ) -> list[dict[str, Any]]:
     """Fetch multiple shot/scene visuals concurrently while preserving input order."""
     from concurrent.futures import ThreadPoolExecutor
@@ -939,6 +1006,7 @@ def fetch_cinematic_visuals_batch(
             height=height,
             seed=int(spec.get("seed") or 1),
             editorial_query=spec.get("editorial_query"),
+            allow_wikimedia=allow_wikimedia,
         )
 
     with ThreadPoolExecutor(max_workers=max(1, min(max_workers, len(specs)))) as pool:
