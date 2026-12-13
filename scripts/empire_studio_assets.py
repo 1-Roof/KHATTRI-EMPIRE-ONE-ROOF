@@ -555,6 +555,19 @@ def _fetch_nasa_image(query: str, timeout: float = 15.0) -> bytes | None:
     return None
 
 
+_WIKI_SLOT = {"at": 0.0}
+_WIKI_MIN_INTERVAL = 1.0
+
+
+def _wait_for_wikimedia_slot() -> None:
+    """Serialize Wikimedia searches to one per second (courtesy throttle)."""
+    now = time.monotonic()
+    wait = _WIKI_MIN_INTERVAL - (now - _WIKI_SLOT["at"])
+    if wait > 0:
+        time.sleep(wait)
+    _WIKI_SLOT["at"] = time.monotonic()
+
+
 def _fetch_wikimedia_image(
     query: str, timeout: float = 15.0, variant: int = 0,
 ) -> bytes | None:
@@ -566,11 +579,22 @@ def _fetch_wikimedia_image(
     the scene index is what makes consecutive scenes differ.
     """
     q = urllib.parse.quote(query.strip()[:100], safe="")
+    # gsrlimit25 not5: the mime filter rejects svg/gif/webm/pdf files that the
+    # file-namespace search happily returns, and five candidates were often
+    # ALL rejected -- the dominant wiki failure was
+    # `wikimedia:no_usable_candidate` (15 hits in one run,2026-12-13). More
+    # candidates give the filter something to accept and still leave variant
+    # rotation meaningful.
     url = (
         f"https://commons.wikimedia.org/w/api.php?action=query&generator=search"
-        f"&gsrnamespace=6&gsrsearch={q}&gsrlimit=5&prop=imageinfo&iiprop=url|mime"
+        f"&gsrnamespace=6&gsrsearch={q}&gsrlimit=25&prop=imageinfo&iiprop=url|mime"
         f"&iiurlwidth=1280&format=json"
     )
+    # Wikimedia rate-limits concurrent bursts hard (http429 appeared even with
+    # the batch already reduced to two workers). One search per second per
+    # process is well inside their documented courtesy range and costs a
+    # scene batch only tens of seconds.
+    _wait_for_wikimedia_slot()
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "KhattriEmpireStudio/1.0"})
         with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -758,7 +782,9 @@ def fetch_cinematic_visual(
     wiki_variant = (seed_int if seed <= 0 else seed)
     for round_idx in range(2):
         if round_idx:
-            time.sleep(1.5 * round_idx)
+            #5s before round two: Wikimedia's429s clear in seconds and the
+            # first round just spent its own requests.
+            time.sleep(2.0 + 3.0 * round_idx)
 
         # 1. Pollinations Flux AI scene matching the exact shot prompt
         raw = _fetch_pollinations_image(
