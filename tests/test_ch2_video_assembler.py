@@ -765,6 +765,34 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
         default = inspect.signature(self.studio._fetch_pollinations_image).parameters["timeout"].default
         self.assertGreaterEqual(default, 40.0)
 
+    def test_wikimedia_search_asks_for_candidates_the_mime_filter_can_use(self):
+        """Five candidates were often all svg/gif/webm -> no_usable_candidate.
+
+        The dominant wiki failure in the2026-12-13 diagnostics run (15 hits)
+        was the filter rejecting every result; asking for25 gives it something
+        to accept and keeps variant rotation meaningful.
+        """
+        captured = {}
+
+        class _Resp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def read(self, *a, **k):
+                return b'{"query": {"pages": {}}}'
+
+        def _urlopen(req, timeout=15.0):
+            captured["url"] = req.full_url
+            return _Resp()
+
+        with mock.patch.object(self.studio.urllib.request, "urlopen", side_effect=_urlopen), \
+             mock.patch.object(self.studio.time, "sleep"):
+            self.studio._fetch_wikimedia_image("lone silhouette under a streetlight")
+        self.assertIn("gsrlimit=25", captured["url"])
+
     def test_fetch_failures_are_recorded_and_drained_for_the_annotation(self):
         """`synthetic_scenes_present:N/M` alone cannot tell a timeout from an
         empty search -- the produce annotation needs the reason."""

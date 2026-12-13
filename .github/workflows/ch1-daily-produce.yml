@@ -105,14 +105,27 @@ jobs:
           import json, sys, urllib.request
           sys.path.insert(0, ".")
           results = {}
-          # Pollinations: the primary source.
+          # Pollinations: report what actually came back. Reading the first
+          #4KB of any200-ish response called a PAYWALLED error page "ok"
+          # (the2026-12-13 runs saw http402 on every real fetch while this
+          # probe said "ok:4096b").
           try:
               req = urllib.request.Request(
                   "https://image.pollinations.ai/prompt/noir%20alley?width=256&height=256",
                   headers={"User-Agent": "KhattriEmpireProbe/1.0"},
               )
               with urllib.request.urlopen(req, timeout=25) as r:
-                  results["pollinations"] = f"ok:{len(r.read(4096))}b"
+                  ctype = str(r.headers.get("Content-Type") or "")
+                  body = r.read(65536)
+                  if "image/" in ctype.lower() and len(body) > 8192:
+                      results["pollinations"] = f"ok:{len(body)}b"
+                  else:
+                      results["pollinations"] = (
+                          f"bad status:{getattr(r, 'status', '?')} ctype:{ctype[:30]} "
+                          f"bytes:{len(body)}"
+                      )
+          except urllib.error.HTTPError as exc:
+              results["pollinations"] = f"fail:http{exc.code}"
           except Exception as exc:
               results["pollinations"] = f"fail:{type(exc).__name__}"
           # Wikimedia: the editorial fallback the studio now always tries.
