@@ -484,6 +484,43 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
+      # Independent visual QC evidence. Automated scores are NOT quality
+      # proof: every produced video gets a six-frame strip (evenly spaced
+      # across its duration, 320px tiles) committed to state/ so the
+      # One-Roof reviewer and the Owner can actually LOOK at what this run
+      # rendered -- composition, topic-matching visuals, text overlays,
+      # watermarks -- without downloading the133MB artifact. Best-effort:
+      # a missing ffmpeg or a corrupt video must never fail the run, and
+      # the persister below skips strip files that do not exist.
+      - name: Export six-frame visual QC strips for independent review
+        if: always()
+        run: |
+          set -uo pipefail
+          rm -rf state/ch1-frame-evidence
+          mkdir -p state/ch1-frame-evidence
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+          i=0
+          find runtime/ch1-autopilot -maxdepth 3 -name '*.mp4' -size +500k 2>/dev/null | sort | head -3 | while read -r v; do
+            i=$((i+1))
+            [ "$i" -gt 3 ] && break
+            dur=$(ffmpeg -nostdin -i "$v" 2>&1 | sed -n 's/.*Duration: \([0-9:.]*\).*/\1/p' | head -1)
+            fps=$(python3 -c "p='${dur}'.split(':'); s=float(p[0])*3600+float(p[1])*60+float(p[2]); print(round(6/max(s,1.0),4))" 2>/dev/null || echo 0.1)
+            if ffmpeg -nostdin -y -loglevel error -i "$v" -vf "fps=${fps},scale=320:-2,tile=6x1" -frames:v 1 -q:v 6 "state/ch1-frame-evidence/strip-${i}.jpg"; then
+              echo "exported strip-${i}.jpg from $v"
+            else
+              echo "::warning::frame export failed for $v"
+              rm -f "state/ch1-frame-evidence/strip-${i}.jpg"
+            fi
+          done
+          ls -la state/ch1-frame-evidence/ || true
+          {
+            echo "### CH1 visual QC frames (independent review)"
+            echo ""
+            ls -1 state/ch1-frame-evidence/*.jpg 2>/dev/null | sed 's/^/- /' || echo "- no rendered videos this run"
+          } >> "$GITHUB_STEP_SUMMARY"
+
       # Without this, state/ch1-topic-rotation.json,
       # state/ch1-publish-quota.json and state/ch1-publish-approvals.json only
       # ever exist on this run's throwaway runner -- every future run starts
@@ -507,7 +544,7 @@ jobs:
           python3 scripts/git_persist_state.py \
             --branch "${{ github.ref_name }}" \
             --message "CH1 autopilot: persist topic-rotation/publish-quota/dedup state [skip ci]" \
-            --files state/ch1-topic-rotation.json state/ch1-voice-rotation.json state/ch1-publish-quota.json state/ch1-publish-approvals.json state/ch1-published-takes.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json state/voice-theme-heal-log.json
+            --files state/ch1-topic-rotation.json state/ch1-voice-rotation.json state/ch1-publish-quota.json state/ch1-publish-approvals.json state/ch1-published-takes.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json state/voice-theme-heal-log.json state/ch1-frame-evidence/strip-1.jpg state/ch1-frame-evidence/strip-2.jpg state/ch1-frame-evidence/strip-3.jpg
 
       # Premium audit entries MUST reach main even on workflow_dispatch dry-runs
       # (the step above skips them: schedule || dry_run == false). Without this,
