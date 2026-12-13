@@ -6,10 +6,7 @@
     "real owner-data restore proof is unavailable",
     "unsafe Drive bridge was recoverably trashed; whether any bundled credential was ever activated remains unverified"
   ],
-  "build_failed_checks": [
-    "safe_mutation_boundaries",
-    "six_hour_backend_audit"
-  ],
+  "build_failed_checks": [],
   "ch2_media": {
     "master_count": 1,
     "master_files": [
@@ -38,12 +35,12 @@
     "contracts_valid": true,
     "endpoint": "https://youtube-uploader-qbs4.onrender.com/one-roof",
     "missing_checkpoints": [],
-    "observed_at_utc": "2026-12-13T10:04:35.729006Z",
+    "observed_at_utc": "2026-12-13T12:33:02.618177Z",
     "passed": 10,
     "state": "ONE_ROOF_CONTRACTS_VALID_NOT_LIVE",
     "total": 10
   },
-  "generated_at_utc": "2026-12-13T10:04:36+00:00",
+  "generated_at_utc": "2026-12-13T12:33:04+00:00",
   "lane_states": {
     "ch1": "OWNER_PROTECTED_STATUS_ONLY",
     "ch2": "BLOCKED_PRODUCTION_NOT_READY",
@@ -55,7 +52,7 @@
   "lanes": [
     {
       "blocker": "publish receipts (owner run) not recorded",
-      "evidence": "approved=96 pending=0 rejected=0",
+      "evidence": "approved=110 pending=0 rejected=0",
       "label": "YouTube \u2014 unfortunately human",
       "lane": "CH1",
       "live_state": "OWNER_PROTECTED_STATUS_ONLY",
@@ -131,7 +128,7 @@
   },
   "mission_breakdown": {
     "backend": {
-      "earned": 0,
+      "earned": 10,
       "possible": 10
     },
     "ch1": {
@@ -154,9 +151,9 @@
     "why": "it is the cheapest remaining CH2 blocker"
   },
   "numbers": {
-    "build_percent": 89,
+    "build_percent": 100,
     "live_24x7_percent": 100.0,
-    "mission_percent": 38
+    "mission_percent": 48
   },
   "numbers_stale_from": {},
   "publish_authorized": false,
