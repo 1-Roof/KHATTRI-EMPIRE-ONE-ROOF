@@ -23,6 +23,7 @@ import os
 import re
 import subprocess
 import tempfile
+import threading
 import time
 import urllib.parse
 import urllib.request
@@ -561,15 +562,27 @@ _WIKI_MIN_INTERVAL = 1.0
 # when the server answers429 (see _wiki_backoff_for_429). Module-level state
 # on purpose -- every scene fetch in this process shares one politeness.
 _WIKI_RATE = {"interval": _WIKI_MIN_INTERVAL}
+# Guards the slot claim so two batch threads cannot wake on the same
+# deadline (see _wait_for_wikimedia_slot).
+_WIKI_LOCK = threading.Lock()
 
 
 def _wait_for_wikimedia_slot() -> None:
-    """Serialize Wikimedia searches to one per second (courtesy throttle)."""
-    now = time.monotonic()
-    wait = _WIKI_RATE["interval"] - (now - _WIKI_SLOT["at"])
-    if wait > 0:
-        time.sleep(wait)
-    _WIKI_SLOT["at"] = time.monotonic()
+    """Serialize Wikimedia requests to one per interval -- race-free.
+
+    The old form read `at`, slept, then wrote `at`. The scene batch runs two
+    threads (fetch_cinematic_visuals_batch, max_workers=2): both computed the
+    same deadline, woke together, and fired together -- the exact collision
+    that produced wikimedia:http429 in run49147914442 even while the slot
+    was being "honoured". Claiming the next slot under a lock means a waiter
+    only starts sleeping after the previous request has actually been sent.
+    """
+    with _WIKI_LOCK:
+        now = time.monotonic()
+        wait = _WIKI_SLOT["at"] - now
+        if wait > 0:
+            time.sleep(wait)
+        _WIKI_SLOT["at"] = time.monotonic() + _WIKI_RATE["interval"]
 
 
 def _wiki_backoff_for_429() -> None:

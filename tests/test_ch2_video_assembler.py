@@ -966,6 +966,44 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
             "the shared lane interval must grow so later scenes stop colliding",
         )
 
+    def test_slot_claim_is_race_free_across_batch_threads(self):
+        """Two batch threads must not wake on the same deadline.
+
+        The old slot read `at`, slept, then wrote `at` -- so the scene
+        batch's two threads computed identical deadlines, woke together and
+        fired together, which is why run49147914442 still saw
+        wikimedia:http429 while the slot was being "honoured". With the
+        lock, the second claimant only starts waiting after the first has
+        claimed its slot, so their requests land a full interval apart.
+        """
+        import threading as _threading
+
+        original_at = self.studio._WIKI_SLOT["at"]
+        original_interval = self.studio._WIKI_RATE["interval"]
+        self.addCleanup(self.studio._WIKI_SLOT.__setitem__, "at", original_at)
+        self.addCleanup(self.studio._WIKI_RATE.__setitem__, "interval", original_interval)
+        self.studio._WIKI_SLOT["at"] = 0.0
+        self.studio._WIKI_RATE["interval"] = 0.3
+        fired: list[float] = []
+        barrier = _threading.Barrier(2)
+
+        def worker():
+            barrier.wait()               # both threads enter together
+            self.studio._wait_for_wikimedia_slot()
+            fired.append(self.studio.time.monotonic())
+
+        threads = [_threading.Thread(target=worker) for _ in range(2)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join(timeout=10)
+        self.assertEqual(len(fired), 2, "both workers must finish")
+        gap = abs(fired[0] - fired[1])
+        self.assertGreaterEqual(
+            gap, 0.25,
+            f"workers fired {gap:.3f}s apart -- the slot is racing again",
+        )
+
     def test_fetch_failures_are_recorded_and_drained_for_the_annotation(self):
         """`synthetic_scenes_present:N/M` alone cannot tell a timeout from an
         empty search -- the produce annotation needs the reason."""
