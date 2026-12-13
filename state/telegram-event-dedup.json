@@ -246,6 +246,12 @@
       "status": "OK",
       "ts": 1797044188.276354
     },
+    "8611e98b4266f921dd112dee": {
+      "event": "Pipeline Error",
+      "lane": "FACEBOOK (TOONBAAZI)",
+      "status": "ERROR",
+      "ts": 1797137828.100109
+    },
     "87e9045097661af81adc9c58": {
       "event": "Pipeline Error",
       "lane": "CH1 (UNFORTUNATELY HUMAN)",
