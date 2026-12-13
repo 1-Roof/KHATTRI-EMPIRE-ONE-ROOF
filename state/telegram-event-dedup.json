@@ -90,6 +90,12 @@
       "status": "ERROR",
       "ts": 1796831045.740073
     },
+    "3b163549a52c4de1a279f7d5": {
+      "event": "Pipeline Error",
+      "lane": "CH1 (UNFORTUNATELY HUMAN)",
+      "status": "ERROR",
+      "ts": 1797162196.388531
+    },
     "3deb9ebd0d7b9eb6187bb468": {
       "event": "Pipeline Error",
       "lane": "CH1 (UNFORTUNATELY HUMAN)",
