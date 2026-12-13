@@ -243,6 +243,7 @@ class LiveRefusalTests(unittest.TestCase):
         """
         from scripts import ch3_youtube_publish as ch3
         from scripts import facebook_graph_publish as fb
+        from scripts import instagram_graph_publish as ig
 
         ch3_res = ch3.publish_video(
             Path("/no/draft.json"), Path("/no/video.mp4"), dry_run=True
@@ -255,6 +256,20 @@ class LiveRefusalTests(unittest.TestCase):
         self.assertTrue(fb_res["ok"])
         self.assertTrue(fb_res["dry_run"])
         self.assertFalse(fb_res["published"])
+
+        # Instagram held the same way: the preflight must carry the lock
+        # state in its report instead of raising before it can print.
+        ig_res = ig.publish_reel(
+            Path("/no/draft.json"), Path("/no/video.mp4"), dry_run=True
+        )
+        self.assertTrue(ig_res["ok"])
+        self.assertTrue(ig_res["dry_run"])
+        self.assertFalse(ig_res["published"])
+        self.assertIn(
+            ig_res["lock_state"], {"OPEN", "LOCKED_BY_OWNER", "LANE_NOT_AUTHORIZED"}
+        )
+        if ig_res["lock_state"] != "OPEN":
+            self.assertFalse(ig_res["lock_authorized"])
 
 
 if __name__ == "__main__":
