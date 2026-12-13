@@ -2,33 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-09T03:40:25.225890+00:00",
-   "subject": "bystander-effect-long-0",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-09T03:41:44.915701+00:00",
-   "subject": "bystander-effect-short-1",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-09T03:43:05.807367+00:00",
-   "subject": "bystander-effect-short-2",
-   "failed_criteria": []
-  },
-  {
    "channel": "CH3",
    "ok": false,
    "score": 55,
@@ -2295,7 +2268,55 @@
     "images_per_shot": 1.0,
     "reuse_suspected": false
    }
+  },
+  {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-13T18:46:42.274883+00:00",
+   "subject": "confirmation-bias-long-0",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/confirmation-bias-long-0.mp4",
+    "shots": 8,
+    "distinct_source_images": 8,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
+  },
+  {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-13T18:51:36.082233+00:00",
+   "subject": "confirmation-bias-short-1",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/confirmation-bias-short-1.mp4",
+    "shots": 5,
+    "distinct_source_images": 5,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
+  },
+  {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-13T18:56:20.824063+00:00",
+   "subject": "confirmation-bias-short-2",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/confirmation-bias-short-2.mp4",
+    "shots": 5,
+    "distinct_source_images": 5,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
   }
  ],
- "updated_at_utc": "2026-12-13T18:26:37.835858+00:00"
+ "updated_at_utc": "2026-12-13T18:56:20.824742+00:00"
 }
