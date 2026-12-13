@@ -408,15 +408,16 @@ class ProduceTests(unittest.TestCase):
                 size=FakeVideoAssembler.SHORT_SIZE,
             )
         self.assertEqual(voice.calls, 2)
-        # The first take reported a voice the owner never picked; the retry used
-        # the next owner-picked take, and only that one received a receipt.
+        # The first attempt reported a voice the owner never picked; the repair
+        # re-rendered with the SAME approved profile (never another take --
+        # reference layers may not narrate), and only that render got a receipt.
         self.assertNotEqual(actual, "kokoro_onnx:am_michael")
         self.assertTrue(voiceover.is_bucket_voice(actual))
         self.assertTrue(receipt.is_file())
         log = json.loads((self.root / voice_theme_heal.HEAL_LOG_REL).read_text(encoding="utf-8"))
         self.assertEqual(log["events"][0]["attempt"], 1)
         self.assertEqual(log["events"][0]["outcome"], "TAKE_UNAVAILABLE_VoiceThemeLockError")
-        self.assertEqual(log["events"][1]["outcome"], "HEALED_WITH_ANOTHER_OWNER_TAKE")
+        self.assertEqual(log["events"][1]["outcome"], "HEALED_WITH_APPROVED_VOICE_RETRY")
 
     def test_forced_topic_id_is_used(self):
         env = {"TELEGRAM_BOT_TOKEN": "tok", "TELEGRAM_CHAT_ID": "chat"}
@@ -1021,10 +1022,14 @@ class VoiceRotationTests(unittest.TestCase):
         lock_path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / voice_theme_heal.PREFERENCES_REL, lock_path)
 
-    def test_rotation_walks_the_three_takes_and_wraps(self):
+    def test_rotation_stays_on_the_owner_approved_voice(self):
+        # Roster rule (owner confirmation 2026-12-06): exactly one CH1 voice is
+        # approved for synthesis; the B/C reference layers must never narrate,
+        # so every cycle selects the slot carrying the approved voice instead
+        # of walking A -> B -> C into an Edge-TTS take.
         with mock.patch.object(autopilot, "ROOT", self.root):
             seen = [autopilot._next_voice_slot(self.root) for _ in range(4)]
-        self.assertEqual(seen, ["A", "B", "C", "A"])
+        self.assertEqual(seen, ["A", "A", "A", "A"])
 
     def test_rotation_memory_is_a_plain_slot_name(self):
         autopilot._next_voice_slot(self.root)
@@ -1042,6 +1047,34 @@ class VoiceRotationTests(unittest.TestCase):
         with mock.patch.object(autopilot, "ROOT", self.root):
             with self.assertRaises(voiceover.VoiceBucketError):
                 autopilot._next_voice_slot(self.root)
+
+    def test_rotation_refuses_a_bucket_with_no_approved_slot(self):
+        # A bucket whose slots are all reference-only takes must fail closed:
+        # no approved voice to select means no render, never an edge take.
+        # (approved_voice_id is mocked because it also verifies the approval
+        # digest, which any preferences edit would invalidate.)
+        with mock.patch.object(
+            autopilot.voice_theme_heal, "approved_voice_id",
+            return_value="kokoro_onnx:am_never_in_bucket",
+        ), mock.patch.object(autopilot, "ROOT", self.root):
+            with self.assertRaises(voiceover.VoiceBucketError) as caught:
+                autopilot._next_voice_slot(self.root)
+        self.assertIn("CH1_VOICE_BUCKET_NO_APPROVED_SLOT", str(caught.exception))
+
+    def test_render_refuses_a_reference_only_slot(self):
+        # Defense in depth: even if a caller hands in slot B/C directly, the
+        # render must refuse before synthesizing anything.
+        video = self.root / "renders" / "refuse.mp4"
+        video.parent.mkdir(parents=True, exist_ok=True)
+        video.write_bytes(b"BLOCK")
+        with mock.patch.object(autopilot, "ROOT", self.root):
+            with self.assertRaises(voice_theme_heal.VoiceThemeLockError) as caught:
+                autopilot._render_ch1_locked(
+                    FakeVoiceover(), FakeVideoAssembler(), "A locked test narration.",
+                    self.root / "renders" / "refuse.mp3", video,
+                    size=FakeVideoAssembler.SHORT_SIZE, voice_slot="B",
+                )
+        self.assertEqual(caught.exception.code, "UNAPPROVED_VOICE_SLOT")
 
 
 class RendererTakeTests(unittest.TestCase):

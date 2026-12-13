@@ -84,6 +84,21 @@ class SynthesizeToFileTests(unittest.TestCase):
                 )
             self.assertFalse(out.exists())
 
+    def test_locked_ch1_reference_only_take_never_narrates(self):
+        # Roster rule (owner confirmation 2026-12-06): the B/C Edge-TTS layers
+        # are reference-only. An exact-pin request for one of them must be
+        # refused before any audio is produced -- no edge branch, no fallback.
+        with tempfile.TemporaryDirectory() as tmp, \
+             mock.patch.object(voiceover, "_synthesize", side_effect=AssertionError("Edge fallback forbidden")):
+            out = Path(tmp) / "reference.mp3"
+            with self.assertRaises(voiceover.VoiceoverError) as caught:
+                voiceover.synthesize_to_file(
+                    "Locked narration.", out,
+                    exact_voice_id="edge_tts:en-US-BrianMultilingualNeural",
+                )
+            self.assertIn("not the owner-approved voice", str(caught.exception))
+            self.assertFalse(out.exists())
+
 
 class SynthesizeScriptsBundleTests(unittest.TestCase):
     @mock.patch.object(voiceover, "_synthesize", _fake_synthesize_writes_bytes)
