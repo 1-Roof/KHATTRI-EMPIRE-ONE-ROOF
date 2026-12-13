@@ -322,15 +322,13 @@ def publish_video(
     require_strict_qc: bool = True,
 ) -> dict[str, Any]:
     """Voice-lock wrapper around the unchanged CH3 gates and YouTube uploader."""
-    # Owner lock first: no lane publishes while config/owner-publish-lock.json
-    # says LOCKED. Checked before credentials, before the file, before any call.
-    lock = owner_publish_lock.evaluate("ch3")
-    if lock.get("authorized") is not True:
-        raise Ch3PublishRefused(
-            "owner publish lock refuses CH3: "
-            + str(lock.get("state")) + " (" + str(lock.get("reason")) + ")"
-        )
     if dry_run:
+        # Read-only preflight, before the lock: the gate step writes this
+        # report so the operator can SEE the lane state, and the workflow
+        # already announces "produce but not publish" when the lock holds.
+        # Refusing here turned that intended hold into a daily red run plus
+        # an owner error ping. Every real upload path below still hits the
+        # lock first, and the core re-checks it independently.
         return _publish_video_core(
             draft_path,
             video_path,
@@ -338,6 +336,15 @@ def publish_video(
             privacy=privacy,
             root=root,
             require_strict_qc=require_strict_qc,
+        )
+    # Owner lock first (real uploads): no lane publishes while
+    # config/owner-publish-lock.json withholds the lane. Checked before
+    # credentials, before the file, before any call.
+    lock = owner_publish_lock.evaluate("ch3")
+    if lock.get("authorized") is not True:
+        raise Ch3PublishRefused(
+            "owner publish lock refuses CH3: "
+            + str(lock.get("state")) + " (" + str(lock.get("reason")) + ")"
         )
     repair_count = 0
 
