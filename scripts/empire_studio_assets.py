@@ -469,7 +469,11 @@ def _validate_and_fit_image(raw_bytes: bytes, out_path: Path, width: int, height
         return False
 
 
-def _fetch_pollinations_image(prompt: str, width: int, height: int, seed: int, timeout: float = 24.0) -> bytes | None:
+def _fetch_pollinations_image(prompt: str, width: int, height: int, seed: int, timeout: float = 45.0) -> bytes | None:
+    #45s not24s: a768x1344 Flux generation routinely exceeds24s when the
+    # batch is warm and the provider is queueing, and a timeout here does not
+    # read as "slow" downstream -- it reads as no image, and the scene goes
+    # to the synthetic plate the variety gate refuses.
     # Keep aspect ratio exact while asking Flux for crisp 768-side generation
     if height > width:
         gw, gh = 768, 1344
@@ -572,6 +576,20 @@ _STYLE_WORDS = frozenset({
     "psychology", "psychological", "tension", "metaphor", "dark", "subtle",
     "sharp", "soft", "lighting", "lit", "rim", "isolated", "minimalist",
 })
+
+
+def _backdrop_phrase(prompt: str, max_words: int = 7) -> str:
+    """The first clause of a styled art prompt, style words stripped.
+
+    Backdrops are written as photo subjects ("lone silhouette standing under
+    flickering streetlight raining alley"), which is what an editorial file
+    search can actually match -- unlike the topic prose in the second clause.
+    """
+    clauses = [c for c in prompt.split(",") if c and c.strip()]
+    if not clauses:
+        return ""
+    words = [w for w in re.split(r"[^A-Za-z0-9'-]+", clauses[0]) if w]
+    return " ".join([w for w in words if w.lower() not in _STYLE_WORDS][:max_words]).strip()
 
 
 def _search_phrase_from_prompt(
@@ -729,6 +747,21 @@ def fetch_cinematic_visual(
                 return {"ok": True, "path": str(out_path), "source": "nasa_images"}
 
         derived = query or _search_phrase_from_prompt(prompt, variant=seed + round_idx)
+        if not query and round_idx == 1:
+            # Round two searches the BACKDROP clause instead of the topic
+            # clause. The topic clause varies per scene -- which is exactly
+            # why it is preferred -- but it is a prose fragment ("The door
+            # opens slowly and the visitor") and Commons has no file described
+            # that way, so the editorial leg kept coming back empty for
+            # precisely the scenes that needed it (2026-12-13:7/8 scenes on
+            # the long fell to the synthetic plate while the workflow probe,
+            # which searches backdrop phrasing, fetched and validated a real
+            # photograph on the same run). The backdrop IS a photo subject;
+            # variant stays topic-seeded, so scenes still rotate to different
+            # candidates instead of all landing on one top hit.
+            backdrop = _backdrop_phrase(prompt)
+            if backdrop:
+                derived = backdrop
         if derived:
             raw_wiki = _fetch_wikimedia_image(derived, variant=wiki_variant + round_idx)
             if raw_wiki and _validate_and_fit_image(raw_wiki, out_path, width, height):

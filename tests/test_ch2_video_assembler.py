@@ -726,6 +726,45 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
         self.assertNotEqual(seen_seeds[0], seen_seeds[1], "retry repeated the failed seed")
         sleep.assert_called_once()
 
+    def test_second_round_searches_the_backdrop_not_the_topic_prose(self):
+        """The topic clause varies but is prose; the backdrop is a photo subject.
+
+        Commons has no file described as "The door opens slowly and the
+        visitor", so the editorial leg returned empty for exactly the scenes
+        that needed it while the workflow probe -- which searches backdrop
+        phrasing -- fetched and validated a real photograph on the same run.
+        Round two must switch queries, not repeat the one that failed.
+        """
+        seen_queries = []
+
+        def _wiki(query, timeout=15.0, variant=0):
+            seen_queries.append(query)
+            return None if len(seen_queries) == 1 else b"x" * 20_000
+
+        prompt = (
+            "lone silhouette under a streetlight in a rainy alley, noir, "
+            "dark psychology visual metaphor for: The door opens slowly "
+            "and the visitor stands there waiting"
+        )
+        with mock.patch.object(self.studio, "_fetch_pollinations_image", return_value=None), \
+             mock.patch.object(self.studio, "_fetch_wikimedia_image", side_effect=_wiki), \
+             mock.patch.object(self.studio, "_validate_and_fit_image", return_value=True), \
+             mock.patch.object(self.studio.time, "sleep"):
+            result = self.studio.fetch_cinematic_visual(prompt, self._spec(), seed=4242)
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(len(seen_queries), 2)
+        self.assertNotEqual(seen_queries[0], seen_queries[1])
+        # Round one keeps the varying topic clause (the slideshow guard).
+        self.assertIn("door", seen_queries[0])
+        # Round two falls back to the backdrop photo subject.
+        self.assertIn("silhouette", seen_queries[1])
+        self.assertNotIn("visitor", seen_queries[1])
+
+    def test_pollinations_timeout_has_room_for_a_queued_generation(self) -> None:
+        import inspect
+        default = inspect.signature(self.studio._fetch_pollinations_image).parameters["timeout"].default
+        self.assertGreaterEqual(default, 40.0)
+
     def test_a_transient_wikimedia_miss_retries_with_a_different_variant(self):
         """Wikimedia's ordered results make an identical retry useless anyway."""
         seen_variants = []

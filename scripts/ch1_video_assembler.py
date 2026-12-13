@@ -369,7 +369,11 @@ def _prepare_ch1_scenes(scenes: list[str], size: tuple[int, int], cache_dir: Pat
         )
 
     results = (
-        studio.fetch_cinematic_visuals_batch(specs, width=width, height=height, max_workers=4)
+        # Two workers, not four: the batch is what the providers rate-limit
+        # (the workflow probe -- a single request -- succeeds on the same run
+        # that sees the four-wide burst refused), and a refused burst lands
+        # the scene on the synthetic plate the variety gate holds.
+        studio.fetch_cinematic_visuals_batch(specs, width=width, height=height, max_workers=2)
         if allow_remote
         else [{"ok": False} for _ in specs]
     )
