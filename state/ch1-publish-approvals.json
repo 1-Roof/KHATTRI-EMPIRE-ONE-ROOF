@@ -1,5 +1,15 @@
 {
   "requests": {
+    "03ffa1fa7aef86c2a670cdb484676a2e341ebedce620e1ba4b8180f09b5df7e8": {
+      "auto_approved": true,
+      "consumed": false,
+      "decided_at": 1797186531,
+      "description_preview": "",
+      "message_id": null,
+      "requested_at": 1797186397,
+      "status": "approved",
+      "title": "Negging: Why a backhanded compliment does more work on you than it looks like #shorts"
+    },
     "06e15bfdbbfb8ccfa42d696cf9147f2753f2ff7bef3027e9ef520a124897ae55": {
       "auto_approved": true,
       "consumed": false,
@@ -99,6 +109,16 @@
       "requested_at": 1797156136,
       "status": "approved",
       "title": "Identity Threat: Why people defend a mistake instead of fixing it"
+    },
+    "2371aa6d5495586449f4cfe37a24bebba2a49dc51e0f8ca298bc9e81a3cc2608": {
+      "auto_approved": true,
+      "consumed": false,
+      "decided_at": 1797186588,
+      "description_preview": "",
+      "message_id": null,
+      "requested_at": 1797186240,
+      "status": "approved",
+      "title": "Negging: Why a backhanded compliment does more work on you than it looks like #shorts"
     },
     "243e7dd2eb219593b556bdc62221af414ea4be242e2c46be10253997ac89ec78": {
       "auto_approved": true,
@@ -999,6 +1019,16 @@
       "requested_at": 1797043864,
       "status": "approved",
       "title": "Clock Shifting: Why you are always the one who is late, wrong, or confused"
+    },
+    "d4fe5ce61b65204d29d8a9dd27603c04f3d85f5d4ba7fc7da32b3d6d00641501": {
+      "auto_approved": true,
+      "consumed": false,
+      "decided_at": 1797186067,
+      "description_preview": "",
+      "message_id": null,
+      "requested_at": 1797186067,
+      "status": "approved",
+      "title": "Negging: Why a backhanded compliment does more work on you than it looks like"
     },
     "d575e876649e8cd8bad6359dfd2a3311a906128951bae0224b50223a275ea2b5": {
       "auto_approved": true,
