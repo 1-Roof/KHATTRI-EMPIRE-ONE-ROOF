@@ -557,15 +557,49 @@ def _fetch_nasa_image(query: str, timeout: float = 15.0) -> bytes | None:
 
 _WIKI_SLOT = {"at": 0.0}
 _WIKI_MIN_INTERVAL = 1.0
+# Live interval the slot waits on: starts at the courtesy minimum and grows
+# when the server answers429 (see _wiki_backoff_for_429). Module-level state
+# on purpose -- every scene fetch in this process shares one politeness.
+_WIKI_RATE = {"interval": _WIKI_MIN_INTERVAL}
 
 
 def _wait_for_wikimedia_slot() -> None:
     """Serialize Wikimedia searches to one per second (courtesy throttle)."""
     now = time.monotonic()
-    wait = _WIKI_MIN_INTERVAL - (now - _WIKI_SLOT["at"])
+    wait = _WIKI_RATE["interval"] - (now - _WIKI_SLOT["at"])
     if wait > 0:
         time.sleep(wait)
     _WIKI_SLOT["at"] = time.monotonic()
+
+
+def _wiki_backoff_for_429() -> None:
+    """A429 means the whole lane is asking too fast, not this one request.
+
+    Run49147914442 lost three long-form scenes to wikimedia:http429 while the
+    one-per-second slot was still "honoured": concurrent workers each waited
+    a second and then collided anyway. Doubling the shared interval (capped)
+    slows every later search AND thumb in this process, which is what the
+    server actually asked for; the retry below then spends that courtesy.
+    """
+    _WIKI_RATE["interval"] = min(6.0, max(_WIKI_RATE["interval"], _WIKI_MIN_INTERVAL) * 2.0)
+
+
+def _open_with_429_retry(req: Any, timeout: float) -> Any:
+    """One polite retry after a429, at the now-slower lane interval."""
+    try:
+        return urllib.request.urlopen(req, timeout=timeout)
+    except urllib.error.HTTPError as exc:
+        if exc.code != 429:
+            raise
+        # A throttled thumb stays visible in the run annotation even when the
+        # retry recovers it: the reason list is how the next diagnosis starts.
+        # (Search429s are noted by the caller only when they stay failed, so
+        # one request never counts twice.)
+        if "api.php" not in str(getattr(req, "full_url", "") or ""):
+            _note_fetch_failure("wikimedia:thumb_http429")
+        _wiki_backoff_for_429()
+        _wait_for_wikimedia_slot()
+        return urllib.request.urlopen(req, timeout=timeout)
 
 
 def _fetch_wikimedia_image(
@@ -613,7 +647,7 @@ def _fetch_wikimedia_image(
             )
             _wait_for_wikimedia_slot()
             req = urllib.request.Request(url, headers={"User-Agent": "KhattriEmpireStudio/1.0"})
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with _open_with_429_retry(req, timeout) as resp:
                 doc = json.loads(resp.read().decode("utf-8"))
             pages = ((doc.get("query") or {}).get("pages")) or {}
             ordered = list(pages.values())
@@ -637,7 +671,7 @@ def _fetch_wikimedia_image(
                 _wait_for_wikimedia_slot()
                 try:
                     r2 = urllib.request.Request(thumb, headers={"User-Agent": "KhattriEmpireStudio/1.0"})
-                    with urllib.request.urlopen(r2, timeout=timeout) as ir:
+                    with _open_with_429_retry(r2, timeout) as ir:
                         data = ir.read(16_000_000)
                         if len(data) > 12_000:
                             return data

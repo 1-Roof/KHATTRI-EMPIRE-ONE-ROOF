@@ -176,6 +176,35 @@ class ScriptContentHonestyTests(unittest.TestCase):
             "(run49131218088 refused the second take as already published)",
         )
 
+    def test_second_short_opens_distinctly_so_publish_dedup_cannot_refuse_it(self):
+        """Both shorts used to open with the topic hook VERBATIM.
+
+        Publish dedup compares the first twelve spoken words against every
+        published narration, so once short A went live (run49147914442,
+        video MGPPvV9JZQU) short B of the same topic was refused as
+        "this narration was already published" -- every single time. The
+        second short now opens with a fixed you-addressed bridge anchored
+        to the topic title: different first words, still the bank's hook
+        right behind it.
+        """
+        import re
+
+        def opening_words(text, n=12):
+            cleaned = re.sub(r"[^a-z0-9\s']+", " ", text.casefold())
+            return [w for w in cleaned.split() if w][:n]
+
+        bundle = writer.build_scripts_for_topic(SAMPLE_TOPIC)
+        first = bundle["shorts"][0]["narration_text"]
+        second = bundle["shorts"][1]["narration_text"]
+        self.assertNotEqual(
+            opening_words(first), opening_words(second),
+            "identical openings are refused by already_published_phrase",
+        )
+        self.assertRegex(second[:160], r"\b(you|your)\b",
+                         "the anchor gate demands the you-address in the opener")
+        self.assertIn(SAMPLE_TOPIC["hook"], second,
+                      "the bridge replaces only the position, never the hook")
+
 
 class EndToEndRunTests(unittest.TestCase):
     def test_run_writes_output_file_and_rotation_state(self):
