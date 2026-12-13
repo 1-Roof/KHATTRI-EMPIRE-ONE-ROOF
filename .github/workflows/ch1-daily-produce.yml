@@ -75,7 +75,13 @@ jobs:
   produce:
     if: ${{ github.event_name == 'workflow_dispatch' || vars.CH1_AUTOPILOT_PRODUCE_ENABLED == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    #45, not30: successful produces already ran20-26 minutes, and the
+    # Openverse real-photo leg (PRs #641-#642) downloads full-size frames
+    # instead of thumbnails. Run49171966578 completed its renders, QC,
+    # premium grades, state persist and artifact upload and was still
+    # cancelled at30m29s on the trailing steps -- the midnight quota-reset
+    # cycle must not lose its review copies to the same margin.
+    timeout-minutes: 45
     env:
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
