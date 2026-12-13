@@ -95,6 +95,22 @@
       "outcome": "HEALED_WITH_ANOTHER_OWNER_TAKE",
       "preference_digest": "a71bbe41ef199479334063c0d7a11c75c4ec10c2bb4fdb87f8a1ec8c12d10e46",
       "video_sha256": "228e865e276f33830002375fcc57f8601bd828a291cd2b3117354463db7d43d6"
+    },
+    {
+      "at_utc": "2026-12-13T10:52:42.043344+00:00",
+      "attempt": 1,
+      "channel": "CH1",
+      "outcome": "TAKE_UNAVAILABLE_VoiceoverError",
+      "preference_digest": "a71bbe41ef199479334063c0d7a11c75c4ec10c2bb4fdb87f8a1ec8c12d10e46",
+      "video_sha256": null
+    },
+    {
+      "at_utc": "2026-12-13T10:53:38.161064+00:00",
+      "attempt": 1,
+      "channel": "CH1",
+      "outcome": "HEALED_WITH_ANOTHER_OWNER_TAKE",
+      "preference_digest": "a71bbe41ef199479334063c0d7a11c75c4ec10c2bb4fdb87f8a1ec8c12d10e46",
+      "video_sha256": "243e7dd2eb219593b556bdc62221af414ea4be242e2c46be10253997ac89ec78"
     }
   ],
   "schema": "OWNER_VOICE_THEME_HEAL_LOG_V1"

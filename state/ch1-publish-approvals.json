@@ -1,5 +1,15 @@
 {
   "requests": {
+    "06e15bfdbbfb8ccfa42d696cf9147f2753f2ff7bef3027e9ef520a124897ae55": {
+      "auto_approved": true,
+      "consumed": false,
+      "decided_at": 1797159068,
+      "description_preview": "",
+      "message_id": null,
+      "requested_at": 1797159068,
+      "status": "approved",
+      "title": "The Unspoken Boundary: Why the rule works only after you get angry"
+    },
     "0b34c35c1c58103e59584d907c4ea02c1d57ab08d86e45a7811bc18860c2444f": {
       "auto_approved": true,
       "consumed": true,
@@ -89,6 +99,16 @@
       "requested_at": 1797156136,
       "status": "approved",
       "title": "Identity Threat: Why people defend a mistake instead of fixing it"
+    },
+    "243e7dd2eb219593b556bdc62221af414ea4be242e2c46be10253997ac89ec78": {
+      "auto_approved": true,
+      "consumed": false,
+      "decided_at": 1797159256,
+      "description_preview": "",
+      "message_id": null,
+      "requested_at": 1797159256,
+      "status": "approved",
+      "title": "The Unspoken Boundary: Why the rule works only after you get angry #shorts"
     },
     "28fdec40125c8572a56d952b49bfde932df074c0e66add31996c6a2a82214eee": {
       "auto_approved": true,
@@ -869,6 +889,16 @@
       "requested_at": 1796370011,
       "status": "approved",
       "title": "DARVO #shorts"
+    },
+    "e12a5ceb817cab9bb4c8a1680502e715e19d41e51c5f9653a5ce68917bbb7d7b": {
+      "auto_approved": true,
+      "consumed": false,
+      "decided_at": 1797159150,
+      "description_preview": "",
+      "message_id": null,
+      "requested_at": 1797159150,
+      "status": "approved",
+      "title": "The Unspoken Boundary: Why the rule works only after you get angry #shorts"
     },
     "e27f6dc067e45b2db79a2918db6fd28c2d0e5289c0db5f277802574f03098fec": {
       "auto_approved": true,
