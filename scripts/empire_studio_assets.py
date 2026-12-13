@@ -556,6 +556,48 @@ def _fetch_nasa_image(query: str, timeout: float = 15.0) -> bytes | None:
     return None
 
 
+# Function words a full-text photo search must not be forced to satisfy.
+# A backdrop phrase like "lone silhouette standing under flickering
+# streetlight raining alley" is seven terms; on the CC0/public-domain subset
+# the combination matched nothing at all (run 49165512866: fourteen
+# openverse:empty_results in a row,7/8 scenes then refused by the variety
+# gate). The ladder below re-asks with these dropped, then with the densest
+# subject window, so a long phrase degrades into a shorter one instead of
+# into a procedural plate.
+_OPENVERSE_STOPWORDS = frozenset({
+    "a", "an", "the", "in", "on", "of", "with", "under", "over", "at", "by",
+    "to", "from", "into", "onto", "through", "while", "as", "and", "or",
+})
+
+
+def _openverse_query_ladder(q: str) -> list[str]:
+    """Search phrases from the full backdrop phrase down to a short subject.
+
+    Entry order is preserved and duplicates are dropped; the first entry is
+    always the original query so existing callers and tests see no change in
+    the happy path.
+    """
+    words = [w for w in str(q or "").split() if w]
+    if not words:
+        return []
+    ladder: list[str] = [" ".join(words)]
+    core = [w for w in words if w.casefold() not in _OPENVERSE_STOPWORDS]
+    if core:
+        condensed = " ".join(core)
+        if condensed.casefold() != ladder[0].casefold():
+            ladder.append(condensed)
+        if len(core) > 3:
+            ladder.append(" ".join(core[:3]))
+    seen: set[str] = set()
+    out: list[str] = []
+    for item in ladder:
+        key = item.casefold()
+        if key not in seen:
+            seen.add(key)
+            out.append(item)
+    return out
+
+
 def _fetch_openverse_image(query: str, variant: int = 0, timeout: float = 20.0) -> bytes | None:
     """Real, freely-licensed photographs from the Openverse API (no key).
 
@@ -567,27 +609,40 @@ def _fetch_openverse_image(query: str, variant: int = 0, timeout: float = 20.0) 
     consecutive scenes built on the same backdrop still get different
     photographs instead of the first one every time. Every candidate goes
     through the same download validator as the other legs.
+
+    The query walks `_openverse_query_ladder`: an empty answer for the full
+    phrase re-asks with a shorter one before the scene is declared missing,
+    and a total miss records WHICH phrase and WHAT count came back so the
+    next red run says more than "empty".
     """
     q = " ".join(str(query or "").split())
     if not q:
         return None
-    params = urllib.parse.urlencode({
-        "q": q[:120],
-        "license": "cc0,pdm",
-        "page_size": "20",
-        "mature": "false",
-    })
-    api_url = f"https://api.openverse.org/v1/images/?{params}"
-    try:
-        req = urllib.request.Request(api_url, headers={"User-Agent": "KhattriEmpireStudio/1.0"})
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            doc = json.loads(resp.read().decode("utf-8"))
-    except Exception as exc:  # noqa: BLE001 - a missing source is an honest miss
-        _note_fetch_failure(f"openverse:http{getattr(exc, 'code', 0) or 'x'}")
-        return None
-    results = doc.get("results") if isinstance(doc, dict) else None
-    if not isinstance(results, list) or not results:
-        _note_fetch_failure("openverse:empty_results")
+    results: list[Any] = []
+    last_evidence = ""
+    for search_q in _openverse_query_ladder(q):
+        params = urllib.parse.urlencode({
+            "q": search_q[:120],
+            "license": "cc0,pdm",
+            "page_size": "20",
+            "mature": "false",
+        })
+        api_url = f"https://api.openverse.org/v1/images/?{params}"
+        try:
+            req = urllib.request.Request(api_url, headers={"User-Agent": "KhattriEmpireStudio/1.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                doc = json.loads(resp.read().decode("utf-8"))
+        except Exception as exc:  # noqa: BLE001 - a missing source is an honest miss
+            _note_fetch_failure(f"openverse:http{getattr(exc, 'code', 0) or 'x'}")
+            return None
+        chunk = doc.get("results") if isinstance(doc, dict) else None
+        if isinstance(chunk, list) and chunk:
+            results = chunk
+            break
+        count = doc.get("result_count") if isinstance(doc, dict) else "?"
+        last_evidence = f"q={search_q[:40]!r} rc={count}"
+    if not results:
+        _note_fetch_failure(f"openverse:empty_results {last_evidence}".strip())
         return None
     for offset in range(len(results)):
         pick = results[(int(variant) + offset) % len(results)]

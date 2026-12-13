@@ -698,6 +698,27 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
         self.assertIn("silhouette", ov.call_args.args[0])
         self.assertNotIn("noir", ov.call_args.args[0])
 
+    def test_openverse_query_ladder_shortens_a_long_backdrop_phrase(self):
+        """Full phrase first (unchanged happy path), then shorter re-asks."""
+        from scripts import empire_studio_assets as studio
+        ladder = studio._openverse_query_ladder(
+            "lone silhouette standing under flickering streetlight raining alley"
+        )
+        self.assertEqual(
+            ladder[0],
+            "lone silhouette standing under flickering streetlight raining alley",
+        )
+        self.assertGreaterEqual(len(ladder), 2)
+        # The condensed entry drops function words but keeps the subject.
+        self.assertNotIn("under", ladder[1].split())
+        self.assertIn("silhouette", ladder[1])
+        # The window entry is three words or fewer.
+        self.assertLessEqual(len(ladder[-1].split()), 3)
+        # No duplicates even when the phrase is already short.
+        self.assertEqual(
+            studio._openverse_query_ladder("dark alley"), ["dark alley"],
+        )
+
     def test_ch1_scene_prep_never_requests_wikimedia(self):
         """The CH1 assembler wires the ban into the batch call itself."""
         from scripts import ch1_video_assembler as assembler_mod
@@ -1299,3 +1320,96 @@ class SearchPhraseVariesTests(unittest.TestCase):
         self.assertIsNotNone(second)
         self.assertEqual(len(downloads), 2, downloads)
         self.assertNotEqual(downloads[0], downloads[1], downloads)
+
+
+class OpenverseFetchLadderTests(unittest.TestCase):
+    """Direct tests of the Openverse fetch leg (no setUp-level mock here).
+
+    EditorialFallbackWithoutQueryTests replaces _fetch_openverse_image for
+    every test in that class, so the ladder's own behaviour -- an empty
+    full-phrase answer re-asking with a shorter one -- is pinned from a
+    clean class where the real function is under test.
+    """
+
+    def test_openverse_retries_a_shorter_phrase_before_declaring_a_miss(self):
+        """An empty first search re-asks; only then is the scene missing.
+
+        Run 49165512866 answered every one of the fourteen full-phrase
+        searches with zero results, so the leg must shorten the query
+        itself instead of handing the scene to the procedural fallback.
+        """
+        from scripts import empire_studio_assets as studio
+        import json as _json
+        from urllib.parse import urlparse, parse_qs
+
+        searches: list[str] = []
+
+        class _Resp:
+            def __init__(self, payload: bytes):
+                self._payload = payload
+
+            def read(self, size: int = -1) -> bytes:
+                return self._payload if size is None or size < 0 else self._payload[:size]
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc) -> bool:
+                return False
+
+        def fake_urlopen(req, timeout=0):
+            url = getattr(req, "full_url", str(req))
+            if "api.openverse.org" in url:
+                searches.append(url)
+                if len(searches) == 1:
+                    return _Resp(_json.dumps(
+                        {"results": [], "result_count": 0}
+                    ).encode("utf-8"))
+                return _Resp(_json.dumps(
+                    {"results": [{"url": "https://example.invalid/p.jpg"}],
+                     "result_count": 1}
+                ).encode("utf-8"))
+            return _Resp(b"y" * 20_000)
+
+        with mock.patch.object(studio.urllib.request, "urlopen",
+                               side_effect=fake_urlopen), \
+             mock.patch.object(studio, "_validate_and_fit_image",
+                               return_value=True):
+            out = studio._fetch_openverse_image(
+                "lone silhouette standing under flickering streetlight"
+            )
+        self.assertIsNotNone(out)
+        self.assertEqual(len(searches), 2)
+        first_q = parse_qs(urlparse(searches[0]).query)["q"][0]
+        second_q = parse_qs(urlparse(searches[1]).query)["q"][0]
+        self.assertIn("under", first_q.split())
+        self.assertNotIn("under", second_q.split())
+        self.assertIn("silhouette", second_q)
+
+    def test_openverse_total_miss_records_phrase_and_count(self):
+        """A total miss says which phrase came back empty, not just 'empty'."""
+        from scripts import empire_studio_assets as studio
+        import json as _json
+
+        class _Resp:
+            def read(self) -> bytes:
+                return _json.dumps(
+                    {"results": [], "result_count": 0}
+                ).encode("utf-8")
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc) -> bool:
+                return False
+
+        studio._FETCH_FAILURES.clear()
+        with mock.patch.object(studio.urllib.request, "urlopen",
+                               return_value=_Resp()):
+            out = studio._fetch_openverse_image("flickering streetlight rain")
+        self.assertIsNone(out)
+        joined = " | ".join(studio._FETCH_FAILURES)
+        studio._FETCH_FAILURES.clear()
+        self.assertIn("openverse:empty_results", joined)
+        self.assertIn("rc=0", joined)
+        self.assertIn("streetlight", joined)
