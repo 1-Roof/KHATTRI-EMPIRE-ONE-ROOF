@@ -469,6 +469,28 @@ def _validate_and_fit_image(raw_bytes: bytes, out_path: Path, width: int, height
         return False
 
 
+# --- bounded fetch diagnostics -------------------------------------------
+# The fetchers return None for every failure mode, which is right for callers
+# but leaves the produce annotation saying only "the scene fell back" with no
+# way to tell a timeout from an empty search from a rejected image. Failures
+# append here (GIL-safe) and the assembler drains them into one ::notice so
+# the next red run explains itself.
+_FETCH_FAILURES: list[str] = []
+
+
+def _note_fetch_failure(tag: str) -> None:
+    _FETCH_FAILURES.append(tag)
+    if len(_FETCH_FAILURES) > 60:
+        del _FETCH_FAILURES[:30]
+
+
+def take_fetch_failures() -> list[str]:
+    """Drain recorded fetch-failure reasons since the last call."""
+    drained = list(_FETCH_FAILURES)
+    del _FETCH_FAILURES[:]
+    return drained
+
+
 def _fetch_pollinations_image(prompt: str, width: int, height: int, seed: int, timeout: float = 45.0) -> bytes | None:
     #45s not24s: a768x1344 Flux generation routinely exceeds24s when the
     # batch is warm and the provider is queueing, and a timeout here does not
@@ -490,14 +512,24 @@ def _fetch_pollinations_image(prompt: str, width: int, height: int, seed: int, t
     req = urllib.request.Request(url, headers={"User-Agent": "KhattriEmpireStudio/1.0"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            if getattr(resp, "status", 200) != 200:
+            status = getattr(resp, "status", 200)
+            if status != 200:
+                _note_fetch_failure(f"pollinations:http{status}")
                 return None
             ctype = str(resp.headers.get("Content-Type") or "").lower()
             if ctype and "image/" not in ctype:
+                _note_fetch_failure(f"pollinations:ctype:{ctype[:30]}")
                 return None
             data = resp.read(16_000_000)
-            return data if len(data) > 8192 else None
-    except Exception:
+            if len(data) <= 8192:
+                _note_fetch_failure(f"pollinations:tiny:{len(data)}")
+                return None
+            return data
+    except urllib.error.HTTPError as exc:
+        _note_fetch_failure(f"pollinations:http{exc.code}")
+        return None
+    except Exception as exc:
+        _note_fetch_failure(f"pollinations:{type(exc).__name__}")
         return None
 
 
@@ -545,7 +577,10 @@ def _fetch_wikimedia_image(
             doc = json.loads(resp.read().decode("utf-8"))
         pages = ((doc.get("query") or {}).get("pages")) or {}
         ordered = list(pages.values())
-        if ordered and variant:
+        if not ordered:
+            _note_fetch_failure("wikimedia:empty_results")
+            return None
+        if variant:
             shift = variant % len(ordered)
             ordered = ordered[shift:] + ordered[:shift]
         for page in ordered:
@@ -561,7 +596,13 @@ def _fetch_wikimedia_image(
                         data = ir.read(16_000_000)
                         if len(data) > 12_000:
                             return data
-    except Exception:
+        _note_fetch_failure("wikimedia:no_usable_candidate")
+        return None
+    except urllib.error.HTTPError as exc:
+        _note_fetch_failure(f"wikimedia:http{exc.code}")
+        return None
+    except Exception as exc:
+        _note_fetch_failure(f"wikimedia:{type(exc).__name__}")
         return None
     return None
 

@@ -327,7 +327,24 @@ def _split_scenes(narration_text: str, is_vertical: bool) -> list[str]:
     else:
         target_scenes = max(8, math.ceil(words / 45))
     if len(sentences) <= target_scenes:
-        return sentences
+        # The word-based target can outrun the sentence count: a script of
+        # few long sentences would cap at len(sentences) scenes and fall
+        # below the floor (observed: a retry render measured1.83/min).
+        # Split the longest sentence at clause boundaries until the target
+        # is reachable; a clause cut is readable as a caption, and the
+        # narration audio is untouched.
+        if target_scenes <= len(sentences):
+            return sentences
+        units = list(sentences)
+        while len(units) < target_scenes:
+            idx = max(range(len(units)), key=lambda i: len(units[i].split()))
+            parts = re.split(r"(?<=[,;:])\s+", units[idx])
+            parts = [p.strip() for p in parts if p.strip()]
+            if len(parts) < 2:
+                break  # nothing left to split cleanly
+            mid = len(parts) // 2
+            units[idx:idx + 1] = [" ".join(parts[:mid]), " ".join(parts[mid:])]
+        return units
     # Distribute sentences into EXACTLY target_scenes groups. The previous
     # uniform ceil() grouping undershot its own target (20 sentences against
     # a target of9 grouped by3 -> only7 scenes), which silently pulled the
@@ -377,6 +394,23 @@ def _prepare_ch1_scenes(scenes: list[str], size: tuple[int, int], cache_dir: Pat
         if allow_remote
         else [{"ok": False} for _ in specs]
     )
+    # One line that explains a held run: how many scenes missed remote and
+    # exactly why (timeout vs empty search vs rejected image). Without this
+    # the only evidence is `synthetic_scenes_present:N/M`, which cannot tell
+    # a provider outage from a phrase Commons has no file for.
+    failures = studio.take_fetch_failures()
+    missed = sum(1 for r in results if not r.get("ok"))
+    if missed or failures:
+        reasons: dict[str, int] = {}
+        for tag in failures:
+            reasons[tag] = reasons.get(tag, 0) + 1
+        print(
+            "::notice::ch1_scene_fetch "
+            + json.dumps({"missed_scenes": missed, "total_scenes": len(results),
+                          "reasons": reasons}),
+            file=sys.stderr,
+        )
+
     imgs: list[Any] = []
     scene_meta: list[dict[str, Any]] = []
     for idx, (spec, res) in enumerate(zip(specs, results)):

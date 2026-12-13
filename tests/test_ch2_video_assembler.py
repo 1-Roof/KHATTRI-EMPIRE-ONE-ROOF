@@ -765,6 +765,19 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
         default = inspect.signature(self.studio._fetch_pollinations_image).parameters["timeout"].default
         self.assertGreaterEqual(default, 40.0)
 
+    def test_fetch_failures_are_recorded_and_drained_for_the_annotation(self):
+        """`synthetic_scenes_present:N/M` alone cannot tell a timeout from an
+        empty search -- the produce annotation needs the reason."""
+        self.studio.take_fetch_failures()  # start from a clean slate
+        with mock.patch.object(self.studio.urllib.request, "urlopen",
+                               side_effect=TimeoutError("slow")):
+            result = self.studio._fetch_pollinations_image("a dark alley", 768, 1344, seed=1)
+        self.assertIsNone(result)
+        drained = self.studio.take_fetch_failures()
+        self.assertTrue(any(t.startswith("pollinations:") for t in drained), drained)
+        # Drained means drained: a second call must not repeat the report.
+        self.assertEqual(self.studio.take_fetch_failures(), [])
+
     def test_a_transient_wikimedia_miss_retries_with_a_different_variant(self):
         """Wikimedia's ordered results make an identical retry useless anyway."""
         seen_variants = []
