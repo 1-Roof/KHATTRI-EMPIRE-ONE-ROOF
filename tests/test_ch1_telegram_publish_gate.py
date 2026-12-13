@@ -201,15 +201,17 @@ class Ch1TelegramPublishGateTests(unittest.TestCase):
                                   "reason": "lane not opened"}):
             self.assertFalse(gate.auto_approve_enabled())
 
-    def test_the_switch_is_active_for_the_owner_reopened_lane(self):
-        """Shipped file (ch1 reopened, owner direction 2026-12-12) + switch on.
+    def test_the_switch_yields_to_the_owner_quality_hold(self):
+        """Shipped file (ch1 held, owner quality verdict 2026-12-13) + switch on.
 
         The yield mechanism above is unchanged; what changed is the reviewed
-        file the mechanism reads, so this pins the new shipped state: the
-        switch is live exactly for the lane the owner reopened.
+        file the mechanism reads, so this pins the new shipped state: even
+        with the AUTOAPPROVE switch on, the owner's quality hold wins and
+        nothing auto-approves on CH1 ("video ghatiya voice ghatiya",
+        wikimedia scene images banned).
         """
         with mock.patch.dict("os.environ", {gate.AUTO_APPROVE_ENV: "true"}, clear=False):
-            self.assertTrue(gate.auto_approve_enabled())
+            self.assertFalse(gate.auto_approve_enabled())
 
     def test_an_unreadable_lock_is_not_an_approval(self):
         from scripts import owner_publish_lock

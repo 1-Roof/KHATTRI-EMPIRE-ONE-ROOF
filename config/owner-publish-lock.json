@@ -10,11 +10,26 @@
   "owner_instruction": "Bina mere alag GO ke kisi bhi platform par public publish mat karna.",
   "rule": "No lane may publish while this file says LOCKED. A lane is reopened only by the owner editing this file in a reviewed pull request, one lane per change.",
   "lanes": {
-    "ch1": {"authorized": true, "note": "reopened by owner direction (in-conversation, 2026-12-12) for quality-gated CH1 only; publish still passes every refuse-only gate plus the Telegram tap or the AUTOAPPROVE Actions variable, and rights-QC-pending slots S01-S03 stay out of scope"},
-    "ch2": {"authorized": false, "note": "no publisher is wired; stays unwired"},
-    "ch3": {"authorized": false, "note": "was publishing a synthetic-tone render"},
-    "facebook": {"authorized": false, "note": "no Page binding approved"},
-    "instagram": {"authorized": false, "note": "owner cancelled the old content direction; the new combo direction (sample preview 2026-12-12) is also on hold until the owner's explicit GO"}
+    "ch1": {
+      "authorized": false,
+      "note": "QUALITY HOLD (agent-applied,2026-12-13) under the owner's standing rule 'failed/unclear output hold karke fix karo': the owner declared the day's CH1 renders garbage ('video ghatiya voice ghatiya') and banned wikimedia scene images ('wikimedia chiii'). Rendering, every refuse-only gate and monitoring keep running; the lane reopens only by the owner in a reviewed PR after the voice direction is owner-confirmed and a non-wikimedia visual source passes the gates."
+    },
+    "ch2": {
+      "authorized": false,
+      "note": "no publisher is wired; stays unwired"
+    },
+    "ch3": {
+      "authorized": false,
+      "note": "was publishing a synthetic-tone render"
+    },
+    "facebook": {
+      "authorized": false,
+      "note": "no Page binding approved"
+    },
+    "instagram": {
+      "authorized": false,
+      "note": "owner cancelled the old content direction; the new combo direction (sample preview 2026-12-12) is also on hold until the owner's explicit GO"
+    }
   },
   "what_still_runs": [
     "rendering and every quality gate",

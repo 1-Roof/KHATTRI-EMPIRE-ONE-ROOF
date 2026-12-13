@@ -51,26 +51,33 @@ class ShippedLockTests(unittest.TestCase):
             with self.subTest(lane=lane):
                 verdict = lock.evaluate(lane)
                 if lane == "ch1":
-                    # Owner direction (in-conversation, 2026-12-12): one lane
-                    # reopened, quality-gated, recorded in reopened_by.
-                    self.assertIs(verdict["authorized"], True)
-                    self.assertEqual(verdict["state"], "OWNER_AUTHORIZED")
+                    # Owner quality verdict (in-conversation, 2026-12-13):
+                    # "video ghatiya voice ghatiya" and wikimedia scene images
+                    # banned ("wikimedia chiii"). The agent applied the
+                    # owner's standing "failed/unclear output hold karke fix
+                    # karo" rule to this lane; every other lane stays closed.
+                    # Reopen only by the owner in a reviewed PR after the
+                    # voice direction is owner-confirmed and a non-wikimedia
+                    # visual source passes the gates.
+                    self.assertIs(verdict["authorized"], False)
+                    self.assertEqual(verdict["state"], "LANE_NOT_AUTHORIZED")
                 else:
                     self.assertIs(verdict["authorized"], False)
                     self.assertEqual(verdict["state"], "LANE_NOT_AUTHORIZED")
 
-    def test_the_lock_claims_exactly_one_named_lane_and_no_more(self):
+    def test_the_lock_authorizes_no_lane_beyond_the_owners_hold(self):
         document = json.loads((ROOT / LOCK_REL).read_text(encoding="utf-8"))
         text = json.dumps(document).lower()
         self.assertIn("never grants publishing", document["truth"].lower())
-        # Exactly one lane may be authorized in the shipped file -- the
-        # owner-reopened ch1 -- and only inside the named lanes map: no
-        # wildcard, no "all", nothing wider than the owner's one-lane change.
+        # After the owner's quality verdict (2026-12-13: "video ghatiya
+        # voice ghatiya", wikimedia images banned) NO lane may be authorized
+        # in the shipped file -- and only inside the named lanes map: no
+        # wildcard, no "all", nothing wider than the owner's decisions.
         authorized = [
             lane for lane, entry in document["lanes"].items()
             if isinstance(entry, dict) and entry.get("authorized") is True
         ]
-        self.assertEqual(authorized, ["ch1"])
+        self.assertEqual(authorized, [])
 
 
 class LockSemanticsTests(unittest.TestCase):
@@ -193,21 +200,23 @@ class EveryPublisherConsultsTheLockTests(unittest.TestCase):
 class LiveRefusalTests(unittest.TestCase):
     """The shipped lock reopens CH1 only; every other lane still refuses."""
 
-    def test_ch1_is_owner_reopened_and_still_fails_closed(self):
+    def test_ch1_quality_hold_is_pinned_and_publish_still_fails_closed(self):
         from scripts import owner_publish_lock
         from scripts import ch1_youtube_publish as pub
 
-        # Owner direction (in-conversation, 2026-12-12): CH1 reopened for
-        # quality-gated publishing, one lane per change. This pins BOTH
-        # halves of that decision: ch1 open, and the other four still shut.
+        # Owner quality verdict (in-conversation, 2026-12-13): the day's CH1
+        # renders were declared garbage and the wikimedia scene source banned,
+        # so the agent applied the owner's standing "failed/unclear output
+        # hold" rule to this lane. This pins the hold: ch1 shut, and the
+        # other four lanes shut as they were.
         verdict = owner_publish_lock.evaluate("ch1")
-        self.assertTrue(verdict["authorized"], verdict)
-        # With the lock no longer the refuser, CH1 must still fail closed on
-        # the very next check -- the file cannot exist -- and never reach an
-        # upload session.
+        self.assertFalse(verdict["authorized"], verdict)
+        self.assertEqual(verdict["state"], "LANE_NOT_AUTHORIZED")
+        # Even with a manifest in hand the upload path must still fail closed
+        # on the very next check -- the file cannot exist -- and never reach
+        # an upload session.
         with self.assertRaises(pub.PublishRefused) as caught:
             pub.publish(Path("/does/not/exist.mp4"), title="t", description="d", tags=[])
-        self.assertNotIn("owner publish lock refuses CH1", str(caught.exception))
         for lane in ("ch2", "ch3", "facebook", "instagram"):
             self.assertFalse(owner_publish_lock.evaluate(lane)["authorized"], lane)
 
