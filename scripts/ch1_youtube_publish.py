@@ -273,6 +273,23 @@ def upload_refusal_reason(video_path: Path | None) -> str | None:
     return "media QC refused this render: " + "; ".join(str(f) for f in failures)
 
 
+def _speech_content_report(video_path: Path, expected_text: str) -> dict[str, Any]:
+    """Independent ASR listen-check of this render against its narrated text.
+
+    Kept as its own function so tests can stub the listen without touching
+    the upload path, and so a media-QC import failure refuses honestly
+    instead of raising past the gate.
+    """
+    try:
+        from scripts import ch2_render_technical_qc as media_qc
+    except Exception:  # pragma: no cover - import shape guard
+        return {"ok": False, "reason": "media_qc_unavailable"}
+    try:
+        return media_qc.inspect_speech_content(Path(video_path), expected_text)
+    except Exception as exc:  # noqa: BLE001 - a crashed listen is a hold
+        return {"ok": False, "reason": f"speech_inspection_error:{type(exc).__name__}"}
+
+
 def _picture_floor_refusal(media_qc: Any, video_path: Path, orientation: str) -> str | None:
     """Refuse a render that clears the motion floors but shows no new pictures.
 
@@ -367,9 +384,9 @@ def publish(video_path: Path, *, title: str, description: str, tags: list[str],
         from scripts import ch1_voiceover as _bucket
     except Exception:  # pragma: no cover - import shape guard
         _bucket = None
+    narrated_with = ""
+    narrated_text = ""
     if _bucket is not None:
-        narrated_with = ""
-        narrated_text = ""
         # The producer writes "<stem>-draft.json" into runtime/ch1-autopilot/
         # while the video lands in runtime/ch1-autopilot/video/, so the sidecar
         # is one directory ABOVE the file it describes. An older layout put a
@@ -425,6 +442,21 @@ def publish(video_path: Path, *, title: str, description: str, tags: list[str],
         voice_theme_heal.verify_voice_render("CH1", video_path, root=ROOT)
     except voice_theme_heal.VoiceThemeLockError as exc:
         raise PublishRefused(f"CH1 exact voice-lock verification failed: {exc.code}") from exc
+
+    # The last local gate before credentials are read: the technical refusal
+    # above proves the file has measurable audio, and the voice bucket proves
+    # which take narrated it -- neither proves the audio SPOKE the script.
+    # The owner's rule: where the capability to actually listen is missing,
+    # hold the affected output. So the narration is transcribed and compared
+    # here, and an unobtainable transcript, missing/short speech, a narration
+    # the transcript does not cover, or an out-of-bounds pace all refuse.
+    # Fail-closed and refuse-only, like every gate above; it can only ever
+    # stop this upload, never widen it.
+    speech = _speech_content_report(video_path, narrated_text)
+    if not speech.get("ok"):
+        raise PublishRefused(
+            f"refusing to upload: speech content unverified ({speech.get('reason')})"
+        )
 
     client_id, client_secret, refresh_token = _parse_credentials(
         os.environ.get("YT_CREDENTIALS", ""), os.environ.get("YT_TOKENS_MAIN", ""),

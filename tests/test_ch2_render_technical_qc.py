@@ -680,3 +680,106 @@ class ARequestedEpisodeIsAdvisoryTests(unittest.TestCase):
         src = self._main_src()
         self.assertIn("check_render_eligibility", src)
         self.assertIn("record_blocked=False", src)
+
+
+class SpeechContentInspectionTests(unittest.TestCase):
+    """The upload boundary must HEAR the render, or hold it.
+
+    The owner's rule: where the capability to actually listen is missing,
+    the affected output is held -- so every way the listen can be missing
+    (no expected text, no ffmpeg, no ASR, no extracted audio, silent or
+    unrelated speech, out-of-bounds pace) has to refuse, and only a
+    transcript that covers the narration may pass.
+    """
+
+    EXPECTED = (
+        "You can tell an apology is real when it names the harm it caused "
+        "you instead of explaining itself. Watch what happens after the "
+        "word sorry."
+    )
+
+    def setUp(self):
+        # A real (placeholder) file: the gate refuses a missing file before
+        # it ever reaches ASR, which is correct production behavior and
+        # would otherwise mask every other assertion in this class.
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.video = Path(self._tmp.name) / "render.mp4"
+        self.video.write_bytes(b"placeholder render bytes")
+
+    def _inspect(self, transcript, *, expected=None, duration=8.0, extract_ok=True):
+        import sys
+        import types
+
+        class _Seg:
+            def __init__(self, text):
+                self.text = text
+
+        class _Info:
+            pass
+
+        info = _Info()
+        info.duration = duration
+
+        class _Model:
+            def __init__(self, *a, **k):
+                pass
+
+            def transcribe(self, path, **k):
+                return [_Seg(transcript)], info
+
+        fake_module = types.ModuleType("faster_whisper")
+        fake_module.WhisperModel = _Model
+        with mock.patch.dict(sys.modules, {"faster_whisper": fake_module}), \
+             mock.patch.object(render_qc, "_ensure_asr_capability"), \
+             mock.patch.object(render_qc, "_extract_speech_wav", return_value=extract_ok):
+            return render_qc.inspect_speech_content(
+                self.video,
+                self.EXPECTED if expected is None else expected,
+                ffmpeg="/fake/ffmpeg",
+            )
+
+    def test_a_matching_narration_passes(self):
+        report = self._inspect(self.EXPECTED)
+        self.assertTrue(report["ok"], report)
+        self.assertGreaterEqual(report["coverage"], 0.65)
+        self.assertTrue(report["transcript_sample"])
+
+    def test_unrelated_speech_is_held(self):
+        report = self._inspect("Traffic on the bridge was heavy this morning and slowly moving.")
+        self.assertFalse(report["ok"])
+        self.assertIn("narration_mismatch", report["reason"])
+
+    def test_missing_speech_is_held(self):
+        report = self._inspect("Thanks.")
+        self.assertFalse(report["ok"])
+        self.assertIn("speech_missing_or_too_short", report["reason"])
+
+    def test_missing_asr_capability_holds_the_output(self):
+        """No ASR stack (and no way to provision one) = hold, honestly."""
+        import sys
+
+        with mock.patch.dict(sys.modules, {"faster_whisper": None}), \
+             mock.patch.object(render_qc, "_ensure_asr_capability"), \
+             mock.patch.object(render_qc, "_extract_speech_wav", return_value=True):
+            report = render_qc.inspect_speech_content(
+                self.video, self.EXPECTED, ffmpeg="/fake/ffmpeg",
+            )
+        self.assertFalse(report["ok"])
+        self.assertIn("asr_unavailable", report["reason"])
+
+    def test_no_expected_narration_holds(self):
+        report = self._inspect(self.EXPECTED, expected="   ")
+        self.assertFalse(report["ok"])
+        self.assertEqual(report["reason"], "no_expected_narration_to_verify")
+
+    def test_failed_audio_extraction_holds(self):
+        report = self._inspect(self.EXPECTED, extract_ok=False)
+        self.assertFalse(report["ok"])
+        self.assertEqual(report["reason"], "audio_extract_failed")
+
+    def test_out_of_bounds_pace_is_held(self):
+        # The right words read at an impossible speed is still bad audio.
+        report = self._inspect(self.EXPECTED, duration=0.5)
+        self.assertFalse(report["ok"])
+        self.assertIn("speech_pace_out_of_range", report["reason"])

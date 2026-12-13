@@ -70,6 +70,16 @@ class Ch1YoutubePublishRefusalTests(unittest.TestCase):
         )
         bucket_ok.start()
         self.addCleanup(bucket_ok.stop)
+        # Same reasoning again: the real ASR listen-check cannot run against
+        # "fake video bytes", and it correctly refuses them -- that refusal is
+        # pinned by its own tests below. Every other test here is about a
+        # different gate, so the listen answer is stubbed as passing.
+        speech_ok = mock.patch(
+            "scripts.ch1_youtube_publish._speech_content_report",
+            return_value={"ok": True},
+        )
+        speech_ok.start()
+        self.addCleanup(speech_ok.stop)
         opened = _owner_open()
         opened.start()
         self.addCleanup(opened.stop)
@@ -217,6 +227,42 @@ class Ch1YoutubePublishRefusalTests(unittest.TestCase):
             with self.assertRaises(pub.PublishRefused) as ctx:
                 pub.publish(self.video, title="Ep 1", description="d", tags=[])
         self.assertIn("YT_CREDENTIALS", str(ctx.exception))
+
+    def test_refuses_when_speech_cannot_be_verified(self):
+        """An unlistenable or untranscribable render must be held, not uploaded.
+
+        The owner's rule: where the capability to actually listen is missing,
+        the affected output is held. The refusal has to name the exact reason
+        and stop before any network credential is touched.
+        """
+        with mock.patch.object(pub.ch1_control_gate, "evaluate", return_value=_passing_gate()), \
+             mock.patch.object(approval_gate, "is_approved", return_value=True), \
+             mock.patch.object(pub, "_speech_content_report",
+                               return_value={"ok": False, "reason": "asr_unavailable:ImportError"}), \
+             mock.patch.object(pub, "_refresh_access_token") as refresh:
+            with self.assertRaises(pub.PublishRefused) as ctx:
+                pub.publish(self.video, title="Ep 1", description="d", tags=[])
+        self.assertIn("speech content unverified", str(ctx.exception))
+        self.assertIn("asr_unavailable", str(ctx.exception))
+        refresh.assert_not_called()
+
+    def test_the_listen_check_receives_the_sidecars_narration(self):
+        """The gate must compare against the ACTUAL narrated text (or hold)."""
+        with mock.patch.object(pub.ch1_control_gate, "evaluate", return_value=_passing_gate()), \
+             mock.patch.object(approval_gate, "is_approved", return_value=True), \
+             mock.patch.object(pub, "_speech_content_report",
+                               return_value={"ok": True}) as speech, \
+             mock.patch.dict("os.environ", {}, clear=True):
+            with self.assertRaises(pub.PublishRefused) as ctx:
+                pub.publish(self.video, title="Ep 1", description="d", tags=[])
+        # Credentials are checked AFTER the listen, so reaching them proves
+        # the gate ran; this fixture has no sidecar narration, and that empty
+        # expectation is exactly what media_qc refuses as unverifiable.
+        self.assertIn("YT_CREDENTIALS", str(ctx.exception))
+        speech.assert_called_once()
+        passed_video, passed_text = speech.call_args[0]
+        self.assertEqual(passed_video, self.video)
+        self.assertEqual(passed_text, "")
 
     def test_refuses_on_missing_file(self):
         with mock.patch.object(pub.ch1_control_gate, "evaluate", return_value=_passing_gate()):

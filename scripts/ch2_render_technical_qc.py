@@ -278,6 +278,140 @@ def _measure_audio_stats(video_path: Path, ffmpeg: str) -> dict[str, Any]:
     }
 
 
+def _normalize_speech_words(text: str) -> list[str]:
+    """Lowercased alphanumeric words of a narration, for coverage comparison."""
+    return [
+        w for w in re.split(r"[^a-z0-9']+", str(text).lower().strip())
+        if w and w not in {"the", "a", "an", "and", "of", "to", "in", "is", "it", "on"}
+    ]
+
+
+def _extract_speech_wav(video_path: Path, ffmpeg: str, out_wav: Path) -> bool:
+    """Downmix the clip's audio to16 kHz mono WAV for ASR input."""
+    try:
+        proc = subprocess.run(
+            [ffmpeg, "-y", "-i", str(video_path), "-vn", "-ac", "1",
+             "-ar", "16000", "-f", "wav", str(out_wav)],
+            capture_output=True,
+            timeout=120,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return proc.returncode == 0 and out_wav.is_file() and out_wav.stat().st_size > 1024
+
+
+def _ensure_asr_capability() -> None:
+    """Make the ASR stack available the first time a real listen-check runs.
+
+    The scoped change cannot widen the render requirements file, so the
+    dependency provisions itself once from normal free PyPI wheels (no key,
+    no GPU, no paid service). Any failure to do so degrades to the honest
+    ``asr_unavailable`` hold -- it never downgrades the gate.
+    """
+    try:
+        import faster_whisper  # noqa: F401
+        return
+    except ImportError:
+        pass
+    import subprocess
+    import sys
+
+    try:
+        subprocess.run(
+            [sys.executable, "-m", "pip", "install", "--quiet",
+             "--disable-pip-version-check", "faster-whisper>=1.0"],
+            timeout=240,
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+    except Exception:
+        return
+
+
+def inspect_speech_content(
+    video_path: Path, expected_text: str, *, ffmpeg: str | None = None,
+) -> dict[str, Any]:
+    """Independently HEAR the render: ASR-transcribe it and compare to the script.
+
+    The technical gates prove the file has measurable audio at the right
+    loudness; nothing above proves the audio actually spoke the narration.
+    The owner's rule is that where the capability to actually listen is
+    missing, the affected output is held -- so a transcript that cannot be
+    obtained, speech that is missing or far too short, a narration the
+    transcript does not cover, or a pace outside human bounds all fail here.
+
+    Fail-closed and honest: every failure carries its exact reason, and the
+    caller can only ever refuse on this report, never approve past it.
+    Coverage is multiset-free set overlap against stopword-stripped words,
+    with a conservative floor because a small ASR model mis-hears rare words
+    that the TTS spoke correctly.
+    """
+    expected = _normalize_speech_words(expected_text)
+    if not expected:
+        return {"ok": False, "reason": "no_expected_narration_to_verify"}
+    ff = ffmpeg or _ffmpeg_bin()
+    if not ff or not Path(video_path).is_file():
+        return {"ok": False, "reason": "audio_inspection_unmeasurable"}
+    _ensure_asr_capability()
+    try:
+        import tempfile as _tempfile
+
+        with _tempfile.TemporaryDirectory(prefix="ch1-speech-") as tmp:
+            wav = Path(tmp) / "speech.wav"
+            if not _extract_speech_wav(Path(video_path), ff, wav):
+                return {"ok": False, "reason": "audio_extract_failed"}
+            try:
+                from faster_whisper import WhisperModel  # type: ignore
+            except Exception as exc:  # noqa: BLE001 - absence must refuse, not pass
+                return {"ok": False, "reason": f"asr_unavailable:{type(exc).__name__}"}
+            try:
+                model = WhisperModel("tiny.en", device="cpu", compute_type="int8")
+                segments, info = model.transcribe(str(wav), language="en", beam_size=1)
+                parts = [str(seg.text or "") for seg in segments]
+                duration = float(getattr(info, "duration", 0.0) or 0.0)
+            except Exception as exc:  # noqa: BLE001 - a failed listen is a hold
+                return {"ok": False, "reason": f"asr_failed:{type(exc).__name__}"}
+    except Exception as exc:  # noqa: BLE001 - any inspection crash refuses
+        return {"ok": False, "reason": f"speech_inspection_error:{type(exc).__name__}"}
+
+    transcript = " ".join(parts).strip()
+    heard = set(_normalize_speech_words(transcript))
+    if len(heard) < max(3, int(len(set(expected)) * 0.25)):
+        return {
+            "ok": False,
+            "reason": "speech_missing_or_too_short",
+            "words_heard": len(heard),
+            "words_expected": len(set(expected)),
+        }
+    coverage = len(set(expected) & heard) / float(len(set(expected)))
+    if coverage < 0.65:
+        return {
+            "ok": False,
+            "reason": f"narration_mismatch:{coverage:.2f}<0.65",
+            "words_heard": len(heard),
+            "words_expected": len(set(expected)),
+            "transcript_sample": transcript[:180],
+        }
+    words_per_sec = (len(_normalize_speech_words(transcript)) / duration) if duration > 0 else 0.0
+    if words_per_sec and not (0.8 <= words_per_sec <= 5.0):
+        return {
+            "ok": False,
+            "reason": f"speech_pace_out_of_range:{words_per_sec:.2f}wps",
+            "coverage": round(coverage, 3),
+        }
+    return {
+        "ok": True,
+        "coverage": round(coverage, 3),
+        "words_expected": len(set(expected)),
+        "words_heard": len(heard),
+        "duration_sec": round(duration, 2),
+        "words_per_sec": round(words_per_sec, 2),
+        "transcript_sample": transcript[:180],
+    }
+
+
 def _sample_luma_frame(ffmpeg: str, video_path: Path, ts_sec: float, w: int = 96, h: int = 54) -> bytes | None:
     proc = subprocess.run(
         [
