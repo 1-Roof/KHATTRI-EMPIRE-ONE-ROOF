@@ -187,6 +187,30 @@ class SplitScenesTests(unittest.TestCase):
         self.assertEqual(assembler._split_scenes("Only one sentence here.", is_vertical=False),
                          ["Only one sentence here."])
 
+    def test_few_long_sentences_split_at_clauses_to_reach_the_target(self) -> None:
+        """A sentence-count cap must not silently floor the picture rate.
+
+        Four120-word sentences give a480-word script a target of11 scenes;
+        stopping at4 sentences would measure ~1.8 pictures/min against the
+        2.0 floor (observed on a retry render). Clause boundaries are the
+        only cut points that keep captions readable.
+        """
+        clause = "steady pressure builds, the room cools, no one speaks, the cost rises"
+        long_sentence = (clause + ", ") * 15 + "and then it stops."
+        text = " ".join([long_sentence] * 4)
+        scenes = assembler._split_scenes(text, is_vertical=False)
+        target = max(8, -(-len(text.split()) // 45))
+        self.assertGreater(len(scenes), 4, "clause splitting never engaged")
+        self.assertLessEqual(len(scenes), target, "split overshot the word-based target")
+        self.assertTrue(all(s.strip() for s in scenes))
+
+    def test_clause_split_does_not_engage_when_sentences_already_suffice(self) -> None:
+        sentences = " ".join(f"Sentence number {i} is short and clear." for i in range(30))
+        scenes = assembler._split_scenes(sentences, is_vertical=False)
+        self.assertEqual(len(scenes), min(30, max(8, -(-len(sentences.split()) // 45))))
+        # No mid-sentence cuts when the sentence count already meets target.
+        self.assertTrue(all(s.rstrip().endswith(".") for s in scenes), scenes)
+
 
 class ProceduralNoirSceneTests(unittest.TestCase):
     """Offline fallback frames must look like different pictures, not one plate.
