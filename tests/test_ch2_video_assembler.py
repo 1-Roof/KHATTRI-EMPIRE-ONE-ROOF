@@ -910,6 +910,62 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
         self.assertEqual(len(data), 20_000, "second candidate should have answered")
         self.assertIn("wikimedia:thumb_http429", self.studio.take_fetch_failures())
 
+    def test_search_429_slows_the_lane_and_retries_the_same_query_once(self):
+        """A throttled search must slow the WHOLE lane down, then retry once.
+
+        Run49147914442 lost three long-form scenes to wikimedia:http429 while
+        the fixed one-per-second slot was still being "honoured": concurrent
+        workers waited a second each and collided anyway, and every429 went
+        straight to the synthetic plate the provenance gate refuses. The
+        interval now doubles on a429 (shared process state) and the same
+        query gets exactly one polite retry at the slower pace.
+        """
+        import io as _io
+        import json as _json
+        import urllib.error as _urllib_error
+
+        search_doc = _json.dumps({"query": {"pages": {"1": {"imageinfo": [
+            {"mime": "image/jpeg", "thumburl": "https://a.example/1.jpg"},
+        ]}}}}).encode()
+
+        class _Resp:
+            def __init__(self, payload):
+                self._payload = payload
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self, *a, **k):
+                return self._payload
+
+        original_interval = self.studio._WIKI_RATE["interval"]
+        self.addCleanup(self.studio._WIKI_RATE.__setitem__, "interval", original_interval)
+        self.studio._WIKI_RATE["interval"] = 1.0
+        calls = {"search": 0}
+
+        def _urlopen(req, timeout=15.0):
+            if "api.php" in req.full_url:
+                calls["search"] += 1
+                if calls["search"] == 1:
+                    raise _urllib_error.HTTPError(
+                        req.full_url, 429, "limited", {}, _io.BytesIO(b"")
+                    )
+                return _Resp(search_doc)
+            return _Resp(b"x" * 20_000)
+
+        with mock.patch.object(self.studio.urllib.request, "urlopen", side_effect=_urlopen), \
+             mock.patch.object(self.studio.time, "sleep"):
+            data = self.studio._fetch_wikimedia_image("lone silhouette", variant=0)
+        self.assertEqual(len(data), 20_000, "the retried search must save the scene")
+        self.assertEqual(calls["search"], 2, "exactly one retry after the429")
+        self.assertGreater(
+            self.studio._WIKI_RATE["interval"], 1.0,
+            "the shared lane interval must grow so later scenes stop colliding",
+        )
+
     def test_fetch_failures_are_recorded_and_drained_for_the_annotation(self):
         """`synthetic_scenes_present:N/M` alone cannot tell a timeout from an
         empty search -- the produce annotation needs the reason."""

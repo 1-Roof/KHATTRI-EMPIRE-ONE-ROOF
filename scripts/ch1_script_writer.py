@@ -1022,8 +1022,26 @@ def build_short_script(topic: dict[str, Any], mechanism_point: str, index: int) 
     # banned_cta the moment they reached the style gate with narration on the
     # entry (PR627 put narration there). The bank's cta_lines are insight
     # closers and were verified free of every banned phrase.
+    #
+    # The SECOND short of a topic must not open with the hook: publish dedup
+    # compares the first12 spoken words against every published narration
+    # (already_published_phrase), and both shorts used to start with the
+    # topic hook verbatim -- so once short A went live, short B was refused
+    # as "this narration was already published" (run49147914442, video
+    # MGPPvV9JZQU). The bridge below is fixed connective phrasing (the same
+    # allowance the long script's synthesis uses), anchored to this topic's
+    # title so the opening is unique per topic as well as per take, and it
+    # carries the you-address the anchor gate demands in the first160 chars.
+    opening = topic["hook"]
+    if index == 1:
+        title = str(topic.get("title") or "").strip()
+        if title:
+            opening = _join_sentences([
+                f"Once you can name {title}, you can predict its next move on you.",
+                topic["hook"],
+            ])
     text = _join_sentences([
-        topic["hook"],
+        opening,
         mechanism_point,
         topic["real_world_cue"],
         str(topic.get("cta_line") or ""),
