@@ -169,6 +169,12 @@ class ScriptContentHonestyTests(unittest.TestCase):
         topic = dict(SAMPLE_TOPIC, mechanism_points=["Only point."])
         bundle = writer.build_scripts_for_topic(topic)
         self.assertEqual(len(bundle["shorts"]), 2)
+        texts = [s["narration_text"] for s in bundle["shorts"]]
+        self.assertNotEqual(
+            texts[0], texts[1],
+            "identical one-point shorts are refused by publish dedup "
+            "(run49131218088 refused the second take as already published)",
+        )
 
 
 class EndToEndRunTests(unittest.TestCase):
