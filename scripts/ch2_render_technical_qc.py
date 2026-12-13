@@ -365,16 +365,25 @@ def inspect_speech_content(
             try:
                 from faster_whisper import WhisperModel  # type: ignore
             except Exception as exc:  # noqa: BLE001 - absence must refuse, not pass
-                return {"ok": False, "reason": f"asr_unavailable:{type(exc).__name__}"}
+                return {"ok": False,
+                        "reason": f"asr_unavailable:{type(exc).__name__}:{str(exc)[:200]}"}
             try:
                 model = WhisperModel("tiny.en", device="cpu", compute_type="int8")
-                segments, info = model.transcribe(str(wav), language="en", beam_size=1)
+                try:
+                    segments, info = model.transcribe(str(wav), language="en", beam_size=1)
+                except TypeError:
+                    # Some builds reject kwargs; the listen must still happen.
+                    segments, info = model.transcribe(str(wav))
                 parts = [str(seg.text or "") for seg in segments]
                 duration = float(getattr(info, "duration", 0.0) or 0.0)
             except Exception as exc:  # noqa: BLE001 - a failed listen is a hold
-                return {"ok": False, "reason": f"asr_failed:{type(exc).__name__}"}
+                # The exact cause travels with the refusal: a bare type name
+                # proved undiagnosable on the first production hold.
+                return {"ok": False,
+                        "reason": f"asr_failed:{type(exc).__name__}:{str(exc)[:200]}"}
     except Exception as exc:  # noqa: BLE001 - any inspection crash refuses
-        return {"ok": False, "reason": f"speech_inspection_error:{type(exc).__name__}"}
+        return {"ok": False,
+                "reason": f"speech_inspection_error:{type(exc).__name__}:{str(exc)[:200]}"}
 
     transcript = " ".join(parts).strip()
     heard = set(_normalize_speech_words(transcript))
