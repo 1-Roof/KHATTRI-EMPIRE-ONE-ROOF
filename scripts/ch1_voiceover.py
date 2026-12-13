@@ -538,12 +538,17 @@ def synthesize_to_file(
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     if exact_voice_id is not None:
-        # The owner picked three takes (A/B/C) for CH1. Each is exact -- the
-        # render either produced that provider ID or it failed; there is no
-        # silent substitution. Kokoro and Edge are both real neural providers,
-        # so the id says which one narrated, and only ids in the bucket count.
-        if not is_bucket_voice(exact_voice_id):
-            raise VoiceoverError(f"locked CH1 provider ID is not an owner take: {exact_voice_id}")
+        # Roster rule (KHATTRI_CH1_VOICE_ROSTER_V1): the owner approved exactly
+        # ONE synthesised CH1 voice; the B/C layers are reference-only and are
+        # never synthesized ("alternate Edge-TTS voices are not permitted for
+        # this channel", owner confirmation 2026-12-06). The render either
+        # produced that approved provider ID or it failed -- no silent
+        # substitution, no reference take narrating.
+        approved = voice_theme_heal.approved_voice_id("CH1", root=ROOT)
+        if exact_voice_id != approved:
+            raise VoiceoverError(
+                f"locked CH1 provider ID is not the owner-approved voice: {exact_voice_id}"
+            )
         out_path.unlink(missing_ok=True)
         provider_name, _, engine_name = exact_voice_id.partition(":")
         if provider_name == "kokoro_onnx":

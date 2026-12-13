@@ -433,25 +433,29 @@ def _render_ch1_locked(
     size: tuple[int, int],
     voice_slot: str = "A",
 ) -> tuple[dict[str, Any], str, Path]:
-    """Render with the owner's take for this cycle; retry only owner takes.
+    """Render with the owner's APPROVED voice; re-render only that same voice.
 
-    The chosen take is tried first. If that exact engine is unavailable (a free
-    cloud runner can lose the model cache, or lose outbound access to a TTS
-    host), the other owner-picked takes are tried in turn -- never a voice the
-    owner did not choose. The retry loop is bounded, and the receipt is only
-    written for a voice the owner actually picked.
+    The roster approved exactly one synthesised CH1 voice (the B/C layers are
+    reference-only and may never narrate). If a render fails -- a free cloud
+    runner can lose the model cache, or lose outbound access to a TTS host --
+    the repair re-renders with the SAME approved profile, bounded by
+    MAX_REPAIR_ATTEMPTS, exactly as the owner's automation proposal requires
+    ("RERENDER_WITH_EXACT_OWNER_APPROVED_PROFILE"; no wrong-voice render).
+    The receipt is only written for the approved voice.
     """
     slot_voice = voiceover_module.voice_for(voice_slot, root=ROOT)
-    bucket = voiceover_module.load_bucket(ROOT)
-    attempts: list[str] = [slot_voice]
-    for taken in bucket.values():
-        voice_id = str(taken.get("voice_id") or "")
-        if voice_id and voice_id not in attempts:
-            attempts.append(voice_id)
-
+    approved = voice_theme_heal.approved_voice_id("CH1", root=ROOT)
+    if slot_voice != approved:
+        raise voice_theme_heal.VoiceThemeLockError(
+            "UNAPPROVED_VOICE_SLOT",
+            f"slot {voice_slot}={slot_voice} is not the owner-approved CH1 voice",
+        )
     last_error: Exception | None = None
     max_repairs = voice_theme_heal.MAX_REPAIR_ATTEMPTS
-    for attempt_index, expected_voice_id in enumerate(attempts[: max_repairs + 1]):
+    # One initial render plus the bounded re-renders, all with the SAME
+    # approved profile (RERENDER_WITH_EXACT_OWNER_APPROVED_PROFILE).
+    attempts: list[str] = [str(approved)] * (max_repairs + 1)
+    for attempt_index, expected_voice_id in enumerate(attempts):
         audio_path.unlink(missing_ok=True)
         video_path.unlink(missing_ok=True)
         try:
@@ -476,10 +480,10 @@ def _render_ch1_locked(
             if attempt_index:
                 voice_theme_heal.record_heal_event(
                     "CH1", video_path, attempt=min(attempt_index, max_repairs),
-                    outcome="HEALED_WITH_ANOTHER_OWNER_TAKE", root=ROOT,
+                    outcome="HEALED_WITH_APPROVED_VOICE_RETRY", root=ROOT,
                 )
             return assembly, actual_voice_id, receipt_path
-        except Exception as exc:  # noqa: BLE001 - only owner takes are ever tried
+        except Exception as exc:  # noqa: BLE001 - only the approved voice is ever tried
             last_error = exc
             voice_theme_heal.record_heal_event(
                 "CH1", video_path, attempt=min(attempt_index + 1, max_repairs),
@@ -489,7 +493,7 @@ def _render_ch1_locked(
 
     raise voice_theme_heal.VoiceThemeLockError(
         "VOICE_REPAIR_EXHAUSTED",
-        f"none of the owner's CH1 takes could render ({type(last_error).__name__})",
+        f"the owner-approved CH1 voice could not render ({type(last_error).__name__})",
     ) from last_error
 
 
@@ -499,18 +503,29 @@ VOICE_ROTATION_REL = Path("state") / "ch1-voice-rotation.json"
 
 
 def _next_voice_slot(root: Path = ROOT) -> str:
-    """Return the next of the owner's three takes, A -> B -> C -> A.
+    """Return the slot carrying the owner's APPROVED CH1 voice.
 
-    The owner picked three variations of one dark narrator and asked for
-    variation, so the factory must not ship the same take every day. The slot
-    sequence is read from the bucket, never invented: an unreadable bucket is a
-    refusal (VoiceBucketError), not a silent fall back to A.
+    The roster (KHATTRI_CH1_VOICE_ROSTER_V1) records that the owner approved
+    exactly one synthesised voice and that the B/C layers are reference-only,
+    never synthesized -- "alternate Edge-TTS voices are not permitted for
+    this channel" (owner confirmation 2026-12-06, recorded in
+    config/owner-voice-theme-preferences.json). The A -> B -> C walk therefore
+    only ever selects slots whose take IS that approved voice; a bucket with
+    no such slot is a refusal (VoiceBucketError), not a silent fall back.
+    The slot sequence is still read from the bucket, never invented: an
+    unreadable bucket is a refusal, not a silent fall back to A.
     """
     slots = tuple(voiceover_module.VOICE_BUCKET_SLOTS)
     bucket = voiceover_module.load_bucket(root)
-    available = [slot for slot in slots if slot in bucket]
+    approved = voice_theme_heal.approved_voice_id("CH1", root=root)
+    available = [
+        slot for slot in slots
+        if slot in bucket and str(bucket[slot].get("voice_id") or "") == approved
+    ]
     if not available:
-        raise voiceover_module.VoiceBucketError("CH1_VOICE_BUCKET_INCOMPLETE", "no slots")
+        raise voiceover_module.VoiceBucketError(
+            "CH1_VOICE_BUCKET_NO_APPROVED_SLOT", str(approved)
+        )
     path = Path(root) / VOICE_ROTATION_REL
     last = ""
     try:
