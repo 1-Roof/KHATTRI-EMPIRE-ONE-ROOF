@@ -69,6 +69,20 @@ jobs:
             } >> "$GITHUB_STEP_SUMMARY"
           fi
 
+      # Owner direction, 2026-12-13: "Purana Veloce Desk content cancelled
+      # hai. Usko continue mat karo; Instagram ke liye nayi distinct
+      # identity aur suitable content banao." Draft generation and the
+      # fail-closed gate chain stay on -- they are direction-neutral
+      # machinery and keep the daily readiness evidence -- but nothing is
+      # rendered from the cancelled identity. When the owner's new IG
+      # direction lands, delete this step and the two render_enabled
+      # conditions it feeds below.
+      - name: Report the cancelled Veloce Desk direction
+        id: direction
+        run: |
+          echo "render_enabled=false" >> "$GITHUB_OUTPUT"
+          echo "::notice::IG Veloce Desk direction is cancelled by the owner: draft and gates run, render is skipped."
+
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.12"
@@ -117,7 +131,7 @@ jobs:
           cat runtime/instagram-autopilot/preflight.json
 
       - name: Auto-wire Free GPU Bridge for IG keyframes (falls back to 10x CPU Cinema)
-        if: steps.gates.outputs.ready == 'true'
+        if: steps.gates.outputs.ready == 'true' && steps.direction.outputs.render_enabled == 'true'
         env:
           FREE_GPU_ENDPOINT_URL: ${{ vars.FREE_GPU_ENDPOINT_URL }}
           FREE_GPU_AUTH_TOKEN: ${{ secrets.FREE_GPU_AUTH_TOKEN }}
@@ -127,7 +141,7 @@ jobs:
 
       - name: Render 1080x1920 24fps Cinema Reel with neural voiceover (self-heal retry + strict QC + dedup)
         id: render_dedup
-        if: steps.gates.outputs.ready == 'true'
+        if: steps.gates.outputs.ready == 'true' && steps.direction.outputs.render_enabled == 'true'
         run: |
           set -euo pipefail
           for attempt in 1 2; do
