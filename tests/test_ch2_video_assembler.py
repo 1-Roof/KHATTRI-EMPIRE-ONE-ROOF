@@ -803,6 +803,61 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
         # that the mime filter then rejected wholesale.
         self.assertIn("filemime%3Aimage%2Fjpeg", captured["url"])
 
+    def test_an_empty_exact_phrase_search_falls_back_to_an_or_join(self):
+        """Commons ANDs every term; the noir backdrops are dense with rare words.
+
+        Run49128396784 searched seven backdrop phrases and got zero pages on
+        all fourteen attempts (wikimedia:empty_results), so7/8 scenes fell to
+        the synthetic plate the media QC refused as single_picture_video.
+        The second attempt OR-joins the same words inside parens, so any
+        subject match answers while filemime still restricts it to photos.
+        """
+        import json as _json
+        import urllib.parse as _urllib_parse
+
+        search_urls = []
+
+        class _Resp:
+            def __init__(self, payload):
+                self._payload = payload
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self, *a, **k):
+                return self._payload
+
+        search_calls = {"n": 0}
+
+        def _urlopen(req, timeout=15.0):
+            url = req.full_url
+            if "api.php" in url:
+                search_urls.append(url)
+                search_calls["n"] += 1
+                if search_calls["n"] == 1:
+                    return _Resp(b'{"query": {"pages": {}}}')
+                return _Resp(_json.dumps({"query": {"pages": {
+                    "1": {"imageinfo": [{"mime": "image/jpeg",
+                                         "thumburl": "https://a.example/1.jpg"}]},
+                }}}).encode())
+            return _Resp(b"x" * 20_000)
+
+        phrase = "lone silhouette standing under flickering streetlight"
+        with mock.patch.object(self.studio.urllib.request, "urlopen", side_effect=_urlopen), \
+             mock.patch.object(self.studio.time, "sleep"):
+            data = self.studio._fetch_wikimedia_image(phrase, variant=0)
+        self.assertEqual(len(data), 20_000, "the OR join must answer")
+        self.assertEqual(search_calls["n"], 2, "exact phrase first, OR join second")
+        first = _urllib_parse.unquote(search_urls[0])
+        second = _urllib_parse.unquote(search_urls[1])
+        self.assertNotIn(" OR ", first, "the exact phrase is tried first")
+        self.assertIn("(lone OR silhouette OR standing OR under OR flickering OR streetlight)",
+                      second)
+        self.assertIn("filemime:image/jpeg", second)
+
     def test_one_throttled_thumb_does_not_abort_the_remaining_candidates(self):
         """A single thumb429 must cost one candidate, not the whole scene.
 

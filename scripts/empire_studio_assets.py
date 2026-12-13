@@ -582,27 +582,43 @@ def _fetch_wikimedia_image(
     # text, so a prose phrase happily returns svg/gif/webm/pdf documents and
     # the mime filter rejects every one of them -- `wikimedia:no_usable_candidate`
     # stayed the dominant failure even at gsrlimit25 (9 hits, run49104622706).
-    raw_search = f"{query.strip()[:100]} filemime:image/jpeg"
-    q = urllib.parse.quote(raw_search, safe="")
+    #
+    # Two bounded search attempts: the exact phrase first (precision), then an
+    # OR join of its words (recall). Commons ANDs every term, and the noir
+    # backdrops are dense with rare words ("flickering streetlight"), so
+    # run49128396784 got zero pages on all14 attempts (wikimedia:empty_results)
+    # and7/8 scenes fell to the synthetic plate the media QC refused as
+    # single_picture_video. CirrusSearch ORs inside parens while filemime still
+    # binds the whole expression to photos, so any subject match answers.
+    words = [w for w in re.split(r"[^A-Za-z0-9'-]+", query.strip()) if w][:6]
+    attempts = [query.strip()[:100]]
+    if len(words) > 2:
+        attempts.append("(" + " OR ".join(words) + ")")
     # gsrlimit25 not5: when a phrase does match documents, more candidates
     # still leave the filter something to accept and keep variant rotation
     # meaningful.
-    url = (
-        f"https://commons.wikimedia.org/w/api.php?action=query&generator=search"
-        f"&gsrnamespace=6&gsrsearch={q}&gsrlimit=25&prop=imageinfo&iiprop=url|mime"
-        f"&iiurlwidth=1280&format=json"
-    )
     # Wikimedia rate-limits concurrent bursts hard (http429 appeared even with
     # the batch already reduced to two workers, and again on thumb fetches
     # after the search itself was throttled). Every request to commons -- search
     # or thumb -- takes the one-per-second slot.
-    _wait_for_wikimedia_slot()
+    ordered: list = []
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "KhattriEmpireStudio/1.0"})
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            doc = json.loads(resp.read().decode("utf-8"))
-        pages = ((doc.get("query") or {}).get("pages")) or {}
-        ordered = list(pages.values())
+        for attempt in attempts:
+            raw_search = f"{attempt} filemime:image/jpeg"
+            q = urllib.parse.quote(raw_search, safe="")
+            url = (
+                f"https://commons.wikimedia.org/w/api.php?action=query&generator=search"
+                f"&gsrnamespace=6&gsrsearch={q}&gsrlimit=25&prop=imageinfo&iiprop=url|mime"
+                f"&iiurlwidth=1280&format=json"
+            )
+            _wait_for_wikimedia_slot()
+            req = urllib.request.Request(url, headers={"User-Agent": "KhattriEmpireStudio/1.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                doc = json.loads(resp.read().decode("utf-8"))
+            pages = ((doc.get("query") or {}).get("pages")) or {}
+            ordered = list(pages.values())
+            if ordered:
+                break
         if not ordered:
             _note_fetch_failure("wikimedia:empty_results")
             return None
