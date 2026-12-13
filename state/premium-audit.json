@@ -6,15 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-09T09:13:05.581068+00:00",
-   "subject": "fundamental-attribution-error-short-1",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-09T09:13:52.626751+00:00",
    "subject": "fundamental-attribution-error-short-2",
    "failed_criteria": []
@@ -2353,7 +2344,16 @@
     "images_per_shot": 1.0,
     "reuse_suspected": false
    }
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-13T21:43:28.039698+00:00",
+   "subject": "draft",
+   "failed_criteria": []
   }
  ],
- "updated_at_utc": "2026-12-13T20:13:50.021827+00:00"
+ "updated_at_utc": "2026-12-13T21:43:28.039932+00:00"
 }
