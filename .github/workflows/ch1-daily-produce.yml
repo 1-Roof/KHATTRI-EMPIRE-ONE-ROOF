@@ -12,6 +12,11 @@ on:
     # publish quota is counted).
     - cron: "0 */6 * * *"  # every 6 hours, on the hour
     - cron: "30 3,9,15,21 * * *"  # offset backup, 3h off the primary
+    # Third landing: platform scheduled-run drops took BOTH crons above for
+    # a full overnight window (2026-12-13, zero ticks against four
+    # expected). Each extra offset is another independent chance for a tick
+    # to land; double-fires stay harmless (every step is idempotent).
+    - cron: "45 */3 * * *"
   workflow_dispatch:
     inputs:
       topic:
