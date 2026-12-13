@@ -368,12 +368,22 @@ def inspect_speech_content(
                 return {"ok": False,
                         "reason": f"asr_unavailable:{type(exc).__name__}:{str(exc)[:200]}"}
             try:
+                import soundfile as _sf
+
+                # Feed the ALREADY-16k-mono ffmpeg extract as a waveform:
+                # this bypasses faster-whisper's av.open() path, which on the
+                # produce runner died with "open() got an unexpected keyword
+                # argument 'metadata_errors'" (PyAV version skew).
+                data, sr = _sf.read(str(wav), dtype="float32")
+                if sr != 16000 or getattr(data, "ndim", 0) != 1:
+                    return {"ok": False,
+                            "reason": f"audio_extract_failed:unexpected_format:{sr}Hz"}
                 model = WhisperModel("tiny.en", device="cpu", compute_type="int8")
                 try:
-                    segments, info = model.transcribe(str(wav), language="en", beam_size=1)
+                    segments, info = model.transcribe(data, language="en", beam_size=1)
                 except TypeError:
                     # Some builds reject kwargs; the listen must still happen.
-                    segments, info = model.transcribe(str(wav))
+                    segments, info = model.transcribe(data)
                 parts = [str(seg.text or "") for seg in segments]
                 duration = float(getattr(info, "duration", 0.0) or 0.0)
             except Exception as exc:  # noqa: BLE001 - a failed listen is a hold
