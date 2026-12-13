@@ -195,8 +195,23 @@ def persist_state(
         # Abort any stale rebase and reset cleanly onto latest remote branch
         _run(["git", "rebase", "--abort"], cwd=cwd, check=False)
         fetch_proc = _run(["git", "fetch", remote, branch], cwd=cwd, check=False)
-        if fetch_proc.returncode == 0:
-            _run(["git", "reset", "--hard", "FETCH_HEAD"], cwd=cwd, check=True)
+        if fetch_proc.returncode != 0:
+            # A fresh remote tip is a hard precondition for committing. When
+            # this was only best-effort, a run whose checkout HEAD was unborn
+            # created a parentless ROOT commit and pushed it onto a moment-
+            # empty ref, replacing main's entire history (observed
+            # 2026-12-13T08:19:42Z, commit 7191b57, message from this very
+            # persist step). No fetch -> no reset -> no commit, ever: retry
+            # and then fail loudly instead of rewriting history.
+            last_err = ("fetch_failed:" + (fetch_proc.stderr or fetch_proc.stdout or "").strip()[:200])
+            if attempt < max_attempts and sleep_seconds > 0:
+                time.sleep(min(6.0, sleep_seconds * attempt))
+            continue
+        _run(["git", "reset", "--hard", "FETCH_HEAD"], cwd=cwd, check=True)
+        # The commit below must be a child of the remote tip we just reset
+        # onto; capture that tip so a root commit can be rolled back.
+        pre_commit_proc = _run(["git", "rev-parse", "HEAD"], cwd=cwd, check=False)
+        pre_commit_sha = (pre_commit_proc.stdout or "").strip() if pre_commit_proc.returncode == 0 else ""
 
         merged_paths: list[str] = []
         for rel, local_raw in snapshots.items():
@@ -212,6 +227,18 @@ def persist_state(
             return {"ok": True, "committed": False, "reason": "merged_equals_remote", "attempts": attempt}
 
         _run(["git", "commit", "-m", message], cwd=cwd, check=True)
+        # Belt and suspenders: a commit with no parent is a root, and pushing
+        # a root replaces the branch's whole history. The fetch+reset above
+        # already makes this unreachable; if some future refactor breaks that
+        # chain, roll back to the pre-commit tip and fail instead of pushing.
+        parent_proc = _run(["git", "rev-parse", "--verify", "--quiet", "HEAD^"], cwd=cwd, check=False)
+        if parent_proc.returncode != 0:
+            if pre_commit_sha:
+                _run(["git", "reset", "--hard", pre_commit_sha], cwd=cwd, check=False)
+            last_err = "refused_root_commit"
+            if attempt < max_attempts and sleep_seconds > 0:
+                time.sleep(min(6.0, sleep_seconds * attempt))
+            continue
         push_proc = _run(["git", "push", remote, f"HEAD:{branch}"], cwd=cwd, check=False)
         if push_proc.returncode == 0:
             return {
@@ -224,7 +251,11 @@ def persist_state(
         if attempt < max_attempts and sleep_seconds > 0:
             time.sleep(min(6.0, sleep_seconds * attempt))
 
-    return {"ok": False, "committed": False, "reason": f"push_failed:{last_err}", "attempts": max_attempts}
+    if last_err.startswith(("fetch_failed:", "refused_root_commit")):
+        reason = last_err
+    else:
+        reason = f"push_failed:{last_err}"
+    return {"ok": False, "committed": False, "reason": reason, "attempts": max_attempts}
 
 
 def _resolve_remote_from_env() -> str:
