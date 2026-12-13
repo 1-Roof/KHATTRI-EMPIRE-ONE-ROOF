@@ -258,3 +258,76 @@ class TopicExpansionTests(unittest.TestCase):
         used = [row["id"] for row in topics[:-1]]
         pick = writer.pick_next_topic(topics, {"used_topic_ids": used})
         self.assertEqual(pick["id"], topics[-1]["id"])
+
+
+class BankWideAnchorComplianceTests(unittest.TestCase):
+    """Every topic in the shipped bank must survive the publish anchor gate.
+
+    The gate is refuse-only and permanent: a topic that fails it renders,
+    clears every technical gate, and is then stuck as refused_style forever
+    (run49114506782 refused both Credibility shorts; the2026-12-13 full
+    simulation found68 issues across the bank). This pins the whole
+    pipeline -- writer -> metadata bundle -> title repair -> style gate --
+    for all topics at once, so a future hook edit cannot silently
+    reintroduce a banned CTA, a sub-380 narration, a weak opener, or a
+    title the100-char cap clips the you-address out of.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        from scripts import ch1_daily_autopilot as autopilot
+        from scripts import ch1_metadata_builder as metadata_builder
+        cls.autopilot = autopilot
+        cls.metadata_builder = metadata_builder
+        # The production loader, not the raw JSON: config/ch1-topic-bank.json
+        # is blob-pinned in control-plane.yml, so the you-addressed hook
+        # rephrases live in YOU_ADDRESS_HOOKS next to it (the same pattern
+        # as TOPIC_EXPANSION), and the loader also merges the53 expansion
+        # topics --83 total, every one of them renderable.
+        cls.topics = writer._load_topic_bank(
+            Path(__file__).resolve().parents[1]
+        )
+
+    def test_every_topic_video_clears_the_anchor_style_gate(self):
+        issues = []
+        self.assertGreaterEqual(len(self.topics), 83)
+        for topic in self.topics:
+            scripts = writer.build_scripts_for_topic(topic)
+            bundle = self.metadata_builder.build_metadata_bundle(scripts, topic)
+            self.autopilot._enforce_title_you_hooks(bundle, topic)
+            entries = [
+                dict(bundle["long"], kind="long",
+                     narration_text=scripts["long"]["narration_text"]),
+            ]
+            entries.extend(
+                dict(short_entry, kind="short",
+                     narration_text=scripts["shorts"][i]["narration_text"])
+                for i, short_entry in enumerate(bundle["shorts"])
+            )
+            self.assertEqual(len(entries), 3, topic["id"])
+            for entry in entries:
+                failure = self.autopilot._anchor_style_failure(entry)
+                if failure:
+                    issues.append((topic["id"], entry.get("kind"), failure))
+                self.assertLessEqual(
+                    len(entry["title"]), 100,
+                    f"{topic['id']} {entry.get('kind')} title over the cap: {entry['title']!r}",
+                )
+                self.assertGreaterEqual(
+                    len(entry["narration_text"]), 380,
+                    f"{topic['id']} {entry.get('kind')} narration below the arc floor",
+                )
+        self.assertEqual(issues, [], f"bank entries the publish gate would refuse: {issues}")
+
+    def test_short_scripts_never_contain_a_banned_cta(self):
+        """The old SHORT_OUTRO opened with 'Follow for more of this'."""
+        from scripts import ch1_daily_autopilot as autopilot
+        for topic in self.topics:
+            scripts = writer.build_scripts_for_topic(topic)
+            for script in [scripts["long"], *scripts["shorts"]]:
+                lowered = script["narration_text"].lower()
+                for banned in autopilot._ANCHOR_BANNED_CTA:
+                    self.assertNotIn(
+                        banned, lowered,
+                        f"{topic['id']} narration contains banned CTA {banned!r}",
+                    )

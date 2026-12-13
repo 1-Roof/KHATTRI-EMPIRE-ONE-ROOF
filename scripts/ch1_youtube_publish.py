@@ -254,6 +254,15 @@ def upload_refusal_reason(video_path: Path | None) -> str | None:
     motion = report.get("motion_and_depth") or {}
     failures = list(report.get("failures") or [])
 
+    # No measurement at all (ffmpeg unavailable, or the file vanished between
+    # checks) is NOT evidence of a still. Run49114506782 reported exactly
+    # that as "still slideshow: motion None" and sent the investigation after
+    # a slideshow that was really an unavailable probe. Refuse either way --
+    # just say what was actually observed.
+    if not motion:
+        detail = "; ".join(str(f) for f in failures) or "motion was not measured"
+        return f"media QC could not measure this render: {detail}"
+
     # Name the defect in the owner's terms, not in QC jargon.
     if float(motion.get("interframe_motion_variance") or 0.0) < SLIDESHOW_MIN_MOTION:
         return ("this render is a still slideshow: nothing moves between frames "
