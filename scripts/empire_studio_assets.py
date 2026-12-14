@@ -380,6 +380,60 @@ def synthesize_studio_speech(
         if match is None:
             return {"ok": False, "reason": "unsupported_exact_provider_id"}
         out_path.unlink(missing_ok=True)
+        err_path = Path.cwd() / "state" / "ch3-tts-last-error.json"
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            # Cleared at the start of every exact-voice attempt; presence
+            # after a run means the last attempt failed. Ships to main via
+            # the persist step (state/), so the cause survives even when
+            # every runner log channel is truncated or unreachable.
+            err_path.unlink(missing_ok=True)
+
+        def _record_exact_failure(
+            reason: str, detail: str = "", provider: str | None = None
+        ) -> dict[str, Any]:
+            # CI-only breadcrumb: the engine collapses this dict into
+            # `tts_required_but_unavailable`, which hid the real cause on
+            # run 49306280106. No-op outside GitHub Actions so local
+            # renders never pollute state/.
+            if os.environ.get("GITHUB_ACTIONS") == "true":
+                try:
+                    import time as _time  # local: enclosing scope binds `time`
+
+                    payload = {
+                        "schema": "CH3_TTS_LAST_ERROR_V1",
+                        "reason": reason,
+                        "detail": str(detail)[:400],
+                        "provider_expected": exact_provider_id,
+                        "provider_actual": provider,
+                        "at_unix": _time.time(),
+                    }
+                    err_path.parent.mkdir(parents=True, exist_ok=True)
+                    err_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+                except Exception as write_exc:  # noqa: BLE001 - diagnostics never break synthesis
+                    try:
+                        import sys as _sys
+
+                        print(
+                            f"::warning::tts breadcrumb write failed: "
+                            f"{type(write_exc).__name__}: {write_exc}"[:400],
+                            file=_sys.stderr,
+                        )
+                    except Exception:  # noqa: BLE001
+                        pass
+                try:
+                    import sys as _sys
+
+                    print(
+                        f"::warning::studio exact-voice failure: {reason} {detail}"[:480],
+                        file=_sys.stderr,
+                    )
+                except Exception:  # noqa: BLE001
+                    pass
+            result: dict[str, Any] = {"ok": False, "reason": reason}
+            if reason == "exact_voice_unavailable_or_mismatch":
+                result["provider"] = provider
+            return result
+
         provider = None
         try:
             provider = _kokoro_synthesize(
@@ -387,10 +441,16 @@ def synthesize_studio_speech(
             )
         except Exception as exc:  # noqa: BLE001 - exact voice failure is fail-closed
             out_path.unlink(missing_ok=True)
-            return {"ok": False, "reason": f"exact_voice_synthesis_failed:{type(exc).__name__}"}
+            return _record_exact_failure(
+                f"exact_voice_synthesis_failed:{type(exc).__name__}", str(exc)
+            )
         if provider != exact_provider_id or not out_path.is_file() or out_path.stat().st_size < 1024:
             out_path.unlink(missing_ok=True)
-            return {"ok": False, "reason": "exact_voice_unavailable_or_mismatch", "provider": provider}
+            return _record_exact_failure(
+                "exact_voice_unavailable_or_mismatch",
+                f"provider={provider!r} file={'ok' if out_path.is_file() else 'missing'}",
+                provider,
+            )
         return {
             "ok": True,
             "path": str(out_path),
