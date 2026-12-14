@@ -1,20 +1,20 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-13T21:46:10+00:00",
-  "ok": true,
-  "repository_ok": true,
+  "updated_at_utc": "2026-12-14T11:12:27+00:00",
+  "ok": false,
+  "repository_ok": false,
   "cloud_host": {
     "state": "ATTESTED",
     "ok": true,
     "reason": null
   },
   "empire_progress": {
-    "production_avg_pct": 87,
+    "production_avg_pct": 91,
     "infra_pct": 100,
-    "overall_pct": 94,
+    "overall_pct": 96,
     "overall_level": "L4 AUTO-PRO"
   },
-  "view_only_summary": "94% L4 AUTO-PRO \u2022 303 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
+  "view_only_summary": "96% L4 AUTO-PRO \u2022 303 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
   "render_probe": {
     "ok": true,
     "skipped": false,
@@ -28,10 +28,10 @@
     "removed_dirs": 0
   },
   "auto_test": {
-    "ok": true,
+    "ok": false,
     "skipped": false,
     "tests_ran": 303,
-    "returncode": 0
+    "returncode": 1
   },
   "ci_contract_audit": {
     "ok": true,
@@ -46,13 +46,11 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-13T21:46:05.771175+00:00",
+    "generated_at_utc": "2026-12-14T11:12:21.909087+00:00",
     "ok": true,
     "gates_checked": 6,
     "locked_lanes": [
-      "ch1",
       "ch2",
-      "ch3",
       "facebook",
       "instagram"
     ],
@@ -81,22 +79,22 @@
   },
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
-    "tracked_videos": 41,
-    "total_video_views": 2808
+    "tracked_videos": 43,
+    "total_video_views": 3301
   },
   "live_signal_count": 7,
   "top_live_signals": [
     {
       "source": "NASA Breaking",
-      "title": "Kazakhstan Joins Artemis Accords as NASA Reaches Record Signing Year"
+      "title": "APOD: 2026 December 14 \u2013 Wings of the Seagull Nebula"
     },
     {
       "source": "BBC Technology",
-      "title": "Ryanair and Jet2 hit by data breach on 575,000 passengers"
+      "title": "Meta resolves outage after Instagram, Facebook and WhatsApp go down"
     },
     {
       "source": "Hacker News",
-      "title": "AI is writing the equivalent of the public internet every 15 days"
+      "title": "I\u2019m leaving Canonical and planning to support open source software in Namibia"
     },
     {
       "source": "MIT News AI & Tech",
@@ -112,7 +110,7 @@
     },
     {
       "source": "NASA Breaking",
-      "title": "APOD: 2026 December 13 \u2013 Geminid Meteors over MAGIC Telescopes"
+      "title": "Record Heat in California\u2019s Coastal Waters"
     }
   ],
   "honesty_boundaries": {
