@@ -671,3 +671,58 @@ class UploadRefusalMeasurementTests(unittest.TestCase):
             reason = pub.upload_refusal_reason(self.video)
         self.assertIsNotNone(reason)
         self.assertIn("still slideshow", reason)
+
+
+class UploadRejectionReasonTests(unittest.TestCase):
+    """A rejected upload must name YouTube's reason, not a bare400.
+
+    Observed live (run49193503472): all three publishes failed with
+    "unexpected_error:HTTPError: HTTP Error400: Bad Request" -- the body
+    names the offending field, and without it the failure cannot be acted
+    on. Same rationale the token-refresh path already carries for
+    invalid_grant.
+    """
+
+    def _http_error(self, url, code, body):
+        import io
+        import urllib.error
+
+        return urllib.error.HTTPError(
+            url, code, "err", {}, io.BytesIO(body.encode("utf-8")))
+
+    def test_session_post_reports_the_field_reason(self):
+        body = ('{"error":{"code":400,"errors":[{"reason":"invalidTitle",'
+                '"message":"The request contains an invalid parameter."}]}}')
+        with mock.patch.object(pub.urllib.request, "urlopen",
+                               side_effect=self._http_error(pub.UPLOAD_ENDPOINT, 400, body)):
+            with self.assertRaises(pub.PublishRefused) as ctx:
+                pub._start_resumable_session(
+                    "tok", title="t", description="d", tags=[],
+                    privacy_status="public")
+        msg = str(ctx.exception)
+        self.assertIn("upload session rejected: HTTP 400", msg)
+        self.assertIn("invalidTitle", msg)
+
+    def test_upload_put_reports_the_reason(self):
+        body = ('{"error":{"code":400,"errors":[{"reason":"uploadSessionExpired",'
+                '"message":"The upload session expired."}]}}')
+        import tempfile as _tempfile
+        with _tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "v.mp4"
+            video.write_bytes(b"x" * 64)
+            with mock.patch.object(pub.urllib.request, "urlopen",
+                                   side_effect=self._http_error("https://upload.example/session", 400, body)):
+                with self.assertRaises(pub.PublishRefused) as ctx:
+                    pub._upload_bytes("https://upload.example/session", video)
+        msg = str(ctx.exception)
+        self.assertIn("upload bytes rejected: HTTP 400", msg)
+        self.assertIn("uploadSessionExpired", msg)
+
+    def test_non_json_body_still_refuses_cleanly(self):
+        with mock.patch.object(pub.urllib.request, "urlopen",
+                               side_effect=self._http_error(pub.UPLOAD_ENDPOINT, 400, "<html>nope</html>")):
+            with self.assertRaises(pub.PublishRefused) as ctx:
+                pub._start_resumable_session(
+                    "tok", title="t", description="d", tags=[],
+                    privacy_status="public")
+        self.assertIn("upload session rejected: HTTP 400", str(ctx.exception))
