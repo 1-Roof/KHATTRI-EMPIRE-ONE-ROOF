@@ -6,33 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-09T13:29:48.573351+00:00",
-   "subject": "gaslighting-short-2",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-09T13:35:26.951657+00:00",
-   "subject": "gaslighting-long-0",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-09T13:36:44.188564+00:00",
-   "subject": "gaslighting-short-1",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-09T13:37:57.466820+00:00",
    "subject": "gaslighting-short-2",
    "failed_criteria": []
@@ -2542,7 +2515,55 @@
    "graded_at_utc": "2026-12-14T04:08:31.512382+00:00",
    "subject": "draft",
    "failed_criteria": []
+  },
+  {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-14T07:42:48.189224+00:00",
+   "subject": "spotlight-effect-long-0",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/spotlight-effect-long-0.mp4",
+    "shots": 8,
+    "distinct_source_images": 8,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
+  },
+  {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-14T07:47:24.330652+00:00",
+   "subject": "spotlight-effect-short-1",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/spotlight-effect-short-1.mp4",
+    "shots": 5,
+    "distinct_source_images": 5,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
+  },
+  {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-14T07:51:09.725386+00:00",
+   "subject": "spotlight-effect-short-2",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/spotlight-effect-short-2.mp4",
+    "shots": 5,
+    "distinct_source_images": 5,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
   }
  ],
- "updated_at_utc": "2026-12-14T04:08:31.512842+00:00"
+ "updated_at_utc": "2026-12-14T07:51:09.725896+00:00"
 }
