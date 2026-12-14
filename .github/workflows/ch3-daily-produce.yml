@@ -239,7 +239,7 @@ jobs:
           python3 scripts/git_persist_state.py \
             --branch "${{ github.ref_name }}" \
             --message "CH3 autopilot: persist topic rotation & dedup state [skip ci]" \
-            --files state/ch3-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json state/voice-theme-heal-log.json state/ch3-frame-evidence/latest.jpg
+            --files state/ch3-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json state/voice-theme-heal-log.json state/ch3-frame-evidence/latest.jpg ch3/production/first-asset-manifest.json ch3/production/rendered/CH3-DAILY-LATEST.mp4
 
       # Premium audit entries MUST reach main even on dry-run dispatches; without
       # this the gate scores recorded by the preflight step die on the runner.
