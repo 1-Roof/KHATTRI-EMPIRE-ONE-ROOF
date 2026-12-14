@@ -1,19 +1,19 @@
 {
   "schema": "EMPIRE_ANALYTICS_SUMMARY_V1",
-  "updated_at_utc": "2026-12-14T14:18:06+00:00",
+  "updated_at_utc": "2026-12-14T17:31:32+00:00",
   "ok": true,
   "mode": "LIVE_READONLY_SYNC",
-  "tracked_videos": 44,
-  "total_video_views": 3551,
-  "total_likes": 29,
+  "tracked_videos": 47,
+  "total_video_views": 3765,
+  "total_likes": 28,
   "channels": {
     "CH1": {
       "status": "OK",
       "tracked_videos": 15,
-      "channel_views": 3755,
+      "channel_views": 4757,
       "subscribers": 28,
       "top_video_title": "The Dunning-Kruger Effect: Why the least competent people often sound more confident than you do",
-      "top_video_views": 771
+      "top_video_views": 851
     },
     "CH2": {
       "status": "OK",
@@ -25,8 +25,8 @@
     },
     "CH3": {
       "status": "OK",
-      "tracked_videos": 8,
-      "channel_views": 188,
+      "tracked_videos": 11,
+      "channel_views": 190,
       "subscribers": 0,
       "top_video_title": "APOD: 2026 December 6: Parker: Sounds of the Solar Wind #Shorts",
       "top_video_views": 143
@@ -41,7 +41,7 @@
     }
   },
   "self_improve": {
-    "evaluated_count": 44,
+    "evaluated_count": 47,
     "masterpieces": 0,
     "underperformer_unlist_candidates": 9,
     "measured_for_quorum": 0,

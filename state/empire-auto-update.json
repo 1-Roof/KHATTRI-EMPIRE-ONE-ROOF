@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-14T14:18:23+00:00",
+  "updated_at_utc": "2026-12-14T17:31:40+00:00",
   "ok": true,
   "repository_ok": true,
   "cloud_host": {
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-14T14:18:06.861568+00:00",
+    "generated_at_utc": "2026-12-14T17:31:32.386900+00:00",
     "ok": true,
     "gates_checked": 6,
     "locked_lanes": [
@@ -70,7 +70,7 @@
   "repaired_count": 0,
   "purged_count": 0,
   "ig_topic_count": 31,
-  "ch3_feed_count": 7,
+  "ch3_feed_count": 6,
   "free_gpu_mode": "CACHED_GPU_KEYFRAMES",
   "token_lifecycle": {
     "ok": true,
@@ -79,38 +79,38 @@
   },
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
-    "tracked_videos": 44,
-    "total_video_views": 3551
+    "tracked_videos": 47,
+    "total_video_views": 3765
   },
   "live_signal_count": 7,
   "top_live_signals": [
     {
       "source": "NASA Breaking",
-      "title": "APOD: 2026 December 14 \u2013 Wings of the Seagull Nebula"
+      "title": "NASA Data to Discovery Challenge"
+    },
+    {
+      "source": "Anime News Network",
+      "title": "KOCCA Survey Reveals 72.7% of Koreans Read Webtoons at Least Once a Week"
     },
     {
       "source": "BBC Technology",
-      "title": "Meta resolves outage after Instagram, Facebook and WhatsApp go down"
+      "title": "UK must build more data centres to support AI, says ex-PM Blair"
     },
     {
       "source": "Hacker News",
-      "title": "DeepSeek-v4.1-Flash-1214"
-    },
-    {
-      "source": "MIT News AI & Tech",
-      "title": "Reasoning system guides LLMs to choose the best problem-solving strategy"
+      "title": "Ask HN: How do you deal with AI anxiety?"
     },
     {
       "source": "Ars Technica",
       "title": "VMware now requires \u201centitlement-verified logins\u201d to access support articles"
     },
     {
-      "source": "ScienceDaily AI",
-      "title": "Tiny wires that outperform copper could revolutionize computer chips"
+      "source": "NASA Breaking",
+      "title": "APOD: 2026 December 14 \u2013 Wings of the Seagull Nebula"
     },
     {
-      "source": "NASA Breaking",
-      "title": "Record Heat in California\u2019s Coastal Waters"
+      "source": "Anime News Network",
+      "title": "Japan's Video Game Rankings, November 30-December 6"
     }
   ],
   "honesty_boundaries": {
