@@ -269,7 +269,11 @@ def build_ch3_draft_from_item(
             "caption": fact_2,
             "narration": fact_2,
             "image_prompt": f"Wide atmospheric documentary frame showing {fact_2}, high contrast natural lighting, 8k",
-            "editorial_query": title,
+            # Per-shot distinct query, aligned with this shot's own caption
+            # (was `title` on three shots at once: identical queries -> the
+            # same source photo four times -> single_picture_video refusal,
+            # run 49317935610:2 distinct pictures across137 samples).
+            "editorial_query": fact_2,
         },
         {
             "shot_id": 4,
@@ -278,7 +282,7 @@ def build_ch3_draft_from_item(
             "caption": fact_3,
             "narration": fact_3,
             "image_prompt": f"Futuristic cinematic perspective on {title}, dramatic depth of field, rich atmospheric color",
-            "editorial_query": source_name,
+            "editorial_query": fact_3,
         },
         {
             "shot_id": 5,
@@ -287,7 +291,7 @@ def build_ch3_draft_from_item(
             "caption": fact_4,
             "narration": fact_4,
             "image_prompt": f"Detailed macro analytical lens on {title}, sleek dark studio lighting, editorial cinematography",
-            "editorial_query": title,
+            "editorial_query": fact_4,
         },
         {
             "shot_id": 6,
@@ -296,7 +300,7 @@ def build_ch3_draft_from_item(
             "caption": "Follow CH3 Research Desk for source-led explainers.",
             "narration": "Follow CH3 Research Desk for source-led explainers.",
             "image_prompt": f"Minimalist dark research desk overlooking glowing starfield or skyline representing {title}, cinematic 9:16",
-            "editorial_query": title,
+            "editorial_query": source_name,
         },
     ]
 
