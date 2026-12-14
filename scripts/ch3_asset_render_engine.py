@@ -1088,21 +1088,9 @@ def _ch3_cinema_frame(
             highlight_col=emerald,
         )
 
-    # Sleek audio-reactive spectrum bars along lower safe edge
-    eq_y = int(height * 0.895)
-    eq_max_h = max(14, int(height * 0.032))
-    n_bars = 22
-    bar_step = max(6, (width - 2 * pad_x) // n_bars)
-    bar_w = max(4, int(bar_step * 0.58))
-    for b_idx in range(n_bars):
-        bx = pad_x + b_idx * bar_step
-        phase = abs(math.sin(shot_progress * 16.0 + b_idx * 0.6 + global_progress * 8.0))
-        bh = max(5, int(eq_max_h * (0.20 + 0.80 * phase * (0.45 + 0.55 * energy))))
-        draw.rounded_rectangle(
-            (bx, eq_y - bh, bx + bar_w, eq_y),
-            radius=max(2, bar_w // 3),
-            fill=(emerald[0], emerald[1], emerald[2], 205),
-        )
+    # No equalizer/spectrum bars: the owner banned the waveform-style bars
+    # that sat along the lower safe edge ("na equiliser video k andar",
+    # 2026-12-14). The lower third stays clean for captions.
 
     return base_rgba.convert("RGB").tobytes()
 
@@ -1198,10 +1186,25 @@ def render_ch3_cinema_short(
 
         if pending_specs and studio is not None:
             batch_fn = getattr(studio, "fetch_cinematic_visuals_batch", None)
+            # allow_wikimedia=False: the owner banned Wikimedia scene images
+            # for CH3 as well ("wikimedia nhi", 2026-12-14) -- same rule CH1
+            # has carried since 2026-12-13. The real-photo leg here is
+            # Openverse CC; everything else falls to procedural plates.
             batch_res = (
-                batch_fn(pending_specs, width=width, height=height, max_workers=4)
+                batch_fn(
+                    pending_specs,
+                    width=width,
+                    height=height,
+                    max_workers=4,
+                    allow_wikimedia=False,
+                )
                 if callable(batch_fn)
-                else [studio.fetch_cinematic_visual(**sp, width=width, height=height) for sp in pending_specs]
+                else [
+                    studio.fetch_cinematic_visual(
+                        **sp, width=width, height=height, allow_wikimedia=False
+                    )
+                    for sp in pending_specs
+                ]
             )
             for idx, sp, vres in zip(pending_indices, pending_specs, batch_res):
                 kf_path = Path(sp["out_path"])

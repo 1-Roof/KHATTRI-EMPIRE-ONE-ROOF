@@ -2,8 +2,10 @@
 """CH3 (DeepTrace) live primary-source RSS/API fetcher & daily Short draft builder.
 
 Honesty constraint:
-  - Fetches real live entries from trusted public feeds (NASA, BBC Tech,
-    Hacker News frontpage, Wikipedia Featured Feed) when network is available.
+  - Fetches real live entries from trusted public feeds (NASA Breaking,
+    BBC Tech, Hacker News frontpage, Ars Technica, Nature News) when
+    network is available. AI-topic feeds and AI-topic titles are excluded
+    by owner direction (2026-12-14); space-theme items are preferred.
   - Preserves exact fetched `snapshot_text`, `content_sha256`, `url`, and UTC
     `captured_at_utc` in `CH3_SOURCE_EVIDENCE_V1` so `ch3_fact_check_gate.py`
     verifies real source attribution without inventing a single statistic.
@@ -37,14 +39,17 @@ SIGNALS_REL = Path("config/ch3-trend-signals.json")
 VOICE_IDENTITY_REL = Path("config/ch3-voice-identity.json")
 DAILY_DRAFT_REL = Path("ch3/production/daily/CH3-DAILY-LATEST.json")
 
+# Owner direction (2026-12-14): CH3 topics = no AI-topic stories, e.g. NASA
+# / space / science themes ("wikimedia nhi, na ai topic ... example nasa
+# theme topic"). The two pure-AI feeds are gone; _ai_topic_title() in
+# pick_unseen_item() rejects AI-topic titles from the remaining feeds, and
+# space-theme items are preferred first.
 LIVE_FEEDS: tuple[tuple[str, str], ...] = (
     ("NASA Breaking", "https://www.nasa.gov/rss/dyn/breaking_news.rss"),
     ("BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml"),
     ("Hacker News", "https://hnrss.org/frontpage?points=150"),
-    ("MIT News AI & Tech", "https://news.mit.edu/rss/topic/artificial-intelligence2"),
     ("Ars Technica", "https://feeds.arstechnica.com/arstechnica/technology-lab"),
     ("Nature News", "https://www.nature.com/nature.rss"),
-    ("ScienceDaily AI", "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml"),
 )
 
 TAG_RE = re.compile(r"<[^>]+>")
@@ -389,6 +394,32 @@ def _sent_ch3_topic_ids(root: Path) -> set[str]:
         return set()
 
 
+# Owner topic rule (2026-12-14): "na ai topic ... example nasa theme topic".
+# AI-topic = the story IS about AI models/companies/industry (title-level;
+# a science story that merely mentions an AI tool in its summary stays in).
+_AI_TOPIC_TITLE_RE = re.compile(
+    r"(?i)\b(?:artificial intelligence|deepseek|openai|chatgpt|gpt-\d|llm|llms|"
+    r"anthropic|claude|gemini|copilot|midjourney|stable diffusion|machine learning|"
+    r"neural network|neural nets|ai model|ai models|ai agent|ai agents|ai chip|"
+    r"ai chips|ai startup|ai startups|ai industry|ai race|ai boom)\b|\bAI\b"
+)
+_SPACE_THEME_TITLE_RE = re.compile(
+    r"(?i)\b(?:nasa|space|orbit|orbital|lunar|moon|mars|rocket|satellite|"
+    r"telescope|galaxy|nebula|astronaut|cosmos|asteroid|comet|exoplanet|"
+    r"solar system|spacex|launch pad)\b"
+)
+
+
+def _ai_topic_title(title: str) -> bool:
+    return bool(_AI_TOPIC_TITLE_RE.search(title or ""))
+
+
+def _space_theme_item(item: dict[str, str]) -> bool:
+    if str(item.get("source_name") or "").strip().casefold() == "nasa breaking":
+        return True
+    return bool(_SPACE_THEME_TITLE_RE.search(str(item.get("title") or "")))
+
+
 def pick_unseen_item(
     items: list[dict[str, str]],
     root: Path = ROOT,
@@ -412,9 +443,16 @@ def pick_unseen_item(
             used = []
             prev_edition = 0
     sent_topics = _sent_ch3_topic_ids(root)
+    # Owner topic rule (2026-12-14): no AI-topic stories; prefer NASA/space
+    # / science themes. Filter happens before unseen/used bookkeeping so an
+    # all-AI candidate pool holds honestly (returns None -> fail-closed
+    # no_unseen_live_feed_items) instead of shipping a banned topic.
+    eligible = [it for it in items if not _ai_topic_title(str(it.get("title") or ""))]
+    if not eligible:
+        return None
     unseen = [
         it
-        for it in items
+        for it in eligible
         if it["url"] not in used
         and hashlib.sha256(it["url"].encode("utf-8")).hexdigest()[:12] not in sent_topics
     ]
@@ -422,9 +460,10 @@ def pick_unseen_item(
     if not unseen:
         if not can_repeat:
             return None
-        chosen = items[0]
+        chosen = eligible[0]
     else:
-        chosen = unseen[0]
+        space_first = [it for it in unseen if _space_theme_item(it)]
+        chosen = space_first[0] if space_first else unseen[0]
     next_edition = max(1, prev_edition + 1)
     chosen_with_ed = dict(chosen)
     chosen_with_ed["edition_index"] = str(next_edition)
