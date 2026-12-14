@@ -11,35 +11,42 @@ import ch3_readiness_gate as gate  # noqa: E402
 class TestCh3ReadinessGate(unittest.TestCase):
     def test_current_repo_state_reflects_the_real_milestones_met_so_far(self):
         # DELIBERATE CHANGE (2026-12-08): this test previously asserted
-        # ``earned == 100`` and ``GOD_TIER_100``. That was wrong. The committed
-        # ch3/production/first-asset-manifest.json declares
-        # ``video_path: ch3/production/rendered/CH3-DRAFT-001.mp4`` and that file
-        # does not exist (``ch3/production/rendered/`` is not even present), so
-        # the gate was awarding 20 points to a paper-only claim.
+        # ``earned == 100`` and ``GOD_TIER_100``. That was wrong *then*. The
+        # committed ch3/production/first-asset-manifest.json declared
+        # ``video_path: ch3/production/rendered/CH3-DRAFT-001.mp4`` and that
+        # file did not exist, so the gate was awarding 20 points to a
+        # paper-only claim; the test pinned the honest withhold at 80.
         #
-        # The gate now verifies that a declared ``video_path`` resolves to a
-        # real, non-empty file inside the repository. The four engine/decision
-        # milestones still stand (40 + 20 + 20 = the same 80 they always
-        # legitimately earned); only the unproven one is withheld.
+        # CURRENT TRUTH (2026-12-14): the daily cinema pipeline now ships its
+        # declared render into the repository -- manifest declares
+        # ``ch3/production/rendered/CH3-DAILY-LATEST.mp4`` (17,991,258 bytes,
+        # qc_state=pass, edition_index=22, produced by
+        # ch3_asset_render_engine_v1) and the file exists on main. The gate
+        # verifies the declared path resolves to a real non-empty file, so
+        # the first_asset milestone is honestly earned again and the exact
+        # roster below pins the CURRENT met milestones.
         #
         # The protection this test was written for -- catching silent score
         # drift in either direction -- is unchanged: the expected numbers are
         # still exact and still fail if the roster of met milestones moves.
         # test_declared_video_path_must_exist_or_the_milestone_is_withheld
-        # below pins the specific lie this gate used to accept.
+        # below still pins the specific lie this gate used to accept.
         report = gate.evaluate(gate.ROOT)
         self.assertEqual(report["channel"], "CH3")
-        self.assertFalse(report["ok"], "CH3 cannot be 100 while its declared render is absent")
+        self.assertTrue(
+            report["ok"],
+            "CH3's declared render exists on disk, is non-empty, and is verified by the gate",
+        )
         self.assertEqual(report["possible"], 100)
-        self.assertEqual(report["earned"], 80)
-        self.assertEqual(report["state"], "IN_PROGRESS")
+        self.assertEqual(report["earned"], 100)
+        self.assertEqual(report["state"], "GOD_TIER_100")
         self.assertEqual(len(report["score_lines"]), 5)
         passed = {line["name"]: line["earned"] for line in report["score_lines"]}
         self.assertEqual(passed["CH3 content_direction_decided"], 20)
         self.assertEqual(passed["CH3 trend_research_engine"], 20)
         self.assertEqual(passed["CH3 decision_engine"], 20)
         self.assertEqual(passed["CH3 quality_gate"], 20)
-        self.assertEqual(passed["CH3 first_asset_produced"], 0)
+        self.assertEqual(passed["CH3 first_asset_produced"], 20)
 
     def test_declared_video_path_must_exist_or_the_milestone_is_withheld(self):
         """A manifest naming a render that was never produced is not evidence."""
