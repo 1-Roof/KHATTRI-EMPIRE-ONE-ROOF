@@ -658,8 +658,15 @@ def _fetch_openverse_image(query: str, variant: int = 0, timeout: float = 20.0) 
         # so the leg fails closed and the caller's procedural plate renders.
         _note_fetch_failure("openverse:all_rejected_off_domain")
         return None
+    subject_rejects = 0
     for offset in range(len(ranked)):
         pick = ranked[(int(variant) + offset) % len(ranked)]
+        # Long-query subject gate: ladder-degraded results ("models work" ->
+        # fashion models) that mention none of the query's leading content
+        # words never reach the download, even when they top the ranking.
+        if _editorial_subject_reject(_openverse_candidate_text(pick), q):
+            subject_rejects += 1
+            continue
         href = str(pick.get("url") or "")
         if not href.startswith("https://"):
             continue
@@ -672,7 +679,10 @@ def _fetch_openverse_image(query: str, variant: int = 0, timeout: float = 20.0) 
         except Exception as exc:  # noqa: BLE001 - try the next candidate
             _note_fetch_failure(f"openverse:img_http{getattr(exc, 'code', 0) or 'x'}")
             continue
-    _note_fetch_failure("openverse:no_usable_image")
+    if subject_rejects:
+        _note_fetch_failure(f"openverse:all_rejected_no_subject_match {subject_rejects}")
+    else:
+        _note_fetch_failure("openverse:no_usable_image")
     return None
 
 
@@ -736,6 +746,82 @@ def _rank_openverse_results(results: list[Any], full_query: str) -> list[dict]:
         scored.append((-score, idx, pick))
     scored.sort(key=lambda item: (item[0], item[1]))
     return [pick for _, _, pick in scored]
+
+
+# ---------------------------------------------------------------------------
+# Subject-anchored relevance for LONG editorial queries (news headlines).
+#
+# Observed 2026-12-14 on the CH3 Anthropic edition (strip inspection of
+# CH3-DAILY-LATEST.mp4, edition22): Pollinations is paywalled, so every scene
+# took the editorial legs, the ladder/OR-search degraded the headline
+# "Anthropic boss says 'we don't know how' AI models work" into generic
+# two-word phrases like "models work", and Openverse/Wikimedia answered with
+# street-style FASHION photographs -- three of six sampled shots. Automated
+# QC passed; the frames were off-topic. Ranking alone cannot fix this: when
+# every candidate is off-topic, best-of-bad still ships.
+#
+# The rule: a query with >=6 content words carries a clear subject in its
+# leading content words. Candidates whose own metadata mentions none of them
+# are rejected outright and the leg fails closed (procedural plate / held
+# publish beats an off-topic photograph). Short queries (backdrops, two-word
+# rungs) keep the old behaviour -- their content words ARE the subject, so a
+# subject rule would only mirror the search itself.
+# ---------------------------------------------------------------------------
+_NASA_SPACE_TERMS = frozenset({
+    "space", "nasa", "earth", "orbit", "orbital", "moon", "lunar", "mars",
+    "planet", "planets", "galaxy", "galaxies", "nebula", "star", "stars",
+    "rocket", "launch", "telescope", "cosmos", "universe", "satellite",
+    "astronaut", "comet", "asteroid", "solar", "sky", "weather", "climate",
+    "ocean", "volcano", "hurricane", "orion",
+})
+
+_STOP_TOKEN = str.maketrans("", "", ".,;:!?\"'()[]{}")
+
+
+def _query_suits_nasa(query: str) -> bool:
+    """NASA's corpus is space/earth science; skip it for any other topic.
+
+    Without this, an editorial caller with a non-space headline (the CH3
+    pipeline passes the article title) still asks NASA first, and a fuzzy
+    space hit on an AI-news scene is just a different flavour of off-topic.
+    """
+    tokens = [
+        w.translate(_STOP_TOKEN).casefold()
+        for w in str(query or "").split()
+    ]
+    return any(w in _NASA_SPACE_TERMS for w in tokens if w)
+
+
+def _editorial_subject_reject(candidate_text: str, full_query: str) -> bool:
+    """True = long-query candidate with zero subject-word overlap (reject)."""
+    qwords: list[str] = []
+    for w in str(full_query or "").split():
+        token = w.translate(_STOP_TOKEN).casefold()
+        if token and token not in _OPENVERSE_STOPWORDS and len(token) >= 3:
+            qwords.append(token)
+    if len(qwords) < 6:
+        return False  # short queries: old eligibility rules apply unchanged
+    subject = set(qwords[:3])
+    text = str(candidate_text or "").casefold()
+    if not text.strip():
+        return False  # no metadata: stay eligible (the search already matched)
+    words = {
+        w.translate(_STOP_TOKEN)
+        for w in text.replace("/", " ").replace("-", " ").split()
+    }
+    words.discard("")
+    return not (words & subject)
+
+
+def _openverse_candidate_text(pick: dict) -> str:
+    """Title + description + tags as one searchable string."""
+    tag_parts: list[str] = []
+    for tag in pick.get("tags") or []:
+        if isinstance(tag, dict):
+            tag_parts.append(str(tag.get("name") or ""))
+        else:
+            tag_parts.append(str(tag))
+    return " ".join([str(pick.get("title") or ""), str(pick.get("description") or ""), *tag_parts])
 
 
 _WIKI_SLOT = {"at": 0.0}
@@ -831,8 +917,9 @@ def _fetch_wikimedia_image(
     # after the search itself was throttled). Every request to commons -- search
     # or thumb -- takes the one-per-second slot.
     ordered: list = []
+    attempt_used = -1
     try:
-        for attempt in attempts:
+        for attempt_idx, attempt in enumerate(attempts):
             raw_search = f"{attempt} filemime:image/jpeg"
             q = urllib.parse.quote(raw_search, safe="")
             url = (
@@ -847,6 +934,7 @@ def _fetch_wikimedia_image(
             pages = ((doc.get("query") or {}).get("pages")) or {}
             ordered = list(pages.values())
             if ordered:
+                attempt_used = attempt_idx
                 break
         if not ordered:
             _note_fetch_failure("wikimedia:empty_results")
@@ -854,7 +942,18 @@ def _fetch_wikimedia_image(
         if variant:
             shift = variant % len(ordered)
             ordered = ordered[shift:] + ordered[:shift]
+        # Subject gate on the OR-join fallback only: the exact-phrase attempt
+        # already AND-matched every term, while the OR recall path ("any of
+        # six words") is how a headline about AI models pulled street-style
+        # fashion photographs (observed 2026-12-14, CH3 edition22 strip).
+        # Short queries (<6 content words) never gate -- see the helper.
+        subject_rejects = 0
         for page in ordered:
+            if attempt_used == 1 and _editorial_subject_reject(
+                str(page.get("title") or ""), query
+            ):
+                subject_rejects += 1
+                continue
             infos = page.get("imageinfo") or []
             for info in infos:
                 mime = str(info.get("mime") or "").lower()
@@ -879,7 +978,10 @@ def _fetch_wikimedia_image(
                 except Exception as thumb_exc:
                     _note_fetch_failure(f"wikimedia:thumb_{type(thumb_exc).__name__}")
                     continue
-        _note_fetch_failure("wikimedia:no_usable_candidate")
+        if subject_rejects:
+            _note_fetch_failure(f"wikimedia:all_rejected_no_subject_match {subject_rejects}")
+        else:
+            _note_fetch_failure("wikimedia:no_usable_candidate")
         return None
     except urllib.error.HTTPError as exc:
         _note_fetch_failure(f"wikimedia:http{exc.code}")
@@ -1067,8 +1169,10 @@ def fetch_cinematic_visual(
         # editorial_query was supplied these now derive a search phrase from the
         # prompt itself. NASA stays gated behind editorial_query because its corpus
         # is space and earth science and would return nonsense for a noir prompt;
+        # AND a non-space editorial headline must not pull a fuzzy space hit
+        # either (subject allowlist, see _query_suits_nasa).
         # Wikimedia searches anything, so it gets a chance on every scene.
-        if query:
+        if query and _query_suits_nasa(query):
             raw_nasa = _fetch_nasa_image(query)
             if raw_nasa and _validate_and_fit_image(raw_nasa, out_path, width, height):
                 return {"ok": True, "path": str(out_path), "source": "nasa_images"}

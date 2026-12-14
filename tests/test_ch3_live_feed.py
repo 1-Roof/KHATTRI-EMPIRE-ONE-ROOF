@@ -85,3 +85,51 @@ class DraftCarriesADurationInsideThePublishableWindowTests(unittest.TestCase):
         src = _P(feed.__file__).read_text(encoding="utf-8")
         self.assertIn('"duration_source": "estimated_from_shot_count_and_renderer_constant"', src)
         self.assertIn('"duration_seconds_estimated": True', src)
+
+
+class LongTitleDraftTests(unittest.TestCase):
+    """A long headline must survive the hook and the on-screen headline.
+
+    Observed 2026-12-14 (CH3 edition22, six-frame strip): the54-char title
+    "Anthropic boss says 'we don't know how' AI models work" was smart-cut
+    at44 for on_screen (dangling "AI" on screen, "MODELS WORK" dropped) and
+    the hook's title clause was cut at32 ("...we don't?"), which the
+    narration would read aloud. Both cuts now fit the full title, and a
+    detail clause that cannot fit the120-char budget is dropped whole rather
+    than word-cut into a fragment.
+    """
+
+    _SUMMARY = (
+        "It's a little bit more like growing a plant than designing a bridge. "
+        "Researchers just published the findings. "
+        "Discovery shifts how experts look at the models."
+    )
+
+    def _draft(self, title: str) -> dict:
+        return feed.build_ch3_draft_from_item({
+            "title": title,
+            "url": "https://www.bbc.co.uk/news/articles/cr0qjxl5dkwdo",
+            "source_name": "BBC Technology",
+            "summary": self._SUMMARY,
+        })
+
+    def test_fifty_four_char_title_survives_both_cuts_intact(self):
+        title = "Anthropic boss says 'we don't know how' AI models work"
+        draft = self._draft(title)
+        self.assertEqual(draft["shots"][0]["on_screen"], title.upper())
+        self.assertIn("AI models work?", draft["hook"])
+        self.assertNotIn("we don't?", draft["hook"])
+
+    def test_hook_never_ends_on_a_dangling_fragment(self):
+        for title in (
+            "Anthropic boss says 'we don't know how' AI models work",
+            "AI progress slows worldwide",
+            "AI",
+        ):
+            with self.subTest(title=title):
+                hook = self._draft(title)["hook"]
+                self.assertLessEqual(len(hook), 120)
+                self.assertTrue(
+                    hook.endswith((".", "!", "?", ":", '"', "'")),
+                    f"hook ends on a fragment: {hook!r}",
+                )
