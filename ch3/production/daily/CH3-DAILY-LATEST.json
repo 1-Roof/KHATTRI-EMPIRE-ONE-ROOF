@@ -5,7 +5,7 @@
   "title": "Reasoning system guides LLMs to choose the best problem-solving strategy #Shorts",
   "source_domain": "NEWS.MIT.EDU",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-14T14:14:40+00:00",
+  "generated_at": "2026-12-14T14:47:38+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
@@ -129,7 +129,7 @@
         "source_id": "SRC-LIVE-001",
         "title": "Reasoning system guides LLMs to choose the best problem-solving strategy",
         "url": "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210",
-        "captured_at_utc": "2026-12-14T14:14:40+00:00",
+        "captured_at_utc": "2026-12-14T14:47:38+00:00",
         "snapshot_text": "Reasoning system guides LLMs to choose the best problem-solving strategy — A new technique called AlgoPilot would help LLMs tackle multifaceted tasks like robot task planning or supply chain optimization. (Reported via MIT News AI & Tech: https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210)",
         "content_sha256": "316c2350a516234ae7a2b717b45e939f84af755f76fe9b961561b932f8df5941"
       }
