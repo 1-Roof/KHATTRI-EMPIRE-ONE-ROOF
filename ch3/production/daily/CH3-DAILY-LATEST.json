@@ -1,51 +1,51 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "0a3f1cb4430e",
-  "edition_index": 29,
-  "title": "Basic Object Motion #Shorts",
-  "source_domain": "NASA.GOV",
+  "topic_id": "7cf5d10d9040",
+  "edition_index": 30,
+  "title": "Japan's Video Game Rankings, November 30-December 6 #Shorts",
+  "source_domain": "ANIMENEWSNETWORK.COM",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-14T16:20:16+00:00",
+  "generated_at": "2026-12-14T16:57:16+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What should you look for in Basic Object Motion?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: Basic Object Motion. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What should you look for in Basic Object Motion?\n\nBEGINNER’S GUIDE TO AERONAUTICS Basic Object Motion Objects We live in a world that is defined by three spatial dimensions and one time dimension. Objects move within this domain in two ways. An object translates, or changes location, from one point to another. And an object rotates, or changes its attitude. In general, the motion of any \n\nSource: https://www.nasa.gov/aeronautics/aeronautics-stem/bga/basic-object-motion/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What would you verify first in Japan's Video Game Rankings, November 30-December 6?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Anime News Network on: Japan's Video Game Rankings, November 30-December 6. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What would you verify first in Japan's Video Game Rankings, November 30-December 6?\n\nDragon Quest Monsters: The Withered World for Switch 2, Switch debut at #1, #2, respectively\n\nSource: https://www.animenewsnetwork.com/news/2026-12-14/japan-video-game-rankings-november-30-december-6/.244737\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "Basic Object Motion #Shorts",
-    "hook": "What should you look for in Basic Object Motion?",
-    "caption": "What should you look for in Basic Object Motion?\n\nBEGINNER’S GUIDE TO AERONAUTICS Basic Object Motion Objects We live in a world that is defined by three spatial dimensions and one time dimension. Objects move within this domain in two ways. An object translates, or changes location, from one point to another. And an object rotates, or changes its attitude. In general, the motion of any \n\nSource: https://www.nasa.gov/aeronautics/aeronautics-stem/bga/basic-object-motion/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "Object",
+    "seo_title": "Japan's Video Game Rankings, November 30-December 6 #Shorts",
+    "hook": "What would you verify first in Japan's Video Game Rankings, November 30-December 6?",
+    "caption": "What would you verify first in Japan's Video Game Rankings, November 30-December 6?\n\nDragon Quest Monsters: The Withered World for Switch 2, Switch debut at #1, #2, respectively\n\nSource: https://www.animenewsnetwork.com/news/2026-12-14/japan-video-game-rankings-november-30-december-6/.244737\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Switch",
     "search_terms": [
-      "Object",
-      "Motion",
-      "Basic",
-      "Objects",
-      "changes",
-      "AERONAUTICS",
-      "look",
-      "BEGINNER’S",
-      "GUIDE",
-      "live",
-      "world",
-      "defined"
+      "Switch",
+      "Japan's",
+      "Game",
+      "Rankings",
+      "November",
+      "verify",
+      "first",
+      "Dragon",
+      "Quest",
+      "Monsters",
+      "Withered",
+      "World"
     ],
     "hashtags": [
+      "#1",
+      "#2",
       "#Shorts",
-      "#DeepTrace",
-      "#Science",
-      "#TechNews"
+      "#DeepTrace"
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "9ac80790e9865a918ac2aef2f26e2d277ec28c195c93d1616d721e830f5a5bd2",
+    "source_sha256": "e15b6e1423de7e9c11259384fcddf03d60188a44b3a871397702b977784c29c8",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,47 +65,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "BASIC OBJECT MOTION",
-      "caption": "What should you look for in Basic Object Motion?",
-      "narration": "What should you look for in Basic Object Motion?",
-      "image_prompt": "Dramatic documentary opening shot visualizing Basic Object Motion, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "Basic Object Motion"
+      "on_screen": "JAPAN'S VIDEO GAME RANKINGS, NOVEMBER 30-DECEMBER 6",
+      "caption": "What would you verify first in Japan's Video Game Rankings, November 30-December 6?",
+      "narration": "What would you verify first in Japan's Video Game Rankings, November 30-December 6?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Japan's Video Game Rankings, November 30-December 6, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Japan's Video Game Rankings, November 30-December 6"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "BEGINNER’S GUIDE TO AERONAUTICS",
-      "caption": "BEGINNER’S GUIDE TO AERONAUTICS Basic Object Motion Objects We live in a world that is defined by three spatial dimensions and one time",
-      "narration": "BEGINNER’S GUIDE TO AERONAUTICS Basic Object Motion Objects We live in a world that is defined by three spatial dimensions and one time",
-      "image_prompt": "Close-up visual scene depicting BEGINNER’S GUIDE TO AERONAUTICS Basic Object Motion Objects We live in a world that is defined by three spatial dimensions and one time, crisp modern science and technology documentary photography",
-      "editorial_query": "BEGINNER’S GUIDE TO AERONAUTICS Basic Object Motion Objects We live in a world that is defined by three spatial dimensions and one time"
+      "on_screen": "DRAGON QUEST MONSTERS THE",
+      "caption": "Dragon Quest Monsters: The Withered World for Switch 2, Switch debut at #1, #2, respectively",
+      "narration": "Dragon Quest Monsters: The Withered World for Switch 2, Switch debut at #1, #2, respectively",
+      "image_prompt": "Close-up visual scene depicting Dragon Quest Monsters: The Withered World for Switch 2, Switch debut at #1, #2, respectively, crisp modern science and technology documentary photography",
+      "editorial_query": "Dragon Quest Monsters: The Withered World for Switch 2, Switch debut at #1, #2, respectively"
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "OBJECTS MOVE WITHIN THIS",
-      "caption": "Objects move within this domain in two ways.",
-      "narration": "Objects move within this domain in two ways.",
-      "image_prompt": "Wide atmospheric documentary frame showing Objects move within this domain in two ways., high contrast natural lighting, 8k",
-      "editorial_query": "Objects move within this domain in two ways."
+      "on_screen": "RESEARCHERS AT ANIME NEWS",
+      "caption": "Researchers at Anime News Network just published the full findings.",
+      "narration": "Researchers at Anime News Network just published the full findings.",
+      "image_prompt": "Wide atmospheric documentary frame showing Researchers at Anime News Network just published the full findings., high contrast natural lighting, 8k",
+      "editorial_query": "Researchers at Anime News Network just published the full findings."
     },
     {
       "shot_id": 4,
       "beat": "impact",
-      "on_screen": "AN OBJECT TRANSLATES OR",
-      "caption": "An object translates, or changes location, from one point to another.",
-      "narration": "An object translates, or changes location, from one point to another.",
-      "image_prompt": "Futuristic cinematic perspective on Basic Object Motion, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "An object translates, or changes location, from one point to another."
+      "on_screen": "THAT DISCOVERY SHIFTS HOW",
+      "caption": "That discovery shifts how experts look at japan's video game rankings, november 30-december 6.",
+      "narration": "That discovery shifts how experts look at japan's video game rankings, november 30-december 6.",
+      "image_prompt": "Futuristic cinematic perspective on Japan's Video Game Rankings, November 30-December 6, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "That discovery shifts how experts look at japan's video game rankings, november 30-december 6."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "AND AN OBJECT ROTATES",
-      "caption": "And an object rotates, or changes its attitude.",
-      "narration": "And an object rotates, or changes its attitude.",
-      "image_prompt": "Detailed macro analytical lens on Basic Object Motion, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "And an object rotates, or changes its attitude."
+      "on_screen": "WATCH HOW ANIME NEWS",
+      "caption": "Watch how Anime News Network connects the key evidence behind this.",
+      "narration": "Watch how Anime News Network connects the key evidence behind this.",
+      "image_prompt": "Detailed macro analytical lens on Japan's Video Game Rankings, November 30-December 6, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Watch how Anime News Network connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Basic Object Motion, cinematic 9:16",
-      "editorial_query": "NASA Breaking"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Japan's Video Game Rankings, November 30-December 6, cinematic 9:16",
+      "editorial_query": "Anime News Network"
     }
   ],
   "voice_roles": [
@@ -127,17 +127,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "Basic Object Motion",
-        "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/basic-object-motion/",
-        "captured_at_utc": "2026-12-14T16:20:16+00:00",
-        "snapshot_text": "Basic Object Motion — BEGINNER’S GUIDE TO AERONAUTICS Basic Object Motion Objects We live in a world that is defined by three spatial dimensions and one time dimension. Objects move within this domain in two ways. An object translates, or changes location, from one point to another. And an object rotates, or changes its attitude. In general, the motion of any  (Reported via NASA Breaking: https://www.nasa.gov/aeronautics/aeronautics-stem/bga/basic-object-motion/)",
-        "content_sha256": "0a3f1cb4430e060ecbd1790c610e5d22653f740488391d139dc463613112d6f6"
+        "title": "Japan's Video Game Rankings, November 30-December 6",
+        "url": "https://www.animenewsnetwork.com/news/2026-12-14/japan-video-game-rankings-november-30-december-6/.244737",
+        "captured_at_utc": "2026-12-14T16:57:16+00:00",
+        "snapshot_text": "Japan's Video Game Rankings, November 30-December 6 — Dragon Quest Monsters: The Withered World for Switch 2, Switch debut at #1, #2, respectively (Reported via Anime News Network: https://www.animenewsnetwork.com/news/2026-12-14/japan-video-game-rankings-november-30-december-6/.244737)",
+        "content_sha256": "7cf5d10d9040342e98af676bb46ec8e36743452df50a481bea81e12dae8143dc"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "BEGINNER’S GUIDE TO AERONAUTICS Basic Object Motion Objects We live in a world that is defined by three spatial dimensions and one time dimension. Objects move within this domain in two ways. An object translates, or changes location, from one point to another. And an object rotates, or changes its attitude. In general, the motion of any ",
+        "text": "Dragon Quest Monsters: The Withered World for Switch 2, Switch debut at #1, #2, respectively",
         "source_ids": [
           "SRC-LIVE-001"
         ]
