@@ -7,7 +7,16 @@ name: Khattri Empire 24x7 Auto-Heal Watchdog & Sci-Fi HUD
 
 on:
   schedule:
+    # Primary: every fifteen minutes. GitHub silently drops scheduled events
+    # (observed here: the2026-12-1323:50 tick was the last before a9.5h
+    # drought against a declared */15 cadence -- the stale heartbeat then
+    # fail-closed the One Roof report gate). The offset line covers the
+    # SAME windows seven minutes later at a different scheduling slot, so
+    # a dropped :00/:15/:30/:45 tick still lands at :07/:22/:37/:52. The
+    # existing concurrency group serializes overlaps, so a double-fire
+    # just queues behind the first instead of piling up.
     - cron: "*/15 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
     inputs:
       send_hud:
