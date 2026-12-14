@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "a1107c3ae4fc",
-  "edition_index": 31,
-  "title": "Motion of Free Falling Object #Shorts",
+  "topic_id": "e46c05538bc0",
+  "edition_index": 33,
+  "title": "Cyclones Spinning in Opposite Directions #Shorts",
   "source_domain": "NASA.GOV",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-14T18:27:00+00:00",
+  "generated_at": "2026-12-14T19:33:48+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What can you infer from NASA Breaking's report on Motion of Free Falling Object?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: Motion of Free Falling Object. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What can you infer from NASA Breaking's report on Motion of Free Falling Object?\n\nBEGINNER’S GUIDE TO AERONAUTICS Motion of Free Falling Object Free Falling An object that falls through a vacuum is subjected to only one external force, the gravitational force, expressed as the weight of the object. An object that is moving only because of the action of gravity is said to be free falling and its motion is described by N\n\nSource: https://www.nasa.gov/aeronautics/aeronautics-stem/bga/motion-of-free-falling-object/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What would you verify first in Cyclones Spinning in Opposite Directions?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: Cyclones Spinning in Opposite Directions. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What would you verify first in Cyclones Spinning in Opposite Directions?\n\nThe VIIRS (Visible Infrared Imaging Radiometer Suite) on the NOAA-20 satellite captured this image on December 10, 2026. In it, two tropical cyclones churned side by side as near-mirror images over the Indian Ocean. Kaani, north of the equator, turned counterclockwise, while Bertrand, south of the imaginary line, spun clockwise. Learn mor\n\nSource: https://www.nasa.gov/image-article/cyclones-spinning-in-opposite-directions/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "Motion of Free Falling Object #Shorts",
-    "hook": "What can you infer from NASA Breaking's report on Motion of Free Falling Object?",
-    "caption": "What can you infer from NASA Breaking's report on Motion of Free Falling Object?\n\nBEGINNER’S GUIDE TO AERONAUTICS Motion of Free Falling Object Free Falling An object that falls through a vacuum is subjected to only one external force, the gravitational force, expressed as the weight of the object. An object that is moving only because of the action of gravity is said to be free falling and its motion is described by N\n\nSource: https://www.nasa.gov/aeronautics/aeronautics-stem/bga/motion-of-free-falling-object/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "Object",
+    "seo_title": "Cyclones Spinning in Opposite Directions #Shorts",
+    "hook": "What would you verify first in Cyclones Spinning in Opposite Directions?",
+    "caption": "What would you verify first in Cyclones Spinning in Opposite Directions?\n\nThe VIIRS (Visible Infrared Imaging Radiometer Suite) on the NOAA-20 satellite captured this image on December 10, 2026. In it, two tropical cyclones churned side by side as near-mirror images over the Indian Ocean. Kaani, north of the equator, turned counterclockwise, while Bertrand, south of the imaginary line, spun clockwise. Learn mor\n\nSource: https://www.nasa.gov/image-article/cyclones-spinning-in-opposite-directions/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Cyclones",
     "search_terms": [
-      "Object",
-      "Free",
-      "Falling",
-      "Motion",
-      "force",
-      "NASA",
-      "AERONAUTICS",
-      "infer",
-      "Breaking's",
-      "report",
-      "BEGINNER’S",
-      "GUIDE"
+      "Cyclones",
+      "side",
+      "Spinning",
+      "Opposite",
+      "Directions",
+      "verify",
+      "first",
+      "VIIRS",
+      "Visible",
+      "Infrared",
+      "Imaging",
+      "Radiometer"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "f7ff1e253348d4bee40dbcf4fb3e8176b542ca8c4b207a803eadd0a0ee55dfe0",
+    "source_sha256": "fdb83ccb2e971d91a88e4eccc46833fb1159d364dbafe3c441661cc70c271b2b",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,38 +65,38 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "MOTION OF FREE FALLING OBJECT",
-      "caption": "What can you infer from NASA Breaking's report on Motion of Free Falling Object?",
-      "narration": "What can you infer from NASA Breaking's report on Motion of Free Falling Object?",
-      "image_prompt": "Dramatic documentary opening shot visualizing Motion of Free Falling Object, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "Motion of Free Falling Object"
+      "on_screen": "CYCLONES SPINNING IN OPPOSITE DIRECTIONS",
+      "caption": "What would you verify first in Cyclones Spinning in Opposite Directions?",
+      "narration": "What would you verify first in Cyclones Spinning in Opposite Directions?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Cyclones Spinning in Opposite Directions, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Cyclones Spinning in Opposite Directions"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "BEGINNER’S GUIDE TO AERONAUTICS",
-      "caption": "BEGINNER’S GUIDE TO AERONAUTICS Motion of Free Falling Object Free Falling An object that falls through a vacuum is subjected to only one",
-      "narration": "BEGINNER’S GUIDE TO AERONAUTICS Motion of Free Falling Object Free Falling An object that falls through a vacuum is subjected to only one",
-      "image_prompt": "Close-up visual scene depicting BEGINNER’S GUIDE TO AERONAUTICS Motion of Free Falling Object Free Falling An object that falls through a vacuum is subjected to only one, crisp modern science and technology documentary photography",
-      "editorial_query": "BEGINNER’S GUIDE TO AERONAUTICS Motion of Free Falling Object Free Falling An object that falls through a vacuum is subjected to only one"
+      "on_screen": "THE VIIRS VISIBLE INFRARED",
+      "caption": "The VIIRS (Visible Infrared Imaging Radiometer Suite) on the NOAA-20 satellite captured this image on December 10, 2026.",
+      "narration": "The VIIRS (Visible Infrared Imaging Radiometer Suite) on the NOAA-20 satellite captured this image on December 10, 2026.",
+      "image_prompt": "Close-up visual scene depicting The VIIRS (Visible Infrared Imaging Radiometer Suite) on the NOAA-20 satellite captured this image on December 10, 2026., crisp modern science and technology documentary photography",
+      "editorial_query": "The VIIRS (Visible Infrared Imaging Radiometer Suite) on the NOAA-20 satellite captured this image on December 10, 2026."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "AN OBJECT THAT IS",
-      "caption": "An object that is moving only because of the action of gravity is said to be free falling and its motion is described by N",
-      "narration": "An object that is moving only because of the action of gravity is said to be free falling and its motion is described by N",
-      "image_prompt": "Wide atmospheric documentary frame showing An object that is moving only because of the action of gravity is said to be free falling and its motion is described by N, high contrast natural lighting, 8k",
-      "editorial_query": "An object that is moving only because of the action of gravity is said to be free falling and its motion is described by N"
+      "on_screen": "IN IT TWO TROPICAL",
+      "caption": "In it, two tropical cyclones churned side by side as near-mirror images over the Indian Ocean.",
+      "narration": "In it, two tropical cyclones churned side by side as near-mirror images over the Indian Ocean.",
+      "image_prompt": "Wide atmospheric documentary frame showing In it, two tropical cyclones churned side by side as near-mirror images over the Indian Ocean., high contrast natural lighting, 8k",
+      "editorial_query": "In it, two tropical cyclones churned side by side as near-mirror images over the Indian Ocean."
     },
     {
       "shot_id": 4,
       "beat": "impact",
-      "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at motion of free falling object.",
-      "narration": "That discovery shifts how experts look at motion of free falling object.",
-      "image_prompt": "Futuristic cinematic perspective on Motion of Free Falling Object, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "That discovery shifts how experts look at motion of free falling object."
+      "on_screen": "KAANI NORTH OF THE",
+      "caption": "Kaani, north of the equator, turned counterclockwise, while Bertrand, south of the imaginary line, spun clockwise.",
+      "narration": "Kaani, north of the equator, turned counterclockwise, while Bertrand, south of the imaginary line, spun clockwise.",
+      "image_prompt": "Futuristic cinematic perspective on Cyclones Spinning in Opposite Directions, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "Kaani, north of the equator, turned counterclockwise, while Bertrand, south of the imaginary line, spun clockwise."
     },
     {
       "shot_id": 5,
@@ -104,7 +104,7 @@
       "on_screen": "WATCH HOW NASA BREAKING",
       "caption": "Watch how NASA Breaking connects the key evidence behind this.",
       "narration": "Watch how NASA Breaking connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on Motion of Free Falling Object, sleek dark studio lighting, editorial cinematography",
+      "image_prompt": "Detailed macro analytical lens on Cyclones Spinning in Opposite Directions, sleek dark studio lighting, editorial cinematography",
       "editorial_query": "Watch how NASA Breaking connects the key evidence behind this."
     },
     {
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Motion of Free Falling Object, cinematic 9:16",
-      "editorial_query": "NASA Breaking"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Cyclones Spinning in Opposite Directions, cinematic 9:16",
+      "editorial_query": "What would you verify first in Cyclones Spinning in Opposite Directions?"
     }
   ],
   "voice_roles": [
@@ -127,17 +127,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "Motion of Free Falling Object",
-        "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/motion-of-free-falling-object/",
-        "captured_at_utc": "2026-12-14T18:27:00+00:00",
-        "snapshot_text": "Motion of Free Falling Object — BEGINNER’S GUIDE TO AERONAUTICS Motion of Free Falling Object Free Falling An object that falls through a vacuum is subjected to only one external force, the gravitational force, expressed as the weight of the object. An object that is moving only because of the action of gravity is said to be free falling and its motion is described by N (Reported via NASA Breaking: https://www.nasa.gov/aeronautics/aeronautics-stem/bga/motion-of-free-falling-object/)",
-        "content_sha256": "a1107c3ae4fcfc6d886a523ba907351c4d85c0d7163624ee47fa389aff20d100"
+        "title": "Cyclones Spinning in Opposite Directions",
+        "url": "https://www.nasa.gov/image-article/cyclones-spinning-in-opposite-directions/",
+        "captured_at_utc": "2026-12-14T19:33:48+00:00",
+        "snapshot_text": "Cyclones Spinning in Opposite Directions — The VIIRS (Visible Infrared Imaging Radiometer Suite) on the NOAA-20 satellite captured this image on December 10, 2026. In it, two tropical cyclones churned side by side as near-mirror images over the Indian Ocean. Kaani, north of the equator, turned counterclockwise, while Bertrand, south of the imaginary line, spun clockwise. Learn mor (Reported via NASA Breaking: https://www.nasa.gov/image-article/cyclones-spinning-in-opposite-directions/)",
+        "content_sha256": "e46c05538bc0a51d7e8bf9e7c34e42adc9fbfc0b353e15a1a13b14714d210f49"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "BEGINNER’S GUIDE TO AERONAUTICS Motion of Free Falling Object Free Falling An object that falls through a vacuum is subjected to only one external force, the gravitational force, expressed as the weight of the object. An object that is moving only because of the action of gravity is said to be free falling and its motion is described by N",
+        "text": "The VIIRS (Visible Infrared Imaging Radiometer Suite) on the NOAA-20 satellite captured this image on December 10, 2026. In it, two tropical cyclones churned side by side as near-mirror images over the Indian Ocean. Kaani, north of the equator, turned counterclockwise, while Bertrand, south of the imaginary line, spun clockwise. Learn mor",
         "source_ids": [
           "SRC-LIVE-001"
         ]
