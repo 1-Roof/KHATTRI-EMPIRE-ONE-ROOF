@@ -6,15 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-09T10:02:56.878766+00:00",
-   "subject": "spotlight-effect-long-0",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-09T10:04:05.851454+00:00",
    "subject": "spotlight-effect-short-1",
    "failed_criteria": []
@@ -2374,7 +2365,16 @@
    "graded_at_utc": "2026-12-13T23:12:51.730950+00:00",
    "subject": "IG-DAILY-LATEST",
    "failed_criteria": []
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-14T00:19:09.613736+00:00",
+   "subject": "draft",
+   "failed_criteria": []
   }
  ],
- "updated_at_utc": "2026-12-13T23:12:51.731469+00:00"
+ "updated_at_utc": "2026-12-14T00:19:09.614113+00:00"
 }
