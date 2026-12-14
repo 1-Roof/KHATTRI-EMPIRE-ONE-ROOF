@@ -146,7 +146,20 @@ jobs:
             sleep 4
           done
           cat runtime/ch3-autopilot/render.json
-          python3 scripts/ch2_render_technical_qc.py "$VIDEO_PATH" --channel-media-qc --require-luxury --orientation vertical --min-duration-sec 10 --max-duration-sec 180 > runtime/ch3-autopilot/media-qc.json
+          # Capture QC stderr separately and annotate the exact refusal on
+          # failure: the same file passes locally while the runner fails,
+          # so the runner's error text is the diagnostic we need (job logs
+          # are not retrievable through the API in this environment).
+          set +e
+          python3 scripts/ch2_render_technical_qc.py "$VIDEO_PATH" --channel-media-qc --require-luxury --orientation vertical --min-duration-sec 10 --max-duration-sec 180 > runtime/ch3-autopilot/media-qc.json 2> runtime/ch3-autopilot/media-qc.err
+          QC_RC=$?
+          set -e
+          if [ "$QC_RC" -ne0 ]; then
+            echo "::error::CH3 media-qc refused rc=$QC_RC env=py$(python3 -c 'import sys;print(sys.version.split()[0])') numpy=$(python3 -c 'import numpy;print(numpy.__version__)'2>/dev/null || echo absent) pillow=$(python3 -c 'import PIL;print(PIL.__version__)'2>/dev/null || echo absent) ffprobe=$(command -v ffprobe >/dev/null2>&1 && echo present || echo absent)"
+            echo "::error::CH3 media-qc stderr tail: $(tail -c600 runtime/ch3-autopilot/media-qc.err2>/dev/null || echo none)"
+            echo "::error::CH3 media-qc json: $(head -c800 runtime/ch3-autopilot/media-qc.json2>/dev/null || echo none)"
+            exit1
+          fi
           cat runtime/ch3-autopilot/media-qc.json
           set +e
           python3 scripts/telegram_render_dedup.py --check --channel ch3 --video "$VIDEO_PATH" --draft "$DRAFT_PATH" > runtime/ch3-autopilot/dedup.json
