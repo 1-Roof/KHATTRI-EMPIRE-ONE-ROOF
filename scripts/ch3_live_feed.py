@@ -39,13 +39,16 @@ SIGNALS_REL = Path("config/ch3-trend-signals.json")
 VOICE_IDENTITY_REL = Path("config/ch3-voice-identity.json")
 DAILY_DRAFT_REL = Path("ch3/production/daily/CH3-DAILY-LATEST.json")
 
-# Owner direction (2026-12-14): CH3 topics = no AI-topic stories, e.g. NASA
-# / space / science themes ("wikimedia nhi, na ai topic ... example nasa
-# theme topic"). The two pure-AI feeds are gone; _ai_topic_title() in
-# pick_unseen_item() rejects AI-topic titles from the remaining feeds, and
-# space-theme items are preferred first.
+# Owner niche rule (re-pin 2026-12-14): CH3 = "ya toh NASA, ya toh abse
+# anime motivation theme" -- the channel ships ONLY these two niches.
+# AI-topic stories stay banned outright (_ai_topic_title), general
+# off-niche stories are filtered alongside them in pick_unseen_item()
+# (themed-only eligibility, fail-closed hold when nothing themed is
+# left), and the preferred niche alternates across editions so both
+# themes actually air instead of NASA winning every day.
 LIVE_FEEDS: tuple[tuple[str, str], ...] = (
     ("NASA Breaking", "https://www.nasa.gov/rss/dyn/breaking_news.rss"),
+    ("Anime News Network", "https://www.animenewsnetwork.com/newsfeed/rss.xml?ann-edition=us"),
     ("BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml"),
     ("Hacker News", "https://hnrss.org/frontpage?points=150"),
     ("Ars Technica", "https://feeds.arstechnica.com/arstechnica/technology-lab"),
@@ -415,6 +418,15 @@ _SPACE_THEME_TITLE_RE = re.compile(
     r"telescope|galaxy|nebula|astronaut|cosmos|asteroid|comet|exoplanet|"
     r"solar system|spacex|launch pad)\b"
 )
+# Second niche (owner re-pin 2026-12-14): anime / motivation titles. The
+# ANN feed qualifies by source; these keywords qualify titles from any
+# feed so a motivation-theme story can air from the general feeds too.
+_ANIME_MOTIVATION_TITLE_RE = re.compile(
+    r"(?i)\b(?:anime|manga|shounen|seinen|shojo|isekai|cosplay|"
+    r"naruto|dragon ball|one piece|demon slayer|jujutsu kaisen|"
+    r"attack on titan|my hero academia|studio ghibli|pokemon|"
+    r"motivational|motivation|never give up|perseverance)\b"
+)
 
 
 def _ai_topic_title(title: str) -> bool:
@@ -422,9 +434,26 @@ def _ai_topic_title(title: str) -> bool:
 
 
 def _space_theme_item(item: dict[str, str]) -> bool:
-    if str(item.get("source_name") or "").strip().casefold() == "nasa breaking":
+    src = str(item.get("source_name") or "").strip().casefold()
+    if src in ("nasa breaking", "nasa"):
         return True
     return bool(_SPACE_THEME_TITLE_RE.search(str(item.get("title") or "")))
+
+
+def _anime_motivation_item(item: dict[str, str]) -> bool:
+    src = str(item.get("source_name") or "").strip().casefold()
+    if "anime news network" in src:
+        return True
+    return bool(_ANIME_MOTIVATION_TITLE_RE.search(str(item.get("title") or "")))
+
+
+def _theme_of(item: dict[str, str]) -> str | None:
+    """'space' | 'anime' | None (None = off-niche, never ships)."""
+    if _space_theme_item(item):
+        return "space"
+    if _anime_motivation_item(item):
+        return "anime"
+    return None
 
 
 def pick_unseen_item(
@@ -439,6 +468,7 @@ def pick_unseen_item(
     rot_path = root / ROTATION_STATE_REL
     used: list[str] = []
     prev_edition = 0
+    last_theme = ""
     if rot_path.is_file():
         try:
             doc = json.loads(rot_path.read_text(encoding="utf-8"))
@@ -446,15 +476,27 @@ def pick_unseen_item(
                 if isinstance(doc.get("used_urls"), list):
                     used = [str(u) for u in doc["used_urls"]]
                 prev_edition = int(doc.get("edition_index") or len(used))
+                last_theme = str(doc.get("last_theme") or "")
         except Exception:
             used = []
             prev_edition = 0
+            last_theme = ""
     sent_topics = _sent_ch3_topic_ids(root)
-    # Owner topic rule (2026-12-14): no AI-topic stories; prefer NASA/space
-    # / science themes. Filter happens before unseen/used bookkeeping so an
-    # all-AI candidate pool holds honestly (returns None -> fail-closed
-    # no_unseen_live_feed_items) instead of shipping a banned topic.
-    eligible = [it for it in items if not _ai_topic_title(str(it.get("title") or ""))]
+    # Owner niche rule (re-pin 2026-12-14): CH3 ships ONLY the NASA/space
+    # or anime-motivation niches ("ya toh nasa ya toh abse anime motivation
+    # theme"), and never AI topics. Filter happens before unseen/used
+    # bookkeeping so an all-banned/off-niche pool holds honestly (returns
+    # None -> fail-closed no_unseen_live_feed_items) instead of shipping
+    # something off-brand. The preferred niche alternates across editions
+    # (last_theme in the rotation state) so both themes get airtime; when
+    # the preferred pool is empty the other themed pool is the fallback --
+    # never an off-niche story.
+    eligible = [
+        it
+        for it in items
+        if not _ai_topic_title(str(it.get("title") or ""))
+        and _theme_of(it) is not None
+    ]
     if not eligible:
         return None
     unseen = [
@@ -467,10 +509,14 @@ def pick_unseen_item(
     if not unseen:
         if not can_repeat:
             return None
-        chosen = eligible[0]
+        pool = eligible
     else:
-        space_first = [it for it in unseen if _space_theme_item(it)]
-        chosen = space_first[0] if space_first else unseen[0]
+        pool = unseen
+    # Anime starts (the owner said "abse"), then the niches alternate.
+    want = "space" if last_theme == "anime" else "anime"
+    preferred = [it for it in pool if _theme_of(it) == want]
+    fallback = [it for it in pool if _theme_of(it) != want]
+    chosen = (preferred or fallback or pool)[0]
     next_edition = max(1, prev_edition + 1)
     chosen_with_ed = dict(chosen)
     chosen_with_ed["edition_index"] = str(next_edition)
@@ -483,6 +529,7 @@ def pick_unseen_item(
                     "schema": "CH3_TOPIC_ROTATION_V1",
                     "edition_index": next_edition,
                     "last_url": chosen["url"],
+                    "last_theme": _theme_of(chosen),
                     "used_urls": next_used,
                     "updated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
                 },
