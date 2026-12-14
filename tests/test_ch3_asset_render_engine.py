@@ -404,3 +404,28 @@ class ScenePlateVarietyTests(unittest.TestCase):
         self.assertEqual(len(set(digests)), 1)
         distinct = len(set(d for d in digests if d))
         self.assertLess(distinct / len(digests), 0.5)
+
+
+class OwnerVisualDirectionTests(unittest.TestCase):
+    """Owner direction 2026-12-14: no equalizer bars, no Wikimedia images.
+
+    "wikimedia nhi ... na equiliser video k andar" -- source-level contracts
+    so a future refactor cannot quietly bring either back.
+    """
+
+    def _engine_source(self) -> str:
+        from pathlib import Path as _P
+        from scripts import ch3_asset_render_engine as engine
+        return _P(engine.__file__).read_text(encoding="utf-8")
+
+    def test_no_equalizer_or_spectrum_bars_in_the_renderer(self):
+        src = self._engine_source()
+        self.assertNotIn("n_bars", src)
+        self.assertNotIn("audio-reactive spectrum", src)
+        self.assertNotIn("eq_max_h", src)
+
+    def test_every_visual_fetch_disables_wikimedia(self):
+        src = self._engine_source()
+        self.assertIn("allow_wikimedia=False", src)
+        # both the batch call and the single-fetch fallback must carry it
+        self.assertGreaterEqual(src.count("allow_wikimedia=False"), 2)

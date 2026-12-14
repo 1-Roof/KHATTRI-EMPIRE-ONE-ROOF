@@ -181,3 +181,67 @@ class WidgetJunkFactGuardTests(unittest.TestCase):
         self.assertIn("growing a plant", draft["shots"][1]["narration"])
         self.assertIn("Amodei told the CBS news partner", draft["shots"][2]["narration"])
         self.assertIn("published the full findings", draft["shots"][3]["narration"])
+
+
+class TopicDirectionTests(unittest.TestCase):
+    """Owner direction 2026-12-14: no AI topics, prefer NASA/space themes.
+
+    "wikimedia nhi, na ai topic ... example nasa theme topic" -- the pure-AI
+    feeds are gone, AI-topic titles never get picked (honest hold when that
+    is all that is left), and a space-theme item beats a general one.
+    """
+
+    def test_pure_ai_feeds_are_removed_from_the_live_feed_set(self):
+        names = [name for name, _url in feed.LIVE_FEEDS]
+        joined = " ".join(names).casefold()
+        self.assertNotIn("ai", " ".join(n for n in names if n in ("MIT News AI & Tech", "ScienceDaily AI")))
+        self.assertNotIn("artificial-intelligence", str(feed.LIVE_FEEDS))
+        self.assertIn("NASA Breaking", names)
+        self.assertIn("Nature News", names)
+
+    def test_ai_topic_titles_are_never_selected(self):
+        import tempfile
+        from pathlib import Path as _P
+
+        items = [
+            {"source_name": "BBC Technology", "title": "AI startup raises funds", "url": "https://a.example/1", "summary": "s"},
+            {"source_name": "NASA Breaking", "title": "Artemis launch window confirmed", "url": "https://n.example/2", "summary": "s"},
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            picked = feed.pick_unseen_item(items, root=_P(td))
+        self.assertIsNotNone(picked)
+        self.assertEqual(picked["url"], "https://n.example/2")
+
+    def test_all_ai_pool_holds_honestly_instead_of_shipping_a_banned_topic(self):
+        import tempfile
+        from pathlib import Path as _P
+
+        items = [
+            {"source_name": "Hacker News", "title": "OpenAI ships GPT-6", "url": "https://a.example/9", "summary": "s"},
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            self.assertIsNone(feed.pick_unseen_item(items, root=_P(td)))
+
+    def test_space_theme_wins_over_a_general_unseen_item(self):
+        import tempfile
+        from pathlib import Path as _P
+
+        items = [
+            {"source_name": "Ars Technica", "title": "New battery chemistry doubles energy density", "url": "https://t.example/3", "summary": "s"},
+            {"source_name": "Nature News", "title": "Telescope resolves distant nebula", "url": "https://s.example/4", "summary": "s"},
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            picked = feed.pick_unseen_item(items, root=_P(td))
+        self.assertEqual(picked["url"], "https://s.example/4")
+
+    def test_non_ai_general_item_is_the_honest_fallback(self):
+        import tempfile
+        from pathlib import Path as _P
+
+        items = [
+            {"source_name": "Hacker News", "title": "Rust 2.0 released", "url": "https://h.example/5", "summary": "s"},
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            picked = feed.pick_unseen_item(items, root=_P(td))
+        self.assertIsNotNone(picked)
+        self.assertEqual(picked["url"], "https://h.example/5")
