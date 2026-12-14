@@ -315,7 +315,10 @@ class TopicDirectionTests(unittest.TestCase):
             len(set(non_null)), len(non_null),
             f"editorial queries must be distinct per shot: {queries}",
         )
-        self.assertIn("NASA Breaking", non_null)  # CTA shot queries the source
+        # The CTA shot no longer queries the source name: a two-word source
+        # query ("NASA Breaking") is too short for the subject gate and once
+        # admitted an unrelated photograph. It uses the topical hook instead.
+        self.assertNotIn("NASA Breaking", non_null)
         self.assertTrue(all(f"Participants will mine" not in q or i == 1 for i, q in enumerate(queries)))
 
     def test_in_video_channel_name_is_deep_trace_not_research_desk(self):
