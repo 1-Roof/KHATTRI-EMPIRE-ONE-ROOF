@@ -141,6 +141,66 @@ jobs:
               print("::warning::trading paper monitor fetch/step failed")
           PY
 
+      - name: Daily trading GO readiness ping (owner decision channel)
+        # Owner (2026-12-14): "go se pehle tu live karega tabhi mujhe pata
+        # chalega notification se ki real money lagani h" - one short Telegram
+        # per UTC day while the paper system is healthy, saying plainly that
+        # the system is live/paper-only and the real-money switch is HIS
+        # separate GO (A9). Date-flagged (persisted below) so it never
+        # spams; if the send is not confirmed the next6h cycle retries.
+        if: ${{ github.ref_name == 'main' }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime, json, pathlib, subprocess, sys
+          try:
+              mon = pathlib.Path("state/trading-paper-monitor.json")
+              flag = pathlib.Path("state/trading-go-ping.json")
+              if not mon.is_file():
+                  print("no monitor state yet - no GO ping")
+                  raise SystemExit(0)
+              doc = json.loads(mon.read_text())
+              if doc.get("status") != "ok":
+                  print("monitor status=%s - no GO ping" % doc.get("status"))
+                  raise SystemExit(0)
+              today = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+              last = {}
+              if flag.is_file():
+                  try:
+                      last = json.loads(flag.read_text())
+                  except Exception:
+                      last = {}
+              if last.get("date") == today:
+                  print("GO ping already confirmed for %s" % today)
+                  raise SystemExit(0)
+              summary = (
+                  "Trading paper system LIVE: GSPC %s bars to %s, last_close %s. "
+                  "Paper-only, koi order nahi. Real-money switch = owner ka SEPARATE "
+                  "explicit GO (A9) - jab tak GO nahi, sab paper hi chalega."
+              ) % (doc.get("bars"), doc.get("last_date"), doc.get("last_close"))
+              proc = subprocess.run(
+                  [sys.executable, "scripts/empire_event_notifier.py",
+                   "--lane", "TRADING PAPER", "--event", "GO Readiness Daily",
+                   "--summary", summary, "--status", "OK", "--force"],
+                  capture_output=True, text=True, timeout=90)
+              print((proc.stdout or proc.stderr)[-1200:])
+              sent = False
+              try:
+                  res = json.loads(proc.stdout)
+                  sent = proc.returncode == 0 and bool((res.get("telegram") or {}).get("sent"))
+              except Exception:
+                  sent = False
+              if sent:
+                  flag.write_text(json.dumps({"schema": "TRADING_GO_PING_V1", "date": today}) + "\n")
+                  print("GO ping confirmed for %s" % today)
+              else:
+                  print("GO ping not confirmed sent - next cycle will retry")
+          except SystemExit:
+              raise
+          except Exception as exc:
+              print("::warning::GO ping step failed: %s" % exc)
+          PY
+
       - name: Persist secret-free auto-update & Telegram dedup snapshot
         if: ${{ always() && github.ref_name == 'main' }}
         env:
@@ -151,7 +211,7 @@ jobs:
           python3 scripts/git_persist_state.py \
             --branch "${{ github.ref_name }}" \
             --message "Empire auto-update: persist 24x7 sync, analytics, and live signals [skip ci]" \
-            --files state/empire-auto-update.json state/empire-analytics-summary.json state/telegram-event-dedup.json state/trading-paper-monitor.json
+            --files state/empire-auto-update.json state/empire-analytics-summary.json state/telegram-event-dedup.json state/trading-paper-monitor.json state/trading-go-ping.json
 
       - name: Notify owner immediately on auto-update error
         if: failure()
