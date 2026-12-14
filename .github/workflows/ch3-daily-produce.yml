@@ -78,6 +78,14 @@ jobs:
             } >> "$GITHUB_STEP_SUMMARY"
           fi
 
+      # Kokoro (~300 MB model + voices) is re-downloaded on every fresh
+      # runner; a slow CDN slot then fails the whole render with
+      # tts_required_but_unavailable. Cache the model files across runs.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/.cache/khattri-studio/kokoro
+          key: kokoro-khattri-studio-v1
+
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.12"
@@ -142,7 +150,21 @@ jobs:
             if python3 scripts/ch3_asset_render_engine.py --cinema "$DRAFT_PATH" --out "$VIDEO_PATH" > runtime/ch3-autopilot/render.json; then
               break
             fi
-            [ "$attempt" -eq 2 ] && exit 1
+            if [ "$attempt" -eq 2 ]; then
+              # The engine's real refusal (tts_required_but_unavailable,
+              # media reason, ...) lives only in render.json; without this
+              # annotation two straight runs (49284792549, 49291508704)
+              # failed as bare exit-1 with nothing to diagnose from.
+              echo "::error::CH3 render engine failed after 2 attempts: $(head -c 700 runtime/ch3-autopilot/render.json 2>/dev/null || echo 'render.json unreadable')"
+              {
+                echo "### CH3 render engine failure"
+                echo '```json'
+                head -c 2000 runtime/ch3-autopilot/render.json 2>/dev/null || echo '{}'
+                echo
+                echo '```'
+              } >> "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
             sleep 4
           done
           cat runtime/ch3-autopilot/render.json

@@ -177,30 +177,44 @@ def _kokoro_cache_dir() -> Path:
     return Path.home() / ".cache" / "khattri-studio" / "kokoro"
 
 
-def _download_file(url: str, dest: Path, *, min_bytes: int = 1024, timeout: float = 120.0) -> bool:
+def _download_file(
+    url: str,
+    dest: Path,
+    *,
+    min_bytes: int = 1024,
+    timeout: float = 600.0,
+    attempts: int = 2,
+) -> bool:
+    # The Kokoro model alone is ~300 MB from a GitHub release; the old 120s
+    # budget with a single try made CH3 renders fail with
+    # tts_required_but_unavailable whenever the CDN was slow (runs
+    # 49284792549 / 49291508704, 2026-12-14). One retry at a generous
+    # timeout turns a transient stall into a success.
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.is_file() and dest.stat().st_size >= min_bytes:
         return True
     tmp = dest.with_name(f".{dest.name}.tmp.{os.getpid()}")
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "KhattriEmpireStudio/1.0"})
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            if getattr(resp, "status", 200) != 200:
-                return False
-            with tmp.open("wb") as handle:
-                while True:
-                    chunk = resp.read(262144)
-                    if not chunk:
-                        break
-                    handle.write(chunk)
-        if tmp.stat().st_size < min_bytes:
+    for _attempt in range(max(1, attempts)):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "KhattriEmpireStudio/1.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                if getattr(resp, "status", 200) != 200:
+                    continue
+                with tmp.open("wb") as handle:
+                    while True:
+                        chunk = resp.read(262144)
+                        if not chunk:
+                            break
+                        handle.write(chunk)
+            if tmp.stat().st_size < min_bytes:
+                tmp.unlink(missing_ok=True)
+                continue
+            tmp.replace(dest)
+            return True
+        except Exception:
             tmp.unlink(missing_ok=True)
-            return False
-        tmp.replace(dest)
-        return True
-    except Exception:
-        tmp.unlink(missing_ok=True)
-        return False
+            continue
+    return False
 
 
 def _ensure_kokoro_models() -> tuple[Path, Path] | None:

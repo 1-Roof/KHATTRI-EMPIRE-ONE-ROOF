@@ -158,8 +158,24 @@ def build_ch3_draft_from_item(
             return _smart_cut(title, 56)
         return " ".join(words[:max_words]).upper()
 
-    sentences = _split_sentences(summary)
-    fact_1 = _smart_cut(sentences[0], 140)
+    def _narration_sane(sentence: str) -> bool:
+        # Widget/meta dumps are not speakable copy: the GitHub-Sponsors
+        # edition (2026-12-14) shipped fact_1 = "Article URL: https://...
+        # Comments URL: https://... Points: 215 #" -- URL soup the narration
+        # would have read aloud AND the editorial image query would have
+        # fed the subject gate (both legs fail on it). Raw URLs, http
+        # tokens and near-symbol text never become facts; clean prose
+        # (letters+spaces dominate) passes untouched.
+        t = str(sentence or "").strip()
+        if not t or "://" in t:
+            return False
+        if re.search(r"(?i)\b(?:article url|comments url|points:|https?)\b", t):
+            return False
+        letters = sum(1 for c in t if c.isalpha() or c.isspace())
+        return letters >= max(24, int(0.6 * len(t)))
+
+    sentences = [s for s in _split_sentences(summary) if _narration_sane(s)]
+    fact_1 = _smart_cut(sentences[0] if sentences else f"Fresh reporting from {source_name} is developing.", 140)
     fact_2 = _smart_cut(sentences[1] if len(sentences) > 1 else f"Researchers at {source_name} just published the full findings.", 140)
     fact_3 = _smart_cut(sentences[2] if len(sentences) > 2 else f"That discovery shifts how experts look at {title.lower()}.", 140)
 

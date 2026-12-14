@@ -133,3 +133,51 @@ class LongTitleDraftTests(unittest.TestCase):
                     hook.endswith((".", "!", "?", ":", '"', "'")),
                     f"hook ends on a fragment: {hook!r}",
                 )
+
+
+class WidgetJunkFactGuardTests(unittest.TestCase):
+    """URL/widget dumps must never become speakable facts.
+
+    The GitHub-Sponsors edition (2026-12-14) shipped fact_1 =
+    "Article URL: https://... Comments URL: https://... Points: 215 #"
+    -- text the narration would have read aloud and the editorial image
+    query would have fed the subject gate. Clean prose keeps working.
+    """
+
+    _JUNK = (
+        "Article URL: https://tadhglewis.dev/github-sponsors-not-paid/ "
+        "Comments URL: https://news.ycombinator.com/item?id=50888574 "
+        "Points: 215 #"
+    )
+
+    def test_widget_dump_becomes_the_calm_fallback_not_url_soup(self):
+        draft = feed.build_ch3_draft_from_item({
+            "title": "GitHub Sponsors is still not paying thousands of dollars to open source devs",
+            "url": "https://tadhglewis.dev/github-sponsors-not-paid/",
+            "source_name": "Tadhg Lewis",
+            "summary": self._JUNK,
+        })
+        fact = draft["shots"][1]["narration"]
+        self.assertNotIn("://", fact)
+        self.assertNotIn("Points:", fact)
+        self.assertEqual(fact, "Fresh reporting from Tadhg Lewis is developing.")
+        self.assertNotIn("://", draft["hook"])
+        for shot in draft["shots"]:
+            with self.subTest(shot=shot.get("on_screen")):
+                self.assertNotIn("://", shot.get("narration") or "")
+
+    def test_clean_prose_summary_is_untouched_by_the_guard(self):
+        clean = (
+            "It's a little bit more like growing a plant than designing a bridge. "
+            "Amodei told the CBS news partner. "
+            "Researchers published the full findings."
+        )
+        draft = feed.build_ch3_draft_from_item({
+            "title": "Anthropic boss speaks",
+            "url": "https://www.bbc.co.uk/news/articles/x",
+            "source_name": "BBC Technology",
+            "summary": clean,
+        })
+        self.assertIn("growing a plant", draft["shots"][1]["narration"])
+        self.assertIn("Amodei told the CBS news partner", draft["shots"][2]["narration"])
+        self.assertIn("published the full findings", draft["shots"][3]["narration"])
