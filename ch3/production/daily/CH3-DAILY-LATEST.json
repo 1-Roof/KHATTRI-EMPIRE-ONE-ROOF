@@ -1,0 +1,147 @@
+{
+  "slot_id": "CH3-DAILY-LATEST",
+  "topic_id": "1a991130dab7",
+  "edition_index": 21,
+  "title": "Young viewers are losing interest in AI-made content #Shorts",
+  "source_domain": "KIDSCREEN.COM",
+  "generated_by": "ch3_live_feed_v1",
+  "generated_at": "2026-12-14T04:08:31+00:00",
+  "draft_placeholder": false,
+  "duration_seconds": 36.0,
+  "duration_source": "estimated_from_shot_count_and_renderer_constant",
+  "duration_seconds_estimated": true,
+  "hook": "What would you verify first in Young viewers are losing? Hacker News reports: Article URL",
+  "logline": "AI-assisted CH3 Research Desk briefing summarizing primary-source reporting from Hacker News on: Young viewers are losing interest in AI-made content. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What would you verify first in Young viewers are losing? Hacker News reports: Article URL\n\nArticle URL: https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/ Comments URL: https://news.ycombinator.com/item?id=50883914 Points: 154 # Comments: 149\n\nSource: https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "caption_seo": {
+    "schema": "CAPTION_SEO_PACKAGE_V1",
+    "channel_id": "CH3",
+    "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
+    "platform": "YouTube Shorts",
+    "locale": "en-IN",
+    "seo_title": "Young viewers are losing interest in AI-made content #Shorts",
+    "hook": "What would you verify first in Young viewers are losing? Hacker News reports: Article URL",
+    "caption": "What would you verify first in Young viewers are losing? Hacker News reports: Article URL\n\nArticle URL: https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/ Comments URL: https://news.ycombinator.com/item?id=50883914 Points: 154 # Comments: 149\n\nSource: https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "CH3 Research Desk",
+    "search_terms": [
+      "CH3 Research Desk",
+      "URL",
+      "https",
+      "com",
+      "News",
+      "Article",
+      "Comments",
+      "Young",
+      "viewers",
+      "losing",
+      "kidscreen",
+      "report-young-viewers-are-rapidly-losing-interest-in-ai-made-content"
+    ],
+    "hashtags": [
+      "#Shorts",
+      "#CH3ResearchDesk",
+      "#Science",
+      "#TechNews"
+    ],
+    "cta": "What would you check next? Share your question below.",
+    "source_channel": "CH3",
+    "source_sha256": "2df04b401bf5e3be69b52e61b851b3feea877f3b8b595bcfa3d2f97275c56bd8",
+    "source_based_terms_only": true,
+    "viral_outcome_guaranteed": false,
+    "external_trend_data_used": false,
+    "analytics_used": false,
+    "external_network_calls": 0,
+    "publish_authorized": false,
+    "review_required": true,
+    "truncation": {
+      "title": false,
+      "hook": false,
+      "caption": false
+    },
+    "truth": "Packaging suggestions only; no virality, factual accuracy, rights clearance, or publish readiness is implied."
+  },
+  "cta": "What would you check next? Share your question below.",
+  "shots": [
+    {
+      "shot_id": 1,
+      "beat": "hook",
+      "on_screen": "YOUNG VIEWERS ARE LOSING INTEREST IN",
+      "caption": "What would you verify first in Young viewers are losing? Hacker News reports: Article URL",
+      "narration": "What would you verify first in Young viewers are losing? Hacker News reports: Article URL",
+      "image_prompt": "Dramatic documentary opening shot visualizing Young viewers are losing interest in AI-made content, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Young viewers are losing interest in AI-made content"
+    },
+    {
+      "shot_id": 2,
+      "beat": "discovery",
+      "on_screen": "ARTICLE URL HTTPS://KIDSCREEN.COM/2026/05/04/REPORT-YOUNG-VIEWERS-ARE-RAPIDLY-LOSING-INTEREST-IN-AI-MADE-CONTENT/ COMMENTS",
+      "caption": "Article URL: https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/ Comments URL",
+      "narration": "Article URL: https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/ Comments URL",
+      "image_prompt": "Close-up visual scene depicting Article URL: https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/ Comments URL, crisp modern science and technology documentary photography",
+      "editorial_query": "Article URL: https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/ Comments URL"
+    },
+    {
+      "shot_id": 3,
+      "beat": "breakdown",
+      "on_screen": "RESEARCHERS AT HACKER NEWS",
+      "caption": "Researchers at Hacker News just published the full findings.",
+      "narration": "Researchers at Hacker News just published the full findings.",
+      "image_prompt": "Wide atmospheric documentary frame showing Researchers at Hacker News just published the full findings., high contrast natural lighting, 8k",
+      "editorial_query": "Young viewers are losing interest in AI-made content"
+    },
+    {
+      "shot_id": 4,
+      "beat": "impact",
+      "on_screen": "THAT DISCOVERY SHIFTS HOW",
+      "caption": "That discovery shifts how experts look at young viewers are losing interest in ai-made content.",
+      "narration": "That discovery shifts how experts look at young viewers are losing interest in ai-made content.",
+      "image_prompt": "Futuristic cinematic perspective on Young viewers are losing interest in AI-made content, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "Hacker News"
+    },
+    {
+      "shot_id": 5,
+      "beat": "perspective",
+      "on_screen": "WATCH HOW HACKER NEWS",
+      "caption": "Watch how Hacker News connects the key evidence behind this.",
+      "narration": "Watch how Hacker News connects the key evidence behind this.",
+      "image_prompt": "Detailed macro analytical lens on Young viewers are losing interest in AI-made content, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Young viewers are losing interest in AI-made content"
+    },
+    {
+      "shot_id": 6,
+      "beat": "takeaway",
+      "on_screen": "FOLLOW CH3 DESK",
+      "caption": "Follow CH3 Research Desk for source-led explainers.",
+      "narration": "Follow CH3 Research Desk for source-led explainers.",
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Young viewers are losing interest in AI-made content, cinematic 9:16",
+      "editorial_query": "Young viewers are losing interest in AI-made content"
+    }
+  ],
+  "voice_roles": [
+    "CH3 RESEARCH DESK"
+  ],
+  "rights_cleared": true,
+  "disclosed_as_ai": true,
+  "source_evidence": {
+    "schema": "CH3_SOURCE_EVIDENCE_V1",
+    "sources": [
+      {
+        "source_id": "SRC-LIVE-001",
+        "title": "Young viewers are losing interest in AI-made content",
+        "url": "https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/",
+        "captured_at_utc": "2026-12-14T04:08:31+00:00",
+        "snapshot_text": "Young viewers are losing interest in AI-made content — Article URL: https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/ Comments URL: https://news.ycombinator.com/item?id=50883914 Points: 154 # Comments: 149 (Reported via Hacker News: https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/)",
+        "content_sha256": "1a991130dab75deaada8da518873a9b02b54a3e231648e41467dad841e273f5d"
+      }
+    ],
+    "claims": [
+      {
+        "claim_id": "CLAIM-LIVE-001",
+        "text": "Article URL: https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/ Comments URL: https://news.ycombinator.com/item?id=50883914 Points: 154 # Comments: 149",
+        "source_ids": [
+          "SRC-LIVE-001"
+        ]
+      }
+    ]
+  }
+}
