@@ -668,6 +668,45 @@
       "script_sha256": "9cdd2179bb5eda6fce574bcc45fe0689c9e2769c50c85c0da6aa6191047a9807",
       "video_sha256": "141c06b39c94619526838da1d7bd6c1ba150460c457e746863bdff812b22dc75",
       "voice_cues_count": 0
+    },
+    {
+      "base_assets_count": 5,
+      "base_assets_fingerprint": "f16cf94d284965fc0a62b20adebcc8b84d5059f5855a402ae32ad17cc8f546d1",
+      "channel": "ch1",
+      "neural_cues_count": 0,
+      "neural_upgrade_fingerprint": "ce865765a702d3c854c2253f29a71390f388650a59799859089669508bb5b6c8",
+      "quality_verdict": "PASS",
+      "recorded_at_utc": "2026-12-14T02:59:02.896563+00:00",
+      "script_id": "halo-effect-short-1:52436326ac5b",
+      "script_sha256": "52436326ac5b349c0b2cc2292cf235f3a612723a5cb37ab0be6832aa1d55bda2",
+      "video_sha256": "50f654556aa613e9b68365a83ad38384fa74763a6b8cb089c4e85f18256a8861",
+      "voice_cues_count": 0
+    },
+    {
+      "base_assets_count": 8,
+      "base_assets_fingerprint": "39bedb3192abeaf64d0358515c8090664617846b7aaf5c9d7394b07603f27c90",
+      "channel": "ch1",
+      "neural_cues_count": 0,
+      "neural_upgrade_fingerprint": "ce865765a702d3c854c2253f29a71390f388650a59799859089669508bb5b6c8",
+      "quality_verdict": "PASS",
+      "recorded_at_utc": "2026-12-14T03:01:08.421869+00:00",
+      "script_id": "halo-effect-long-0:0794da0b69d6",
+      "script_sha256": "0794da0b69d631be6c795339c237aa6c0043e5012f33fd2ced94fc5f81277eb7",
+      "video_sha256": "be1e5675b2035a0fcfce0f9e8f5c8f27e7d7d764236e2ffbff75ef30f88ab082",
+      "voice_cues_count": 0
+    },
+    {
+      "base_assets_count": 5,
+      "base_assets_fingerprint": "1a2d12d2f5d827931515a04cd19b45e42287f018c275544e98231184c85a73bf",
+      "channel": "ch1",
+      "neural_cues_count": 0,
+      "neural_upgrade_fingerprint": "ce865765a702d3c854c2253f29a71390f388650a59799859089669508bb5b6c8",
+      "quality_verdict": "PASS",
+      "recorded_at_utc": "2026-12-14T03:02:22.988090+00:00",
+      "script_id": "halo-effect-short-2:72c213a2f17a",
+      "script_sha256": "72c213a2f17a69fada32886a470a5a3e74c21bd3ff365450e06c6f1bbe531099",
+      "video_sha256": "d59457e368fa60d418a9662069bf78d9ef42299dbffccac0c61cca05091599e0",
+      "voice_cues_count": 0
     }
   ],
   "version": 1
