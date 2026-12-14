@@ -222,8 +222,8 @@
     },
     "3842e7d0213936da1d670ca74f14914a39f39f8eccef95b1461a40f9a70d662c": {
       "auto_approved": true,
-      "consumed": false,
-      "decided_at": 1797212606,
+      "consumed": true,
+      "decided_at": 1797212706,
       "description_preview": "",
       "message_id": null,
       "requested_at": 1797192549,
@@ -1032,8 +1032,8 @@
     },
     "ca79aeb407080be3ad3f474d17a747cfa296a60ed8f421267c4d0e0dfc26a063": {
       "auto_approved": true,
-      "consumed": false,
-      "decided_at": 1797192830,
+      "consumed": true,
+      "decided_at": 1797212818,
       "description_preview": "",
       "message_id": null,
       "requested_at": 1797192830,
