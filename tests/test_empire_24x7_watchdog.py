@@ -174,14 +174,19 @@ class Empire24x7WatchdogTests(unittest.TestCase):
         self.assertEqual(pillars["CH1"]["tier"], "GOD TIER")
         self.assertEqual(pillars["CH1"]["percent"], 100)
         self.assertEqual(pillars["CH1"]["level"], "L5 GOD TIER")
-        # DELIBERATE CHANGE (2026-12-08): this expected CH3 at 100 ("GOD TIER").
-        # The fixture above writes a first-asset-manifest whose video_path is
-        # `ch3/production/rendered/missing.mp4` and creates no such file -- it
-        # was literally named "missing". The readiness gate now withholds a
-        # declared render that does not exist, so the honest tier is SOLID at 80.
-        # CH1/CH2/Instagram/Facebook expectations below are unchanged.
-        self.assertEqual(pillars["CH3"]["tier"], "SOLID")
-        self.assertEqual(pillars["CH3"]["percent"], 80)
+        # CURRENT TRUTH (2026-12-14): CH3's declared render is real evidence
+        # now. The daily cinema pipeline ships
+        # `ch3/production/rendered/CH3-DAILY-LATEST.mp4` (17,991,258 bytes,
+        # qc_state=pass, edition_index=22) into the repository, the manifest
+        # declares that exact path, and ch3_readiness_gate verifies it is a
+        # real non-empty file -- so the honest tier is GOD TIER at 100.
+        # (2026-12-08: the tier was correctly withheld to SOLID at 80 when the
+        # declared render was absent; the withholding protection itself is
+        # pinned by test_declared_video_path_must_exist_or_the_milestone_is_withheld
+        # in tests/test_ch3_readiness_gate.py.) CH1/CH2/Instagram/Facebook
+        # expectations below are unchanged.
+        self.assertEqual(pillars["CH3"]["tier"], "GOD TIER")
+        self.assertEqual(pillars["CH3"]["percent"], 100)
         self.assertEqual(pillars["Instagram"]["tier"], "GOD TIER")
         self.assertEqual(pillars["Instagram"]["percent"], 100)
         self.assertEqual(pillars["CH2"]["tier"], "SOLID")
