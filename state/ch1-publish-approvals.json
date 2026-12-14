@@ -200,6 +200,16 @@
       "status": "approved",
       "title": "Future Faking: The promise is always large and always somewhere in the future, so it can\u2026 #shorts"
     },
+    "30c13166520ef8eb27aa8e334d0724df0c247fd69b4a7ce65a206c728157e735": {
+      "auto_approved": true,
+      "consumed": false,
+      "decided_at": 1797213790,
+      "description_preview": "",
+      "message_id": null,
+      "requested_at": 1797213140,
+      "status": "approved",
+      "title": "The Fundamental Attribution Error: Why you blame other people's character for mistakes you excuse\u2026"
+    },
     "32f39505568ba9a290014135abd400d87df9fe5273b8b317c600fb7803424b6a": {
       "auto_approved": true,
       "consumed": false,
@@ -222,8 +232,8 @@
     },
     "3842e7d0213936da1d670ca74f14914a39f39f8eccef95b1461a40f9a70d662c": {
       "auto_approved": true,
-      "consumed": true,
-      "decided_at": 1797212706,
+      "consumed": false,
+      "decided_at": 1797192549,
       "description_preview": "",
       "message_id": null,
       "requested_at": 1797192549,
@@ -1032,8 +1042,8 @@
     },
     "ca79aeb407080be3ad3f474d17a747cfa296a60ed8f421267c4d0e0dfc26a063": {
       "auto_approved": true,
-      "consumed": true,
-      "decided_at": 1797212818,
+      "consumed": false,
+      "decided_at": 1797192830,
       "description_preview": "",
       "message_id": null,
       "requested_at": 1797192830,
@@ -1119,6 +1129,16 @@
       "requested_at": 1796370011,
       "status": "approved",
       "title": "DARVO #shorts"
+    },
+    "dfc47c945433b790878d95d77a3f3a1d97998ca4dc1bc0f0333d5648aa3e3e1c": {
+      "auto_approved": true,
+      "consumed": false,
+      "decided_at": 1797213908,
+      "description_preview": "",
+      "message_id": null,
+      "requested_at": 1797213342,
+      "status": "approved",
+      "title": "The Fundamental Attribution Error: When you are late, you think about traffic; when\u2026 #shorts"
     },
     "e0d99f706460c64728d99854690f042dc8367b05d0338ac3365e38ca2d4c4d3f": {
       "auto_approved": true,
@@ -1209,6 +1229,16 @@
       "requested_at": 1796827733,
       "status": "approved",
       "title": "Gaslighting: Flat denial of things that demonstrably happened, repeated until the target\u2026 #shorts"
+    },
+    "e5e1d0d9cd7388e16d3eb35ab119242d6700ed9d6233427436e74d4957c2b7c0": {
+      "auto_approved": true,
+      "consumed": false,
+      "decided_at": 1797213979,
+      "description_preview": "",
+      "message_id": null,
+      "requested_at": 1797213521,
+      "status": "approved",
+      "title": "The Fundamental Attribution Error: You have full visibility into your own circumstances\u2026 #shorts"
     },
     "e6c19815ab1cde73dbe53370a92a889fdce36c70429f2f1f4702340829bc815a": {
       "auto_approved": true,
