@@ -1624,6 +1624,19 @@ class OpenverseFetchLadderTests(unittest.TestCase):
         self.assertFalse(studio._editorial_subject_reject(
             "Tropical cyclone pair over the Indian Ocean",
             "In it, two tropical cyclones churned side by side over the Indian Ocean."))
+        # Edition34's strip: one coincidental word must not carry a subject.
+        self.assertTrue(studio._editorial_subject_reject(  # tags say "discovery"
+            "Space Shuttle Discovery launch at night",
+            "That discovery shifts how experts look at the incident."))
+        self.assertTrue(studio._editorial_subject_reject(  # tags say "after the storm"
+            "Dark storm clouds over a city",
+            "Man Arrested After Self-Inflicted Injury Incident at the Convention"))
+        self.assertTrue(studio._editorial_subject_reject(
+            "Woman with hair curlers looking surprised",
+            "What can you infer from the report on the incident?"))
+        self.assertFalse(studio._editorial_subject_reject(  # domain word still passes
+            "VIIRS visible infrared image of the storm",
+            "The VIIRS Visible Infrared Imaging Radiometer Suite captured this image."))
 
     def test_long_editorial_query_rejects_subjectless_candidates(self):
         """The fashion candidate never downloads; the subject one does."""

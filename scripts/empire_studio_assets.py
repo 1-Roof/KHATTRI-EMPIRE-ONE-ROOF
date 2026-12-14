@@ -889,6 +889,16 @@ _GENERIC_SUBJECT_TERMS = frozenset({
     "nine", "ten", "side", "line", "half", "pair", "group",
     "image", "images", "photo", "photos", "picture", "pictures",
     "portrait", "view",
+    # Edition34's strip: a Space Shuttle DISCOVERY photo shipped on "That
+    # discovery shifts how experts look at..." (tags literally say
+    # "discovery"), storm clouds shipped on the hook because tags said
+    # "after the storm", and the CTA subject led with "can you infer".
+    # Demonstratives, modals, time words and the channel's own question
+    # phrasing never carry a subject either.
+    "that", "this", "these", "those", "after", "before", "during",
+    "can", "could", "would", "should", "will", "you", "your",
+    "infer", "inference", "discovery", "just", "even", "also",
+    "full", "other", "others", "reported", "reporting",
 })
 
 
