@@ -223,7 +223,14 @@ jobs:
           exit 0
 
       - name: Persist CH3 topic rotation & Telegram dedup state
-        if: ${{ always() && github.ref_name == 'main' && (github.event_name == 'schedule' || inputs.dry_run == false) }}
+        # Every run on main must push its evidence: the six-frame QC strips and
+        # the rendered-state files are the ONLY copies that reach the repo from
+        # a dispatch (runner workspace is ephemeral and the artifact store is
+        # not fetchable from the network here). Same precedent as the premium
+        # audit below: dry-run dispatches still produce real renders, so their
+        # evidence must persist too. JSON files only change when content
+        # changes, so this is a no-op push on runs with nothing new.
+        if: ${{ always() && github.ref_name == 'main' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
