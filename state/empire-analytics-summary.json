@@ -1,31 +1,31 @@
 {
   "schema": "EMPIRE_ANALYTICS_SUMMARY_V1",
-  "updated_at_utc": "2026-12-13T21:46:05+00:00",
+  "updated_at_utc": "2026-12-14T11:12:21+00:00",
   "ok": true,
   "mode": "LIVE_READONLY_SYNC",
-  "tracked_videos": 41,
-  "total_video_views": 2808,
-  "total_likes": 24,
+  "tracked_videos": 43,
+  "total_video_views": 3301,
+  "total_likes": 27,
   "channels": {
     "CH1": {
       "status": "OK",
       "tracked_videos": 15,
-      "channel_views": 3382,
-      "subscribers": 27,
-      "top_video_title": "Trauma Bonding: The unpredictability keeps attention locked on the other person's mood #shorts",
-      "top_video_views": 246
+      "channel_views": 3755,
+      "subscribers": 28,
+      "top_video_title": "The Dunning-Kruger Effect: Why the least competent people often sound more confident than you do",
+      "top_video_views": 707
     },
     "CH2": {
       "status": "OK",
       "tracked_videos": 13,
-      "channel_views": 1566,
+      "channel_views": 1568,
       "subscribers": 2,
       "top_video_title": "Exam Me Top Kaise Kare — Mummy Ka Belan Ready 😂 #Ep54 #Shorts",
       "top_video_views": 797
     },
     "CH3": {
       "status": "OK",
-      "tracked_videos": 5,
+      "tracked_videos": 7,
       "channel_views": 188,
       "subscribers": 0,
       "top_video_title": "APOD: 2026 December 6: Parker: Sounds of the Solar Wind #Shorts",
@@ -41,7 +41,7 @@
     }
   },
   "self_improve": {
-    "evaluated_count": 41,
+    "evaluated_count": 43,
     "masterpieces": 0,
     "underperformer_unlist_candidates": 9,
     "measured_for_quorum": 0,
