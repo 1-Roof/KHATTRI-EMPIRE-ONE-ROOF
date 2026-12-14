@@ -496,6 +496,7 @@ jobs:
         if: always()
         run: |
           set -uo pipefail
+          (
           rm -rf state/ch1-frame-evidence
           mkdir -p state/ch1-frame-evidence
           if ! command -v ffmpeg >/dev/null 2>&1; then
@@ -520,6 +521,8 @@ jobs:
             echo ""
             ls -1 state/ch1-frame-evidence/*.jpg 2>/dev/null | sed 's/^/- /' || echo "- no rendered videos this run"
           } >> "$GITHUB_STEP_SUMMARY"
+          ) || echo "::warning::visual QC strip export hit an error (best-effort; run continues)"
+          exit 0
 
       # Without this, state/ch1-topic-rotation.json,
       # state/ch1-publish-quota.json and state/ch1-publish-approvals.json only

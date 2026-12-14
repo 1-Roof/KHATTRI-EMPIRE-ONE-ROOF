@@ -195,6 +195,7 @@ jobs:
         if: always()
         run: |
           set -uo pipefail
+          (
           rm -rf state/ch3-frame-evidence
           mkdir -p state/ch3-frame-evidence
           if ! command -v ffmpeg >/dev/null 2>&1; then
@@ -218,6 +219,8 @@ jobs:
             echo ""
             ls -1 state/ch3-frame-evidence/*.jpg 2>/dev/null | sed 's/^/- /' || echo "- no strip this run"
           } >> "$GITHUB_STEP_SUMMARY"
+          ) || echo "::warning::visual QC strip export hit an error (best-effort; run continues)"
+          exit 0
 
       - name: Persist CH3 topic rotation & Telegram dedup state
         if: ${{ always() && github.ref_name == 'main' && (github.event_name == 'schedule' || inputs.dry_run == false) }}
