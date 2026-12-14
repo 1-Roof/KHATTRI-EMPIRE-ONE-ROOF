@@ -1417,3 +1417,127 @@ class OpenverseFetchLadderTests(unittest.TestCase):
         self.assertIn("openverse:empty_results", joined)
         self.assertIn("rc=0", joined)
         self.assertIn("streetlight", joined)
+
+    def test_openverse_rejects_off_domain_flag_results(self):
+        """A flag/protest photograph is never eligible for a CH1 scene.
+
+        A two-word ladder rung once surfaced national-flag imagery inside a
+        psychology short (strip inspection2026-12-14): the API AND-matched
+        the rung, so relevance has to come from the result's own metadata.
+        The off-domain candidate is rejected outright and the fetch falls
+        through to the next (clean) candidate.
+        """
+        from scripts import empire_studio_assets as studio
+        import json as _json
+
+        fetched: list[str] = []
+
+        class _Resp:
+            def __init__(self, payload: bytes):
+                self._payload = payload
+
+            def read(self, size: int = -1) -> bytes:
+                return self._payload if size is None or size < 0 else self._payload[:size]
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc) -> bool:
+                return False
+
+        def fake_urlopen(req, timeout=0):
+            url = getattr(req, "full_url", str(req))
+            if "api.openverse.org" in url:
+                return _Resp(_json.dumps({
+                    "results": [
+                        {"url": "https://example.invalid/flag.jpg",
+                         "title": "National flag protest march"},
+                        {"url": "https://example.invalid/clean.jpg"},
+                    ],
+                    "result_count": 2,
+                }).encode("utf-8"))
+            fetched.append(url)
+            return _Resp(b"y" * 20_000)
+
+        with mock.patch.object(studio.urllib.request, "urlopen",
+                               side_effect=fake_urlopen), \
+             mock.patch.object(studio, "_validate_and_fit_image",
+                               return_value=True):
+            out = studio._fetch_openverse_image("social proof crowd gather")
+        self.assertIsNotNone(out)
+        self.assertEqual(fetched, ["https://example.invalid/clean.jpg"])
+
+    def test_openverse_ranks_full_query_overlap_first(self):
+        """Candidates positively matching the full query outrank bare ones."""
+        from scripts import empire_studio_assets as studio
+        import json as _json
+
+        fetched: list[str] = []
+
+        class _Resp:
+            def __init__(self, payload: bytes):
+                self._payload = payload
+
+            def read(self, size: int = -1) -> bytes:
+                return self._payload if size is None or size < 0 else self._payload[:size]
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc) -> bool:
+                return False
+
+        def fake_urlopen(req, timeout=0):
+            url = getattr(req, "full_url", str(req))
+            if "api.openverse.org" in url:
+                return _Resp(_json.dumps({
+                    "results": [
+                        {"url": "https://example.invalid/incidental.jpg"},
+                        {"url": "https://example.invalid/on-topic.jpg",
+                         "title": "Crowd gathered in social proof",
+                         "tags": [{"name": "crowd"}]},
+                    ],
+                    "result_count": 2,
+                }).encode("utf-8"))
+            fetched.append(url)
+            return _Resp(b"y" * 20_000)
+
+        with mock.patch.object(studio.urllib.request, "urlopen",
+                               side_effect=fake_urlopen), \
+             mock.patch.object(studio, "_validate_and_fit_image",
+                               return_value=True):
+            out = studio._fetch_openverse_image("social proof crowd gather")
+        self.assertIsNotNone(out)
+        self.assertEqual(fetched[0], "https://example.invalid/on-topic.jpg")
+
+    def test_openverse_all_rejected_records_evidence(self):
+        """When every candidate is off-domain the leg fails closed with a note."""
+        from scripts import empire_studio_assets as studio
+        import json as _json
+
+        class _Resp:
+            def read(self, size: int = -1) -> bytes:
+                return _json.dumps({
+                    "results": [
+                        {"url": "https://example.invalid/a.jpg",
+                         "title": "War protest banner"},
+                        {"url": "https://example.invalid/b.jpg",
+                         "description": "soldiers and rifles"},
+                    ],
+                    "result_count": 2,
+                }).encode("utf-8")
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc) -> bool:
+                return False
+
+        studio._FETCH_FAILURES.clear()
+        with mock.patch.object(studio.urllib.request, "urlopen",
+                               return_value=_Resp()):
+            out = studio._fetch_openverse_image("obedience authority experiment")
+        self.assertIsNone(out)
+        joined = " | ".join(studio._FETCH_FAILURES)
+        studio._FETCH_FAILURES.clear()
+        self.assertIn("openverse:all_rejected_off_domain", joined)

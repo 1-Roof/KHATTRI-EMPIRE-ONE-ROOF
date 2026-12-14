@@ -651,10 +651,15 @@ def _fetch_openverse_image(query: str, variant: int = 0, timeout: float = 20.0) 
     if not results:
         _note_fetch_failure(f"openverse:empty_results {last_evidence}".strip())
         return None
-    for offset in range(len(results)):
-        pick = results[(int(variant) + offset) % len(results)]
-        if not isinstance(pick, dict):
-            continue
+    ranked = _rank_openverse_results(results, q)
+    if not ranked:
+        # Every candidate carried off-domain metadata (flags, politics, war).
+        # A psychology scene must never fall back to that class of imagery,
+        # so the leg fails closed and the caller's procedural plate renders.
+        _note_fetch_failure("openverse:all_rejected_off_domain")
+        return None
+    for offset in range(len(ranked)):
+        pick = ranked[(int(variant) + offset) % len(ranked)]
         href = str(pick.get("url") or "")
         if not href.startswith("https://"):
             continue
@@ -669,6 +674,68 @@ def _fetch_openverse_image(query: str, variant: int = 0, timeout: float = 20.0) 
             continue
     _note_fetch_failure("openverse:no_usable_image")
     return None
+
+
+# Off-domain metadata terms. CH1 scenes are dark-psychology visuals: flags,
+# politics and war imagery can never be the right answer, and a loose two-word
+# ladder rung once surfaced a national flag inside a psychology short (strip
+# inspection,2026-12-14). Whole-word match against title/tags/description
+# rejects the candidate outright -- the scene falls back to its procedural
+# plate rather than shipping an off-topic photograph.
+_OPENVERSE_REJECT_TERMS = frozenset({
+    "flag", "flags", "flagpole", "flagstaff", "protest", "protests",
+    "protester", "protesters", "riot", "riots", "politics", "political",
+    "politician", "politicians", "government", "soldier", "soldiers",
+    "war", "wars", "warfare", "battle", "battles", "army", "military",
+    "weapon", "weapons", "gun", "guns", "rifle", "rifles", "missile",
+    "missiles", "emblem", "anthem", "patriotic", "patriotism",
+    "nationalism", "banner", "banners",
+})
+
+
+def _openverse_candidate_score(pick: dict, full_query: str) -> int:
+    """-1 = off-domain metadata (reject); otherwise content-word overlap.
+
+    Overlap counts distinct non-stopword query words (length >= 3) found in
+    the result's title/tags/description. Candidates with no metadata score 0
+    and stay eligible (the API already AND-matched the search phrase), but
+    they rank below anything that positively matches the full query, so a
+    two-word ladder rung prefers on-topic photographs over incidental ones.
+    """
+    title = str(pick.get("title") or "")
+    description = str(pick.get("description") or "")
+    tag_parts: list[str] = []
+    for tag in pick.get("tags") or []:
+        if isinstance(tag, dict):
+            tag_parts.append(str(tag.get("name") or ""))
+        else:
+            tag_parts.append(str(tag))
+    text = " ".join([title, description, *tag_parts]).casefold()
+    if text:
+        words = set(text.replace("/", " ").replace("-", " ").split())
+        if words & _OPENVERSE_REJECT_TERMS:
+            return -1
+    qwords = {
+        w.casefold() for w in str(full_query or "").split()
+        if w.casefold() not in _OPENVERSE_STOPWORDS and len(w) >= 3
+    }
+    if not qwords or not text:
+        return 0
+    return sum(1 for w in qwords if w in text)
+
+
+def _rank_openverse_results(results: list[Any], full_query: str) -> list[dict]:
+    """Reject off-domain candidates, rank the rest by full-query overlap."""
+    scored: list[tuple[int, int, dict]] = []
+    for idx, pick in enumerate(results):
+        if not isinstance(pick, dict):
+            continue
+        score = _openverse_candidate_score(pick, full_query)
+        if score < 0:
+            continue
+        scored.append((-score, idx, pick))
+    scored.sort(key=lambda item: (item[0], item[1]))
+    return [pick for _, _, pick in scored]
 
 
 _WIKI_SLOT = {"at": 0.0}
