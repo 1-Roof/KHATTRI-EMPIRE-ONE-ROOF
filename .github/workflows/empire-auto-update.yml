@@ -176,11 +176,17 @@ jobs:
               if last.get("date") == today:
                   print("GO ping already confirmed for %s" % today)
                   raise SystemExit(0)
+              # No markdown specials in the summary: the notifier sends with
+              # parse_mode=Markdown and Telegram's legacy parser rejects an
+              # unpaired underscore (first live attempt died on "last_close"
+              # with no visible log - the annotation below is the evidence
+              # channel that actually works).
               summary = (
-                  "Trading paper system LIVE: GSPC %s bars to %s, last_close %s. "
+                  "Trading paper system LIVE: GSPC %s bars to %s, last close %s. "
                   "Paper-only, koi order nahi. Real-money switch = owner ka SEPARATE "
-                  "explicit GO (A9) - jab tak GO nahi, sab paper hi chalega."
+                  "explicit GO (A9): jab tak GO nahi, sab paper hi chalega."
               ) % (doc.get("bars"), doc.get("last_date"), doc.get("last_close"))
+              assert not any(ch in summary for ch in "_*`[") , "markdown specials in summary"
               proc = subprocess.run(
                   [sys.executable, "scripts/empire_event_notifier.py",
                    "--lane", "TRADING PAPER", "--event", "GO Readiness Daily",
@@ -188,11 +194,15 @@ jobs:
                   capture_output=True, text=True, timeout=90)
               print((proc.stdout or proc.stderr)[-1200:])
               sent = False
+              reason = "no-result"
               try:
                   res = json.loads(proc.stdout)
-                  sent = proc.returncode == 0 and bool((res.get("telegram") or {}).get("sent"))
-              except Exception:
-                  sent = False
+                  tg = res.get("telegram") or {}
+                  sent = proc.returncode == 0 and bool(tg.get("sent"))
+                  reason = str(tg.get("reason") or ("sent" if sent else "unknown"))
+              except Exception as exc:
+                  reason = "parse:%s" % type(exc).__name__
+              print("::notice::GO ping telegram sent=%s reason=%s" % (str(sent).lower(), reason))
               if sent:
                   flag.write_text(json.dumps({"schema": "TRADING_GO_PING_V1", "date": today}) + "\n")
                   print("GO ping confirmed for %s" % today)
