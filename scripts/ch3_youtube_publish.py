@@ -425,7 +425,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     except (Ch3PublishRefused, outbox.OutboxError) as exc:
         if os.environ.get("GITHUB_ACTIONS") == "true":
-            print(f"::error::{exc}", file=sys.stderr)
+            # Workflow commands end at the first newline and Google error
+            # bodies are pretty-printed JSON, so the production hold used to
+            # annotate as just "{" -- the exact cause was undiagnosable from
+            # the annotation alone (same failure mode the CH1 listen-check
+            # fixed). Collapse the whole message onto one line first.
+            one_line = " ".join(str(exc).split())
+            print(f"::error title=CH3 publish refused::{one_line[:1500]}", file=sys.stderr)
         print(json.dumps({"ok": False, "published": False, "refused_reason": str(exc)}, indent=2))
         return 1
 
