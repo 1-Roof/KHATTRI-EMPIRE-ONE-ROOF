@@ -8,7 +8,17 @@ name: CH3 Shorts daily autopilot (fail-closed)
 
 on:
   schedule:
+    # Primary cadence: three-hourly at :15. GitHub silently drops scheduled
+    # events (the CH1 lane observed gaps up to19h against a declared
+    # cadence, and THIS lane lost the2026-12-1406:15 tick entirely), so a
+    # single cron means a missed content window with no fallback. The
+    # backup fires the same eight windows at :45 -- thirty minutes later,
+    # a different scheduling slot -- halving the drop exposure. A genuine
+    # double-fire is harmless: the fetch dedupes, rotation is sha-bound,
+    # and publish is quota-gated, so the second run skips instead of
+    # double-posting.
     - cron: "15 */3 * * *"
+    - cron: "45 */3 * * *"
   workflow_dispatch:
     inputs:
       draft_path:
@@ -20,7 +30,11 @@ on:
         description: Run full gate + cinema render chain without external publishing
         required: false
         type: boolean
-        default: true
+        # False by default: a dispatch is normally a request for a real
+        # production cycle (CH1's lane shipped this exact fix -- while it
+        # defaulted true, EVERY dispatch was silently side-effect-light).
+        # True stays one tick away for dry inspection runs.
+        default: false
 
 permissions:
   contents: write
