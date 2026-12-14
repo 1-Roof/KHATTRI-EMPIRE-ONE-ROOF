@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "51392131e4c2",
-  "edition_index": 27,
-  "title": "NASA Data to Discovery Challenge #Shorts",
-  "source_domain": "NASA.GOV",
+  "topic_id": "917fd81b56ee",
+  "edition_index": 28,
+  "title": "Record Heat in California’s Coastal Waters #Shorts",
+  "source_domain": "SCIENCE.NASA.GOV",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-14T15:09:52+00:00",
+  "generated_at": "2026-12-14T15:39:50+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What would you verify first in NASA Data to Discovery Challenge?",
-  "logline": "AI-assisted CH3 Research Desk briefing summarizing primary-source reporting from NASA Breaking on: NASA Data to Discovery Challenge. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What would you verify first in NASA Data to Discovery Challenge?\n\nThe NASA Data to Discovery Challenge invites researchers to put that data to work. Participants will mine, integrate, and interpret existing OSDR data to produce new, publishable findings that help protect crew health and sustain food systems for Artemis and future lunar and Mars missions.\n\nSource: https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What can you infer from NASA Breaking's report on Record Heat in California’s Coastal Waters?",
+  "logline": "AI-assisted CH3 Research Desk briefing summarizing primary-source reporting from NASA Breaking on: Record Heat in California’s Coastal Waters. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What can you infer from NASA Breaking's report on Record Heat in California’s Coastal Waters?\n\nEl Niño’s arrival in the wake of a prolonged marine heat wave helped drive sea surface temperatures to record highs.\n\nSource: https://science.nasa.gov/earth/earth-observatory/record-heat-in-californias-coastal-waters/\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "NASA Data to Discovery Challenge #Shorts",
-    "hook": "What would you verify first in NASA Data to Discovery Challenge?",
-    "caption": "What would you verify first in NASA Data to Discovery Challenge?\n\nThe NASA Data to Discovery Challenge invites researchers to put that data to work. Participants will mine, integrate, and interpret existing OSDR data to produce new, publishable findings that help protect crew health and sustain food systems for Artemis and future lunar and Mars missions.\n\nSource: https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "seo_title": "Record Heat in California’s Coastal Waters #Shorts",
+    "hook": "What can you infer from NASA Breaking's report on Record Heat in California’s Coastal Waters?",
+    "caption": "What can you infer from NASA Breaking's report on Record Heat in California’s Coastal Waters?\n\nEl Niño’s arrival in the wake of a prolonged marine heat wave helped drive sea surface temperatures to record highs.\n\nSource: https://science.nasa.gov/earth/earth-observatory/record-heat-in-californias-coastal-waters/\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
     "primary_keyword": "CH3 Research Desk",
     "search_terms": [
       "CH3 Research Desk",
-      "Data",
+      "Record",
+      "Heat",
+      "California’s",
+      "Coastal",
+      "Waters",
       "NASA",
-      "Discovery",
-      "Challenge",
-      "verify",
-      "first",
-      "invites",
-      "researchers",
-      "put",
-      "work",
-      "Participants"
+      "infer",
+      "Breaking's",
+      "report",
+      "El",
+      "Niño’s"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "3b5e03c03e45f51d39c9c2de3d423d3c2ecb4458e0408d165d18be6c43d86795",
+    "source_sha256": "0b799ba25a866942fb701a054c72aba960218d782b187a738dd6840991ff086a",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,38 +65,38 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "NASA DATA TO DISCOVERY CHALLENGE",
-      "caption": "What would you verify first in NASA Data to Discovery Challenge?",
-      "narration": "What would you verify first in NASA Data to Discovery Challenge?",
-      "image_prompt": "Dramatic documentary opening shot visualizing NASA Data to Discovery Challenge, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "NASA Data to Discovery Challenge"
+      "on_screen": "RECORD HEAT IN CALIFORNIA’S COASTAL WATERS",
+      "caption": "What can you infer from NASA Breaking's report on Record Heat in California’s Coastal Waters?",
+      "narration": "What can you infer from NASA Breaking's report on Record Heat in California’s Coastal Waters?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Record Heat in California’s Coastal Waters, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Record Heat in California’s Coastal Waters"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "THE NASA DATA TO",
-      "caption": "The NASA Data to Discovery Challenge invites researchers to put that data to work.",
-      "narration": "The NASA Data to Discovery Challenge invites researchers to put that data to work.",
-      "image_prompt": "Close-up visual scene depicting The NASA Data to Discovery Challenge invites researchers to put that data to work., crisp modern science and technology documentary photography",
-      "editorial_query": "The NASA Data to Discovery Challenge invites researchers to put that data to work."
+      "on_screen": "EL NIÑO’S ARRIVAL IN",
+      "caption": "El Niño’s arrival in the wake of a prolonged marine heat wave helped drive sea surface temperatures to record highs.",
+      "narration": "El Niño’s arrival in the wake of a prolonged marine heat wave helped drive sea surface temperatures to record highs.",
+      "image_prompt": "Close-up visual scene depicting El Niño’s arrival in the wake of a prolonged marine heat wave helped drive sea surface temperatures to record highs., crisp modern science and technology documentary photography",
+      "editorial_query": "El Niño’s arrival in the wake of a prolonged marine heat wave helped drive sea surface temperatures to record highs."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "PARTICIPANTS WILL MINE INTEGRATE",
-      "caption": "Participants will mine, integrate, and interpret existing OSDR data to produce new, publishable findings that help protect crew health and",
-      "narration": "Participants will mine, integrate, and interpret existing OSDR data to produce new, publishable findings that help protect crew health and",
-      "image_prompt": "Wide atmospheric documentary frame showing Participants will mine, integrate, and interpret existing OSDR data to produce new, publishable findings that help protect crew health and, high contrast natural lighting, 8k",
-      "editorial_query": "NASA Data to Discovery Challenge"
+      "on_screen": "RESEARCHERS AT NASA BREAKING",
+      "caption": "Researchers at NASA Breaking just published the full findings.",
+      "narration": "Researchers at NASA Breaking just published the full findings.",
+      "image_prompt": "Wide atmospheric documentary frame showing Researchers at NASA Breaking just published the full findings., high contrast natural lighting, 8k",
+      "editorial_query": "Researchers at NASA Breaking just published the full findings."
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at nasa data to discovery challenge.",
-      "narration": "That discovery shifts how experts look at nasa data to discovery challenge.",
-      "image_prompt": "Futuristic cinematic perspective on NASA Data to Discovery Challenge, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "NASA Breaking"
+      "caption": "That discovery shifts how experts look at record heat in california’s coastal waters.",
+      "narration": "That discovery shifts how experts look at record heat in california’s coastal waters.",
+      "image_prompt": "Futuristic cinematic perspective on Record Heat in California’s Coastal Waters, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "That discovery shifts how experts look at record heat in california’s coastal waters."
     },
     {
       "shot_id": 5,
@@ -104,8 +104,8 @@
       "on_screen": "WATCH HOW NASA BREAKING",
       "caption": "Watch how NASA Breaking connects the key evidence behind this.",
       "narration": "Watch how NASA Breaking connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on NASA Data to Discovery Challenge, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "NASA Data to Discovery Challenge"
+      "image_prompt": "Detailed macro analytical lens on Record Heat in California’s Coastal Waters, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Watch how NASA Breaking connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW CH3 DESK",
       "caption": "Follow CH3 Research Desk for source-led explainers.",
       "narration": "Follow CH3 Research Desk for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing NASA Data to Discovery Challenge, cinematic 9:16",
-      "editorial_query": "NASA Data to Discovery Challenge"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Record Heat in California’s Coastal Waters, cinematic 9:16",
+      "editorial_query": "NASA Breaking"
     }
   ],
   "voice_roles": [
@@ -127,17 +127,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "NASA Data to Discovery Challenge",
-        "url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/",
-        "captured_at_utc": "2026-12-14T15:09:52+00:00",
-        "snapshot_text": "NASA Data to Discovery Challenge — The NASA Data to Discovery Challenge invites researchers to put that data to work. Participants will mine, integrate, and interpret existing OSDR data to produce new, publishable findings that help protect crew health and sustain food systems for Artemis and future lunar and Mars missions. (Reported via NASA Breaking: https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/)",
-        "content_sha256": "51392131e4c20f7589db2d67f3d7a710efdc5bac7385378d42c8915e45789b43"
+        "title": "Record Heat in California’s Coastal Waters",
+        "url": "https://science.nasa.gov/earth/earth-observatory/record-heat-in-californias-coastal-waters/",
+        "captured_at_utc": "2026-12-14T15:39:50+00:00",
+        "snapshot_text": "Record Heat in California’s Coastal Waters — El Niño’s arrival in the wake of a prolonged marine heat wave helped drive sea surface temperatures to record highs. (Reported via NASA Breaking: https://science.nasa.gov/earth/earth-observatory/record-heat-in-californias-coastal-waters/)",
+        "content_sha256": "917fd81b56ee1d826a82e89b2960a23daafe582ae840997354cbcadf369a3544"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "The NASA Data to Discovery Challenge invites researchers to put that data to work. Participants will mine, integrate, and interpret existing OSDR data to produce new, publishable findings that help protect crew health and sustain food systems for Artemis and future lunar and Mars missions.",
+        "text": "El Niño’s arrival in the wake of a prolonged marine heat wave helped drive sea surface temperatures to record highs.",
         "source_ids": [
           "SRC-LIVE-001"
         ]

@@ -1,7 +1,7 @@
 {
   "schema": "CH3_TOPIC_ROTATION_V1",
-  "edition_index": 27,
-  "last_url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/",
+  "edition_index": 28,
+  "last_url": "https://science.nasa.gov/earth/earth-observatory/record-heat-in-californias-coastal-waters/",
   "used_urls": [
     "https://science.nasa.gov/image-article/apod-2011-october-8-messengers-first-day-2/",
     "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o?at_medium=RSS&at_campaign=rss",
@@ -29,7 +29,8 @@
     "https://tadhglewis.dev/github-sponsors-not-paid/",
     "https://api-docs.deepseek.com/zh-cn/updates/",
     "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210",
-    "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/"
+    "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/",
+    "https://science.nasa.gov/earth/earth-observatory/record-heat-in-californias-coastal-waters/"
   ],
-  "updated_at": "2026-12-14T15:09:52+00:00"
+  "updated_at": "2026-12-14T15:39:50+00:00"
 }

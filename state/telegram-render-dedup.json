@@ -733,6 +733,19 @@
       "script_sha256": "2e5bb078b55fa2a960f69a86640b322b08a657912e2740c4f82174bf11332300",
       "video_sha256": "605d9c365b2e8c8aa45ff75ceaaffed06669c1c1130e62f1c0fb35610d265012",
       "voice_cues_count": 0
+    },
+    {
+      "base_assets_count": 6,
+      "base_assets_fingerprint": "7d916ce10201b97b6e039c2af988374b068356ce0b9e8b6bf79c3a64b89c2f0f",
+      "channel": "ch3",
+      "neural_cues_count": 0,
+      "neural_upgrade_fingerprint": "1652257afd130dd6dd715974180c16f06a0a313278c2c3fb557293ff0d5fd6d7",
+      "quality_verdict": "PASS",
+      "recorded_at_utc": "2026-12-14T15:49:27.345754+00:00",
+      "script_id": "917fd81b56ee:c449794cd917",
+      "script_sha256": "c449794cd9176062b0d1b7e9f47a8aa32902021005b8711267245fc662935ec9",
+      "video_sha256": "cfbb7a5fa3bac6524621e264c41c829fb8fe65f9f1bcb28e585298cfb3827b0c",
+      "voice_cues_count": 0
     }
   ],
   "version": 1
