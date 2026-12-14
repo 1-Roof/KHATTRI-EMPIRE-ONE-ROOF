@@ -1,51 +1,51 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "917fd81b56ee",
-  "edition_index": 28,
-  "title": "Record Heat in California’s Coastal Waters #Shorts",
-  "source_domain": "SCIENCE.NASA.GOV",
+  "topic_id": "0a3f1cb4430e",
+  "edition_index": 29,
+  "title": "Basic Object Motion #Shorts",
+  "source_domain": "NASA.GOV",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-14T15:39:50+00:00",
+  "generated_at": "2026-12-14T16:20:16+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What can you infer from NASA Breaking's report on Record Heat in California’s Coastal Waters?",
-  "logline": "AI-assisted CH3 Research Desk briefing summarizing primary-source reporting from NASA Breaking on: Record Heat in California’s Coastal Waters. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What can you infer from NASA Breaking's report on Record Heat in California’s Coastal Waters?\n\nEl Niño’s arrival in the wake of a prolonged marine heat wave helped drive sea surface temperatures to record highs.\n\nSource: https://science.nasa.gov/earth/earth-observatory/record-heat-in-californias-coastal-waters/\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What should you look for in Basic Object Motion?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: Basic Object Motion. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What should you look for in Basic Object Motion?\n\nBEGINNER’S GUIDE TO AERONAUTICS Basic Object Motion Objects We live in a world that is defined by three spatial dimensions and one time dimension. Objects move within this domain in two ways. An object translates, or changes location, from one point to another. And an object rotates, or changes its attitude. In general, the motion of any \n\nSource: https://www.nasa.gov/aeronautics/aeronautics-stem/bga/basic-object-motion/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "Record Heat in California’s Coastal Waters #Shorts",
-    "hook": "What can you infer from NASA Breaking's report on Record Heat in California’s Coastal Waters?",
-    "caption": "What can you infer from NASA Breaking's report on Record Heat in California’s Coastal Waters?\n\nEl Niño’s arrival in the wake of a prolonged marine heat wave helped drive sea surface temperatures to record highs.\n\nSource: https://science.nasa.gov/earth/earth-observatory/record-heat-in-californias-coastal-waters/\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "CH3 Research Desk",
+    "seo_title": "Basic Object Motion #Shorts",
+    "hook": "What should you look for in Basic Object Motion?",
+    "caption": "What should you look for in Basic Object Motion?\n\nBEGINNER’S GUIDE TO AERONAUTICS Basic Object Motion Objects We live in a world that is defined by three spatial dimensions and one time dimension. Objects move within this domain in two ways. An object translates, or changes location, from one point to another. And an object rotates, or changes its attitude. In general, the motion of any \n\nSource: https://www.nasa.gov/aeronautics/aeronautics-stem/bga/basic-object-motion/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Object",
     "search_terms": [
-      "CH3 Research Desk",
-      "Record",
-      "Heat",
-      "California’s",
-      "Coastal",
-      "Waters",
-      "NASA",
-      "infer",
-      "Breaking's",
-      "report",
-      "El",
-      "Niño’s"
+      "Object",
+      "Motion",
+      "Basic",
+      "Objects",
+      "changes",
+      "AERONAUTICS",
+      "look",
+      "BEGINNER’S",
+      "GUIDE",
+      "live",
+      "world",
+      "defined"
     ],
     "hashtags": [
       "#Shorts",
-      "#CH3ResearchDesk",
+      "#DeepTrace",
       "#Science",
       "#TechNews"
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "0b799ba25a866942fb701a054c72aba960218d782b187a738dd6840991ff086a",
+    "source_sha256": "9ac80790e9865a918ac2aef2f26e2d277ec28c195c93d1616d721e830f5a5bd2",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,55 +65,55 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "RECORD HEAT IN CALIFORNIA’S COASTAL WATERS",
-      "caption": "What can you infer from NASA Breaking's report on Record Heat in California’s Coastal Waters?",
-      "narration": "What can you infer from NASA Breaking's report on Record Heat in California’s Coastal Waters?",
-      "image_prompt": "Dramatic documentary opening shot visualizing Record Heat in California’s Coastal Waters, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "Record Heat in California’s Coastal Waters"
+      "on_screen": "BASIC OBJECT MOTION",
+      "caption": "What should you look for in Basic Object Motion?",
+      "narration": "What should you look for in Basic Object Motion?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Basic Object Motion, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Basic Object Motion"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "EL NIÑO’S ARRIVAL IN",
-      "caption": "El Niño’s arrival in the wake of a prolonged marine heat wave helped drive sea surface temperatures to record highs.",
-      "narration": "El Niño’s arrival in the wake of a prolonged marine heat wave helped drive sea surface temperatures to record highs.",
-      "image_prompt": "Close-up visual scene depicting El Niño’s arrival in the wake of a prolonged marine heat wave helped drive sea surface temperatures to record highs., crisp modern science and technology documentary photography",
-      "editorial_query": "El Niño’s arrival in the wake of a prolonged marine heat wave helped drive sea surface temperatures to record highs."
+      "on_screen": "BEGINNER’S GUIDE TO AERONAUTICS",
+      "caption": "BEGINNER’S GUIDE TO AERONAUTICS Basic Object Motion Objects We live in a world that is defined by three spatial dimensions and one time",
+      "narration": "BEGINNER’S GUIDE TO AERONAUTICS Basic Object Motion Objects We live in a world that is defined by three spatial dimensions and one time",
+      "image_prompt": "Close-up visual scene depicting BEGINNER’S GUIDE TO AERONAUTICS Basic Object Motion Objects We live in a world that is defined by three spatial dimensions and one time, crisp modern science and technology documentary photography",
+      "editorial_query": "BEGINNER’S GUIDE TO AERONAUTICS Basic Object Motion Objects We live in a world that is defined by three spatial dimensions and one time"
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "RESEARCHERS AT NASA BREAKING",
-      "caption": "Researchers at NASA Breaking just published the full findings.",
-      "narration": "Researchers at NASA Breaking just published the full findings.",
-      "image_prompt": "Wide atmospheric documentary frame showing Researchers at NASA Breaking just published the full findings., high contrast natural lighting, 8k",
-      "editorial_query": "Researchers at NASA Breaking just published the full findings."
+      "on_screen": "OBJECTS MOVE WITHIN THIS",
+      "caption": "Objects move within this domain in two ways.",
+      "narration": "Objects move within this domain in two ways.",
+      "image_prompt": "Wide atmospheric documentary frame showing Objects move within this domain in two ways., high contrast natural lighting, 8k",
+      "editorial_query": "Objects move within this domain in two ways."
     },
     {
       "shot_id": 4,
       "beat": "impact",
-      "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at record heat in california’s coastal waters.",
-      "narration": "That discovery shifts how experts look at record heat in california’s coastal waters.",
-      "image_prompt": "Futuristic cinematic perspective on Record Heat in California’s Coastal Waters, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "That discovery shifts how experts look at record heat in california’s coastal waters."
+      "on_screen": "AN OBJECT TRANSLATES OR",
+      "caption": "An object translates, or changes location, from one point to another.",
+      "narration": "An object translates, or changes location, from one point to another.",
+      "image_prompt": "Futuristic cinematic perspective on Basic Object Motion, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "An object translates, or changes location, from one point to another."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "WATCH HOW NASA BREAKING",
-      "caption": "Watch how NASA Breaking connects the key evidence behind this.",
-      "narration": "Watch how NASA Breaking connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on Record Heat in California’s Coastal Waters, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "Watch how NASA Breaking connects the key evidence behind this."
+      "on_screen": "AND AN OBJECT ROTATES",
+      "caption": "And an object rotates, or changes its attitude.",
+      "narration": "And an object rotates, or changes its attitude.",
+      "image_prompt": "Detailed macro analytical lens on Basic Object Motion, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "And an object rotates, or changes its attitude."
     },
     {
       "shot_id": 6,
       "beat": "takeaway",
-      "on_screen": "FOLLOW CH3 DESK",
-      "caption": "Follow CH3 Research Desk for source-led explainers.",
-      "narration": "Follow CH3 Research Desk for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Record Heat in California’s Coastal Waters, cinematic 9:16",
+      "on_screen": "FOLLOW DEEP TRACE",
+      "caption": "Follow Deep Trace for source-led explainers.",
+      "narration": "Follow Deep Trace for source-led explainers.",
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Basic Object Motion, cinematic 9:16",
       "editorial_query": "NASA Breaking"
     }
   ],
@@ -127,17 +127,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "Record Heat in California’s Coastal Waters",
-        "url": "https://science.nasa.gov/earth/earth-observatory/record-heat-in-californias-coastal-waters/",
-        "captured_at_utc": "2026-12-14T15:39:50+00:00",
-        "snapshot_text": "Record Heat in California’s Coastal Waters — El Niño’s arrival in the wake of a prolonged marine heat wave helped drive sea surface temperatures to record highs. (Reported via NASA Breaking: https://science.nasa.gov/earth/earth-observatory/record-heat-in-californias-coastal-waters/)",
-        "content_sha256": "917fd81b56ee1d826a82e89b2960a23daafe582ae840997354cbcadf369a3544"
+        "title": "Basic Object Motion",
+        "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/basic-object-motion/",
+        "captured_at_utc": "2026-12-14T16:20:16+00:00",
+        "snapshot_text": "Basic Object Motion — BEGINNER’S GUIDE TO AERONAUTICS Basic Object Motion Objects We live in a world that is defined by three spatial dimensions and one time dimension. Objects move within this domain in two ways. An object translates, or changes location, from one point to another. And an object rotates, or changes its attitude. In general, the motion of any  (Reported via NASA Breaking: https://www.nasa.gov/aeronautics/aeronautics-stem/bga/basic-object-motion/)",
+        "content_sha256": "0a3f1cb4430e060ecbd1790c610e5d22653f740488391d139dc463613112d6f6"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "El Niño’s arrival in the wake of a prolonged marine heat wave helped drive sea surface temperatures to record highs.",
+        "text": "BEGINNER’S GUIDE TO AERONAUTICS Basic Object Motion Objects We live in a world that is defined by three spatial dimensions and one time dimension. Objects move within this domain in two ways. An object translates, or changes location, from one point to another. And an object rotates, or changes its attitude. In general, the motion of any ",
         "source_ids": [
           "SRC-LIVE-001"
         ]
