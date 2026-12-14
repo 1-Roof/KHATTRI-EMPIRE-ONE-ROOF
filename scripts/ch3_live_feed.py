@@ -48,6 +48,7 @@ DAILY_DRAFT_REL = Path("ch3/production/daily/CH3-DAILY-LATEST.json")
 # themes actually air instead of NASA winning every day.
 LIVE_FEEDS: tuple[tuple[str, str], ...] = (
     ("NASA Breaking", "https://www.nasa.gov/rss/dyn/breaking_news.rss"),
+    ("Space.com", "https://www.space.com/feeds/all"),
     ("Anime News Network", "https://www.animenewsnetwork.com/newsfeed/rss.xml?ann-edition=us"),
     ("BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml"),
     ("Hacker News", "https://hnrss.org/frontpage?points=150"),

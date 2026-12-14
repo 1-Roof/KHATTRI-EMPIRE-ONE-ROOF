@@ -308,11 +308,27 @@ jobs:
           else
             echo "render outcome=${{ steps.render_dedup.outcome }}; skipping rendered-video & strip persist"
           fi
+          FILES="state/ch3-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json state/voice-theme-heal-log.json state/ch3-tts-last-error.json ch3/production/first-asset-manifest.json ch3/production/daily/CH3-DAILY-LATEST.json"
+          # One precise exception to the always-persist rule: YouTube's daily
+          # upload cap (uploadLimitExceeded, HTTP 400 -- observed 2026-12-14,
+          # ten uploads deep) is external and resets within hours, so burning
+          # a fresh topic per failed window would destroy content for a
+          # non-content reason (three topics burned before the diagnosis
+          # landed). Hold ONLY the rotation pointer: the next window re-picks
+          # the same topic (it never entered used_urls), and dedup never
+          # recorded it (--record runs only after a completed upload), so the
+          # retry stays eligible and uploads once the cap resets. Every other
+          # failure keeps the fail-closed burn -- a topic whose render or
+          # gates fail must not loop forever.
+          if [ -f runtime/ch3-autopilot/publish-result.json ] && grep -q "uploadLimitExceeded" runtime/ch3-autopilot/publish-result.json; then
+            echo "::notice::YouTube upload cap active: holding state/ch3-topic-rotation.json for the next window (topic NOT burned)"
+            FILES="${FILES#state/ch3-topic-rotation.json }"
+          fi
           # conflict-safe replacement for git pull --rebase (JSON union merge via git_persist_state.py)
           python3 scripts/git_persist_state.py \
             --branch "${{ github.ref_name }}" \
             --message "CH3 autopilot: persist topic rotation & dedup state [skip ci]" \
-            --files state/ch3-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json state/voice-theme-heal-log.json state/ch3-tts-last-error.json ch3/production/first-asset-manifest.json ch3/production/daily/CH3-DAILY-LATEST.json $EXTRA
+            --files $FILES $EXTRA
 
       # Premium audit entries MUST reach main even on dry-run dispatches; without
       # this the gate scores recorded by the preflight step die on the runner.
