@@ -41,6 +41,10 @@ ch3/production/voiceover/*
 # ~28 KB each (6 s, 1080x1920, h264) and are regenerable, but they are listed
 # explicitly rather than by wildcard so nothing else slips in.
 !instagram/production/rendered/IG-DAILY-LATEST.mp4
+# CH3's committed first-asset manifest declares this exact file (the
+# readiness gate resolves video_path on disk), so it ships with the
+# manifest the same way IG's does. ~16-28 MB, regenerated every run.
+!ch3/production/rendered/CH3-DAILY-LATEST.mp4
 
 # Local encrypted owner vault and transient secret intake; never commit or artifact.
 .secure/
