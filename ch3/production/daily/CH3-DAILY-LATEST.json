@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "fad291ffeceb",
-  "edition_index": 24,
-  "title": "GitHub Sponsors is still not paying thousands of dollars to open source devs #Shorts",
-  "source_domain": "TADHGLEWIS.DEV",
+  "topic_id": "1466400d8e28",
+  "edition_index": 25,
+  "title": "DeepSeek-v4.1-Flash-1214 #Shorts",
+  "source_domain": "API-DOCS.DEEPSEEK.COM",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-14T12:58:08+00:00",
+  "generated_at": "2026-12-14T13:43:42+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What would you verify first in GitHub Sponsors is still not paying thousands of?",
-  "logline": "AI-assisted CH3 Research Desk briefing summarizing primary-source reporting from Hacker News on: GitHub Sponsors is still not paying thousands of dollars to open source devs. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What would you verify first in GitHub Sponsors is still not paying thousands of?\n\nArticle URL: https://tadhglewis.dev/github-sponsors-not-paid/ Comments URL: https://news.ycombinator.com/item?id=50888574 Points: 215 # Comments: 16\n\nSource: https://tadhglewis.dev/github-sponsors-not-paid/\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What can you infer from Hacker News's report on DeepSeek-v4.1-Flash-1214?",
+  "logline": "AI-assisted CH3 Research Desk briefing summarizing primary-source reporting from Hacker News on: DeepSeek-v4.1-Flash-1214. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What can you infer from Hacker News's report on DeepSeek-v4.1-Flash-1214?\n\nArticle URL: https://api-docs.deepseek.com/zh-cn/updates/ Comments URL: https://news.ycombinator.com/item?id=50889013 Points: 262 # Comments: 105\n\nSource: https://api-docs.deepseek.com/zh-cn/updates/\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "GitHub Sponsors is still not paying thousands of dollars to open source devs #Shorts",
-    "hook": "What would you verify first in GitHub Sponsors is still not paying thousands of?",
-    "caption": "What would you verify first in GitHub Sponsors is still not paying thousands of?\n\nArticle URL: https://tadhglewis.dev/github-sponsors-not-paid/ Comments URL: https://news.ycombinator.com/item?id=50888574 Points: 215 # Comments: 16\n\nSource: https://tadhglewis.dev/github-sponsors-not-paid/\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "seo_title": "DeepSeek-v4.1-Flash-1214 #Shorts",
+    "hook": "What can you infer from Hacker News's report on DeepSeek-v4.1-Flash-1214?",
+    "caption": "What can you infer from Hacker News's report on DeepSeek-v4.1-Flash-1214?\n\nArticle URL: https://api-docs.deepseek.com/zh-cn/updates/ Comments URL: https://news.ycombinator.com/item?id=50889013 Points: 262 # Comments: 105\n\nSource: https://api-docs.deepseek.com/zh-cn/updates/\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
     "primary_keyword": "CH3 Research Desk",
     "search_terms": [
       "CH3 Research Desk",
       "https",
+      "com",
       "URL",
       "Comments",
-      "GitHub",
-      "Sponsors",
-      "still",
-      "paying",
-      "thousands",
-      "source",
-      "tadhglewis",
-      "dev"
+      "api-docs",
+      "deepseek",
+      "zh-cn",
+      "updates",
+      "infer",
+      "Hacker",
+      "News's"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "f7633a8d1217e0c21bd1f711dc15dfe86208b4a04746a9073f7ce1b3f2910bf3",
+    "source_sha256": "2bf177fa3140b3267de42d1238127ebeb01ab915486c339dccaf167ed7ea09e8",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,20 +65,20 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "GITHUB SPONSORS IS STILL NOT PAYING THOUSANDS OF",
-      "caption": "What would you verify first in GitHub Sponsors is still not paying thousands of?",
-      "narration": "What would you verify first in GitHub Sponsors is still not paying thousands of?",
-      "image_prompt": "Dramatic documentary opening shot visualizing GitHub Sponsors is still not paying thousands of dollars to open source devs, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "GitHub Sponsors is still not paying thousands of dollars to open source devs"
+      "on_screen": "DEEPSEEK-V4.1-FLASH-1214",
+      "caption": "What can you infer from Hacker News's report on DeepSeek-v4.1-Flash-1214?",
+      "narration": "What can you infer from Hacker News's report on DeepSeek-v4.1-Flash-1214?",
+      "image_prompt": "Dramatic documentary opening shot visualizing DeepSeek-v4.1-Flash-1214, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "DeepSeek-v4.1-Flash-1214"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "ARTICLE URL HTTPS://TADHGLEWIS.DEV/GITHUB-SPONSORS-NOT-PAID/ COMMENTS",
-      "caption": "Article URL: https://tadhglewis.dev/github-sponsors-not-paid/ Comments URL: https://news.ycombinator.com/item?id=50888574 Points: 215 #",
-      "narration": "Article URL: https://tadhglewis.dev/github-sponsors-not-paid/ Comments URL: https://news.ycombinator.com/item?id=50888574 Points: 215 #",
-      "image_prompt": "Close-up visual scene depicting Article URL: https://tadhglewis.dev/github-sponsors-not-paid/ Comments URL: https://news.ycombinator.com/item?id=50888574 Points: 215 #, crisp modern science and technology documentary photography",
-      "editorial_query": "Article URL: https://tadhglewis.dev/github-sponsors-not-paid/ Comments URL: https://news.ycombinator.com/item?id=50888574 Points: 215 #"
+      "on_screen": "FRESH REPORTING FROM HACKER",
+      "caption": "Fresh reporting from Hacker News is developing.",
+      "narration": "Fresh reporting from Hacker News is developing.",
+      "image_prompt": "Close-up visual scene depicting Fresh reporting from Hacker News is developing., crisp modern science and technology documentary photography",
+      "editorial_query": "Fresh reporting from Hacker News is developing."
     },
     {
       "shot_id": 3,
@@ -87,15 +87,15 @@
       "caption": "Researchers at Hacker News just published the full findings.",
       "narration": "Researchers at Hacker News just published the full findings.",
       "image_prompt": "Wide atmospheric documentary frame showing Researchers at Hacker News just published the full findings., high contrast natural lighting, 8k",
-      "editorial_query": "GitHub Sponsors is still not paying thousands of dollars to open source devs"
+      "editorial_query": "DeepSeek-v4.1-Flash-1214"
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at github sponsors is still not paying thousands of dollars to open source devs.",
-      "narration": "That discovery shifts how experts look at github sponsors is still not paying thousands of dollars to open source devs.",
-      "image_prompt": "Futuristic cinematic perspective on GitHub Sponsors is still not paying thousands of dollars to open source devs, dramatic depth of field, rich atmospheric color",
+      "caption": "That discovery shifts how experts look at deepseek-v4.1-flash-1214.",
+      "narration": "That discovery shifts how experts look at deepseek-v4.1-flash-1214.",
+      "image_prompt": "Futuristic cinematic perspective on DeepSeek-v4.1-Flash-1214, dramatic depth of field, rich atmospheric color",
       "editorial_query": "Hacker News"
     },
     {
@@ -104,8 +104,8 @@
       "on_screen": "WATCH HOW HACKER NEWS",
       "caption": "Watch how Hacker News connects the key evidence behind this.",
       "narration": "Watch how Hacker News connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on GitHub Sponsors is still not paying thousands of dollars to open source devs, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "GitHub Sponsors is still not paying thousands of dollars to open source devs"
+      "image_prompt": "Detailed macro analytical lens on DeepSeek-v4.1-Flash-1214, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "DeepSeek-v4.1-Flash-1214"
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW CH3 DESK",
       "caption": "Follow CH3 Research Desk for source-led explainers.",
       "narration": "Follow CH3 Research Desk for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing GitHub Sponsors is still not paying thousands of dollars to open source devs, cinematic 9:16",
-      "editorial_query": "GitHub Sponsors is still not paying thousands of dollars to open source devs"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing DeepSeek-v4.1-Flash-1214, cinematic 9:16",
+      "editorial_query": "DeepSeek-v4.1-Flash-1214"
     }
   ],
   "voice_roles": [
@@ -127,17 +127,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "GitHub Sponsors is still not paying thousands of dollars to open source devs",
-        "url": "https://tadhglewis.dev/github-sponsors-not-paid/",
-        "captured_at_utc": "2026-12-14T12:58:08+00:00",
-        "snapshot_text": "GitHub Sponsors is still not paying thousands of dollars to open source devs — Article URL: https://tadhglewis.dev/github-sponsors-not-paid/ Comments URL: https://news.ycombinator.com/item?id=50888574 Points: 215 # Comments: 16 (Reported via Hacker News: https://tadhglewis.dev/github-sponsors-not-paid/)",
-        "content_sha256": "fad291ffeceb5408f57c65174055aea9d382bfc778d1d1b39fedb47c580d76db"
+        "title": "DeepSeek-v4.1-Flash-1214",
+        "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+        "captured_at_utc": "2026-12-14T13:43:42+00:00",
+        "snapshot_text": "DeepSeek-v4.1-Flash-1214 — Article URL: https://api-docs.deepseek.com/zh-cn/updates/ Comments URL: https://news.ycombinator.com/item?id=50889013 Points: 262 # Comments: 105 (Reported via Hacker News: https://api-docs.deepseek.com/zh-cn/updates/)",
+        "content_sha256": "1466400d8e2850a3a60d3189318cf1a226c19e0545fd85ef2f543347eaf69155"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "Article URL: https://tadhglewis.dev/github-sponsors-not-paid/ Comments URL: https://news.ycombinator.com/item?id=50888574 Points: 215 # Comments: 16",
+        "text": "Article URL: https://api-docs.deepseek.com/zh-cn/updates/ Comments URL: https://news.ycombinator.com/item?id=50889013 Points: 262 # Comments: 105",
         "source_ids": [
           "SRC-LIVE-001"
         ]
