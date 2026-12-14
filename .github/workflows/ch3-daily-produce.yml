@@ -221,7 +221,25 @@ jobs:
           cat runtime/ch3-autopilot/publish-result.json
           UPLOADED_VIDEO_PATH="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8")).get("uploaded_video_path") or sys.argv[2])' runtime/ch3-autopilot/publish-result.json "$VIDEO_PATH")"
           python3 scripts/telegram_render_dedup.py --record --channel ch3 --video "$UPLOADED_VIDEO_PATH" --draft "$DRAFT_PATH" --quality-verdict "PASS"
-          python3 scripts/empire_event_notifier.py --lane "CH3 (DeepTrace)" --event "24x7 Short Auto-Published" --summary "Bhai DeepTrace ka naya sourced Short auto-upload ho gaya!" --status OK
+          python3 scripts/empire_event_notifier.py --lane "CH3 (DeepTrace)" --event "24x7 Short Auto-Published" --summary "Bhai DeepTrace ka naya sourced Short auto-upload ho gaya!" --status OK | tee /tmp/notify.json
+          # Delivery receipt: the notifier always exits 0, so telegram.sent is
+          # the only honest signal (same idiom as the trading GO ping block).
+          python3 - <<'NOTIFYCHK'
+          import json
+          try:
+              res = json.load(open('/tmp/notify.json'))
+              tg = res.get('telegram') or {}
+              sent = bool(tg.get('sent'))
+              dedup = bool(res.get('deduplicated'))
+              ok = sent or dedup
+              reason = str(tg.get('reason') or ('sent' if sent else 'unknown'))
+              if dedup and not sent:
+                  reason = 'duplicate_suppressed'
+          except Exception as exc:
+              ok, reason = False, 'parse:%s' % type(exc).__name__
+          reason = reason.replace('\n', ' ')[:200]
+          print('::%s title=Telegram delivery::telegram sent=%s reason=%s' % ('notice' if ok else 'error', str(ok).lower(), reason))
+          NOTIFYCHK
 
       - name: Notify owner immediately on CH3 pipeline error
         if: failure()
@@ -232,7 +250,23 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           GMAIL_RECIPIENT: ${{ secrets.GMAIL_RECIPIENT }}
         run: |
-          python3 scripts/empire_event_notifier.py --lane "CH3 (DeepTrace)" --event "Pipeline Error" --summary "Run ${{ github.run_id }} fail hua — Watchdog auto-heal check kar raha hai." --status ERROR
+          python3 scripts/empire_event_notifier.py --lane "CH3 (DeepTrace)" --event "Pipeline Error" --summary "Run ${{ github.run_id }} fail hua — Watchdog auto-heal check kar raha hai." --status ERROR | tee /tmp/notify.json
+          python3 - <<'NOTIFYCHK'
+          import json
+          try:
+              res = json.load(open('/tmp/notify.json'))
+              tg = res.get('telegram') or {}
+              sent = bool(tg.get('sent'))
+              dedup = bool(res.get('deduplicated'))
+              ok = sent or dedup
+              reason = str(tg.get('reason') or ('sent' if sent else 'unknown'))
+              if dedup and not sent:
+                  reason = 'duplicate_suppressed'
+          except Exception as exc:
+              ok, reason = False, 'parse:%s' % type(exc).__name__
+          reason = reason.replace('\n', ' ')[:200]
+          print('::%s title=Telegram delivery::telegram sent=%s reason=%s' % ('notice' if ok else 'error', str(ok).lower(), reason))
+          NOTIFYCHK
 
       # Independent visual QC evidence (same loop as CH1, PR #645): a
       # six-frame strip of the daily render is committed to state/ so the

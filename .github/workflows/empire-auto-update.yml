@@ -235,7 +235,23 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           GMAIL_RECIPIENT: ${{ secrets.GMAIL_RECIPIENT }}
         run: |
-          python3 scripts/empire_event_notifier.py --lane "EMPIRE AUTO-UPDATE" --event "Auto-Update Error" --summary "Run ${{ github.run_id }} fail hua — Watchdog check kar raha hai." --status ERROR
+          python3 scripts/empire_event_notifier.py --lane "EMPIRE AUTO-UPDATE" --event "Auto-Update Error" --summary "Run ${{ github.run_id }} fail hua — Watchdog check kar raha hai." --status ERROR | tee /tmp/notify.json
+          python3 - <<'NOTIFYCHK'
+          import json
+          try:
+              res = json.load(open('/tmp/notify.json'))
+              tg = res.get('telegram') or {}
+              sent = bool(tg.get('sent'))
+              dedup = bool(res.get('deduplicated'))
+              ok = sent or dedup
+              reason = str(tg.get('reason') or ('sent' if sent else 'unknown'))
+              if dedup and not sent:
+                  reason = 'duplicate_suppressed'
+          except Exception as exc:
+              ok, reason = False, 'parse:%s' % type(exc).__name__
+          reason = reason.replace('\n', ' ')[:200]
+          print('::%s title=Telegram delivery::telegram sent=%s reason=%s' % ('notice' if ok else 'error', str(ok).lower(), reason))
+          NOTIFYCHK
 
       - name: Upload auto-update snapshot artifact
         if: always()
