@@ -86,6 +86,7 @@ jobs:
             [ "$attempt" -eq 2 ] && exit 1
             sleep 4
           done
+          echo "::notice::DRAFT-DIAG title=$(python3 -c "import json;d=json.load(open('$DRAFT_PATH'));print(str(d.get('title') or d.get('topic_title'))[:90])" 2>/dev/null || echo unreadable) narration=$(python3 -c "import json;d=json.load(open('$DRAFT_PATH'));print(str(d.get('narration_text') or '')[:140].replace(chr(10),' '))" 2>/dev/null || echo unreadable)"
 
       - name: Run CH3 readiness and fail-closed QC/fact-check gate chain
         id: gates
@@ -205,7 +206,10 @@ jobs:
           echo "::notice::STRIP-DIAG input=$v exists=$([ -f "$v" ] && echo yes || echo no) size=$(stat -c%s "$v" 2>/dev/null || echo none) md5=$(md5sum "$v" 2>/dev/null | cut -d' ' -f1 || echo na)"
           echo "::notice::STRIP-DIAG render-json=$(python3 -c "import json;r=json.load(open('runtime/ch3-autopilot/render.json'));rr=r.get('render') or {};print(rr.get('video_path'),'bytes=',rr.get('bytes'),'dur=',rr.get('duration_seconds'))" 2>/dev/null || echo unreadable)"
           echo "::notice::STRIP-DIAG workspace-mp4s=$(find . -name '*.mp4' -size +500k 2>/dev/null | head -8 | tr '\n' ' ')"
+          echo "::notice::STRIP-DIAG bridge=$(head -c 300 runtime/ch3-autopilot/gpu-bridge.json 2>/dev/null || echo none) keyframes=$(find ch3/production/keyframes -type f 2>/dev/null | head -6 | tr '\n' ' ')"
           if [ -f "$v" ] && [ "$(stat -c%s "$v" 2>/dev/null || echo 0)" -gt 500000 ]; then
+            ffmpeg -nostdin -y -loglevel error -i "$v" -frames:v 1 -q:v 6 state/ch3-frame-evidence/source-first-frame.jpg || true
+            echo "::notice::STRIP-DIAG first-frame=$(md5sum state/ch3-frame-evidence/source-first-frame.jpg 2>/dev/null | cut -d' ' -f1 || echo failed)"
             dur=$(ffmpeg -nostdin -i "$v" 2>&1 | sed -n 's/.*Duration: \([0-9:.]*\).*/\1/p' | head -1)
             fps=$(python3 -c "p='${dur}'.split(':'); s=float(p[0])*3600+float(p[1])*60+float(p[2]); print(round(6/max(s,1.0),4))" 2>/dev/null || echo 0.1)
             if ffmpeg -nostdin -y -loglevel error -i "$v" -vf "fps=${fps},scale=320:-2,tile=6x1" -frames:v 1 -q:v 6 "state/ch3-frame-evidence/latest.jpg"; then
@@ -242,7 +246,7 @@ jobs:
           python3 scripts/git_persist_state.py \
             --branch "${{ github.ref_name }}" \
             --message "CH3 autopilot: persist topic rotation & dedup state [skip ci]" \
-            --files state/ch3-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json state/voice-theme-heal-log.json state/ch3-frame-evidence/latest.jpg ch3/production/first-asset-manifest.json ch3/production/rendered/CH3-DAILY-LATEST.mp4
+            --files state/ch3-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json state/voice-theme-heal-log.json state/ch3-frame-evidence/latest.jpg state/ch3-frame-evidence/source-first-frame.jpg ch3/production/first-asset-manifest.json ch3/production/daily/CH3-DAILY-LATEST.json ch3/production/rendered/CH3-DAILY-LATEST.mp4
 
       # Premium audit entries MUST reach main even on dry-run dispatches; without
       # this the gate scores recorded by the preflight step die on the runner.
