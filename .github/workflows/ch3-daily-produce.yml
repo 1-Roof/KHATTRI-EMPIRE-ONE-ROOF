@@ -202,6 +202,9 @@ jobs:
             sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           fi
           v="ch3/production/rendered/CH3-DAILY-LATEST.mp4"
+          echo "::notice::STRIP-DIAG input=$v exists=$([ -f "$v" ] && echo yes || echo no) size=$(stat -c%s "$v" 2>/dev/null || echo none) md5=$(md5sum "$v" 2>/dev/null | cut -d' ' -f1 || echo na)"
+          echo "::notice::STRIP-DIAG render-json=$(python3 -c "import json;r=json.load(open('runtime/ch3-autopilot/render.json'));rr=r.get('render') or {};print(rr.get('video_path'),'bytes=',rr.get('bytes'),'dur=',rr.get('duration_seconds'))" 2>/dev/null || echo unreadable)"
+          echo "::notice::STRIP-DIAG workspace-mp4s=$(find . -name '*.mp4' -size +500k 2>/dev/null | head -8 | tr '\n' ' ')"
           if [ -f "$v" ] && [ "$(stat -c%s "$v" 2>/dev/null || echo 0)" -gt 500000 ]; then
             dur=$(ffmpeg -nostdin -i "$v" 2>&1 | sed -n 's/.*Duration: \([0-9:.]*\).*/\1/p' | head -1)
             fps=$(python3 -c "p='${dur}'.split(':'); s=float(p[0])*3600+float(p[1])*60+float(p[2]); print(round(6/max(s,1.0),4))" 2>/dev/null || echo 0.1)
