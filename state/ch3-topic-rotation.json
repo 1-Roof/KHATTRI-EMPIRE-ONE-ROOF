@@ -1,7 +1,7 @@
 {
   "schema": "CH3_TOPIC_ROTATION_V1",
-  "edition_index": 30,
-  "last_url": "https://www.animenewsnetwork.com/news/2026-12-14/japan-video-game-rankings-november-30-december-6/.244737",
+  "edition_index": 31,
+  "last_url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/motion-of-free-falling-object/",
   "used_urls": [
     "https://science.nasa.gov/image-article/apod-2011-october-8-messengers-first-day-2/",
     "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o?at_medium=RSS&at_campaign=rss",
@@ -32,8 +32,9 @@
     "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/",
     "https://science.nasa.gov/earth/earth-observatory/record-heat-in-californias-coastal-waters/",
     "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/basic-object-motion/",
-    "https://www.animenewsnetwork.com/news/2026-12-14/japan-video-game-rankings-november-30-december-6/.244737"
+    "https://www.animenewsnetwork.com/news/2026-12-14/japan-video-game-rankings-november-30-december-6/.244737",
+    "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/motion-of-free-falling-object/"
   ],
-  "updated_at": "2026-12-14T16:57:16+00:00",
-  "last_theme": "anime"
+  "updated_at": "2026-12-14T18:27:00+00:00",
+  "last_theme": "space"
 }
