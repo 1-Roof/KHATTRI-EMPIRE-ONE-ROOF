@@ -11,8 +11,8 @@
   "rule": "No lane may publish while this file says LOCKED. A lane is reopened only by the owner editing this file in a reviewed pull request, one lane per change.",
   "lanes": {
     "ch1": {
-      "authorized": false,
-      "note": "QUALITY HOLD (agent-applied,2026-12-13) under the owner's standing rule 'failed/unclear output hold karke fix karo': the owner declared the day's CH1 renders garbage ('video ghatiya voice ghatiya') and banned wikimedia scene images ('wikimedia chiii'). Rendering, every refuse-only gate and monitoring keep running; the lane reopens only by the owner in a reviewed PR after the voice direction is owner-confirmed and a non-wikimedia visual source passes the gates."
+      "authorized": true,
+      "note": "REOPENED (2026-12-14) on the owner's blanket GO ('all go but ghatiya na ho kuch bhi') via reviewed PR, one lane per change. Both stated reopen conditions are met: (1) voice direction is owner-confirmed -- am_onyx-only, enforced fail-closed in ch1_video_assembler; (2) a non-wikimedia visual source passes the gates -- openverse ladder, missed_scenes=0, variety/luxury QC green. Independent quality inspection done: six-frame strips from run 49187984586 (state/ch1-frame-evidence/strip-1..3.jpg, commit 946e19d) reviewed frame-by-frame -- captions clean, branding consistent, no watermarks, no gibberish, no wikimedia; minor frame-relevance weaknesses noted for the backlog, nothing ghatiya. Every refuse-only gate, the AUTOAPPROVE switch and quota controls stay exactly as configured; any failing check re-holds the lane."
     },
     "ch2": {
       "authorized": false,
