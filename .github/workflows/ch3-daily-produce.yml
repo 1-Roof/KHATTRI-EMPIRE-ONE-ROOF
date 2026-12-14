@@ -217,10 +217,13 @@ jobs:
       # One-Roof reviewer can actually LOOK at what this run produced --
       # composition, text overlays, watermarks -- without downloading the
       # artifact (whose blob host is unreachable from restricted egress).
-      # Best-effort: a missing ffmpeg or absent video must never fail the
-      # run; the persister below skips the file when it does not exist.
+      # Only a SUCCESSFUL render exports a strip: a failed or self-heal run
+      # can leave a partial/mixed mp4 in the workspace (observed 2026-12-14,
+      # run 49284792549), and stripping that file would present broken frames
+      # as reviewable evidence. Best-effort otherwise: a missing ffmpeg or
+      # absent video must never fail the run.
       - name: Export six-frame visual QC strip for independent review
-        if: always()
+        if: ${{ always() && steps.render_dedup.outcome == 'success' }}
         run: |
           set -uo pipefail
           (
@@ -269,11 +272,25 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          # Rendered video + QC strips ship ONLY when this run's render
+          # succeeded: a failed/self-heal run can leave a partial or mixed
+          # mp4 in the workspace, and shipping it would overwrite the
+          # consistent (manifest-matching) video on main with a broken one
+          # (observed 2026-12-14, run 49284792549: QC-failed34.7s mixed render
+          # shipped next to an edition22/38.838s manifest). State JSONs
+          # (rotation, dedup, audit) always persist -- they are fail-closed
+          # safety state, not render output.
+          EXTRA=""
+          if [ "${{ steps.render_dedup.outcome }}" = "success" ]; then
+            EXTRA="state/ch3-frame-evidence/latest.jpg state/ch3-frame-evidence/source-first-frame.jpg ch3/production/rendered/CH3-DAILY-LATEST.mp4"
+          else
+            echo "render outcome=${{ steps.render_dedup.outcome }}; skipping rendered-video & strip persist"
+          fi
           # conflict-safe replacement for git pull --rebase (JSON union merge via git_persist_state.py)
           python3 scripts/git_persist_state.py \
             --branch "${{ github.ref_name }}" \
             --message "CH3 autopilot: persist topic rotation & dedup state [skip ci]" \
-            --files state/ch3-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json state/voice-theme-heal-log.json state/ch3-frame-evidence/latest.jpg state/ch3-frame-evidence/source-first-frame.jpg ch3/production/first-asset-manifest.json ch3/production/daily/CH3-DAILY-LATEST.json ch3/production/rendered/CH3-DAILY-LATEST.mp4
+            --files state/ch3-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json state/voice-theme-heal-log.json ch3/production/first-asset-manifest.json ch3/production/daily/CH3-DAILY-LATEST.json $EXTRA
 
       # Premium audit entries MUST reach main even on dry-run dispatches; without
       # this the gate scores recorded by the preflight step die on the runner.
