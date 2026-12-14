@@ -963,6 +963,8 @@ def evaluate_luxury_grade(
         "audio_dynamics_db": audio_dynamics,
         "duration_seconds": round(duration, 3),
         "samples": len(frames),
+        "scene_variety_per_minute": round(
+            (distinct / minutes) if minutes > 0 else 0.0, 3),
     }
 
     failures: list[str] = []
@@ -980,7 +982,19 @@ def evaluate_luxury_grade(
         failures.append(
             "flat_colour:"
             f"{measurements['mean_colour_spread']}<{LUXURY_MIN_COLOUR_SPREAD}")
-    if cuts_per_minute < min_cuts_per_minute:
+    # A median x3 spike threshold saturates on long continuous-motion
+    # renders: every 0.25 s delta rides the Ken-Burns floor, so the content
+    # median inflates, no spike clears it, and real scene changes read as
+    # zero cuts (edit_too_slow on a video that visibly edits). For long
+    # renders fall back to the calibrated distinct-picture rate (threshold
+    # 26, count_distinct_pictures): the floor stays min_cuts_per_minute and
+    # a truly static long video still fails (distinct ~ 1 -> ~0/min).
+    # Short clips keep the original spike measurement byte-for-byte, which
+    # is what the pinned tests exercise.
+    variety_per_minute = (distinct / minutes) if minutes > 0 else 0.0
+    if cuts_per_minute < min_cuts_per_minute and (
+        minutes < 1.0 or variety_per_minute < min_cuts_per_minute
+    ):
         failures.append(
             f"edit_too_slow:{measurements['cuts_per_minute']}/min<{min_cuts_per_minute}/min")
     if cuts_per_minute > max_cuts_per_minute:
