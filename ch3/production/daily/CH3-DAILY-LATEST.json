@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "a919a19270b5",
-  "edition_index": 22,
-  "title": "Anthropic boss says 'we don't know how' AI models work #Shorts",
+  "topic_id": "19f12ca5f4c7",
+  "edition_index": 23,
+  "title": "Meta resolves outage after Instagram, Facebook and WhatsApp go down #Shorts",
   "source_domain": "BBC.CO.UK",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-14T09:49:10+00:00",
+  "generated_at": "2026-12-14T12:20:44+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What can you infer from BBC Technology's report on Anthropic boss says 'we don't? \"It's a little bit more like growing a",
-  "logline": "AI-assisted CH3 Research Desk briefing summarizing primary-source reporting from BBC Technology on: Anthropic boss says 'we don't know how' AI models work. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What can you infer from BBC Technology's report on Anthropic boss says 'we don't? \"It's a little bit more like growing a\n\n\"It's a little bit more like growing a plant than it is like designing a bridge,\" Amodei told the BBC's US news partner CBS.\n\nSource: https://www.bbc.co.uk/news/articles/cr0qjxl5dkwdo?at_medium=RSS&at_campaign=rss\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What should you look for in Meta resolves outage after Instagram, Facebook and?",
+  "logline": "AI-assisted CH3 Research Desk briefing summarizing primary-source reporting from BBC Technology on: Meta resolves outage after Instagram, Facebook and WhatsApp go down. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What should you look for in Meta resolves outage after Instagram, Facebook and?\n\nA Meta spokesperson says it resolved the issues \"as quickly as possible\" and apologised to users.\n\nSource: https://www.bbc.co.uk/news/articles/ckedq7xpxql7o?at_medium=RSS&at_campaign=rss\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "Anthropic boss says 'we don't know how' AI models work #Shorts",
-    "hook": "What can you infer from BBC Technology's report on Anthropic boss says 'we don't? \"It's a little bit more like growing a",
-    "caption": "What can you infer from BBC Technology's report on Anthropic boss says 'we don't? \"It's a little bit more like growing a\n\n\"It's a little bit more like growing a plant than it is like designing a bridge,\" Amodei told the BBC's US news partner CBS.\n\nSource: https://www.bbc.co.uk/news/articles/cr0qjxl5dkwdo?at_medium=RSS&at_campaign=rss\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "seo_title": "Meta resolves outage after Instagram, Facebook and WhatsApp go down #Shorts",
+    "hook": "What should you look for in Meta resolves outage after Instagram, Facebook and?",
+    "caption": "What should you look for in Meta resolves outage after Instagram, Facebook and?\n\nA Meta spokesperson says it resolved the issues \"as quickly as possible\" and apologised to users.\n\nSource: https://www.bbc.co.uk/news/articles/ckedq7xpxql7o?at_medium=RSS&at_campaign=rss\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
     "primary_keyword": "CH3 Research Desk",
     "search_terms": [
       "CH3 Research Desk",
-      "like",
-      "It's",
-      "little",
-      "bit",
-      "growing",
-      "Anthropic",
-      "boss",
+      "Meta",
+      "resolves",
+      "outage",
+      "Instagram",
+      "Facebook",
+      "look",
+      "spokesperson",
       "says",
-      "don't",
-      "BBC",
-      "news"
+      "resolved",
+      "issues",
+      "quickly"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "8a771f977432feb209d596103a00727befcbfc9226f8f4afa7a6fc8e34dd672a",
+    "source_sha256": "921c22bd642a75341cb1358dbe2ffc3e8254485d50b8c82e77fae5199a58ad41",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,20 +65,20 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "ANTHROPIC BOSS SAYS 'WE DON'T KNOW HOW' AI",
-      "caption": "What can you infer from BBC Technology's report on Anthropic boss says 'we don't? \"It's a little bit more like growing a",
-      "narration": "What can you infer from BBC Technology's report on Anthropic boss says 'we don't? \"It's a little bit more like growing a",
-      "image_prompt": "Dramatic documentary opening shot visualizing Anthropic boss says 'we don't know how' AI models work, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "Anthropic boss says 'we don't know how' AI models work"
+      "on_screen": "META RESOLVES OUTAGE AFTER INSTAGRAM, FACEBOOK AND",
+      "caption": "What should you look for in Meta resolves outage after Instagram, Facebook and?",
+      "narration": "What should you look for in Meta resolves outage after Instagram, Facebook and?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Meta resolves outage after Instagram, Facebook and WhatsApp go down, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Meta resolves outage after Instagram, Facebook and WhatsApp go down"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "IT'S A LITTLE BIT",
-      "caption": "\"It's a little bit more like growing a plant than it is like designing a bridge,\" Amodei told the BBC's US news partner CBS.",
-      "narration": "\"It's a little bit more like growing a plant than it is like designing a bridge,\" Amodei told the BBC's US news partner CBS.",
-      "image_prompt": "Close-up visual scene depicting \"It's a little bit more like growing a plant than it is like designing a bridge,\" Amodei told the BBC's US news partner CBS., crisp modern science and technology documentary photography",
-      "editorial_query": "\"It's a little bit more like growing a plant than it is like designing a bridge,\" Amodei told the BBC's US news partner CBS."
+      "on_screen": "A META SPOKESPERSON SAYS",
+      "caption": "A Meta spokesperson says it resolved the issues \"as quickly as possible\" and apologised to users.",
+      "narration": "A Meta spokesperson says it resolved the issues \"as quickly as possible\" and apologised to users.",
+      "image_prompt": "Close-up visual scene depicting A Meta spokesperson says it resolved the issues \"as quickly as possible\" and apologised to users., crisp modern science and technology documentary photography",
+      "editorial_query": "A Meta spokesperson says it resolved the issues \"as quickly as possible\" and apologised to users."
     },
     {
       "shot_id": 3,
@@ -87,15 +87,15 @@
       "caption": "Researchers at BBC Technology just published the full findings.",
       "narration": "Researchers at BBC Technology just published the full findings.",
       "image_prompt": "Wide atmospheric documentary frame showing Researchers at BBC Technology just published the full findings., high contrast natural lighting, 8k",
-      "editorial_query": "Anthropic boss says 'we don't know how' AI models work"
+      "editorial_query": "Meta resolves outage after Instagram, Facebook and WhatsApp go down"
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at anthropic boss says 'we don't know how' ai models work.",
-      "narration": "That discovery shifts how experts look at anthropic boss says 'we don't know how' ai models work.",
-      "image_prompt": "Futuristic cinematic perspective on Anthropic boss says 'we don't know how' AI models work, dramatic depth of field, rich atmospheric color",
+      "caption": "That discovery shifts how experts look at meta resolves outage after instagram, facebook and whatsapp go down.",
+      "narration": "That discovery shifts how experts look at meta resolves outage after instagram, facebook and whatsapp go down.",
+      "image_prompt": "Futuristic cinematic perspective on Meta resolves outage after Instagram, Facebook and WhatsApp go down, dramatic depth of field, rich atmospheric color",
       "editorial_query": "BBC Technology"
     },
     {
@@ -104,8 +104,8 @@
       "on_screen": "WATCH HOW BBC TECHNOLOGY",
       "caption": "Watch how BBC Technology connects the key evidence behind this.",
       "narration": "Watch how BBC Technology connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on Anthropic boss says 'we don't know how' AI models work, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "Anthropic boss says 'we don't know how' AI models work"
+      "image_prompt": "Detailed macro analytical lens on Meta resolves outage after Instagram, Facebook and WhatsApp go down, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Meta resolves outage after Instagram, Facebook and WhatsApp go down"
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW CH3 DESK",
       "caption": "Follow CH3 Research Desk for source-led explainers.",
       "narration": "Follow CH3 Research Desk for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Anthropic boss says 'we don't know how' AI models work, cinematic 9:16",
-      "editorial_query": "Anthropic boss says 'we don't know how' AI models work"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Meta resolves outage after Instagram, Facebook and WhatsApp go down, cinematic 9:16",
+      "editorial_query": "Meta resolves outage after Instagram, Facebook and WhatsApp go down"
     }
   ],
   "voice_roles": [
@@ -127,17 +127,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "Anthropic boss says 'we don't know how' AI models work",
-        "url": "https://www.bbc.co.uk/news/articles/cr0qjxl5dkwdo?at_medium=RSS&at_campaign=rss",
-        "captured_at_utc": "2026-12-14T09:49:10+00:00",
-        "snapshot_text": "Anthropic boss says 'we don't know how' AI models work — \"It's a little bit more like growing a plant than it is like designing a bridge,\" Amodei told the BBC's US news partner CBS. (Reported via BBC Technology: https://www.bbc.co.uk/news/articles/cr0qjxl5dkwdo?at_medium=RSS&at_campaign=rss)",
-        "content_sha256": "a919a19270b520cbd1acf204abb6d05b0131b7b4da164a341ce0ebeb584e2596"
+        "title": "Meta resolves outage after Instagram, Facebook and WhatsApp go down",
+        "url": "https://www.bbc.co.uk/news/articles/ckedq7xpxql7o?at_medium=RSS&at_campaign=rss",
+        "captured_at_utc": "2026-12-14T12:20:44+00:00",
+        "snapshot_text": "Meta resolves outage after Instagram, Facebook and WhatsApp go down — A Meta spokesperson says it resolved the issues \"as quickly as possible\" and apologised to users. (Reported via BBC Technology: https://www.bbc.co.uk/news/articles/ckedq7xpxql7o?at_medium=RSS&at_campaign=rss)",
+        "content_sha256": "19f12ca5f4c7659c4de90dc86f94d60292faffe53cedc9a92ebca06d1ce0e28a"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "\"It's a little bit more like growing a plant than it is like designing a bridge,\" Amodei told the BBC's US news partner CBS.",
+        "text": "A Meta spokesperson says it resolved the issues \"as quickly as possible\" and apologised to users.",
         "source_ids": [
           "SRC-LIVE-001"
         ]
