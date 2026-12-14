@@ -6,15 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-09T15:41:30.417721+00:00",
-   "subject": "gaslighting-long-0",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-09T15:42:48.711822+00:00",
    "subject": "gaslighting-short-1",
    "failed_criteria": []
@@ -2552,6 +2543,15 @@
    "score": 100,
    "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-14T19:33:49.183833+00:00",
+   "subject": "draft",
+   "failed_criteria": []
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-14T19:58:02.529960+00:00",
    "subject": "draft",
    "failed_criteria": []
   },
