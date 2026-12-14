@@ -136,8 +136,38 @@ def _parse_credentials(raw_credentials: str, raw_tokens: str) -> tuple[str, str,
     return client_id, client_secret, refresh_token
 
 
+def _youtube_error_reason(exc: urllib.error.HTTPError) -> str:
+    """YouTube's public error reason/message from an HTTPError response body.
+
+    The API answers a rejected upload with a JSON body naming the exact
+    field (invalidTitle, tagsTooLong, uploadSessionExpired, ...). Without
+    it a failure degrades to a bare "HTTP Error400: Bad Request" that
+    cannot be acted on -- the same gap the token-refresh path closed for
+    invalid_grant. Only Google's own error text is surfaced; request
+    contents and credentials are never echoed.
+    """
+    try:
+        detail = json.loads(exc.read().decode("utf-8", errors="replace"))
+    except (ValueError, UnicodeError, OSError):
+        return ""
+    err = (detail or {}).get("error") or {}
+    parts: list[str] = []
+    for item in (err.get("errors") or []):
+        if isinstance(item, dict):
+            reason = str(item.get("reason") or "")[:60]
+            message = str(item.get("message") or "")[:140]
+            joined = ", ".join(x for x in (reason, message) if x)
+            if joined and joined not in parts:
+                parts.append(joined)
+    if not parts:
+        message = str(err.get("message") or "")[:160]
+        if message:
+            parts.append(message)
+    return "; ".join(parts)[:240]
+
+
 def _start_resumable_session(access_token: str, *, title: str, description: str,
-                              tags: list[str], privacy_status: str) -> str:
+                             tags: list[str], privacy_status: str) -> str:
     # Defense in depth: publish() already refused while the owner lock is set, but
     # this is the function that actually opens an upload session, so it refuses on
     # its own too. A future caller that reaches this helper directly -- a repair
@@ -158,8 +188,17 @@ def _start_resumable_session(access_token: str, *, title: str, description: str,
         "Content-Type": "application/json; charset=UTF-8",
         "X-Upload-Content-Type": "video/*",
     })
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        location = resp.headers.get("Location")
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            location = resp.headers.get("Location")
+    except urllib.error.HTTPError as exc:
+        # A rejected metadata POST names the offending field in the body;
+        # surface it instead of a bare "HTTP Error400: Bad Request".
+        reason = _youtube_error_reason(exc)
+        raise PublishRefused(
+            f"upload session rejected: HTTP {exc.code}"
+            + (f" ({reason})" if reason else "")
+        ) from None
     if not location:
         raise PublishRefused("YouTube did not return a resumable upload session URL")
     return location
@@ -173,8 +212,15 @@ def _upload_bytes(session_url: str, video_path: Path) -> dict:
         "Content-Length": str(size),
         "Content-Type": "video/*",
     })
-    with urllib.request.urlopen(req, timeout=600) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=600) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        reason = _youtube_error_reason(exc)
+        raise PublishRefused(
+            f"upload bytes rejected: HTTP {exc.code}"
+            + (f" ({reason})" if reason else "")
+        ) from None
 
 
 # ---------------------------------------------------------------------------
