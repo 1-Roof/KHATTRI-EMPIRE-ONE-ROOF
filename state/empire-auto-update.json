@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-14T11:27:56+00:00",
+  "updated_at_utc": "2026-12-14T14:18:23+00:00",
   "ok": true,
   "repository_ok": true,
   "cloud_host": {
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-14T11:27:50.874932+00:00",
+    "generated_at_utc": "2026-12-14T14:18:06.861568+00:00",
     "ok": true,
     "gates_checked": 6,
     "locked_lanes": [
@@ -79,8 +79,8 @@
   },
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
-    "tracked_videos": 43,
-    "total_video_views": 3313
+    "tracked_videos": 44,
+    "total_video_views": 3551
   },
   "live_signal_count": 7,
   "top_live_signals": [
@@ -94,7 +94,7 @@
     },
     {
       "source": "Hacker News",
-      "title": "I\u2019m leaving Canonical and planning to support open source software in Namibia"
+      "title": "DeepSeek-v4.1-Flash-1214"
     },
     {
       "source": "MIT News AI & Tech",
@@ -106,7 +106,7 @@
     },
     {
       "source": "ScienceDaily AI",
-      "title": "AI beats humans at creative writing but has one surprising weakness"
+      "title": "Tiny wires that outperform copper could revolutionize computer chips"
     },
     {
       "source": "NASA Breaking",
