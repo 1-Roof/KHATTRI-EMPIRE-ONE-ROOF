@@ -234,7 +234,10 @@ class TopicDirectionTests(unittest.TestCase):
             picked = feed.pick_unseen_item(items, root=_P(td))
         self.assertEqual(picked["url"], "https://s.example/4")
 
-    def test_non_ai_general_item_is_the_honest_fallback(self):
+    def test_off_niche_general_item_never_ships(self):
+        # Re-pin (2026-12-14): the niche is NASA/space OR anime-motivation
+        # ("ya toh nasa ya toh abse anime motivation theme"). A general
+        # non-AI story is still off-niche, so the pool holds honestly.
         import tempfile
         from pathlib import Path as _P
 
@@ -242,9 +245,52 @@ class TopicDirectionTests(unittest.TestCase):
             {"source_name": "Hacker News", "title": "Rust 2.0 released", "url": "https://h.example/5", "summary": "s"},
         ]
         with tempfile.TemporaryDirectory() as td:
-            picked = feed.pick_unseen_item(items, root=_P(td))
-        self.assertIsNotNone(picked)
-        self.assertEqual(picked["url"], "https://h.example/5")
+            self.assertIsNone(feed.pick_unseen_item(items, root=_P(td)))
+
+    def test_anime_feed_is_part_of_the_live_feed_set(self):
+        names = [name for name, _url in feed.LIVE_FEEDS]
+        self.assertIn("Anime News Network", names)
+        urls = dict(feed.LIVE_FEEDS)
+        self.assertIn("animenewsnetwork.com", urls["Anime News Network"])
+
+    def test_anime_theme_starts_then_alternates_with_space(self):
+        # Fresh state -> anime niche airs first ("abse"), the next pick
+        # flips to space so both niches get airtime instead of NASA
+        # winning every edition.
+        import tempfile
+        from pathlib import Path as _P
+
+        anime_item = {
+            "source_name": "Anime News Network",
+            "title": "Demon Slayer Rebroadcast Earns Top Rating",
+            "url": "https://www.animenewsnetwork.com/news/2026-12-14/demo/.1",
+            "summary": "s",
+        }
+        space_item = {
+            "source_name": "NASA Breaking",
+            "title": "Artemis II Launch Window Confirmed",
+            "url": "https://www.nasa.gov/news/artemis-window",
+            "summary": "s",
+        }
+        with tempfile.TemporaryDirectory() as td:
+            root = _P(td)
+            first = feed.pick_unseen_item([space_item, anime_item], root=root)
+            self.assertEqual(first["url"], anime_item["url"])
+            second = feed.pick_unseen_item([space_item, anime_item], root=root)
+            self.assertEqual(second["url"], space_item["url"])
+
+    def test_anime_motivation_title_qualifies_from_any_feed(self):
+        item = {
+            "source_name": "BBC Technology",
+            "title": "Why 'never give up' beats talent, study finds",
+            "url": "https://www.bbc.co.uk/news/technology-motivation-1",
+            "summary": "s",
+        }
+        self.assertEqual(feed._theme_of(item), "anime")
+        self.assertEqual(
+            feed._theme_of({"source_name": "Nature News", "title": "Forest carbon cycle shifts", "url": "https://x", "summary": "s"}),
+            None,
+        )
 
     def test_every_shot_gets_its_own_editorial_query(self):
         # Identical queries across shots fetched the same photo four times
