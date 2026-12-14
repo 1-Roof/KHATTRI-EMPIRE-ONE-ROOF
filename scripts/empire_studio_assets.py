@@ -877,6 +877,11 @@ _GENERIC_SUBJECT_TERMS = frozenset({
     "site", "blog", "post", "page", "channel", "desk", "research",
     "latest", "online", "read", "shows", "show", "set", "run", "big",
     "first", "part", "says", "said", "ask", "asks",
+    # Cross-domain words that collide across niches: "Beginner's Guide to
+    # Aeronautics" once admitted a gym photograph because its tags said
+    # "beginner workout"; "free"/"guide"/"how" fail the same way.
+    "beginner", "guide", "how", "what", "when", "where", "why",
+    "experts", "expert", "behind", "free", "way", "ways",
 })
 
 
@@ -937,7 +942,13 @@ def _editorial_subject_reject(candidate_text: str, full_query: str) -> bool:
         return False
     text = str(candidate_text or "").casefold()
     if not text.strip():
-        return False  # no metadata: stay eligible (the search already matched)
+        # No metadata = nothing to verify the subject against. The old rule
+        # ("the search already matched") let unverifiable candidates through
+        # on the anime and free-fall editions: an engraving, a surreal art
+        # piece and a watermark-branded gym photo all shipped because their
+        # candidate text was empty. An unverifiable candidate never outranks
+        # the procedural plate on a premium lane -- reject.
+        return True
     words = {_subject_stem(w) for w in _subject_tokens(text)}
     words.discard("")
     return not (words & subject)

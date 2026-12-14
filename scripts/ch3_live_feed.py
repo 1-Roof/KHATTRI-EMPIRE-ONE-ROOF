@@ -306,7 +306,12 @@ def build_ch3_draft_from_item(
             "caption": "Follow Deep Trace for source-led explainers.",
             "narration": "Follow Deep Trace for source-led explainers.",
             "image_prompt": f"Minimalist dark research desk overlooking glowing starfield or skyline representing {title}, cinematic 9:16",
-            "editorial_query": source_name,
+            # Not source_name: a two-word source query ("NASA Breaking")
+            # is too short for the subject gate to judge and once let an
+            # unrelated photograph through. The hook is topical, distinct
+            # from the other shots' queries, and the engine's content-hash
+            # dedupe already guarantees picture distinctness.
+            "editorial_query": hook,
         },
     ]
 

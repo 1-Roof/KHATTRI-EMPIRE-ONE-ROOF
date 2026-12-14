@@ -999,7 +999,8 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
                 if search_calls["n"] == 1:
                     return _Resp(b'{"query": {"pages": {}}}')
                 return _Resp(_json.dumps({"query": {"pages": {
-                    "1": {"imageinfo": [{"mime": "image/jpeg",
+                    "1": {"title": "File:Lone silhouette streetlight.jpg",
+                          "imageinfo": [{"mime": "image/jpeg",
                                          "thumburl": "https://a.example/1.jpg"}]},
                 }}}).encode())
             return _Resp(b"x" * 20_000)
@@ -1445,7 +1446,8 @@ class OpenverseFetchLadderTests(unittest.TestCase):
                         {"results": [], "result_count": 0}
                     ).encode("utf-8"))
                 return _Resp(_json.dumps(
-                    {"results": [{"url": "https://example.invalid/p.jpg"}],
+                    {"results": [{"url": "https://example.invalid/p.jpg",
+                                  "title": "A lone silhouette under a streetlight"}],
                      "result_count": 1}
                 ).encode("utf-8"))
             return _Resp(b"y" * 20_000)
@@ -1527,7 +1529,8 @@ class OpenverseFetchLadderTests(unittest.TestCase):
                     "results": [
                         {"url": "https://example.invalid/flag.jpg",
                          "title": "National flag protest march"},
-                        {"url": "https://example.invalid/clean.jpg"},
+                        {"url": "https://example.invalid/clean.jpg",
+                         "title": "A crowd of people gathering together"},
                     ],
                     "result_count": 2,
                 }).encode("utf-8"))
@@ -1561,8 +1564,11 @@ class OpenverseFetchLadderTests(unittest.TestCase):
         # Short queries (backdrops, two-word rungs): no gate, old rules only.
         self.assertFalse(studio._editorial_subject_reject(
             "anything at all", "lone silhouette"))
-        # Missing metadata stays eligible (the search already matched).
-        self.assertFalse(studio._editorial_subject_reject("", headline))
+        # Missing metadata now REJECTS: on the anime and free-fall editions
+        # unverifiable candidates (empty title+desc+tags) shipped an
+        # engraving, a surreal art piece and a watermark-branded gym photo.
+        # An unverifiable candidate never outranks the procedural plate.
+        self.assertTrue(studio._editorial_subject_reject("", headline))
 
     def test_subject_gate_catches_generic_word_and_possessive_leaks(self):
         """Three-word queries gate too; generics and stems do the matching.
@@ -1601,6 +1607,14 @@ class OpenverseFetchLadderTests(unittest.TestCase):
         self.assertTrue(studio._editorial_subject_reject(
             "Box office chart of all time",
             "Demon Slayer's Mugen Train breaks box office record"))
+        # Cross-domain lead words never carry the subject: "beginner
+        # workout" tags must not satisfy "Beginner's Guide to Aeronautics"
+        # (the watermark-branded gym photo on edition31).
+        self.assertTrue(studio._editorial_subject_reject(
+            "Beginner workout with dumbbells",
+            "Beginner's Guide to Aeronautics"))
+        self.assertFalse(studio._editorial_subject_reject(
+            "Vintage aeronautics aircraft hangar", "Beginner's Guide to Aeronautics"))
 
     def test_long_editorial_query_rejects_subjectless_candidates(self):
         """The fashion candidate never downloads; the subject one does."""
