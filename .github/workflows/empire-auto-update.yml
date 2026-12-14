@@ -70,6 +70,77 @@ jobs:
           fi
           python3 scripts/empire_auto_updater.py --notify $FORCE_FLAG --write-state state/empire-auto-update.json
 
+      # Trading paper monitor: daily ^GSPC bars -> offline backtest engine
+      # (compare: buy&hold vs sma/momentum/mean-reversion) -> one state file.
+      # Paper only: places no orders, authorizes no trading, reads no secret.
+      # Every outcome (ok / fetch_failed / engine_failed) writes the state
+      # file so the persist step below always has something truthful to ship.
+      - name: Refresh trading paper monitor (offline engine, no orders)
+        if: ${{ github.ref_name == 'main' }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime, json, os, pathlib, subprocess, sys, urllib.request
+          OUT = pathlib.Path("state/trading-paper-monitor.json")
+          YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=1y&interval=1d"
+
+          def write(status, **extra):
+              doc = {
+                  "schema": "TRADING_PAPER_MONITOR_V1",
+                  "generated_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                  "paper_only": True,
+                  "places_no_orders": True,
+                  "real_money_authorized": False,
+                  "status": status,
+              }
+              doc.update(extra)
+              OUT.parent.mkdir(parents=True, exist_ok=True)
+              OUT.write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n")
+              print("trading-paper-monitor status=%s" % status)
+
+          try:
+              local = os.environ.get("TRADING_BARS_FILE")
+              if local:
+                  bars, source = json.loads(pathlib.Path(local).read_text()), "local-file"
+              else:
+                  req = urllib.request.Request(YAHOO, headers={"User-Agent": "Mozilla/5.0 (KhattriEmpire paper monitor)"})
+                  with urllib.request.urlopen(req, timeout=30) as resp:
+                      payload = json.load(resp)
+                  chart = payload.get("chart") or {}
+                  if chart.get("error"):
+                      raise RuntimeError("yahoo error: %s" % chart["error"])
+                  result = chart["result"][0]
+                  bars = [
+                      {"date": datetime.datetime.fromtimestamp(ts, datetime.timezone.utc).strftime("%Y-%m-%d"),
+                       "close": round(float(close), 6)}
+                      for ts, close in zip(result["timestamp"], result["indicators"]["quote"][0]["close"])
+                      if close is not None
+                  ]
+                  if len(bars) < 60:
+                      raise RuntimeError("too few bars: %d" % len(bars))
+                  source = "yahoo-chart-api"
+              bars_file = pathlib.Path("/tmp/monitor-bars.json")
+              bars_file.write_text(json.dumps(bars))
+              as_of = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+              env = {k: v for k, v in os.environ.items() if k not in ("GH_TOKEN", "GITHUB_TOKEN")}
+              proc = subprocess.run(
+                  [sys.executable, "scripts/offline_backtest_engine.py",
+                   "--strategy", "compare", "--as-of", as_of,
+                   "--cost-bps", "5", "--max-stale-days", "5", str(bars_file)],
+                  capture_output=True, text=True, env=env, timeout=180)
+              if proc.returncode != 0:
+                  write("engine_failed", source=source, stderr=(proc.stderr or proc.stdout)[-1200:])
+                  print("::warning::trading paper monitor engine failed")
+              else:
+                  engine = json.loads(proc.stdout)
+                  write("ok", symbol="^GSPC", source=source, bars=len(bars),
+                        first_date=bars[0]["date"], last_date=bars[-1]["date"],
+                        last_close=bars[-1]["close"], engine=engine)
+          except Exception as exc:
+              write("fetch_failed", error=("%s: %s" % (type(exc).__name__, exc))[:500])
+              print("::warning::trading paper monitor fetch/step failed")
+          PY
+
       - name: Persist secret-free auto-update & Telegram dedup snapshot
         if: ${{ always() && github.ref_name == 'main' }}
         env:
@@ -80,7 +151,7 @@ jobs:
           python3 scripts/git_persist_state.py \
             --branch "${{ github.ref_name }}" \
             --message "Empire auto-update: persist 24x7 sync, analytics, and live signals [skip ci]" \
-            --files state/empire-auto-update.json state/empire-analytics-summary.json state/telegram-event-dedup.json
+            --files state/empire-auto-update.json state/empire-analytics-summary.json state/telegram-event-dedup.json state/trading-paper-monitor.json
 
       - name: Notify owner immediately on auto-update error
         if: failure()
@@ -98,6 +169,8 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: empire-auto-update-${{ github.run_id }}
-          path: state/empire-auto-update.json
+          path: |
+            state/empire-auto-update.json
+            state/trading-paper-monitor.json
           retention-days: 7
           if-no-files-found: ignore
