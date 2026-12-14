@@ -2,15 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-09T20:29:00.905115+00:00",
-   "subject": "darvo-short-2",
-   "failed_criteria": []
-  },
-  {
    "channel": "CH3",
    "ok": false,
    "score": 55,
@@ -2605,7 +2596,16 @@
     "images_per_shot": 1.0,
     "reuse_suspected": false
    }
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-14T21:50:00.426876+00:00",
+   "subject": "draft",
+   "failed_criteria": []
   }
  ],
- "updated_at_utc": "2026-12-14T20:28:21.905950+00:00"
+ "updated_at_utc": "2026-12-14T21:50:00.427292+00:00"
 }
