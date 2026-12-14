@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "1466400d8e28",
-  "edition_index": 25,
-  "title": "DeepSeek-v4.1-Flash-1214 #Shorts",
-  "source_domain": "API-DOCS.DEEPSEEK.COM",
+  "topic_id": "316c2350a516",
+  "edition_index": 26,
+  "title": "Reasoning system guides LLMs to choose the best problem-solving strategy #Shorts",
+  "source_domain": "NEWS.MIT.EDU",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-14T13:43:42+00:00",
+  "generated_at": "2026-12-14T14:14:40+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What can you infer from Hacker News's report on DeepSeek-v4.1-Flash-1214?",
-  "logline": "AI-assisted CH3 Research Desk briefing summarizing primary-source reporting from Hacker News on: DeepSeek-v4.1-Flash-1214. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What can you infer from Hacker News's report on DeepSeek-v4.1-Flash-1214?\n\nArticle URL: https://api-docs.deepseek.com/zh-cn/updates/ Comments URL: https://news.ycombinator.com/item?id=50889013 Points: 262 # Comments: 105\n\nSource: https://api-docs.deepseek.com/zh-cn/updates/\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What should you look for in Reasoning system guides LLMs to choose the best?",
+  "logline": "AI-assisted CH3 Research Desk briefing summarizing primary-source reporting from MIT News AI & Tech on: Reasoning system guides LLMs to choose the best problem-solving strategy. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What should you look for in Reasoning system guides LLMs to choose the best?\n\nA new technique called AlgoPilot would help LLMs tackle multifaceted tasks like robot task planning or supply chain optimization.\n\nSource: https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "DeepSeek-v4.1-Flash-1214 #Shorts",
-    "hook": "What can you infer from Hacker News's report on DeepSeek-v4.1-Flash-1214?",
-    "caption": "What can you infer from Hacker News's report on DeepSeek-v4.1-Flash-1214?\n\nArticle URL: https://api-docs.deepseek.com/zh-cn/updates/ Comments URL: https://news.ycombinator.com/item?id=50889013 Points: 262 # Comments: 105\n\nSource: https://api-docs.deepseek.com/zh-cn/updates/\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "seo_title": "Reasoning system guides LLMs to choose the best problem-solving strategy #Shorts",
+    "hook": "What should you look for in Reasoning system guides LLMs to choose the best?",
+    "caption": "What should you look for in Reasoning system guides LLMs to choose the best?\n\nA new technique called AlgoPilot would help LLMs tackle multifaceted tasks like robot task planning or supply chain optimization.\n\nSource: https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
     "primary_keyword": "CH3 Research Desk",
     "search_terms": [
       "CH3 Research Desk",
-      "https",
-      "com",
-      "URL",
-      "Comments",
-      "api-docs",
-      "deepseek",
-      "zh-cn",
-      "updates",
-      "infer",
-      "Hacker",
-      "News's"
+      "LLMs",
+      "Reasoning",
+      "system",
+      "guides",
+      "choose",
+      "best",
+      "look",
+      "technique",
+      "called",
+      "AlgoPilot",
+      "help"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "2bf177fa3140b3267de42d1238127ebeb01ab915486c339dccaf167ed7ea09e8",
+    "source_sha256": "587b74a7e88b0a579f6c97fc1bfd980d65136a5d9035276347ddccbf3e3bfa89",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,47 +65,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "DEEPSEEK-V4.1-FLASH-1214",
-      "caption": "What can you infer from Hacker News's report on DeepSeek-v4.1-Flash-1214?",
-      "narration": "What can you infer from Hacker News's report on DeepSeek-v4.1-Flash-1214?",
-      "image_prompt": "Dramatic documentary opening shot visualizing DeepSeek-v4.1-Flash-1214, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "DeepSeek-v4.1-Flash-1214"
+      "on_screen": "REASONING SYSTEM GUIDES LLMS TO CHOOSE THE BEST",
+      "caption": "What should you look for in Reasoning system guides LLMs to choose the best?",
+      "narration": "What should you look for in Reasoning system guides LLMs to choose the best?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Reasoning system guides LLMs to choose the best problem-solving strategy, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Reasoning system guides LLMs to choose the best problem-solving strategy"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "FRESH REPORTING FROM HACKER",
-      "caption": "Fresh reporting from Hacker News is developing.",
-      "narration": "Fresh reporting from Hacker News is developing.",
-      "image_prompt": "Close-up visual scene depicting Fresh reporting from Hacker News is developing., crisp modern science and technology documentary photography",
-      "editorial_query": "Fresh reporting from Hacker News is developing."
+      "on_screen": "A NEW TECHNIQUE CALLED",
+      "caption": "A new technique called AlgoPilot would help LLMs tackle multifaceted tasks like robot task planning or supply chain optimization.",
+      "narration": "A new technique called AlgoPilot would help LLMs tackle multifaceted tasks like robot task planning or supply chain optimization.",
+      "image_prompt": "Close-up visual scene depicting A new technique called AlgoPilot would help LLMs tackle multifaceted tasks like robot task planning or supply chain optimization., crisp modern science and technology documentary photography",
+      "editorial_query": "A new technique called AlgoPilot would help LLMs tackle multifaceted tasks like robot task planning or supply chain optimization."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "RESEARCHERS AT HACKER NEWS",
-      "caption": "Researchers at Hacker News just published the full findings.",
-      "narration": "Researchers at Hacker News just published the full findings.",
-      "image_prompt": "Wide atmospheric documentary frame showing Researchers at Hacker News just published the full findings., high contrast natural lighting, 8k",
-      "editorial_query": "DeepSeek-v4.1-Flash-1214"
+      "on_screen": "RESEARCHERS AT MIT NEWS",
+      "caption": "Researchers at MIT News AI & Tech just published the full findings.",
+      "narration": "Researchers at MIT News AI & Tech just published the full findings.",
+      "image_prompt": "Wide atmospheric documentary frame showing Researchers at MIT News AI & Tech just published the full findings., high contrast natural lighting, 8k",
+      "editorial_query": "Reasoning system guides LLMs to choose the best problem-solving strategy"
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at deepseek-v4.1-flash-1214.",
-      "narration": "That discovery shifts how experts look at deepseek-v4.1-flash-1214.",
-      "image_prompt": "Futuristic cinematic perspective on DeepSeek-v4.1-Flash-1214, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "Hacker News"
+      "caption": "That discovery shifts how experts look at reasoning system guides llms to choose the best problem-solving strategy.",
+      "narration": "That discovery shifts how experts look at reasoning system guides llms to choose the best problem-solving strategy.",
+      "image_prompt": "Futuristic cinematic perspective on Reasoning system guides LLMs to choose the best problem-solving strategy, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "MIT News AI & Tech"
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "WATCH HOW HACKER NEWS",
-      "caption": "Watch how Hacker News connects the key evidence behind this.",
-      "narration": "Watch how Hacker News connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on DeepSeek-v4.1-Flash-1214, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "DeepSeek-v4.1-Flash-1214"
+      "on_screen": "WATCH HOW MIT NEWS",
+      "caption": "Watch how MIT News AI & Tech connects the key evidence behind this.",
+      "narration": "Watch how MIT News AI & Tech connects the key evidence behind this.",
+      "image_prompt": "Detailed macro analytical lens on Reasoning system guides LLMs to choose the best problem-solving strategy, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Reasoning system guides LLMs to choose the best problem-solving strategy"
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW CH3 DESK",
       "caption": "Follow CH3 Research Desk for source-led explainers.",
       "narration": "Follow CH3 Research Desk for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing DeepSeek-v4.1-Flash-1214, cinematic 9:16",
-      "editorial_query": "DeepSeek-v4.1-Flash-1214"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Reasoning system guides LLMs to choose the best problem-solving strategy, cinematic 9:16",
+      "editorial_query": "Reasoning system guides LLMs to choose the best problem-solving strategy"
     }
   ],
   "voice_roles": [
@@ -127,17 +127,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "DeepSeek-v4.1-Flash-1214",
-        "url": "https://api-docs.deepseek.com/zh-cn/updates/",
-        "captured_at_utc": "2026-12-14T13:43:42+00:00",
-        "snapshot_text": "DeepSeek-v4.1-Flash-1214 — Article URL: https://api-docs.deepseek.com/zh-cn/updates/ Comments URL: https://news.ycombinator.com/item?id=50889013 Points: 262 # Comments: 105 (Reported via Hacker News: https://api-docs.deepseek.com/zh-cn/updates/)",
-        "content_sha256": "1466400d8e2850a3a60d3189318cf1a226c19e0545fd85ef2f543347eaf69155"
+        "title": "Reasoning system guides LLMs to choose the best problem-solving strategy",
+        "url": "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210",
+        "captured_at_utc": "2026-12-14T14:14:40+00:00",
+        "snapshot_text": "Reasoning system guides LLMs to choose the best problem-solving strategy — A new technique called AlgoPilot would help LLMs tackle multifaceted tasks like robot task planning or supply chain optimization. (Reported via MIT News AI & Tech: https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210)",
+        "content_sha256": "316c2350a516234ae7a2b717b45e939f84af755f76fe9b961561b932f8df5941"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "Article URL: https://api-docs.deepseek.com/zh-cn/updates/ Comments URL: https://news.ycombinator.com/item?id=50889013 Points: 262 # Comments: 105",
+        "text": "A new technique called AlgoPilot would help LLMs tackle multifaceted tasks like robot task planning or supply chain optimization.",
         "source_ids": [
           "SRC-LIVE-001"
         ]

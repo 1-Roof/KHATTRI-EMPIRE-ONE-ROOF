@@ -30,6 +30,12 @@
       "status": "ERROR",
       "ts": 1797141945.244697
     },
+    "1696f32251f37d9ae7c7a3c1": {
+      "event": "Pipeline Error",
+      "lane": "CH3 (DEEPTRACE)",
+      "status": "ERROR",
+      "ts": 1797258257.392468
+    },
     "179a236813ce611fd7c09166": {
       "event": "Pipeline Error",
       "lane": "INSTAGRAM (@VELOCE_DESK)",
