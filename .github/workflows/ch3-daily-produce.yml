@@ -184,6 +184,41 @@ jobs:
         run: |
           python3 scripts/empire_event_notifier.py --lane "CH3 (DeepTrace)" --event "Pipeline Error" --summary "Run ${{ github.run_id }} fail hua — Watchdog auto-heal check kar raha hai." --status ERROR
 
+      # Independent visual QC evidence (same loop as CH1, PR #645): a
+      # six-frame strip of the daily render is committed to state/ so the
+      # One-Roof reviewer can actually LOOK at what this run produced --
+      # composition, text overlays, watermarks -- without downloading the
+      # artifact (whose blob host is unreachable from restricted egress).
+      # Best-effort: a missing ffmpeg or absent video must never fail the
+      # run; the persister below skips the file when it does not exist.
+      - name: Export six-frame visual QC strip for independent review
+        if: always()
+        run: |
+          set -uo pipefail
+          rm -rf state/ch3-frame-evidence
+          mkdir -p state/ch3-frame-evidence
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+          v="ch3/production/rendered/CH3-DAILY-LATEST.mp4"
+          if [ -f "$v" ] && [ "$(stat -c%s "$v" 2>/dev/null || echo 0)" -gt 500000 ]; then
+            dur=$(ffmpeg -nostdin -i "$v" 2>&1 | sed -n 's/.*Duration: \([0-9:.]*\).*/\1/p' | head -1)
+            fps=$(python3 -c "p='${dur}'.split(':'); s=float(p[0])*3600+float(p[1])*60+float(p[2]); print(round(6/max(s,1.0),4))" 2>/dev/null || echo 0.1)
+            if ffmpeg -nostdin -y -loglevel error -i "$v" -vf "fps=${fps},scale=320:-2,tile=6x1" -frames:v 1 -q:v 6 "state/ch3-frame-evidence/latest.jpg"; then
+              echo "exported state/ch3-frame-evidence/latest.jpg from $v (dur=$dur)"
+            else
+              echo "::warning::frame export failed for $v"
+              rm -f state/ch3-frame-evidence/latest.jpg
+            fi
+          else
+            echo "no rendered CH3 video this run; strip omitted (persister skips missing files)"
+          fi
+          {
+            echo "### CH3 visual QC frame (independent review)"
+            echo ""
+            ls -1 state/ch3-frame-evidence/*.jpg 2>/dev/null | sed 's/^/- /' || echo "- no strip this run"
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Persist CH3 topic rotation & Telegram dedup state
         if: ${{ always() && github.ref_name == 'main' && (github.event_name == 'schedule' || inputs.dry_run == false) }}
         env:
@@ -194,7 +229,7 @@ jobs:
           python3 scripts/git_persist_state.py \
             --branch "${{ github.ref_name }}" \
             --message "CH3 autopilot: persist topic rotation & dedup state [skip ci]" \
-            --files state/ch3-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json state/voice-theme-heal-log.json
+            --files state/ch3-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json state/voice-theme-heal-log.json state/ch3-frame-evidence/latest.jpg
 
       # Premium audit entries MUST reach main even on dry-run dispatches; without
       # this the gate scores recorded by the preflight step die on the runner.
