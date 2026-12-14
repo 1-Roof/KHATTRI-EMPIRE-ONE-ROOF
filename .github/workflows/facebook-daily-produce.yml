@@ -8,7 +8,16 @@ name: Facebook Native daily autopilot (fail-closed)
 
 on:
   schedule:
+    # Primary: four times a day at :50. GitHub delays or drops scheduled
+    # events on this repo (observed: this lane's declared */6 cadence ran
+    # at04:56,09:57,15:52,23:36 instead of00:50/06:50/12:50/18:50, and the
+    #2026-12-1400:50+06:50 windows were still overdue9.5h later). The
+    # backup covers OPPOSITE-phase windows (:20 at01/07/13/19) so a whole
+    # dropped window still lands elsewhere in the day; the gate jobs are
+    # idempotent and publishing stays lock-gated, so a double-fire is
+    # harmless.
     - cron: "50 */6 * * *"
+    - cron: "20 1,7,13,19 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
