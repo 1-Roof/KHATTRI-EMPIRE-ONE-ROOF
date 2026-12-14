@@ -1564,6 +1564,44 @@ class OpenverseFetchLadderTests(unittest.TestCase):
         # Missing metadata stays eligible (the search already matched).
         self.assertFalse(studio._editorial_subject_reject("", headline))
 
+    def test_subject_gate_catches_generic_word_and_possessive_leaks(self):
+        """Three-word queries gate too; generics and stems do the matching.
+
+        Two live defects this closes: 'Anime News Network' (three words,
+        used to skip the gate at <6) matched a couple cooking dinner via
+        the word 'network' on the anime edition, and 'California's' never
+        matched candidate text saying 'california' because the apostrophe
+        was stripped into 'californias'. Lead-word subject semantics stay
+        (a later-word coincidence like 'office' still does not qualify).
+        """
+        from scripts import empire_studio_assets as studio
+
+        # ed30 leak: source-name query vs unrelated dinner photo.
+        self.assertTrue(studio._editorial_subject_reject(
+            "Couple enjoying dinner party with wine", "Anime News Network"))
+        self.assertFalse(studio._editorial_subject_reject(
+            "Anime convention cosplay photography", "Anime News Network"))
+        # ed28 leak: off-topic photo vs the heat headline.
+        self.assertTrue(studio._editorial_subject_reject(
+            "Snowy railway crossing at dusk",
+            "Record Heat in California's Coastal Waters"))
+        self.assertFalse(studio._editorial_subject_reject(
+            "California coastal waters surface temperature",
+            "Record Heat in California's Coastal Waters"))
+        # Stem symmetry: launch meets launches on either side.
+        self.assertTrue(studio._editorial_subject_reject(
+            "Busy city street traffic", "NASA launches new moon rocket mission"))
+        self.assertFalse(studio._editorial_subject_reject(
+            "Rocket launch pad at dawn", "NASA launches new moon rocket mission"))
+        # Possessive trim: Slayer's == slayer.
+        self.assertFalse(studio._editorial_subject_reject(
+            "Demon Slayer figure on shelf",
+            "Demon Slayer's Mugen Train breaks box office record"))
+        # Lead-word rule: a later-word coincidence still does not qualify.
+        self.assertTrue(studio._editorial_subject_reject(
+            "Box office chart of all time",
+            "Demon Slayer's Mugen Train breaks box office record"))
+
     def test_long_editorial_query_rejects_subjectless_candidates(self):
         """The fashion candidate never downloads; the subject one does."""
         from scripts import empire_studio_assets as studio

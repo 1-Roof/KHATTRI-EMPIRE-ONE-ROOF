@@ -866,23 +866,79 @@ def _query_suits_nasa(query: str) -> bool:
     return any(w in _NASA_SPACE_TERMS for w in tokens if w)
 
 
-def _editorial_subject_reject(candidate_text: str, full_query: str) -> bool:
-    """True = long-query candidate with zero subject-word overlap (reject)."""
-    qwords: list[str] = []
-    for w in str(full_query or "").split():
+# Content words that appear in EVERY topic ("Anime News Network" once
+# matched a couple cooking dinner because the candidate text said
+# "network"; "news"/"report"/"world" fail the same way). They may never
+# carry the subject check on their own -- only real subject words count.
+_GENERIC_SUBJECT_TERMS = frozenset({
+    "news", "network", "report", "reports", "story", "stories", "world",
+    "life", "time", "day", "year", "best", "top", "new", "video", "videos",
+    "watch", "look", "evidence", "update", "updates", "press", "media",
+    "site", "blog", "post", "page", "channel", "desk", "research",
+    "latest", "online", "read", "shows", "show", "set", "run", "big",
+    "first", "part", "says", "said", "ask", "asks",
+})
+
+
+def _subject_tokens(text: str) -> list[str]:
+    """Word tokens for the subject gate, identical on both sides.
+
+    Possessives are trimmed BEFORE punctuation stripping so a query word
+    "California's" becomes "california" and can actually match candidate
+    text that says "california" (stripping the apostrophe first would
+    yield "californias" and never match anything).
+    """
+    out: list[str] = []
+    for w in str(text or "").replace("/", " ").replace("-", " ").split():
+        w = re.sub(r"(?i)'s$", "", w.strip())
         token = w.translate(_STOP_TOKEN).casefold()
-        if token and token not in _OPENVERSE_STOPWORDS and len(token) >= 3:
-            qwords.append(token)
-    if len(qwords) < 6:
-        return False  # short queries: old eligibility rules apply unchanged
-    subject = set(qwords[:3])
+        if token:
+            out.append(token)
+    return out
+
+
+def _subject_stem(token: str) -> str:
+    """Trailing-s stem so 'launch' matches 'launches' on either side.
+
+    'es' plurals strip two letters ('launches' -> 'launch'), everything
+    else strips one ('models' -> 'model'); both sides use the same
+    transform so any consistent pair meets.
+    """
+    if len(token) > 3:
+        if token.endswith("es") and len(token) > 4:
+            return token[:-2]
+        if token.endswith("s") and not token.endswith("ss"):
+            return token[:-1]
+    return token
+
+
+def _editorial_subject_reject(candidate_text: str, full_query: str) -> bool:
+    """True = candidate whose text shares no SUBJECT word with the query.
+
+    Three content words are enough to judge (was six: a three-word source
+    name like "Anime News Network" used to skip the gate entirely and
+    surfaced an unrelated dinner photograph on the anime edition). Generic
+    words never carry the check alone -- when the query has specific words,
+    the candidate must mention one of those; two-word backdrop rungs stay
+    ungated exactly as before. Both sides are stemmed so "launch" meets
+    "launches" without loosening the lead-word subject rule that keeps
+    ladder-rung coincidences ("models work") out.
+    """
+    qwords: list[str] = [
+        token
+        for token in _subject_tokens(full_query)
+        if token not in _OPENVERSE_STOPWORDS and len(token) >= 3
+    ]
+    if len(qwords) < 3:
+        return False  # two-word rungs/backdrops: old rules apply unchanged
+    specific = [w for w in qwords if w not in _GENERIC_SUBJECT_TERMS]
+    subject = {_subject_stem(w) for w in (specific[:3] if specific else qwords[:3])}
+    if not subject:
+        return False
     text = str(candidate_text or "").casefold()
     if not text.strip():
         return False  # no metadata: stay eligible (the search already matched)
-    words = {
-        w.translate(_STOP_TOKEN)
-        for w in text.replace("/", " ").replace("-", " ").split()
-    }
+    words = {_subject_stem(w) for w in _subject_tokens(text)}
     words.discard("")
     return not (words & subject)
 
@@ -1020,7 +1076,8 @@ def _fetch_wikimedia_image(
         # already AND-matched every term, while the OR recall path ("any of
         # six words") is how a headline about AI models pulled street-style
         # fashion photographs (observed 2026-12-14, CH3 edition22 strip).
-        # Short queries (<6 content words) never gate -- see the helper.
+        # Two-word rungs/backdrops never gate -- see the helper (three
+        # content words are enough to judge, generics excluded).
         subject_rejects = 0
         for page in ordered:
             if attempt_used == 1 and _editorial_subject_reject(
