@@ -1,7 +1,5 @@
 {
   "used_topic_ids": [
-    "door-in-the-face",
-    "guilt-tripping",
     "silent-treatment",
     "bystander-effect",
     "fundamental-attribution-error",
@@ -82,6 +80,8 @@
     "anchoring-bias",
     "scarcity-principle",
     "cognitive-dissonance",
-    "social-proof"
+    "social-proof",
+    "door-in-the-face",
+    "guilt-tripping"
   ]
 }
