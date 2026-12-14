@@ -15,6 +15,7 @@ import tempfile
 import textwrap
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -155,28 +156,41 @@ class ShippedTreeDriftTests(unittest.TestCase):
 
     def test_every_lane_is_locked_by_the_shipped_file(self):
         report = drift.evaluate(ROOT)
+        # Owner GOs (2026-12-14, "all go but ghatiya na ho kuch bhi")
+        # reopened ch1 and ch3 one lane per change in reviewed PRs; every
+        # other lane must still be locked by the shipped file, and the
+        # reopened lanes must appear nowhere in locked_lanes.
         self.assertEqual(
             report["locked_lanes"],
-            sorted(drift.LANES),
-            "owner quality verdict (2026-12-13) holds ch1 too ('video ghatiya "
-            "voice ghatiya', wikimedia banned); no lane may publish until the "
-            "owner reopens it in a reviewed PR",
+            ["ch2", "facebook", "instagram"],
+            "only the owner-reopened lanes may leave locked_lanes; "
+            "everything else stays locked until the owner reopens it "
+            "in a reviewed PR, one lane per change",
         )
+        self.assertNotIn("ch1", report["locked_lanes"])
+        self.assertNotIn("ch3", report["locked_lanes"])
 
 
 class UploadHelperGuardTests(unittest.TestCase):
     """Defense in depth: the functions that open an upload session refuse alone."""
 
-    def test_ch1_session_helper_follows_the_owner_quality_hold(self):
-        # Owner quality verdict (in-conversation, 2026-12-13) holds ch1:
-        # the helper must refuse on its own for this lane exactly like the
-        # still-closed ones, and this test must never actually open a session
-        # to prove anything. The refusal path stays pinned below, and
-        # publish() still gates upstream of this helper.
+    def test_ch1_session_helper_refuses_when_the_lane_is_held(self):
+        # Defense in depth, proven against a held lane regardless of which
+        # lanes the shipped file currently opens: the helper must consult
+        # the owner lock itself and refuse on its own, and this test must
+        # never actually open a session to prove anything. publish() still
+        # gates upstream of this helper.
         from scripts import owner_publish_lock
-        verdict = owner_publish_lock.evaluate("ch1")
-        self.assertFalse(verdict["authorized"], verdict)
-        self.assertEqual(verdict["state"], "LANE_NOT_AUTHORIZED")
+        from scripts import ch1_youtube_publish as pub
+        with mock.patch.object(
+                owner_publish_lock, "evaluate",
+                return_value={"authorized": False, "state": "LANE_NOT_AUTHORIZED",
+                              "reason": "lane held"}):
+            with self.assertRaisesRegex(pub.PublishRefused,
+                                        "owner publish lock refuses CH1"):
+                pub._start_resumable_session(
+                    "tok", title="t", description="", tags=[],
+                    privacy_status="private")
 
     def test_ch2_session_helper_refuses_with_the_shipped_lock(self):
         from scripts import ch2_youtube_publish as pub
@@ -185,9 +199,18 @@ class UploadHelperGuardTests(unittest.TestCase):
                                          privacy_status="private")
 
     def test_ch3_core_refuses_before_it_reads_the_draft(self):
+        # Lock-first order, proven against a held lane regardless of which
+        # lanes the shipped file currently opens: the core must refuse on
+        # the owner lock before it ever touches the draft path.
+        from scripts import owner_publish_lock
         from scripts import ch3_youtube_publish as pub
-        with self.assertRaisesRegex(pub.Ch3PublishRefused, "owner publish lock refuses CH3"):
-            pub._publish_video_core(Path("/no/draft.json"), Path("/no/video.mp4"))
+        with mock.patch.object(
+                owner_publish_lock, "evaluate",
+                return_value={"authorized": False, "state": "LANE_NOT_AUTHORIZED",
+                              "reason": "lane held"}):
+            with self.assertRaisesRegex(pub.Ch3PublishRefused,
+                                        "owner publish lock refuses CH3"):
+                pub._publish_video_core(Path("/no/draft.json"), Path("/no/video.mp4"))
 
 
 if __name__ == "__main__":
