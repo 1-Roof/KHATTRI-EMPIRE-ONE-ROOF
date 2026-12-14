@@ -19,8 +19,8 @@
       "note": "no publisher is wired; stays unwired"
     },
     "ch3": {
-      "authorized": false,
-      "note": "was publishing a synthetic-tone render"
+      "authorized": true,
+      "note": "REOPENED (2026-12-14) on the owner's blanket GO ('all go but ghatiya na ho kuch bhi') via reviewed PR, one lane per change. The original hold reason (synthetic-tone render) no longer applies: narration is the exact locked am_michael voice (owner-approved identity, enforced by the render step), the fact-check/QC gate chain is green, and the independent six-frame strip from run 49190236504 (state/ch3-frame-evidence/latest.jpg, commit d716096) was inspected frame-by-frame -- BBC-sourced imagery, DeepTrace BBC.CO.UK branding, clean readable captions, CTA endcard, no watermarks, no gibberish. Dedup, quota and every refuse-only gate stay exactly as configured; any failing check re-holds the lane."
     },
     "facebook": {
       "authorized": false,
