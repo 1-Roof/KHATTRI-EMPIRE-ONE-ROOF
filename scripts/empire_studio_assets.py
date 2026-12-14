@@ -882,6 +882,13 @@ _GENERIC_SUBJECT_TERMS = frozenset({
     # "beginner workout"; "free"/"guide"/"how" fail the same way.
     "beginner", "guide", "how", "what", "when", "where", "why",
     "experts", "expert", "behind", "free", "way", "ways",
+    # Numbers and shape/view words are just as cross-domain: an18th-century
+    # portrait engraving shipped on edition33 because its tags said "two
+    # ladies" while the query subject led with "two tropical cyclones".
+    "one", "two", "three", "four", "five", "six", "seven", "eight",
+    "nine", "ten", "side", "line", "half", "pair", "group",
+    "image", "images", "photo", "photos", "picture", "pictures",
+    "portrait", "view",
 })
 
 

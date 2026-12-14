@@ -1615,6 +1615,15 @@ class OpenverseFetchLadderTests(unittest.TestCase):
             "Beginner's Guide to Aeronautics"))
         self.assertFalse(studio._editorial_subject_reject(
             "Vintage aeronautics aircraft hangar", "Beginner's Guide to Aeronautics"))
+        # Number-word collisions: edition33 shipped an18th-century portrait
+        # engraving on a tropical-cyclone shot because its tags said
+        # "two ladies" while the subject led with "two tropical cyclones".
+        self.assertTrue(studio._editorial_subject_reject(
+            "Two ladies in an engraving",
+            "In it, two tropical cyclones churned side by side over the Indian Ocean."))
+        self.assertFalse(studio._editorial_subject_reject(
+            "Tropical cyclone pair over the Indian Ocean",
+            "In it, two tropical cyclones churned side by side over the Indian Ocean."))
 
     def test_long_editorial_query_rejects_subjectless_candidates(self):
         """The fashion candidate never downloads; the subject one does."""
