@@ -149,6 +149,9 @@ jobs:
         # separate GO (A9). Date-flagged (persisted below) so it never
         # spams; if the send is not confirmed the next6h cycle retries.
         if: ${{ github.ref_name == 'main' }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
