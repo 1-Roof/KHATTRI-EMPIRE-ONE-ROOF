@@ -296,9 +296,12 @@ def build_ch3_draft_from_item(
         {
             "shot_id": 6,
             "beat": "takeaway",
-            "on_screen": "FOLLOW CH3 DESK",
-            "caption": "Follow CH3 Research Desk for source-led explainers.",
-            "narration": "Follow CH3 Research Desk for source-led explainers.",
+            # Owner (2026-12-14): the in-video channel name is Deep Trace,
+            # never "CH3 Research Desk" -- this CTA shot is the channel's
+            # on-screen signature and its spoken sign-off.
+            "on_screen": "FOLLOW DEEP TRACE",
+            "caption": "Follow Deep Trace for source-led explainers.",
+            "narration": "Follow Deep Trace for source-led explainers.",
             "image_prompt": f"Minimalist dark research desk overlooking glowing starfield or skyline representing {title}, cinematic 9:16",
             "editorial_query": source_name,
         },
@@ -309,11 +312,11 @@ def build_ch3_draft_from_item(
         f"{hook}\n\n"
         f"{summary}\n\n"
         f"Source: {url}\n"
-        "Produced by CH3 Research Desk using disclosed AI narration and automated source logging.\n"
-        "#Shorts #CH3ResearchDesk #Science #TechNews #Explainer"
+        "Produced by Deep Trace using disclosed AI narration and automated source logging.\n"
+        "#Shorts #DeepTrace #Science #TechNews #Explainer"
     )
     logline = (
-        f"AI-assisted CH3 Research Desk briefing summarizing primary-source reporting "
+        f"AI-assisted Deep Trace briefing summarizing primary-source reporting "
         f"from {source_name} on: {title}. Source coverage is provided; factual accuracy still needs independent review."
     )
     caption_seo = viral_caption_seo_framework.build_caption_seo(

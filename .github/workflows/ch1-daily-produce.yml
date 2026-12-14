@@ -1,5 +1,14 @@
 name: CH1 daily content producer (autonomous)
 
+# Owner style reference (2026-12-14): the owner flagged this Short as the
+# bar for CH1 -- https://youtube.com/shorts/5VBw0eW-dvA
+# ("How You Know an Apology Is Real (Not a Guilt Trap)",30s,
+# @unfortunatelyhuman_): second-person pattern observation, hook-first,
+# paced for30-35s retention, dark-psychology topic delivered without
+# fearbait or armchair diagnosis. CH1 output should feel like this --
+# a crisp observation the viewer can test on their own life -- not a
+# lecture and not a clickbait scare.
+
 on:
   schedule:
     # Two offset crons, not one. GitHub silently drops scheduled events --

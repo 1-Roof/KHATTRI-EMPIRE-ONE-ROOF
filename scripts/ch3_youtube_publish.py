@@ -243,7 +243,7 @@ def _publish_video_core(
     try:
         access_token = _refresh_access_token(client_id, client_secret, refresh_token)
         caption_seo = draft["caption_seo"]
-        title = str(caption_seo.get("seo_title") or draft.get("title") or "CH3 Research Desk Short")[:100]
+        title = str(caption_seo.get("seo_title") or draft.get("title") or "Deep Trace Short")[:100]
         description = str(caption_seo["caption"])[:5000]
         tags = [str(term) for term in caption_seo["search_terms"]]
         metadata = {
@@ -282,7 +282,7 @@ def _publish_video_core(
             raise Ch3PublishRefused(f"channel mismatch: expected {expected_ch}, got {actual_ch}")
 
         outbox.mark_completed(outbox_root, "CH3", "ch3-youtube", digest, f"yt:{video_id}")
-        _send_telegram_fyi(f"📡 CH3 Research Desk uploaded: https://youtu.be/{video_id} ({privacy})")
+        _send_telegram_fyi(f"📡 Deep Trace uploaded: https://youtu.be/{video_id} ({privacy})")
         return {
             "schema": "CH3_YOUTUBE_PUBLISH_RESULT_V1",
             "ok": True,
