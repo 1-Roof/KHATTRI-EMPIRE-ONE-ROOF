@@ -155,7 +155,7 @@ jobs:
               # media reason, ...) lives only in render.json; without this
               # annotation two straight runs (49284792549, 49291508704)
               # failed as bare exit-1 with nothing to diagnose from.
-              echo "::error::CH3 render engine failed after 2 attempts: $(head -c 700 runtime/ch3-autopilot/render.json 2>/dev/null || echo 'render.json unreadable')"
+              echo "::error::CH3 render engine failed after 2 attempts: $(if [ -f runtime/ch3-autopilot/render.json ]; then tr '\n' ' ' < runtime/ch3-autopilot/render.json | head -c 700; else echo 'render.json unreadable'; fi)"
               {
                 echo "### CH3 render engine failure"
                 echo '```json'
@@ -312,7 +312,7 @@ jobs:
           python3 scripts/git_persist_state.py \
             --branch "${{ github.ref_name }}" \
             --message "CH3 autopilot: persist topic rotation & dedup state [skip ci]" \
-            --files state/ch3-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json state/voice-theme-heal-log.json ch3/production/first-asset-manifest.json ch3/production/daily/CH3-DAILY-LATEST.json $EXTRA
+            --files state/ch3-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json state/voice-theme-heal-log.json state/ch3-tts-last-error.json ch3/production/first-asset-manifest.json ch3/production/daily/CH3-DAILY-LATEST.json $EXTRA
 
       # Premium audit entries MUST reach main even on dry-run dispatches; without
       # this the gate scores recorded by the preflight step die on the runner.

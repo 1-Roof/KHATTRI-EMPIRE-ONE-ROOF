@@ -1722,3 +1722,69 @@ class OpenverseFetchLadderTests(unittest.TestCase):
         joined = " | ".join(studio._FETCH_FAILURES)
         studio._FETCH_FAILURES.clear()
         self.assertIn("openverse:all_rejected_off_domain", joined)
+
+
+class ExactVoiceErrorBreadcrumbTests(unittest.TestCase):
+    """The engine swallows exact-voice failures into tts_required_but_unavailable.
+
+    Every runner log channel is truncated or unreachable, so the real cause
+    must survive in state/ (persisted to main) when running under GitHub
+    Actions, and must never pollute state/ locally.
+    """
+
+    def _synthesize_failing(self, studio, work: Path):
+        with mock.patch.object(studio, "_kokoro_synthesize", return_value=None):
+            return studio.synthesize_studio_speech(
+                "Hello there, this is a probe.",
+                work / "out.wav",
+                channel="ch3",
+                exact_provider_id="kokoro_onnx:am_michael",
+            )
+
+    def test_ci_failure_writes_state_breadcrumb_with_the_real_reason(self):
+        import os
+
+        from scripts import empire_studio_assets as studio
+
+        with tempfile.TemporaryDirectory() as td:
+            work = Path(td)
+            old_cwd = os.getcwd()
+            os.chdir(work)
+            old_env = os.environ.get("GITHUB_ACTIONS")
+            os.environ["GITHUB_ACTIONS"] = "true"
+            try:
+                res = self._synthesize_failing(studio, work)
+                self.assertFalse(res["ok"])
+                self.assertEqual(res["reason"], "exact_voice_unavailable_or_mismatch")
+                self.assertIn("provider", res)
+                err = work / "state" / "ch3-tts-last-error.json"
+                self.assertTrue(err.is_file(), "CI failure must persist a breadcrumb")
+                payload = json.loads(err.read_text(encoding="utf-8"))
+                self.assertEqual(payload["schema"], "CH3_TTS_LAST_ERROR_V1")
+                self.assertEqual(payload["reason"], "exact_voice_unavailable_or_mismatch")
+                self.assertEqual(payload["provider_expected"], "kokoro_onnx:am_michael")
+            finally:
+                os.chdir(old_cwd)
+                if old_env is None:
+                    os.environ.pop("GITHUB_ACTIONS", None)
+                else:
+                    os.environ["GITHUB_ACTIONS"] = old_env
+
+    def test_local_failure_writes_no_breadcrumb(self):
+        import os
+
+        from scripts import empire_studio_assets as studio
+
+        with tempfile.TemporaryDirectory() as td:
+            work = Path(td)
+            old_cwd = os.getcwd()
+            os.chdir(work)
+            old_env = os.environ.pop("GITHUB_ACTIONS", None)
+            try:
+                res = self._synthesize_failing(studio, work)
+                self.assertFalse(res["ok"])
+                self.assertFalse((work / "state" / "ch3-tts-last-error.json").exists())
+            finally:
+                os.chdir(old_cwd)
+                if old_env is not None:
+                    os.environ["GITHUB_ACTIONS"] = old_env
