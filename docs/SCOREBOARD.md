@@ -1,13 +1,13 @@
 # Scoreboard — one page, no black boxes
 
-Generated: `2026-12-14T16:59:53+00:00`
+Generated: `2026-12-14T20:42:12+00:00`
 
 ## Three numbers, three different questions
 
 | Number | Value | What it answers |
 |---|---|---|
-| 🏗️ Build health | **89%** | code, gates, tests theek hain? |
-| 🎯 Mission | **38%** | business goal pura hua? |
+| 🏗️ Build health | **100%** | code, gates, tests theek hain? |
+| 🎯 Mission | **48%** | business goal pura hua? |
 | ⚡ Live 24/7 | **100.0%** | cloud bina laptop ke chalta hai? |
 
 Numbers alag hain kyunki sawaal alag hain. Koi bhi number doosre ko replace nahi karta.
@@ -36,14 +36,14 @@ CH2 review: **7/15** checks pass · master videos in repo: **2**
 - container live: `True`
 - contracts valid: `True`
 - state: `ONE_ROOF_CONTRACTS_VALID_NOT_LIVE`
-- observed: `2026-12-14T16:59:52.247704Z`
+- observed: `2026-12-14T20:42:11.029799Z`
 - no-laptop checkpoints: `10/10`
 
 ## Channels
 
 | Channel | Live state | Reason if blocked | Evidence |
 |---|---|---|---|
-| YouTube — unfortunately human | `OWNER_PROTECTED_STATUS_ONLY` | — | approved=143 pending=0 rejected=0 |
+| YouTube — unfortunately human | `OWNER_PROTECTED_STATUS_ONLY` | — | approved=146 pending=0 rejected=0 |
 | YouTube — Toonbaazi | `BLOCKED_OPERATIONAL` | duplicate_script_and_base_image_reuse | stage=render_dedup at 2026-12-06T14:45:03.222554+00:00 |
 | YouTube — CH3 shorts | `BLOCKED_OPERATIONAL` | — | status=CH3_TOPIC_ROTATION_V1 |
 | Facebook | `BLOCKED_OPERATIONAL` | — | status=ARMED_24X7_FAIL_CLOSED |
@@ -52,14 +52,13 @@ CH2 review: **7/15** checks pass · master videos in repo: **2**
 
 ## Build checks that are failing
 
-- `safe_mutation_boundaries`
-- `six_hour_backend_audit`
+- none
 
 ## Mission breakdown
 
 | Area | Earned | Possible |
 |---|---|---|
-| backend | 0 | 10 |
+| backend | 10 | 10 |
 | ch1 | 14 | 30 |
 | toonbaazi | 21 | 50 |
 | recovery | 3 | 10 |
