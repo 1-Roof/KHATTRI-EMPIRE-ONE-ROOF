@@ -772,6 +772,81 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
         self.assertEqual(result["source"], "nasa_images")
         nasa.assert_called_once_with("orion nebula")
 
+    def test_nasa_is_skipped_for_a_non_space_editorial_query(self):
+        """A news headline must not pull a fuzzy space hit from NASA.
+
+        NASA's corpus is space/earth science; the CH3 pipeline passes the
+        article title as the editorial query, and a space photograph on an
+        AI-news scene is just a different flavour of off-topic.
+        """
+        with mock.patch.object(self.studio, "_fetch_pollinations_image", return_value=None), \
+             mock.patch.object(self.studio, "_fetch_nasa_image") as nasa, \
+             mock.patch.object(self.studio, "_fetch_openverse_image", return_value=None), \
+             mock.patch.object(self.studio, "_fetch_wikimedia_image", return_value=None), \
+             mock.patch.object(self.studio, "_validate_and_fit_image", return_value=True), \
+             mock.patch.object(self.studio.time, "sleep"):
+            result = self.studio.fetch_cinematic_visual(
+                "a dark alley", self._spec(),
+                editorial_query="Anthropic boss says we don't know how AI models work",
+            )
+        nasa.assert_not_called()
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["reason"], "remote_visual_unavailable")
+
+    def test_wikimedia_or_fallback_applies_the_subject_gate(self):
+        """The OR-join recall path must not download subject-less photographs.
+
+        Commons ORs any of the six words, which is how a headline about AI
+        models answered with street-style fashion imagery (CH3 edition22,
+        2026-12-14). The exact-phrase attempt stays ungated (it AND-matched
+        every term); only the loose fallback checks the subject.
+        """
+        import json as _json
+
+        fetched: list[str] = []
+        api_calls = {"n": 0}
+
+        class _Resp:
+            def __init__(self, payload: bytes):
+                self._payload = payload
+
+            def read(self, size: int = -1) -> bytes:
+                return self._payload if size is None or size < 0 else self._payload[:size]
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc) -> bool:
+                return False
+
+        def fake_urlopen(req, timeout=0):
+            url = getattr(req, "full_url", str(req))
+            if "commons.wikimedia.org" in url:
+                api_calls["n"] += 1
+                if api_calls["n"] == 1:
+                    return _Resp(_json.dumps({"query": {"pages": {}}}).encode("utf-8"))
+                return _Resp(_json.dumps({"query": {"pages": {
+                    "1": {"title": "Fashion models work the runway.jpg",
+                          "imageinfo": [{"mime": "image/jpeg",
+                                         "thumburl": "https://example.invalid/fashion.jpg"}]},
+                    "2": {"title": "Anthropic boss Dario Amodei2024.jpg",
+                          "imageinfo": [{"mime": "image/jpeg",
+                                         "thumburl": "https://example.invalid/amodei.jpg"}]},
+                }}}).encode("utf-8"))
+            fetched.append(url)
+            return _Resp(b"y" * 20_000)
+
+        with mock.patch.object(self.studio.urllib.request, "urlopen",
+                               side_effect=fake_urlopen), \
+             mock.patch.object(self.studio, "_validate_and_fit_image",
+                               return_value=True), \
+             mock.patch.object(self.studio.time, "sleep"):
+            out = self.studio._fetch_wikimedia_image(
+                "Anthropic boss says we don't know how AI models work"
+            )
+        self.assertIsNotNone(out)
+        self.assertEqual(fetched, ["https://example.invalid/amodei.jpg"])
+
     def test_everything_failing_still_reports_honestly(self):
         with mock.patch.object(self.studio, "_fetch_pollinations_image", return_value=None), \
              mock.patch.object(self.studio, "_fetch_wikimedia_image", return_value=None), \
@@ -1466,6 +1541,112 @@ class OpenverseFetchLadderTests(unittest.TestCase):
             out = studio._fetch_openverse_image("social proof crowd gather")
         self.assertIsNotNone(out)
         self.assertEqual(fetched, ["https://example.invalid/clean.jpg"])
+
+    def test_editorial_subject_gate_rules(self):
+        """Long queries demand subject overlap; short queries stay unchanged.
+
+        The gate exists because a headline ladder rung ("models work" from
+        "Anthropic boss says ... AI models work") once surfaced street-style
+        FASHION photographs on an AI-news scene (CH3 edition22 strip,
+        2026-12-14): ranking alone cannot save a result set where nothing
+        mentions the subject.
+        """
+        from scripts import empire_studio_assets as studio
+
+        headline = "Anthropic boss says we don't know how AI models work"
+        self.assertTrue(studio._editorial_subject_reject(
+            "Fashion models work the runway", headline))
+        self.assertFalse(studio._editorial_subject_reject(
+            "Anthropic boss at the office", headline))
+        # Short queries (backdrops, two-word rungs): no gate, old rules only.
+        self.assertFalse(studio._editorial_subject_reject(
+            "anything at all", "lone silhouette"))
+        # Missing metadata stays eligible (the search already matched).
+        self.assertFalse(studio._editorial_subject_reject("", headline))
+
+    def test_long_editorial_query_rejects_subjectless_candidates(self):
+        """The fashion candidate never downloads; the subject one does."""
+        from scripts import empire_studio_assets as studio
+        import json as _json
+
+        fetched: list[str] = []
+
+        class _Resp:
+            def __init__(self, payload: bytes):
+                self._payload = payload
+
+            def read(self, size: int = -1) -> bytes:
+                return self._payload if size is None or size < 0 else self._payload[:size]
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc) -> bool:
+                return False
+
+        def fake_urlopen(req, timeout=0):
+            url = getattr(req, "full_url", str(req))
+            if "api.openverse.org" in url:
+                return _Resp(_json.dumps({
+                    "results": [
+                        {"url": "https://example.invalid/fashion.jpg",
+                         "title": "Fashion models work the runway"},
+                        {"url": "https://example.invalid/anthropic.jpg",
+                         "title": "Anthropic boss at the office"},
+                    ],
+                    "result_count": 2,
+                }).encode("utf-8"))
+            fetched.append(url)
+            return _Resp(b"y" * 20_000)
+
+        with mock.patch.object(studio.urllib.request, "urlopen",
+                               side_effect=fake_urlopen), \
+             mock.patch.object(studio, "_validate_and_fit_image",
+                               return_value=True):
+            out = studio._fetch_openverse_image(
+                "Anthropic boss says we don't know how AI models work"
+            )
+        self.assertIsNotNone(out)
+        self.assertEqual(fetched, ["https://example.invalid/anthropic.jpg"])
+
+    def test_short_queries_keep_their_old_bare_eligibility(self):
+        """A two-word query still accepts a zero-overlap candidate (no gate)."""
+        from scripts import empire_studio_assets as studio
+        import json as _json
+
+        fetched: list[str] = []
+
+        class _Resp:
+            def __init__(self, payload: bytes):
+                self._payload = payload
+
+            def read(self, size: int = -1) -> bytes:
+                return self._payload if size is None or size < 0 else self._payload[:size]
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc) -> bool:
+                return False
+
+        def fake_urlopen(req, timeout=0):
+            url = getattr(req, "full_url", str(req))
+            if "api.openverse.org" in url:
+                return _Resp(_json.dumps({
+                    "results": [{"url": "https://example.invalid/any.jpg",
+                                 "title": "no overlap here"}],
+                    "result_count": 1,
+                }).encode("utf-8"))
+            fetched.append(url)
+            return _Resp(b"y" * 20_000)
+
+        with mock.patch.object(studio.urllib.request, "urlopen",
+                               side_effect=fake_urlopen), \
+             mock.patch.object(studio, "_validate_and_fit_image",
+                               return_value=True):
+            out = studio._fetch_openverse_image("lone silhouette")
+        self.assertIsNotNone(out)
+        self.assertEqual(fetched, ["https://example.invalid/any.jpg"])
 
     def test_openverse_ranks_full_query_overlap_first(self):
         """Candidates positively matching the full query outrank bare ones."""

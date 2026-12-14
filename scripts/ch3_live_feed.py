@@ -155,7 +155,7 @@ def build_ch3_draft_from_item(
     def _headline_phrase(txt: str, max_words: int = 5) -> str:
         words = [w.strip(",.;:!?\"'()[]") for w in (txt or "").split() if w.strip(",.;:!?\"'()[]")]
         if not words:
-            return _smart_cut(title, 36)
+            return _smart_cut(title, 56)
         return " ".join(words[:max_words]).upper()
 
     sentences = _split_sentences(summary)
@@ -178,15 +178,45 @@ def build_ch3_draft_from_item(
     except (TypeError, ValueError):
         edition_index = 1
 
-    clean_title_short = _smart_cut(title, 32)
+    clean_title_short = _smart_cut(title, 56)
     clean_source_short = _smart_cut(source_name, 16)
-    clean_detail = _smart_cut(fact_1, 40)
-    hook_templates = (
-        f"What can you infer from {clean_source_short}'s report on {clean_title_short}? {clean_detail}",
-        f"What should you look for in {clean_title_short}? {clean_source_short} reports: {clean_detail}",
-        f"What would you verify first in {clean_title_short}? {clean_source_short} reports: {clean_detail}",
+    # No tight pre-cut: the hook's own 120-char word-safe budget below does
+    # the clipping, so the tail ends on a whole phrase ("...growing a plant")
+    # instead of a dangling fragment ("...growing a").
+    clean_detail = _smart_cut(fact_1, 140)
+    hook_cores = (
+        f"What can you infer from {clean_source_short}'s report on {clean_title_short}?",
+        f"What should you look for in {clean_title_short}?",
+        f"What would you verify first in {clean_title_short}?",
     )
-    hook = _smart_cut(hook_templates[(edition_index - 1) % len(hook_templates)], 120)
+    hook_tails = (
+        clean_detail,
+        f"{clean_source_short} reports: {clean_detail}",
+        f"{clean_source_short} reports: {clean_detail}",
+    )
+    _hook_idx = (edition_index - 1) % len(hook_cores)
+    _hook_core = hook_cores[_hook_idx]
+    _hook_tail = hook_tails[_hook_idx]
+    # A long headline fills the 120-char budget by itself, so the detail
+    # clause is dropped entirely rather than word-cut into a dangling
+    # fragment the narration would read aloud ("...AI models work? It's a",
+    # observed 2026-12-14, CH3 edition22). Short headlines keep the detail;
+    # if the word-safe cut would still clip the tail mid-phrase (no terminal
+    # punctuation on the result), the tail is dropped instead of shipping a
+    # fragment like "...more like growing a".
+    if len(_hook_core) >= 100:
+        hook = _smart_cut(_hook_core, 120)
+    else:
+        _hook_combined = f"{_hook_core} {_hook_tail}"
+        if len(_hook_combined) <= 120:
+            hook = _hook_combined
+        else:
+            _hook_clipped = _smart_cut(_hook_combined, 120)
+            hook = (
+                _hook_clipped
+                if _hook_clipped.endswith((".", "!", "?", ":", '"', "'"))
+                else _smart_cut(_hook_core, 120)
+            )
     fact_4 = _smart_cut(
         sentences[3] if len(sentences) > 3 else f"Watch how {source_name} connects the key evidence behind this.",
         140,
@@ -196,7 +226,7 @@ def build_ch3_draft_from_item(
         {
             "shot_id": 1,
             "beat": "hook",
-            "on_screen": _smart_cut(title, 44).upper(),
+            "on_screen": _smart_cut(title, 56).upper(),
             "caption": hook,
             "narration": hook,
             "image_prompt": f"Dramatic documentary opening shot visualizing {title}, cinematic editorial photography, moody studio lighting",
