@@ -6,15 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-09T11:59:23.473407+00:00",
-   "subject": "trauma-bonding-short-1",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-09T12:00:45.552031+00:00",
    "subject": "trauma-bonding-short-2",
    "failed_criteria": []
@@ -2426,6 +2417,15 @@
     "images_per_shot": 1.0,
     "reuse_suspected": false
    }
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-14T01:13:51.928291+00:00",
+   "subject": "draft",
+   "failed_criteria": []
   },
   {
    "channel": "CH1",
