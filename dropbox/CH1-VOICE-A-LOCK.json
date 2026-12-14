@@ -1,0 +1,46 @@
+{
+  "scope": "Creative voice A selection and read-only restriction on the exact new Drive MP3. Does not change the separate owner-memory lock, channel workflow or YouTube publication state.",
+  "instruction": "User requested voice A with a slight heavier/darker treatment and to lock it.",
+  "owner_feedback": "No owner feedback received on the revised sample; the lock is not release approval.",
+  "engine": {
+    "name": "Kokoro-82M v1.0 q8 ONNX via kokoro-onnx 0.6.1",
+    "model_sha256": "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478",
+    "voice_tensor_sha256": "da5d135b424164916d75a68ffb4c2abce3d7d5ccc82dd1ee6cf447ce286145e6",
+    "voice": "am_onyx",
+    "language": "en-us",
+    "speed": 0.9,
+    "pitch_ratio": 0.98,
+    "inter_sentence_gap_seconds": 0.26,
+    "pitch_processing": "per sentence: asetrate=23520,aresample=24000,atempo=1.020408163",
+    "mastering": "highpass 45 Hz; 100 Hz EQ +2.8 dB; compressor 3:1; loudness target -14 LUFS, TP -2 dB; 44100 Hz stereo MP3"
+  },
+  "sample": {
+    "bytes": 581929,
+    "md5": "f325a29bbd3f63e01004435c903d7122",
+    "sha256": "0751f5016061732f614945352b4e3d52c658581b20707cf3a601256c995a17c9",
+    "dropbox_content_hash": "d2c21af9aa26af9864b0272a5db741fd692ce71a786f119f8b89dbce0b748e61",
+    "drive_id": "1_8iBI0JbKrTIf4Xjiz9CkRW9OpuWN7SD",
+    "drive_link": "https://drive.google.com/file/d/1_8iBI0JbKrTIf4Xjiz9CkRW9OpuWN7SD/view",
+    "dropbox_id": "id:n8Xhts0JH7UAAAAAAAAEWQ",
+    "drive_md5_verified": true,
+    "dropbox_hash_verified": true
+  },
+  "drive_content_restriction": {
+    "read_only": true,
+    "owner_restricted": false,
+    "observed_version": "8",
+    "note": "Prevents content edits on this Drive file; it does not lock the Dropbox copy or prevent all metadata/trash actions."
+  },
+  "clean_video": {
+    "bytes": 4067970,
+    "md5": "92e4da85764cbf0db61afda0468b64ae",
+    "sha256": "f64814843b65e560ade481db3b00d1f9688c3cf2db91f94dd3176cb4c94f0641",
+    "dropbox_content_hash": "cfef05937fc5cecf254935ef28453ac534cc75328fb97305b383bdf7b7871a48",
+    "drive_id": "1lR_88r6QaGGLoQiM3Hg9qcQiiUIymk5K",
+    "drive_link": "https://drive.google.com/file/d/1lR_88r6QaGGLoQiM3Hg9qcQiiUIymk5K/view",
+    "dropbox_id": "id:n8Xhts0JH7UAAAAAAAAEXA",
+    "drive_md5_verified": true,
+    "dropbox_hash_verified": true
+  },
+  "reproducibility": "Use the stored exact sample and recipe; no channel-wide automated voice-default configuration was modified."
+}
