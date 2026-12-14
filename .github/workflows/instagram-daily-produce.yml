@@ -8,7 +8,14 @@ name: Instagram Reels daily autopilot (fail-closed)
 
 on:
   schedule:
+    # Primary: three-hourly at :45. GitHub silently delays/drops scheduled
+    # events on this repo (same class as CH1's documented7.5-19h gaps,
+    # CH3's missed06:15 tick, and the watchdog's9.5h drought). The backup
+    # runs the SAME eight windows twenty minutes earlier at :05 -- a
+    # different scheduling slot -- halving the exposure; render-skip mode
+    # and the publish locks keep a double-fire harmless.
     - cron: "45 */3 * * *"
+    - cron: "5 */3 * * *"
   workflow_dispatch:
     inputs:
       draft_path:
