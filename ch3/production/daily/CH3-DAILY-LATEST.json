@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "19f12ca5f4c7",
-  "edition_index": 23,
-  "title": "Meta resolves outage after Instagram, Facebook and WhatsApp go down #Shorts",
-  "source_domain": "BBC.CO.UK",
+  "topic_id": "fad291ffeceb",
+  "edition_index": 24,
+  "title": "GitHub Sponsors is still not paying thousands of dollars to open source devs #Shorts",
+  "source_domain": "TADHGLEWIS.DEV",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-14T12:20:44+00:00",
+  "generated_at": "2026-12-14T12:58:08+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What should you look for in Meta resolves outage after Instagram, Facebook and?",
-  "logline": "AI-assisted CH3 Research Desk briefing summarizing primary-source reporting from BBC Technology on: Meta resolves outage after Instagram, Facebook and WhatsApp go down. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What should you look for in Meta resolves outage after Instagram, Facebook and?\n\nA Meta spokesperson says it resolved the issues \"as quickly as possible\" and apologised to users.\n\nSource: https://www.bbc.co.uk/news/articles/ckedq7xpxql7o?at_medium=RSS&at_campaign=rss\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What would you verify first in GitHub Sponsors is still not paying thousands of?",
+  "logline": "AI-assisted CH3 Research Desk briefing summarizing primary-source reporting from Hacker News on: GitHub Sponsors is still not paying thousands of dollars to open source devs. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What would you verify first in GitHub Sponsors is still not paying thousands of?\n\nArticle URL: https://tadhglewis.dev/github-sponsors-not-paid/ Comments URL: https://news.ycombinator.com/item?id=50888574 Points: 215 # Comments: 16\n\nSource: https://tadhglewis.dev/github-sponsors-not-paid/\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "Meta resolves outage after Instagram, Facebook and WhatsApp go down #Shorts",
-    "hook": "What should you look for in Meta resolves outage after Instagram, Facebook and?",
-    "caption": "What should you look for in Meta resolves outage after Instagram, Facebook and?\n\nA Meta spokesperson says it resolved the issues \"as quickly as possible\" and apologised to users.\n\nSource: https://www.bbc.co.uk/news/articles/ckedq7xpxql7o?at_medium=RSS&at_campaign=rss\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "seo_title": "GitHub Sponsors is still not paying thousands of dollars to open source devs #Shorts",
+    "hook": "What would you verify first in GitHub Sponsors is still not paying thousands of?",
+    "caption": "What would you verify first in GitHub Sponsors is still not paying thousands of?\n\nArticle URL: https://tadhglewis.dev/github-sponsors-not-paid/ Comments URL: https://news.ycombinator.com/item?id=50888574 Points: 215 # Comments: 16\n\nSource: https://tadhglewis.dev/github-sponsors-not-paid/\nProduced by CH3 Research Desk using disclosed AI narration and automated source logging.\n#Shorts #CH3ResearchDesk #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
     "primary_keyword": "CH3 Research Desk",
     "search_terms": [
       "CH3 Research Desk",
-      "Meta",
-      "resolves",
-      "outage",
-      "Instagram",
-      "Facebook",
-      "look",
-      "spokesperson",
-      "says",
-      "resolved",
-      "issues",
-      "quickly"
+      "https",
+      "URL",
+      "Comments",
+      "GitHub",
+      "Sponsors",
+      "still",
+      "paying",
+      "thousands",
+      "source",
+      "tadhglewis",
+      "dev"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "921c22bd642a75341cb1358dbe2ffc3e8254485d50b8c82e77fae5199a58ad41",
+    "source_sha256": "f7633a8d1217e0c21bd1f711dc15dfe86208b4a04746a9073f7ce1b3f2910bf3",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,47 +65,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "META RESOLVES OUTAGE AFTER INSTAGRAM, FACEBOOK AND",
-      "caption": "What should you look for in Meta resolves outage after Instagram, Facebook and?",
-      "narration": "What should you look for in Meta resolves outage after Instagram, Facebook and?",
-      "image_prompt": "Dramatic documentary opening shot visualizing Meta resolves outage after Instagram, Facebook and WhatsApp go down, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "Meta resolves outage after Instagram, Facebook and WhatsApp go down"
+      "on_screen": "GITHUB SPONSORS IS STILL NOT PAYING THOUSANDS OF",
+      "caption": "What would you verify first in GitHub Sponsors is still not paying thousands of?",
+      "narration": "What would you verify first in GitHub Sponsors is still not paying thousands of?",
+      "image_prompt": "Dramatic documentary opening shot visualizing GitHub Sponsors is still not paying thousands of dollars to open source devs, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "GitHub Sponsors is still not paying thousands of dollars to open source devs"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "A META SPOKESPERSON SAYS",
-      "caption": "A Meta spokesperson says it resolved the issues \"as quickly as possible\" and apologised to users.",
-      "narration": "A Meta spokesperson says it resolved the issues \"as quickly as possible\" and apologised to users.",
-      "image_prompt": "Close-up visual scene depicting A Meta spokesperson says it resolved the issues \"as quickly as possible\" and apologised to users., crisp modern science and technology documentary photography",
-      "editorial_query": "A Meta spokesperson says it resolved the issues \"as quickly as possible\" and apologised to users."
+      "on_screen": "ARTICLE URL HTTPS://TADHGLEWIS.DEV/GITHUB-SPONSORS-NOT-PAID/ COMMENTS",
+      "caption": "Article URL: https://tadhglewis.dev/github-sponsors-not-paid/ Comments URL: https://news.ycombinator.com/item?id=50888574 Points: 215 #",
+      "narration": "Article URL: https://tadhglewis.dev/github-sponsors-not-paid/ Comments URL: https://news.ycombinator.com/item?id=50888574 Points: 215 #",
+      "image_prompt": "Close-up visual scene depicting Article URL: https://tadhglewis.dev/github-sponsors-not-paid/ Comments URL: https://news.ycombinator.com/item?id=50888574 Points: 215 #, crisp modern science and technology documentary photography",
+      "editorial_query": "Article URL: https://tadhglewis.dev/github-sponsors-not-paid/ Comments URL: https://news.ycombinator.com/item?id=50888574 Points: 215 #"
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "RESEARCHERS AT BBC TECHNOLOGY",
-      "caption": "Researchers at BBC Technology just published the full findings.",
-      "narration": "Researchers at BBC Technology just published the full findings.",
-      "image_prompt": "Wide atmospheric documentary frame showing Researchers at BBC Technology just published the full findings., high contrast natural lighting, 8k",
-      "editorial_query": "Meta resolves outage after Instagram, Facebook and WhatsApp go down"
+      "on_screen": "RESEARCHERS AT HACKER NEWS",
+      "caption": "Researchers at Hacker News just published the full findings.",
+      "narration": "Researchers at Hacker News just published the full findings.",
+      "image_prompt": "Wide atmospheric documentary frame showing Researchers at Hacker News just published the full findings., high contrast natural lighting, 8k",
+      "editorial_query": "GitHub Sponsors is still not paying thousands of dollars to open source devs"
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at meta resolves outage after instagram, facebook and whatsapp go down.",
-      "narration": "That discovery shifts how experts look at meta resolves outage after instagram, facebook and whatsapp go down.",
-      "image_prompt": "Futuristic cinematic perspective on Meta resolves outage after Instagram, Facebook and WhatsApp go down, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "BBC Technology"
+      "caption": "That discovery shifts how experts look at github sponsors is still not paying thousands of dollars to open source devs.",
+      "narration": "That discovery shifts how experts look at github sponsors is still not paying thousands of dollars to open source devs.",
+      "image_prompt": "Futuristic cinematic perspective on GitHub Sponsors is still not paying thousands of dollars to open source devs, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "Hacker News"
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "WATCH HOW BBC TECHNOLOGY",
-      "caption": "Watch how BBC Technology connects the key evidence behind this.",
-      "narration": "Watch how BBC Technology connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on Meta resolves outage after Instagram, Facebook and WhatsApp go down, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "Meta resolves outage after Instagram, Facebook and WhatsApp go down"
+      "on_screen": "WATCH HOW HACKER NEWS",
+      "caption": "Watch how Hacker News connects the key evidence behind this.",
+      "narration": "Watch how Hacker News connects the key evidence behind this.",
+      "image_prompt": "Detailed macro analytical lens on GitHub Sponsors is still not paying thousands of dollars to open source devs, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "GitHub Sponsors is still not paying thousands of dollars to open source devs"
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW CH3 DESK",
       "caption": "Follow CH3 Research Desk for source-led explainers.",
       "narration": "Follow CH3 Research Desk for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Meta resolves outage after Instagram, Facebook and WhatsApp go down, cinematic 9:16",
-      "editorial_query": "Meta resolves outage after Instagram, Facebook and WhatsApp go down"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing GitHub Sponsors is still not paying thousands of dollars to open source devs, cinematic 9:16",
+      "editorial_query": "GitHub Sponsors is still not paying thousands of dollars to open source devs"
     }
   ],
   "voice_roles": [
@@ -127,17 +127,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "Meta resolves outage after Instagram, Facebook and WhatsApp go down",
-        "url": "https://www.bbc.co.uk/news/articles/ckedq7xpxql7o?at_medium=RSS&at_campaign=rss",
-        "captured_at_utc": "2026-12-14T12:20:44+00:00",
-        "snapshot_text": "Meta resolves outage after Instagram, Facebook and WhatsApp go down — A Meta spokesperson says it resolved the issues \"as quickly as possible\" and apologised to users. (Reported via BBC Technology: https://www.bbc.co.uk/news/articles/ckedq7xpxql7o?at_medium=RSS&at_campaign=rss)",
-        "content_sha256": "19f12ca5f4c7659c4de90dc86f94d60292faffe53cedc9a92ebca06d1ce0e28a"
+        "title": "GitHub Sponsors is still not paying thousands of dollars to open source devs",
+        "url": "https://tadhglewis.dev/github-sponsors-not-paid/",
+        "captured_at_utc": "2026-12-14T12:58:08+00:00",
+        "snapshot_text": "GitHub Sponsors is still not paying thousands of dollars to open source devs — Article URL: https://tadhglewis.dev/github-sponsors-not-paid/ Comments URL: https://news.ycombinator.com/item?id=50888574 Points: 215 # Comments: 16 (Reported via Hacker News: https://tadhglewis.dev/github-sponsors-not-paid/)",
+        "content_sha256": "fad291ffeceb5408f57c65174055aea9d382bfc778d1d1b39fedb47c580d76db"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "A Meta spokesperson says it resolved the issues \"as quickly as possible\" and apologised to users.",
+        "text": "Article URL: https://tadhglewis.dev/github-sponsors-not-paid/ Comments URL: https://news.ycombinator.com/item?id=50888574 Points: 215 # Comments: 16",
         "source_ids": [
           "SRC-LIVE-001"
         ]
