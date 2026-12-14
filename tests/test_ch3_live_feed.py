@@ -245,3 +245,29 @@ class TopicDirectionTests(unittest.TestCase):
             picked = feed.pick_unseen_item(items, root=_P(td))
         self.assertIsNotNone(picked)
         self.assertEqual(picked["url"], "https://h.example/5")
+
+    def test_every_shot_gets_its_own_editorial_query(self):
+        # Identical queries across shots fetched the same photo four times
+        # and the media QC refused the result (single_picture_video,
+        # run 49317935610). Each shot's query must be its own caption
+        # subject (or the source for the CTA), never a repeated title.
+        draft = feed.build_ch3_draft_from_item({
+            "title": "NASA Data to Discovery Challenge",
+            "url": "https://www.nasa.gov/news/data-to-discovery",
+            "source_name": "NASA Breaking",
+            "summary": (
+                "Participants will mine, integrate, and analyze open scientific data. "
+                "The challenge runs through spring with public finalists. "
+                "Winners receive computational resources for their teams. "
+                "Applications close next month for research groups."
+            ),
+        })
+        queries = [s.get("editorial_query") for s in draft["shots"]]
+        self.assertEqual(len(queries), len(draft["shots"]))
+        non_null = [q for q in queries if q]
+        self.assertEqual(
+            len(set(non_null)), len(non_null),
+            f"editorial queries must be distinct per shot: {queries}",
+        )
+        self.assertIn("NASA Breaking", non_null)  # CTA shot queries the source
+        self.assertTrue(all(f"Participants will mine" not in q or i == 1 for i, q in enumerate(queries)))

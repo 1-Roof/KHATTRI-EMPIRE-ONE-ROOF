@@ -1219,6 +1219,33 @@ def render_ch3_cinema_short(
             if shot_imgs[idx] is None:
                 shot_imgs[idx] = _ch3_procedural_backdrop(width, height, idx, edition_index)
 
+        # Content-hash dedupe: the same picture on several shots reads as a
+        # single_picture_video refusal no matter how good the photo is (NASA
+        # edition, run 49317935610: four shots shared one editorial query ->
+        # one NASA photo ->2 distinct pictures across137 samples <6). The
+        # later duplicate is replaced by that shot's own procedural plate,
+        # which the variety gate has measured as distinct per index.
+        _seen_picture_hashes: set[str] = set()
+        for idx in range(len(shot_imgs)):
+            _img = shot_imgs[idx]
+            if _img is None:
+                continue
+            try:
+                _digest = hashlib.sha256(_img.tobytes()).hexdigest()[:16]
+            except Exception:  # noqa: BLE001 - an unreadable frame stays as-is
+                continue
+            if _digest in _seen_picture_hashes:
+                _img = _ch3_procedural_backdrop(width, height, idx, edition_index)
+                shot_imgs[idx] = _img
+                visual_sources[idx] = "procedural_studio"
+                try:
+                    # the replacement must be recorded too, or a later shot
+                    # holding that same plate would slip through as a dup
+                    _digest = hashlib.sha256(_img.tobytes()).hexdigest()[:16]
+                except Exception:  # noqa: BLE001
+                    continue
+            _seen_picture_hashes.add(_digest)
+
         # Build speech-weighted 3–4 word viral caption cues aligned to exact shot audio windows
         shot_cues: list[list[dict[str, Any]]] = []
         if studio is not None:

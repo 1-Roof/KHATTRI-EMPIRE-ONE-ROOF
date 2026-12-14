@@ -429,3 +429,16 @@ class OwnerVisualDirectionTests(unittest.TestCase):
         self.assertIn("allow_wikimedia=False", src)
         # both the batch call and the single-fetch fallback must carry it
         self.assertGreaterEqual(src.count("allow_wikimedia=False"), 2)
+
+    def test_duplicate_picture_dedupe_runs_before_compose(self):
+        # NASA edition (run 49317935610): four shots shared one editorial
+        # query -> one photo -> media QC refused at2 distinct/137. The
+        # content-hash pass must stay in the renderer, and it must record
+        # the replacement plate's hash too (or a plate collision slips
+        # through as a duplicate).
+        src = self._engine_source()
+        self.assertIn("_seen_picture_hashes", src)
+        self.assertIn("single_picture_video", src)  # the failure it prevents, cited
+        # replacement hash is re-recorded inside the dup branch
+        dup_branch = src.split("if _digest in _seen_picture_hashes:")[1]
+        self.assertIn("_seen_picture_hashes.add(_digest)", dup_branch.split("# Build speech-weighted")[0])
