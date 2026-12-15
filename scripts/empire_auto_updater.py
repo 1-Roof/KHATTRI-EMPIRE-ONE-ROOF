@@ -25,6 +25,8 @@ import shutil
 import subprocess
 import sys
 import time
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -464,6 +466,120 @@ def run_auto_update(
     }
 
 
+# Declared cadence (hours) of the lanes whose GitHub `schedule` ticks are
+# best-effort only: GitHub silently drops scheduled events on this repo, so a
+# lane can go many windows without a single run. The catch-up below is woken
+# by workflow_run completions (a producer that DID run) instead of another
+# cron, so even one landing tick re-syncs every stale sibling.
+CATCH_UP_CADENCE_HOURS: dict[str, float] = {
+    "ch1-daily-produce.yml": 3.0,       # 0 */6 + 30 3,9,15,21 + 45 */3
+    "ch2-daily-produce.yml": 6.0,       # 0 */6
+    "ch3-daily-produce.yml": 3.0,       # 15 */3 + 45 */3
+    "instagram-daily-produce.yml": 3.0,  # 45 */3 + 5 */3
+    "facebook-daily-produce.yml": 6.0,   # 50 */6 + 20 1,7,13,19
+    "empire-auto-update.yml": 6.0,       # 20 */6 + 50 */6
+    "non-ch1-channel-kit-operations.yml": 6.0,  # 0 */6
+}
+# Slack on top of the cadence before a lane counts as dropped: 1.5x the
+# window plus half an hour absorbs late-but-landing runs without storming.
+_CATCH_UP_MAX_AGE_FACTOR = 1.5
+_CATCH_UP_MAX_AGE_SLACK_HOURS = 0.5
+
+
+def catch_up_stale_lanes(
+    *,
+    repo: str = "praveenkhattri51296-beep/KHATTRI-EMPIRE-ONE-ROOF",
+    token: str | None = None,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Dispatch main-branch runs for lanes whose newest run left their cadence.
+
+    Read-only against run history; the only write is a workflow_dispatch for
+    lanes that are genuinely overdue and not already queued or running.
+    Returns a secret-free JSON-able report. Never raises on API errors: a
+    transient failure is reported so the next wakeup retries it.
+    """
+    token = token if token is not None else os.environ.get("GITHUB_TOKEN")
+    now = now or datetime.now(timezone.utc)
+    report: dict[str, Any] = {
+        "ok": True,
+        "checked": len(CATCH_UP_CADENCE_HOURS),
+        "stale": [],
+        "dispatched": [],
+        "already_running": [],
+        "fresh": [],
+        "errors": {},
+    }
+    if not token:
+        report["ok"] = False
+        report["errors"]["token"] = "GITHUB_TOKEN missing"
+        print("::error title=Catch-up::GITHUB_TOKEN missing; stale lanes cannot be dispatched.")
+        print(json.dumps(report, sort_keys=True))
+        return report
+
+    headers = {
+        "User-Agent": "khattri-empire-auto-updater/catch-up",
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {token}",
+    }
+
+    def _request(url: str, *, payload: bytes | None = None) -> tuple[int, bytes]:
+        req = urllib.request.Request(
+            url,
+            data=payload,
+            headers={**headers, "Content-Type": "application/json"} if payload else headers,
+            method="POST" if payload else "GET",
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            return resp.status, resp.read()
+
+    for wf, cadence_hours in CATCH_UP_CADENCE_HOURS.items():
+        max_age_hours = cadence_hours * _CATCH_UP_MAX_AGE_FACTOR + _CATCH_UP_MAX_AGE_SLACK_HOURS
+        try:
+            status, raw = _request(
+                f"https://api.github.com/repos/{repo}/actions/workflows/{wf}/runs?branch=main&per_page=1"
+            )
+            if status != 200:
+                raise RuntimeError(f"runs HTTP {status}")
+            runs = (json.loads(raw.decode("utf-8")) or {}).get("workflow_runs") or []
+            if not runs:
+                report["stale"].append(wf)
+            else:
+                run = runs[0]
+                created = datetime.fromisoformat(str(run.get("created_at")).replace("Z", "+00:00"))
+                age_hours = (now - created).total_seconds() / 3600.0
+                run_state = str(run.get("status") or "")
+                if run_state in ("queued", "in_progress", "waiting", "requested"):
+                    report["already_running"].append(wf)
+                    continue
+                if age_hours <= max_age_hours:
+                    report["fresh"].append(wf)
+                    continue
+                report["stale"].append(wf)
+            d_status, _ = _request(
+                f"https://api.github.com/repos/{repo}/actions/workflows/{wf}/dispatches",
+                payload=json.dumps({"ref": "main"}).encode("utf-8"),
+            )
+            if d_status in (200, 201, 204):
+                report["dispatched"].append(wf)
+            else:
+                raise RuntimeError(f"dispatch HTTP {d_status}")
+        except Exception as exc:  # noqa: BLE001 - one lane's API error must not stop the rest
+            report["errors"][wf] = f"{type(exc).__name__}: {exc}"[:200]
+
+    if report["errors"]:
+        report["ok"] = False
+        for wf, err in report["errors"].items():
+            print(f"::warning title=Catch-up::{wf}: {err}")
+    print(
+        f"::notice title=Catch-up::checked={report['checked']} stale={len(report['stale'])} "
+        f"dispatched={len(report['dispatched'])} fresh={len(report['fresh'])} "
+        f"running={len(report['already_running'])} errors={len(report['errors'])}"
+    )
+    print(json.dumps(report, sort_keys=True))
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Khattri Empire 24/7 Auto-Clean + Auto-Test + Auto-Audit + Auto-Updater")
     parser.add_argument("--offline", action="store_true", help="Skip live RSS/GPU/Analytics network checks")
@@ -472,7 +588,22 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--write-state", type=Path, default=DEFAULT_STATE_PATH)
     parser.add_argument("--notify", action="store_true", help="Send summary alert on error/repair or --force-notify")
     parser.add_argument("--force-notify", action="store_true")
+    parser.add_argument(
+        "--catch-up-stale",
+        action="store_true",
+        help="Only dispatch producer lanes whose newest main run left its cadence (light, no state write)",
+    )
     args = parser.parse_args(argv)
+
+    if args.catch_up_stale:
+        # Light path: a dropped GitHub `schedule` tick for any producer lane is
+        # repaired by dispatching it from a workflow_run wakeup. Exit 0 on
+        # partial API errors so one transient failure cannot paint the whole
+        # auto-update lane red; the report and ::warning lines carry the truth
+        # and the next wakeup retries.
+        catch_up_stale_lanes()
+        return 0
+
 
     write_analytics = (ROOT / args.write_state).resolve() == DEFAULT_STATE_PATH.resolve()
     result = run_auto_update(
