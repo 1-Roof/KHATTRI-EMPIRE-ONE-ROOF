@@ -2,15 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-11T05:55:17.509812+00:00",
-   "subject": "splitting-short-2",
-   "failed_criteria": []
-  },
-  {
    "channel": "CH3",
    "ok": false,
    "score": 55,
@@ -2706,7 +2697,18 @@
    "graded_at_utc": "2026-12-15T21:18:29.657379+00:00",
    "subject": "draft",
    "failed_criteria": []
+  },
+  {
+   "channel": "Instagram",
+   "ok": false,
+   "score": 80,
+   "verdict": "NOT_PREMIUM_80",
+   "graded_at_utc": "2026-12-15T21:24:44.034704+00:00",
+   "subject": "IG-DAILY-LATEST",
+   "failed_criteria": [
+    "snappy_hook_present"
+   ]
   }
  ],
- "updated_at_utc": "2026-12-15T21:18:29.657633+00:00"
+ "updated_at_utc": "2026-12-15T21:24:44.035104+00:00"
 }
