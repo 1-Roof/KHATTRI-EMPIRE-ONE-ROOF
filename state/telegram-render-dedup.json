@@ -876,6 +876,19 @@
       "script_sha256": "f6c3293f0515da89c7687ae8f328aa4d23fa71b13eafb42595fc48caeab9a791",
       "video_sha256": "89f8901374443ff13c155726d550f24e6b809cc9aab29c46d7926449615bcd21",
       "voice_cues_count": 0
+    },
+    {
+      "base_assets_count": 8,
+      "base_assets_fingerprint": "5bec315db53babb8c8f70436000de01aa3e2bff63da59dfebb8b1a70595379ce",
+      "channel": "ch1",
+      "neural_cues_count": 0,
+      "neural_upgrade_fingerprint": "ce865765a702d3c854c2253f29a71390f388650a59799859089669508bb5b6c8",
+      "quality_verdict": "PASS",
+      "recorded_at_utc": "2026-12-15T16:16:05.401488+00:00",
+      "script_id": "moving-the-goalposts-long-0:519059c8080e",
+      "script_sha256": "519059c8080e8b091ec97551968c92de37b43ed4cae9718619db417cb90b3035",
+      "video_sha256": "cc523ffc16bf427c288d93f97feedc49577e203e0b199773821f3abbc22efca4",
+      "voice_cues_count": 0
     }
   ],
   "version": 1
