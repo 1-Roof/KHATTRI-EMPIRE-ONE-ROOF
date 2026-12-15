@@ -961,6 +961,30 @@ _STAR_ENTERTAINMENT_CUES = frozenset({
 })
 
 
+# Same polysemy class as star, measured2026-12-15: the noun "launch"
+# carries NASA's allowlist while meaning a product/business launch
+# ("Product launch event today", "Launch of the new app store" and
+# "Quarterly launch schedule announced" all passed). Rocket usage keeps
+# working because it never appears with these cues ("Launch pad ready
+# for liftoff" stays True; "Rocket launches..." matches on rocket).
+_LAUNCH_BUSINESS_CUES = frozenset({
+    "product", "products", "startup", "startups", "company", "companies",
+    "app", "apps", "service", "services", "platform", "platforms",
+    "quarterly", "earnings", "ceo", "founder", "founders", "funding",
+    "investor", "investors", "store", "website",
+})
+
+# Words whose everyday sense is NOT astronomical: with their cue set in
+# the query they may not carry the subject check alone. Any other space
+# term ("space station", "telescope", "rocket") still admits the
+# headline through the normal any() path.
+_WEAK_GATE_WORDS: dict[str, frozenset[str]] = {
+    "star": _STAR_ENTERTAINMENT_CUES,
+    "stars": _STAR_ENTERTAINMENT_CUES,
+    "launch": _LAUNCH_BUSINESS_CUES,
+}
+
+
 def _query_suits_nasa(query: str) -> bool:
     """NASA's corpus is space/earth science; skip it for any other topic.
 
@@ -972,11 +996,12 @@ def _query_suits_nasa(query: str) -> bool:
         w.translate(_STOP_TOKEN).casefold()
         for w in str(query or "").split()
     ]
-    star_cued = any(w in _STAR_ENTERTAINMENT_CUES for w in tokens)
+    token_set = set(tokens)
     for w in tokens:
         if not w:
             continue
-        if star_cued and w in ("star", "stars"):
+        cues = _WEAK_GATE_WORDS.get(w)
+        if cues is not None and token_set & cues:
             continue
         if w in _NASA_SPACE_TERMS:
             return True
