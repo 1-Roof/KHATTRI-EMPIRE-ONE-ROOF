@@ -1,6 +1,6 @@
 {
   "schema": "FREE_VIDEO_SOURCE_PROBE_V1",
-  "observed_at_utc": "2026-12-15T18:32:22.529677+00:00",
+  "observed_at_utc": "2026-12-15T18:42:01.050324+00:00",
   "nasa_video": {
     "status": 200,
     "hits": 405,
@@ -25,11 +25,17 @@
         "title": "CHEMTRAIL //// L\u2019Empoisonnement de masse est un crime de guerre men\u00e9 par les dir"
       }
     ],
+    "license_fields": {
+      "licenseurl": "",
+      "rights": "",
+      "license": ""
+    },
     "mp4_status": 200,
-    "mp4_error": "AttributeError"
+    "mp4_bytes": 100000,
+    "mp4_type": "video/mp4"
   },
   "usable": {
     "nasa_video": false,
-    "archive_org_video": false
+    "archive_org_video": true
   }
 }

@@ -1,8 +1,8 @@
 {
   "schema": "EMPIRE_AI_BRAIN_PROOF_V1",
-  "observed_at_utc": "2026-12-15T18:32:22.456337+00:00",
+  "observed_at_utc": "2026-12-15T18:42:00.996108+00:00",
   "question": "Reply with exactly one word: GREEN",
-  "latency_seconds": 40.92,
+  "latency_seconds": 21.58,
   "result": {
     "answered": true,
     "answer": "GREEN",
@@ -26,7 +26,7 @@
         "GEMINI_API_KEY",
         "GOOGLE_API_KEY"
       ],
-      "model": "gemini-3.5-flash-lite",
+      "model": "gemini-3.6-flash",
       "get_key_free": "https://aistudio.google.com/apikey"
     },
     {
