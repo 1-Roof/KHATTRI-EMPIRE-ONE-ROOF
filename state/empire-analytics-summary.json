@@ -1,11 +1,11 @@
 {
   "schema": "EMPIRE_ANALYTICS_SUMMARY_V1",
-  "updated_at_utc": "2026-12-15T08:47:48+00:00",
+  "updated_at_utc": "2026-12-15T14:00:21+00:00",
   "ok": true,
   "mode": "LIVE_READONLY_SYNC",
   "tracked_videos": 51,
-  "total_video_views": 4428,
-  "total_likes": 28,
+  "total_video_views": 4537,
+  "total_likes": 29,
   "channels": {
     "CH1": {
       "status": "OK",
@@ -13,7 +13,7 @@
       "channel_views": 5122,
       "subscribers": 28,
       "top_video_title": "The Dunning-Kruger Effect: Why the least competent people often sound more confident than you do",
-      "top_video_views": 913
+      "top_video_views": 936
     },
     "CH2": {
       "status": "OK",
@@ -29,7 +29,7 @@
       "channel_views": 407,
       "subscribers": 0,
       "top_video_title": "DeepSeek-v4.1-Flash-1214 #Shorts",
-      "top_video_views": 210
+      "top_video_views": 217
     },
     "Instagram": {
       "status": "OK",
