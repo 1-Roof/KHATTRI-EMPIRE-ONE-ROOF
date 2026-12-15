@@ -858,6 +858,108 @@ class StudioVisualLegTests(unittest.TestCase):
             for tag in original:
                 studio._note_fetch_failure(tag)
 
+    def test_nasa_query_ladder_shortens_a_headline_to_matching_content(self):
+        from scripts import empire_studio_assets as studio
+
+        ladder = studio._nasa_query_ladder(
+            "APOD: 2026 December 15 - Filaments on the Rotating Sun #Shorts"
+        )
+        self.assertTrue(ladder[0].startswith("APOD:"))
+        # the money rung: the three content words that actually match the
+        # image the story is about
+        self.assertIn("Filaments Rotating Sun", ladder)
+        # short rungs drop dates, hashtags and function words
+        for rung in ladder[1:]:
+            self.assertNotIn("#Shorts", rung)
+            self.assertFalse(any(w.isdigit() for w in rung.split()))
+
+    def test_nasa_fetch_walks_the_ladder_when_the_full_headline_has_no_matches(self):
+        from scripts import empire_studio_assets as studio
+
+        api_calls: list[str] = []
+
+        class _Resp:
+            status = 200
+
+            def __init__(self, data: bytes):
+                self._data = data
+
+            def read(self, n: int = -1) -> bytes:
+                return self._data if n < 0 else self._data[:n]
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+        def fake_urlopen(req, timeout=None):
+            url = getattr(req, "full_url", None) or str(req)
+            if "images-api.nasa.gov" in url:
+                api_calls.append(url)
+                if len(api_calls) == 1:
+                    return _Resp(json.dumps({"collection": {"items": []}}).encode())
+                return _Resp(
+                    json.dumps(
+                        {"collection": {"items": [{"links": [{"href": "https://example.test/a.jpg"}]}]}}
+                    ).encode()
+                )
+            return _Resp(b"x" * 20_000)
+
+        original = list(studio.take_fetch_failures())
+        try:
+            studio.take_fetch_failures()
+            with mock.patch.object(studio.urllib.request, "urlopen", side_effect=fake_urlopen):
+                data = studio._fetch_nasa_image(
+                    "APOD: 2026 December 15 - Filaments on the Rotating Sun #Shorts",
+                    variant=0,
+                )
+            self.assertTrue(data)
+            self.assertEqual(len(api_calls), 2)
+            self.assertIn("Filaments%20Rotating%20Sun", api_calls[1])
+            self.assertNotIn("nasa:no_candidates", studio.take_fetch_failures())
+        finally:
+            studio.take_fetch_failures()
+            for tag in original:
+                studio._note_fetch_failure(tag)
+
+    def test_editorial_headline_falls_back_to_the_prompt_backdrop_for_openverse(self):
+        """Run49537988259: prose headlines drew eight subject rejects while
+        the prompt's backdrop clause is a photo subject -- one extra
+        openverse attempt with it must happen for editorial callers."""
+        from scripts import empire_studio_assets as studio
+
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "scene.jpg"
+            with mock.patch.object(studio, "_fetch_pollinations_image", return_value=None), \
+                 mock.patch.object(studio, "_fetch_nasa_image") as nasa, \
+                 mock.patch.object(
+                     studio, "_fetch_openverse_image", side_effect=[None, None, b"x" * 20_000]
+                 ) as ov, \
+                 mock.patch.object(studio, "_validate_and_fit_image", return_value=True), \
+                 mock.patch.object(studio.time, "sleep"):
+                result = studio.fetch_cinematic_visual(
+                    "research desk overlooking glowing starfield nebula",
+                    out,
+                    editorial_query="Uru Okabe Teases Yajin Game Based on Manga",
+                )
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["source"], "openverse_cc0")
+        # two editorial attempts (one per round), then the backdrop rung
+        self.assertEqual(ov.call_count, 3)
+        self.assertEqual(
+            ov.call_args_list[0].args[0],
+            "Uru Okabe Teases Yajin Game Based on Manga",
+        )
+        self.assertEqual(
+            ov.call_args_list[2].args[0],
+            "research desk overlooking glowing starfield nebula",
+        )
+        # non-space headline: NASA must stay untouched
+        nasa.assert_not_called()
+
     def test_pollinations_paywall_short_circuits_the_rest_of_the_run(self):
         from scripts import empire_studio_assets as studio
 
