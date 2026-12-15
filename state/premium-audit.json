@@ -6,15 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-10T10:08:46.221309+00:00",
-   "subject": "future-faking-short-2",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-10T10:25:13.848096+00:00",
    "subject": "hoovering-long-0",
    "failed_criteria": []
@@ -2597,7 +2588,18 @@
    "graded_at_utc": "2026-12-15T07:03:22.724354+00:00",
    "subject": "draft",
    "failed_criteria": []
+  },
+  {
+   "channel": "Instagram",
+   "ok": false,
+   "score": 80,
+   "verdict": "NOT_PREMIUM_80",
+   "graded_at_utc": "2026-12-15T08:47:41.746146+00:00",
+   "subject": "IG-DAILY-LATEST",
+   "failed_criteria": [
+    "snappy_hook_present"
+   ]
   }
  ],
- "updated_at_utc": "2026-12-15T07:03:22.724714+00:00"
+ "updated_at_utc": "2026-12-15T08:47:41.746580+00:00"
 }
