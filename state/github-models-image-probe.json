@@ -1,11 +1,34 @@
 {
   "schema": "GH_MODELS_IMAGE_PROBE_V1",
-  "observed_at_utc": "2026-12-15T13:15:01.469871+00:00",
+  "observed_at_utc": "2026-12-15T13:22:09.843635+00:00",
   "catalog_status": 404,
   "catalog_source": null,
   "model_count": 0,
   "image_models": [],
   "generation": {
-    "skipped": "no image model in catalog"
+    "attempts": [
+      {
+        "model": "openai/gpt-image-1",
+        "status": null,
+        "has_b64": false,
+        "has_url": false,
+        "error": "JSONDecodeError"
+      },
+      {
+        "model": "openai/dall-e-3",
+        "status": null,
+        "has_b64": false,
+        "has_url": false,
+        "error": "JSONDecodeError"
+      },
+      {
+        "model": "black-forest-labs/flux-1-schnell",
+        "status": null,
+        "has_b64": false,
+        "has_url": false,
+        "error": "JSONDecodeError"
+      }
+    ],
+    "found": null
   }
 }
