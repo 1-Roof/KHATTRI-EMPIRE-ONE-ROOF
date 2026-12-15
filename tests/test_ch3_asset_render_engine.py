@@ -483,3 +483,55 @@ class HeadlineWrapTests(unittest.TestCase):
         font = self._font(73)
         lines = engine._ch3_wrap_headline("FOLLOW DEEP TRACE", font, 902)
         self.assertEqual(lines, ["FOLLOW DEEP TRACE"])
+
+
+class VisualSourceDiagnosticsTests(unittest.TestCase):
+    """A CH3 run that fell back to procedural plates must say so where the
+    API can read it back: the ::notice:: annotation and the result dict."""
+
+    def test_summary_counts_sources_and_drains_fetch_failures_once(self):
+        class _Studio:
+            def __init__(self):
+                self._failures = ["openverse:empty_results", "pollinations:http429"]
+
+            def take_fetch_failures(self):
+                drained, self._failures = self._failures, []
+                return drained
+
+        render = {
+            "visual_sources": [
+                "procedural_studio",
+                "pollinations_flux",
+                "procedural_studio",
+            ]
+        }
+        studio = _Studio()
+        summary = engine.visual_source_summary(render, studio)
+        self.assertEqual(
+            summary["visual_source_counts"],
+            {"procedural_studio": 2, "pollinations_flux": 1},
+        )
+        self.assertEqual(summary["visual_sources"], render["visual_sources"])
+        self.assertEqual(
+            summary["fetch_failures"],
+            ["openverse:empty_results", "pollinations:http429"],
+        )
+        # draining is one-shot: the next summary sees an empty ledger
+        self.assertEqual(
+            engine.visual_source_summary(render, studio)["fetch_failures"], []
+        )
+
+    def test_summary_tolerates_missing_studio_and_missing_sources(self):
+        summary = engine.visual_source_summary({}, None)
+        self.assertEqual(
+            summary,
+            {"visual_sources": [], "visual_source_counts": {}, "fetch_failures": []},
+        )
+
+    def test_cinema_path_surfaces_diagnostics_in_result_and_notice(self):
+        source = (ROOT / "scripts" / "ch3_asset_render_engine.py").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("visual_source_summary(render, _ch3_studio_mod())", source)
+        self.assertIn("::notice::CH3 visual sources counts=", source)
+        self.assertIn('"visual_diagnostics": diagnostics', source)
