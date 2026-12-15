@@ -622,14 +622,54 @@ def _fetch_pollinations_image(prompt: str, width: int, height: int, seed: int, t
         return None
 
 
+def _nasa_query_ladder(query: str) -> list[str]:
+    """Search phrases from the full headline down to its content words.
+
+    NASA's search ANDs every term (the same trap Openverse has): run
+    49537988259 asked for the whole APOD headline -- date, dash, "#Shorts"
+    included -- and got nasa:no_candidates twice, while "Filaments Rotating
+    Sun" matches the very image the story is about. The full query stays
+    first so the happy path never changes.
+    """
+    words = [w for w in str(query or "").split() if w]
+    if not words:
+        return []
+    ladder: list[str] = [" ".join(words)]
+    content = [
+        w for w in words
+        if w.casefold() not in _OPENVERSE_STOPWORDS
+        and not w.isdigit()
+        and not w.startswith("#")
+        and w.strip(".,;:!?–—-")
+    ]
+    if len(content) > 5:
+        ladder.append(" ".join(content[:5]))
+    if len(content) >= 3:
+        ladder.append(" ".join(content[-3:]))
+    elif content and content[0].casefold() != ladder[0].casefold():
+        ladder.append(" ".join(content))
+    seen: set[str] = set()
+    out: list[str] = []
+    for item in ladder:
+        key = item.casefold()
+        if key not in seen:
+            seen.add(key)
+            out.append(item)
+    return out
+
+
 def _fetch_nasa_image(query: str, timeout: float = 15.0, variant: int = 0) -> bytes | None:
-    q = urllib.parse.quote(query.strip()[:120], safe="")
-    api_url = f"https://images-api.nasa.gov/search?q={q}&media_type=image"
+    items: list[Any] = []
     try:
-        req = urllib.request.Request(api_url, headers={"User-Agent": "KhattriEmpireStudio/1.0"})
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            doc = json.loads(resp.read().decode("utf-8"))
-        items = ((doc.get("collection") or {}).get("items")) or []
+        for rung in _nasa_query_ladder(query) or [""]:
+            q = urllib.parse.quote(rung.strip()[:120], safe="")
+            api_url = f"https://images-api.nasa.gov/search?q={q}&media_type=image"
+            req = urllib.request.Request(api_url, headers={"User-Agent": "KhattriEmpireStudio/1.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                doc = json.loads(resp.read().decode("utf-8"))
+            items = ((doc.get("collection") or {}).get("items")) or []
+            if items:
+                break
         if not items:
             _note_fetch_failure("nasa:no_candidates")
             return None
@@ -1422,6 +1462,19 @@ def fetch_cinematic_visual(
             raw_wiki = _fetch_wikimedia_image(derived, variant=wiki_variant + round_idx)
             if raw_wiki and _validate_and_fit_image(raw_wiki, out_path, width, height):
                 return {"ok": True, "path": str(out_path), "source": "wikimedia_commons"}
+
+    # One last chance for editorial callers (CH3 always passes the headline):
+    # prose titles are what CC0 photo corpora reject all day (run49537988259:
+    # eight all_rejected_no_subject_match), while the prompt's backdrop
+    # clause is the photo subject -- the same phrase the no-editorial path
+    # already searches. CH1 never reaches this: query is empty there and its
+    # backdrop was already tried inside both rounds.
+    if query:
+        backdrop = _backdrop_phrase(prompt)
+        if backdrop and backdrop.casefold() != query.casefold():
+            raw_ov = _fetch_openverse_image(backdrop, variant=wiki_variant + 2)
+            if raw_ov and _validate_and_fit_image(raw_ov, out_path, width, height):
+                return {"ok": True, "path": str(out_path), "source": "openverse_cc0"}
 
     return {"ok": False, "reason": "remote_visual_unavailable"}
 
