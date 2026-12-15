@@ -6,15 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-11T05:54:28.165223+00:00",
-   "subject": "splitting-short-1",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-11T05:55:17.509812+00:00",
    "subject": "splitting-short-2",
    "failed_criteria": []
@@ -2706,7 +2697,16 @@
    "graded_at_utc": "2026-12-15T20:29:49.029715+00:00",
    "subject": "draft",
    "failed_criteria": []
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-15T21:18:29.657379+00:00",
+   "subject": "draft",
+   "failed_criteria": []
   }
  ],
- "updated_at_utc": "2026-12-15T20:29:49.030038+00:00"
+ "updated_at_utc": "2026-12-15T21:18:29.657633+00:00"
 }
