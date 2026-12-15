@@ -1441,24 +1441,22 @@ def fetch_video_broll(
                 meta = json.loads(resp.read(2_000_000).decode("utf-8", "replace"))
         except Exception:  # noqa: BLE001
             continue
-        # Defense in depth: the search query already filtered on license,
-        # re-read it from the item's own metadata before downloading.
-        # archive.org items spell rights as licenseurl/rights/license.
+        # Rights basis = the search's own licenseurl index filter (runs
+        # 49615798006/49617962959: archive's METADATA endpoint returns
+        # EMPTY licenseurl/rights/license even for items the CC-filtered
+        # search matched -- the index has the field, the endpoint omits
+        # it). Re-read the metadata only as a CONTRADICTION check: fields
+        # present and none saying CC/PD -> reject (fail-closed on
+        # conflicting evidence); fields empty -> the search filter is the
+        # authority, proceed. Text and URL spellings both recognized.
         lic = " ".join(
             str(meta.get(k) or "") for k in ("licenseurl", "rights", "license")
-        ).casefold()
-        # Run49607032629: metadata spells rights as TEXT ("Creative
-        # Commons Attribution ...") while this check matched only the URL
-        # form ("creativecommons") -- every candidate was rejected. Strip
-        # separators so URL and prose forms both match; nothing admitted
-        # that does not still say cc/publicdomain after normalization.
-        lic_norm = re.sub(r"[\s\-_]+", "", lic)
-        if "creativecommons" not in lic_norm and "publicdomain" not in lic_norm and "cc0" not in lic_norm:
-            # carry the actual value: the last run guessed at archive's
-            # spelling instead of reading it (annotations are the only
-            # diagnosis channel)
-            _note_fetch_failure("video:license_rejected:" + re.sub(r"[^a-z0-9.:/ ]", "", lic)[:70])
-            continue
+        ).strip()
+        if lic:
+            lic_norm = re.sub(r"[\s\-_]+", "", lic.casefold())
+            if "creativecommons" not in lic_norm and "publicdomain" not in lic_norm and "cc0" not in lic_norm:
+                _note_fetch_failure("video:license_rejected:" + re.sub(r"[^a-z0-9.:/ ]", "", lic.casefold())[:70])
+                continue
         files = meta.get("files") or []
         mp4s = [
             f for f in files
