@@ -1091,3 +1091,113 @@ class StoryLeadImageTests(unittest.TestCase):
             self.assertIn("lead:fetch_failed", failures)
         finally:
             studio.take_fetch_failures()  # never leak tags into other tests
+
+
+class VideoBrollTests(unittest.TestCase):
+    """Real video b-roll leg (owner 2026-12-15: still-image zoom is not
+    scene movement). archive.org CC search was proven live by probe run
+    49596733286 (real mp4 bytes streamed); these tests pin the gates the
+    connection must keep: subject eligibility, license re-read, and the
+    mp4 magic-byte check."""
+
+    MP4 = b"\x00\x00\x00\x20ftypisom" + b"\x00" * 150_000
+
+    @staticmethod
+    def _responses(payloads):
+        """payloads: list of (status, bytes) consumed in order."""
+        state = {"i": 0}
+
+        class _Resp:
+            def __init__(self, status, data):
+                self.status = status
+                self._data = data
+
+            def read(self, n=-1):
+                return self._data if n < 0 else self._data[:n]
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        def _open(req, timeout=None):
+            i = min(state["i"], len(payloads) - 1)
+            state["i"] += 1
+            st, data = payloads[i]
+            if st >= 400:
+                raise OSError(f"http {st}")
+            return _Resp(st, data)
+
+        return _open
+
+    def test_non_space_query_never_touches_the_network(self):
+        from scripts import empire_studio_assets as studio
+
+        with mock.patch.object(studio.urllib.request, "urlopen") as opener:
+            result = studio.fetch_video_broll(
+                "Uru Okabe Teases Yajin Game Based on Manga", Path("/tmp/x.mp4")
+            )
+        self.assertIsNone(result)
+        opener.assert_not_called()
+
+    def test_license_recheck_rejects_non_cc_items(self):
+        from scripts import empire_studio_assets as studio
+
+        search = json.dumps(
+            {"response": {"docs": [{"identifier": "item1"}]}}
+        ).encode()
+        meta = json.dumps(
+            {"licenseurl": "https://example.com/all-rights-reserved", "files": [{"name": "a.mp4", "size": "200000"}]}
+        ).encode()
+        with mock.patch.object(
+            studio.urllib.request, "urlopen", side_effect=self._responses([(200, search), (200, meta)])
+        ):
+            result = studio.fetch_video_broll(
+                "Filaments on the Rotating Sun", Path("/tmp/should-not-exist.mp4")
+            )
+        self.assertIsNone(result)
+
+    def test_mp4_magic_bytes_gate(self):
+        from scripts import empire_studio_assets as studio
+
+        search = json.dumps(
+            {"response": {"docs": [{"identifier": "item1"}]}}
+        ).encode()
+        meta = json.dumps(
+            {
+                "licenseurl": "https://creativecommons.org/licenses/by/4.0/",
+                "files": [{"name": "a.mp4", "size": "200000"}],
+            }
+        ).encode()
+        html = b"<html>not a video at all</html>"
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "clip.mp4"
+            with mock.patch.object(
+                studio.urllib.request, "urlopen",
+                side_effect=self._responses([(200, search), (200, meta), (200, html)]),
+            ):
+                result = studio.fetch_video_broll("Filaments on the Rotating Sun", out)
+        self.assertIsNone(result, "non-mp4 bytes must never be trusted")
+
+    def test_valid_cc_mp4_downloads(self):
+        from scripts import empire_studio_assets as studio
+
+        search = json.dumps(
+            {"response": {"docs": [{"identifier": "item1"}]}}
+        ).encode()
+        meta = json.dumps(
+            {
+                "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+                "files": [{"name": "a.mp4", "size": str(len(self.MP4))}],
+            }
+        ).encode()
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "clip.mp4"
+            with mock.patch.object(
+                studio.urllib.request, "urlopen",
+                side_effect=self._responses([(200, search), (200, meta), (200, self.MP4)]),
+            ):
+                result = studio.fetch_video_broll("Filaments on the Rotating Sun", out)
+            self.assertTrue(result and result["ok"], result)
+            self.assertEqual(out.read_bytes(), self.MP4)

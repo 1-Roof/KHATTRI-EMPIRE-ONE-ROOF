@@ -1379,6 +1379,110 @@ def _fetch_direct_image(url: str, timeout: float = 15.0) -> bytes | None:
         return None
 
 
+def fetch_video_broll(
+    query: str,
+    out_path: Path,
+    *,
+    timeout: int = 90,
+    max_bytes: int = 60_000_000,
+) -> dict[str, Any] | None:
+    """Download one short CC-licensed b-roll clip for a space story.
+
+    Owner 2026-12-15: zoom/pan on stills is not scene movement; real
+    video capability was probed live (run49596733286: archive.org
+    streamed real mp4 bytes, usable=True) and this is the connection
+    step. Rights: the archive.org search itself filters
+    ``licenseurl:*creativecommons.org*`` (CC-licensed only), the same
+    subject gate as the NASA image leg decides eligibility, and the
+    download must pass the mp4 magic-byte check before it is trusted.
+    Returns None on any miss -- the still legs remain the fallback.
+    """
+    q = (query or "").strip()
+    if not q or not _query_suits_nasa(q):
+        # Anime/non-space stories have no free, rights-clear video corpus
+        # we trust; the still legs cover them honestly.
+        return None
+    tokens = [w for w in re.findall(r"[a-z]{4,}", q.casefold()) if w not in _GENERIC_SUBJECT_TERMS]
+    terms = [w for w in tokens if w in _NASA_SPACE_TERMS][:6]
+    if not terms:
+        terms = ["space", "sun", "earth"]
+    title_clause = "(" + " OR ".join(terms) + ")"
+    search = (
+        "https://archive.org/advancedsearch.php?q="
+        + urllib.parse.quote(
+            f"mediatype:(movies) AND licenseurl:(*creativecommons.org*) AND title:{title_clause}",
+            safe="()*:.",
+        )
+        + "&fl[]=identifier&rows=5&page=1&output=json"
+    )
+    try:
+        req = urllib.request.Request(
+            search,
+            headers={"User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/praveenkhattri51296-beep/youtube-uploader)"},
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            docs = (json.loads(resp.read(1_000_000).decode("utf-8", "replace")).get("response") or {}).get("docs") or []
+    except Exception:  # noqa: BLE001
+        return None
+    for doc in docs[:3]:
+        ident = str(doc.get("identifier") or "")
+        if not ident:
+            continue
+        try:
+            mreq = urllib.request.Request(
+                f"https://archive.org/metadata/{ident}",
+                headers={"User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/praveenkhattri51296-beep/youtube-uploader)"},
+            )
+            with urllib.request.urlopen(mreq, timeout=20) as resp:
+                meta = json.loads(resp.read(2_000_000).decode("utf-8", "replace"))
+        except Exception:  # noqa: BLE001
+            continue
+        # Defense in depth: the search query already filtered on license,
+        # re-read it from the item's own metadata before downloading.
+        lic = str(meta.get("licenseurl") or "").casefold()
+        if "creativecommons" not in lic and "/publicdomain" not in lic and "cc0" not in lic:
+            continue
+        files = meta.get("files") or []
+        mp4s = [
+            f for f in files
+            if isinstance(f, dict)
+            and str(f.get("name", "")).lower().endswith((".mp4", ".mpeg4"))
+            and str(f.get("format", "")).lower() not in ("thumbnail", "poster")
+        ]
+        if not mp4s:
+            continue
+
+        def _size_of(f: dict[str, Any]) -> int:
+            try:
+                return int(f.get("size") or 0)
+            except (TypeError, ValueError):
+                return 0
+
+        mp4s.sort(key=_size_of)
+        for f in mp4s[:2]:
+            if _size_of(f) > max_bytes:
+                continue
+            url = f"https://archive.org/download/{ident}/{urllib.parse.quote(str(f['name']))}"
+            try:
+                dreq = urllib.request.Request(
+                    url,
+                    headers={"User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/praveenkhattri51296-beep/youtube-uploader)"},
+                )
+                with urllib.request.urlopen(dreq, timeout=timeout) as resp:
+                    data = resp.read(max_bytes + 1)
+            except Exception:  # noqa: BLE001
+                continue
+            if len(data) < 100_000 or data[4:8] != b"ftyp":
+                # not a real mp4 (magic bytes) or a stub -- never trusted
+                _note_fetch_failure("video:not_mp4")
+                continue
+            out_path = Path(out_path)
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_bytes(data)
+            return {"ok": True, "path": str(out_path), "identifier": ident, "bytes": len(data)}
+    return None
+
+
 def fetch_cinematic_visual(
     prompt: str,
     out_path: Path,

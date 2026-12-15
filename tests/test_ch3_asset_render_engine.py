@@ -634,3 +634,59 @@ class SceneMotionTests(unittest.TestCase):
         lift = mean_motion - mean_bare
         self.assertGreater(lift, 0.0, "the layer must actually draw")
         self.assertLess(lift, 6.0, "atmosphere only: luminance lift stays tiny")
+
+
+class VideoBrollFrameTests(unittest.TestCase):
+    """Decoded b-roll frames: index math stays in shot time, and the
+    extractor either returns a usable frame sequence or honestly [] (the
+    still legs remain the fallback)."""
+
+    def test_frame_index_advances_and_loops(self):
+        from scripts import ch3_asset_render_engine as engine
+
+        self.assertEqual(engine._video_frame_index(0.0, 48), 0)
+        self.assertEqual(engine._video_frame_index(0.5, 48), 12)
+        # past the end wraps (looping clip), never IndexError
+        self.assertEqual(engine._video_frame_index(99.0, 48), 99 * 24 % 48)
+        self.assertEqual(engine._video_frame_index(-1.0, 48), 0)
+        self.assertEqual(engine._video_frame_index(1.0, 0), 0)
+
+    def test_extractor_returns_sized_frames_or_empty(self):
+        import subprocess as sp
+        import tempfile
+
+        from scripts import ch3_asset_render_engine as engine
+
+        ffmpeg = engine._ffmpeg_exe()
+        if not ffmpeg:
+            self.skipTest("ffmpeg unavailable")
+        with tempfile.TemporaryDirectory() as tmp:
+            clip = Path(tmp) / "src.mp4"
+            #2 seconds of test pattern at320x180 (landscape -> cover-crop)
+            sp.run(
+                [ffmpeg, "-y", "-loglevel", "error", "-f", "lavfi",
+                 "-i", "testsrc2=duration=2:size=320x180:rate=24",
+                 str(clip)],
+                check=True, timeout=60,
+            )
+            frames = engine._extract_video_frames(
+                clip, Path(tmp) / "seq", width=360, height=640
+            )
+            self.assertGreaterEqual(len(frames), 8)
+            from PIL import Image
+
+            im = Image.open(frames[0])
+            self.assertEqual(im.size, (360, 640), "cover-crop must fill the canvas")
+
+    def test_extractor_fails_closed_on_missing_clip(self):
+        import tempfile
+
+        from scripts import ch3_asset_render_engine as engine
+
+        if not engine._ffmpeg_exe():
+            self.skipTest("ffmpeg unavailable")
+        with tempfile.TemporaryDirectory() as tmp:
+            frames = engine._extract_video_frames(
+                Path(tmp) / "nope.mp4", Path(tmp) / "seq", width=360, height=640
+            )
+        self.assertEqual(frames, [])
