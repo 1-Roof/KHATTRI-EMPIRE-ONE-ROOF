@@ -770,7 +770,9 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
                 "nebula", self._spec(), editorial_query="orion nebula"
             )
         self.assertEqual(result["source"], "nasa_images")
-        nasa.assert_called_once_with("orion nebula")
+        # variant rides along so consecutive scenes rotate NASA candidates
+        # instead of collapsing onto one hero image (default seed=1)
+        nasa.assert_called_once_with("orion nebula", variant=1)
 
     def test_nasa_is_skipped_for_a_non_space_editorial_query(self):
         """A news headline must not pull a fuzzy space hit from NASA.

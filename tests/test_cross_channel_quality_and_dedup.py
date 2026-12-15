@@ -744,3 +744,107 @@ class KenBurnsTravelTests(unittest.TestCase):
         """The direction alternation is the look of the channel, not incidental."""
         self.assertGreater(self._zoom_at(1.0, 0), self._zoom_at(0.0, 0))
         self.assertLess(self._zoom_at(1.0, 1), self._zoom_at(0.0, 1))
+
+
+class StudioVisualLegTests(unittest.TestCase):
+    """The remote visual legs behind every channel's real-photograph scenes.
+
+    Run49529470141 diagnosed CH3's grey procedural panels: Pollinations is
+    paywalled (http402), Openverse rejected every candidate on subject match,
+    and NASA -- the perfect corpus for that day's APOD headline -- was never
+    even asked because "sun"/"apod" were missing from the subject allowlist.
+    """
+
+    def test_nasa_allowlist_admits_space_headlines_and_rejects_anime_news(self):
+        from scripts import empire_studio_assets as studio
+
+        self.assertTrue(
+            studio._query_suits_nasa(
+                "APOD: 2026 December 15 - Filaments on the Rotating Sun #Shorts"
+            )
+        )
+        self.assertTrue(studio._query_suits_nasa("The Rotating Sun throws a flare"))
+        # the original gate still holds: an anime-news headline must not pull
+        # a fuzzy space photograph
+        self.assertFalse(
+            studio._query_suits_nasa("Uru Okabe Teases Yajin Game Based on Manga")
+        )
+
+    def test_nasa_fetch_rotates_candidates_by_variant(self):
+        from scripts import empire_studio_assets as studio
+
+        items = [
+            {"links": [{"href": f"https://example.test/img{i}.jpg"}]}
+            for i in range(4)
+        ]
+        payload = json.dumps({"collection": {"items": items}}).encode("utf-8")
+
+        class _Resp:
+            status = 200
+
+            def __init__(self, data: bytes):
+                self._data = data
+
+            def read(self, n: int = -1) -> bytes:
+                return self._data if n < 0 else self._data[:n]
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+        calls: list[str] = []
+
+        def fake_urlopen(req, timeout=None):
+            url = getattr(req, "full_url", None) or str(req)
+            calls.append(url)
+            if "images-api.nasa.gov" in url:
+                return _Resp(payload)
+            return _Resp(b"x" * 20_000)
+
+        with mock.patch.object(studio.urllib.request, "urlopen", side_effect=fake_urlopen):
+            first = studio._fetch_nasa_image("APOD sun", variant=0)
+            second = studio._fetch_nasa_image("APOD sun", variant=1)
+        self.assertTrue(first)
+        self.assertTrue(second)
+        image_urls = [u for u in calls if "example.test" in u]
+        self.assertGreaterEqual(len(image_urls), 2)
+        self.assertIn("img0.jpg", image_urls[0])
+        self.assertIn("img1.jpg", image_urls[1])
+
+    def test_pollinations_paywall_short_circuits_the_rest_of_the_run(self):
+        from scripts import empire_studio_assets as studio
+
+        err = studio.urllib.error.HTTPError(
+            "https://image.pollinations.ai/prompt/x", 402, "Payment Required", None, None
+        )
+        calls: list[str] = []
+
+        def boom(*args, **kwargs):
+            calls.append("network")
+            raise err
+
+        original = studio._POLLINATIONS_PAYWALLED
+        studio._POLLINATIONS_PAYWALLED = False
+        try:
+            with mock.patch.object(studio.urllib.request, "urlopen", side_effect=boom):
+                self.assertIsNone(
+                    studio._fetch_pollinations_image(
+                        "a prompt", width=768, height=1344, seed=1, timeout=1
+                    )
+                )
+                self.assertTrue(studio._POLLINATIONS_PAYWALLED)
+                # second call must not touch the network at all
+                self.assertIsNone(
+                    studio._fetch_pollinations_image(
+                        "a prompt", width=768, height=1344, seed=1, timeout=1
+                    )
+                )
+            self.assertEqual(len(calls), 1)
+            self.assertTrue(
+                any("http402" in f for f in studio.take_fetch_failures())
+            )
+        finally:
+            studio._POLLINATIONS_PAYWALLED = original
+            studio.take_fetch_failures()

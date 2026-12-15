@@ -566,12 +566,24 @@ def take_fetch_failures() -> list[str]:
     return drained
 
 
+# Pollinations' free tier now answers http402 (PAYMENT REQUIRED) for nearly
+# every request (run49529470141: ten 402s against one success -- the paywall
+# is the steady state). The verdict is deterministic within a process, so
+# once seen every later call short-circuits instead of re-asking a paywalled
+# endpoint; scenes go straight to the editorial legs below, which is where
+# the real photographs come from anyway. Reset only by starting a new run.
+_POLLINATIONS_PAYWALLED = False
+
+
 def _fetch_pollinations_image(prompt: str, width: int, height: int, seed: int, timeout: float = 45.0) -> bytes | None:
     #45s not24s: a768x1344 Flux generation routinely exceeds24s when the
     # batch is warm and the provider is queueing, and a timeout here does not
     # read as "slow" downstream -- it reads as no image, and the scene goes
     # to the synthetic plate the variety gate refuses.
     # Keep aspect ratio exact while asking Flux for crisp 768-side generation
+    global _POLLINATIONS_PAYWALLED
+    if _POLLINATIONS_PAYWALLED:
+        return None
     if height > width:
         gw, gh = 768, 1344
     elif width > height:
@@ -602,13 +614,15 @@ def _fetch_pollinations_image(prompt: str, width: int, height: int, seed: int, t
             return data
     except urllib.error.HTTPError as exc:
         _note_fetch_failure(f"pollinations:http{exc.code}")
+        if exc.code == 402:
+            _POLLINATIONS_PAYWALLED = True
         return None
     except Exception as exc:
         _note_fetch_failure(f"pollinations:{type(exc).__name__}")
         return None
 
 
-def _fetch_nasa_image(query: str, timeout: float = 15.0) -> bytes | None:
+def _fetch_nasa_image(query: str, timeout: float = 15.0, variant: int = 0) -> bytes | None:
     q = urllib.parse.quote(query.strip()[:120], safe="")
     api_url = f"https://images-api.nasa.gov/search?q={q}&media_type=image"
     try:
@@ -616,15 +630,29 @@ def _fetch_nasa_image(query: str, timeout: float = 15.0) -> bytes | None:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             doc = json.loads(resp.read().decode("utf-8"))
         items = ((doc.get("collection") or {}).get("items")) or []
-        for item in items[:5]:
+        # Flatten candidates across the whole first page and rotate by
+        # variant: a space topic can then fill several shots with different
+        # NASA photographs instead of one hero image plus procedural plates
+        # (content-hash dedupe would otherwise collapse every repeat to a
+        # plate). Same download validator as every other leg.
+        hrefs: list[str] = []
+        for item in items[:15]:
             for link in item.get("links") or []:
                 href = str(link.get("href") or "")
                 if href.startswith("https://") and href.lower().endswith((".jpg", ".jpeg", ".png")):
-                    r2 = urllib.request.Request(href, headers={"User-Agent": "KhattriEmpireStudio/1.0"})
-                    with urllib.request.urlopen(r2, timeout=timeout) as ir:
-                        data = ir.read(16_000_000)
-                        if len(data) > 12_000:
-                            return data
+                    hrefs.append(href)
+        if not hrefs:
+            return None
+        start = variant % len(hrefs)
+        for href in hrefs[start:] + hrefs[:start]:
+            try:
+                r2 = urllib.request.Request(href, headers={"User-Agent": "KhattriEmpireStudio/1.0"})
+                with urllib.request.urlopen(r2, timeout=timeout) as ir:
+                    data = ir.read(16_000_000)
+                    if len(data) > 12_000:
+                        return data
+            except Exception:  # noqa: BLE001 - one dead candidate must not sink the search
+                continue
     except Exception:
         return None
     return None
@@ -847,6 +875,11 @@ _NASA_SPACE_TERMS = frozenset({
     "rocket", "launch", "telescope", "cosmos", "universe", "satellite",
     "astronaut", "comet", "asteroid", "solar", "sky", "weather", "climate",
     "ocean", "volcano", "hurricane", "orion",
+    # Run49529470141 shipped four procedural plates on an APOD headline
+    # ("Filaments on the Rotating Sun") because neither "sun" nor "apod" was
+    # here -- NASA's own picture-of-the-day is the most on-topic image that
+    # corpus can return, so the subject gate must not skip it.
+    "sun", "apod",
 })
 
 _STOP_TOKEN = str.maketrans("", "", ".,;:!?\"'()[]{}")
@@ -1332,7 +1365,7 @@ def fetch_cinematic_visual(
         # either (subject allowlist, see _query_suits_nasa).
         # Wikimedia searches anything, so it gets a chance on every scene.
         if query and _query_suits_nasa(query):
-            raw_nasa = _fetch_nasa_image(query)
+            raw_nasa = _fetch_nasa_image(query, variant=wiki_variant + round_idx)
             if raw_nasa and _validate_and_fit_image(raw_nasa, out_path, width, height):
                 return {"ok": True, "path": str(out_path), "source": "nasa_images"}
 
