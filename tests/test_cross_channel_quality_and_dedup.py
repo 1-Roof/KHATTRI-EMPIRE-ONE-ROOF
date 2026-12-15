@@ -770,6 +770,81 @@ class StudioVisualLegTests(unittest.TestCase):
             studio._query_suits_nasa("Uru Okabe Teases Yajin Game Based on Manga")
         )
 
+    def test_pollinations_style_tail_switches_with_visual_style(self):
+        """Owner direction 2026-12-15: anime_inspired requests must change
+        the generated prompt's style tail; the default stays photoreal.
+        (URL capture through the real _fetch_pollinations_image path.)"""
+        import urllib.parse
+        import urllib.request as ur
+
+        from scripts import empire_studio_assets as studio
+
+        captured: list[str] = []
+
+        class _Resp:
+            status = 200
+            headers = {"Content-Type": "image/jpeg"}
+
+            def read(self, n=-1):
+                return b"\xff\xd8" + b"x" * 9000
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        def fake_urlopen(req, timeout=None):
+            captured.append(getattr(req, "full_url", str(req)))
+            return _Resp()
+
+        orig_paywall = studio._POLLINATIONS_PAYWALLED
+        studio._POLLINATIONS_PAYWALLED = False
+        try:
+            with mock.patch.object(ur, "urlopen", side_effect=fake_urlopen):
+                studio._fetch_pollinations_image(
+                    "a rocket over the ocean", 720, 1280, seed=5,
+                    visual_style="anime_inspired",
+                )
+                studio._fetch_pollinations_image(
+                    "a rocket over the ocean", 720, 1280, seed=6,
+                )
+        finally:
+            studio._POLLINATIONS_PAYWALLED = orig_paywall
+
+        self.assertEqual(len(captured), 2, captured)
+        anime_url = urllib.parse.unquote(captured[0])
+        photo_url = urllib.parse.unquote(captured[1])
+        self.assertIn("anime-inspired illustration", anime_url)
+        self.assertIn("cel shading", anime_url)
+        self.assertNotIn("photorealistic", anime_url)
+        self.assertIn("photorealistic cinema photography", photo_url)
+        self.assertNotIn("anime-inspired", photo_url)
+        # text/watermark bans hold for BOTH styles
+        for u in (anime_url, photo_url):
+            self.assertIn("no watermark", u)
+
+    def test_batch_passes_visual_style_through_to_the_ai_leg(self):
+        from scripts import empire_studio_assets as studio
+
+        seen: list[dict] = []
+
+        def fake_fetch(prompt, out_path, **kw):
+            seen.append(dict(kw))
+            return {"ok": True, "source": "pollinations_flux"}
+
+        with mock.patch.object(studio, "fetch_cinematic_visual", side_effect=fake_fetch):
+            studio.fetch_cinematic_visuals_batch(
+                [
+                    {"prompt": "p1", "out_path": "/tmp/a.jpg", "seed": 1,
+                     "visual_style": "anime_inspired"},
+                    {"prompt": "p2", "out_path": "/tmp/b.jpg", "seed": 2},
+                ]
+            )
+        self.assertEqual(len(seen), 2)
+        self.assertEqual(seen[0].get("visual_style"), "anime_inspired")
+        self.assertIsNone(seen[1].get("visual_style"))
+
     def test_star_polysemy_needs_sky_context_not_entertainment(self):
         """Measured 2026-12-15: 'Movie star spotted at premiere' and
         'Stock star performer rises' both passed the NASA gate on the bare

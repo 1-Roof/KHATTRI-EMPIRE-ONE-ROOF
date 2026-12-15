@@ -575,7 +575,32 @@ def take_fetch_failures() -> list[str]:
 _POLLINATIONS_PAYWALLED = False
 
 
-def _fetch_pollinations_image(prompt: str, width: int, height: int, seed: int, timeout: float = 45.0) -> bytes | None:
+# Owner direction 2026-12-15: CH3 presents space stories with original
+# anime-inspired visuals where suitable (the real story photo stays the
+# fact anchor; scene shots may take the anime treatment). "Original" =
+# no artist/style-name prompts, no text -- just the style qualities.
+_POLLINATIONS_STYLE_TAILS: dict[str, str] = {
+    "photoreal": (
+        "photorealistic cinema photography, dramatic atmospheric lighting, "
+        "shallow depth of field, ultra sharp 8k, no text, no words, no letters, no watermark"
+    ),
+    "anime_inspired": (
+        "original anime-inspired illustration, cel shading, clean line art, "
+        "vibrant cosmic palette, cinematic composition, no text, no words, "
+        "no letters, no watermark"
+    ),
+}
+
+
+def _fetch_pollinations_image(
+    prompt: str,
+    width: int,
+    height: int,
+    seed: int,
+    timeout: float = 45.0,
+    *,
+    visual_style: str = "photoreal",
+) -> bytes | None:
     #45s not24s: a768x1344 Flux generation routinely exceeds24s when the
     # batch is warm and the provider is queueing, and a timeout here does not
     # read as "slow" downstream -- it reads as no image, and the scene goes
@@ -590,10 +615,10 @@ def _fetch_pollinations_image(prompt: str, width: int, height: int, seed: int, t
         gw, gh = 1344, 768
     else:
         gw, gh = 1024, 1024
-    full_prompt = (
-        f"{prompt.strip()}, photorealistic cinema photography, dramatic atmospheric lighting, "
-        "shallow depth of field, ultra sharp 8k, no text, no words, no letters, no watermark"
+    style_tail = _POLLINATIONS_STYLE_TAILS.get(
+        visual_style, _POLLINATIONS_STYLE_TAILS["photoreal"]
     )
+    full_prompt = f"{prompt.strip()}, {style_tail}"
     q = urllib.parse.quote(full_prompt, safe="")
     url = f"https://image.pollinations.ai/prompt/{q}?model=flux&width={gw}&height={gh}&seed={seed}&nologo=true&enhance=true"
     req = urllib.request.Request(url, headers={"User-Agent": "KhattriEmpireStudio/1.0"})
@@ -1563,8 +1588,15 @@ def fetch_cinematic_visual(
     editorial_query: str | None = None,
     allow_wikimedia: bool = True,
     lead_image_url: str | None = None,
+    visual_style: str | None = None,
 ) -> dict[str, Any]:
-    """Fetch & cache a crisp real AI or editorial photograph at out_path."""
+    """Fetch & cache a crisp real AI or editorial photograph at out_path.
+
+    visual_style only shapes the AI-generation leg's prompt tail
+    ("anime_inspired" vs the default "photoreal"); the editorial legs
+    (NASA/Openverse/Wikimedia) still return real photographs either way,
+    so a style miss degrades to a topic-matched photo, never a mismatch.
+    """
     out_path = Path(out_path)
     # The disk cache used to short-circuit on file size alone. That is how a bad
     # image becomes permanent: any cached plate above 10 KB was served forever,
@@ -1619,7 +1651,11 @@ def fetch_cinematic_visual(
 
         # 1. Pollinations Flux AI scene matching the exact shot prompt
         raw = _fetch_pollinations_image(
-            prompt, width=width, height=height, seed=seed_int + round_idx * 7919
+            prompt,
+            width=width,
+            height=height,
+            seed=seed_int + round_idx * 7919,
+            visual_style=visual_style or "photoreal",
         )
         if raw and _validate_and_fit_image(raw, out_path, width, height):
             return {"ok": True, "path": str(out_path), "source": "pollinations_flux"}
@@ -1720,6 +1756,7 @@ def fetch_cinematic_visuals_batch(
             editorial_query=spec.get("editorial_query"),
             allow_wikimedia=allow_wikimedia,
             lead_image_url=spec.get("lead_image_url"),
+            visual_style=spec.get("visual_style"),
         )
 
     with ThreadPoolExecutor(max_workers=max(1, min(max_workers, len(specs)))) as pool:
