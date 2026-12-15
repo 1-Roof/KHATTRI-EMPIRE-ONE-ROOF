@@ -154,17 +154,16 @@ jobs:
                               token, {"model": mid, "prompt": prompt, "n": 1, "size": "1024x1024"}))
           hf_token = os.environ.get("HF_TOKEN") or ""
           if hf_token:
+              # Run49553363324: /together answered400 "Direct requests to
+              # /together are no longer supported. Use /v1/..." and the
+              # legacy api-inference host is gone (URLError) -- so the
+              # router's OpenAI-compatible /v1/images/generations is the
+              # path its own error message points at.
               targets.append((
                   "black-forest-labs/FLUX.1-schnell",
-                  "https://router.huggingface.co/together/v1/images/generations",
+                  "https://router.huggingface.co/v1/images/generations",
                   hf_token,
                   {"model": "black-forest-labs/FLUX.1-schnell", "prompt": prompt, "n": 1},
-              ))
-              targets.append((
-                  "black-forest-labs/FLUX.1-schnell (legacy)",
-                  "https://api-inference.huggingface.co/models/black-forest-labs/FLUX.1-schnell",
-                  hf_token,
-                  {"inputs": prompt},
               ))
           attempts: list[dict] = []
           found = None
