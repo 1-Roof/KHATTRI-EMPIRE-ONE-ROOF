@@ -813,6 +813,51 @@ class StudioVisualLegTests(unittest.TestCase):
         self.assertIn("img0.jpg", image_urls[0])
         self.assertIn("img1.jpg", image_urls[1])
 
+    def test_nasa_misses_leave_a_named_reason_for_the_annotation(self):
+        """Run49534305961: NASA was asked for an APOD headline, returned
+        nothing, and recorded no trace -- every exit must leave a tag."""
+        from scripts import empire_studio_assets as studio
+
+        class _Resp:
+            status = 200
+
+            def __init__(self, data: bytes):
+                self._data = data
+
+            def read(self, n: int = -1) -> bytes:
+                return self._data if n < 0 else self._data[:n]
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+        original = list(studio.take_fetch_failures())
+        try:
+            studio.take_fetch_failures()  # drain stale entries
+            with mock.patch.object(
+                studio.urllib.request,
+                "urlopen",
+                return_value=_Resp(json.dumps({"collection": {"items": []}}).encode()),
+            ):
+                self.assertIsNone(studio._fetch_nasa_image("APOD sun", variant=0))
+            self.assertIn("nasa:no_candidates", studio.take_fetch_failures())
+
+            with mock.patch.object(
+                studio.urllib.request,
+                "urlopen",
+                side_effect=studio.urllib.error.HTTPError(
+                    "https://images-api.nasa.gov/search", 503, "Unavailable", None, None
+                ),
+            ):
+                self.assertIsNone(studio._fetch_nasa_image("APOD sun", variant=0))
+            self.assertIn("nasa:http503", studio.take_fetch_failures())
+        finally:
+            studio.take_fetch_failures()
+            for tag in original:
+                studio._note_fetch_failure(tag)
+
     def test_pollinations_paywall_short_circuits_the_rest_of_the_run(self):
         from scripts import empire_studio_assets as studio
 
