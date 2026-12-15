@@ -6,15 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-10T21:06:28.110799+00:00",
-   "subject": "breadcrumbing-short-2",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-10T21:35:17.717527+00:00",
    "subject": "breadcrumbing-long-0",
    "failed_criteria": []
@@ -2664,7 +2655,16 @@
    "graded_at_utc": "2026-12-15T15:34:02.072208+00:00",
    "subject": "draft",
    "failed_criteria": []
+  },
+  {
+   "channel": "Instagram",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-15T15:46:10.701149+00:00",
+   "subject": "IG-DAILY-LATEST",
+   "failed_criteria": []
   }
  ],
- "updated_at_utc": "2026-12-15T15:34:02.072475+00:00"
+ "updated_at_utc": "2026-12-15T15:46:10.701729+00:00"
 }
