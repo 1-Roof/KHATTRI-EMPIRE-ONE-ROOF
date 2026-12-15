@@ -997,3 +997,97 @@ class StudioVisualLegTests(unittest.TestCase):
         finally:
             studio._POLLINATIONS_PAYWALLED = original
             studio.take_fetch_failures()
+
+
+class StoryLeadImageTests(unittest.TestCase):
+    """Story lead image (og:image): first choice, NASA-gated, non-fatal.
+
+    Run49569766070 rendered a solar-filaments APOD story with press photos
+    instead of the APOD image itself. The story's own picture now leads
+    shot1 -- but only from NASA properties (public domain), and a failed
+    lead download falls through to the existing legs, never a hard stop.
+    """
+
+    def _gradient_jpeg(self) -> bytes:
+        import io
+
+        from PIL import Image
+
+        buf = io.BytesIO()
+        img = Image.new("RGB", (1280, 1760))
+        px = img.load()
+        for y in range(0, 1760, 3):
+            for x in range(0, 1280, 3):
+                px[x, y] = ((x * 255) // 1279, (y * 255) // 1759, 128)
+        img.save(buf, format="JPEG", quality=85)
+        return buf.getvalue()
+
+    def test_nasa_lead_is_the_first_choice(self):
+        from scripts import empire_studio_assets as studio
+
+        raw = self._gradient_jpeg()
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "scene.jpg"
+            with mock.patch.object(studio, "_fetch_direct_image", return_value=raw) as direct, \
+                 mock.patch.object(studio, "_fetch_pollinations_image") as pol:
+                result = studio.fetch_cinematic_visual(
+                    "a rotating sun filaments frame",
+                    out,
+                    editorial_query="Filaments on the Rotating Sun",
+                    lead_image_url="https://science.nasa.gov/wp-content/uploads/x.jpg",
+                )
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(result["source"], "story_lead_image")
+        direct.assert_called_once()
+        pol.assert_not_called()  # the story's own picture wins outright
+
+    def test_press_site_lead_is_refused_before_any_fetch(self):
+        from scripts import empire_studio_assets as studio
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "scene.jpg"
+            with mock.patch.object(studio, "_fetch_direct_image") as direct, \
+                 mock.patch.object(studio, "_fetch_pollinations_image", return_value=None), \
+                 mock.patch.object(studio, "_fetch_nasa_image", return_value=None), \
+                 mock.patch.object(studio, "_fetch_openverse_image", return_value=None), \
+                 mock.patch.object(studio, "_fetch_wikimedia_image", return_value=None), \
+                 mock.patch.object(studio, "_validate_and_fit_image", return_value=True), \
+                 mock.patch.object(studio.time, "sleep"):
+                result = studio.fetch_cinematic_visual(
+                    "a rotating sun filaments frame",
+                    out,
+                    editorial_query="Filaments on the Rotating Sun",
+                    lead_image_url="https://cdn.animenewsnetwork.com/x.jpg",
+                    allow_wikimedia=False,
+                )
+        direct.assert_not_called()  # rights gate refuses before any download
+        # the normal legs still run (space query -> NASA leg is legitimate);
+        # only the press-site lead is refused
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["reason"], "remote_visual_unavailable")
+
+    def test_failed_lead_falls_through_to_the_normal_legs(self):
+        from scripts import empire_studio_assets as studio
+
+        raw = self._gradient_jpeg()
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                out = Path(tmp) / "scene.jpg"
+                with mock.patch.object(studio, "_fetch_direct_image", return_value=None) as direct, \
+                     mock.patch.object(studio, "_fetch_pollinations_image", return_value=None), \
+                     mock.patch.object(studio, "_fetch_nasa_image", return_value=raw), \
+                     mock.patch.object(studio, "_validate_and_fit_image", return_value=True), \
+                     mock.patch.object(studio.time, "sleep"):
+                    result = studio.fetch_cinematic_visual(
+                        "a rotating sun filaments frame",
+                        out,
+                        editorial_query="Filaments on the Rotating Sun",
+                        lead_image_url="https://science.nasa.gov/wp-content/uploads/x.jpg",
+                    )
+            direct.assert_called_once()
+            self.assertTrue(result["ok"], result)
+            self.assertEqual(result["source"], "nasa_images")
+            failures = studio.take_fetch_failures()
+            self.assertIn("lead:fetch_failed", failures)
+        finally:
+            studio.take_fetch_failures()  # never leak tags into other tests

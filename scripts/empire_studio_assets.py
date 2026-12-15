@@ -1347,6 +1347,38 @@ def _cached_image_is_usable(path: Path) -> bool:
         return False
 
 
+def _lead_image_host_allowed(url: str) -> bool:
+    """Rights gate for a story's own lead image (og:image).
+
+    Only NASA properties qualify: US-government works are public domain,
+    the same rights class as the image-API leg this sits beside. Every
+    other host (press sites, blogs) is refused here even if a draft
+    carries a URL -- an og:image from a news site is copyrighted content
+    the pipeline must not lift.
+    """
+    try:
+        host = (urllib.parse.urlparse(url).hostname or "").lower()
+    except Exception:  # noqa: BLE001
+        return False
+    if not host:
+        return False
+    return host == "nasa.gov" or host.endswith(".nasa.gov")
+
+
+def _fetch_direct_image(url: str, timeout: float = 15.0) -> bytes | None:
+    """Download one image URL (bounded); None on any failure."""
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/praveenkhattri51296-beep/youtube-uploader)"},
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = resp.read(20_000_000)
+        return data if data else None
+    except Exception:  # noqa: BLE001 - the fallback legs are the recovery
+        return None
+
+
 def fetch_cinematic_visual(
     prompt: str,
     out_path: Path,
@@ -1356,6 +1388,7 @@ def fetch_cinematic_visual(
     seed: int = 1,
     editorial_query: str | None = None,
     allow_wikimedia: bool = True,
+    lead_image_url: str | None = None,
 ) -> dict[str, Any]:
     """Fetch & cache a crisp real AI or editorial photograph at out_path."""
     out_path = Path(out_path)
@@ -1375,6 +1408,21 @@ def fetch_cinematic_visual(
             out_path.unlink()
         except OSError:
             pass
+
+    # Story lead image (og:image): when the feed hands over the story's
+    # OWN picture and the host is a NASA property (public domain, same
+    # rights class as the image-API leg), it is the most topic-matched
+    # photograph that exists -- it IS the story's picture. Run49569766070
+    # showed the gap: a solar-filaments APOD story rendered with press
+    # photos instead of the APOD image itself. Domain-gated above, same
+    # download validator as every other leg, and a failed lead simply
+    # continues into the normal legs (never a hard dependency).
+    lead = (lead_image_url or "").strip()
+    if lead and _lead_image_host_allowed(lead):
+        raw_lead = _fetch_direct_image(lead)
+        if raw_lead and _validate_and_fit_image(raw_lead, out_path, width, height):
+            return {"ok": True, "path": str(out_path), "source": "story_lead_image"}
+        _note_fetch_failure("lead:validate_rejected" if raw_lead else "lead:fetch_failed")
 
     seed_int = seed if seed > 0 else int(hashlib.sha256(prompt.encode("utf-8")).hexdigest()[:8], 16)
 
@@ -1497,6 +1545,7 @@ def fetch_cinematic_visuals_batch(
             seed=int(spec.get("seed") or 1),
             editorial_query=spec.get("editorial_query"),
             allow_wikimedia=allow_wikimedia,
+            lead_image_url=spec.get("lead_image_url"),
         )
 
     with ThreadPoolExecutor(max_workers=max(1, min(max_workers, len(specs)))) as pool:

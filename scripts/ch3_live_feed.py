@@ -132,19 +132,45 @@ def fetch_live_items(feeds: tuple[tuple[str, str], ...] = LIVE_FEEDS, timeout: i
     return interleave_by_source(collected)
 
 
-def fetch_article_item(url: str, *, source_name: str = "Direct Source", timeout: int = 15) -> dict[str, str]:
-    """Fetch one article page for an explicit ``--url`` override.
-
-    Same honest source as the RSS path: the page's own <title> and
-    description meta become the draft's title/summary, so every gate and
-    the editorial/NASA query legs see the real story text -- an override
-    never paraphrases or invents the story. Raises on a page whose title
-    cannot be read (fail-closed, the caller reports it).
-    """
+def _fetch_page_html(url: str, timeout: int = 15) -> str:
     headers = {"User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/praveenkhattri51296-beep/youtube-uploader)"}
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        raw = resp.read(400_000).decode("utf-8", "replace")
+        return resp.read(400_000).decode("utf-8", "replace")
+
+
+def _extract_og_image(raw: str) -> str:
+    for pat in (
+        r"(?is)<meta[^>]+property=[\"']og:image[\"'][^>]+content=[\"']([^\"']+)",
+        r"(?is)<meta[^>]+content=[\"']([^\"']+)[\"'][^>]+property=[\"']og:image[\"']",
+    ):
+        m = re.search(pat, raw)
+        if m and m.group(1).strip():
+            return html.unescape(m.group(1).strip())
+    return ""
+
+
+def _nasa_host(url: str) -> bool:
+    """US-government NASA properties only: public-domain rights class."""
+    try:
+        host = (urllib.parse.urlparse(url).hostname or "").lower()
+    except Exception:  # noqa: BLE001
+        return False
+    return bool(host) and (host == "nasa.gov" or host.endswith(".nasa.gov"))
+
+
+def fetch_article_item(url: str, *, source_name: str = "Direct Source", timeout: int = 15) -> dict[str, str]:
+    """Fetch one article page for an explicit ``--url`` override.
+
+    Same honest source as the RSS path: the page's own <title>,
+    description meta and og:image become the draft's title/summary/lead
+    image, so every gate and the editorial/NASA query legs see the real
+    story text -- an override never paraphrases or invents the story.
+    Raises on a page whose title cannot be read (fail-closed, the caller
+    reports it). og:image is carried for any host; the draft gate later
+    keeps only NASA-property images (public domain).
+    """
+    raw = _fetch_page_html(url, timeout=timeout)
     title_m = re.search(r"(?is)<title[^>]*>(.*?)</title>", raw)
     if not title_m:
         raise ValueError("override page has no <title>")
@@ -167,6 +193,7 @@ def fetch_article_item(url: str, *, source_name: str = "Direct Source", timeout:
         "title": title,
         "summary": summary or title,
         "source_name": _clean_text(source_name, 48),
+        "image_url": _extract_og_image(raw),
     }
 
 
@@ -428,6 +455,13 @@ def build_ch3_draft_from_item(
             ],
         },
     }
+    # Story lead image: only a NASA-property og:image survives the rights
+    # gate here (US-government works = public domain, same class as the
+    # image-API leg); press-site images are dropped at the door so the
+    # renderer never sees a URL it could misuse.
+    lead = str(item.get("image_url") or "").strip()
+    if lead and _nasa_host(lead):
+        draft["lead_image_url"] = lead
     return draft
 
 
@@ -619,6 +653,16 @@ def run_live(
         chosen = pick_unseen_item(feed_items, root=root, advance_rotation=advance_rotation)
         if chosen is None:
             return {"ok": False, "reason": "no_unseen_live_feed_items"}
+        if _nasa_host(chosen.get("url") or ""):
+            # NASA story: attach its own og:image as the lead visual so the
+            # APOD/story picture itself becomes shot1 (best-effort -- a page
+            # fetch failure never blocks the run, the normal legs cover it).
+            try:
+                og = _extract_og_image(_fetch_page_html(chosen["url"]))
+                if og:
+                    chosen["image_url"] = og
+            except Exception:  # noqa: BLE001
+                pass
 
     draft = build_ch3_draft_from_item(chosen, root=root)
     fc = ch3_fact_check_gate.evaluate_asset(draft)
