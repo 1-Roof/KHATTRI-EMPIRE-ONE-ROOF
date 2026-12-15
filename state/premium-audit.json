@@ -6,15 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-10T16:35:16.594737+00:00",
-   "subject": "breadcrumbing-long-0",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-10T16:36:27.490939+00:00",
    "subject": "breadcrumbing-short-1",
    "failed_criteria": []
@@ -2643,7 +2634,16 @@
    "graded_at_utc": "2026-12-15T11:28:19.443671+00:00",
    "subject": "draft",
    "failed_criteria": []
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-15T11:56:47.681375+00:00",
+   "subject": "draft",
+   "failed_criteria": []
   }
  ],
- "updated_at_utc": "2026-12-15T11:28:19.443939+00:00"
+ "updated_at_utc": "2026-12-15T11:56:47.681681+00:00"
 }
