@@ -132,6 +132,44 @@ def fetch_live_items(feeds: tuple[tuple[str, str], ...] = LIVE_FEEDS, timeout: i
     return interleave_by_source(collected)
 
 
+def fetch_article_item(url: str, *, source_name: str = "Direct Source", timeout: int = 15) -> dict[str, str]:
+    """Fetch one article page for an explicit ``--url`` override.
+
+    Same honest source as the RSS path: the page's own <title> and
+    description meta become the draft's title/summary, so every gate and
+    the editorial/NASA query legs see the real story text -- an override
+    never paraphrases or invents the story. Raises on a page whose title
+    cannot be read (fail-closed, the caller reports it).
+    """
+    headers = {"User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/praveenkhattri51296-beep/youtube-uploader)"}
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read(400_000).decode("utf-8", "replace")
+    title_m = re.search(r"(?is)<title[^>]*>(.*?)</title>", raw)
+    if not title_m:
+        raise ValueError("override page has no <title>")
+    title = _clean_text(html.unescape(title_m.group(1)), 92)
+    if not title:
+        raise ValueError("override page title is empty after cleaning")
+    summary = ""
+    for pat in (
+        r"(?is)<meta[^>]+property=[\"']og:description[\"'][^>]+content=[\"']([^\"']+)",
+        r"(?is)<meta[^>]+content=[\"']([^\"']+)[\"'][^>]+property=[\"']og:description[\"']",
+        r"(?is)<meta[^>]+name=[\"']description[\"'][^>]+content=[\"']([^\"']+)",
+        r"(?is)<meta[^>]+content=[\"']([^\"']+)[\"'][^>]+name=[\"']description[\"']",
+    ):
+        m = re.search(pat, raw)
+        if m and m.group(1).strip():
+            summary = _clean_text(html.unescape(m.group(1)), 340)
+            break
+    return {
+        "url": url,
+        "title": title,
+        "summary": summary or title,
+        "source_name": _clean_text(source_name, 48),
+    }
+
+
 def _split_sentences(text: str) -> list[str]:
     parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", text or "") if p.strip()]
     return parts or [text.strip()]
@@ -553,14 +591,34 @@ def run_live(
     out_path: Path | None = None,
     items: list[dict[str, str]] | None = None,
     advance_rotation: bool = True,
+    source_url: str | None = None,
 ) -> dict[str, Any]:
-    feed_items = items if items is not None else fetch_live_items()
-    if not feed_items:
-        return {"ok": False, "reason": "no_live_feed_items_available"}
+    if source_url:
+        # Explicit URL = agent/owner direction, not an automatic pick: the
+        # page is fetched as-is (no paraphrase), the niche filter still
+        # applies fail-closed, and the rotation/sent bookkeeping is left
+        # untouched so a verification or directed run never pollutes the
+        # automatic topic queue.
+        try:
+            chosen = fetch_article_item(source_url)
+        except Exception as exc:  # noqa: BLE001 - the failure is the finding
+            return {"ok": False, "reason": "override_fetch_failed", "error": type(exc).__name__}
+        if _ai_topic_title(chosen.get("title") or "") or _theme_of(chosen) is None:
+            return {"ok": False, "reason": "override_off_niche"}
+        try:
+            rot = json.loads((root / ROTATION_STATE_REL).read_text(encoding="utf-8"))
+            chosen["edition_index"] = str(int(rot.get("edition_index") or 1))
+        except Exception:
+            chosen["edition_index"] = "1"
+        advance_rotation = False
+    else:
+        feed_items = items if items is not None else fetch_live_items()
+        if not feed_items:
+            return {"ok": False, "reason": "no_live_feed_items_available"}
 
-    chosen = pick_unseen_item(feed_items, root=root, advance_rotation=advance_rotation)
-    if chosen is None:
-        return {"ok": False, "reason": "no_unseen_live_feed_items"}
+        chosen = pick_unseen_item(feed_items, root=root, advance_rotation=advance_rotation)
+        if chosen is None:
+            return {"ok": False, "reason": "no_unseen_live_feed_items"}
 
     draft = build_ch3_draft_from_item(chosen, root=root)
     fc = ch3_fact_check_gate.evaluate_asset(draft)
@@ -590,9 +648,19 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="CH3 DeepTrace live primary-source feed builder")
     parser.add_argument("--out", default=str(ROOT / DAILY_DRAFT_REL))
     parser.add_argument("--no-rotate", action="store_true")
+    parser.add_argument(
+        "--url",
+        default=None,
+        help="Build the draft from this exact primary-source URL (skips the rotation pick)",
+    )
     args = parser.parse_args(argv)
 
-    res = run_live(root=ROOT, out_path=Path(args.out), advance_rotation=not args.no_rotate)
+    res = run_live(
+        root=ROOT,
+        out_path=Path(args.out),
+        advance_rotation=not args.no_rotate,
+        source_url=args.url,
+    )
     print(json.dumps(res, indent=2, ensure_ascii=False))
     return 0 if res.get("ok") else 1
 

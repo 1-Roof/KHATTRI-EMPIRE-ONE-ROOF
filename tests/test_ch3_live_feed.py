@@ -355,3 +355,111 @@ class TopicDirectionTests(unittest.TestCase):
         self.assertNotIn("CH3 Research Desk", published)
         self.assertNotIn("#CH3ResearchDesk", published)
         self.assertIn("#DeepTrace", published)
+
+
+class SourceUrlOverrideTests(unittest.TestCase):
+    """Explicit --url: fetch the real page, niche gate stays fail-closed,
+    and the automatic rotation queue is never touched.
+
+    Live-verify tool for agent/owner-directed stories (the NASA ladder
+    confirm ran through this path) and a production capability in its own
+    right: build a Short from an exact primary-source URL.
+    """
+
+    HTML = (
+        b"<html><head><title>APOD: 2026 December 15 - Filaments on the Rotating Sun</title>"
+        b'<meta property="og:description" content="Sunspot filaments twist across the rotating solar disk."/>'
+        b"</head><body></body></html>"
+    )
+
+    @staticmethod
+    def _resp(body: bytes):
+        import io
+
+        class _Resp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        return _Resp(body)
+
+    def test_fetch_article_item_reads_the_pages_own_title_and_description(self):
+        from unittest import mock
+
+        with mock.patch.object(feed.urllib.request, "urlopen", return_value=self._resp(self.HTML)):
+            item = feed.fetch_article_item("https://science.nasa.gov/image-article/apod-x/")
+        self.assertIn("Filaments on the Rotating Sun", item["title"])
+        self.assertIn("Sunspot filaments", item["summary"])
+        self.assertEqual(item["url"], "https://science.nasa.gov/image-article/apod-x/")
+
+    def test_fetch_article_item_fails_closed_without_a_title(self):
+        from unittest import mock
+
+        with mock.patch.object(
+            feed.urllib.request, "urlopen", return_value=self._resp(b"<html><body>no title here</body></html>")
+        ):
+            with self.assertRaises(ValueError):
+                feed.fetch_article_item("https://x.example/no-title")
+
+    def test_run_live_source_url_builds_draft_without_touching_rotation(self):
+        import json as _json
+        import tempfile
+        from pathlib import Path as _P
+        from unittest import mock
+
+        space = {
+            "source_name": "NASA Breaking",
+            "title": "Artemis launch window confirmed",
+            "url": "https://science.nasa.gov/image-article/apod-x/",
+            "summary": "NASA set the Artemis launch window after reviewing the pad data.",
+        }
+        with tempfile.TemporaryDirectory() as td:
+            root = _P(td)
+            (root / "config").mkdir()
+            (root / "state").mkdir()
+            for fname in (
+                "ch3-content-direction.json",
+                "ch3-voice-identity.json",
+                "ch3-asset-rights-ledger.json",
+                "owner-voice-theme-preferences.json",
+            ):
+                (root / "config" / fname).write_text(
+                    (ROOT / "config" / fname).read_text(encoding="utf-8"), encoding="utf-8"
+                )
+            (root / "state" / "ch3-topic-rotation.json").write_text(
+                _json.dumps({"schema": "CH3_TOPIC_ROTATION_V1", "edition_index": 41, "used_urls": []}),
+                encoding="utf-8",
+            )
+            with mock.patch.object(feed, "fetch_article_item", return_value=dict(space)):
+                res = feed.run_live(root=root, source_url="https://science.nasa.gov/image-article/apod-x/")
+            self.assertTrue(res["ok"], res)
+            self.assertIn("Artemis", res["title"])
+            rot_after = _json.loads((root / "state" / "ch3-topic-rotation.json").read_text(encoding="utf-8"))
+            self.assertEqual(rot_after["used_urls"], [], "override must not pollute the rotation queue")
+            draft = _json.loads((root / res["draft_path"]).read_text(encoding="utf-8"))
+            self.assertEqual(draft["edition_index"], 41)
+
+    def test_run_live_source_url_refuses_off_niche_and_fetch_failures(self):
+        import tempfile
+        from pathlib import Path as _P
+        from unittest import mock
+
+        off = {
+            "source_name": "Blog",
+            "title": "Best sourdough bread recipe",
+            "url": "https://b.example/bread",
+            "summary": "A bread recipe.",
+        }
+        with tempfile.TemporaryDirectory() as td:
+            with mock.patch.object(feed, "fetch_article_item", return_value=dict(off)):
+                res = feed.run_live(root=_P(td), source_url="https://b.example/bread")
+        self.assertFalse(res["ok"])
+        self.assertEqual(res["reason"], "override_off_niche")
+
+        with tempfile.TemporaryDirectory() as td:
+            with mock.patch.object(feed.urllib.request, "urlopen", side_effect=OSError("dns")):
+                res = feed.run_live(root=_P(td), source_url="https://unreachable.example/story")
+        self.assertFalse(res["ok"])
+        self.assertEqual(res["reason"], "override_fetch_failed")

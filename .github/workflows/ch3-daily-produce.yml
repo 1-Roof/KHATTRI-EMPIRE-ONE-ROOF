@@ -26,6 +26,11 @@ on:
         required: false
         type: string
         default: ch3/production/daily/CH3-DAILY-LATEST.json
+      source_url:
+        description: Build the draft from this exact primary-source URL (agent/owner-directed story; skips the rotation pick)
+        required: false
+        type: string
+        default: ""
       dry_run:
         description: Run full gate + cinema render chain without external publishing
         required: false
@@ -100,6 +105,9 @@ jobs:
           EXTRA_ARGS=""
           if [ "${{ github.event_name }}" != "schedule" ] && [ "${{ inputs.dry_run }}" != "false" ]; then
             EXTRA_ARGS="--no-rotate"
+          fi
+          if [ -n "${{ inputs.source_url }}" ]; then
+            EXTRA_ARGS="$EXTRA_ARGS --url \"${{ inputs.source_url }}\""
           fi
           for attempt in 1 2; do
             if python3 scripts/ch3_live_feed.py --out "$DRAFT_PATH" $EXTRA_ARGS; then
