@@ -627,6 +627,59 @@ def _ch3_load_font(size: int):
         return ImageFont.load_default()
 
 
+def _ch3_wrap_headline(text: str, font: Any, max_px: int) -> list[str]:
+    """Wrap a headline to a PIXEL budget, not a character count.
+
+    textwrap.wrap(width=20) counted characters: at the production headline
+    size (height*0.038 = ~73px on 1080x1920) wide glyphs pushed20-char lines
+    past the right margin and the frame cropped them mid-word (observed in
+    edition39: "DRAGON'S BELLY MANGA" -> "MANG", "AT ANIME" -> "AT ANIM").
+    Every returned line is measured with the actual font so it fits max_px,
+    word boundaries are preserved, and a single oversized word is split at
+    the last character that still fits.
+    """
+    import textwrap as _textwrap
+
+    words = str(text or "").split()
+    if not words:
+        return []
+    measure = getattr(font, "getlength", None)
+    if not callable(measure):  # pragma: no cover - bitmap default font only
+        return _textwrap.wrap(" ".join(words), width=20) or [" ".join(words)]
+
+    def _split_oversized(word: str) -> list[str]:
+        parts: list[str] = []
+        rest = word
+        while measure(rest) > max_px and len(rest) > 1:
+            cut = len(rest)
+            while cut > 1 and measure(rest[:cut]) > max_px:
+                cut -= 1
+            parts.append(rest[:cut].rstrip())
+            rest = rest[cut:].lstrip()
+        if rest:
+            parts.append(rest)
+        return parts
+
+    lines: list[str] = []
+    current = ""
+    for word in words:
+        if measure(word) > max_px:
+            if current:
+                lines.append(current)
+                current = ""
+            lines.extend(_split_oversized(word))
+            continue
+        trial = word if not current else f"{current} {word}"
+        if measure(trial) <= max_px:
+            current = trial
+        else:
+            lines.append(current)
+            current = word
+    if current:
+        lines.append(current)
+    return lines
+
+
 async def _ch3_edge_tts_save(text: str, voice: str, out_mp3: Path) -> None:
     import edge_tts  # type: ignore
 
@@ -1049,19 +1102,34 @@ def _ch3_cinema_frame(
     # Bold editorial upper-third headline (no giant box hiding the visual!)
     clean_hl = (studio.clean_display_text(on_screen) if studio else (on_screen or "")).strip().upper()
     if clean_hl:
-        hl_lines = textwrap.wrap(clean_hl, width=20) or [clean_hl]
         hl_y = int(height * 0.115)
         line_step = max(26, int(height * 0.048))
-        # Subtle accent bar next to headline
-        draw.rectangle(
-            (pad_x, hl_y + 4, pad_x + max(5, width // 170), hl_y + len(hl_lines[:3]) * line_step - 6),
-            fill=(*cyan, 245),
-        )
         tx = pad_x + max(14, int(width * 0.03))
         stroke_w = max(2, int(height * 0.003))
-        for line in hl_lines[:3]:
-            draw.text((tx + 3, hl_y + 3), line, fill=(0, 0, 0, 220), font=fonts["headline"])
-            draw.text((tx, hl_y), line, fill=(250, 252, 255, 255), font=fonts["headline"], stroke_width=stroke_w, stroke_fill=(6, 10, 18, 255))
+        # Wrap to the real pixel budget (frame right edge minus the symmetric
+        # pad and the stroke halo) so no line can be cropped mid-word, then
+        # shrink the font (never below18px) until the whole headline fits the
+        # three drawn lines -- dropping a fourth line would be content loss.
+        hl_max_px = max(80, width - tx - pad_x - 2 * stroke_w - 6)
+        hl_font = fonts["headline"]
+        hl_lines = _ch3_wrap_headline(clean_hl, hl_font, hl_max_px)
+        for scale in (0.88, 0.78):
+            if len(hl_lines) <= 3:
+                break
+            base_size = getattr(hl_font, "size", None)
+            if not isinstance(base_size, int) or base_size <= 18:
+                break
+            hl_font = _ch3_load_font(max(18, int(base_size * scale)))
+            hl_lines = _ch3_wrap_headline(clean_hl, hl_font, hl_max_px)
+        hl_lines = hl_lines[:3] or [clean_hl]
+        # Subtle accent bar next to headline
+        draw.rectangle(
+            (pad_x, hl_y + 4, pad_x + max(5, width // 170), hl_y + len(hl_lines) * line_step - 6),
+            fill=(*cyan, 245),
+        )
+        for line in hl_lines:
+            draw.text((tx + 3, hl_y + 3), line, fill=(0, 0, 0, 220), font=hl_font)
+            draw.text((tx, hl_y), line, fill=(250, 252, 255, 255), font=hl_font, stroke_width=stroke_w, stroke_fill=(6, 10, 18, 255))
             hl_y += line_step
 
     # Speech-synced 3–4 word viral subtitles in YouTube Shorts safe zone (above buttons)

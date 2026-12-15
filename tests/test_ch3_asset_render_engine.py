@@ -442,3 +442,44 @@ class OwnerVisualDirectionTests(unittest.TestCase):
         # replacement hash is re-recorded inside the dup branch
         dup_branch = src.split("if _digest in _seen_picture_hashes:")[1]
         self.assertIn("_seen_picture_hashes.add(_digest)", dup_branch.split("# Build speech-weighted")[0])
+
+
+class HeadlineWrapTests(unittest.TestCase):
+    """Edition39 shipped headlines cropped mid-word at the right frame edge
+    ("DRAGON'S BELLY MANGA" -> "MANG", "AT ANIME" -> "AT ANIM") because the
+    wrap counted characters (textwrap width=20) instead of pixels. Every line
+    the helper returns must fit the measured budget at production metrics."""
+
+    def _font(self, size: int = 73):
+        return engine._ch3_load_font(size)
+
+    def test_production_headlines_never_exceed_the_pixel_budget(self):
+        font = self._font(73)
+        box = 902  # width1080 - tx105 - pad73 - stroke halo - margin
+        for headline in (
+            "K MANGA ADDS DOWNTIME IN THE DRAGON'S BELLY MANGA",
+            "RESEARCHERS AT ANIME NEWS",
+            "WATCH HOW ANIME NEWS REPORTED THE DISCOVERY",
+            "THAT DISCOVERY SHIFTS HOW EXPERTS LOOK AT K MANGA",
+        ):
+            lines = engine._ch3_wrap_headline(headline, font, box)
+            self.assertTrue(lines, headline)
+            for line in lines:
+                self.assertLessEqual(font.getlength(line), box, f"{line!r} overflows {headline!r}")
+            # no word lost and no mid-word break
+            self.assertEqual(" ".join(lines).split(), headline.split())
+
+    def test_a_single_oversized_word_is_split_not_cropped(self):
+        font = self._font(73)
+        box = 200
+        word = "SUPERCOLLIDERMEGASTRUCTURE"
+        lines = engine._ch3_wrap_headline(word, font, box)
+        self.assertGreater(len(lines), 1)
+        for line in lines:
+            self.assertLessEqual(font.getlength(line), box)
+        self.assertEqual("".join(lines), word)
+
+    def test_short_headline_stays_on_one_line(self):
+        font = self._font(73)
+        lines = engine._ch3_wrap_headline("FOLLOW DEEP TRACE", font, 902)
+        self.assertEqual(lines, ["FOLLOW DEEP TRACE"])
