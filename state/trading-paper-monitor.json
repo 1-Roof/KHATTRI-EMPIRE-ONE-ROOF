@@ -1,15 +1,15 @@
 {
- "bars": 251,
+ "bars": 252,
  "engine": {
   "best_by_total_return": "sma_cross",
   "freshness": {
    "as_of": "2026-12-15",
-   "last_bar": "2026-12-14",
+   "last_bar": "2026-12-15",
    "max_stale_days": 5,
    "ok": true,
    "reason": null,
    "schema": "BACKTEST_FRESHNESS_V1",
-   "stale_days": 1
+   "stale_days": 0
   },
   "honesty_boundaries": {
    "best_of_n_is_not_a_live_edge": true,
@@ -20,7 +20,7 @@
   "schema": "TRADING_COMPARISON_V1",
   "strategies": {
    "mean_reversion": {
-    "bars": 251,
+    "bars": 252,
     "first_date": "2025-12-15",
     "honesty_boundaries": {
      "authorizes_no_trading": true,
@@ -30,17 +30,17 @@
      "no_lookahead_the_signal_is_shifted_one_bar": true,
      "places_no_orders": true
     },
-    "last_date": "2026-12-14",
+    "last_date": "2026-12-15",
     "metrics": {
-     "annualised_return": 0.001269,
-     "buy_and_hold_return": 0.024656,
-     "daily_volatility": 0.008075,
-     "excess_vs_buy_and_hold": -0.023397,
+     "annualised_return": -0.004727,
+     "buy_and_hold_return": 0.018549,
+     "daily_volatility": 0.008068,
+     "excess_vs_buy_and_hold": -0.023258,
      "losses": 3,
      "max_drawdown": -0.105812,
-     "sharpe": 0.2078,
-     "time_in_market": 0.4382,
-     "total_return": 0.001259,
+     "sharpe": 0.1604,
+     "time_in_market": 0.4405,
+     "total_return": -0.004709,
      "trades": 34,
      "win_rate": 0.8235,
      "wins": 14
@@ -56,7 +56,7 @@
     "strategy": "mean_reversion"
    },
    "momentum": {
-    "bars": 251,
+    "bars": 252,
     "first_date": "2025-12-15",
     "honesty_boundaries": {
      "authorizes_no_trading": true,
@@ -66,16 +66,16 @@
      "no_lookahead_the_signal_is_shifted_one_bar": true,
      "places_no_orders": true
     },
-    "last_date": "2026-12-14",
+    "last_date": "2026-12-15",
     "metrics": {
-     "annualised_return": 0.002324,
-     "buy_and_hold_return": 0.024656,
-     "daily_volatility": 0.005118,
-     "excess_vs_buy_and_hold": -0.022351,
+     "annualised_return": 0.002315,
+     "buy_and_hold_return": 0.018549,
+     "daily_volatility": 0.005108,
+     "excess_vs_buy_and_hold": -0.016243,
      "losses": 9,
      "max_drawdown": -0.099439,
-     "sharpe": 0.243,
-     "time_in_market": 0.4861,
+     "sharpe": 0.2425,
+     "time_in_market": 0.4841,
      "total_return": 0.002306,
      "trades": 28,
      "win_rate": 0.3571,
@@ -92,7 +92,7 @@
     "strategy": "momentum"
    },
    "sma_cross": {
-    "bars": 251,
+    "bars": 252,
     "first_date": "2025-12-15",
     "honesty_boundaries": {
      "authorizes_no_trading": true,
@@ -102,16 +102,16 @@
      "no_lookahead_the_signal_is_shifted_one_bar": true,
      "places_no_orders": true
     },
-    "last_date": "2026-12-14",
+    "last_date": "2026-12-15",
     "metrics": {
-     "annualised_return": 0.028192,
-     "buy_and_hold_return": 0.024656,
-     "daily_volatility": 0.006262,
-     "excess_vs_buy_and_hold": 0.003309,
+     "annualised_return": 0.028078,
+     "buy_and_hold_return": 0.018549,
+     "daily_volatility": 0.006249,
+     "excess_vs_buy_and_hold": 0.009416,
      "losses": 1,
      "max_drawdown": -0.059967,
-     "sharpe": 0.35,
-     "time_in_market": 0.5458,
+     "sharpe": 0.3493,
+     "time_in_market": 0.5437,
      "total_return": 0.027965,
      "trades": 4,
      "win_rate": 0.5,
@@ -130,9 +130,9 @@
   }
  },
  "first_date": "2025-12-15",
- "generated_utc": "2026-12-15T14:00:30+00:00",
- "last_close": 6984.580078,
- "last_date": "2026-12-14",
+ "generated_utc": "2026-12-15T19:52:54+00:00",
+ "last_close": 6942.950195,
+ "last_date": "2026-12-15",
  "paper_only": true,
  "places_no_orders": true,
  "real_money_authorized": false,

@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-15T14:00:29+00:00",
+  "updated_at_utc": "2026-12-15T19:52:54+00:00",
   "ok": true,
   "repository_ok": true,
   "cloud_host": {
@@ -14,7 +14,7 @@
     "overall_pct": 96,
     "overall_level": "L4 AUTO-PRO"
   },
-  "view_only_summary": "96% L4 AUTO-PRO \u2022 310 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
+  "view_only_summary": "96% L4 AUTO-PRO \u2022 319 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
   "render_probe": {
     "ok": true,
     "skipped": false,
@@ -30,7 +30,7 @@
   "auto_test": {
     "ok": true,
     "skipped": false,
-    "tests_ran": 310,
+    "tests_ran": 319,
     "returncode": 0
   },
   "ci_contract_audit": {
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-15T14:00:21.060232+00:00",
+    "generated_at_utc": "2026-12-15T19:52:35.893721+00:00",
     "ok": true,
     "gates_checked": 6,
     "locked_lanes": [
@@ -80,29 +80,29 @@
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
     "tracked_videos": 51,
-    "total_video_views": 4537
+    "total_video_views": 4608
   },
   "live_signal_count": 7,
   "top_live_signals": [
     {
       "source": "NASA Breaking",
-      "title": "Hubble Reveals the Darker Side of Star Formation"
+      "title": "NASA Sets Coverage for Crew-13 Dragon Space Station Relocation"
     },
     {
       "source": "Space.com",
-      "title": "Kazakhstan, home of Baikonur Cosmodrome, signs US-led Artemis Accords for moon exploration"
+      "title": "On this day in space! Dec. 15, 1612: An astronomer observes the Andromeda Galaxy with a telescope for the 1st "
     },
     {
       "source": "Anime News Network",
-      "title": "Former Shueisha Editor Shihei Lin's Company to Launch Manga Platform 6B"
+      "title": "GKIDS to Screen Chiikawa Anime Film in N. America on April 9"
     },
     {
       "source": "BBC Technology",
-      "title": "Dangerous AI incident could be weeks away, warns PM"
+      "title": "Point at which humans can no longer keep pace with AI has begun, Anthropic says"
     },
     {
       "source": "Hacker News",
-      "title": "Kill Your Darlings: Your Network Edge Needs to Go"
+      "title": "Researcher releases iOS zero-day after no response from Apple"
     },
     {
       "source": "Ars Technica",
@@ -110,7 +110,7 @@
     },
     {
       "source": "NASA Breaking",
-      "title": "APOD: 2026 December 15 \u2013 Filaments on the Rotating Sun"
+      "title": "Great Egret at NASA Kennedy"
     }
   ],
   "honesty_boundaries": {
