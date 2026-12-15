@@ -269,6 +269,11 @@
   },
   "verified_against_github_releases_at": "2026-12-05",
   "action_pins": {
+    "actions/cache": {
+      "release": "v6.1.0",
+      "commit": "55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+      "runtime": "node24"
+    },
     "actions/checkout": {
       "release": "v7.0.1",
       "commit": "3d3c42e5aac5ba805825da76410c181273ba90b1",
