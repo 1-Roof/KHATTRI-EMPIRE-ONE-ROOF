@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "387d94c11742",
-  "edition_index": 41,
-  "title": "HarperCollins' KAZÉ Manga Imprint to Release Iori Tamaki's Narnia Manga #Shorts",
-  "source_domain": "ANIMENEWSNETWORK.COM",
+  "topic_id": "e5a2b3909b47",
+  "edition_index": 40,
+  "title": "APOD: 2026 December 15 - Filaments on the Rotating Sun - NASA Science #Shorts",
+  "source_domain": "SCIENCE.NASA.GOV",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-15T14:08:30+00:00",
+  "generated_at": "2026-12-15T14:59:28+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What should you look for in HarperCollins' KAZÉ Manga Imprint to Release Iori?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Anime News Network on: HarperCollins' KAZÉ Manga Imprint to Release Iori Tamaki's Narnia Manga. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What should you look for in HarperCollins' KAZÉ Manga Imprint to Release Iori?\n\nThe Magician's Nephew offered in hardcover omnibus, paperback volumes in 1st half of 2027\n\nSource: https://www.animenewsnetwork.com/news/2026-12-15/harpercollins-kaze-manga-imprint-to-release-iori-tamaki-narnia-manga/.244792\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What can you infer from Direct Source's report on APOD: 2026 December 15 - Filaments on the Rotating Sun?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Direct Source on: APOD: 2026 December 15 - Filaments on the Rotating Sun - NASA Science. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What can you infer from Direct Source's report on APOD: 2026 December 15 - Filaments on the Rotating Sun?\n\nAPOD: 2026 December 15 - Filaments on the Rotating Sun - NASA Science\n\nSource: https://science.nasa.gov/image-article/apod-2026-december-15-filaments-on-the-rotating-sun/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "HarperCollins' KAZÉ Manga Imprint to Release Iori Tamaki's Narnia Manga #Shorts",
-    "hook": "What should you look for in HarperCollins' KAZÉ Manga Imprint to Release Iori?",
-    "caption": "What should you look for in HarperCollins' KAZÉ Manga Imprint to Release Iori?\n\nThe Magician's Nephew offered in hardcover omnibus, paperback volumes in 1st half of 2027\n\nSource: https://www.animenewsnetwork.com/news/2026-12-15/harpercollins-kaze-manga-imprint-to-release-iori-tamaki-narnia-manga/.244792\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "Manga",
+    "seo_title": "APOD: 2026 December 15 - Filaments on the Rotating Sun - NASA Science #Shorts",
+    "hook": "What can you infer from Direct Source's report on APOD: 2026 December 15 - Filaments on the Rotating Sun?",
+    "caption": "What can you infer from Direct Source's report on APOD: 2026 December 15 - Filaments on the Rotating Sun?\n\nAPOD: 2026 December 15 - Filaments on the Rotating Sun - NASA Science\n\nSource: https://science.nasa.gov/image-article/apod-2026-december-15-filaments-on-the-rotating-sun/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "APOD",
     "search_terms": [
-      "Manga",
-      "HarperCollins",
-      "KAZÉ",
-      "Imprint",
-      "Release",
-      "Iori",
-      "look",
-      "Magician's",
-      "Nephew",
-      "offered",
-      "hardcover",
-      "omnibus"
+      "APOD",
+      "December",
+      "Filaments",
+      "Rotating",
+      "Sun",
+      "Science",
+      "NASA",
+      "infer",
+      "Direct",
+      "Source's",
+      "report",
+      "Source"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "ddd4210b504b201c01287905861943f118ce5ab57f1b3a511e21cb054f53437e",
+    "source_sha256": "e2a0c18b1c5bb05bb2a2ee899b351aad5d7a25fc1592311ad74bdf76c9761802",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,47 +65,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "HARPERCOLLINS' KAZÉ MANGA IMPRINT TO RELEASE IORI",
-      "caption": "What should you look for in HarperCollins' KAZÉ Manga Imprint to Release Iori?",
-      "narration": "What should you look for in HarperCollins' KAZÉ Manga Imprint to Release Iori?",
-      "image_prompt": "Dramatic documentary opening shot visualizing HarperCollins' KAZÉ Manga Imprint to Release Iori Tamaki's Narnia Manga, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "HarperCollins' KAZÉ Manga Imprint to Release Iori Tamaki's Narnia Manga"
+      "on_screen": "APOD: 2026 DECEMBER 15 - FILAMENTS ON THE ROTATING SUN",
+      "caption": "What can you infer from Direct Source's report on APOD: 2026 December 15 - Filaments on the Rotating Sun?",
+      "narration": "What can you infer from Direct Source's report on APOD: 2026 December 15 - Filaments on the Rotating Sun?",
+      "image_prompt": "Dramatic documentary opening shot visualizing APOD: 2026 December 15 - Filaments on the Rotating Sun - NASA Science, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "APOD: 2026 December 15 - Filaments on the Rotating Sun - NASA Science"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "THE MAGICIAN'S NEPHEW OFFERED",
-      "caption": "The Magician's Nephew offered in hardcover omnibus, paperback volumes in 1st half of 2027",
-      "narration": "The Magician's Nephew offered in hardcover omnibus, paperback volumes in 1st half of 2027",
-      "image_prompt": "Close-up visual scene depicting The Magician's Nephew offered in hardcover omnibus, paperback volumes in 1st half of 2027, crisp modern science and technology documentary photography",
-      "editorial_query": "The Magician's Nephew offered in hardcover omnibus, paperback volumes in 1st half of 2027"
+      "on_screen": "APOD 2026 DECEMBER 15",
+      "caption": "APOD: 2026 December 15 - Filaments on the Rotating Sun - NASA Science",
+      "narration": "APOD: 2026 December 15 - Filaments on the Rotating Sun - NASA Science",
+      "image_prompt": "Close-up visual scene depicting APOD: 2026 December 15 - Filaments on the Rotating Sun - NASA Science, crisp modern science and technology documentary photography",
+      "editorial_query": "APOD: 2026 December 15 - Filaments on the Rotating Sun - NASA Science"
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "RESEARCHERS AT ANIME NEWS",
-      "caption": "Researchers at Anime News Network just published the full findings.",
-      "narration": "Researchers at Anime News Network just published the full findings.",
-      "image_prompt": "Wide atmospheric documentary frame showing Researchers at Anime News Network just published the full findings., high contrast natural lighting, 8k",
-      "editorial_query": "Researchers at Anime News Network just published the full findings."
+      "on_screen": "RESEARCHERS AT DIRECT SOURCE",
+      "caption": "Researchers at Direct Source just published the full findings.",
+      "narration": "Researchers at Direct Source just published the full findings.",
+      "image_prompt": "Wide atmospheric documentary frame showing Researchers at Direct Source just published the full findings., high contrast natural lighting, 8k",
+      "editorial_query": "Researchers at Direct Source just published the full findings."
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at harpercollins' kazé manga imprint to release iori tamaki's narnia manga.",
-      "narration": "That discovery shifts how experts look at harpercollins' kazé manga imprint to release iori tamaki's narnia manga.",
-      "image_prompt": "Futuristic cinematic perspective on HarperCollins' KAZÉ Manga Imprint to Release Iori Tamaki's Narnia Manga, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "That discovery shifts how experts look at harpercollins' kazé manga imprint to release iori tamaki's narnia manga."
+      "caption": "That discovery shifts how experts look at apod: 2026 december 15 - filaments on the rotating sun - nasa science.",
+      "narration": "That discovery shifts how experts look at apod: 2026 december 15 - filaments on the rotating sun - nasa science.",
+      "image_prompt": "Futuristic cinematic perspective on APOD: 2026 December 15 - Filaments on the Rotating Sun - NASA Science, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "That discovery shifts how experts look at apod: 2026 december 15 - filaments on the rotating sun - nasa science."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "WATCH HOW ANIME NEWS",
-      "caption": "Watch how Anime News Network connects the key evidence behind this.",
-      "narration": "Watch how Anime News Network connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on HarperCollins' KAZÉ Manga Imprint to Release Iori Tamaki's Narnia Manga, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "Watch how Anime News Network connects the key evidence behind this."
+      "on_screen": "WATCH HOW DIRECT SOURCE",
+      "caption": "Watch how Direct Source connects the key evidence behind this.",
+      "narration": "Watch how Direct Source connects the key evidence behind this.",
+      "image_prompt": "Detailed macro analytical lens on APOD: 2026 December 15 - Filaments on the Rotating Sun - NASA Science, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Watch how Direct Source connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing HarperCollins' KAZÉ Manga Imprint to Release Iori Tamaki's Narnia Manga, cinematic 9:16",
-      "editorial_query": "What should you look for in HarperCollins' KAZÉ Manga Imprint to Release Iori?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing APOD: 2026 December 15 - Filaments on the Rotating Sun - NASA Science, cinematic 9:16",
+      "editorial_query": "What can you infer from Direct Source's report on APOD: 2026 December 15 - Filaments on the Rotating Sun?"
     }
   ],
   "voice_roles": [
@@ -127,17 +127,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "HarperCollins' KAZÉ Manga Imprint to Release Iori Tamaki's Narnia Manga",
-        "url": "https://www.animenewsnetwork.com/news/2026-12-15/harpercollins-kaze-manga-imprint-to-release-iori-tamaki-narnia-manga/.244792",
-        "captured_at_utc": "2026-12-15T14:08:30+00:00",
-        "snapshot_text": "HarperCollins' KAZÉ Manga Imprint to Release Iori Tamaki's Narnia Manga — The Magician's Nephew offered in hardcover omnibus, paperback volumes in 1st half of 2027 (Reported via Anime News Network: https://www.animenewsnetwork.com/news/2026-12-15/harpercollins-kaze-manga-imprint-to-release-iori-tamaki-narnia-manga/.244792)",
-        "content_sha256": "387d94c11742aeae0f1def11a0dc9dc4ca9623df56b5eee77c13e8c9598910c4"
+        "title": "APOD: 2026 December 15 - Filaments on the Rotating Sun - NASA Science",
+        "url": "https://science.nasa.gov/image-article/apod-2026-december-15-filaments-on-the-rotating-sun/",
+        "captured_at_utc": "2026-12-15T14:59:28+00:00",
+        "snapshot_text": "APOD: 2026 December 15 - Filaments on the Rotating Sun - NASA Science — APOD: 2026 December 15 - Filaments on the Rotating Sun - NASA Science (Reported via Direct Source: https://science.nasa.gov/image-article/apod-2026-december-15-filaments-on-the-rotating-sun/)",
+        "content_sha256": "e5a2b3909b478560680a206aadaf67ef65b1330d65a1026dc99d245567a1c5dd"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "The Magician's Nephew offered in hardcover omnibus, paperback volumes in 1st half of 2027",
+        "text": "APOD: 2026 December 15 - Filaments on the Rotating Sun - NASA Science",
         "source_ids": [
           "SRC-LIVE-001"
         ]
