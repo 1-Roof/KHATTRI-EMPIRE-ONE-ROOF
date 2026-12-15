@@ -5,10 +5,10 @@
   "qc_state": "pass",
   "qc_failures": [],
   "video_path": "ch3/production/rendered/CH3-DAILY-LATEST.mp4",
-  "duration_seconds": 35.05,
+  "duration_seconds": 34.929,
   "had_audio": true,
   "had_viseme_timing": false,
   "edition_index": 41,
   "source_draft": "ch3/production/daily/CH3-DAILY-LATEST.json",
-  "produced_at_utc": "2026-12-15T22:27:30Z"
+  "produced_at_utc": "2026-12-15T23:01:59Z"
 }
