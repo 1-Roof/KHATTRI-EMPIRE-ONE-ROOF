@@ -51,6 +51,93 @@ jobs:
       # model exists, whether one real generation succeeds. Informational
       # by design: `|| true` keeps an unreachable catalog from turning the
       # brain proof red, and the state file records failures as failures.
+      - name: Probe free real-video sources
+        if: always()
+        run: |
+          python3 -B - <<'PY' || true
+          import json, urllib.request, urllib.error
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          def get(url, timeout=20, limit=2_000_000, extra_headers=None):
+              headers = {
+                  "User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/praveenkhattri51296-beep/youtube-uploader)",
+              }
+              if extra_headers:
+                  headers.update(extra_headers)
+              req = urllib.request.Request(url, headers=headers)
+              try:
+                  with urllib.request.urlopen(req, timeout=timeout) as resp:
+                      return resp.status, resp.headers.get("Content-Type") or "", resp.read(limit)
+              except urllib.error.HTTPError as exc:
+                  return exc.code, "", b""
+              except Exception as exc:  # noqa: BLE001 - the failure is the finding
+                  return None, type(exc).__name__, b""
+
+          out = {"schema": "FREE_VIDEO_SOURCE_PROBE_V1",
+                 "observed_at_utc": datetime.now(timezone.utc).isoformat()}
+
+          # 1. NASA video: same keyless, public-domain API the image leg
+          #    already trusts -- media_type=video instead of image.
+          st, _ct, body = get("https://images-api.nasa.gov/search?q=sun&media_type=video")
+          nasa = {"status": st, "hits": None, "title": None, "mp4_status": None, "mp4_bytes": 0}
+          if st == 200:
+              try:
+                  col = json.loads(body)["collection"]
+                  nasa["hits"] = col.get("metadata", {}).get("total_hits")
+                  items = col.get("items", [])
+                  if items:
+                      data0 = (items[0].get("data") or [{}])[0]
+                      nasa["title"] = str(data0.get("title") or "")[:90]
+                      hrefs = items[0].get("href") or []
+                      if hrefs:
+                          stl, _ctl, listing = get(hrefs[0])
+                          files = json.loads(listing) if stl == 200 and listing else []
+                          mp4s = [u for u in files if isinstance(u, str) and u.lower().endswith(".mp4")]
+                          if mp4s:
+                              stm, ctm, chunk = get(mp4s[0], limit=100_000)
+                              nasa["mp4_status"] = stm
+                              nasa["mp4_bytes"] = len(chunk)
+                              nasa["mp4_type"] = ctm
+              except Exception as exc:  # noqa: BLE001
+                  nasa["error"] = type(exc).__name__
+          out["nasa_video"] = nasa
+
+          # 2. archive.org: keyless advancedsearch, CC-licensed movies only
+          #    (rights filter lives in the query itself).
+          aq = ("https://archive.org/advancedsearch.php?q=mediatype%3A(movies)+AND+"
+                "licenseurl%3A(*creativecommons.org*)+AND+(title%3A(nature)+OR+title%3A(clouds)+OR+title%3A(space))+"
+                "&fl[]=identifier&fl[]=title&rows=3&page=1&output=json")
+          st2, _ct2, body2 = get(aq)
+          arch = {"status": st2, "hits": None, "items": []}
+          if st2 == 200:
+              try:
+                  doc = json.loads(body2)["response"]
+                  arch["hits"] = doc.get("numFound")
+                  arch["items"] = [
+                      {"identifier": d.get("identifier"), "title": str(d.get("title"))[:80]}
+                      for d in doc.get("docs", [])
+                  ]
+              except Exception as exc:  # noqa: BLE001
+                  arch["error"] = type(exc).__name__
+          out["archive_org"] = arch
+
+          # Verdict = bytes actually streamable, not just a200 search:
+          # a source counts usable only when a real .mp4 chunk arrived.
+          out["usable"] = {
+              "nasa_video": bool(nasa.get("mp4_status") in (200, 206) and nasa.get("mp4_bytes", 0) > 10_000),
+              "archive_org_listed": bool(st2 == 200 and arch.get("hits")),
+          }
+          Path("state/free-video-source-probe.json").write_text(
+              json.dumps(out, indent=2, ensure_ascii=True) + "\n", encoding="utf-8"
+          )
+          print(
+              f"::notice::Free video probe nasa={nasa.get('status')}/hits={nasa.get('hits')}"
+              f"/mp4={nasa.get('mp4_status')}({nasa.get('mp4_bytes')}B)"
+              f" archive={st2}/hits={arch.get('hits')} usable={out['usable']}"
+          )
+          PY
+
       - name: Probe GitHub Models for image generation
         if: always()
         env:
@@ -206,4 +293,4 @@ jobs:
           python3 -B scripts/git_persist_state.py \
             --branch main \
             --message "AI brain proof [skip ci]" \
-            --files state/ai-brain-proof.json state/github-models-image-probe.json
+            --files state/ai-brain-proof.json state/github-models-image-probe.json state/free-video-source-probe.json
