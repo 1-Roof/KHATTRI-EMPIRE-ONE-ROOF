@@ -1423,6 +1423,10 @@ def fetch_video_broll(
         with urllib.request.urlopen(req, timeout=20) as resp:
             docs = (json.loads(resp.read(1_000_000).decode("utf-8", "replace")).get("response") or {}).get("docs") or []
     except Exception:  # noqa: BLE001
+        _note_fetch_failure("video:search_failed")
+        return None
+    if not docs:
+        _note_fetch_failure("video:no_candidates")
         return None
     for doc in docs[:3]:
         ident = str(doc.get("identifier") or "")
@@ -1439,8 +1443,12 @@ def fetch_video_broll(
             continue
         # Defense in depth: the search query already filtered on license,
         # re-read it from the item's own metadata before downloading.
-        lic = str(meta.get("licenseurl") or "").casefold()
+        # archive.org items spell rights as licenseurl/rights/license.
+        lic = " ".join(
+            str(meta.get(k) or "") for k in ("licenseurl", "rights", "license")
+        ).casefold()
         if "creativecommons" not in lic and "/publicdomain" not in lic and "cc0" not in lic:
+            _note_fetch_failure("video:license_rejected")
             continue
         files = meta.get("files") or []
         mp4s = [
@@ -1471,6 +1479,7 @@ def fetch_video_broll(
                 with urllib.request.urlopen(dreq, timeout=timeout) as resp:
                     data = resp.read(max_bytes + 1)
             except Exception:  # noqa: BLE001
+                _note_fetch_failure("video:download_failed")
                 continue
             if len(data) < 100_000 or data[4:8] != b"ftyp":
                 # not a real mp4 (magic bytes) or a stub -- never trusted
