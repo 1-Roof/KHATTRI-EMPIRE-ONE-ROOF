@@ -6,15 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-10T10:07:12.908846+00:00",
-   "subject": "future-faking-short-1",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-10T10:08:46.221309+00:00",
    "subject": "future-faking-short-2",
    "failed_criteria": []
@@ -2597,7 +2588,16 @@
    "graded_at_utc": "2026-12-15T00:50:11.131584+00:00",
    "subject": "draft",
    "failed_criteria": []
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-15T07:03:22.724354+00:00",
+   "subject": "draft",
+   "failed_criteria": []
   }
  ],
- "updated_at_utc": "2026-12-15T00:50:11.131968+00:00"
+ "updated_at_utc": "2026-12-15T07:03:22.724714+00:00"
 }
