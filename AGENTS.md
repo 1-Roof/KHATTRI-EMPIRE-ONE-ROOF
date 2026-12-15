@@ -35,27 +35,6 @@ Numbers as of the last generation: built **100%**, mission **45%**, running
 lanes **~92%**, cloud image **10%** (one owner deploy click away). These are
 outputs of the generators above — re-run them rather than trusting this line.
 
-## Council — five views for hard problems
-
-When a problem is hard, novel, or has failed repeatedly, do not solve it on
-the first frame. Run it through the Council — five fixed views, in order,
-each kept short:
-
-1. **Failure Investigator** 🔍 — What actually failed, where, and when?
-   Reproduce it and find the root cause; a symptom is not a cause.
-2. **Principle Thinker** 🧠 — What do the base facts and guarantees say must
-   be true? Derive the fix from the principle, not from a patch.
-3. **Expansionist** 💡 — Name genuinely different alternatives (reuse,
-   other hosts, other triggers). Prefer reusing something that already
-   works over building anew.
-4. **Outsider** 👀 — Argue against the preferred answer: what did the frame
-   miss — loops, storms, races, charter drift, blast radius?
-5. **Executioner** 🛠️ — Pick the safest viable option, implement it with
-   tests, verify it live, and record the receipt.
-
-Record the outcome (view used, decision, proof) in the shared state the next
-run reads, so the Council compounds instead of re-deriving.
-
 ## Cross-agent continuity — resume, do not restart
 Read `docs/PR218-RELEASE-GATE-CHECKLIST.md` section “Single current-state ledger” first on every run. Before proposing another installation, bridge, key, runner, owner prompt or repeated repair, read the current entry in `docs/CONTINUE-HERE.md`, `docs/PR218-RELEASE-GATE-CHECKLIST.md` and `docs/BRIDGE-KIT-CHAIN-CONTINUITY.md`. Inspect the dirty working tree as well as Git history: session changes may be saved but not committed. Preserve unfinished work; never reset it just because hosted PR checks describe a different candidate.
 
