@@ -55,6 +55,7 @@ jobs:
         if: always()
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           python3 -B - <<'PY' || true
           import json, os, urllib.request, urllib.error
@@ -72,9 +73,9 @@ jobs:
               "generation": None,
           }
 
-          def call(url, payload=None, timeout=30):
+          def call(url, payload=None, timeout=30, bearer=None):
               headers = {
-                  "Authorization": f"Bearer {token}",
+                  "Authorization": f"Bearer {bearer or token}",
                   "Accept": "application/json",
                   "User-Agent": "KhattriEmpireImageProbe/1.0",
               }
@@ -137,39 +138,54 @@ jobs:
           # not the question -- a real generation call is. Attempt the image
           # model ids GitHub Models has shipped over time directly and record
           # every status honestly; a200 with bytes is the only "yes".
-          candidates: list[str] = []
+          # Run49551604605: GitHub Models answered every image model with a
+          # 200 text/plain "OK" -- a gateway stub, not an image API. The
+          # remaining free, already-licensed candidate is Hugging Face: the
+          # adapter's HF_TOKEN reaches router.huggingface.co and the legacy
+          # api-inference host serves FLUX directly as image bytes. Probe
+          # both shapes; image/* bytes over 10 KB counts as found.
+          prompt = "a plain red apple on a wooden table, photograph"
+          targets: list[tuple[str, str, str | None, dict]] = []
           for mid in out["image_models"]:
-              if mid not in candidates:
-                  candidates.append(mid)
-          for mid in (
-              "openai/gpt-image-1",
-              "openai/dall-e-3",
-              "black-forest-labs/flux-1-schnell",
-          ):
-              if mid not in candidates:
-                  candidates.append(mid)
+              targets.append((mid, "https://models.github.ai/inference/images/generations",
+                              token, {"model": mid, "prompt": prompt, "n": 1, "size": "1024x1024"}))
+          for mid in ("openai/gpt-image-1", "openai/dall-e-3", "black-forest-labs/flux-1-schnell"):
+              targets.append((mid, "https://models.github.ai/inference/images/generations",
+                              token, {"model": mid, "prompt": prompt, "n": 1, "size": "1024x1024"}))
+          hf_token = os.environ.get("HF_TOKEN") or ""
+          if hf_token:
+              targets.append((
+                  "black-forest-labs/FLUX.1-schnell",
+                  "https://router.huggingface.co/together/v1/images/generations",
+                  hf_token,
+                  {"model": "black-forest-labs/FLUX.1-schnell", "prompt": prompt, "n": 1},
+              ))
+              targets.append((
+                  "black-forest-labs/FLUX.1-schnell (legacy)",
+                  "https://api-inference.huggingface.co/models/black-forest-labs/FLUX.1-schnell",
+                  hf_token,
+                  {"inputs": prompt},
+              ))
           attempts: list[dict] = []
           found = None
-          for model in candidates:
-              gstatus, gdoc = call(
-                  "https://models.github.ai/inference/images/generations",
-                  {"model": model, "prompt": "a plain red apple on a wooden table, photograph",
-                   "n": 1, "size": "1024x1024"},
-                  timeout=60,
-              )
+          for model, url, bearer, payload in targets:
+              gstatus, gdoc = call(url, payload, timeout=60, bearer=bearer)
               items = gdoc.get("data") if isinstance(gdoc.get("data"), list) else []
               first = items[0] if items and isinstance(items[0], dict) else {}
+              ctype = str(gdoc.get("_content_type") or "")
               entry = {
                   "model": model,
+                  "endpoint": url.split("/", 3)[-1][:40],
                   "status": gstatus,
                   "has_b64": bool(first.get("b64_json")),
                   "has_url": bool(first.get("url")),
+                  "image_bytes": bool(ctype.startswith("image/") and (gdoc.get("_bytes") or 0) > 10_000),
                   "error": str(gdoc.get("error"))[:200] if gdoc.get("error") else None,
-                  "content_type": gdoc.get("_content_type"),
-                  "body_head": str(gdoc.get("_head", ""))[:200] or None,
+                  "content_type": ctype or None,
+                  "body_head": str(gdoc.get("_head", ""))[:120] or None,
               }
               attempts.append(entry)
-              if gstatus == 200 and (entry["has_b64"] or entry["has_url"]):
+              if gstatus == 200 and (entry["has_b64"] or entry["has_url"] or entry["image_bytes"]):
                   found = entry
                   break
           out["generation"] = {"attempts": attempts, "found": found}
@@ -178,10 +194,9 @@ jobs:
               json.dumps(out, indent=2) + "\n", encoding="utf-8"
           )
           print(
-              f"::notice::GH-Models image probe catalog={out['catalog_status']}"
+              f"::notice::Image-source probe catalog={out['catalog_status']}"
               f" via {out['catalog_source']} models={out['model_count']}"
-              f" image_models={out['image_models'][:3]}"
-              f" attempts={[(a['model'], a['status'], a.get('content_type'), (a.get('body_head') or '')[:60]) for a in out['generation'].get('attempts', [])]}"
+              f" attempts={[(a['model'], a['status'], a.get('content_type')) for a in out['generation'].get('attempts', [])]}"
               f" found={out['generation'].get('found')}"
           )
           PY
