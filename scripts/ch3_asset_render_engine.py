@@ -959,16 +959,74 @@ def _ch3_procedural_backdrop(width: int, height: int, shot_index: int, edition_i
     # picture, and 16% of the height is barely one row of eight. At ~30% it
     # moves two or three rows and a following shot reads as a different frame
     # even in a 64-cell grey silhouette.
+    # Owner bar 2026-12-15: "sirf plain ya ghatiya background se kaam na
+    # chalayein" -- so the block is dressed as the document the story is
+    # about: soft light bleed, a gradient card instead of flat grey, inset
+    # text lines, a source chip. Same silhouette job, editorial finish.
     panel_h = int(height * 0.30)
     panel_y = int(((shot_index * 0.23) % 0.70) * (height - panel_h))
     lift = 88 + (shot_index % 6) * 26
-    draw.rectangle(
-        (int(width * 0.04), panel_y, int(width * 0.96), panel_y + panel_h),
-        fill=(lift, lift, lift, 205),
+    x0, x1 = int(width * 0.04), int(width * 0.96)
+    # Light bleed: two translucent accent outlines so the card sits in the
+    # scene instead of pasted on it.
+    for bleed, alpha in ((14, 55), (7, 105)):
+        draw.rounded_rectangle(
+            (x0 - bleed, panel_y - bleed, x1 + bleed, panel_y + panel_h + bleed),
+            radius=10 + bleed,
+            outline=(*accent_a, alpha),
+            width=2,
+        )
+    # Card body: a vertical gradient (never flat grey), bright at the top
+    # where the strip lands, tinted with the palette's bright accent so the
+    # card reads as lit glass in the scene's own colour, not a grey slab.
+    card_top = tuple(
+        min(255, int((lift + 26) * 0.58 + accent_b[c] * 0.42)) for c in range(3)
     )
-    draw.rectangle(
-        (int(width * 0.04), panel_y, int(width * 0.96), panel_y + max(3, panel_h // 10)),
-        fill=(255, 255, 255, 235),
+    card_bot = (
+        max(0, lift - 40 + accent_a[0] // 6),
+        max(0, lift - 40 + accent_a[1] // 6),
+        max(0, lift - 40 + accent_a[2] // 6),
+    )
+    card_steps = max(8, panel_h // 6)
+    for step in range(card_steps):
+        t = step / max(card_steps - 1, 1)
+        col = tuple(int(card_top[c] + (card_bot[c] - card_top[c]) * t) for c in range(3))
+        draw.rectangle(
+            (x0, panel_y + int(step * panel_h / card_steps),
+             x1, panel_y + int((step + 1) * panel_h / card_steps) + 1),
+            fill=col,
+        )
+    draw.rounded_rectangle((x0, panel_y, x1, panel_y + panel_h), radius=8,
+                           outline=(255, 255, 255, 55), width=1)
+    # Bright top strip: the silhouette anchor, unchanged job, styled edge.
+    strip_h = max(3, panel_h // 10)
+    draw.rectangle((x0, panel_y, x1, panel_y + strip_h),
+                   fill=(255, 255, 255, 235))
+    # Inset text lines: editorial document texture; widths vary per shot so
+    # two cards never read as the same picture even before the luma test.
+    line_x0 = x0 + int(width * 0.05)
+    line_x1 = x1 - int(width * 0.05)
+    line_top = panel_y + strip_h + int(panel_h * 0.16)
+    line_step = max(6, panel_h // 7)
+    line_thick = max(3, panel_h // 22)
+    for li in range(4):
+        ly = line_top + li * line_step
+        if ly + line_thick >= panel_y + panel_h - 6:
+            break
+        frac = 0.34 + 0.62 * (((shot_index * 3 + li * 5) % 7) / 6.0)
+        draw.rectangle(
+            (line_x0, ly, line_x0 + int((line_x1 - line_x0) * frac), ly + line_thick),
+            fill=(255, 255, 255, 88),
+        )
+    # Source chip: a small accent pill on the card's shoulder.
+    chip_w = max(16, int(width * 0.13))
+    chip_h = max(8, int(panel_h * 0.12))
+    chip_top = panel_y + strip_h + 5
+    draw.rounded_rectangle(
+        (x1 - int(width * 0.03) - chip_w, chip_top,
+         x1 - int(width * 0.03), chip_top + chip_h),
+        radius=max(2, chip_h // 2),
+        fill=(*accent_b, 205),
     )
     return img.convert("RGB")
 
