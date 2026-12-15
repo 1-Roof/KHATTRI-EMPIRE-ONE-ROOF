@@ -25,6 +25,20 @@ on:
         required: false
         type: boolean
         default: true
+  # Cron-independent wakeup: whenever a producer lane completes (even when
+  # its own schedule tick was silently dropped by GitHub), the light
+  # catch-up job below re-syncs every lane whose newest main run left its
+  # declared cadence. One landing tick therefore repairs its stale siblings
+  # instead of waiting for the next 6h window.
+  workflow_run:
+    workflows:
+      - "CH1 daily content producer (autonomous)"
+      - "CH2 Toonbaazi D14 full-auto render (publishing disabled)"
+      - "CH3 Shorts daily autopilot (fail-closed)"
+      - "Instagram Reels daily autopilot (fail-closed)"
+      - "Facebook Native daily autopilot (fail-closed)"
+    types:
+      - completed
 
 permissions:
   contents: write
@@ -36,6 +50,7 @@ concurrency:
 jobs:
   auto_update:
     name: Auto-update & self-sync empire state
+    if: ${{ github.event_name != 'workflow_run' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -272,3 +287,36 @@ jobs:
             state/trading-paper-monitor.json
           retention-days: 7
           if-no-files-found: ignore
+
+  stale_lane_catch_up:
+    # Light, cron-independent repair for GitHub's best-effort `schedule`
+    # events: runs only on producer-lane completions (workflow_run), reads
+    # each lane's newest main run, and dispatches only lanes whose run left
+    # their declared cadence window and are not already queued/running.
+    # Dispatching an owner-scheduled lane inside its own declared cadence is
+    # the same authority its dual crons already carry (PR684 pattern); this
+    # job never touches publish secrets, never writes the repo, and exits 0
+    # on partial API errors so one transient failure cannot paint this lane
+    # red -- the next producer completion retries it.
+    name: Catch up lanes whose cron ticks were dropped
+    if: ${{ github.event_name == 'workflow_run' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+
+      - name: Dispatch overdue lanes (read history, write only dispatches)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/empire_auto_updater.py --catch-up-stale

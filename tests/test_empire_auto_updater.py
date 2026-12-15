@@ -5,7 +5,9 @@ import os
 import tempfile
 import time
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
 
 from scripts import empire_auto_updater as updater
 
@@ -182,3 +184,102 @@ class CloudHostVerdictMustNotBeFakeGreenTests(unittest.TestCase):
         self.assertIn("evidence.get(\"attested\") is True", src)
 
 
+
+
+class CatchUpStaleLanesTests(unittest.TestCase):
+    """workflow_run catch-up: dispatch only genuinely overdue main lanes."""
+
+    NOW = datetime(2026, 12, 15, 12, 0, 0, tzinfo=timezone.utc)
+
+    @staticmethod
+    def _resp(status: int, payload: bytes = b""):
+        class _Resp:
+            def __init__(self):
+                self.status = status
+
+            def read(self):
+                return payload
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+        return _Resp()
+
+    def _run(self, *, ages_hours: dict[str, float], statuses: dict[str, str] | None = None,
+             dispatch_error: bool = False):
+        statuses = statuses or {}
+        dispatched: list[str] = []
+
+        def fake_urlopen(req, timeout=None):
+            url = req.full_url
+            if req.get_method() == "POST":
+                if dispatch_error:
+                    raise updater.urllib.error.URLError("dispatch down")
+                wf = url.rsplit("/", 2)[-2]
+                dispatched.append(wf)
+                return self._resp(204)
+            wf = url.rsplit("/", 2)[-2]
+            age = ages_hours.get(wf, 0.25)
+            created = (self.NOW - timedelta(hours=age)).isoformat().replace("+00:00", "Z")
+            body = json.dumps({
+                "workflow_runs": [{
+                    "id": 1,
+                    "created_at": created,
+                    "status": statuses.get(wf, "completed"),
+                    "conclusion": "success",
+                }],
+            }).encode()
+            return self._resp(200, body)
+
+        with mock.patch("urllib.request.urlopen", side_effect=fake_urlopen):
+            report = updater.catch_up_stale_lanes(token="t", now=self.NOW)
+        return report, dispatched
+
+    def test_overdue_lane_is_dispatched_and_fresh_lanes_are_left_alone(self) -> None:
+        ages = {wf: 0.25 for wf in updater.CATCH_UP_CADENCE_HOURS}
+        ages["ch3-daily-produce.yml"] = 10.0  # cadence 3h -> max age 5h
+        report, dispatched = self._run(ages_hours=ages)
+        self.assertTrue(report["ok"])
+        self.assertEqual(dispatched, ["ch3-daily-produce.yml"])
+        self.assertEqual(report["dispatched"], ["ch3-daily-produce.yml"])
+        self.assertEqual(report["stale"], ["ch3-daily-produce.yml"])
+        self.assertIn("ch1-daily-produce.yml", report["fresh"])
+
+    def test_fresh_lanes_are_never_dispatched(self) -> None:
+        report, dispatched = self._run(ages_hours={wf: 0.25 for wf in updater.CATCH_UP_CADENCE_HOURS})
+        self.assertTrue(report["ok"])
+        self.assertEqual(dispatched, [])
+        self.assertEqual(report["dispatched"], [])
+        self.assertEqual(len(report["fresh"]), len(updater.CATCH_UP_CADENCE_HOURS))
+
+    def test_already_running_lane_is_not_dispatched_again(self) -> None:
+        ages = {wf: 0.25 for wf in updater.CATCH_UP_CADENCE_HOURS}
+        ages["instagram-daily-produce.yml"] = 30.0
+        report, dispatched = self._run(
+            ages_hours=ages,
+            statuses={"instagram-daily-produce.yml": "in_progress"},
+        )
+        self.assertEqual(dispatched, [])
+        self.assertEqual(report["already_running"], ["instagram-daily-produce.yml"])
+
+    def test_missing_token_fails_closed_without_network(self) -> None:
+        def boom(*args, **kwargs):
+            raise AssertionError("network must not be touched without a token")
+
+        with mock.patch("urllib.request.urlopen", side_effect=boom):
+            report = updater.catch_up_stale_lanes(token="", now=self.NOW)
+        self.assertFalse(report["ok"])
+        self.assertIn("token", report["errors"])
+        self.assertEqual(report["dispatched"], [])
+
+    def test_dispatch_api_error_is_reported_not_raised(self) -> None:
+        ages = {wf: 0.25 for wf in updater.CATCH_UP_CADENCE_HOURS}
+        ages["facebook-daily-produce.yml"] = 20.0
+        report, dispatched = self._run(ages_hours=ages, dispatch_error=True)
+        self.assertFalse(report["ok"])
+        self.assertEqual(dispatched, [])
+        self.assertIn("facebook-daily-produce.yml", report["errors"])
+        self.assertEqual(report["errors"]["facebook-daily-produce.yml"].count("URLError"), 1)
