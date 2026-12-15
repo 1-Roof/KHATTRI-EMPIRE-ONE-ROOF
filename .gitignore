@@ -72,3 +72,18 @@ live-readiness.json
 # Third-party agent skill packs installed locally from pinned sources
 # (e.g. instagram-agent-skill); agent-local tooling, never a pull-request change.
 .claude/skills/
+
+# Session-scratch and local-only material: investigation notes, the
+# owner-actions tracker, regenerable render keyframes, sample pulls and
+# parked drafts. These live only in working checkouts — committing any of
+# them has always been forbidden, so the ignore makes the rule structural
+# instead of a discipline-only convention (a stray `git add -A` can no
+# longer pick them up).
+/JARVIS-RECOVERY-INVESTIGATION-*.md
+/PENDING-OWNER-ACTIONS-*.md
+/ch3/production/keyframes/
+/dropbox/
+/ig-sample/
+/image-search/
+/instagram/IDENTITY-SPEC.md
+/parked-unregistered/
