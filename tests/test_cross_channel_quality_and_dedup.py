@@ -770,6 +770,22 @@ class StudioVisualLegTests(unittest.TestCase):
             studio._query_suits_nasa("Uru Okabe Teases Yajin Game Based on Manga")
         )
 
+    def test_star_polysemy_needs_sky_context_not_entertainment(self):
+        """Measured 2026-12-15: 'Movie star spotted at premiere' and
+        'Stock star performer rises' both passed the NASA gate on the bare
+        token 'star'. Entertainment cues must stop star/stars from carrying
+        the subject check; any real space term still rescues the query."""
+        from scripts import empire_studio_assets as studio
+
+        self.assertFalse(studio._query_suits_nasa("Movie star spotted at premiere"))
+        self.assertFalse(studio._query_suits_nasa("Stock star performer rises"))
+        self.assertFalse(studio._query_suits_nasa("Star Wars trilogy cast announced"))
+        # celestial uses keep working
+        self.assertTrue(studio._query_suits_nasa("New stars born in a cosmic nursery"))
+        self.assertTrue(studio._query_suits_nasa("Webb telescope spots dying stars"))
+        # a genuine space co-term outranks the entertainment cue
+        self.assertTrue(studio._query_suits_nasa("Movie star visits the space station"))
+
     def test_nasa_fetch_rotates_candidates_by_variant(self):
         from scripts import empire_studio_assets as studio
 
