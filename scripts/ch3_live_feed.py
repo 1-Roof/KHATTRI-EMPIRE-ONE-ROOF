@@ -39,17 +39,18 @@ SIGNALS_REL = Path("config/ch3-trend-signals.json")
 VOICE_IDENTITY_REL = Path("config/ch3-voice-identity.json")
 DAILY_DRAFT_REL = Path("ch3/production/daily/CH3-DAILY-LATEST.json")
 
-# Owner niche rule (re-pin 2026-12-14): CH3 = "ya toh NASA, ya toh abse
-# anime motivation theme" -- the channel ships ONLY these two niches.
-# AI-topic stories stay banned outright (_ai_topic_title), general
-# off-niche stories are filtered alongside them in pick_unseen_item()
-# (themed-only eligibility, fail-closed hold when nothing themed is
-# left), and the preferred niche alternates across editions so both
-# themes actually air instead of NASA winning every day.
+# Owner niche rule (re-pin 2026-12-15): Space/NASA is CH3's COMMON
+# topic -- real space missions, discoveries and human journeys as
+# engaging motivational storytelling. Unrelated anime-motivation
+# stories no longer alternate in as a second theme (the 2026-12-14
+# "abse anime" alternation is superseded); anime is a VISUAL style
+# option, never a topic. AI-topic stories stay banned outright
+# (_ai_topic_title), and pick_unseen_item() requires space-theme
+# eligibility with a fail-closed hold when nothing space-themed is
+# left.
 LIVE_FEEDS: tuple[tuple[str, str], ...] = (
     ("NASA Breaking", "https://www.nasa.gov/rss/dyn/breaking_news.rss"),
     ("Space.com", "https://www.space.com/feeds/all"),
-    ("Anime News Network", "https://www.animenewsnetwork.com/newsfeed/rss.xml?ann-edition=us"),
     ("BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml"),
     ("Hacker News", "https://hnrss.org/frontpage?points=150"),
     ("Ars Technica", "https://feeds.arstechnica.com/arstechnica/technology-lab"),
@@ -496,9 +497,12 @@ _SPACE_THEME_TITLE_RE = re.compile(
     r"telescope|galaxy|nebula|astronaut|cosmos|asteroid|comet|exoplanet|"
     r"solar system|spacex|launch pad)\b"
 )
-# Second niche (owner re-pin 2026-12-14): anime / motivation titles. The
-# ANN feed qualifies by source; these keywords qualify titles from any
-# feed so a motivation-theme story can air from the general feeds too.
+# Anime / motivation title classifier (re-purposed 2026-12-15): this no
+# longer qualifies a shipping niche -- it LABELS anime-motivation
+# stories so pick_unseen_item() excludes them from the space-only pool
+# and the source_url override rejects them as off-niche. The ANN feed
+# itself is removed from LIVE_FEEDS; the source check stays for fetched
+# leftovers and explicit URLs.
 _ANIME_MOTIVATION_TITLE_RE = re.compile(
     r"(?i)\b(?:anime|manga|shounen|seinen|shojo|isekai|cosplay|"
     r"naruto|dragon ball|one piece|demon slayer|jujutsu kaisen|"
@@ -560,20 +564,20 @@ def pick_unseen_item(
             prev_edition = 0
             last_theme = ""
     sent_topics = _sent_ch3_topic_ids(root)
-    # Owner niche rule (re-pin 2026-12-14): CH3 ships ONLY the NASA/space
-    # or anime-motivation niches ("ya toh nasa ya toh abse anime motivation
-    # theme"), and never AI topics. Filter happens before unseen/used
-    # bookkeeping so an all-banned/off-niche pool holds honestly (returns
-    # None -> fail-closed no_unseen_live_feed_items) instead of shipping
-    # something off-brand. The preferred niche alternates across editions
-    # (last_theme in the rotation state) so both themes get airtime; when
-    # the preferred pool is empty the other themed pool is the fallback --
-    # never an off-niche story.
+    # Owner niche rule (re-pin 2026-12-15): Space/NASA is CH3's COMMON
+    # topic -- real space missions, discoveries and human journeys --
+    # told as engaging motivational storytelling. Unrelated anime-
+    # motivation stories and NASA news no longer alternate as two themes
+    # (the 2026-12-14 "abse anime" alternation is superseded); anime is a
+    # VISUAL style option here, never a topic. AI topics stay banned.
+    # Filter happens before unseen/used bookkeeping so an all-banned/
+    # off-niche pool holds honestly (returns None -> fail-closed
+    # no_unseen_live_feed_items) instead of shipping something off-brand.
     eligible = [
         it
         for it in items
         if not _ai_topic_title(str(it.get("title") or ""))
-        and _theme_of(it) is not None
+        and _theme_of(it) == "space"
     ]
     if not eligible:
         return None
@@ -590,11 +594,7 @@ def pick_unseen_item(
         pool = eligible
     else:
         pool = unseen
-    # Anime starts (the owner said "abse"), then the niches alternate.
-    want = "space" if last_theme == "anime" else "anime"
-    preferred = [it for it in pool if _theme_of(it) == want]
-    fallback = [it for it in pool if _theme_of(it) != want]
-    chosen = (preferred or fallback or pool)[0]
+    chosen = pool[0]
     next_edition = max(1, prev_edition + 1)
     chosen_with_ed = dict(chosen)
     chosen_with_ed["edition_index"] = str(next_edition)
@@ -637,7 +637,9 @@ def run_live(
             chosen = fetch_article_item(source_url)
         except Exception as exc:  # noqa: BLE001 - the failure is the finding
             return {"ok": False, "reason": "override_fetch_failed", "error": type(exc).__name__}
-        if _ai_topic_title(chosen.get("title") or "") or _theme_of(chosen) is None:
+        if _ai_topic_title(chosen.get("title") or "") or _theme_of(chosen) != "space":
+            # Space-only topic (owner2026-12-15): anime-motivation and
+            # general stories are off-niche even under an explicit URL.
             return {"ok": False, "reason": "override_off_niche"}
         try:
             rot = json.loads((root / ROTATION_STATE_REL).read_text(encoding="utf-8"))

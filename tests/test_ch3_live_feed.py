@@ -184,11 +184,13 @@ class WidgetJunkFactGuardTests(unittest.TestCase):
 
 
 class TopicDirectionTests(unittest.TestCase):
-    """Owner direction 2026-12-14: no AI topics, prefer NASA/space themes.
+    """Owner direction 2026-12-15: Space/NASA is CH3's ONLY topic.
 
-    "wikimedia nhi, na ai topic ... example nasa theme topic" -- the pure-AI
-    feeds are gone, AI-topic titles never get picked (honest hold when that
-    is all that is left), and a space-theme item beats a general one.
+    "Space/NASA ko channel ka common topic rakho ... unrelated anime
+    motivation aur NASA news ko alag-alag themes ki tarah alternate mat
+    karo" -- pure-AI feeds are gone, AI-topic titles never get picked,
+    anime-motivation stories are excluded (honest hold when only they
+    remain), and every eligible pick is space-themed.
     """
 
     def test_pure_ai_feeds_are_removed_from_the_live_feed_set(self):
@@ -235,8 +237,8 @@ class TopicDirectionTests(unittest.TestCase):
         self.assertEqual(picked["url"], "https://s.example/4")
 
     def test_off_niche_general_item_never_ships(self):
-        # Re-pin (2026-12-14): the niche is NASA/space OR anime-motivation
-        # ("ya toh nasa ya toh abse anime motivation theme"). A general
+        # Re-pin (2026-12-15): the niche is Space/NASA ONLY -- anime-
+        # motivation no longer alternates in as a topic. A general
         # non-AI story is still off-niche, so the pool holds honestly.
         import tempfile
         from pathlib import Path as _P
@@ -247,16 +249,21 @@ class TopicDirectionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             self.assertIsNone(feed.pick_unseen_item(items, root=_P(td)))
 
-    def test_anime_feed_is_part_of_the_live_feed_set(self):
+    def test_anime_feed_is_removed_with_the_space_only_topic(self):
+        # Owner direction 2026-12-15: Space/NASA is CH3's common topic and
+        # unrelated anime-motivation stories never alternate in as a theme
+        # -- the anime feed's only purpose was supplying them, so it is
+        # gone (same pattern as the AI-feed exclusion pin above).
         names = [name for name, _url in feed.LIVE_FEEDS]
-        self.assertIn("Anime News Network", names)
-        urls = dict(feed.LIVE_FEEDS)
-        self.assertIn("animenewsnetwork.com", urls["Anime News Network"])
+        self.assertNotIn("Anime News Network", names)
+        self.assertNotIn("animenewsnetwork.com", str(feed.LIVE_FEEDS))
 
-    def test_anime_theme_starts_then_alternates_with_space(self):
-        # Fresh state -> anime niche airs first ("abse"), the next pick
-        # flips to space so both niches get airtime instead of NASA
-        # winning every edition.
+    def test_space_only_pool_never_picks_anime(self):
+        # Owner direction 2026-12-15 (supersedes the 2026-12-14 "abse"
+        # alternation): space items are the ONLY eligible topic. An anime
+        # item beside a space item must lose; an anime-only pool must
+        # hold honestly (None) rather than ship off-topic; once the space
+        # item is used the pool holds instead of falling back to anime.
         import tempfile
         from pathlib import Path as _P
 
@@ -275,9 +282,13 @@ class TopicDirectionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = _P(td)
             first = feed.pick_unseen_item([space_item, anime_item], root=root)
-            self.assertEqual(first["url"], anime_item["url"])
+            self.assertEqual(first["url"], space_item["url"])
+            # space item consumed; anime must NOT be the fallback
             second = feed.pick_unseen_item([space_item, anime_item], root=root)
-            self.assertEqual(second["url"], space_item["url"])
+            self.assertIsNone(second)
+        with tempfile.TemporaryDirectory() as td:
+            only_anime = feed.pick_unseen_item([anime_item], root=_P(td))
+            self.assertIsNone(only_anime)
 
     def test_anime_motivation_title_qualifies_from_any_feed(self):
         item = {
