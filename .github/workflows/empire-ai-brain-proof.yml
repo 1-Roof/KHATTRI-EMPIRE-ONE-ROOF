@@ -65,8 +65,11 @@ jobs:
               }
               if extra_headers:
                   headers.update(extra_headers)
-              req = urllib.request.Request(url, headers=headers)
+              # Request() INSIDE the try: a relative or malformed URL used
+              # to raise ValueError straight out of get() (run49593499118)
+              # and killed the whole probe instead of counting as a miss.
               try:
+                  req = urllib.request.Request(url, headers=headers)
                   with urllib.request.urlopen(req, timeout=timeout) as resp:
                       return resp.status, resp.headers.get("Content-Type") or "", resp.read(limit)
               except urllib.error.HTTPError as exc:
@@ -112,11 +115,15 @@ jobs:
                           if mp4s:
                               break
                       if mp4s:
-                          stm, ctm, chunk = get(mp4s[0], limit=100_000)
+                          # listing entries may be relative paths (NASA):
+                          # resolve against the listing href before fetching
+                          from urllib.parse import urljoin
+                          mp4_full = urljoin(hrefs[0], mp4s[0])
+                          stm, ctm, chunk = get(mp4_full, limit=100_000)
                           nasa["mp4_status"] = stm
                           nasa["mp4_bytes"] = len(chunk)
                           nasa["mp4_type"] = ctm
-                          nasa["mp4_url"] = mp4s[0][:160]
+                          nasa["mp4_url"] = mp4_full[:160]
               except Exception as exc:  # noqa: BLE001
                   nasa["error"] = type(exc).__name__
           out["nasa_video"] = nasa
