@@ -42,6 +42,109 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python3 -B scripts/empire_ai_brain_proof.py --write state/ai-brain-proof.json
+      # Owner directive: when the main visual leg fails, agents must find or
+      # make another suitable topic-matched visual -- "sirf plain ya ghatiya
+      # background se kaam na chalayein". GitHub Models is the only free,
+      # no-new-secret AI image candidate the empire has (models: read is
+      # already granted here), but availability was never measured. This
+      # probe records what the catalog actually serves and, if an image
+      # model exists, whether one real generation succeeds. Informational
+      # by design: `|| true` keeps an unreachable catalog from turning the
+      # brain proof red, and the state file records failures as failures.
+      - name: Probe GitHub Models for image generation
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B - <<'PY' || true
+          import json, os, urllib.request, urllib.error
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          token = os.environ.get("GITHUB_TOKEN") or ""
+          out = {
+              "schema": "GH_MODELS_IMAGE_PROBE_V1",
+              "observed_at_utc": datetime.now(timezone.utc).isoformat(),
+              "catalog_status": None,
+              "catalog_source": None,
+              "model_count": 0,
+              "image_models": [],
+              "generation": None,
+          }
+
+          def call(url, payload=None, timeout=30):
+              headers = {
+                  "Authorization": f"Bearer {token}",
+                  "Accept": "application/json",
+                  "User-Agent": "KhattriEmpireImageProbe/1.0",
+              }
+              data = None
+              if payload is not None:
+                  headers["Content-Type"] = "application/json"
+                  data = json.dumps(payload).encode("utf-8")
+              req = urllib.request.Request(url, data=data, headers=headers,
+                                           method="POST" if payload is not None else "GET")
+              try:
+                  with urllib.request.urlopen(req, timeout=timeout) as resp:
+                      raw = resp.read().decode("utf-8", "replace")
+                      return resp.status, (json.loads(raw) if raw.strip() else {})
+              except urllib.error.HTTPError as exc:
+                  try:
+                      body = exc.read().decode("utf-8", "replace")
+                      doc = json.loads(body) if body.strip() else {}
+                  except Exception:
+                      doc = {}
+                  return exc.code, doc
+              except Exception as exc:  # noqa: BLE001 - the failure is the finding
+                  return None, {"error": type(exc).__name__}
+
+          keywords = ("image", "flux", "dall", "stable-diffusion", "imagen", "gpt-image")
+          for source, url in (
+              ("models.github.ai", "https://models.github.ai/inference/models"),
+              ("api.github.com", "https://api.github.com/models"),
+          ):
+              status, doc = call(url)
+              out["catalog_status"] = status
+              out["catalog_source"] = source if status == 200 else out["catalog_source"]
+              entries = doc.get("data") or doc.get("models") or []
+              ids = [str(m.get("id") or m.get("name") or "") for m in entries if isinstance(m, dict)]
+              ids = [i for i in ids if i]
+              if ids:
+                  out["model_count"] = len(ids)
+                  out["image_models"] = [
+                      i for i in ids if any(k in i.casefold() for k in keywords)
+                  ][:10]
+                  break
+
+          if out["image_models"]:
+              model = out["image_models"][0]
+              gstatus, gdoc = call(
+                  "https://models.github.ai/inference/images/generations",
+                  {"model": model, "prompt": "a plain red apple on a wooden table, photograph",
+                   "n": 1, "size": "1024x1024"},
+                  timeout=60,
+              )
+              items = gdoc.get("data") if isinstance(gdoc.get("data"), list) else []
+              first = items[0] if items and isinstance(items[0], dict) else {}
+              out["generation"] = {
+                  "model": model,
+                  "status": gstatus,
+                  "has_b64": bool(first.get("b64_json")),
+                  "has_url": bool(first.get("url")),
+                  "error": str(gdoc.get("error"))[:200] if gdoc.get("error") else None,
+              }
+          else:
+              out["generation"] = {"skipped": "no image model in catalog"}
+
+          Path("state/github-models-image-probe.json").write_text(
+              json.dumps(out, indent=2) + "\n", encoding="utf-8"
+          )
+          print(
+              f"::notice::GH-Models image probe catalog={out['catalog_status']}"
+              f" via {out['catalog_source']} models={out['model_count']}"
+              f" image_models={out['image_models'][:3]} generation={out['generation']}"
+          )
+          PY
       - name: Persist the proof
         if: always()
         run: |
@@ -49,4 +152,4 @@ jobs:
           python3 -B scripts/git_persist_state.py \
             --branch main \
             --message "AI brain proof [skip ci]" \
-            --files state/ai-brain-proof.json
+            --files state/ai-brain-proof.json state/github-models-image-probe.json
