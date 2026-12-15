@@ -333,7 +333,7 @@ MAX_HISTORY_PAGES = 10
 # Adding paths or changing the control code needs a separately reviewed
 # bootstrap; the normal pull_request_target lane requires controls to match
 # trusted main.
-SCOPED_PATHS = frozenset({
+SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     # Named ordinary scoped sources. These lived only in the read-only test
     # support catalog, which made them control-pinned by inheritance and therefore
     # impossible to change from a normal pull request. The bootstrap that edits
