@@ -55,7 +55,7 @@ jobs:
         if: always()
         run: |
           python3 -B - <<'PY' || true
-          import json, urllib.request, urllib.error
+          import json, re, urllib.request, urllib.error
           from datetime import datetime, timezone
           from pathlib import Path
 
@@ -90,15 +90,33 @@ jobs:
                       data0 = (items[0].get("data") or [{}])[0]
                       nasa["title"] = str(data0.get("title") or "")[:90]
                       hrefs = items[0].get("href") or []
-                      if hrefs:
-                          stl, _ctl, listing = get(hrefs[0])
-                          files = json.loads(listing) if stl == 200 and listing else []
-                          mp4s = [u for u in files if isinstance(u, str) and u.lower().endswith(".mp4")]
+                      # Run49589615329: json.loads(listing) raised ValueError
+                      # -- the href response is not always a plain URL array.
+                      # Scan the body as text for .mp4 links instead: shape
+                      # independent, and a miss is still honest.
+                      mp4s = []
+                      for href in hrefs[:3]:
+                          stl, _ctl, listing = get(href)
+                          if stl != 200 or not listing:
+                              continue
+                          text = listing.decode("utf-8", "replace")
+                          found = re.findall(r'https?://[^"\s\']+?\.mp4(?:\?[^"\s\']*)?', text, flags=re.I)
+                          if not found:
+                              try:
+                                  arr = json.loads(text)
+                                  if isinstance(arr, list):
+                                      found = [u for u in arr if isinstance(u, str) and ".mp4" in u.lower()]
+                              except Exception:
+                                  found = []
+                          mp4s = found
                           if mp4s:
-                              stm, ctm, chunk = get(mp4s[0], limit=100_000)
-                              nasa["mp4_status"] = stm
-                              nasa["mp4_bytes"] = len(chunk)
-                              nasa["mp4_type"] = ctm
+                              break
+                      if mp4s:
+                          stm, ctm, chunk = get(mp4s[0], limit=100_000)
+                          nasa["mp4_status"] = stm
+                          nasa["mp4_bytes"] = len(chunk)
+                          nasa["mp4_type"] = ctm
+                          nasa["mp4_url"] = mp4s[0][:160]
               except Exception as exc:  # noqa: BLE001
                   nasa["error"] = type(exc).__name__
           out["nasa_video"] = nasa
@@ -120,13 +138,36 @@ jobs:
                   ]
               except Exception as exc:  # noqa: BLE001
                   arch["error"] = type(exc).__name__
+          # real bytes from archive.org too: metadata -> a .mp4 file ->
+          # stream the first 100 KB (rights come from the CC filter above)
+          if arch["items"]:
+              ident = arch["items"][0].get("identifier")
+              if ident:
+                  stm2, _ctm2, meta = get(f"https://archive.org/metadata/{ident}")
+                  if stm2 == 200 and meta:
+                      try:
+                          files = json.loads(meta).get("files") or []
+                          mp4f = next(
+                              (f for f in files
+                               if isinstance(f, dict) and str(f.get("name", "")).lower().endswith((".mp4", ".mpeg4"))),
+                              None,
+                          )
+                          if mp4f:
+                              from urllib.parse import quote
+                              dl = f"https://archive.org/download/{ident}/{quote(str(mp4f['name']))}"
+                              st3, ct3, chunk3 = get(dl, limit=100_000)
+                              arch["mp4_status"] = st3
+                              arch["mp4_bytes"] = len(chunk3)
+                              arch["mp4_type"] = ct3
+                      except Exception as exc:  # noqa: BLE001
+                          arch["mp4_error"] = type(exc).__name__
           out["archive_org"] = arch
 
           # Verdict = bytes actually streamable, not just a200 search:
           # a source counts usable only when a real .mp4 chunk arrived.
           out["usable"] = {
               "nasa_video": bool(nasa.get("mp4_status") in (200, 206) and nasa.get("mp4_bytes", 0) > 10_000),
-              "archive_org_listed": bool(st2 == 200 and arch.get("hits")),
+              "archive_org_video": bool(arch.get("mp4_status") in (200, 206) and arch.get("mp4_bytes", 0) > 10_000),
           }
           Path("state/free-video-source-probe.json").write_text(
               json.dumps(out, indent=2, ensure_ascii=True) + "\n", encoding="utf-8"
@@ -134,7 +175,8 @@ jobs:
           print(
               f"::notice::Free video probe nasa={nasa.get('status')}/hits={nasa.get('hits')}"
               f"/mp4={nasa.get('mp4_status')}({nasa.get('mp4_bytes')}B)"
-              f" archive={st2}/hits={arch.get('hits')} usable={out['usable']}"
+              f" archive={st2}/hits={arch.get('hits')}/mp4={arch.get('mp4_status')}({arch.get('mp4_bytes')}B)"
+              f" usable={out['usable']}"
           )
           PY
 
