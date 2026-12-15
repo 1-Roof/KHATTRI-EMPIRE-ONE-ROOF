@@ -6,15 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-11T05:26:57.209316+00:00",
-   "subject": "sunk-cost-long-0",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-11T05:31:33.885972+00:00",
    "subject": "trauma-attachment-long-0",
    "failed_criteria": []
@@ -2706,7 +2697,16 @@
    "graded_at_utc": "2026-12-15T17:21:30.740099+00:00",
    "subject": "draft",
    "failed_criteria": []
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-15T17:49:09.526755+00:00",
+   "subject": "draft",
+   "failed_criteria": []
   }
  ],
- "updated_at_utc": "2026-12-15T17:21:30.740638+00:00"
+ "updated_at_utc": "2026-12-15T17:49:09.527220+00:00"
 }
