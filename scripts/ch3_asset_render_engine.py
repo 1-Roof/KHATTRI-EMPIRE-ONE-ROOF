@@ -1484,22 +1484,22 @@ def render_ch3_cinema_short(
         # legs -- video is an upgrade, never a dependency.
         video_frames: dict[int, list[Any]] = {}
         if studio is not None and allow_remote and pending_specs:
-            v_slot = next(
-                (j for j, sp in enumerate(pending_specs) if not sp.get("lead_image_url")),
-                None,
-            )
-            if v_slot is not None:
-                sp = pending_specs[v_slot]
-                v_idx = pending_indices[v_slot]
-                v_sid = sp.get("shot_id") or v_idx + 1
-                clip_path = kf_dir / f"shot_{v_sid}_broll.mp4"
-                fetch_fn = getattr(studio, "fetch_video_broll", None)
-                vres = (
-                    fetch_fn(str(sp.get("editorial_query") or ""), clip_path)
-                    if callable(fetch_fn)
-                    else None
-                )
-                if isinstance(vres, dict) and vres.get("ok"):
+            fetch_fn = getattr(studio, "fetch_video_broll", None)
+            if callable(fetch_fn):
+                # Try every non-lead pending shot until one lands: the
+                # subject gate lives in studio, so the eligible shot is the
+                # one whose OWN editorial query is space-flavoured (run
+                # 49601187328 tried only the first non-lead shot and its
+                # query was off-subject -- the gate said no, honestly).
+                for v_slot, sp in enumerate(pending_specs):
+                    if sp.get("lead_image_url"):
+                        continue
+                    v_idx = pending_indices[v_slot]
+                    v_sid = sp.get("shot_id") or v_idx + 1
+                    clip_path = kf_dir / f"shot_{v_sid}_broll.mp4"
+                    vres = fetch_fn(str(sp.get("editorial_query") or ""), clip_path)
+                    if not (isinstance(vres, dict) and vres.get("ok")):
+                        continue
                     seq = _extract_video_frames(
                         clip_path,
                         kf_dir / f"shot_{v_sid}_vid",
@@ -1513,6 +1513,7 @@ def render_ch3_cinema_short(
                             shot_imgs[v_idx] = Image.open(seq[0]).convert("RGB")
                         except Exception:
                             video_frames.pop(v_idx, None)
+                        break
 
         for idx in range(len(shots)):
             if shot_imgs[idx] is None:
