@@ -86,8 +86,24 @@ jobs:
                                            method="POST" if payload is not None else "GET")
               try:
                   with urllib.request.urlopen(req, timeout=timeout) as resp:
+                      status = resp.status
+                      ctype = str(resp.headers.get("Content-Type") or "")
                       raw = resp.read().decode("utf-8", "replace")
-                      return resp.status, (json.loads(raw) if raw.strip() else {})
+                      try:
+                          return status, (json.loads(raw) if raw.strip() else {})
+                      except json.JSONDecodeError:
+                          # Run49549851780 lost the whole verdict here: the
+                          # images endpoint ANSWERED (not404, not a network
+                          # error) with a non-JSON body and status was thrown
+                          # away as None. Keep the status, the content type
+                          # and the first bytes so the next run can see what
+                          # the endpoint actually returns.
+                          return status, {
+                              "_non_json": True,
+                              "_content_type": ctype,
+                              "_bytes": len(raw),
+                              "_head": raw[:240],
+                          }
               except urllib.error.HTTPError as exc:
                   try:
                       body = exc.read().decode("utf-8", "replace")
@@ -149,6 +165,8 @@ jobs:
                   "has_b64": bool(first.get("b64_json")),
                   "has_url": bool(first.get("url")),
                   "error": str(gdoc.get("error"))[:200] if gdoc.get("error") else None,
+                  "content_type": gdoc.get("_content_type"),
+                  "body_head": str(gdoc.get("_head", ""))[:200] or None,
               }
               attempts.append(entry)
               if gstatus == 200 and (entry["has_b64"] or entry["has_url"]):
@@ -163,7 +181,7 @@ jobs:
               f"::notice::GH-Models image probe catalog={out['catalog_status']}"
               f" via {out['catalog_source']} models={out['model_count']}"
               f" image_models={out['image_models'][:3]}"
-              f" attempts={[(a['model'], a['status']) for a in out['generation'].get('attempts', [])]}"
+              f" attempts={[(a['model'], a['status'], a.get('content_type'), (a.get('body_head') or '')[:60]) for a in out['generation'].get('attempts', [])]}"
               f" found={out['generation'].get('found')}"
           )
           PY
