@@ -86,18 +86,28 @@ jobs:
           ONE_ROOF_URL: https://youtube-uploader-qbs4.onrender.com/one-roof
         run: |
           set -euo pipefail
+          # Render free-tier cold starts regularly exceed a single 25s probe
+          # (observed >25s), which painted a live container as "deploy down"
+          # and fired a false Telegram alert. Three probes with a short gap
+          # tolerate the cold start; a container that answers none of them
+          # is genuinely down and still notifies.
           python3 - > /tmp/deploy.json <<'PY'
-          import json, os, ssl, urllib.error, urllib.request
+          import json, os, ssl, time, urllib.error, urllib.request
           url = os.environ["ONE_ROOF_URL"]
-          result = {"url": url, "ok": False, "status": None, "reason": None}
-          try:
-              req = urllib.request.Request(url, headers={"User-Agent": "khattri-empire"})
-              with urllib.request.urlopen(req, timeout=25) as resp:
-                  result.update(ok=True, status=resp.status)
-          except urllib.error.HTTPError as exc:
-              result.update(ok=False, status=exc.code, reason="http_error")
-          except (urllib.error.URLError, ssl.SSLError, OSError) as exc:
-              result.update(ok=False, reason=type(exc).__name__)
+          result = {"url": url, "ok": False, "status": None, "reason": None, "attempts": 0}
+          for attempt in range(1, 4):
+              result["attempts"] = attempt
+              try:
+                  req = urllib.request.Request(url, headers={"User-Agent": "khattri-empire"})
+                  with urllib.request.urlopen(req, timeout=25) as resp:
+                      result.update(ok=True, status=resp.status, reason=None)
+                      break
+              except urllib.error.HTTPError as exc:
+                  result.update(ok=False, status=exc.code, reason="http_error")
+              except (urllib.error.URLError, ssl.SSLError, OSError) as exc:
+                  result.update(ok=False, reason=type(exc).__name__)
+              if attempt < 3:
+                  time.sleep(5)
           print(json.dumps(result, indent=2))
           raise SystemExit(0 if result["ok"] else 1)
           PY
