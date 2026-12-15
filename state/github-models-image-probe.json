@@ -1,6 +1,6 @@
 {
   "schema": "GH_MODELS_IMAGE_PROBE_V1",
-  "observed_at_utc": "2026-12-15T13:31:03.647216+00:00",
+  "observed_at_utc": "2026-12-15T13:40:19.677345+00:00",
   "catalog_status": 404,
   "catalog_source": "models.github.ai",
   "model_count": 0,
@@ -9,30 +9,58 @@
     "attempts": [
       {
         "model": "openai/gpt-image-1",
+        "endpoint": "inference/images/generations",
         "status": 200,
         "has_b64": false,
         "has_url": false,
+        "image_bytes": false,
         "error": null,
         "content_type": "text/plain",
         "body_head": "OK\r\n"
       },
       {
         "model": "openai/dall-e-3",
+        "endpoint": "inference/images/generations",
         "status": 200,
         "has_b64": false,
         "has_url": false,
+        "image_bytes": false,
         "error": null,
         "content_type": "text/plain",
         "body_head": "OK\r\n"
       },
       {
         "model": "black-forest-labs/flux-1-schnell",
+        "endpoint": "inference/images/generations",
         "status": 200,
         "has_b64": false,
         "has_url": false,
+        "image_bytes": false,
         "error": null,
         "content_type": "text/plain",
         "body_head": "OK\r\n"
+      },
+      {
+        "model": "black-forest-labs/FLUX.1-schnell",
+        "endpoint": "together/v1/images/generations",
+        "status": 400,
+        "has_b64": false,
+        "has_url": false,
+        "image_bytes": false,
+        "error": "Direct requests to /together are no longer supported. Use /v1/chat/completions for chat models.",
+        "content_type": null,
+        "body_head": null
+      },
+      {
+        "model": "black-forest-labs/FLUX.1-schnell (legacy)",
+        "endpoint": "models/black-forest-labs/FLUX.1-schnell",
+        "status": null,
+        "has_b64": false,
+        "has_url": false,
+        "image_bytes": false,
+        "error": "URLError",
+        "content_type": null,
+        "body_head": null
       }
     ],
     "found": null
