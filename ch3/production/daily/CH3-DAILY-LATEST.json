@@ -1,18 +1,18 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "9d99c6cc922c",
+  "topic_id": "b598c0ee15f2",
   "edition_index": 41,
   "title": "NASA Sets Coverage for Crew-13 Dragon Space Station Relocation #Shorts",
   "source_domain": "NASA.GOV",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-15T21:18:29+00:00",
+  "generated_at": "2026-12-15T21:45:53+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
   "hook": "What should you look for in NASA Sets Coverage for Crew-13 Dragon Space Station?",
   "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: NASA Sets Coverage for Crew-13 Dragon Space Station Relocation. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What should you look for in NASA Sets Coverage for Crew-13 Dragon Space Station?\n\nFour crew members aboard the International Space Station will relocate their Dragon spacecraft to a different docking port on Monday, Dec. 21, clearing the Harmony module’s forward port for upcoming spacecraft operations. Port relocation coverage will stream live beginning at 6 a.m. EST through a variety of platforms. Learn where to watch\n\nSource: https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "caption": "What should you look for in NASA Sets Coverage for Crew-13 Dragon Space Station?\n\nEditor’s note: This advisory was updated on Dec. 15, 2026, to correct the number of Dragon port relocations at the International Space Station. Four crew members aboard the International Space Station will relocate their Dragon spacecraft to a different docking port on Monday, Dec. 21, clearing the Harmony module’s forward port for upcomi\n\nSource: https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
@@ -21,21 +21,21 @@
     "locale": "en-IN",
     "seo_title": "NASA Sets Coverage for Crew-13 Dragon Space Station Relocation #Shorts",
     "hook": "What should you look for in NASA Sets Coverage for Crew-13 Dragon Space Station?",
-    "caption": "What should you look for in NASA Sets Coverage for Crew-13 Dragon Space Station?\n\nFour crew members aboard the International Space Station will relocate their Dragon spacecraft to a different docking port on Monday, Dec. 21, clearing the Harmony module’s forward port for upcoming spacecraft operations. Port relocation coverage will stream live beginning at 6 a.m. EST through a variety of platforms. Learn where to watch\n\nSource: https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "port",
+    "caption": "What should you look for in NASA Sets Coverage for Crew-13 Dragon Space Station?\n\nEditor’s note: This advisory was updated on Dec. 15, 2026, to correct the number of Dragon port relocations at the International Space Station. Four crew members aboard the International Space Station will relocate their Dragon spacecraft to a different docking port on Monday, Dec. 21, clearing the Harmony module’s forward port for upcomi\n\nSource: https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Dragon",
     "search_terms": [
-      "port",
-      "Coverage",
       "Dragon",
       "Space",
       "Station",
+      "port",
       "NASA",
-      "will",
-      "spacecraft",
+      "Dec",
+      "International",
       "Sets",
-      "Relocation",
+      "Coverage",
       "look",
-      "Four"
+      "Editor’s",
+      "note"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "b3a7c0d152355772a2ec2b87086f94231ebdc34c43b4c8675bb9a2b5a8c5bbbe",
+    "source_sha256": "f9c2787c647db777ada254bd5ce684396cde3c61cc3cd08c3c12fc66705c0e6e",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -74,38 +74,38 @@
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "FOUR CREW MEMBERS ABOARD",
-      "caption": "Four crew members aboard the International Space Station will relocate their Dragon spacecraft to a different docking port on Monday, Dec.",
-      "narration": "Four crew members aboard the International Space Station will relocate their Dragon spacecraft to a different docking port on Monday, Dec.",
-      "image_prompt": "Close-up visual scene depicting Four crew members aboard the International Space Station will relocate their Dragon spacecraft to a different docking port on Monday, Dec., crisp modern science and technology documentary photography",
-      "editorial_query": "Four crew members aboard the International Space Station will relocate their Dragon spacecraft to a different docking port on Monday, Dec."
+      "on_screen": "EDITOR’S NOTE THIS ADVISORY",
+      "caption": "Editor’s note: This advisory was updated on Dec.",
+      "narration": "Editor’s note: This advisory was updated on Dec.",
+      "image_prompt": "Close-up visual scene depicting Editor’s note: This advisory was updated on Dec., crisp modern science and technology documentary photography",
+      "editorial_query": "NASA Sets Coverage for Crew-13 Dragon Space Station Relocation Editor’s note: This advisory was updated on Dec."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "21 CLEARING THE HARMONY",
-      "caption": "21, clearing the Harmony module’s forward port for upcoming spacecraft operations.",
-      "narration": "21, clearing the Harmony module’s forward port for upcoming spacecraft operations.",
-      "image_prompt": "Wide atmospheric documentary frame showing 21, clearing the Harmony module’s forward port for upcoming spacecraft operations., high contrast natural lighting, 8k",
-      "editorial_query": "21, clearing the Harmony module’s forward port for upcoming spacecraft operations."
+      "on_screen": "15 2026 TO CORRECT",
+      "caption": "15, 2026, to correct the number of Dragon port relocations at the International Space Station.",
+      "narration": "15, 2026, to correct the number of Dragon port relocations at the International Space Station.",
+      "image_prompt": "Wide atmospheric documentary frame showing 15, 2026, to correct the number of Dragon port relocations at the International Space Station., high contrast natural lighting, 8k",
+      "editorial_query": "NASA Sets Coverage for Crew-13 Dragon Space Station Relocation 15, 2026, to correct the number of Dragon port relocations at the International Space Station."
     },
     {
       "shot_id": 4,
       "beat": "impact",
-      "on_screen": "PORT RELOCATION COVERAGE WILL",
-      "caption": "Port relocation coverage will stream live beginning at 6 a.m.",
-      "narration": "Port relocation coverage will stream live beginning at 6 a.m.",
+      "on_screen": "FOUR CREW MEMBERS ABOARD",
+      "caption": "Four crew members aboard the International Space Station will relocate their Dragon spacecraft to a different docking port on Monday, Dec.",
+      "narration": "Four crew members aboard the International Space Station will relocate their Dragon spacecraft to a different docking port on Monday, Dec.",
       "image_prompt": "Futuristic cinematic perspective on NASA Sets Coverage for Crew-13 Dragon Space Station Relocation, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "Port relocation coverage will stream live beginning at 6 a.m."
+      "editorial_query": "NASA Sets Coverage for Crew-13 Dragon Space Station Relocation Four crew members aboard the International Space Station will relocate their Dragon spacecraft to a different docking port on Monday, Dec."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "EST THROUGH A VARIETY",
-      "caption": "EST through a variety of platforms.",
-      "narration": "EST through a variety of platforms.",
+      "on_screen": "21 CLEARING THE HARMONY",
+      "caption": "21, clearing the Harmony module’s forward port for upcomi",
+      "narration": "21, clearing the Harmony module’s forward port for upcomi",
       "image_prompt": "Detailed macro analytical lens on NASA Sets Coverage for Crew-13 Dragon Space Station Relocation, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "EST through a variety of platforms."
+      "editorial_query": "NASA Sets Coverage for Crew-13 Dragon Space Station Relocation 21, clearing the Harmony module’s forward port for upcomi"
     },
     {
       "shot_id": 6,
@@ -114,7 +114,7 @@
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
       "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing NASA Sets Coverage for Crew-13 Dragon Space Station Relocation, cinematic 9:16",
-      "editorial_query": "What should you look for in NASA Sets Coverage for Crew-13 Dragon Space Station?"
+      "editorial_query": "NASA Sets Coverage for Crew-13 Dragon Space Station Relocation What should you look for in NASA Sets Coverage for Crew-13 Dragon Space Station?"
     }
   ],
   "voice_roles": [
@@ -129,15 +129,15 @@
         "source_id": "SRC-LIVE-001",
         "title": "NASA Sets Coverage for Crew-13 Dragon Space Station Relocation",
         "url": "https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/",
-        "captured_at_utc": "2026-12-15T21:18:29+00:00",
-        "snapshot_text": "NASA Sets Coverage for Crew-13 Dragon Space Station Relocation — Four crew members aboard the International Space Station will relocate their Dragon spacecraft to a different docking port on Monday, Dec. 21, clearing the Harmony module’s forward port for upcoming spacecraft operations. Port relocation coverage will stream live beginning at 6 a.m. EST through a variety of platforms. Learn where to watch (Reported via NASA Breaking: https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/)",
-        "content_sha256": "9d99c6cc922c5f893ceae9f88cffb9ee5259aeb540aa30371f56b793a58208a5"
+        "captured_at_utc": "2026-12-15T21:45:53+00:00",
+        "snapshot_text": "NASA Sets Coverage for Crew-13 Dragon Space Station Relocation — Editor’s note: This advisory was updated on Dec. 15, 2026, to correct the number of Dragon port relocations at the International Space Station. Four crew members aboard the International Space Station will relocate their Dragon spacecraft to a different docking port on Monday, Dec. 21, clearing the Harmony module’s forward port for upcomi (Reported via NASA Breaking: https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/)",
+        "content_sha256": "b598c0ee15f20365fd85192ebc615ecf6708c0a5f2564025b968ad077f8dd5b7"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "Four crew members aboard the International Space Station will relocate their Dragon spacecraft to a different docking port on Monday, Dec. 21, clearing the Harmony module’s forward port for upcoming spacecraft operations. Port relocation coverage will stream live beginning at 6 a.m. EST through a variety of platforms. Learn where to watch",
+        "text": "Editor’s note: This advisory was updated on Dec. 15, 2026, to correct the number of Dragon port relocations at the International Space Station. Four crew members aboard the International Space Station will relocate their Dragon spacecraft to a different docking port on Monday, Dec. 21, clearing the Harmony module’s forward port for upcomi",
         "source_ids": [
           "SRC-LIVE-001"
         ]
