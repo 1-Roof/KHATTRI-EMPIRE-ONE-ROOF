@@ -2,50 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "channel": "CH3",
-   "ok": false,
-   "score": 55,
-   "verdict": "NOT_PREMIUM_55",
-   "graded_at_utc": "2026-12-11T05:55:57.427261+00:00",
-   "subject": "draft",
-   "failed_criteria": [
-    "base_quality_gate_pass",
-    "length_fit_shorts"
-   ]
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-11T06:44:48.976826+00:00",
-   "subject": "forced-teamwork-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/forced-teamwork-long-0.mp4",
-    "shots": 6,
-    "distinct_source_images": 6,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-11T06:46:01.420509+00:00",
-   "subject": "forced-teamwork-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/forced-teamwork-short-1.mp4",
-    "shots": 3,
-    "distinct_source_images": 3,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
    "channel": "CH1",
    "ok": true,
    "score": 100,
@@ -2708,7 +2664,55 @@
    "failed_criteria": [
     "snappy_hook_present"
    ]
+  },
+  {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-15T21:34:26.461796+00:00",
+   "subject": "false-dichotomy-long-0",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/false-dichotomy-long-0.mp4",
+    "shots": 8,
+    "distinct_source_images": 8,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
+  },
+  {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-15T21:39:04.024761+00:00",
+   "subject": "false-dichotomy-short-1",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/false-dichotomy-short-1.mp4",
+    "shots": 5,
+    "distinct_source_images": 5,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
+  },
+  {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-15T21:42:36.716293+00:00",
+   "subject": "false-dichotomy-short-2",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/false-dichotomy-short-2.mp4",
+    "shots": 5,
+    "distinct_source_images": 5,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
   }
  ],
- "updated_at_utc": "2026-12-15T21:24:44.035104+00:00"
+ "updated_at_utc": "2026-12-15T21:42:36.716886+00:00"
 }
