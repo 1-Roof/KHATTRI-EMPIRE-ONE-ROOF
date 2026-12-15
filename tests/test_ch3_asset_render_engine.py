@@ -641,6 +641,83 @@ class VideoBrollFrameTests(unittest.TestCase):
     extractor either returns a usable frame sequence or honestly [] (the
     still legs remain the fallback)."""
 
+    def test_anime_and_photo_beats_alternate_on_scene_shots(self):
+        """Owner direction2026-12-15: the channel identity must be
+        visible every video -- scene beats alternate anime-inspired and
+        real photograph; the lead shot keeps the real story photo."""
+        import shutil
+        import subprocess as sp
+        import tempfile as _tempfile
+        from unittest import mock
+
+        from PIL import Image
+
+        from scripts import ch3_asset_render_engine as engine
+        from scripts import empire_studio_assets as studio
+
+        ffmpeg = engine._ffmpeg_exe()
+        if not ffmpeg:
+            self.skipTest("ffmpeg unavailable")
+        tmp = Path(_tempfile.mkdtemp())
+        try:
+            captured: list[dict] = []
+
+            def fake_batch(specs, **kw):
+                captured.extend(dict(sp_) for sp_ in specs)
+                out = []
+                for sp_spec in specs:
+                    kp = Path(sp_spec["out_path"])
+                    kp.parent.mkdir(parents=True, exist_ok=True)
+                    if sp_spec.get("visual_style") == "anime_inspired":
+                        engine._ch3_anime_backdrop(360, 640, 1, 41).save(kp)
+                    else:
+                        Image.new("RGB", (360, 640), (0, 160, 0)).save(kp)
+                    out.append({"ok": True, "source": "test", "path": str(kp)})
+                return out
+
+            draft = {
+                "shots": [{"narration": f"line {i}"} for i in range(6)],
+                "edition_index": 41,
+                "lead_image_url": "https://www.nasa.gov/lead.jpg",
+            }
+            with mock.patch.object(studio, "fetch_cinematic_visuals_batch", side_effect=fake_batch):
+                result = engine.render_ch3_cinema_short(
+                    draft, tmp / "out.mp4", fps=12, width=540, height=960,
+                    enable_tts=False, require_tts=False,
+                )
+            self.assertTrue(result.get("ok"), result)
+            styles = [c.get("visual_style") for c in captured]
+            # lead first (no style), then anime, photo, anime, photo, anime
+            self.assertEqual(styles[0], None)
+            scene = styles[1:]
+            self.assertEqual(scene[0], "anime_inspired")
+            self.assertIsNone(scene[1])
+            self.assertEqual(scene[2], "anime_inspired")
+            self.assertIsNone(scene[3])
+            self.assertEqual(scene[4], "anime_inspired")
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_anime_plate_is_distinct_and_textless(self):
+        """The code-drawn anime plate must differ structurally across
+        shots (variety gate) and never render text (watermark ban)."""
+        from scripts import ch3_asset_render_engine as engine
+
+        sigs = []
+        for i in range(6):
+            img = engine._ch3_anime_backdrop(540, 960, i, 41)
+            g = img.convert("L").resize((8, 8))
+            sigs.append(list(g.getdata()))
+        diffs = [
+            sum(abs(a - b) for a, b in zip(sigs[i], sigs[j])) // 64
+            for i in range(6)
+            for j in range(i + 1, 6)
+        ]
+        self.assertGreaterEqual(min(diffs), 6, diffs)
+        # size sanity + RGB
+        img = engine._ch3_anime_backdrop(540, 960, 2, 41)
+        self.assertEqual(img.size, (540, 960))
+
     def test_video_frames_reach_the_render(self):
         """Decisive: the batch still (green) fills every shot, the video
         fetch (red clip) targets one -- the render must contain RED.

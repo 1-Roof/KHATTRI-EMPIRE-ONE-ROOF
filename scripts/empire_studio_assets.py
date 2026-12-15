@@ -1589,6 +1589,7 @@ def fetch_cinematic_visual(
     allow_wikimedia: bool = True,
     lead_image_url: str | None = None,
     visual_style: str | None = None,
+    ai_only: bool = False,
 ) -> dict[str, Any]:
     """Fetch & cache a crisp real AI or editorial photograph at out_path.
 
@@ -1596,6 +1597,11 @@ def fetch_cinematic_visual(
     ("anime_inspired" vs the default "photoreal"); the editorial legs
     (NASA/Openverse/Wikimedia) still return real photographs either way,
     so a style miss degrades to a topic-matched photo, never a mismatch.
+
+    ai_only = the caller already chose an AI-styled beat: after the
+    generation rounds miss, return honestly instead of substituting a
+    photograph that contradicts the style (the caller's own plate is
+    the fallback for that beat).
     """
     out_path = Path(out_path)
     # The disk cache used to short-circuit on file size alone. That is how a bad
@@ -1659,6 +1665,14 @@ def fetch_cinematic_visual(
         )
         if raw and _validate_and_fit_image(raw, out_path, width, height):
             return {"ok": True, "path": str(out_path), "source": "pollinations_flux"}
+
+        if ai_only:
+            # Anime-styled beat: generation missed (pollinations down or
+            # paywalled) -- a real photograph would break the style the
+            # owner asked for on this shot; the caller draws its own
+            # anime-inspired plate instead.
+            _note_fetch_failure("style:ai_leg_unavailable")
+            return {"ok": False, "reason": "ai_only_generation_unavailable"}
 
         # 2. Editorial photograph fallbacks.
         #
@@ -1757,6 +1771,7 @@ def fetch_cinematic_visuals_batch(
             allow_wikimedia=allow_wikimedia,
             lead_image_url=spec.get("lead_image_url"),
             visual_style=spec.get("visual_style"),
+            ai_only=bool(spec.get("visual_style") == "anime_inspired"),
         )
 
     with ThreadPoolExecutor(max_workers=max(1, min(max_workers, len(specs)))) as pool:
