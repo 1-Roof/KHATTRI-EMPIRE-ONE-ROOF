@@ -1062,6 +1062,68 @@ def _ch3_fallback_ken_burns(img, *, width: int, height: int,
     return frame.convert("RGBA")
 
 
+def _ch3_draw_scene_motion(
+    draw: Any,
+    *,
+    width: int,
+    height: int,
+    t: float,
+    seed: int,
+    alpha_scale: float = 1.0,
+) -> None:
+    """In-scene environment motion: air in the room, not camera tricks.
+
+    Owner direction 2026-12-15: "Sirf still image par zoom, pan ya
+    transition ko actual scene movement mat samajhna" -- the camera legs
+    (Ken Burns, cross-dissolve) do not count. This draws drifting dust
+    motes and two slow light bands that travel THROUGH the frame while
+    the camera does its own move, so the scene itself is alive.
+
+    Deliberately subtle (alpha <= 42, slow speeds, no flicker, no bars or
+    spectrum shapes -- the equalizer ban stays absolute) so it reads as
+    atmosphere rather than an effect. Deterministic for a given (seed, t):
+    the same instant always draws the same picture. Signature carries no
+    progress/zoom/pan input on purpose -- by construction this cannot
+    become camera motion.
+    """
+    import math
+    import random
+
+    rng = random.Random(seed)
+    mote_n = 26
+    for i in range(mote_n):
+        px0 = rng.random()
+        py0 = rng.random()
+        speed = 0.008 + rng.random() * 0.020  # frame-heights per second
+        sway_drift = rng.uniform(-0.012, 0.012)
+        r = rng.randint(max(2, width // 480), max(4, max(3, width // 240)))
+        a = int(rng.randint(18, 42) * alpha_scale)
+        y = (py0 + speed * t) % 1.0
+        x = (px0 + sway_drift * t + 0.010 * math.sin(0.7 * t + i)) % 1.0
+        cx = int(x * width)
+        cy = int(y * height)
+        # Two concentric fills = a cheap soft edge without any blur pass.
+        r2 = r + max(2, r // 2)
+        draw.ellipse((cx - r2, cy - r2, cx + r2, cy + r2), fill=(255, 250, 235, max(4, a // 4)))
+        draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(255, 250, 235, a))
+    # Two wide translucent light bands, phase-shifting slowly across the
+    # frame: detailed lighting that MOVES (daylight drifting through a
+    # room), kept at alpha <= 16 so photographs are never washed out.
+    band_a = int(16 * alpha_scale)
+    if band_a >= 4:
+        for k, phase in enumerate((0.0, 2.1)):
+            off = (0.18 * math.sin(0.16 * t + phase) + 0.55 * k - 0.2) * width
+            draw.polygon(
+                [
+                    (off - width * 0.22, 0),
+                    (off + width * 0.06, 0),
+                    (off + width * 0.34, height),
+                    (off + width * 0.06, height),
+                ],
+                fill=(210, 230, 255, band_a),
+            )
+
+
 def _ch3_cinema_frame(
     *,
     width: int,
@@ -1125,6 +1187,25 @@ def _ch3_cinema_frame(
             progress=shot_progress, shot_index=shot_index,
         )
 
+    # Scene motion layer: dust and light drifting through the frame, under
+    # every UI element and independent of the camera progress above. Drawn
+    # on a transparent layer and alpha-composited -- PIL's RGBA draw mode
+    # stores raw alpha, and the composer's final convert("RGB") would drop
+    # it, showing the bands at full strength. See _ch3_draw_scene_motion
+    # for the owner rule this exists to satisfy.
+    motion_layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    _ch3_draw_scene_motion(
+        ImageDraw.Draw(motion_layer, "RGBA"),
+        width=width,
+        height=height,
+        t=current_time_s,
+        # arithmetic mix, no hashlib import needed in this composer scope;
+        # stable across runs and distinct per shot/edition
+        seed=(shot_index * 7919 + edition_index * 104729 + 17) & 0x7FFFFFFF,
+    )
+    if base_rgba.mode != "RGBA":
+        base_rgba = base_rgba.convert("RGBA")
+    base_rgba = Image.alpha_composite(base_rgba, motion_layer)
     draw = ImageDraw.Draw(base_rgba, "RGBA")
     pad_x = max(20, int(width * 0.068))
 

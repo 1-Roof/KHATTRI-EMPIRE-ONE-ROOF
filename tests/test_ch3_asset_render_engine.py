@@ -535,3 +535,102 @@ class VisualSourceDiagnosticsTests(unittest.TestCase):
         self.assertIn("visual_source_summary(render, _ch3_studio_mod())", source)
         self.assertIn("::notice::CH3 visual sources counts=", source)
         self.assertIn('"visual_diagnostics": diagnostics', source)
+
+
+class SceneMotionTests(unittest.TestCase):
+    """Owner 2026-12-15: zoom/pan/transition are NOT scene movement.
+
+    "Sirf still image par zoom, pan ya transition ko actual scene movement
+    mat samajhna" -- the scene itself must move (dust in the air, light
+    drifting through the room) independent of the camera. These tests pin
+    the motion layer's three promises: it advances with time on a locked
+    canvas, it is deterministic at a fixed instant, and its signature can
+    never absorb a camera input.
+    """
+
+    def _canvas(self, t: float, seed: int = 7, size=(360, 640)):
+        # mirrors the composer: motion on a transparent layer, then an
+        # alpha composite (PIL's RGBA draw stores raw alpha; a bare
+        # convert("RGB") would drop it and blast the bands at full strength)
+        from PIL import Image, ImageDraw
+
+        from scripts import ch3_asset_render_engine as engine
+
+        base = Image.new("RGBA", size, (10, 14, 22, 255))
+        layer = Image.new("RGBA", size, (0, 0, 0, 0))
+        engine._ch3_draw_scene_motion(
+            ImageDraw.Draw(layer, "RGBA"), width=size[0], height=size[1], t=t, seed=seed
+        )
+        return Image.alpha_composite(base, layer)
+
+    def test_motion_advances_with_time_on_a_locked_canvas(self):
+        early = self._canvas(0.0)
+        later = self._canvas(1.5)
+        self.assertNotEqual(
+            early.tobytes(),
+            later.tobytes(),
+            "the scene must move while the camera argument stays absent",
+        )
+
+    def test_motion_is_deterministic_at_a_fixed_instant(self):
+        self.assertEqual(self._canvas(2.0).tobytes(), self._canvas(2.0).tobytes())
+
+    def test_signature_carries_no_camera_inputs(self):
+        import inspect
+
+        from scripts import ch3_asset_render_engine as engine
+
+        params = set(inspect.signature(engine._ch3_draw_scene_motion).parameters)
+        self.assertTrue({"draw", "width", "height", "t", "seed"} <= params)
+        for camera_param in ("progress", "zoom", "scale", "pan", "crop", "shot_progress"):
+            self.assertNotIn(camera_param, params)
+
+    def test_adjacent_instants_change_gently_no_flicker(self):
+        # half a second apart: the scene differs (motion is real) but only
+        # slightly (atmosphere, not a strobe or a distracting effect)
+        import statistics
+
+        from PIL import ImageChops
+
+        a = self._canvas(1.0).convert("L")
+        b = self._canvas(1.5).convert("L")
+        diff = ImageChops.difference(a, b)
+        hist = diff.histogram()
+        total = sum(hist)
+        mean_delta = sum(i * c for i, c in enumerate(hist)) / total
+        changed = sum(c for i, c in enumerate(hist) if i > 8) / total
+        self.assertGreater(changed, 0.0, "half a second must show movement")
+        self.assertLess(mean_delta, 12.0, "movement must stay gentle")
+        self.assertLess(changed, 0.6, "no frame-wide strobe")
+
+    def test_no_flicker_adjacent_frames_keep_the_motion_smooth(self):
+        # a single video frame apart (1/24s): pixels may barely move, but
+        # nothing may jump -- smooth by construction
+        from PIL import ImageChops
+
+        a = self._canvas(1.0).convert("L")
+        b = self._canvas(1.0 + 1 / 24).convert("L")
+        diff = ImageChops.difference(a, b)
+        hist = diff.histogram()
+        total = sum(hist)
+        mean_delta = sum(i * c for i, c in enumerate(hist)) / total
+        self.assertLess(mean_delta, 3.0)
+
+    def test_motion_stays_subtle_over_the_backdrop(self):
+        # owner bar: atmosphere, not an effect. Composited over a dark
+        # plate the whole layer may lift luminance only slightly -- a loud
+        # band or a strobe would blow this budget.
+        from PIL import Image, ImageDraw
+
+        from scripts import ch3_asset_render_engine as engine
+
+        size = (360, 640)
+        bare = Image.new("RGBA", size, (10, 14, 22, 255)).convert("L")
+        with_motion = self._canvas(1.0).convert("L")
+        hb, hm = bare.histogram(), with_motion.histogram()
+        total = sum(hm)
+        mean_bare = sum(i * c for i, c in enumerate(hb)) / sum(hb)
+        mean_motion = sum(i * c for i, c in enumerate(hm)) / total
+        lift = mean_motion - mean_bare
+        self.assertGreater(lift, 0.0, "the layer must actually draw")
+        self.assertLess(lift, 6.0, "atmosphere only: luminance lift stays tiny")
