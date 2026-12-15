@@ -6,15 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-11T05:33:05.080356+00:00",
-   "subject": "trauma-attachment-short-2",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-11T05:53:32.577418+00:00",
    "subject": "splitting-long-0",
    "failed_criteria": []
@@ -2706,7 +2697,16 @@
    "graded_at_utc": "2026-12-15T18:31:27.614264+00:00",
    "subject": "draft",
    "failed_criteria": []
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-15T18:54:53.357168+00:00",
+   "subject": "draft",
+   "failed_criteria": []
   }
  ],
- "updated_at_utc": "2026-12-15T18:31:27.614742+00:00"
+ "updated_at_utc": "2026-12-15T18:54:53.357554+00:00"
 }
