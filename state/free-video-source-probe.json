@@ -1,13 +1,12 @@
 {
   "schema": "FREE_VIDEO_SOURCE_PROBE_V1",
-  "observed_at_utc": "2026-12-15T16:47:01.574887+00:00",
+  "observed_at_utc": "2026-12-15T17:01:20.119441+00:00",
   "nasa_video": {
     "status": 200,
     "hits": 405,
     "title": "Will the Sun Ever Burn Out | We Asked a NASA Expert",
     "mp4_status": null,
-    "mp4_bytes": 0,
-    "error": "ValueError"
+    "mp4_bytes": 0
   },
   "archive_org": {
     "status": 200,
