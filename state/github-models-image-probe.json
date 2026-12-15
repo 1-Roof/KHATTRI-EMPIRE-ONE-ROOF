@@ -1,0 +1,11 @@
+{
+  "schema": "GH_MODELS_IMAGE_PROBE_V1",
+  "observed_at_utc": "2026-12-15T13:15:01.469871+00:00",
+  "catalog_status": 404,
+  "catalog_source": null,
+  "model_count": 0,
+  "image_models": [],
+  "generation": {
+    "skipped": "no image model in catalog"
+  }
+}
