@@ -9,6 +9,15 @@ name: Khattri Empire 24x7 Auto-Update & Self-Sync
 on:
   schedule:
     - cron: "20 */6 * * *"
+    # Backup fires the same four windows thirty minutes later. GitHub
+    # silently drops scheduled events on this repo (CH1 saw 7.5-19h gaps
+    # against a declared cadence, CH3 lost its 06:15 tick, IG/FB/CH1 all
+    # carry a second offset cron for the same reason) -- this lane was the
+    # only one left on a single cron, so one dropped tick meant 6-12h of
+    # stale sync/notify state with nothing to fall back on. The concurrency
+    # group queues rather than cancels, so a late backup never races the
+    # primary.
+    - cron: "50 */6 * * *"
   workflow_dispatch:
     inputs:
       notify_summary:
