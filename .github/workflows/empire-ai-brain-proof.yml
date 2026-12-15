@@ -116,8 +116,25 @@ jobs:
                   ][:10]
                   break
 
-          if out["image_models"]:
-              model = out["image_models"][0]
+          # Both catalog paths 404'd on run49548383118 (models.github.ai/
+          # inference/models and api.github.com/models), so the catalog is
+          # not the question -- a real generation call is. Attempt the image
+          # model ids GitHub Models has shipped over time directly and record
+          # every status honestly; a200 with bytes is the only "yes".
+          candidates: list[str] = []
+          for mid in out["image_models"]:
+              if mid not in candidates:
+                  candidates.append(mid)
+          for mid in (
+              "openai/gpt-image-1",
+              "openai/dall-e-3",
+              "black-forest-labs/flux-1-schnell",
+          ):
+              if mid not in candidates:
+                  candidates.append(mid)
+          attempts: list[dict] = []
+          found = None
+          for model in candidates:
               gstatus, gdoc = call(
                   "https://models.github.ai/inference/images/generations",
                   {"model": model, "prompt": "a plain red apple on a wooden table, photograph",
@@ -126,15 +143,18 @@ jobs:
               )
               items = gdoc.get("data") if isinstance(gdoc.get("data"), list) else []
               first = items[0] if items and isinstance(items[0], dict) else {}
-              out["generation"] = {
+              entry = {
                   "model": model,
                   "status": gstatus,
                   "has_b64": bool(first.get("b64_json")),
                   "has_url": bool(first.get("url")),
                   "error": str(gdoc.get("error"))[:200] if gdoc.get("error") else None,
               }
-          else:
-              out["generation"] = {"skipped": "no image model in catalog"}
+              attempts.append(entry)
+              if gstatus == 200 and (entry["has_b64"] or entry["has_url"]):
+                  found = entry
+                  break
+          out["generation"] = {"attempts": attempts, "found": found}
 
           Path("state/github-models-image-probe.json").write_text(
               json.dumps(out, indent=2) + "\n", encoding="utf-8"
@@ -142,7 +162,9 @@ jobs:
           print(
               f"::notice::GH-Models image probe catalog={out['catalog_status']}"
               f" via {out['catalog_source']} models={out['model_count']}"
-              f" image_models={out['image_models'][:3]} generation={out['generation']}"
+              f" image_models={out['image_models'][:3]}"
+              f" attempts={[(a['model'], a['status']) for a in out['generation'].get('attempts', [])]}"
+              f" found={out['generation'].get('found')}"
           )
           PY
       - name: Persist the proof
