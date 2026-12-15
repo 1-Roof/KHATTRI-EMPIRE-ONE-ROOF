@@ -6,15 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-10T21:05:41.178172+00:00",
-   "subject": "breadcrumbing-short-1",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-10T21:06:28.110799+00:00",
    "subject": "breadcrumbing-short-2",
    "failed_criteria": []
@@ -2664,7 +2655,16 @@
     "images_per_shot": 1.0,
     "reuse_suspected": false
    }
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-15T15:34:02.072208+00:00",
+   "subject": "draft",
+   "failed_criteria": []
   }
  ],
- "updated_at_utc": "2026-12-15T15:22:08.045617+00:00"
+ "updated_at_utc": "2026-12-15T15:34:02.072475+00:00"
 }
