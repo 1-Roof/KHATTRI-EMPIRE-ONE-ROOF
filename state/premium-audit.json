@@ -6,15 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-10T09:59:22.875800+00:00",
-   "subject": "stonewalling-long-0",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-10T10:06:00.456727+00:00",
    "subject": "future-faking-long-0",
    "failed_criteria": []
@@ -2597,7 +2588,16 @@
    "graded_at_utc": "2026-12-14T23:26:03.779000+00:00",
    "subject": "draft",
    "failed_criteria": []
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-14T23:50:03.252398+00:00",
+   "subject": "draft",
+   "failed_criteria": []
   }
  ],
- "updated_at_utc": "2026-12-14T23:26:03.779242+00:00"
+ "updated_at_utc": "2026-12-14T23:50:03.252790+00:00"
 }
