@@ -303,6 +303,32 @@ class TopicDirectionTests(unittest.TestCase):
             None,
         )
 
+    def test_editorial_queries_carry_the_story_title_anchor(self):
+        """Strip 2026-12-15 (Crew-13 edition): bare narration sentences
+        sent Openverse after a harbor building ("Port relocation coverage
+        will stream live...") and a random portrait ("What should you
+            look for...") because the sentence alone has no story subject.
+        Every non-title shot's query must start with the story title so
+        the subject gates can anchor on it, while staying distinct."""
+        draft = feed.build_ch3_draft_from_item({
+            "title": "NASA Sets Coverage for Crew-13 Dragon Space Station Relocation",
+            "url": "https://www.nasa.gov/news/x",
+            "source_name": "NASA",
+            "summary": (
+                "Four crew members aboard the International Space Station "
+                "will relocate their Dragon spacecraft. Port relocation "
+                "coverage will stream live beginning at 6 a.m. EST."
+            ),
+        })
+        title = draft["title"].replace(" #Shorts", "")
+        queries = [s.get("editorial_query") or "" for s in draft["shots"]]
+        self.assertTrue(all(title.split()[0] in q for q in queries), queries)
+        for q in queries[1:]:
+            self.assertTrue(
+                q.startswith("NASA Sets Coverage"), q
+            )
+        self.assertEqual(len(set(queries)), len(queries), queries)
+
     def test_every_shot_gets_its_own_editorial_query(self):
         # Identical queries across shots fetched the same photo four times
         # and the media QC refused the result (single_picture_video,

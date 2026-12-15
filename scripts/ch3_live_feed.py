@@ -330,7 +330,15 @@ def build_ch3_draft_from_item(
             "caption": fact_1,
             "narration": fact_1,
             "image_prompt": f"Close-up visual scene depicting {fact_1}, crisp modern science and technology documentary photography",
-            "editorial_query": fact_1,
+            # Title-anchored queries (owner strip2026-12-15: the bare
+            # sentence "Port relocation coverage will stream live..." made
+            # Openverse retrieve a harbor building and "What should you
+            # look for..." a random portrait -- the sentence alone carries
+            # no story subject, so the subject gate matched its polysemous
+            # words. Prepending the story title gives every leg (NASA
+            # search, Openverse search+subject, video subject gate) the
+            # space anchor while each shot stays distinct.
+            "editorial_query": f"{title} {fact_1}",
         },
         {
             "shot_id": 3,
@@ -343,7 +351,7 @@ def build_ch3_draft_from_item(
             # (was `title` on three shots at once: identical queries -> the
             # same source photo four times -> single_picture_video refusal,
             # run 49317935610:2 distinct pictures across137 samples).
-            "editorial_query": fact_2,
+            "editorial_query": f"{title} {fact_2}",
         },
         {
             "shot_id": 4,
@@ -352,7 +360,7 @@ def build_ch3_draft_from_item(
             "caption": fact_3,
             "narration": fact_3,
             "image_prompt": f"Futuristic cinematic perspective on {title}, dramatic depth of field, rich atmospheric color",
-            "editorial_query": fact_3,
+            "editorial_query": f"{title} {fact_3}",
         },
         {
             "shot_id": 5,
@@ -361,7 +369,7 @@ def build_ch3_draft_from_item(
             "caption": fact_4,
             "narration": fact_4,
             "image_prompt": f"Detailed macro analytical lens on {title}, sleek dark studio lighting, editorial cinematography",
-            "editorial_query": fact_4,
+            "editorial_query": f"{title} {fact_4}",
         },
         {
             "shot_id": 6,
@@ -378,7 +386,7 @@ def build_ch3_draft_from_item(
             # unrelated photograph through. The hook is topical, distinct
             # from the other shots' queries, and the engine's content-hash
             # dedupe already guarantees picture distinctness.
-            "editorial_query": hook,
+            "editorial_query": f"{title} {hook}",
         },
     ]
 
