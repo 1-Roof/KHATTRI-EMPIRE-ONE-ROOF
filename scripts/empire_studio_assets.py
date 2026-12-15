@@ -1463,19 +1463,14 @@ def fetch_cinematic_visual(
             if raw_wiki and _validate_and_fit_image(raw_wiki, out_path, width, height):
                 return {"ok": True, "path": str(out_path), "source": "wikimedia_commons"}
 
-    # One last chance for editorial callers (CH3 always passes the headline):
-    # prose titles are what CC0 photo corpora reject all day (run49537988259:
-    # eight all_rejected_no_subject_match), while the prompt's backdrop
-    # clause is the photo subject -- the same phrase the no-editorial path
-    # already searches. CH1 never reaches this: query is empty there and its
-    # backdrop was already tried inside both rounds.
-    if query:
-        backdrop = _backdrop_phrase(prompt)
-        if backdrop and backdrop.casefold() != query.casefold():
-            raw_ov = _fetch_openverse_image(backdrop, variant=wiki_variant + 2)
-            if raw_ov and _validate_and_fit_image(raw_ov, out_path, width, height):
-                return {"ok": True, "path": str(out_path), "source": "openverse_cc0"}
-
+    # NOTE: no backdrop second-chance for editorial callers here. It was
+    # added and reverted the same day (owner directive: "random ya unrelated
+    # visuals avoid karo"): run49541864808 on an anime-cast headline fetched
+    # a bedroom twice and a rose -- photos that pass a subject check against
+    # their own generic backdrop phrase but match the STORY not at all. The
+    # neutral procedural plate is the honest fallback for a topic CC0 photo
+    # corpora cannot serve; CH1's no-editorial path keeps its theme-matched
+    # noir backdrops as before.
     return {"ok": False, "reason": "remote_visual_unavailable"}
 
 

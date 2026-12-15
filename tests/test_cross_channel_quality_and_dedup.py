@@ -923,10 +923,14 @@ class StudioVisualLegTests(unittest.TestCase):
             for tag in original:
                 studio._note_fetch_failure(tag)
 
-    def test_editorial_headline_falls_back_to_the_prompt_backdrop_for_openverse(self):
-        """Run49537988259: prose headlines drew eight subject rejects while
-        the prompt's backdrop clause is a photo subject -- one extra
-        openverse attempt with it must happen for editorial callers."""
+    def test_editorial_callers_never_search_the_prompt_backdrop(self):
+        """Revert pin: the backdrop second-chance for editorial callers was
+        added and removed the same day. Run49541864808 (anime-cast headline)
+        fetched a bedroom twice and a rose -- photos that pass a subject
+        check against their own generic backdrop phrase but match the story
+        not at all. Owner directive: random/unrelated visuals are worse
+        than the neutral procedural plate, so editorial callers search the
+        headline only (two rounds), never the prompt backdrop."""
         from scripts import empire_studio_assets as studio
 
         import tempfile
@@ -936,27 +940,25 @@ class StudioVisualLegTests(unittest.TestCase):
             with mock.patch.object(studio, "_fetch_pollinations_image", return_value=None), \
                  mock.patch.object(studio, "_fetch_nasa_image") as nasa, \
                  mock.patch.object(
-                     studio, "_fetch_openverse_image", side_effect=[None, None, b"x" * 20_000]
+                     studio, "_fetch_openverse_image", side_effect=[None, None]
                  ) as ov, \
+                 mock.patch.object(studio, "_fetch_wikimedia_image", return_value=None), \
                  mock.patch.object(studio, "_validate_and_fit_image", return_value=True), \
                  mock.patch.object(studio.time, "sleep"):
                 result = studio.fetch_cinematic_visual(
                     "research desk overlooking glowing starfield nebula",
                     out,
                     editorial_query="Uru Okabe Teases Yajin Game Based on Manga",
+                    allow_wikimedia=False,
                 )
-        self.assertTrue(result["ok"])
-        self.assertEqual(result["source"], "openverse_cc0")
-        # two editorial attempts (one per round), then the backdrop rung
-        self.assertEqual(ov.call_count, 3)
-        self.assertEqual(
-            ov.call_args_list[0].args[0],
-            "Uru Okabe Teases Yajin Game Based on Manga",
-        )
-        self.assertEqual(
-            ov.call_args_list[2].args[0],
-            "research desk overlooking glowing starfield nebula",
-        )
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["reason"], "remote_visual_unavailable")
+        # exactly one openverse attempt per round, headline only
+        self.assertEqual(ov.call_count, 2)
+        for call in ov.call_args_list:
+            self.assertEqual(
+                call.args[0], "Uru Okabe Teases Yajin Game Based on Manga"
+            )
         # non-space headline: NASA must stay untouched
         nasa.assert_not_called()
 
