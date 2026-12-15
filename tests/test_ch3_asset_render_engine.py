@@ -641,6 +641,86 @@ class VideoBrollFrameTests(unittest.TestCase):
     extractor either returns a usable frame sequence or honestly [] (the
     still legs remain the fallback)."""
 
+    def test_video_frames_reach_the_render(self):
+        """Decisive: the batch still (green) fills every shot, the video
+        fetch (red clip) targets one -- the render must contain RED.
+        Run49620605856 counted video_broll:1 while the boundary pixel
+        diff said the still never swapped: this pins the pipeline, not
+        the counters."""
+        import shutil
+        import subprocess as sp
+        import tempfile as _tempfile
+        from unittest import mock
+
+        from PIL import Image
+
+        from scripts import ch3_asset_render_engine as engine
+        from scripts import empire_studio_assets as studio
+
+        ffmpeg = engine._ffmpeg_exe()
+        if not ffmpeg:
+            self.skipTest("ffmpeg unavailable")
+        tmp = Path(_tempfile.mkdtemp())
+        try:
+            red = tmp / "red.mp4"
+            sp.run(
+                [ffmpeg, "-y", "-loglevel", "error", "-f", "lavfi",
+                 "-i", "color=c=red:size=320x180:rate=24:duration=3",
+                 str(red)],
+                check=True, timeout=60,
+            )
+
+            def fake_batch(specs, **kw):
+                out = []
+                for sp_spec in specs:
+                    kp = Path(sp_spec["out_path"])
+                    kp.parent.mkdir(parents=True, exist_ok=True)
+                    Image.new("RGB", (360, 640), (0, 200, 0)).save(kp)
+                    out.append({"ok": True, "source": "test_still", "path": str(kp)})
+                return out
+
+            def fake_video(query, out_path, **kw):
+                shutil.copy(red, out_path)
+                return {"ok": True, "bytes": int(out_path.stat().st_size)}
+
+            draft = {
+                "shots": [{"narration": f"line {i}"} for i in range(4)],
+                "edition_index": 1,
+            }
+            out_mp4 = tmp / "out.mp4"
+            with mock.patch.object(studio, "fetch_cinematic_visuals_batch", side_effect=fake_batch), \
+                    mock.patch.object(studio, "fetch_video_broll", side_effect=fake_video):
+                # min(w,h) >= 500 gates allow_remote (line1403): small
+                # canvases skip every remote leg by design
+                result = engine.render_ch3_cinema_short(
+                    draft, out_mp4, fps=12, width=540, height=960,
+                    enable_tts=False, require_tts=False,
+                )
+            self.assertTrue(result.get("ok"), result)
+
+            # sample frames across the whole render: at least one must be
+            # red-dominant (the video), not all green (batch stills)
+            best_rg = -999.0
+            for i in range(12):
+                frame = tmp / f"probe{i}.jpg"
+                sp.run(
+                    [ffmpeg, "-y", "-loglevel", "error",
+                     "-ss", str(i * 0.7), "-i", str(out_mp4),
+                     "-frames:v", "1", str(frame)],
+                    check=True, timeout=60,
+                )
+                px = Image.open(frame).convert("RGB").resize((32, 64))
+                data = list(px.getdata())
+                r = sum(q[0] for q in data) / len(data)
+                g = sum(q[1] for q in data) / len(data)
+                best_rg = max(best_rg, r - g)
+            self.assertGreater(
+                best_rg, 40,
+                f"best r-g={best_rg:.0f} -- video frames never reached the render",
+            )
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
     def test_frame_index_advances_and_loops(self):
         from scripts import ch3_asset_render_engine as engine
 
