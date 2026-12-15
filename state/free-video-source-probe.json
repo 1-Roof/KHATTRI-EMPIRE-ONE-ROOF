@@ -1,0 +1,34 @@
+{
+  "schema": "FREE_VIDEO_SOURCE_PROBE_V1",
+  "observed_at_utc": "2026-12-15T16:29:03.072483+00:00",
+  "nasa_video": {
+    "status": 200,
+    "hits": 405,
+    "title": "Will the Sun Ever Burn Out | We Asked a NASA Expert",
+    "mp4_status": null,
+    "mp4_bytes": 0,
+    "error": "ValueError"
+  },
+  "archive_org": {
+    "status": 200,
+    "hits": 4212,
+    "items": [
+      {
+        "identifier": "capscav-EP_Foster_CAPS_make_space_2014",
+        "title": "EP Foster & CAPS make! space 2014"
+      },
+      {
+        "identifier": "PapaSprain_TimesICPossibleSpace-times160102",
+        "title": "papa sprain _ Times I C Possible Space-Times [160102]"
+      },
+      {
+        "identifier": "Film_Riot_56",
+        "title": "Film Riot 56: Batman, Mafia and Mother Effing Nature!"
+      }
+    ]
+  },
+  "usable": {
+    "nasa_video": false,
+    "archive_org_listed": true
+  }
+}
