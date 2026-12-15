@@ -463,3 +463,95 @@ class SourceUrlOverrideTests(unittest.TestCase):
                 res = feed.run_live(root=_P(td), source_url="https://unreachable.example/story")
         self.assertFalse(res["ok"])
         self.assertEqual(res["reason"], "override_fetch_failed")
+
+
+class LeadImageTests(unittest.TestCase):
+    """Story lead image (og:image): NASA-property only, draft-gated.
+
+    Run49569766070 showed the gap -- a solar-filaments APOD story rendered
+    with press photos because the story's own picture was never attached.
+    """
+
+    NASA_HTML = (
+        b"<html><head><title>APOD: Filaments on the Rotating Sun</title>"
+        b'<meta property="og:description" content="Sunspot filaments twist across the disk."/>'
+        b'<meta property="og:image" content="https://science.nasa.gov/wp-content/uploads/filaments.jpg"/>'
+        b"</head></html>"
+    )
+    PRESS_HTML = (
+        b"<html><head><title>HarperCollins manga imprint</title>"
+        b'<meta property="og:image" content="https://cdn.animenewsnetwork.com/x.jpg"/>'
+        b"</head></html>"
+    )
+
+    @staticmethod
+    def _resp(body: bytes):
+        import io
+
+        class _Resp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        return _Resp(body)
+
+    def test_nasa_host_gate(self):
+        self.assertTrue(feed._nasa_host("https://science.nasa.gov/image-article/apod-x/"))
+        self.assertTrue(feed._nasa_host("https://www.nasa.gov/news-release/x/"))
+        self.assertFalse(feed._nasa_host("https://www.animenewsnetwork.com/news/x"))
+        self.assertFalse(feed._nasa_host("https://evil-nasa.gov.example.com/x"))
+        self.assertFalse(feed._nasa_host(""))
+
+    def test_fetch_article_item_carries_og_image(self):
+        from unittest import mock
+
+        with mock.patch.object(feed.urllib.request, "urlopen", return_value=self._resp(self.NASA_HTML)):
+            item = feed.fetch_article_item("https://science.nasa.gov/image-article/apod-x/")
+        self.assertEqual(item["image_url"], "https://science.nasa.gov/wp-content/uploads/filaments.jpg")
+
+    def test_draft_carries_nasa_lead_and_drops_press_lead(self):
+        import json as _json
+        import tempfile
+        from pathlib import Path as _P
+        from unittest import mock
+
+        def _root(td):
+            root = _P(td)
+            (root / "config").mkdir()
+            (root / "state").mkdir()
+            for fname in (
+                "ch3-content-direction.json",
+                "ch3-voice-identity.json",
+                "ch3-asset-rights-ledger.json",
+                "owner-voice-theme-preferences.json",
+            ):
+                (root / "config" / fname).write_text(
+                    (ROOT / "config" / fname).read_text(encoding="utf-8"), encoding="utf-8"
+                )
+            return root
+
+        space = {
+            "source_name": "NASA Breaking",
+            "title": "Artemis launch window confirmed",
+            "url": "https://science.nasa.gov/image-article/apod-x/",
+            "summary": "NASA set the Artemis launch window after reviewing the pad data.",
+            "image_url": "https://science.nasa.gov/wp-content/uploads/filaments.jpg",
+        }
+        with tempfile.TemporaryDirectory() as td:
+            root = _root(td)
+            with mock.patch.object(feed, "fetch_article_item", return_value=dict(space)):
+                res = feed.run_live(root=root, source_url=space["url"])
+            self.assertTrue(res["ok"], res)
+            draft = _json.loads((root / res["draft_path"]).read_text(encoding="utf-8"))
+            self.assertEqual(draft.get("lead_image_url"), space["image_url"])
+
+        press = dict(space, image_url="https://cdn.animenewsnetwork.com/x.jpg")
+        with tempfile.TemporaryDirectory() as td:
+            root = _root(td)
+            with mock.patch.object(feed, "fetch_article_item", return_value=dict(press)):
+                res = feed.run_live(root=root, source_url=space["url"])
+            self.assertTrue(res["ok"], res)
+            draft = _json.loads((root / res["draft_path"]).read_text(encoding="utf-8"))
+            self.assertNotIn("lead_image_url", draft, "press-site og:image must be dropped at the door")

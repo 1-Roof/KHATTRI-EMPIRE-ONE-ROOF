@@ -1300,14 +1300,21 @@ def render_ch3_cinema_short(
                     pass
             if allow_remote:
                 seed_val = int(hashlib.sha256(f"{topic_id}:{sid}".encode("utf-8")).hexdigest()[:8], 16)
-                pending_specs.append(
-                    {
-                        "prompt": prompt,
-                        "out_path": kf_path,
-                        "seed": seed_val,
-                        "editorial_query": ed_query,
-                    }
-                )
+                spec = {
+                    "prompt": prompt,
+                    "out_path": kf_path,
+                    "seed": seed_val,
+                    "editorial_query": ed_query,
+                }
+                # The story's own lead image (og:image, NASA-gated upstream
+                # and again in the studio leg) rides the FIRST shot only:
+                # it is the hero picture of this exact story, while the rest
+                # of the shots keep rotating distinct visuals.
+                if not any("lead_image_url" in s for s in pending_specs):
+                    lead = str(draft.get("lead_image_url") or "").strip()
+                    if lead:
+                        spec["lead_image_url"] = lead
+                pending_specs.append(spec)
                 pending_indices.append(idx)
 
         if pending_specs and studio is not None:
