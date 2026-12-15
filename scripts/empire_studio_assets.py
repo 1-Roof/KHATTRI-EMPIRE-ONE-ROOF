@@ -630,6 +630,9 @@ def _fetch_nasa_image(query: str, timeout: float = 15.0, variant: int = 0) -> by
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             doc = json.loads(resp.read().decode("utf-8"))
         items = ((doc.get("collection") or {}).get("items")) or []
+        if not items:
+            _note_fetch_failure("nasa:no_candidates")
+            return None
         # Flatten candidates across the whole first page and rotate by
         # variant: a space topic can then fill several shots with different
         # NASA photographs instead of one hero image plus procedural plates
@@ -642,8 +645,14 @@ def _fetch_nasa_image(query: str, timeout: float = 15.0, variant: int = 0) -> by
                 if href.startswith("https://") and href.lower().endswith((".jpg", ".jpeg", ".png")):
                     hrefs.append(href)
         if not hrefs:
+            # Run49534305961 asked NASA for an APOD headline and got nothing
+            # back with no trace: every exit of this leg must leave a tag so
+            # the ::notice:: annotation names the reason instead of the
+            # caller's silent fall-through to procedural plates.
+            _note_fetch_failure("nasa:no_image_links")
             return None
         start = variant % len(hrefs)
+        last_error = "no_attempt"
         for href in hrefs[start:] + hrefs[:start]:
             try:
                 r2 = urllib.request.Request(href, headers={"User-Agent": "KhattriEmpireStudio/1.0"})
@@ -651,9 +660,15 @@ def _fetch_nasa_image(query: str, timeout: float = 15.0, variant: int = 0) -> by
                     data = ir.read(16_000_000)
                     if len(data) > 12_000:
                         return data
-            except Exception:  # noqa: BLE001 - one dead candidate must not sink the search
-                continue
-    except Exception:
+                    last_error = f"tiny:{len(data)}"
+            except Exception as exc:  # noqa: BLE001 - one dead candidate must not sink the search
+                last_error = type(exc).__name__
+        _note_fetch_failure(f"nasa:download_failed:{last_error}")
+    except urllib.error.HTTPError as exc:
+        _note_fetch_failure(f"nasa:http{exc.code}")
+        return None
+    except Exception as exc:  # noqa: BLE001
+        _note_fetch_failure(f"nasa:{type(exc).__name__}")
         return None
     return None
 
@@ -1366,8 +1381,10 @@ def fetch_cinematic_visual(
         # Wikimedia searches anything, so it gets a chance on every scene.
         if query and _query_suits_nasa(query):
             raw_nasa = _fetch_nasa_image(query, variant=wiki_variant + round_idx)
-            if raw_nasa and _validate_and_fit_image(raw_nasa, out_path, width, height):
-                return {"ok": True, "path": str(out_path), "source": "nasa_images"}
+            if raw_nasa:
+                if _validate_and_fit_image(raw_nasa, out_path, width, height):
+                    return {"ok": True, "path": str(out_path), "source": "nasa_images"}
+                _note_fetch_failure("nasa:validate_rejected")
 
         derived = query or _search_phrase_from_prompt(prompt, variant=seed + round_idx)
         if not query:
