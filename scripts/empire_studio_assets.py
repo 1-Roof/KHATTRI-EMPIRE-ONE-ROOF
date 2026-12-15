@@ -1447,7 +1447,13 @@ def fetch_video_broll(
         lic = " ".join(
             str(meta.get(k) or "") for k in ("licenseurl", "rights", "license")
         ).casefold()
-        if "creativecommons" not in lic and "/publicdomain" not in lic and "cc0" not in lic:
+        # Run49607032629: metadata spells rights as TEXT ("Creative
+        # Commons Attribution ...") while this check matched only the URL
+        # form ("creativecommons") -- every candidate was rejected. Strip
+        # separators so URL and prose forms both match; nothing admitted
+        # that does not still say cc/publicdomain after normalization.
+        lic_norm = re.sub(r"[\s\-_]+", "", lic)
+        if "creativecommons" not in lic_norm and "publicdomain" not in lic_norm and "cc0" not in lic_norm:
             _note_fetch_failure("video:license_rejected")
             continue
         files = meta.get("files") or []
