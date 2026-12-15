@@ -2330,6 +2330,7 @@ jobs:
                                           '.github/workflows/channel-readiness-notify.yml',
                                           '.github/workflows/control-plane.yml',
                                           '.github/workflows/empire-ai-brain-proof.yml',
+                                          '.github/workflows/empire-auto-ops.yml',
                                           '.github/workflows/empire-auto-update.yml',
                                           '.github/workflows/empire-lifetime-clone.yml',
                                           '.github/workflows/envcheck.yml',
