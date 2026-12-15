@@ -940,6 +940,27 @@ _NASA_SPACE_TERMS = frozenset({
 _STOP_TOKEN = str.maketrans("", "", ".,;:!?\"'()[]{}")
 
 
+# "star"/"stars" are the one allowlist word whose everyday sense is NOT
+# astronomical: "Movie star spotted at premiere" and "Stock star
+# performer rises" both passed the gate (measured 2026-12-15) and would
+# pull a random starfield onto entertainment/finance copy. When one of
+# these cues is present, the star tokens may not carry the subject check
+# on their own -- any other space term ("space station", "telescope")
+# still admits the headline through the normal any() path.
+_STAR_ENTERTAINMENT_CUES = frozenset({
+    "movie", "movies", "film", "films", "actor", "actors",
+    "actress", "actresses", "celebrity", "celebrities",
+    "premiere", "premieres", "hollywood", "singer", "singers",
+    "album", "albums", "grammy", "grammys", "oscar", "oscars",
+    "blockbuster", "blockbusters", "musical", "musicals",
+    "cast",
+    # the "star performer" idiom: measured false positive
+    # ("Stock star performer rises" passed the gate on 2026-12-15)
+    "stock", "stocks", "earnings", "investor", "investors",
+    "portfolio", "nasdaq", "nyse", "dividend", "dividends",
+})
+
+
 def _query_suits_nasa(query: str) -> bool:
     """NASA's corpus is space/earth science; skip it for any other topic.
 
@@ -951,7 +972,15 @@ def _query_suits_nasa(query: str) -> bool:
         w.translate(_STOP_TOKEN).casefold()
         for w in str(query or "").split()
     ]
-    return any(w in _NASA_SPACE_TERMS for w in tokens if w)
+    star_cued = any(w in _STAR_ENTERTAINMENT_CUES for w in tokens)
+    for w in tokens:
+        if not w:
+            continue
+        if star_cued and w in ("star", "stars"):
+            continue
+        if w in _NASA_SPACE_TERMS:
+            return True
+    return False
 
 
 # Content words that appear in EVERY topic ("Anime News Network" once
