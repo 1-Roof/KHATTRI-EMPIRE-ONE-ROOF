@@ -824,6 +824,19 @@
       "script_sha256": "858adb1a2b12ed0b0c31f6affdef65035228a46970e159f0d6b1cdd2dba35149",
       "video_sha256": "7efeb256fd288f3484c3d91f7aa884f5dba8a618440f76cc5a95cb0f70bfddd3",
       "voice_cues_count": 0
+    },
+    {
+      "base_assets_count": 5,
+      "base_assets_fingerprint": "02f84192d68da44e40a965841411a537a3203d1890ceaecc8233e2dbc169f22f",
+      "channel": "ch1",
+      "neural_cues_count": 0,
+      "neural_upgrade_fingerprint": "ce865765a702d3c854c2253f29a71390f388650a59799859089669508bb5b6c8",
+      "quality_verdict": "PASS",
+      "recorded_at_utc": "2026-12-15T00:17:29.325317+00:00",
+      "script_id": "loss-aversion-short-2:0b1a2418d8d3",
+      "script_sha256": "0b1a2418d8d36ce4aa135dbe281f5aac555d2c46afdddad47d5df2c84b59c255",
+      "video_sha256": "a1b2198beb02c786291810aac647022597bc9235bd8fbbe0e374672339e98710",
+      "voice_cues_count": 0
     }
   ],
   "version": 1
