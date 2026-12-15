@@ -1441,6 +1441,12 @@ def render_ch3_cinema_short(
                     lead = str(draft.get("lead_image_url") or "").strip()
                     if lead:
                         spec["lead_image_url"] = lead
+                # Owner direction 2026-12-15: the story's own photo stays
+                # the fact anchor; scene shots (no lead) may present with
+                # original anime-inspired visuals where suitable -- asked
+                # of the AI leg only, real-photo fallbacks unchanged.
+                if not spec.get("lead_image_url"):
+                    spec["visual_style"] = "anime_inspired"
                 pending_specs.append(spec)
                 pending_indices.append(idx)
 
