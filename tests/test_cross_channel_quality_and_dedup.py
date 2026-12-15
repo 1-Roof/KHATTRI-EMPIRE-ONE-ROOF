@@ -1180,6 +1180,31 @@ class VideoBrollTests(unittest.TestCase):
                 result = studio.fetch_video_broll("Filaments on the Rotating Sun", out)
         self.assertIsNone(result, "non-mp4 bytes must never be trusted")
 
+    def test_empty_metadata_license_defers_to_search_filter(self):
+        # Run49615798006: archive's metadata endpoint returned EMPTY
+        # license fields for items the CC-filtered search matched --
+        # empty must defer to the search's licenseurl index (authority),
+        # while present-but-non-CC still rejects (contradiction).
+        from scripts import empire_studio_assets as studio
+
+        search = json.dumps({"response": {"docs": [{"identifier": "item1"}]}}).encode()
+        meta = json.dumps(
+            {
+                "licenseurl": "",
+                "rights": "",
+                "license": "",
+                "files": [{"name": "a.mp4", "size": str(len(self.MP4))}],
+            }
+        ).encode()
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "clip.mp4"
+            with mock.patch.object(
+                studio.urllib.request, "urlopen",
+                side_effect=self._responses([(200, search), (200, meta), (200, self.MP4)]),
+            ):
+                result = studio.fetch_video_broll("Filaments on the Rotating Sun", out)
+        self.assertTrue(result and result["ok"], result)
+
     def test_license_text_form_is_accepted_url_form_too(self):
         # Run49607032629: metadata said "Creative Commons Attribution..."
         # (prose) while the gate matched only the URL form -- every real
