@@ -1427,6 +1427,34 @@ def render_ch3_cinema_short(
     }
 
 
+def visual_source_summary(render: dict[str, Any], studio: Any) -> dict[str, Any]:
+    """Per-shot visual sources plus the studio module's drained fetch failures.
+
+    render.json already carries visual_sources, but the workflow only cats it
+    into the step log, and logs are not retrievable through the API in this
+    environment. CH1 is also the only consumer of take_fetch_failures(), so a
+    CH3 run whose editorial shots fell back to procedural plates (the grey
+    silhouette panels) recorded nothing anywhere about why the remote fetch
+    leg missed. This summary rides the ::notice:: annotation -- readable via
+    the check-runs annotations endpoint -- and the result dict.
+    """
+    sources = [str(s) for s in (render.get("visual_sources") or [])]
+    counts: dict[str, int] = {}
+    for src in sources:
+        counts[src] = counts.get(src, 0) + 1
+    failures: list[str] = []
+    try:
+        if studio is not None and hasattr(studio, "take_fetch_failures"):
+            failures = [str(f) for f in studio.take_fetch_failures()]
+    except Exception:  # noqa: BLE001 - diagnostics never break a render
+        failures = []
+    return {
+        "visual_sources": sources,
+        "visual_source_counts": counts,
+        "fetch_failures": failures,
+    }
+
+
 def produce_daily_short(
     draft_path: Path,
     *,
@@ -1531,6 +1559,7 @@ def produce_daily_short(
         # refusing until a real manifest lands, which is the fail-closed side.
         pass
 
+    diagnostics = visual_source_summary(render, _ch3_studio_mod())
     if os.environ.get("GITHUB_ACTIONS") == "true":
         print(
             f"::notice::CH3 cinema rendered slot={slot_id} bytes={render.get('bytes')} "
@@ -1538,10 +1567,16 @@ def produce_daily_short(
             f"edition={render.get('edition_index')} layout={render.get('layout_mode')}",
             file=sys.stderr,
         )
+        print(
+            f"::notice::CH3 visual sources counts={diagnostics['visual_source_counts']} "
+            f"fetch_failures={diagnostics['fetch_failures']}",
+            file=sys.stderr,
+        )
     return {
         "ok": True,
         "slot_id": slot_id,
         "render": render,
+        "visual_diagnostics": diagnostics,
         "voice_receipt_path": str(voice_receipt_path) if voice_receipt_path else None,
         "publishable": bool(enable_tts and voice_receipt_path),
     }
