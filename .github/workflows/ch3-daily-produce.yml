@@ -100,20 +100,34 @@ jobs:
 
       - name: Fetch live primary-source signal and build CH3 Short draft (with self-heal retry)
         if: ${{ (inputs.draft_path || 'ch3/production/daily/CH3-DAILY-LATEST.json') == 'ch3/production/daily/CH3-DAILY-LATEST.json' }}
+        env:
+          # env, not textual ${{ }} interpolation: a URL must never become
+          # executable shell, and bash arrays keep each argument intact
+          # (run49566187070 failed because quotes embedded in a string
+          # variable survive expansion as LITERAL characters -- the fetch
+          # received a URL wrapped in quote marks).
+          SOURCE_URL: ${{ inputs.source_url }}
         run: |
           set -euo pipefail
-          EXTRA_ARGS=""
+          EXTRA_ARGS=()
           if [ "${{ github.event_name }}" != "schedule" ] && [ "${{ inputs.dry_run }}" != "false" ]; then
-            EXTRA_ARGS="--no-rotate"
+            EXTRA_ARGS+=(--no-rotate)
           fi
-          if [ -n "${{ inputs.source_url }}" ]; then
-            EXTRA_ARGS="$EXTRA_ARGS --url \"${{ inputs.source_url }}\""
+          if [ -n "$SOURCE_URL" ]; then
+            EXTRA_ARGS+=(--url "$SOURCE_URL")
           fi
           for attempt in 1 2; do
-            if python3 scripts/ch3_live_feed.py --out "$DRAFT_PATH" $EXTRA_ARGS; then
+            if DRAFT_OUT=$(python3 scripts/ch3_live_feed.py --out "$DRAFT_PATH" "${EXTRA_ARGS[@]}"); then
+              echo "$DRAFT_OUT"
               break
             fi
-            [ "$attempt" -eq 2 ] && exit 1
+            if [ "$attempt" -eq 2 ]; then
+              # Logs are not readable from this sandbox; the annotation is
+              # the only diagnosis channel, so the feed's own JSON verdict
+              # (ok/reason/error) must land there.
+              echo "::error::DRAFT-BUILD-FAILED ${DRAFT_OUT:0:400}"
+              exit 1
+            fi
             sleep 4
           done
           echo "::notice::DRAFT-DIAG title=$(python3 -c "import json;d=json.load(open('$DRAFT_PATH'));print(str(d.get('title') or d.get('topic_title'))[:90])" 2>/dev/null || echo unreadable) narration=$(python3 -c "import json;d=json.load(open('$DRAFT_PATH'));print(str(d.get('narration_text') or '')[:140].replace(chr(10),' '))" 2>/dev/null || echo unreadable)"
