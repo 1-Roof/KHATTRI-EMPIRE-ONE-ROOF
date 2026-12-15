@@ -1062,6 +1062,51 @@ def _ch3_fallback_ken_burns(img, *, width: int, height: int,
     return frame.convert("RGBA")
 
 
+def _video_frame_index(t_rel: float, n_frames: int, fps: int = 24) -> int:
+    """Which extracted b-roll frame shows at t_rel seconds into the shot."""
+    if n_frames <= 0:
+        return 0
+    return int(max(0.0, t_rel) * fps) % n_frames
+
+
+def _extract_video_frames(
+    clip: Any,
+    out_dir: Any,
+    *,
+    width: int,
+    height: int,
+    fps: int = 24,
+    max_frames: int = 192,
+    min_frames: int = 8,
+) -> list[Any]:
+    """Decode a b-roll clip into JPEG frames sized for the canvas.
+
+    Cover-crop (scale to fill, center crop) matches the still validator's
+    fit, so a landscape clip becomes a full-bleed vertical shot. Returns
+    [] on any failure -- the caller keeps the still legs, never a broken
+    render.
+    """
+    ffmpeg = _ffmpeg_exe()
+    clip_p = Path(clip)
+    if not ffmpeg or not clip_p.is_file():
+        return []
+    out_p = Path(out_dir)
+    out_p.mkdir(parents=True, exist_ok=True)
+    cmd = [
+        ffmpeg, "-y", "-loglevel", "error", "-i", str(clip_p),
+        "-vf", f"scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height}",
+        "-r", str(fps),
+        "-frames:v", str(max_frames),
+        str(out_p / "f%04d.jpg"),
+    ]
+    try:
+        subprocess.run(cmd, check=True, timeout=120, capture_output=True)
+    except Exception:  # noqa: BLE001 - a failed decode falls back to stills
+        return []
+    frames = sorted(out_p.glob("f*.jpg"))
+    return frames if len(frames) >= min_frames else []
+
+
 def _ch3_draw_scene_motion(
     draw: Any,
     *,
@@ -1386,6 +1431,7 @@ def render_ch3_cinema_short(
                     "out_path": kf_path,
                     "seed": seed_val,
                     "editorial_query": ed_query,
+                    "shot_id": sid,
                 }
                 # The story's own lead image (og:image, NASA-gated upstream
                 # and again in the studio leg) rides the FIRST shot only:
@@ -1428,6 +1474,45 @@ def render_ch3_cinema_short(
                         visual_sources[idx] = str(vres.get("source") or "remote_ai")
                     except Exception:
                         pass
+
+        # Real video b-roll: owner 2026-12-15 -- "Sirf still image par zoom,
+        # pan ya transition ko actual scene movement mat samajhna". One shot
+        # (the first pending one that is not already carrying the story's
+        # lead image) gets moving footage: archive.org CC search, subject
+        # gate and mp4 magic check live in studio; frames are decoded here
+        # with the same cover-crop the stills use. Any miss keeps the still
+        # legs -- video is an upgrade, never a dependency.
+        video_frames: dict[int, list[Any]] = {}
+        if studio is not None and allow_remote and pending_specs:
+            v_slot = next(
+                (j for j, sp in enumerate(pending_specs) if not sp.get("lead_image_url")),
+                None,
+            )
+            if v_slot is not None:
+                sp = pending_specs[v_slot]
+                v_idx = pending_indices[v_slot]
+                v_sid = sp.get("shot_id") or v_idx + 1
+                clip_path = kf_dir / f"shot_{v_sid}_broll.mp4"
+                fetch_fn = getattr(studio, "fetch_video_broll", None)
+                vres = (
+                    fetch_fn(str(sp.get("editorial_query") or ""), clip_path)
+                    if callable(fetch_fn)
+                    else None
+                )
+                if isinstance(vres, dict) and vres.get("ok"):
+                    seq = _extract_video_frames(
+                        clip_path,
+                        kf_dir / f"shot_{v_sid}_vid",
+                        width=width,
+                        height=height,
+                    )
+                    if seq:
+                        video_frames[v_idx] = seq
+                        visual_sources[v_idx] = "video_broll"
+                        try:
+                            shot_imgs[v_idx] = Image.open(seq[0]).convert("RGB")
+                        except Exception:
+                            video_frames.pop(v_idx, None)
 
         for idx in range(len(shots)):
             if shot_imgs[idx] is None:
@@ -1518,6 +1603,18 @@ def render_ch3_cinema_short(
                     t0, t1 = windows[s_idx]
                     shot = shots[s_idx] if isinstance(shots[s_idx], dict) else {}
                     blend_alpha = min(1.0, (t - t0) / fade_s) if (s_idx > 0 and (t - t0) < fade_s) else 1.0
+                    # Moving footage beats a still: when this shot has a
+                    # decoded b-roll sequence, the base image advances with
+                    # time (scene motion) while the Ken Burns camera keeps
+                    # its own move on top. Any decode error falls back to
+                    # the shot's still.
+                    bg_src = shot_imgs[s_idx] if s_idx < len(shot_imgs) else None
+                    v_seq = video_frames.get(s_idx)
+                    if v_seq:
+                        try:
+                            bg_src = Image.open(v_seq[_video_frame_index(t - t0, len(v_seq))])
+                        except Exception:
+                            bg_src = shot_imgs[s_idx] if s_idx < len(shot_imgs) else None
                     frame = _ch3_cinema_frame(
                         width=width,
                         height=height,
@@ -1532,7 +1629,7 @@ def render_ch3_cinema_short(
                         energy=energies[i] if i < len(energies) else 0.3,
                         edition_index=edition_index,
                         fonts=fonts,
-                        bg_img=shot_imgs[s_idx] if s_idx < len(shot_imgs) else None,
+                        bg_img=bg_src,
                         prev_bg_img=shot_imgs[s_idx - 1] if s_idx > 0 else None,
                         blend_alpha=blend_alpha,
                         caption_cues=shot_cues[s_idx] if s_idx < len(shot_cues) else None,
