@@ -1,6 +1,5 @@
 {
   "used_topic_ids": [
-    "framing-effect",
     "moving-the-goalposts",
     "false-dichotomy",
     "trauma-bonding",
@@ -82,6 +81,7 @@
     "spotlight-effect",
     "loss-aversion",
     "reciprocity-trap",
-    "availability-heuristic"
+    "availability-heuristic",
+    "framing-effect"
   ]
 }
