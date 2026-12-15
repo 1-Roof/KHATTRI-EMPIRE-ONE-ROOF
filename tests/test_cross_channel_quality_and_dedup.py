@@ -786,6 +786,18 @@ class StudioVisualLegTests(unittest.TestCase):
         # a genuine space co-term outranks the entertainment cue
         self.assertTrue(studio._query_suits_nasa("Movie star visits the space station"))
 
+    def test_launch_polysemy_needs_rocket_context_not_product(self):
+        """Measured 2026-12-15: noun-'launch' business headlines all
+        passed the NASA gate. Business cues stop launch from carrying
+        the check; rocket/pad usage keeps working."""
+        from scripts import empire_studio_assets as studio
+
+        self.assertFalse(studio._query_suits_nasa("Product launch event today"))
+        self.assertFalse(studio._query_suits_nasa("Launch of the new app store"))
+        self.assertFalse(studio._query_suits_nasa("Quarterly launch schedule announced"))
+        self.assertTrue(studio._query_suits_nasa("Launch pad ready for liftoff"))
+        self.assertTrue(studio._query_suits_nasa("Rocket launches at dawn from Florida"))
+
     def test_nasa_fetch_rotates_candidates_by_variant(self):
         from scripts import empire_studio_assets as studio
 
