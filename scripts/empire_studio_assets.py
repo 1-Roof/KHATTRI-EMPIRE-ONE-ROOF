@@ -1454,7 +1454,10 @@ def fetch_video_broll(
         # that does not still say cc/publicdomain after normalization.
         lic_norm = re.sub(r"[\s\-_]+", "", lic)
         if "creativecommons" not in lic_norm and "publicdomain" not in lic_norm and "cc0" not in lic_norm:
-            _note_fetch_failure("video:license_rejected")
+            # carry the actual value: the last run guessed at archive's
+            # spelling instead of reading it (annotations are the only
+            # diagnosis channel)
+            _note_fetch_failure("video:license_rejected:" + re.sub(r"[^a-z0-9.:/ ]", "", lic)[:70])
             continue
         files = meta.get("files") or []
         mp4s = [
