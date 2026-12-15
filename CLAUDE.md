@@ -35,6 +35,27 @@ Numbers as of the last generation: built **100%**, mission **45%**, running
 lanes **~92%**, cloud image **10%** (one owner deploy click away). These are
 outputs of the generators above — re-run them rather than trusting this line.
 
+## Council — five-view decision protocol (hard and repeatedly failing problems)
+
+Use before the first implementation attempt on a hard problem, and again after any
+three consecutive failures. Five roles, five required outputs; keep each to one
+short paragraph. The Executioner ships last; nobody may skip a view.
+
+1. **Failure Investigator** — trace the failure to the first broken fact: reproduce
+   it, name the exact mechanism, and reject every cause that the evidence rules out.
+2. **Principle Thinker** — restate the problem from first principles (invariants,
+   contracts, physical limits) and name which assumption everyone keeps making.
+3. **Expansionist** — list the alternatives that avoid the problem (replace, reuse,
+   simplify, delete) and what existing asset each one reuses.
+4. **Outsider** — read the same evidence as someone who assumes nothing: what would
+   a newcomer call out as missing, ignored, or risky?
+5. **Executioner** — turn the agreed view into the safest fix: smallest diff, one
+   test proving the mechanism, and the command that independently verifies it.
+   Stop at the first testable step; the reviewer verifies independently.
+
+Record the outcome in shared state (the session log or the owning state file),
+then proceed. For the Arena session the same protocol is run by the agent.
+
 ## Cross-agent continuity — resume, do not restart
 Read `docs/PR218-RELEASE-GATE-CHECKLIST.md` section “Single current-state ledger” first on every run. Before proposing another installation, bridge, key, runner, owner prompt or repeated repair, read the current entry in `docs/CONTINUE-HERE.md`, `docs/PR218-RELEASE-GATE-CHECKLIST.md` and `docs/BRIDGE-KIT-CHAIN-CONTINUITY.md`. Inspect the dirty working tree as well as Git history: session changes may be saved but not committed. Preserve unfinished work; never reset it just because hosted PR checks describe a different candidate.
 
