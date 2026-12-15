@@ -1031,6 +1031,172 @@ def _ch3_procedural_backdrop(width: int, height: int, shot_index: int, edition_i
     return img.convert("RGB")
 
 
+def _ch3_anime_backdrop(width: int, height: int, shot_index: int, edition_index: int):
+    """Original anime-inspired space plate (owner direction2026-12-15).
+
+    Code-drawn cel style: one of three moods (night / dusk / surface)
+    chosen per shot so the8x8 silhouette actually differs between
+    neighbours, seeded stars, one celestial body, a mission silhouette
+    grounded on the horizon, smooth hill bands -- no text, no logos, no
+    artist imitation, rights-clean by construction. Only used for shots
+    whose visual_style is anime_inspired; real photographs keep their
+    own beats.
+    """
+    import random
+
+    from PIL import Image, ImageDraw
+
+    rng = random.Random((shot_index * 7919 + edition_index * 104729 + 53) & 0x7FFFFFFF)
+    mood = shot_index % 3  #0 night,1 dusk,2 surface
+    hue = (edition_index * 17) % 60
+
+    if mood == 0:  # deep night: dark bands only
+        bands = [
+            (6 + hue // 4, 9, 30 + hue // 2),
+            (10, 14, 44 + hue // 2),
+            (16, 22, 62 + hue // 3),
+            (24, 32, 84),
+            (34, 44, 104),
+            (46, 58, 122),
+        ]
+    elif mood == 1:  # dusk: sunset ramp
+        bands = [
+            (11 + hue // 3, 16, 46 + hue),
+            (24 + hue // 2, 22, 74 + hue),
+            (52, 30, 96 + hue // 2),
+            (92, 44, 110),
+            (150, 66, 118),
+            (214, 104, 108),
+            (250, 156, 104),
+        ]
+    else:  # surface: cool sky above a warm horizon glow
+        bands = [
+            (9, 12, 34 + hue // 2),
+            (18, 26, 66),
+            (40, 54, 104),
+            (86, 92, 140),
+            (168, 122, 150),
+            (244, 178, 126),
+        ]
+
+    img = Image.new("RGB", (width, height), bands[0])
+    draw = ImageDraw.Draw(img, "RGBA")
+    n = len(bands)
+    for i, col in enumerate(bands):
+        y0 = int(height * i / n)
+        y1 = int(height * (i + 1) / n) + 1
+        draw.rectangle((0, y0, width, y1), fill=col)
+
+    # Seeded starfield (upper half; denser at night).
+    star_count = 90 if mood == 0 else 55
+    for _ in range(star_count):
+        x = rng.randrange(0, width)
+        y = rng.randrange(0, int(height * 0.55))
+        r = rng.choice((1, 1, 1, 2, 2, 3))
+        a = rng.randrange(120, 256)
+        draw.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, a))
+    for _ in range(6):
+        x = rng.randrange(int(width * 0.1), int(width * 0.9))
+        y = rng.randrange(int(height * 0.05), int(height * 0.45))
+        arm = rng.randrange(6, 14)
+        draw.line((x - arm, y, x + arm, y), fill=(255, 255, 255, 200), width=1)
+        draw.line((x, y - arm, x, y + arm), fill=(255, 255, 255, 200), width=1)
+
+    # Celestial body: size class varies hard per shot (tiny moon vs huge
+    # gas giant) so the8x8 silhouette is structurally different.
+    size_class = (shot_index * 2 + edition_index) % 3
+    if size_class == 0:
+        pr = rng.randrange(int(min(width, height) * 0.07), int(min(width, height) * 0.11))
+    elif size_class == 1:
+        pr = rng.randrange(int(min(width, height) * 0.15), int(min(width, height) * 0.21))
+    else:
+        pr = rng.randrange(int(min(width, height) * 0.26), int(min(width, height) * 0.36))
+    px = rng.randrange(int(width * 0.12), int(width * 0.88))
+    py = rng.randrange(int(height * 0.10), int(height * 0.30))
+    base = rng.choice(((236, 138, 96), (122, 168, 224), (196, 122, 186), (240, 200, 130)))
+    draw.ellipse((px - pr, py - pr, px + pr, py + pr), fill=base)
+    draw.ellipse((px - pr, py - pr + pr // 3, px + pr - pr // 4, py + pr),
+                 fill=tuple(max(0, c - 70) for c in base))
+    draw.arc((px - pr, py - pr, px + pr, py + pr), 200, 340,
+             fill=(255, 255, 255, 170), width=max(2, pr // 14))
+
+    horizon_y = int(height * 0.80)
+    # One ground line for every mood: the dark plain starts here, so the
+    # rocket base (and the hill ridge) can never float above it.
+    ground_y = horizon_y + int(height * 0.04)
+    dark = (14, 12, 26, 255)
+    rim = (255, 190, 140, 235)
+
+    # Mission silhouette GROUNDED on the horizon (never floating).
+    if shot_index % 2 == 0:
+        rx = rng.randrange(int(width * 0.2), int(width * 0.62))
+        by = ground_y
+        bw = max(26, int(width * 0.075))
+        bh = int(height * 0.16)
+        draw.polygon([
+            (rx, by - bh), (rx + bw // 2, by - bh + bh // 4),
+            (rx + bw // 2, by), (rx - bw // 2, by),
+            (rx - bw // 2, by - bh + bh // 4),
+        ], fill=dark)
+        draw.polygon([
+            (rx, by - bh - bh // 3), (rx + bw // 2, by - bh + bh // 6),
+            (rx - bw // 2, by - bh + bh // 6),
+        ], fill=dark)
+        draw.line((rx - bw // 2, by - bh + bh // 6, rx - bw // 2, by),
+                  fill=rim, width=2)
+        draw.polygon([(rx - bw // 2, by), (rx - bw, by + bh // 5),
+                      (rx - bw // 2, by - bh // 4)], fill=dark)
+        draw.polygon([(rx + bw // 2, by), (rx + bw, by + bh // 5),
+                      (rx + bw // 2, by - bh // 4)], fill=dark)
+        # exhaust glow at the pad
+        draw.ellipse((rx - bw, by - 6, rx + bw, by + 10),
+                     fill=(255, 170, 90, 120))
+    else:
+        sx = rng.randrange(int(width * 0.2), int(width * 0.75))
+        sy = rng.randrange(int(height * 0.4), int(height * 0.58))
+        body = max(20, int(min(width, height) * 0.06))
+        draw.rectangle((sx - body, sy - body // 2, sx + body, sy + body // 2),
+                       fill=dark)
+        draw.rectangle((sx - body, sy - body // 3, sx + body, sy - body // 6),
+                       fill=rim)
+        wing = int(body * 1.7)
+        for sgn in (-1, 1):
+            x0 = sx + sgn * body
+            x1 = x0 + sgn * wing
+            draw.rectangle((min(x0, x1), sy - body // 3, max(x0, x1), sy + body // 3),
+                           fill=dark)
+            for k in range(3):
+                gx0 = x0 + sgn * (wing * k) // 3
+                gx1 = x0 + sgn * (wing * (k + 1)) // 3
+                draw.rectangle((min(gx0, gx1), sy - body // 3, max(gx0, gx1), sy + body // 3),
+                               fill=(40, 70, 140, 255))
+        draw.line((sx, sy - body // 2, sx, sy - body * 2), fill=rim, width=2)
+        draw.ellipse((sx - 4, sy - body * 2 - 4, sx + 4, sy - body * 2 + 4),
+                     fill=(255, 255, 255, 240))
+
+    # Ground: smooth rolling hills (surface mood) or a flat plain band.
+    import math
+
+    if mood == 2:
+        # Rolling sine ridge -- smooth polyline, never blocky steps.
+        amp = height * rng.uniform(0.025, 0.05)
+        freq = rng.uniform(1.4, 2.6)
+        phase = rng.uniform(0, 6.28)
+        ridge = [
+            (x, ground_y + amp * math.sin(freq * 6.28 * x / width + phase)
+             + amp * 0.4 * math.sin(2.7 * freq * 6.28 * x / width + phase * 1.7))
+            for x in range(0, width + 8, 8)
+        ]
+        pts = [(0, height), *ridge, (width, height)]
+        draw.polygon(pts, fill=(10, 9, 20, 255))
+        draw.line(ridge, fill=(255, 170, 120, 210), width=2, joint="curve")
+    else:
+        draw.rectangle((0, ground_y, width, height), fill=(10, 9, 20, 255))
+        draw.line((0, ground_y, width, ground_y), fill=(255, 255, 255, 60), width=1)
+
+    return img
+
+
 def _ch3_fallback_ken_burns(img, *, width: int, height: int,
                             progress: float, shot_index: int):
     """Eased zoom + pan for when the studio module is unavailable.
@@ -1442,11 +1608,17 @@ def render_ch3_cinema_short(
                     if lead:
                         spec["lead_image_url"] = lead
                 # Owner direction 2026-12-15: the story's own photo stays
-                # the fact anchor; scene shots (no lead) may present with
-                # original anime-inspired visuals where suitable -- asked
-                # of the AI leg only, real-photo fallbacks unchanged.
+                # the fact anchor; scene beats ALTERNATE anime-inspired
+                # and real photograph so the channel identity is visible
+                # every video while real photos keep their own shots. An
+                # anime beat = AI generation first, then the code-drawn
+                # anime plate (never a photograph -- see ai_only).
                 if not spec.get("lead_image_url"):
-                    spec["visual_style"] = "anime_inspired"
+                    nonlead_order = sum(
+                        1 for sp in pending_specs if not sp.get("lead_image_url")
+                    )
+                    if nonlead_order % 2 == 0:
+                        spec["visual_style"] = "anime_inspired"
                 pending_specs.append(spec)
                 pending_indices.append(idx)
 
@@ -1521,9 +1693,20 @@ def render_ch3_cinema_short(
                             video_frames.pop(v_idx, None)
                         break
 
+        anime_style_by_idx = {
+            pending_indices[i]: sp.get("visual_style")
+            for i, sp in enumerate(pending_specs)
+        }
         for idx in range(len(shots)):
             if shot_imgs[idx] is None:
-                shot_imgs[idx] = _ch3_procedural_backdrop(width, height, idx, edition_index)
+                if anime_style_by_idx.get(idx) == "anime_inspired":
+                    shot_imgs[idx] = _ch3_anime_backdrop(
+                        width, height, idx, edition_index
+                    )
+                else:
+                    shot_imgs[idx] = _ch3_procedural_backdrop(
+                        width, height, idx, edition_index
+                    )
 
         # Content-hash dedupe: the same picture on several shots reads as a
         # single_picture_video refusal no matter how good the photo is (NASA

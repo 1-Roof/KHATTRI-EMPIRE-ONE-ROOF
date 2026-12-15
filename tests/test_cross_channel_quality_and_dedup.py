@@ -845,6 +845,41 @@ class StudioVisualLegTests(unittest.TestCase):
         self.assertEqual(seen[0].get("visual_style"), "anime_inspired")
         self.assertIsNone(seen[1].get("visual_style"))
 
+    def test_ai_only_beat_never_falls_back_to_a_phograph(self):
+        """Anime beats: when generation misses, the leg must return an
+        honest miss (caller draws its own plate) -- a real photograph
+        would contradict the style the owner asked for on that shot."""
+        from scripts import empire_studio_assets as studio
+
+        calls = {"nasa": 0, "openverse": 0}
+
+        def no_poll(*a, **kw):
+            return None
+
+        def no_nasa(*a, **kw):
+            calls["nasa"] += 1
+            return None
+
+        def no_ov(*a, **kw):
+            calls["openverse"] += 1
+            return None
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "beat.jpg"
+            with mock.patch.object(studio, "_fetch_pollinations_image", side_effect=no_poll), \
+                    mock.patch.object(studio, "_fetch_nasa_image", side_effect=no_nasa), \
+                    mock.patch.object(studio, "_fetch_openverse_image", side_effect=no_ov):
+                res = studio.fetch_cinematic_visual(
+                    "a comet over the ridge", out,
+                    width=360, height=640, seed=3,
+                    editorial_query="NASA comet mission",
+                    visual_style="anime_inspired", ai_only=True,
+                )
+        self.assertFalse(res.get("ok"))
+        self.assertEqual(res.get("reason"), "ai_only_generation_unavailable")
+        self.assertEqual(calls["nasa"], 0, "editorial legs must not run on an anime beat")
+        self.assertEqual(calls["openverse"], 0)
+
     def test_star_polysemy_needs_sky_context_not_entertainment(self):
         """Measured 2026-12-15: 'Movie star spotted at premiere' and
         'Stock star performer rises' both passed the NASA gate on the bare
