@@ -161,10 +161,17 @@ jobs:
                           )
                           if mp4f:
                               from urllib.parse import quote
+                              # meta = RAW BYTES from get() -- calling .get on
+                              # it raised AttributeError and aborted the read
+                              # (run49615910772: mp4_error=AttributeError).
+                              mobj = json.loads(meta)
+                              arch["license_fields"] = {
+                                  k: str(mobj.get(k) or "")[:90]
+                                  for k in ("licenseurl", "rights", "license")
+                              }
                               dl = f"https://archive.org/download/{ident}/{quote(str(mp4f['name']))}"
                               st3, ct3, chunk3 = get(dl, limit=100_000)
                               arch["mp4_status"] = st3
-                              arch["license_fields"] = {k: str(meta.get(k) or "")[:90] for k in ("licenseurl", "rights", "license")}
                               arch["mp4_bytes"] = len(chunk3)
                               arch["mp4_type"] = ct3
                       except Exception as exc:  # noqa: BLE001
