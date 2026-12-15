@@ -98,6 +98,47 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
+      # Every other lane (CH1/CH3) persists a six-frame QC strip so the
+      # output can be reviewed with human eyes -- the artifact's blob host
+      # is unreachable from restricted egress, so without this a CH2
+      # render is NEVER inspectable (gap found 2026-12-15). Same recipe
+      # as ch3-daily-produce: only a chain that exited 0 exports frames,
+      # best-effort, never failing the run.
+      - name: Export six-frame visual QC strip for independent review
+        if: ${{ always() && steps.d14.outcome == 'success' }}
+        run: |
+          set -uo pipefail
+          (
+          rm -rf state/ch2-frame-evidence
+          mkdir -p state/ch2-frame-evidence
+          stage=$(python3 -c "import json; print(json.load(open('runtime/ch2-autopilot/d14-result.json')).get('stage',''))" 2>/dev/null || echo unreadable)
+          echo "::notice::CH2-STRIP stage=${stage:-unknown} episode=${EPISODE_ID}"
+          v="runtime/ch2-autopilot/inbox/${EPISODE_ID}.mp4"
+          echo "::notice::CH2-STRIP input=$v exists=$([ -f "$v" ] && echo yes || echo no) size=$(stat -c%s "$v" 2>/dev/null || echo none) md5=$(md5sum "$v" 2>/dev/null | cut -d' ' -f1 || echo na)"
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+          if [ -f "$v" ] && [ "$(stat -c%s "$v" 2>/dev/null || echo 0)" -gt 500000 ]; then
+            ffmpeg -nostdin -y -loglevel error -i "$v" -frames:v 1 -q:v 6 state/ch2-frame-evidence/source-first-frame.jpg || true
+            dur=$(ffmpeg -nostdin -i "$v" 2>&1 | sed -n 's/.*Duration: \([0-9:.]*\).*/\1/p' | head -1)
+            fps=$(python3 -c "p='${dur}'.split(':'); s=float(p[0])*3600+float(p[1])*60+float(p[2]); print(round(6/max(s,1.0),4))" 2>/dev/null || echo 0.1)
+            if ffmpeg -nostdin -y -loglevel error -i "$v" -vf "fps=${fps},scale=320:-2,tile=6x1" -frames:v 1 -q:v 6 "state/ch2-frame-evidence/latest.jpg"; then
+              echo "exported state/ch2-frame-evidence/latest.jpg from $v (dur=$dur)"
+            else
+              echo "::warning::frame export failed for $v"
+              rm -f state/ch2-frame-evidence/latest.jpg
+            fi
+          else
+            echo "no rendered CH2 video this run (stage=${stage:-unknown}); strip omitted (persister skips missing files)"
+          fi
+          {
+            echo "### CH2 visual QC frame (independent review)"
+            echo ""
+            ls -1 state/ch2-frame-evidence/*.jpg 2>/dev/null | sed 's/^/- /' || echo "- no strip this run"
+          } >> "$GITHUB_STEP_SUMMARY"
+          ) || echo "::warning::visual QC strip export hit an error (best-effort; run continues)"
+          exit 0
+
       - name: Persist CH2 cross-run state (no publishing)
         if: ${{ always() && github.event_name != 'pull_request' && github.ref_name == 'main' }}
         env:
@@ -109,4 +150,5 @@ jobs:
             --branch "${{ github.ref_name }}" \
             --message "CH2 D14: persist gated render state [skip ci]" \
             --discard toonbaazi/ \
-            --files state/ch2-autopilot-state.json state/telegram-render-dedup.json
+            --files state/ch2-autopilot-state.json state/telegram-render-dedup.json \
+                    state/ch2-frame-evidence/latest.jpg state/ch2-frame-evidence/source-first-frame.jpg
