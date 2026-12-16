@@ -324,3 +324,33 @@ test.
   only when verified. Connected apps ON: dropbox, gmail, google_drive — survey
   and reuse before building anything new. "reference-level result bina evidence
   guarantee mat karo."
+
+## Autonomous operation evidence (verified 2026-12-16 — append only)
+
+Proof chain for "engineer works without Arena chat" (owner rule: roster or
+manual tests are NOT proof):
+
+- **`empire-auto-update` workflow (id441628834)** — dual offset crons
+  `20 */6` + `50 */6`, plus `stale_lane_catch_up` on every producer-lane
+  `workflow_run` completion → `scripts/empire_auto_updater.py
+  --catch-up-stale` reads each lane's newest main run and dispatches only
+  lanes outside their declared cadence (never touches publish secrets,
+  never writes the repo; authority = the owner-scheduled dual crons, PR684
+  pattern).
+- **Dispatch receipts (job annotations):**
+  - run `49715619845` (2026-12-16T04:07:22Z, workflow_run): `checked=7
+    stale=4 dispatched=4 fresh=2 running=1 errors=0`
+  - run `49650957058`: `stale=2 dispatched=2`
+  - typical healthy run: `stale=0 dispatched=0 fresh=6 running=1`
+- **Schedule-side freshness:** auto-update schedule run `49755425055`
+  (2026-12-16T08:39:09Z) success; brain-proof has `schedule` runs (last
+  `2026-12-15T14:15:40Z` success) AND catch-up dispatches (run41
+  `2026-12-16T04:32:52Z` success).
+- **Lane schedules verified green (REST):** CH3 produce dual crons
+  `15 */3`+`45 */3`, watchdog heartbeat fresh, CH1/FB/IG/control-plane all
+  schedule-success on 2026-12-16.
+
+Honest limits: Telegram HUD delivery = unverified (log blob host blocked
+for CI logs; notifier lane itself = `sent OR deduplicated = ok` verified);
+auto-heal instance = the catch-up dispatches above are the observed repair
+actions; no paid resources used anywhere in this chain.
