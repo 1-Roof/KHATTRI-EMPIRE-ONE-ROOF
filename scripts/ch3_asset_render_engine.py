@@ -1767,34 +1767,25 @@ def render_ch3_cinema_short(
                     "shot_id": sid,
                 }
                 # The story's own lead image (og:image, NASA-gated upstream
-                # and again in the studio leg) rides the FIRST shot only:
-                # it is the hero picture of this exact story, while the rest
-                # of the shots keep rotating distinct visuals.
-                if not any("lead_image_url" in s for s in pending_specs):
-                    lead = str(draft.get("lead_image_url") or "").strip()
-                    if lead:
-                        spec["lead_image_url"] = lead
-                # Owner direction 2026-12-15: the story's own photo stays
-                # the fact anchor; scene beats ALTERNATE anime-inspired
-                # and real photograph so the channel identity is visible
-                # every video while real photos keep their own shots. An
-                # anime beat = AI generation first, then the code-drawn
-                # anime plate (never a photograph -- see ai_only).
-                if not spec.get("lead_image_url"):
-                    nonlead_order = sum(
-                        1 for sp in pending_specs if not sp.get("lead_image_url")
-                    )
-                    if nonlead_order % 2 == 0:
-                        spec["visual_style"] = "anime_inspired"
+                # Owner direction 2026-12-16: CH3 videos are animated
+                # START TO FINISH with a consistent anime-style
+                # presentation -- "Real photos, real-person footage,
+                # random video clips ya image slideshow nahi". The story's
+                # facts ride the fact-checked narration/captions (never
+                # the picture), so even the lead beat is an anime beat:
+                # AI generation first (ai_only blocks every photo leg),
+                # then the code-drawn anime plate.
+                spec["visual_style"] = "anime_inspired"
                 pending_specs.append(spec)
                 pending_indices.append(idx)
 
         if pending_specs and studio is not None:
             batch_fn = getattr(studio, "fetch_cinematic_visuals_batch", None)
             # allow_wikimedia=False: the owner banned Wikimedia scene images
-            # for CH3 as well ("wikimedia nhi", 2026-12-14) -- same rule CH1
-            # has carried since 2026-12-13. The real-photo leg here is
-            # Openverse CC; everything else falls to procedural plates.
+            # for CH3 as well ("wikimedia nhi", 2026-12-14). Every spec now
+            # carries visual_style=anime_inspired -> ai_only=True in the
+            # batch, so the photo legs (NASA/Openverse/Wikimedia) are
+            # unreachable by construction: an animated-only channel.
             batch_res = (
                 batch_fn(
                     pending_specs,
@@ -1828,7 +1819,20 @@ def render_ch3_cinema_short(
         # with the same cover-crop the stills use. Any miss keeps the still
         # legs -- video is an upgrade, never a dependency.
         video_frames: dict[int, list[Any]] = {}
-        if studio is not None and allow_remote and pending_specs:
+        # Owner direction 2026-12-16: no real-person footage / random
+        # video clips on CH3 -- every beat is anime-styled, so the
+        # archive.org leg must not inject real footage into the style.
+        # The machinery stays wired for a future photo context; this
+        # channel simply never qualifies (all specs carry the style).
+        all_animated = bool(pending_specs) and all(
+            sp.get("visual_style") == "anime_inspired" for sp in pending_specs
+        )
+        if (
+            studio is not None
+            and allow_remote
+            and pending_specs
+            and not all_animated
+        ):
             fetch_fn = getattr(studio, "fetch_video_broll", None)
             if callable(fetch_fn):
                 # Try every non-lead pending shot until one lands: the

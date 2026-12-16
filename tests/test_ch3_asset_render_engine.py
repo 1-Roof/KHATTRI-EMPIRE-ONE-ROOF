@@ -641,7 +641,7 @@ class VideoBrollFrameTests(unittest.TestCase):
     extractor either returns a usable frame sequence or honestly [] (the
     still legs remain the fallback)."""
 
-    def test_anime_and_photo_beats_alternate_on_scene_shots(self):
+    def test_every_beat_is_anime_styled_and_lead_photo_is_dropped(self):
         """Owner direction2026-12-15: the channel identity must be
         visible every video -- scene beats alternate anime-inspired and
         real photograph; the lead shot keeps the real story photo."""
@@ -686,15 +686,15 @@ class VideoBrollFrameTests(unittest.TestCase):
                     enable_tts=False, require_tts=False,
                 )
             self.assertTrue(result.get("ok"), result)
+            # Owner direction 2026-12-16: animated start to finish, one
+            # consistent style -- every beat (lead included) is anime and
+            # no spec may carry a real-photo lead.
             styles = [c.get("visual_style") for c in captured]
-            # lead first (no style), then anime, photo, anime, photo, anime
-            self.assertEqual(styles[0], None)
-            scene = styles[1:]
-            self.assertEqual(scene[0], "anime_inspired")
-            self.assertIsNone(scene[1])
-            self.assertEqual(scene[2], "anime_inspired")
-            self.assertIsNone(scene[3])
-            self.assertEqual(scene[4], "anime_inspired")
+            self.assertEqual(styles, ["anime_inspired"] * 6, styles)
+            self.assertFalse(
+                any(c.get("lead_image_url") for c in captured),
+                "lead photo must not be fetched on an animated-only channel",
+            )
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
@@ -720,7 +720,7 @@ class VideoBrollFrameTests(unittest.TestCase):
             worst = min(worst, min(diffs))
         self.assertGreaterEqual(worst, 6, worst)
 
-    def test_photo_beat_fill_uses_cinematic_not_editorial_card(self):
+    def test_animated_fill_never_reaches_the_cinematic_photo_plate(self):
         """When every source misses on a NON-anime beat, the fill must be
         the topic-matched cinematic plate -- the editorial document card
         is off-topic on the space channel (owner bar 2026-12-15)."""
@@ -760,10 +760,11 @@ class VideoBrollFrameTests(unittest.TestCase):
                     enable_tts=False, require_tts=False,
                 )
             self.assertTrue(result.get("ok"), result)
-            # No lead image -> alternation starts anime at shot0, so the
-            # photo beats (and therefore the cinematic fills) are shots
-            # 1, 3, 5; shots 0, 2, 4 take the anime plate instead.
-            self.assertEqual(captured, [1, 3, 5], captured)
+            # Every beat is anime-styled on CH3 now: the fill must route
+            # ALL missing shots to the anime plate. The cinematic space
+            # plate stays tested as a photo-context capability but is
+            # unreachable from this channel's fill path.
+            self.assertEqual(captured, [], captured)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
@@ -787,12 +788,11 @@ class VideoBrollFrameTests(unittest.TestCase):
         img = engine._ch3_anime_backdrop(540, 960, 2, 41)
         self.assertEqual(img.size, (540, 960))
 
-    def test_video_frames_reach_the_render(self):
-        """Decisive: the batch still (green) fills every shot, the video
-        fetch (red clip) targets one -- the render must contain RED.
-        Run49620605856 counted video_broll:1 while the boundary pixel
-        diff said the still never swapped: this pins the pipeline, not
-        the counters."""
+    def test_video_broll_is_gated_off_on_the_animated_channel(self):
+        """Owner direction 2026-12-16: CH3 = animated start to finish,
+        no real-person footage or random video clips. The archive.org
+        machinery stays wired (future photo context) but an all-anime
+        render must never call it -- decisive: spy on the fetch."""
         import shutil
         import subprocess as sp
         import tempfile as _tempfile
@@ -825,7 +825,10 @@ class VideoBrollFrameTests(unittest.TestCase):
                     out.append({"ok": True, "source": "test_still", "path": str(kp)})
                 return out
 
-            def fake_video(query, out_path, **kw):
+            video_calls = []
+
+            def spy_video(query, out_path, **kw):
+                video_calls.append(query)
                 shutil.copy(red, out_path)
                 return {"ok": True, "bytes": int(out_path.stat().st_size)}
 
@@ -835,35 +838,19 @@ class VideoBrollFrameTests(unittest.TestCase):
             }
             out_mp4 = tmp / "out.mp4"
             with mock.patch.object(studio, "fetch_cinematic_visuals_batch", side_effect=fake_batch), \
-                    mock.patch.object(studio, "fetch_video_broll", side_effect=fake_video):
-                # min(w,h) >= 500 gates allow_remote (line1403): small
-                # canvases skip every remote leg by design
+                    mock.patch.object(studio, "fetch_video_broll", side_effect=spy_video):
+                # min(w,h) >= 500 gates allow_remote: this canvas runs
+                # every remote leg the engine is willing to call
                 result = engine.render_ch3_cinema_short(
                     draft, out_mp4, fps=12, width=540, height=960,
                     enable_tts=False, require_tts=False,
                 )
             self.assertTrue(result.get("ok"), result)
-
-            # sample frames across the whole render: at least one must be
-            # red-dominant (the video), not all green (batch stills)
-            best_rg = -999.0
-            for i in range(12):
-                frame = tmp / f"probe{i}.jpg"
-                sp.run(
-                    [ffmpeg, "-y", "-loglevel", "error",
-                     "-ss", str(i * 0.7), "-i", str(out_mp4),
-                     "-frames:v", "1", str(frame)],
-                    check=True, timeout=60,
-                )
-                px = Image.open(frame).convert("RGB").resize((32, 64))
-                data = list(px.getdata())
-                r = sum(q[0] for q in data) / len(data)
-                g = sum(q[1] for q in data) / len(data)
-                best_rg = max(best_rg, r - g)
-            self.assertGreater(
-                best_rg, 40,
-                f"best r-g={best_rg:.0f} -- video frames never reached the render",
+            self.assertEqual(
+                video_calls, [],
+                "real-footage b-roll must never run on the animated channel",
             )
+            self.assertTrue(out_mp4.is_file())
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
