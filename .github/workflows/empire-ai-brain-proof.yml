@@ -45,6 +45,8 @@ jobs:
       - name: Dispatch CH3 produce when cadence is stale
         env:
           GH_TOKEN: ${{ github.token }}
+          # No checkout in this job: gh must not rely on a git remote.
+          GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           last=$(gh run list --workflow=441216578 --limit 1 --json createdAt --jq '.[0].createdAt')
