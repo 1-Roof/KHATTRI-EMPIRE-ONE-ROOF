@@ -267,6 +267,36 @@ par fixation karke baaki pending work ignore mat karo.
 
 ---
 
+## Reference technique study (2026-12-16, evidence-based — append only)
+
+Technique names below are only stated where source evidence confirms them;
+anything unverified stays unverified. No adoption claim without a free-resource
+test.
+
+- **CH1 — MEMORIA (2013, The Animation Workshop / Mad Artist Publishing):**
+  VERIFIED **3D CGI, Autodesk Maya** (2 sources: horrorthriller.com,
+  madartistpublishing.com — "CGI 3d Animated Short", "built using Autodesk
+  Maya 3D"). Dark psychological thriller look = lighting/atmosphere-driven.
+  Free-resource evaluation path: Blender (repo already carries
+  `scripts/ch2_3d_blender_rig.py` = existing 3D capability to reuse).
+  Suitability test PENDING — not adopted yet.
+- **CH3 — Space Between Stars (Guru Studio, dir. Samuel W. Bradley):**
+  VERIFIED **2D/3D hybrid** — "custom pipeline blending 2D and 3D",
+  "painterly illustration with cinematic depth" (gurustudio.com project page
+  lists Style: 2D Animation; awn.com + theanimatedfilmindustry.com list the
+  toolchain: Maya, Toon Boom Harmony, After Effects, Houdini, Nuke,
+  Redshift, Substance Painter). CH3 current = anime-inspired code-drawn
+  plates + ken-burns motion; gap to reference = genuine character/creature
+  acting + layered depth. Free hybrid approach to TEST (not claim): Blender
+  Grease Pencil / layered 2.5D compositing. PENDING.
+- **CH2 — Hard Toonz / Not Your Type:** technique **UNVERIFIED** — only
+  channel/about pages surfaced (Hindi storytime cartoon comedy; "simple
+  animations" = self-description, not production evidence). No technique
+  name assumed. CH2 keeps its existing premium 2.5D rig while targeting the
+  references' *feel* (expressive acting, comedy timing) per owner direction.
+
+---
+
 ## Dated corrections log (append only)
 
 - **2026-12-15:** Zoom/pan ≠ scene movement; real in-scene motion where suitable;
