@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "6267fd1dad14",
-  "edition_index": 42,
-  "title": "APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula #Shorts",
-  "source_domain": "SCIENCE.NASA.GOV",
+  "topic_id": "f5b045e5e0a0",
+  "edition_index": 43,
+  "title": "A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet #Shorts",
+  "source_domain": "SPACE.COM",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-16T05:58:53+00:00",
+  "generated_at": "2026-12-16T06:15:04+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What would you verify first in APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What would you verify first in APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula?\n\nAPOD Science APOD APOD: 2026 December 16 – LBN… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. LBN\n\nSource: https://science.nasa.gov/image-article/apod-2026-december-16-lbn-777-the-baby-eagle-nebula/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What can you infer from Space.com's report on A dead NASA Mars orbiter could help find a 'holy grail'?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What can you infer from Space.com's report on A dead NASA Mars orbiter could help find a 'holy grail'?\n\nLife on Mars is not guaranteed, but we can keep searching. Odyssey's 25 years of data could include evidence of hotspots with potentially habitable conditions.\n\nSource: https://www.space.com/astronomy/mars/a-dead-nasa-mars-orbiter-could-help-find-a-holy-grail-in-the-search-for-red-planet-life\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula #Shorts",
-    "hook": "What would you verify first in APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula?",
-    "caption": "What would you verify first in APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula?\n\nAPOD Science APOD APOD: 2026 December 16 – LBN… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. LBN\n\nSource: https://science.nasa.gov/image-article/apod-2026-december-16-lbn-777-the-baby-eagle-nebula/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "APOD",
+    "seo_title": "A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet #Shorts",
+    "hook": "What can you infer from Space.com's report on A dead NASA Mars orbiter could help find a 'holy grail'?",
+    "caption": "What can you infer from Space.com's report on A dead NASA Mars orbiter could help find a 'holy grail'?\n\nLife on Mars is not guaranteed, but we can keep searching. Odyssey's 25 years of data could include evidence of hotspots with potentially habitable conditions.\n\nSource: https://www.space.com/astronomy/mars/a-dead-nasa-mars-orbiter-could-help-find-a-holy-grail-in-the-search-for-red-planet-life\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Mars",
     "search_terms": [
-      "APOD",
-      "LBN",
-      "December",
-      "Science",
-      "Day",
-      "Baby",
-      "Eagle",
-      "Nebula",
-      "verify",
-      "first",
-      "Today’s",
-      "Archive"
+      "Mars",
+      "dead",
+      "NASA",
+      "orbiter",
+      "help",
+      "find",
+      "holy",
+      "grail",
+      "Space",
+      "infer",
+      "com's",
+      "report"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "847906576343d1820e8f3dc91263c47b0223f37fb7f9f809d35055aee3734083",
+    "source_sha256": "024a86176218e0bbb2804c5add7d7138b9a71b49fdd985ec3e25caf27f3c379d",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,47 +65,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "APOD: 2026 DECEMBER 16 – LBN 777: THE BABY EAGLE NEBULA",
-      "caption": "What would you verify first in APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula?",
-      "narration": "What would you verify first in APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula?",
-      "image_prompt": "Dramatic documentary opening shot visualizing APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula"
+      "on_screen": "A DEAD NASA MARS ORBITER COULD HELP FIND A 'HOLY GRAIL'",
+      "caption": "What can you infer from Space.com's report on A dead NASA Mars orbiter could help find a 'holy grail'?",
+      "narration": "What can you infer from Space.com's report on A dead NASA Mars orbiter could help find a 'holy grail'?",
+      "image_prompt": "Dramatic documentary opening shot visualizing A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "APOD SCIENCE APOD APOD",
-      "caption": "APOD Science APOD APOD: 2026 December 16 – LBN… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD",
-      "narration": "APOD Science APOD APOD: 2026 December 16 – LBN… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD",
-      "image_prompt": "Close-up visual scene depicting APOD Science APOD APOD: 2026 December 16 – LBN… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD, crisp modern science and technology documentary photography",
-      "editorial_query": "APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula APOD Science APOD APOD: 2026 December 16 – LBN… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD"
+      "on_screen": "LIFE ON MARS IS",
+      "caption": "Life on Mars is not guaranteed, but we can keep searching.",
+      "narration": "Life on Mars is not guaranteed, but we can keep searching.",
+      "image_prompt": "Close-up visual scene depicting Life on Mars is not guaranteed, but we can keep searching., crisp modern science and technology documentary photography",
+      "editorial_query": "A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life Life on Mars is not guaranteed, but we can keep searching."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "EACH DAY A DIFFERENT",
-      "caption": "Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional",
-      "narration": "Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional",
-      "image_prompt": "Wide atmospheric documentary frame showing Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional, high contrast natural lighting, 8k",
-      "editorial_query": "APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional"
+      "on_screen": "ODYSSEY'S 25 YEARS OF",
+      "caption": "Odyssey's 25 years of data could include evidence of hotspots with potentially habitable conditions.",
+      "narration": "Odyssey's 25 years of data could include evidence of hotspots with potentially habitable conditions.",
+      "image_prompt": "Wide atmospheric documentary frame showing Odyssey's 25 years of data could include evidence of hotspots with potentially habitable conditions., high contrast natural lighting, 8k",
+      "editorial_query": "A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life Odyssey's 25 years of data could include evidence of hotspots with potentially habitable conditions."
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at apod: 2026 december 16 – lbn 777: the baby eagle nebula.",
-      "narration": "That discovery shifts how experts look at apod: 2026 december 16 – lbn 777: the baby eagle nebula.",
-      "image_prompt": "Futuristic cinematic perspective on APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula That discovery shifts how experts look at apod: 2026 december 16 – lbn 777: the baby eagle nebula."
+      "caption": "That discovery shifts how experts look at a dead nasa mars orbiter could help find a 'holy grail' in the search for red planet life.",
+      "narration": "That discovery shifts how experts look at a dead nasa mars orbiter could help find a 'holy grail' in the search for red planet life.",
+      "image_prompt": "Futuristic cinematic perspective on A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life That discovery shifts how experts look at a dead nasa mars orbiter could help find a 'holy grail' in the search for red planet life."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "WATCH HOW NASA BREAKING",
-      "caption": "Watch how NASA Breaking connects the key evidence behind this.",
-      "narration": "Watch how NASA Breaking connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula Watch how NASA Breaking connects the key evidence behind this."
+      "on_screen": "WATCH HOW SPACE.COM CONNECTS",
+      "caption": "Watch how Space.com connects the key evidence behind this.",
+      "narration": "Watch how Space.com connects the key evidence behind this.",
+      "image_prompt": "Detailed macro analytical lens on A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life Watch how Space.com connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula, cinematic 9:16",
-      "editorial_query": "APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula What would you verify first in APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life, cinematic 9:16",
+      "editorial_query": "A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life What can you infer from Space.com's report on A dead NASA Mars orbiter could help find a 'holy grail'?"
     }
   ],
   "voice_roles": [
@@ -127,22 +127,21 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula",
-        "url": "https://science.nasa.gov/image-article/apod-2026-december-16-lbn-777-the-baby-eagle-nebula/",
-        "captured_at_utc": "2026-12-16T05:58:53+00:00",
-        "snapshot_text": "APOD: 2026 December 16 – LBN 777: the Baby Eagle Nebula — APOD Science APOD APOD: 2026 December 16 – LBN… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. LBN (Reported via NASA Breaking: https://science.nasa.gov/image-article/apod-2026-december-16-lbn-777-the-baby-eagle-nebula/)",
-        "content_sha256": "6267fd1dad1426d7ed9f7adfc1be1a7a3996c9b320fe63b75e6f1e0be189fa4f"
+        "title": "A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life",
+        "url": "https://www.space.com/astronomy/mars/a-dead-nasa-mars-orbiter-could-help-find-a-holy-grail-in-the-search-for-red-planet-life",
+        "captured_at_utc": "2026-12-16T06:15:04+00:00",
+        "snapshot_text": "A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life — Life on Mars is not guaranteed, but we can keep searching. Odyssey's 25 years of data could include evidence of hotspots with potentially habitable conditions. (Reported via Space.com: https://www.space.com/astronomy/mars/a-dead-nasa-mars-orbiter-could-help-find-a-holy-grail-in-the-search-for-red-planet-life)",
+        "content_sha256": "f5b045e5e0a044324372d59fe88a16eb9ea95e5d76874bef42a7a1b0273cc451"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "APOD Science APOD APOD: 2026 December 16 – LBN… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. LBN",
+        "text": "Life on Mars is not guaranteed, but we can keep searching. Odyssey's 25 years of data could include evidence of hotspots with potentially habitable conditions.",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
-  },
-  "lead_image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/11499.png?w=763&h=1024&fit=clip"
+  }
 }
