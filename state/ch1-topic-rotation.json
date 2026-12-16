@@ -1,6 +1,5 @@
 {
   "used_topic_ids": [
-    "future-faking",
     "hoovering",
     "breadcrumbing",
     "dopamine-debt",
@@ -82,6 +81,7 @@
     "gaslighting",
     "love-bombing",
     "darvo",
-    "stonewalling"
+    "stonewalling",
+    "future-faking"
   ]
 }
