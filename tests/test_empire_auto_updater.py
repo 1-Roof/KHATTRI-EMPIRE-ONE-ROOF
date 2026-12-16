@@ -82,7 +82,11 @@ class EmpireAutoUpdaterTests(unittest.TestCase):
             self.assertTrue(doc["hygiene_ok"])
             self.assertTrue(doc["panel_ok"])
             self.assertGreaterEqual(doc["ig_topic_count"], 18)
-            self.assertGreaterEqual(doc["ch3_feed_count"], 7)
+            # Floor =6 since PR718 (owner direction 2026-12-15): Space/NASA
+            # became the only CH3 topic and the Anime News Network feed was
+            # removed on purpose. The floor exists to catch an ACCIDENTAL
+            # shrink below the intentional size, not to pin the count.
+            self.assertGreaterEqual(doc["ch3_feed_count"], 6)
             self.assertIn("analytics_summary", doc)
             self.assertFalse(doc["honesty_boundaries"]["exposes_secrets"])
             self.assertFalse(doc["honesty_boundaries"]["authorizes_publish"])
