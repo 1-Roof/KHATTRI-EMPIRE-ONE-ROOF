@@ -1,47 +1,20 @@
 {
   "schema": "EMPIRE_AI_BRAIN_PROOF_V1",
-  "observed_at_utc": "2026-12-16T17:01:06.530602+00:00",
+  "observed_at_utc": "2026-12-16T21:17:42.046285+00:00",
   "question": "Reply with exactly one word: GREEN",
-  "latency_seconds": 22.68,
+  "latency_seconds": 35.08,
   "result": {
-    "answered": false,
-    "answer": "",
-    "provider": null,
+    "answered": true,
+    "answer": "GREEN",
+    "provider": "gemini",
     "trail": [
       {
         "id": "gemini",
-        "state": "FAILED",
-        "reason": "no_candidate_model_answered: gemini-3.8-flash: http_503:{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n | gemini-3.6-flash: The read operation timed ",
-        "error": "ValueError"
-      },
-      {
-        "id": "groq",
-        "state": "FAILED",
-        "reason": "no_candidate_model_answered: openai/gpt-oss-120b: http_401:{\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n | openai/gpt-oss-20b: http_401:{\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n | qwen/qwen3.8-2",
-        "error": "ValueError"
-      },
-      {
-        "id": "github_models",
-        "state": "FAILED",
-        "reason": "no_candidate_model_answered: openai/gpt-4o-mini: non_json_body:'OK\\r\\n'",
-        "error": "ValueError"
-      },
-      {
-        "id": "huggingface",
-        "state": "FAILED",
-        "reason": "no_candidate_model_answered: HuggingFaceTB/SmolLM3-3B: http_400:{\"error\":{\"message\":\"The requested model 'HuggingFaceTB/SmolLM3-3B' is not supported by any provider you have enabled.\",\"type\":\"invalid_request_error\",\"param\":\"model\",\"code\":\"model_not_supported\"}} | google/gemma-2-2b-it: http_400:{\"err",
-        "error": "ValueError"
-      },
-      {
-        "id": "qwen_local",
-        "state": "WIRED_NO_KEY"
-      },
-      {
-        "id": "freellmapi",
-        "state": "WIRED_NO_KEY"
+        "state": "OK",
+        "env_present": "GEMINI_API_KEY"
       }
     ],
-    "reason": "no_provider_answered"
+    "reason": null
   },
   "providers": [
     {
@@ -53,7 +26,7 @@
         "GEMINI_API_KEY",
         "GOOGLE_API_KEY"
       ],
-      "model": "",
+      "model": "gemini-3.6-flash",
       "get_key_free": "https://aistudio.google.com/apikey"
     },
     {
