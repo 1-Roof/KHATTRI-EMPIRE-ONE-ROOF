@@ -1,40 +1,40 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "f5b045e5e0a0",
+  "topic_id": "4911df9a5a26",
   "edition_index": 43,
-  "title": "A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet #Shorts",
-  "source_domain": "SPACE.COM",
+  "title": "Contractor to Civil Servant: NASA Welcomes Micah Jones #Shorts",
+  "source_domain": "NASA.GOV",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-16T09:52:50+00:00",
+  "generated_at": "2026-12-16T16:49:05+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What can you infer from Space.com's report on A dead NASA Mars orbiter could help find a 'holy grail'?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What can you infer from Space.com's report on A dead NASA Mars orbiter could help find a 'holy grail'?\n\nLife on Mars is not guaranteed, but we can keep searching. Odyssey's 25 years of data could include evidence of hotspots with potentially habitable conditions.\n\nSource: https://www.space.com/astronomy/mars/a-dead-nasa-mars-orbiter-could-help-find-a-holy-grail-in-the-search-for-red-planet-life\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What can you infer from NASA Breaking's report on Contractor to Civil Servant: NASA Welcomes Micah Jones?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: Contractor to Civil Servant: NASA Welcomes Micah Jones. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What can you infer from NASA Breaking's report on Contractor to Civil Servant: NASA Welcomes Micah Jones?\n\nWhat does a highly specialized plumber for rockets look like? Meet Micah Jones. He will humbly tell you he, “puts tubing and components together to make things work” at NASA’s Stennis Space Center near Bay St. Louis, Mississippi. For nearly three decades, he has helped build and maintain complex systems, component tubing, and metal piping\n\nSource: https://www.nasa.gov/centers-and-facilities/stennis/contractor-to-civil-servant-micah-jones/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet #Shorts",
-    "hook": "What can you infer from Space.com's report on A dead NASA Mars orbiter could help find a 'holy grail'?",
-    "caption": "What can you infer from Space.com's report on A dead NASA Mars orbiter could help find a 'holy grail'?\n\nLife on Mars is not guaranteed, but we can keep searching. Odyssey's 25 years of data could include evidence of hotspots with potentially habitable conditions.\n\nSource: https://www.space.com/astronomy/mars/a-dead-nasa-mars-orbiter-could-help-find-a-holy-grail-in-the-search-for-red-planet-life\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "Mars",
+    "seo_title": "Contractor to Civil Servant: NASA Welcomes Micah Jones #Shorts",
+    "hook": "What can you infer from NASA Breaking's report on Contractor to Civil Servant: NASA Welcomes Micah Jones?",
+    "caption": "What can you infer from NASA Breaking's report on Contractor to Civil Servant: NASA Welcomes Micah Jones?\n\nWhat does a highly specialized plumber for rockets look like? Meet Micah Jones. He will humbly tell you he, “puts tubing and components together to make things work” at NASA’s Stennis Space Center near Bay St. Louis, Mississippi. For nearly three decades, he has helped build and maintain complex systems, component tubing, and metal piping\n\nSource: https://www.nasa.gov/centers-and-facilities/stennis/contractor-to-civil-servant-micah-jones/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "NASA",
     "search_terms": [
-      "Mars",
-      "dead",
       "NASA",
-      "orbiter",
-      "help",
-      "find",
-      "holy",
-      "grail",
-      "Space",
+      "Micah",
+      "Jones",
+      "tubing",
+      "Contractor",
+      "Civil",
+      "Servant",
+      "Welcomes",
+      "Stennis",
       "infer",
-      "com's",
+      "Breaking's",
       "report"
     ],
     "hashtags": [
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "024a86176218e0bbb2804c5add7d7138b9a71b49fdd985ec3e25caf27f3c379d",
+    "source_sha256": "6824828b7ad72856c71b5af6e6e529530c4c07d286c0e0cc573d411833b49d77",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,47 +65,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "A DEAD NASA MARS ORBITER COULD HELP FIND A 'HOLY GRAIL'",
-      "caption": "What can you infer from Space.com's report on A dead NASA Mars orbiter could help find a 'holy grail'?",
-      "narration": "What can you infer from Space.com's report on A dead NASA Mars orbiter could help find a 'holy grail'?",
-      "image_prompt": "Dramatic documentary opening shot visualizing A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life"
+      "on_screen": "CONTRACTOR TO CIVIL SERVANT: NASA WELCOMES MICAH JONES",
+      "caption": "What can you infer from NASA Breaking's report on Contractor to Civil Servant: NASA Welcomes Micah Jones?",
+      "narration": "What can you infer from NASA Breaking's report on Contractor to Civil Servant: NASA Welcomes Micah Jones?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Contractor to Civil Servant: NASA Welcomes Micah Jones, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Contractor to Civil Servant: NASA Welcomes Micah Jones"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "LIFE ON MARS IS",
-      "caption": "Life on Mars is not guaranteed, but we can keep searching.",
-      "narration": "Life on Mars is not guaranteed, but we can keep searching.",
-      "image_prompt": "Close-up visual scene depicting Life on Mars is not guaranteed, but we can keep searching., crisp modern science and technology documentary photography",
-      "editorial_query": "A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life Life on Mars is not guaranteed, but we can keep searching."
+      "on_screen": "WHAT DOES A HIGHLY",
+      "caption": "What does a highly specialized plumber for rockets look like?",
+      "narration": "What does a highly specialized plumber for rockets look like?",
+      "image_prompt": "Close-up visual scene depicting What does a highly specialized plumber for rockets look like?, crisp modern science and technology documentary photography",
+      "editorial_query": "Contractor to Civil Servant: NASA Welcomes Micah Jones What does a highly specialized plumber for rockets look like?"
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "ODYSSEY'S 25 YEARS OF",
-      "caption": "Odyssey's 25 years of data could include evidence of hotspots with potentially habitable conditions.",
-      "narration": "Odyssey's 25 years of data could include evidence of hotspots with potentially habitable conditions.",
-      "image_prompt": "Wide atmospheric documentary frame showing Odyssey's 25 years of data could include evidence of hotspots with potentially habitable conditions., high contrast natural lighting, 8k",
-      "editorial_query": "A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life Odyssey's 25 years of data could include evidence of hotspots with potentially habitable conditions."
+      "on_screen": "HE WILL HUMBLY TELL",
+      "caption": "He will humbly tell you he, “puts tubing and components together to make things work” at NASA’s Stennis Space Center near Bay St.",
+      "narration": "He will humbly tell you he, “puts tubing and components together to make things work” at NASA’s Stennis Space Center near Bay St.",
+      "image_prompt": "Wide atmospheric documentary frame showing He will humbly tell you he, “puts tubing and components together to make things work” at NASA’s Stennis Space Center near Bay St., high contrast natural lighting, 8k",
+      "editorial_query": "Contractor to Civil Servant: NASA Welcomes Micah Jones He will humbly tell you he, “puts tubing and components together to make things work” at NASA’s Stennis Space Center near Bay St."
     },
     {
       "shot_id": 4,
       "beat": "impact",
-      "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at a dead nasa mars orbiter could help find a 'holy grail' in the search for red planet life.",
-      "narration": "That discovery shifts how experts look at a dead nasa mars orbiter could help find a 'holy grail' in the search for red planet life.",
-      "image_prompt": "Futuristic cinematic perspective on A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life That discovery shifts how experts look at a dead nasa mars orbiter could help find a 'holy grail' in the search for red planet life."
+      "on_screen": "FOR NEARLY THREE DECADES",
+      "caption": "For nearly three decades, he has helped build and maintain complex systems, component tubing, and metal piping",
+      "narration": "For nearly three decades, he has helped build and maintain complex systems, component tubing, and metal piping",
+      "image_prompt": "Futuristic cinematic perspective on Contractor to Civil Servant: NASA Welcomes Micah Jones, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "Contractor to Civil Servant: NASA Welcomes Micah Jones For nearly three decades, he has helped build and maintain complex systems, component tubing, and metal piping"
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "WATCH HOW SPACE.COM CONNECTS",
-      "caption": "Watch how Space.com connects the key evidence behind this.",
-      "narration": "Watch how Space.com connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life Watch how Space.com connects the key evidence behind this."
+      "on_screen": "WATCH HOW NASA BREAKING",
+      "caption": "Watch how NASA Breaking connects the key evidence behind this.",
+      "narration": "Watch how NASA Breaking connects the key evidence behind this.",
+      "image_prompt": "Detailed macro analytical lens on Contractor to Civil Servant: NASA Welcomes Micah Jones, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Contractor to Civil Servant: NASA Welcomes Micah Jones Watch how NASA Breaking connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life, cinematic 9:16",
-      "editorial_query": "A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life What can you infer from Space.com's report on A dead NASA Mars orbiter could help find a 'holy grail'?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Contractor to Civil Servant: NASA Welcomes Micah Jones, cinematic 9:16",
+      "editorial_query": "Contractor to Civil Servant: NASA Welcomes Micah Jones What can you infer from NASA Breaking's report on Contractor to Civil Servant: NASA Welcomes Micah Jones?"
     }
   ],
   "voice_roles": [
@@ -127,21 +127,22 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life",
-        "url": "https://www.space.com/astronomy/mars/a-dead-nasa-mars-orbiter-could-help-find-a-holy-grail-in-the-search-for-red-planet-life",
-        "captured_at_utc": "2026-12-16T09:52:50+00:00",
-        "snapshot_text": "A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life — Life on Mars is not guaranteed, but we can keep searching. Odyssey's 25 years of data could include evidence of hotspots with potentially habitable conditions. (Reported via Space.com: https://www.space.com/astronomy/mars/a-dead-nasa-mars-orbiter-could-help-find-a-holy-grail-in-the-search-for-red-planet-life)",
-        "content_sha256": "f5b045e5e0a044324372d59fe88a16eb9ea95e5d76874bef42a7a1b0273cc451"
+        "title": "Contractor to Civil Servant: NASA Welcomes Micah Jones",
+        "url": "https://www.nasa.gov/centers-and-facilities/stennis/contractor-to-civil-servant-micah-jones/",
+        "captured_at_utc": "2026-12-16T16:49:05+00:00",
+        "snapshot_text": "Contractor to Civil Servant: NASA Welcomes Micah Jones — What does a highly specialized plumber for rockets look like? Meet Micah Jones. He will humbly tell you he, “puts tubing and components together to make things work” at NASA’s Stennis Space Center near Bay St. Louis, Mississippi. For nearly three decades, he has helped build and maintain complex systems, component tubing, and metal piping (Reported via NASA Breaking: https://www.nasa.gov/centers-and-facilities/stennis/contractor-to-civil-servant-micah-jones/)",
+        "content_sha256": "4911df9a5a26b2d230608239810ff4f52c97236fddb838a45dfc9e0b78188aee"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "Life on Mars is not guaranteed, but we can keep searching. Odyssey's 25 years of data could include evidence of hotspots with potentially habitable conditions.",
+        "text": "What does a highly specialized plumber for rockets look like? Meet Micah Jones. He will humbly tell you he, “puts tubing and components together to make things work” at NASA’s Stennis Space Center near Bay St. Louis, Mississippi. For nearly three decades, he has helped build and maintain complex systems, component tubing, and metal piping",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
-  }
+  },
+  "lead_image_url": "https://www.nasa.gov/wp-content/uploads/2026/12/s26-015-micah-jones.jpg"
 }
