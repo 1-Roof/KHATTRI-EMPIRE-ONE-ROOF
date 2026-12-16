@@ -8,6 +8,13 @@ name: Empire — Khattri Brain proof (no new secret)
 on:
   schedule:
     - cron: "30 */6 * * *"
+    # Cadence catch-up tick: every three hours at :05, offset from the
+    # produce lanes' own :15/:45 slots. GitHub has silently stopped
+    # delivering schedule events for all five daily-produce workflows
+    # (CH3: last schedule run 2026-12-07) while infra schedules such as
+    # this one keep firing -- so a healthy schedule hosts the guard that
+    # re-arms the produce cadence. No-op whenever produce ran recently.
+    - cron: "5 */3 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -23,6 +30,39 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  ch3-cadence-catchup:
+    # Zero-manual floor for the CH3 three-hourly cadence: if the produce
+    # schedule went quiet (GitHub drops these events silently), dispatch
+    # it ourselves. Fresh run -> no dispatch (idempotent, so a revived
+    # upstream schedule never double-fires: fetch dedupes, rotation is
+    # sha-bound, publish is quota-gated).
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Dispatch CH3 produce when cadence is stale
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          last=$(gh run list --workflow=441216578 --limit 1 --json createdAt --jq '.[0].createdAt')
+          if [ -z "$last" ] || [ "$last" = "null" ]; then
+            echo "no prior CH3 produce run found -- dispatching"
+            gh workflow run 441216578 -f dry_run=true
+            echo "::notice::CH3-CATCHUP dispatched (no prior run)"
+            exit 0
+          fi
+          age=$(( ( $(date -u +%s) - $(date -u -d "$last" +%s) ) / 60 ))
+          if [ "$age" -gt 210 ]; then
+            gh workflow run 441216578 -f dry_run=true
+            echo "::notice::CH3-CATCHUP dispatched after ${age}m stale"
+          else
+            echo "CH3 produce fresh (${age}m ago) -- no dispatch"
+            echo "::notice::CH3-CATCHUP ok fresh=${age}m"
+          fi
+
   prove:
     name: Ask the Khattri Brain a real question
     runs-on: ubuntu-latest
