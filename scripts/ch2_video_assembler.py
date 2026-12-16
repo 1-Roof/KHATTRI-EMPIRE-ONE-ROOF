@@ -683,58 +683,6 @@ def _master_cue_audio_wav(
     return out_wav, dominant_mouth, mouth_cues
 
 
-def _ken_burns_filter(
-    motion: str,
-    frames: int,
-    width: int,
-    height: int,
-    fps: int,
-    dur: float,
-    *,
-    is_first: bool = False,
-    is_last: bool = False,
-    lightning_flash: bool = False,
-) -> str:
-    """Silky 4x super-sampled camera motion with ZERO per-cue black fades."""
-    n = max(frames - 1, 1)
-    ease = f"(0.5-0.5*cos(PI*on/{n}))"
-    if motion == "zoom_out_slow":
-        z_expr = f"1.07-0.06*{ease}"
-        x_expr = "iw/2-(iw/zoom/2)"
-        y_expr = "ih/2-(ih/zoom/2)"
-    elif motion == "pan_right":
-        z_expr = "1.05"
-        x_expr = f"(iw-iw/zoom)*(0.25+0.50*{ease})"
-        y_expr = "ih/2-(ih/zoom/2)"
-    elif motion == "pan_left":
-        z_expr = "1.05"
-        x_expr = f"(iw-iw/zoom)*(0.75-0.50*{ease})"
-        y_expr = "ih/2-(ih/zoom/2)"
-    else:  # zoom_in_slow / balanced center push
-        z_expr = f"1.01+0.06*{ease}"
-        x_expr = "iw/2-(iw/zoom/2)"
-        y_expr = "ih*0.47-(ih/zoom/2)"
-
-    up_w = width * 4
-    up_h = height * 4
-    parts = [
-        f"scale={up_w}:{up_h}:flags=lanczos:force_original_aspect_ratio=increase",
-        f"crop={up_w}:{up_h}",
-        f"zoompan=z='{z_expr}':x='{x_expr}':y='{y_expr}':d={frames}:s={width}x{height}:fps={fps}",
-        "eq=contrast=1.03:saturation=1.06",
-        "vignette=PI/8",
-    ]
-    if lightning_flash:
-        parts.append("eq=brightness='if(between(t,0.25,0.42),0.20,0)':eval=frame")
-    if is_first:
-        parts.append("fade=t=in:st=0:d=0.25")
-    if is_last:
-        fade_out_st = max(0.0, float(dur) - 0.30)
-        parts.append(f"fade=t=out:st={fade_out_st:.2f}:d=0.30")
-    parts.append("format=yuv420p")
-    return ",".join(parts)
-
-
 def _lighting_mood_for_scene(scene_id: str) -> str:
     sc = (scene_id or "").strip().upper()
     if sc == "S01":
@@ -1143,19 +1091,45 @@ def _can_use_rig2d() -> bool:
         return False
 
 
+class AnimationEngineUnavailable(RuntimeError):
+    """No real animation engine available. Owner rule (2026-12-16): when rig
+    or animation fails, zoom-pan/slideshow fallback must NEVER be used —
+    stop the affected render/publish and fix/recheck instead."""
+
+
 def resolve_animation_engine(requested: str = "auto") -> str:
     req = (requested or "auto").strip().lower()
-    if req in ("blender3d", "blender_rig"):
-        return req if rig3d_engine.detect_blender_exe() else ("rig2d" if _can_use_rig2d() else "keyframes")
-    if req == "rig2d":
-        return "rig2d" if _can_use_rig2d() else "keyframes"
     if req == "keyframes":
-        return "keyframes"
+        raise AnimationEngineUnavailable(
+            "keyframes engine banned: ken-burns zoom/pan over stills is not "
+            "animation (owner rule 2026-12-16); render stopped"
+        )
+    if req in ("blender3d", "blender_rig"):
+        if rig3d_engine.detect_blender_exe():
+            return req
+        if _can_use_rig2d():
+            return "rig2d"
+        raise AnimationEngineUnavailable(
+            "requested Blender engine unavailable and rig2d unavailable "
+            "(PIL missing); render stopped (no keyframes fallback, owner rule 2026-12-16)"
+        )
+    if req == "rig2d":
+        if _can_use_rig2d():
+            return "rig2d"
+        raise AnimationEngineUnavailable(
+            "rig2d unavailable (PIL missing); render stopped "
+            "(no keyframes fallback, owner rule 2026-12-16)"
+        )
     # auto: prefer 3D Blender when explicitly opted-in via env + installed; else true 2D rig engine
     import os
     if os.environ.get("CH2_PREFER_BLENDER3D") == "1" and rig3d_engine.detect_blender_exe():
         return "blender3d"
-    return "rig2d" if _can_use_rig2d() else "keyframes"
+    if _can_use_rig2d():
+        return "rig2d"
+    raise AnimationEngineUnavailable(
+        "no real animation engine available (need PIL for rig2d or Blender); "
+        "render stopped (no keyframes fallback, owner rule 2026-12-16)"
+    )
 
 
 def render_mp4(
@@ -1171,7 +1145,20 @@ def render_mp4(
     fps: int = DEFAULT_FPS,
 ) -> dict[str, Any]:
     ep_dir = episode_dir.resolve()
-    active_engine = resolve_animation_engine(engine)
+    try:
+        active_engine = resolve_animation_engine(engine)
+    except AnimationEngineUnavailable as exc:
+        return {
+            "schema": "CH2_VIDEO_RENDER_RESULT_V3",
+            "ok": False,
+            "reason": f"animation_engine_unavailable:{exc}",
+            "animation_engine": None,
+            "plan": build_render_plan(ep_dir, sample_clip=sample_clip, sample_seconds=sample_seconds),
+            "honesty_boundaries": {
+                "claims_rendered_mp4": False,
+                "authorizes_publish": False,
+            },
+        }
     plan = build_render_plan(ep_dir, sample_clip=sample_clip, sample_seconds=sample_seconds)
     full_plan = build_render_plan(ep_dir, sample_clip=False) if sample_clip else plan
     ffmpeg = _ffmpeg_exe()
@@ -1327,8 +1314,22 @@ def render_mp4(
                     )
                     if comp_proc.returncode == 0 and comp_3d.is_file():
                         full_video = comp_3d
+            elif _can_use_rig2d():
+                # Blender failed: downgrading to the real2D rig engine is
+                # allowed (rig -> rig), but never to keyframes zoom-pan.
+                active_engine = "rig2d"
             else:
-                active_engine = "rig2d" if _can_use_rig2d() else "keyframes"
+                return {
+                    "schema": "CH2_VIDEO_RENDER_RESULT_V3",
+                    "ok": False,
+                    "reason": "blender_render_failed_and_rig2d_unavailable; render stopped (owner rule 2026-12-16)",
+                    "animation_engine": active_engine,
+                    "plan": plan,
+                    "honesty_boundaries": {
+                        "claims_rendered_mp4": False,
+                        "authorizes_publish": False,
+                    },
+                }
 
         if not rendered_full_3d:
             for idx, (unit, aud_wav, mouth_cues, sub_png) in enumerate(prepared_units):
@@ -1363,6 +1364,19 @@ def render_mp4(
                         engines_used.append("rig2d")
                         video_segments.append(seg_vid)
                         continue
+                    # Owner rule 2026-12-16: rig/animation failure must stop
+                    # the render — never fall through to zoom-pan/slideshow.
+                    return {
+                        "schema": "CH2_VIDEO_RENDER_RESULT_V3",
+                        "ok": False,
+                        "reason": f"rig2d_segment_failed:{err_rig or 'unknown'}; render stopped (owner rule 2026-12-16)",
+                        "animation_engine": active_engine,
+                        "plan": plan,
+                        "honesty_boundaries": {
+                            "claims_rendered_mp4": False,
+                            "authorizes_publish": False,
+                        },
+                    }
 
                 src_img = ROOT / unit["image"]
                 if not src_img.is_file():
@@ -1386,21 +1400,33 @@ def render_mp4(
                         vf_parts.append(f"fade=t=out:st={max(0.0, dur - 0.30):.2f}:d=0.30")
                     vf_parts.append("format=yuv420p")
                     vf_bg = ",".join(vf_parts)
-                else:
-                    engines_used.append("keyframes")
+                elif str(unit.get("shot_id") or "") == "TITLE-CARD":
+                    # Title card = static typography hold: NO camera motion at
+                    # all (owner ban on zoom-pan,2026-12-16). Not presented
+                    # as animation; scenes around it are fully animated.
+                    engines_used.append("title_card_static")
                     vid_in_flags = ["-loop", "1", "-i", str(src_img)]
-                    vf_bg = _ken_burns_filter(
-                        unit["motion_effect"],
-                        frames,
-                        width,
-                        height,
-                        fps,
-                        dur,
-                        is_first=is_first,
-                        is_last=is_last,
-                        lightning_flash=is_lightning,
-                    )
-
+                    vf_parts = []
+                    if is_first:
+                        vf_parts.append("fade=t=in:st=0:d=0.25")
+                    if is_last:
+                        vf_parts.append(f"fade=t=out:st={max(0.0, dur - 0.30):.2f}:d=0.30")
+                    vf_parts.append("format=yuv420p")
+                    vf_bg = ",".join(vf_parts)
+                else:
+                    # Defensive: no real animation path handled this shot.
+                    # Owner rule2026-12-16 forbids zoom-pan/slideshow here.
+                    return {
+                        "schema": "CH2_VIDEO_RENDER_RESULT_V3",
+                        "ok": False,
+                        "reason": f"no_animation_path_for_shot:{unit.get('shot_id')}; render stopped (owner rule2026-12-16)",
+                        "animation_engine": active_engine,
+                        "plan": plan,
+                        "honesty_boundaries": {
+                            "claims_rendered_mp4": False,
+                            "authorizes_publish": False,
+                        },
+                    }
                 atmo_tile = rain_tile if is_rain else motes_tile
                 inputs = [*vid_in_flags]
                 filter_chains = [f"[0:v]{vf_bg}[bg0]"]
