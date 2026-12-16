@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "29f44da60197",
-  "edition_index": 45,
-  "title": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt #Shorts",
+  "topic_id": "fb8c0888c007",
+  "edition_index": 46,
+  "title": "EIC: BioSCape – Tracking Biodiversity Using NASA Satellites #Shorts",
   "source_domain": "SCIENCE.NASA.GOV",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-16T17:35:17+00:00",
+  "generated_at": "2026-12-16T20:32:52+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What would you verify first in Distant View of Earth’s Shining Oceans Aids NASA?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What would you verify first in Distant View of Earth’s Shining Oceans Aids NASA?\n\nScientists looking for signs of habitability on distant planets may be able to find extraterrestrial oceans by spotting light reflected off their liquid surfaces. Researchers tested the technique by turning the robotic gaze of NASA’s asteroid-bound OSIRIS-APEX (Origins, Spectral Interpretation, Resource Identification and Security – Apoph\n\nSource: https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What can you infer from NASA Breaking's report on EIC: BioSCape – Tracking Biodiversity Using NASA?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: EIC: BioSCape – Tracking Biodiversity Using NASA Satellites. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What can you infer from NASA Breaking's report on EIC: BioSCape – Tracking Biodiversity Using NASA?\n\nAdapted from Fishwater Films’ The Spectrum of Life for NASA’s Earth Information Center, this short documentary features NASA’s BioSCape campaign. BioSCape is NASA’s first biodiversity airborne campaign in South Africa focused on local biodiversity, how NASA plays a role in conservation, and the potential of using remote sensing to measure\n\nSource: https://science.nasa.gov/svs/eic-bioscape-tracking-biodiversity-using-nasa-satellites/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt #Shorts",
-    "hook": "What would you verify first in Distant View of Earth’s Shining Oceans Aids NASA?",
-    "caption": "What would you verify first in Distant View of Earth’s Shining Oceans Aids NASA?\n\nScientists looking for signs of habitability on distant planets may be able to find extraterrestrial oceans by spotting light reflected off their liquid surfaces. Researchers tested the technique by turning the robotic gaze of NASA’s asteroid-bound OSIRIS-APEX (Origins, Spectral Interpretation, Resource Identification and Security – Apoph\n\nSource: https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "Distant",
+    "seo_title": "EIC: BioSCape – Tracking Biodiversity Using NASA Satellites #Shorts",
+    "hook": "What can you infer from NASA Breaking's report on EIC: BioSCape – Tracking Biodiversity Using NASA?",
+    "caption": "What can you infer from NASA Breaking's report on EIC: BioSCape – Tracking Biodiversity Using NASA?\n\nAdapted from Fishwater Films’ The Spectrum of Life for NASA’s Earth Information Center, this short documentary features NASA’s BioSCape campaign. BioSCape is NASA’s first biodiversity airborne campaign in South Africa focused on local biodiversity, how NASA plays a role in conservation, and the potential of using remote sensing to measure\n\nSource: https://science.nasa.gov/svs/eic-bioscape-tracking-biodiversity-using-nasa-satellites/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "NASA",
     "search_terms": [
-      "Distant",
-      "Oceans",
       "NASA",
-      "View",
-      "Earth’s",
-      "Shining",
-      "Aids",
-      "OSIRIS-APEX",
-      "verify",
-      "first",
-      "Scientists",
-      "looking"
+      "BioSCape",
+      "Biodiversity",
+      "NASA’s",
+      "campaign",
+      "EIC",
+      "Tracking",
+      "infer",
+      "Breaking's",
+      "report",
+      "Adapted",
+      "Fishwater"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "28e0b8e7b35446ac58f8b48578fe4314e9471b7f4460f63fd9707c80f46f1dde",
+    "source_sha256": "054deb70471a2e251aff78205543d6c2b3ba51e548b2629203e86762c10721f0",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,38 +65,38 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "DISTANT VIEW OF EARTH’S SHINING OCEANS AIDS NASA",
-      "caption": "What would you verify first in Distant View of Earth’s Shining Oceans Aids NASA?",
-      "narration": "What would you verify first in Distant View of Earth’s Shining Oceans Aids NASA?",
-      "image_prompt": "Dramatic documentary opening shot visualizing Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt"
+      "on_screen": "EIC: BIOSCAPE – TRACKING BIODIVERSITY USING NASA",
+      "caption": "What can you infer from NASA Breaking's report on EIC: BioSCape – Tracking Biodiversity Using NASA?",
+      "narration": "What can you infer from NASA Breaking's report on EIC: BioSCape – Tracking Biodiversity Using NASA?",
+      "image_prompt": "Dramatic documentary opening shot visualizing EIC: BioSCape – Tracking Biodiversity Using NASA Satellites, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "EIC: BioSCape – Tracking Biodiversity Using NASA Satellites"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "SCIENTISTS LOOKING FOR SIGNS",
-      "caption": "Scientists looking for signs of habitability on distant planets may be able to find extraterrestrial oceans by spotting light reflected off",
-      "narration": "Scientists looking for signs of habitability on distant planets may be able to find extraterrestrial oceans by spotting light reflected off",
-      "image_prompt": "Close-up visual scene depicting Scientists looking for signs of habitability on distant planets may be able to find extraterrestrial oceans by spotting light reflected off, crisp modern science and technology documentary photography",
-      "editorial_query": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt Scientists looking for signs of habitability on distant planets may be able to find extraterrestrial oceans by spotting light reflected off"
+      "on_screen": "ADAPTED FROM FISHWATER FILMS’",
+      "caption": "Adapted from Fishwater Films’ The Spectrum of Life for NASA’s Earth Information Center, this short documentary features NASA’s BioSCape",
+      "narration": "Adapted from Fishwater Films’ The Spectrum of Life for NASA’s Earth Information Center, this short documentary features NASA’s BioSCape",
+      "image_prompt": "Close-up visual scene depicting Adapted from Fishwater Films’ The Spectrum of Life for NASA’s Earth Information Center, this short documentary features NASA’s BioSCape, crisp modern science and technology documentary photography",
+      "editorial_query": "EIC: BioSCape – Tracking Biodiversity Using NASA Satellites Adapted from Fishwater Films’ The Spectrum of Life for NASA’s Earth Information Center, this short documentary features NASA’s BioSCape"
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "RESEARCHERS TESTED THE TECHNIQUE",
-      "caption": "Researchers tested the technique by turning the robotic gaze of NASA’s asteroid-bound OSIRIS-APEX (Origins, Spectral Interpretation",
-      "narration": "Researchers tested the technique by turning the robotic gaze of NASA’s asteroid-bound OSIRIS-APEX (Origins, Spectral Interpretation",
-      "image_prompt": "Wide atmospheric documentary frame showing Researchers tested the technique by turning the robotic gaze of NASA’s asteroid-bound OSIRIS-APEX (Origins, Spectral Interpretation, high contrast natural lighting, 8k",
-      "editorial_query": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt Researchers tested the technique by turning the robotic gaze of NASA’s asteroid-bound OSIRIS-APEX (Origins, Spectral Interpretation"
+      "on_screen": "BIOSCAPE IS NASA’S FIRST",
+      "caption": "BioSCape is NASA’s first biodiversity airborne campaign in South Africa focused on local biodiversity, how NASA plays a role in",
+      "narration": "BioSCape is NASA’s first biodiversity airborne campaign in South Africa focused on local biodiversity, how NASA plays a role in",
+      "image_prompt": "Wide atmospheric documentary frame showing BioSCape is NASA’s first biodiversity airborne campaign in South Africa focused on local biodiversity, how NASA plays a role in, high contrast natural lighting, 8k",
+      "editorial_query": "EIC: BioSCape – Tracking Biodiversity Using NASA Satellites BioSCape is NASA’s first biodiversity airborne campaign in South Africa focused on local biodiversity, how NASA plays a role in"
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at distant view of earth’s shining oceans aids nasa habitable world hunt.",
-      "narration": "That discovery shifts how experts look at distant view of earth’s shining oceans aids nasa habitable world hunt.",
-      "image_prompt": "Futuristic cinematic perspective on Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt That discovery shifts how experts look at distant view of earth’s shining oceans aids nasa habitable world hunt."
+      "caption": "That discovery shifts how experts look at eic: bioscape – tracking biodiversity using nasa satellites.",
+      "narration": "That discovery shifts how experts look at eic: bioscape – tracking biodiversity using nasa satellites.",
+      "image_prompt": "Futuristic cinematic perspective on EIC: BioSCape – Tracking Biodiversity Using NASA Satellites, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "EIC: BioSCape – Tracking Biodiversity Using NASA Satellites That discovery shifts how experts look at eic: bioscape – tracking biodiversity using nasa satellites."
     },
     {
       "shot_id": 5,
@@ -104,8 +104,8 @@
       "on_screen": "WATCH HOW NASA BREAKING",
       "caption": "Watch how NASA Breaking connects the key evidence behind this.",
       "narration": "Watch how NASA Breaking connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt Watch how NASA Breaking connects the key evidence behind this."
+      "image_prompt": "Detailed macro analytical lens on EIC: BioSCape – Tracking Biodiversity Using NASA Satellites, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "EIC: BioSCape – Tracking Biodiversity Using NASA Satellites Watch how NASA Breaking connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt, cinematic 9:16",
-      "editorial_query": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt What would you verify first in Distant View of Earth’s Shining Oceans Aids NASA?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing EIC: BioSCape – Tracking Biodiversity Using NASA Satellites, cinematic 9:16",
+      "editorial_query": "EIC: BioSCape – Tracking Biodiversity Using NASA Satellites What can you infer from NASA Breaking's report on EIC: BioSCape – Tracking Biodiversity Using NASA?"
     }
   ],
   "voice_roles": [
@@ -127,22 +127,22 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt",
-        "url": "https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/",
-        "captured_at_utc": "2026-12-16T17:35:17+00:00",
-        "snapshot_text": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt — Scientists looking for signs of habitability on distant planets may be able to find extraterrestrial oceans by spotting light reflected off their liquid surfaces. Researchers tested the technique by turning the robotic gaze of NASA’s asteroid-bound OSIRIS-APEX (Origins, Spectral Interpretation, Resource Identification and Security – Apoph (Reported via NASA Breaking: https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/)",
-        "content_sha256": "29f44da6019726d8c45b68f834d1ece2a27e4d7a43fe030bd1b9bf89e5d2ecc1"
+        "title": "EIC: BioSCape – Tracking Biodiversity Using NASA Satellites",
+        "url": "https://science.nasa.gov/svs/eic-bioscape-tracking-biodiversity-using-nasa-satellites/",
+        "captured_at_utc": "2026-12-16T20:32:52+00:00",
+        "snapshot_text": "EIC: BioSCape – Tracking Biodiversity Using NASA Satellites — Adapted from Fishwater Films’ The Spectrum of Life for NASA’s Earth Information Center, this short documentary features NASA’s BioSCape campaign. BioSCape is NASA’s first biodiversity airborne campaign in South Africa focused on local biodiversity, how NASA plays a role in conservation, and the potential of using remote sensing to measure (Reported via NASA Breaking: https://science.nasa.gov/svs/eic-bioscape-tracking-biodiversity-using-nasa-satellites/)",
+        "content_sha256": "fb8c0888c007405682d810f98c4f5385cb469967c62ae0872aafc90723d6611e"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "Scientists looking for signs of habitability on distant planets may be able to find extraterrestrial oceans by spotting light reflected off their liquid surfaces. Researchers tested the technique by turning the robotic gaze of NASA’s asteroid-bound OSIRIS-APEX (Origins, Spectral Interpretation, Resource Identification and Security – Apoph",
+        "text": "Adapted from Fishwater Films’ The Spectrum of Life for NASA’s Earth Information Center, this short documentary features NASA’s BioSCape campaign. BioSCape is NASA’s first biodiversity airborne campaign in South Africa focused on local biodiversity, how NASA plays a role in conservation, and the potential of using remote sensing to measure",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
   },
-  "lead_image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/planetary-science-division/2025/StowCam_EarthMoon_DoubleExposure_2.png?w=1024&h=768&fit=clip"
+  "lead_image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/eic/eic-videos/bioscapes/BIOSCAPE_STILLImage.png?w=1024&h=288&fit=clip"
 }
