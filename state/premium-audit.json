@@ -6,22 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-11T09:06:53.452400+00:00",
-   "subject": "cognitive-load-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/cognitive-load-long-0.mp4",
-    "shots": 7,
-    "distinct_source_images": 7,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-11T09:07:54.298769+00:00",
    "subject": "cognitive-load-short-1",
    "failed_criteria": [],
@@ -2686,7 +2670,16 @@
     "images_per_shot": 1.0,
     "reuse_suspected": false
    }
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-16T04:32:39.249100+00:00",
+   "subject": "draft",
+   "failed_criteria": []
   }
  ],
- "updated_at_utc": "2026-12-16T04:19:57.093596+00:00"
+ "updated_at_utc": "2026-12-16T04:32:39.249396+00:00"
 }

@@ -1,7 +1,7 @@
 {
   "schema": "CH3_TOPIC_ROTATION_V1",
-  "edition_index": 40,
-  "last_url": "https://science.nasa.gov/image-article/apod-2026-december-15-filaments-on-the-rotating-sun/",
+  "edition_index": 41,
+  "last_url": "https://www.nasa.gov/centers-and-facilities/johnson/making-an-impact-johnson-recognizes-fall-2026-interns-and-mentors/",
   "used_urls": [
     "https://science.nasa.gov/image-article/apod-2011-october-8-messengers-first-day-2/",
     "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o?at_medium=RSS&at_campaign=rss",
@@ -42,8 +42,9 @@
     "https://www.animenewsnetwork.com/news/2026-12-14/walking-home-with-you-anime-reveals-teaser-trailer-main-cast-staff/.244778",
     "https://www.nasa.gov/news-release/nasa-invites-media-to-boeings-starliner-launch/",
     "https://www.animenewsnetwork.com/news/2026-12-14/uru-okabe-teases-yajin-game-based-on-manga/.244748",
-    "https://science.nasa.gov/image-article/apod-2026-december-15-filaments-on-the-rotating-sun/"
+    "https://science.nasa.gov/image-article/apod-2026-december-15-filaments-on-the-rotating-sun/",
+    "https://www.nasa.gov/centers-and-facilities/johnson/making-an-impact-johnson-recognizes-fall-2026-interns-and-mentors/"
   ],
-  "updated_at": "2026-12-15T12:04:39+00:00",
+  "updated_at": "2026-12-16T04:32:39+00:00",
   "last_theme": "space"
 }
