@@ -15,6 +15,23 @@ on:
         required: false
         type: boolean
         default: true
+  # Cron-independent wakeup (2026-12-16): GitHub silently drops this lane's
+  # `*/15` schedule events at a extreme rate — observed only2 schedule runs
+  # landed on 2026-12-16 against ~96 expected, leaving a4h+ heartbeat gap
+  # (last run15:54 while every other lane kept firing). Producers and the
+  # auto-update lane DO land, so each completion now wakes this watchdog
+  # directly. HUD stays dispatch-only (job guards event_name ==
+  # workflow_dispatch), so these wakes are silent probes like schedule runs.
+  workflow_run:
+    workflows:
+      - "CH1 daily content producer (autonomous)"
+      - "CH2 Toonbaazi D14 full-auto render (publishing disabled)"
+      - "CH3 Shorts daily autopilot (fail-closed)"
+      - "Instagram Reels daily autopilot (fail-closed)"
+      - "Facebook Native daily autopilot (fail-closed)"
+      - "Khattri Empire 24x7 Auto-Update & Self-Sync"
+    types:
+      - completed
 
 permissions:
   contents: write
