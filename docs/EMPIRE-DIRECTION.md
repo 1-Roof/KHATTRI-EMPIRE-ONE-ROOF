@@ -28,6 +28,19 @@ When the Owner types `/empire`:
 
 ---
 
+## Connected homes (surveyed 2026-12-16 — reuse, don't duplicate)
+
+- **GitHub repo** = code/source-of-truth; this file = shared direction.
+- **Dropbox** `/TRILL-IMMORTAL-ECOSYSTEM-BRAIN/` = cloud records home; start at
+  its `00-READ-ME-FIRST-AUTHORITATIVE-HOME-INDEX.md`. Rules from it still bind:
+  `00-token-security-vault/` never read/copy/echo; receipts/firewalls/quarantine
+  folders preserved; account = 2 GiB (not a 1TB backup). `/CH3-DeepTrace/` =
+  CH3 brand assets (DP + banner). `/KHATTRI-EMPIRE-ONE-ROOF/` = EP01 preview.
+- **Google Drive** = CH2 EP01 voice takes (S01–S14 WAVs), EP01 preview mp4,
+  `neural-animation-plan.json`, `KHATTRI-EMPIRE-ONE-ROOF/` folder. Never touch
+  `credentials/` or `meta-token-backup.json`.
+- **Session working memory** = `/home/user/.arena/hindsight/memory/`.
+
 ## FULL OWNER DIRECTION (2026-12-16, verbatim)
 
 ### 1. `/empire` — ek jagah se complete direction
