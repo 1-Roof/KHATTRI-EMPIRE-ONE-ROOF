@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-16T08:39:35+00:00",
+  "updated_at_utc": "2026-12-16T11:57:25+00:00",
   "ok": true,
   "repository_ok": true,
   "cloud_host": {
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-16T08:39:32.749074+00:00",
+    "generated_at_utc": "2026-12-16T11:57:07.234314+00:00",
     "ok": true,
     "gates_checked": 6,
     "locked_lanes": [
@@ -80,7 +80,7 @@
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
     "tracked_videos": 51,
-    "total_video_views": 4482
+    "total_video_views": 4485
   },
   "live_signal_count": 7,
   "top_live_signals": [
@@ -90,7 +90,7 @@
     },
     {
       "source": "Space.com",
-      "title": "A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life"
+      "title": "NASA's Roman Space Telescope could solve a mystery that the JWST couldn't: the universe's mysterious Little Re"
     },
     {
       "source": "BBC Technology",
@@ -98,7 +98,7 @@
     },
     {
       "source": "Hacker News",
-      "title": "I don't want to brag but I solved cell phones in the classroom"
+      "title": "I figured out how to handle cell phones in my classroom"
     },
     {
       "source": "Ars Technica",
@@ -110,7 +110,7 @@
     },
     {
       "source": "Space.com",
-      "title": "'Fallout' season 3 teaser trailer shows off the series' iconic giant robot, Liberty Prime (video)"
+      "title": "A dead NASA Mars orbiter could help find a 'holy grail' in the search for Red Planet life"
     }
   ],
   "honesty_boundaries": {
