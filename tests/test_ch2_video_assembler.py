@@ -120,6 +120,35 @@ class Ch2VideoAssemblerTests(unittest.TestCase):
         self.assertEqual(res["reason"], "ffmpeg_binary_not_installed_in_environment")
         self.assertIs(res["honesty_boundaries"]["authorizes_publish"], False)
 
+    def test_banned_keyframes_engine_fails_render_closed(self) -> None:
+        """Owner rule (2026-12-16): requesting the still-zoom keyframes engine
+        must stop the render with an honest failure, never fall back to it."""
+        res = assembler.render_mp4(
+            EP01_DIR, Path("/tmp/unused-keyframes-banned.mp4"),
+            sample_clip=True, engine="keyframes",
+        )
+        self.assertFalse(res["ok"])
+        self.assertIn("animation_engine_unavailable", res["reason"])
+        self.assertIn("keyframes engine banned", res["reason"])
+        self.assertIs(res["honesty_boundaries"]["authorizes_publish"], False)
+
+    def test_rig2d_segment_failure_stops_render_instead_of_zoom_pan(self) -> None:
+        """A per-segment rig failure must abort (owner rule 2026-12-16):
+        zoom-pan/slideshow may never substitute for failed animation."""
+        with mock.patch.object(
+            assembler.rig2d_engine, "render_rigged_segment",
+            return_value=(False, "unit-test forced rig failure"),
+        ):
+            res = assembler.render_mp4(
+                EP01_DIR, Path("/tmp/unused-rigfail-stops.mp4"),
+                sample_clip=True,
+            )
+        self.assertFalse(res["ok"])
+        self.assertIn("rig2d_segment_failed", res["reason"])
+        self.assertIn("unit-test forced rig failure", res["reason"])
+        self.assertIn("owner rule", res["reason"])
+        self.assertIs(res["honesty_boundaries"]["authorizes_publish"], False)
+
     def test_free_animation_stack_v3_and_colab_gpu_notebook_exist(self) -> None:
         stack = json.loads(STACK_PATH.read_text(encoding="utf-8"))
         self.assertEqual(stack["version"], 3)
@@ -187,13 +216,10 @@ class Ch2VideoAssemblerTests(unittest.TestCase):
             self.assertEqual(row["source_sha256"], hashlib.sha256(original).hexdigest())
             self.assertEqual(source.read_bytes(), original)
 
-    def test_v5_cinema_filter_avoids_mid_episode_black_fades_and_keeps_consistent_hindi_voices(self) -> None:
-        mid_vf = assembler._ken_burns_filter("zoom_in_slow", 90, 1920, 1080, 30, 3.0, is_first=False, is_last=False)
-        self.assertNotIn("fade=", mid_vf)
-        self.assertIn("flags=lanczos", mid_vf)
-        first_vf = assembler._ken_burns_filter("zoom_in_slow", 90, 1920, 1080, 30, 3.0, is_first=True, is_last=False)
-        self.assertIn("fade=t=in", first_vf)
-        self.assertNotIn("fade=t=out", first_vf)
+    def test_consistent_hindi_neural_voices_per_character(self) -> None:
+        # Ken-burns camera filters were REMOVED from the render path
+        # (owner ban on zoom-pan fallback,2026-12-16) — no test may rely
+        # on them for motion anymore.
         # Distinct character profiles all use Hindi neural voice (never English robot)
         pitches = {assembler.REHEARSAL_VOICE_PROFILES[s]["pitch"] for s in ("ROCKY", "GOLU", "KHATTRI")}
         self.assertEqual(len(pitches), 3)
@@ -263,10 +289,19 @@ class Ch2VideoAssemblerTests(unittest.TestCase):
                 self.assertEqual(assembler.resolve_animation_engine("auto"), "rig2d")
                 self.assertEqual(assembler.resolve_animation_engine("blender3d"), "rig2d")
                 self.assertEqual(assembler.resolve_animation_engine("blender_rig"), "rig2d")
-                self.assertEqual(assembler.resolve_animation_engine("keyframes"), "keyframes")
+                # Owner ban (2026-12-16): keyframes zoom-pan can never resolve.
+                with self.assertRaises(assembler.AnimationEngineUnavailable):
+                    assembler.resolve_animation_engine("keyframes")
             with mock.patch.object(rig3d, "detect_blender_exe", return_value="/usr/bin/blender"):
                 self.assertEqual(assembler.resolve_animation_engine("blender3d"), "blender3d")
                 self.assertEqual(assembler.resolve_animation_engine("blender_rig"), "blender_rig")
+        # No real engine available -> hard stop, never silent keyframes.
+        with mock.patch.object(assembler, "_can_use_rig2d", return_value=False):
+            with mock.patch.object(rig3d, "detect_blender_exe", return_value=None):
+                with self.assertRaises(assembler.AnimationEngineUnavailable):
+                    assembler.resolve_animation_engine("auto")
+                with self.assertRaises(assembler.AnimationEngineUnavailable):
+                    assembler.resolve_animation_engine("rig2d")
 
         plan_rig = rig3d.build_3d_scene_plan(
             [
@@ -413,19 +448,18 @@ class Ch2VideoAssemblerTests(unittest.TestCase):
                 ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
             except Exception:
                 self.skipTest("no ffmpeg available")
-        plan = assembler.build_render_plan(EP01_DIR)
-        shot = next(e for e in plan["shots"] if e["shot_id"] not in ("TITLE-CARD",))
-        image = ROOT / shot["image"]
-        self.assertTrue(image.is_file(), image)
-        duration = min(float(shot["duration_seconds"]), 3.0)
-        filt = assembler._ken_burns_filter("zoom_in_slow", max(2, int(duration * 30)),
-                                           1920, 1080, 30, duration)
+        duration = 3.0
+        # Synthetic moving source (test pattern with inherent per-frame
+        # change) — the QC evaluator needs real frame-to-frame motion, and
+        # the banned ken-burns still-zoom filter may not be reintroduced
+        # even in tests (owner rule2026-12-16).
         with tempfile.TemporaryDirectory() as td:
             out = Path(td) / "cut.mp4"
             done = subprocess.run([
-                ffmpeg, "-y", "-loop", "1", "-i", str(image),
+                ffmpeg, "-y",
+                "-f", "lavfi", "-i", "testsrc2=size=1920x1080:rate=30",
                 "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
-                "-vf", filt, "-t", str(duration), "-c:v", "libx264", "-preset", "veryfast",
+                "-t", str(duration), "-c:v", "libx264", "-preset", "veryfast",
                 "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(out),
             ], capture_output=True, text=True)
             self.assertEqual(done.returncode, 0, done.stderr[-400:])
@@ -869,7 +903,9 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
         """
         seen_seeds = []
 
-        def _pollinations(prompt, width, height, seed, timeout=24.0):
+        def _pollinations(prompt, width, height, seed, timeout=45.0, *, visual_style="photoreal"):
+            # Mirrors scripts/empire_studio_assets._fetch_pollinations_image,
+            # which gained the keyword-only visual_style argument.
             seen_seeds.append(seed)
             return None if len(seen_seeds) == 1 else b"x" * 20_000
 
