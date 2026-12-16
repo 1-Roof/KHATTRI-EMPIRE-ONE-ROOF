@@ -221,6 +221,67 @@ class InstagramCinemaAndResumableTests(unittest.TestCase):
         self.assertTrue(all(call["text_card_style"]["safe_zone_percent"] == {"horizontal_margin": 7.0, "top": 16.0, "bottom": 46.0} for call in frame_calls))
         self.assertFalse(rendered["authorizes_publish"])
 
+    def test_studio_unavailable_stops_render_instead_of_zoom_pan_fallback(self) -> None:
+        """Owner rule (2026-12-16): IG reels must never fall back to zoom-pan
+        or stills slideshow — missing animation capability stops the render."""
+        from scripts import instagram_asset_render_engine
+
+        if instagram_asset_render_engine._ffmpeg_exe() is None:
+            self.skipTest("ffmpeg is unavailable")
+        result = instagram_content_pipeline.build_daily_production_draft(
+            topic_id="ig-ban-fallback-01",
+            advance_rotation=False,
+        )
+        self.assertIsNotNone(result)
+        asset = result["asset"]
+        windows = [(i * 5.2, (i + 1) * 5.2) for i in range(len(asset["shots"]))]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "config").mkdir()
+            (root / "config" / "ig-reel-playbook.json").write_text(
+                (ROOT / "config" / "ig-reel-playbook.json").read_text(encoding="utf-8"),
+                encoding="utf-8",
+            )
+            with (
+                patch.object(instagram_asset_render_engine, "_synthesize_reel_audio", return_value=(None, windows, False, "none")),
+                patch.object(instagram_asset_render_engine, "_ig_studio_mod", return_value=None),
+            ):
+                rendered = instagram_asset_render_engine.render_cinema_reel(
+                    asset,
+                    root / "stopped.mp4",
+                    root=root,
+                    width=160,
+                    height=284,
+                    fps=2,
+                )
+        self.assertFalse(rendered["ok"])
+        self.assertIn("zoom-pan fallback banned", rendered["reason"])
+        self.assertIs(rendered["authorizes_publish"], False)
+
+    def test_keyframe_frame_without_studio_raises_instead_of_zoom_pan(self) -> None:
+        """The per-frame keyframe path may never silently zoom-pan a still."""
+        from PIL import Image
+
+        from scripts import instagram_asset_render_engine
+
+        with patch.object(instagram_asset_render_engine, "_ig_studio_mod", return_value=None):
+            with self.assertRaises(RuntimeError) as ctx:
+                instagram_asset_render_engine._render_cinema_frame(
+                    width=64,
+                    height=64,
+                    theme_name="cyber_gold",
+                    shot_index=1,
+                    shot_total=1,
+                    shot_progress=0.5,
+                    global_progress=0.5,
+                    on_screen="",
+                    caption="",
+                    beat_label="",
+                    energy=0.5,
+                    keyframe_img=Image.new("RGB", (128, 128), (10, 10, 10)),
+                )
+        self.assertIn("zoom-pan keyframe fallback banned", str(ctx.exception))
+
     def test_daily_production_draft_rotates_and_wraps_cleanly(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

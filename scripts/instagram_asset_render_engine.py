@@ -609,21 +609,13 @@ def _render_cinema_frame(
         img = base_rgba
         draw = ImageDraw.Draw(img, "RGBA")
     elif keyframe_img is not None:
-        zoom_amount = 0.035 if slow_dreamy else 0.09
-        zoom = 1.0 + zoom_amount * max(0.0, min(1.0, shot_progress))
-        kw, kh = keyframe_img.size
-        crop_w = int(kw / zoom)
-        crop_h = int(kh / zoom)
-        pan_rate = 0.55 if slow_dreamy else 2.0
-        pan_x = int(((kw - crop_w) * 0.5) * (0.6 + 0.4 * math.sin(shot_index + shot_progress * pan_rate)))
-        pan_y = max(0, (kh - crop_h) // 2)
-        cropped = keyframe_img.crop((pan_x, pan_y, pan_x + crop_w, pan_y + crop_h))
-        img = cropped.resize((width, height), Image.Resampling.LANCZOS).convert("RGBA")
-        draw = ImageDraw.Draw(img, "RGBA")
-        top_alpha = 70 if is_nostalgia else 165
-        bottom_alpha = 105 if is_nostalgia else 215
-        draw.rectangle((0, 0, width, int(height * 0.25)), fill=(bg_top[0], bg_top[1], bg_top[2], top_alpha))
-        draw.rectangle((0, int(height * 0.48), width, height), fill=(bg_top[0], bg_top[1], bg_top[2], bottom_alpha))
+        # Owner rule (2026-12-16): raw zoom-pan over a still keyframe is a
+        # banned fallback. The studio camera path above is the only keyframe
+        # treatment allowed; without the studio module the render must stop.
+        raise RuntimeError(
+            "zoom-pan keyframe fallback banned (owner rule 2026-12-16): "
+            "studio module unavailable for keyframe render"
+        )
     else:
         img = Image.new("RGBA", (width, height), (*bg_top, 255))
         draw = ImageDraw.Draw(img, "RGBA")
@@ -915,6 +907,18 @@ def render_cinema_reel(
     primary_layout = "keynote_spotlight" if render_pacing == "slow_dreamy" else IG_DIRECTOR_MODES[(edition_index - 1) % len(IG_DIRECTOR_MODES)]
     voice = _resolve_tts_voice(root)
     studio = _ig_studio_mod()
+    if studio is None:
+        # Owner rule (2026-12-16): IG/FB videos may never use zoom-pan or
+        # image-slideshow fallback — if animation capability is unavailable,
+        # stop the affected render and fix/recheck instead of degrading.
+        return {
+            "ok": False,
+            "reason": (
+                "studio_module_unavailable:empire_studio_assets import failed; "
+                "render stopped (zoom-pan fallback banned, owner rule 2026-12-16)"
+            ),
+            "authorizes_publish": False,
+        }
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -1041,32 +1045,50 @@ def render_cinema_reel(
                     )
                     if not title_card_only and beat in (text_card_style.get("beat_labels") or {}) and not card_active:
                         visible_on_screen = ""
-                    frame = _render_cinema_frame(
-                        width=width,
-                        height=height,
-                        theme_name=theme_name,
-                        shot_index=s_idx,
-                        shot_total=len(shots),
-                        shot_progress=s_prog,
-                        global_progress=g_prog,
-                        on_screen=visible_on_screen,
-                        caption=str(shot.get("caption") or ""),
-                        beat_label=str(shot.get("beat") or "beat"),
-                        energy=energies[i] if i < len(energies) else 0.3,
-                        keyframe_img=keyframes[s_idx] if s_idx < len(keyframes) else None,
-                        prev_keyframe_img=keyframes[s_idx - 1] if s_idx > 0 else None,
-                        blend_alpha=blend_alpha,
-                        caption_cues=shot_cues[s_idx] if s_idx < len(shot_cues) else None,
-                        current_time_s=t,
-                        edition_index=edition_index,
-                        layout_mode=primary_layout if render_pacing == "slow_dreamy" else None,
-                        fonts=fonts,
-                        one_line_title=title_card_only and s_idx == 0,
-                        show_captions=show_captions,
-                        motion_style=render_pacing,
-                        card_label=card_label if card_active and not title_card_only else "",
-                        text_card_style=text_card_style,
-                    )
+                    try:
+                        frame = _render_cinema_frame(
+                            width=width,
+                            height=height,
+                            theme_name=theme_name,
+                            shot_index=s_idx,
+                            shot_total=len(shots),
+                            shot_progress=s_prog,
+                            global_progress=g_prog,
+                            on_screen=visible_on_screen,
+                            caption=str(shot.get("caption") or ""),
+                            beat_label=str(shot.get("beat") or "beat"),
+                            energy=energies[i] if i < len(energies) else 0.3,
+                            keyframe_img=keyframes[s_idx] if s_idx < len(keyframes) else None,
+                            prev_keyframe_img=keyframes[s_idx - 1] if s_idx > 0 else None,
+                            blend_alpha=blend_alpha,
+                            caption_cues=shot_cues[s_idx] if s_idx < len(shot_cues) else None,
+                            current_time_s=t,
+                            edition_index=edition_index,
+                            layout_mode=primary_layout if render_pacing == "slow_dreamy" else None,
+                            fonts=fonts,
+                            one_line_title=title_card_only and s_idx == 0,
+                            show_captions=show_captions,
+                            motion_style=render_pacing,
+                            card_label=card_label if card_active and not title_card_only else "",
+                            text_card_style=text_card_style,
+                        )
+                    except Exception as exc:
+                        # Owner rule (2026-12-16): animation failure stops the
+                        # affected render with an honest result — never a
+                        # zoom-pan/slideshow fallback, never a silent partial.
+                        try:
+                            proc.stdin.close()
+                        except Exception:
+                            pass
+                        try:
+                            proc.terminate()
+                        except Exception:
+                            pass
+                        return {
+                            "ok": False,
+                            "reason": f"render_frame_failed:{type(exc).__name__}:{exc}",
+                            "authorizes_publish": False,
+                        }
                     try:
                         proc.stdin.write(frame)
                     except BrokenPipeError:
