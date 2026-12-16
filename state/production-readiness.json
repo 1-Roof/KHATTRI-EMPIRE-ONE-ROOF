@@ -6,7 +6,10 @@
     "real owner-data restore proof is unavailable",
     "unsafe Drive bridge was recoverably trashed; whether any bundled credential was ever activated remains unverified"
   ],
-  "build_failed_checks": [],
+  "build_failed_checks": [
+    "safe_mutation_boundaries",
+    "six_hour_backend_audit"
+  ],
   "ch2_media": {
     "master_count": 2,
     "master_files": [
@@ -36,12 +39,12 @@
     "contracts_valid": true,
     "endpoint": "https://youtube-uploader-qbs4.onrender.com/one-roof",
     "missing_checkpoints": [],
-    "observed_at_utc": "2026-12-15T15:08:59.163570Z",
+    "observed_at_utc": "2026-12-16T06:39:35.769109Z",
     "passed": 10,
     "state": "ONE_ROOF_CONTRACTS_VALID_NOT_LIVE",
     "total": 10
   },
-  "generated_at_utc": "2026-12-15T15:09:00+00:00",
+  "generated_at_utc": "2026-12-16T06:39:37+00:00",
   "lane_states": {
     "ch1": "OWNER_PROTECTED_STATUS_ONLY",
     "ch2": "BLOCKED_PRODUCTION_NOT_READY",
@@ -53,7 +56,7 @@
   "lanes": [
     {
       "blocker": "publish receipts (owner run) not recorded",
-      "evidence": "approved=152 pending=0 rejected=0",
+      "evidence": "approved=167 pending=0 rejected=0",
       "label": "YouTube \u2014 unfortunately human",
       "lane": "CH1",
       "live_state": "OWNER_PROTECTED_STATUS_ONLY",
@@ -108,7 +111,7 @@
     },
     {
       "blocker": "bot token alive, approval gate waiting on the owner",
-      "evidence": "token=BOT_ALIVE at 2026-12-15T10:17:02+00:00",
+      "evidence": "token=BOT_ALIVE at 2026-12-16T06:05:11+00:00",
       "label": "Telegram approval gate",
       "lane": "TELEGRAM",
       "live_state": "GATE_TOKEN_ALIVE",
@@ -129,7 +132,7 @@
   },
   "mission_breakdown": {
     "backend": {
-      "earned": 10,
+      "earned": 0,
       "possible": 10
     },
     "ch1": {
@@ -152,9 +155,9 @@
     "why": "it is the cheapest remaining CH2 blocker"
   },
   "numbers": {
-    "build_percent": 100,
+    "build_percent": 89,
     "live_24x7_percent": 100.0,
-    "mission_percent": 48
+    "mission_percent": 38
   },
   "numbers_stale_from": {},
   "publish_authorized": false,
