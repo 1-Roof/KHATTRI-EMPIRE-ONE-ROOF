@@ -70,8 +70,14 @@ live-status.html
 live-readiness.json
 
 # Third-party agent skill packs installed locally from pinned sources
-# (e.g. instagram-agent-skill); agent-local tooling, never a pull-request change.
-.claude/skills/
+# (e.g. instagram-agent-skill) stay local/ignored. First-party Empire skills
+# (owner instruction 2026-12-16: add genuinely missing skills) are tracked
+# explicitly below so every agent and the skills counter can reuse them.
+.claude/skills/*
+!.claude/skills/scoped-pr-cycle/
+!.claude/skills/ch3-media-qc/
+!.claude/skills/empire-status-sweep/
+!.claude/skills/council-five-views/
 
 # Session-scratch and local-only material: investigation notes, the
 # owner-actions tracker, regenerable render keyframes, sample pulls and
