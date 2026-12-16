@@ -6,22 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-12T21:37:09.549836+00:00",
-   "subject": "relationship-audit-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/relationship-audit-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-12T21:38:49.254051+00:00",
    "subject": "relationship-audit-short-2",
    "failed_criteria": [],
@@ -2649,7 +2633,18 @@
    "graded_at_utc": "2026-12-16T17:35:17.348899+00:00",
    "subject": "draft",
    "failed_criteria": []
+  },
+  {
+   "channel": "Instagram",
+   "ok": false,
+   "score": 80,
+   "verdict": "NOT_PREMIUM_80",
+   "graded_at_utc": "2026-12-16T19:40:16.440376+00:00",
+   "subject": "IG-DAILY-LATEST",
+   "failed_criteria": [
+    "snappy_hook_present"
+   ]
   }
  ],
- "updated_at_utc": "2026-12-16T17:35:17.349244+00:00"
+ "updated_at_utc": "2026-12-16T19:40:16.440752+00:00"
 }
