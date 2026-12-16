@@ -1197,6 +1197,173 @@ def _ch3_anime_backdrop(width: int, height: int, shot_index: int, edition_index:
     return img
 
 
+def _ch3_cinematic_backdrop(width: int, height: int, shot_index: int, edition_index: int):
+    """Photographic-style deep-space plate: last-resort backup for a REAL-photo
+    beat whose every source missed (subject-gated openverse, NASA
+    no_candidates, pollinations down).
+
+    Owner bar 2026-12-15: backups must be quality AND topic-matching --
+    never a plain gradient and never an off-topic editorial card on a
+    space channel. This is a cinematic space scene (gradient sky, seeded
+    starfield, soft nebula blooms, a planet limb with rim light), fully
+    code-drawn: free, rights-clear, and it never renders text.
+    """
+    import math
+    import random as _random
+
+    from PIL import Image, ImageDraw
+
+    rng = _random.Random(shot_index * 7919 + edition_index * 104729 + 17)
+    img = Image.new("RGB", (width, height))
+    draw = ImageDraw.Draw(img, "RGBA")
+
+    # Sky: banded vertical gradient, cool near-black blues (photographic
+    # night, not flat black).
+    tops = [(4, 6, 16), (6, 8, 22), (8, 10, 28), (3, 7, 14),
+            (10, 8, 24), (5, 10, 20)]
+    bots = [(12, 16, 38), (16, 18, 44), (10, 14, 34), (14, 20, 46),
+            (18, 14, 42), (11, 18, 40)]
+    top = tops[(shot_index * 5 + edition_index) % len(tops)]
+    bot = bots[(shot_index * 3 + edition_index * 2) % len(bots)]
+    bands = 40 + ((shot_index + edition_index) % 4) * 4
+    for step in range(bands):
+        t = step / (bands - 1)
+        col = tuple(int(top[c] + (bot[c] - top[c]) * t) for c in range(3))
+        y0 = int(step * height / bands)
+        y1 = int((step + 1) * height / bands) + 1
+        draw.rectangle((0, y0, width, y1), fill=col + (255,))
+
+    # Nebula blooms: drawn on their own layer as few huge soft blobs, then
+    # blurred -- concentric low-alpha rings (the naive approach) banding
+    # into onion rings is exactly the "ghatiya" look this must avoid.
+    from PIL import ImageFilter
+
+    nebulas = [
+        ((56, 189, 248), (120, 90, 220)),   # teal -> violet
+        ((168, 85, 247), (236, 72, 153)),   # violet -> rose
+        ((45, 212, 191), (59, 130, 246)),   # teal -> blue
+    ]
+    neb_layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    neb_draw = ImageDraw.Draw(neb_layer)
+    for n in range(rng.choice((2, 2, 3))):
+        c0, c1 = nebulas[(shot_index + n) % len(nebulas)]
+        cx = rng.randrange(int(width * 0.1), int(width * 0.9))
+        cy = rng.randrange(int(height * 0.08), int(height * 0.6))
+        rad = rng.randrange(int(min(width, height) * 0.3), int(min(width, height) * 0.6))
+        col = tuple(int(c0[c] * 0.45 + c1[c] * 0.55) for c in range(3))
+        for _ in range(4):
+            ox = rng.randrange(-rad // 3, rad // 3 + 1)
+            oy = rng.randrange(-rad // 3, rad // 3 + 1)
+            r = rng.randrange(rad // 2, rad + 1)
+            neb_draw.ellipse((cx + ox - r, cy + oy - r, cx + ox + r, cy + oy + r),
+                             fill=col + (26,))
+    neb_layer = neb_layer.filter(ImageFilter.GaussianBlur(radius=max(12, min(width, height) // 24)))
+    img.paste(neb_layer, (0, 0), neb_layer)
+    draw = ImageDraw.Draw(img, "RGBA")
+
+    # Starfield: seeded points with photographic brightness spread; a few
+    # brighter stars get a tiny halo so the field has depth.
+    for _ in range(rng.randrange(120, 200)):
+        x = rng.randrange(width)
+        y = rng.randrange(height)
+        b = rng.randrange(70, 256)
+        if rng.random() < 0.08:
+            r = rng.choice((2, 2, 3))
+            draw.ellipse((x - r, y - r, x + r, y + r), fill=(b, b, min(255, b + 12), 70))
+        draw.point((x, y), fill=(b, b, min(255, b + 20), 255))
+
+    # Planet: one dominant body, size-class and corner seeded (like the
+    # anime plate's planets, but shaded as a photographed sphere: dark
+    # body, day-side lift, bright atmospheric rim on one edge).
+    # Radius ladder x corner ladder: for any six shots the (size, corner)
+    # pairs stay unique, which is what the 8x8 grey silhouette measures
+    # (a shared size+corner pair collapses to diff5).
+    # 7-rung ladder: six consecutive shot indices always land on six
+    # distinct rungs (a5-rung ladder forced one colliding pair per six
+    # shots -- measured min pairwise4 on edition41).
+    radius = int(min(width, height) * (0.085 + 0.04 * ((shot_index + edition_index) % 7))
+                 + rng.randrange(-5, 6))
+    # Side alternates EVERY shot (consecutive shots never share a side),
+    # vertical position cycles separately: the8x8 grey signature is
+    # dominated by WHERE the bright planet sits, so shared-side pairs
+    # (measured: shots1-2 at edition34 = diff5) are structurally broken.
+    corners = (("left", "top"), ("right", "top"), ("left", "bottom"), ("right", "bottom"))
+    side = (shot_index + edition_index) % 2
+    vert = (shot_index * 3 + edition_index) % 2
+    corner = corners[side + 2 * vert]
+    margin = int(radius * 1.15)
+    cx = margin if corner[0] == "left" else width - margin
+    cy = margin if corner[1] == "top" else height - margin
+    body = rng.choice(((26, 34, 58), (34, 30, 52), (22, 40, 54), (44, 36, 44)))
+    lift = tuple(min(255, c + 95) for c in body)
+    # Day-side shading on its OWN layer, then blurred: concentric rings
+    # drawn straight onto the canvas band into a tree-ring texture (the
+    # same defect the nebula layer had before its blur).
+    shift_x = radius // 3 if corner[0] == "left" else -radius // 3
+    shift_y = radius // 4 if corner[1] == "top" else -radius // 4
+    planet_layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    pl = ImageDraw.Draw(planet_layer)
+    for ring in range(8, 0, -1):
+        r = radius * ring // 8
+        t = 1.0 - ring / 8.0
+        col = tuple(int(lift[c] + (body[c] - lift[c]) * t) for c in range(3))
+        ox = int(shift_x * (1 - ring / 8.0))
+        oy = int(shift_y * (1 - ring / 8.0))
+        pl.ellipse((cx + ox - r, cy + oy - r, cx + ox + r, cy + oy + r), fill=col + (255,))
+    planet_layer = planet_layer.filter(ImageFilter.GaussianBlur(radius=max(4, radius // 9)))
+    # crisp circular mask keeps the silhouette sharp while the shading stays soft
+    mask = Image.new("L", (width, height), 0)
+    ImageDraw.Draw(mask).ellipse((cx - radius, cy - radius, cx + radius, cy + radius), fill=255)
+    img.paste(planet_layer, (0, 0), mask)
+    draw = ImageDraw.Draw(img, "RGBA")
+    # Atmospheric rim: bright crescent hugging the planet's OWN limb on
+    # the lit edge only, drawn post-blur as the crisp structural anchor
+    # for the 8x8 grey signature. Same center as the body -- an offset
+    # highlight ellipse reads as a detached soap bubble (v4 defect).
+    if corner[0] == "left":
+        a0, a1 = 235, 305
+    else:
+        a0, a1 = 55, 125
+    if corner[1] == "bottom":
+        a0, a1 = a0 + 60, a1 + 60
+    box = (cx - radius, cy - radius, cx + radius, cy + radius)
+    draw.arc(box, start=a0, end=a1, fill=(235, 245, 255, 255), width=max(3, radius // 7))
+    inner = max(2, radius // 12)
+    box2 = (cx - radius + inner, cy - radius + inner, cx + radius - inner, cy + radius - inner)
+    draw.arc(box2, start=a0 + 8, end=a1 - 8, fill=(150, 200, 255, 220), width=max(2, radius // 12))
+
+    # Secondary moon: a small BRIGHT body at a seeded position. This is a
+    # structural anchor for the 8x8 grey signature (the blurred nebula
+    # alone made every plate measure alike: min pairwise fell to4).
+    if True:  # every shot carries the anchor; position is per-shot seeded
+        mr = max(9, int(min(width, height) * (0.035 + 0.025 * ((shot_index * 3 + edition_index) % 4))))
+        mx = rng.randrange(mr + 4, width - mr - 4)
+        my = rng.randrange(mr + 4, int(height * 0.55))
+        mb = rng.randrange(170, 230)
+        draw.ellipse((mx - mr, my - mr, mx + mr, my + mr), fill=(mb, mb, min(255, mb + 20), 255))
+        draw.ellipse((mx - mr, my - mr, mx + mr, my + mr),
+                     outline=(255, 255, 255, 160), width=1)
+
+    # Soft limb glow: a wide, low-alpha gradient band (never a hard
+    # one-pixel line, which reads as a UI divider).
+    glow_y = int(height * rng.uniform(0.8, 0.9))
+    for off in range(28, -1, -4):
+        alpha = max(2, 26 - off)
+        draw.line((0, glow_y + off, width, glow_y + off), fill=(90, 140, 220, alpha), width=5)
+
+    # Per-shot exposure: structurally different plates can still share a
+    # mean-grey distribution (measured: shots1-2 at edition34 = diff5
+    # despite different sides/sizes). A shot-keyed brightness factor
+    # separates their overall luma, which is what the 8x8 signature
+    # averages over.
+    from PIL import ImageEnhance
+
+    expo = 0.72 + 0.52 * ((shot_index * 2 + edition_index) % 5) / 4.0
+    img = ImageEnhance.Brightness(img).enhance(expo)
+
+    return img
+
+
 def _ch3_fallback_ken_burns(img, *, width: int, height: int,
                             progress: float, shot_index: int):
     """Eased zoom + pan for when the studio module is unavailable.
@@ -1366,7 +1533,7 @@ def _ch3_cinema_frame(
     studio = _ch3_studio_mod()
     mode = layout_mode or CH3_FORENSIC_MODES[(edition_index + shot_index - 1) % len(CH3_FORENSIC_MODES)]
 
-    base_bg = bg_img if bg_img is not None else _ch3_procedural_backdrop(width, height, shot_index, edition_index)
+    base_bg = bg_img if bg_img is not None else _ch3_cinematic_backdrop(width, height, shot_index, edition_index)
     if studio is not None:
         base_rgba = studio.render_ken_burns_frame(
             base_bg,
@@ -1704,7 +1871,10 @@ def render_ch3_cinema_short(
                         width, height, idx, edition_index
                     )
                 else:
-                    shot_imgs[idx] = _ch3_procedural_backdrop(
+                    # Photo beat, every source missed: topic-matched
+                    # cinematic space plate (owner bar: backups must be
+                    # quality AND topic-matching -- never off-topic).
+                    shot_imgs[idx] = _ch3_cinematic_backdrop(
                         width, height, idx, edition_index
                     )
 
@@ -1724,7 +1894,9 @@ def render_ch3_cinema_short(
             except Exception:  # noqa: BLE001 - an unreadable frame stays as-is
                 continue
             if _digest in _seen_picture_hashes:
-                _img = _ch3_procedural_backdrop(width, height, idx, edition_index)
+                # Exact duplicate of an earlier shot: replace with the
+                # topic-matched cinematic plate (same owner bar as fill).
+                _img = _ch3_cinematic_backdrop(width, height, idx, edition_index)
                 shot_imgs[idx] = _img
                 visual_sources[idx] = "procedural_studio"
                 try:
