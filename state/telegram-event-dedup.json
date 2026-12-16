@@ -636,6 +636,12 @@
       "status": "OK",
       "ts": 1796704835.993052
     },
+    "d85d98cbb4c74f1bb70b0fda": {
+      "event": "Pipeline Error",
+      "lane": "CH3 (DEEPTRACE)",
+      "status": "ERROR",
+      "ts": 1797399796.410284
+    },
     "d9d34585755cee42f8d28256": {
       "event": "Auto-Check Green",
       "lane": "EMPIRE AUTO-UPDATE",
