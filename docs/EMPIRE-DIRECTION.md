@@ -289,11 +289,26 @@ test.
   plates + ken-burns motion; gap to reference = genuine character/creature
   acting + layered depth. Free hybrid approach to TEST (not claim): Blender
   Grease Pencil / layered 2.5D compositing. PENDING.
-- **CH2 — Hard Toonz / Not Your Type:** technique **UNVERIFIED** — only
-  channel/about pages surfaced (Hindi storytime cartoon comedy; "simple
-  animations" = self-description, not production evidence). No technique
-  name assumed. CH2 keeps its existing premium 2.5D rig while targeting the
-  references' *feel* (expressive acting, comedy timing) per owner direction.
+- **CH2 — Not Your Type (brothers Ayu + Aryan, Kolkata studio, ~4.9–6M
+  subs, since 2021):** style/process **VERIFIED via interviews**
+  (whosthat360, socialketchup, EasternEye, Hindustan Times, IMDb): 2D
+  storytime comedy; American-animation influence stated by creators (Family
+  Guy / Ghibli / Disney / Pixar inspiration) fused with Indian humor;
+  writing-first process = script → storyboard → color palette → animation →
+  sound, **3–4 weeks per video**; acting = exaggerated expressions,
+  reactions and scenarios; "unexpected angle" comedy writing; anonymity by
+  choice. Exact software **UNVERIFIED** (never named in sources).
+- **CH2 — Hard Toonz:** content strategy **VERIFIED** (RAD Worldwide case
+  study,2026-06): Hindi animated channel, **4.59M subs /441M views across
+  just36 videos**, hyper-specific Indian middle-class family/school
+  observation humor, audio-series (KukuFM) relationship. Animation
+  software/technique **UNVERIFIED** — no source names it; no name assumed.
+- **Free-tool note (for the "suitable approach test" step):** production-
+  capable free2D options confirmed by buyer's guides = **OpenToonz**
+  (open-source, Ghibli lineage) and **Blender Grease Pencil** (2D-in-3D,
+  hybrid look) — candidates to TEST for CH2's hand-drawn-style leg; Toon
+  Boom Harmony = paid standard (not free, not adopted). CH2 keeps its
+  existing premium2.5D rig regardless.
 
 ---
 
