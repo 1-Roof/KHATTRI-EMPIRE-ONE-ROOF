@@ -1132,6 +1132,23 @@ def resolve_animation_engine(requested: str = "auto") -> str:
     )
 
 
+def _delivery_spec_vf(width: int, height: int, fps: int) -> list[str]:
+    """Normalize a static/loop source to the delivery spec (default 1920x1080@24).
+
+    Title-card art is authored at native keyframe size (EP01 = 2816x1584) and
+    ffmpeg's image2 loop input defaults to 25fps. Without scale+fps here, the
+    title segment keeps native geometry/rate and the concat `-c copy` step lets
+    that FIRST segment define the whole master — observed: the EP01 full render
+    came out 2816x1584@25 instead of the plan's 1920x1080@24 (mixed with
+    correctly-spec'd rig segments).
+    """
+    return [
+        f"scale={width}:{height}:force_original_aspect_ratio=increase",
+        f"crop={width}:{height}",
+        f"fps={fps}",
+    ]
+
+
 def render_mp4(
     episode_dir: Path,
     out_path: Path,
@@ -1388,12 +1405,7 @@ def render_mp4(
                 if has_neural_clip:
                     engines_used.append("neural_clip")
                     vid_in_flags = ["-stream_loop", "-1", "-i", str(animated_clip)]
-                    vf_parts = [
-                        f"scale={width}:{height}:force_original_aspect_ratio=increase",
-                        f"crop={width}:{height}",
-                        f"fps={fps}",
-                        "vignette=PI/8",
-                    ]
+                    vf_parts = [*_delivery_spec_vf(width, height, fps), "vignette=PI/8"]
                     if is_first:
                         vf_parts.append("fade=t=in:st=0:d=0.25")
                     if is_last:
@@ -1406,7 +1418,7 @@ def render_mp4(
                     # as animation; scenes around it are fully animated.
                     engines_used.append("title_card_static")
                     vid_in_flags = ["-loop", "1", "-i", str(src_img)]
-                    vf_parts = []
+                    vf_parts = _delivery_spec_vf(width, height, fps)
                     if is_first:
                         vf_parts.append("fade=t=in:st=0:d=0.25")
                     if is_last:

@@ -132,6 +132,25 @@ class Ch2VideoAssemblerTests(unittest.TestCase):
         self.assertIn("keyframes engine banned", res["reason"])
         self.assertIs(res["honesty_boundaries"]["authorizes_publish"], False)
 
+    def test_title_card_normalizes_to_delivery_spec_vf(self) -> None:
+        """EP01 regression: title art is 2816x1584 and image2 loop defaults to
+        25fps — the title segment MUST be scaled/cropped/rate-normalized or the
+        concat `-c copy` lets that first segment define the whole master
+        (observed master: 2816x1584@25 vs plan 1920x1080@24)."""
+        vf = assembler._delivery_spec_vf(1920, 1080, 24)
+        self.assertIn("scale=1920:1080:force_original_aspect_ratio=increase", vf)
+        self.assertIn("crop=1920:1080", vf)
+        self.assertIn("fps=24", vf)
+        # Wiring guard: the title_card_static branch must apply the helper
+        # (neural branch reuses the same helper as single source of truth).
+        import inspect
+
+        src = inspect.getsource(assembler.render_mp4)
+        i = src.index('engines_used.append("title_card_static")')
+        self.assertIn("_delivery_spec_vf(width, height, fps)", src[i : i + 600])
+        j = src.index('engines_used.append("neural_clip")')
+        self.assertIn("_delivery_spec_vf(width, height, fps)", src[j : j + 600])
+
     def test_rig2d_segment_failure_stops_render_instead_of_zoom_pan(self) -> None:
         """A per-segment rig failure must abort (owner rule 2026-12-16):
         zoom-pan/slideshow may never substitute for failed animation."""
