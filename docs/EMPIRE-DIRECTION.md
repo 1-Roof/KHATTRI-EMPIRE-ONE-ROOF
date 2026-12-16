@@ -1,0 +1,268 @@
+# KHATTRI EMPIRE — ONE ROOF ⚡ — Owner Direction (single source)
+
+> **Established 2026-12-16** on the Owner's explicit instruction ("Puri direction aur
+> corrections ko existing suitable shared memory mein safely save/connect karo").
+> This file is THE saved direction. Later Owner corrections get appended as dated
+> entries — they never silently rewrite history. Session agents keep their working
+> memory in `/home/user/.arena/hindsight/memory/`; this file is the shared,
+> repo-visible copy every agent (Arena agent, Empire engineer, orchestrators)
+> retrieves from.
+
+## `/empire` protocol (what the shortcut does)
+
+When the Owner types `/empire`:
+
+1. Retrieve this file (plus dated corrections below) — it is the full direction.
+2. Check latest relevant work/status: GitHub (`gh run list`, `git log origin/main`),
+   connected clouds (Google Drive, Dropbox) and One Roof state files under `state/`
+   and `docs/ONE-ROOF-*.md`.
+3. Sync useful updates/connections safely; continue pending work on all platforms
+   in priority order, safely in parallel (one platform's problem never blocks others).
+4. Identify genuinely necessary things the prompt skipped; handle them inside the
+   authorized scope and report briefly.
+5. Investigate → fix → test → verify; preserve existing work, permissions,
+   publishing holds, security rules and trading restrictions.
+6. Honest limits: `/empire` is a conversational retrieval+continuation shortcut,
+   not a guarantee that everything is perfect or running 24/7. Report what is
+   complete, unavailable or unverified as-is. Never claim unverified setup.
+
+---
+
+## FULL OWNER DIRECTION (2026-12-16, verbatim)
+
+### 1. `/empire` — ek jagah se complete direction
+
+- `/empire` ko meri **poori KHATTRI EMPIRE — ONE ROOF direction**, is prompt aur
+  meri baad ki relevant corrections ke shortcut ke roop mein establish karo.
+- Puri direction aur corrections ko existing suitable shared memory mein safely
+  save/connect karo. Zaroorat par useful existing memory reuse karo; bina zaroorat
+  duplicate system mat banao.
+- Jab main `/empire` bolun: saved direction aur latest corrections retrieve karo;
+  Drive, Dropbox, GitHub, accessible cloud, One Roof aur platforms ka latest
+  relevant work/status check karo; useful updates aur connections safely sync karo;
+  sab platforms par pending work continue karo; mujhse ya prompt se skip hui
+  genuinely necessary cheezein khud identify karke authorized scope mein safely
+  handle karo aur short update mein batao; issues investigate, fix, test aur verify
+  karo; useful improvements karo; existing work, permissions, publishing holds,
+  security rules aur trading restrictions preserve karo.
+- Save karne ke baad `/empire` se direction retrieve karke test karo. Agar
+  command/shortcut ya memory supported na ho, toh jo actually possible hai wahi
+  batao; successful setup ka jhoota claim mat karo.
+- Bina zaroorat naye workflows, duplicate files ya disconnected systems bana kar
+  kabada mat karo. Cleanup se pehle verify karo.
+- `/empire` ka matlab sab kuch automatically perfect ya 24/7 chalne ki guarantee
+  nahi. Jo complete, unavailable ya unverified hai, honestly batao.
+
+### 2. One Roof aur coordination
+
+- Hierarchy: Owner → One Roof → orchestrators → specialists.
+- Arena agent, mera Empire engineer, Empire agents, tools, platforms, shared
+  memory, decisions aur status One Roof ke through coordinate hon.
+- Pichli progress aur pending work check karke wahi se continue karo. Existing
+  useful systems, wiring, assets aur protections preserve karo.
+- Sab platforms par priority ke hisaab se safely parallel progress karo. Ek
+  platform ki problem se unrelated platforms mat roko.
+- Pipeline, workflow ya agent count badhana goal nahi. Verified duplicate,
+  disconnected ya unnecessary complexity safely simplify karo; bina verify kiye
+  kuch delete, overwrite ya disconnect mat karo.
+- Repeated full audits, duplicate work, unnecessary rebuilding, human selection
+  aur routine approvals avoid karo. Agents authorized scope mein routine decisions
+  khud lein.
+- Sirf genuinely owner-dependent cheez, jaise missing access ya real-money GO,
+  mujhe batao.
+
+### 3. Agents, skills aur Council
+
+- 322 roles target hain, active workforce ka claim nahi: trading mein 72 aur
+  CH1, CH2, CH3, Instagram aur Facebook mein 50-50.
+- Roles ko real duties, shared memory, coordination aur feedback do. Actual work
+  test aur verify karo; roster ko running workforce mat bolo.
+- Arena aur Empire ki existing skills check karo. Useful skills reuse/connect
+  karo; genuinely missing zaroori skills hi add karo.
+- Existing Council ya similar capability Arena agent, Empire engineer aur Empire
+  agents ke liye reuse/connect karo; zaroorat par add karo:
+  1. Failure Investigator — root cause.
+  2. Principle Thinker — basic principles se problem samjhe.
+  3. Expansionist — alternatives soche.
+  4. Outsider — missed risks aur fresh perspective dekhe.
+  5. Executioner — safe solution implement, test aur verify kare.
+- Recurring issue par same fix baar-baar repeat mat karo. Deeper investigation,
+  alternatives aur zaroorat par safe redesign/replacement evaluate karo; useful
+  existing work preserve karo.
+
+### 4. Mera apna Empire engineer
+
+One Roof ke under mera apna engineering agent ready aur connected karo. Pehle
+existing engineer, agents, brains, tools, skills aur access check karo; useful
+capabilities reuse karo.
+
+Engineer authorized scope mein: system samjhe, problems investigate kare aur root
+cause dhoondhe; systems connect, fix aur improve kare; tests, diff/secret checks
+aur independent security review karwaye; safely merge/deploy kare aur live verify
+kare; recoverable issues handle karke concise result report kare.
+
+Arena agent is engineer ko setup aur test kare, taaki available free resources par
+Arena chat ke bina maximum routine engineering aur recovery ho sake. Permissions,
+duties, shared memory aur feedback clear hon.
+
+Actual autonomous operation verify karo: chat ke bina scheduled task khud uthaye,
+safe work kare aur result report kare. Sirf agent roster ya manual test ko
+independence ka proof mat bolo. Free-resource limitations honestly batao.
+
+### 5. Brains, models aur learning
+
+- Existing AI models, brains aur memory Drive, Dropbox aur GitHub mein check karke
+  useful cheezein connect/improve karo.
+- Agar mera model pehle se bana ya fine-tuned hai, uski quality, safety, rights
+  aur free-resource availability verify karo. Useful aur deployable ho toh safely
+  connect, deploy aur live verify karo.
+- Existing model chalana ya fine-tune karna genuinely useful aur free resources
+  mein possible ho toh evaluate karo. Bina zaroorat naya model train mat karo.
+- Arena agent, engineer aur Empire agents useful learning shared memory mein
+  save karein aur next task mein apply karein.
+- Loop: research → create/execute → check → safely fix/recheck → learning save →
+  feedback se improve → repeat.
+- Old aur new results compare karo. Genuinely better aur safe ho tabhi adopt karo;
+  useful old work preserve karo. Unsupported improvement multipliers, percentages
+  ya readiness claims mat do.
+
+### 6. CH1, CH2 aur CH3 — reference aur animation direction
+
+Teeno channels ki videos beginning se end tak high-end animated hon.
+
+- Har channel ke reference jaisa **look, character motion, presentation, overall
+  feel aur quality** closely target karo—sirf halka inspiration nahi.
+- Content, stories, characters aur channel identity apni original hon. Reference
+  ke protected characters, scenes, artwork ya footage copy/reuse mat karo.
+- Har reference ko deeply study karo: visual style, character acting,
+  expressions, motion, timing, depth, lighting, composition, transitions aur
+  storytelling.
+- Available evidence, creator information aur production material se check karo
+  ki references mein actually kaunsi animation techniques use hui hain. Technique
+  ka naam guess karke fact mat batao; jo confirm na ho use unverified rakho.
+- Is analysis ke basis par har channel ke liye suitable hand-drawn, frame-by-frame,
+  2.5D, 3D ya combination research aur test karke choose karo. CH2 ki premium 2.5D
+  direction preserve karo.
+- Characters ki acting, expressions, body movement aur scene ke andar actual
+  action ho; voice aur story ke saath sync ho. Motion smooth, visual style
+  consistent aur depth suitable ho.
+- **Zoom-pan use nahi karna.** Real photos, real-person footage, random clips ya
+  image slideshow se video mat banao. Transitions ya still images ko actual
+  animation ka replacement mat samjho.
+- Ghatiya, boring, unrelated ya unnatural visuals/motion nahi. Backup bhi achhi,
+  topic-matching animation ho. Suitable quality available na ho toh improve aur
+  recheck karo; publish mat karo.
+- Script, voice, animation, music, sound, text, motion aur editing aapas mein
+  match karein. Luxury matlab execution aur detailed quality checks, luxury topic
+  nahi.
+- Existing Empire setup, tools aur skills pehle check aur reuse karo. Free
+  resources par quality realistically test karo; bina evidence exact
+  reference-level result guarantee ya claim mat karo.
+
+### 7. Channel directions
+
+**CH1 — USA dark psychology.** Pure-English dark psychology; original, valuable
+ideas aur storytelling. Deep/dark, theme-matching voice. Visual reference: MEMORIA
+https://www.youtube.com/watch?v=0ue0fLWOUj8 — reference ka dark, cinematic
+psychological look, motion, feel aur quality closely target karo, lekin original
+identity, scenes aur storytelling rakho. Non-anime direction preserve karo.
+Reference ki animation technique deeply research aur verify karo; bina
+confirmation technique ka naam assume mat karo. Wikimedia nahi.
+
+**CH2 — Toonbaazi.** Premium, engaging 7–8 minute smooth 2.5D animated videos.
+Hard Toonz aur Not Your Type references hain. Unke animation look, expressive
+character acting, motion aur storytelling presentation ko closely study aur
+target karo—original content aur identity ke saath, copy nahi. Dono references
+ki techniques research karo; suitable hand-drawn-style aur 2.5D approach test
+karke choose karo. Actual character acting, expressions aur scene movement ho.
+Drive, Dropbox aur GitHub mein existing Toonbaazi work, assets, voice aur useful
+references verify karke reuse karo.
+
+**CH3 — USA space / NASA.** English mein real space missions, NASA-related
+discoveries aur human journeys ko motivational storytelling ke saath present
+karo. Visual reference: Space Between Stars
+https://www.youtube.com/watch?v=hMrtfAykFDs — reference ka cinematic
+space-animation look, motion aur quality closely target karo, apne original
+anime-inspired style ke saath. Reference fictional hai; CH3 ka subject real space
+stories hi rahe. Reference ki animation techniques deeply study aur verify karo;
+suitable approach free resources par test karo. Facts verify karo; creative
+depiction ko fact ki tarah present mat karo. Space aur unrelated anime motivation
+ko separate alternating themes mat banao. Wikimedia nahi.
+
+### 8. Baaki platforms
+
+- **Instagram:** Veloce Desk cancelled hai. Nayi distinct identity aur
+  audience-suitable original content develop karo.
+- **Facebook:** Distinct, Facebook-suitable content banao. CH2-derived content
+  suitable ho toh use kar sakte ho, lekin platform ki apni identity rakho.
+- **Trading:** Market monitoring, research, risk checks aur paper/read-only
+  operation par kaam karo; feedback se improve karo. Real-money orders ke liye
+  mera separate explicit GO zaroori hai.
+
+Sab platforms par original valuable ideas, storytelling, audience-appropriate
+presentation aur responsible audience/earning growth par kaam karo. Ek platform
+par fixation karke baaki pending work ignore mat karo.
+
+### 9. Quality, rights aur safe auto-publishing
+
+- Existing gates, guards, scores aur checks inspect karke useful ones
+  reuse/connect karo; missing necessary checks improve/add karo.
+- Script, factual accuracy, voice, visuals, motion, topic match, editing,
+  platform suitability aur rights check karo. Watermark, cut text, distracting
+  effects, poor audio aur weak animation fix karke recheck karo.
+- Final video aur audio available tools se poora audiovisual inspect karo. Sirf
+  selected frames, automated scores ya successful render ko final quality proof
+  mat samjho. Full inspection possible na ho toh publish-ready claim mat karo.
+- AI tools allowed hain, lekin final videos mein AI ka naam/zikr ya AI watermark
+  nahi. Mandatory platform disclosures aur rights requirements follow karo.
+- Fix/transition ke dauran affected old ya unverified pipeline poor content
+  publish na kare. Existing global aur platform holds/permissions check aur
+  respect karo; zaroorat ho toh sirf affected publishing safely hold karo.
+- Publishing tabhi resume ho jab relevant fix deploy aur live verify ho, final
+  quality/rights checks pass hon aur existing permissions allow karein. Manual
+  test ko scheduled operation ka proof mat bolo; actual scheduled run verify karo.
+- Quality ya rights unclear hon toh publish mat karo; improve aur recheck karo.
+- Already published content meri authorization ke bina delete, unlist ya change
+  mat karo. Purana content sirf age ki wajah se bad mat samjho.
+
+### 10. Engineering, security aur resources
+
+- Flow: investigate → fix → test → diff aur secret checks → independent security
+  review → safe merge/deploy → live verify.
+- Checks, security review ya protections bypass/weaken mat karo. Jo review ya
+  verification nahi hui, uska claim mat karo.
+- Repo name, active branches aur useful unmerged/pending work preserve karo.
+  Sirf verified merged/unneeded branches safely clean karo.
+- Existing access aur token management reuse karo; routine refresh aur recoverable
+  issues safely handle karo. Sirf genuinely missing access ya owner-only action
+  batao.
+- Free-only: no paid services, card, charges ya laptop requirement; paid option
+  ki permission bhi mat maango. Free resources ki availability aur limits
+  honestly report karo.
+
+### 11. Telegram aur updates
+
+- Running Empire system khud concise Telegram notifications bheje; Telegram
+  notifications ke liye hai, Jarvis/control app nahi.
+- Actual delivery verify karo. Real progress, fixes, deploy/live verification aur
+  recovery updates batao; fix verify hone par "theek ho gaya" bolo.
+- Routine approvals, repeated blockers aur long reports nahi. Sirf genuinely
+  owner-dependent cheez batao.
+- Progress percentage sirf measurable evidence se do. Manual test, roster,
+  historical status aur actual autonomous scheduled work mein clear distinction
+  rakho.
+
+---
+
+## Dated corrections log (append only)
+
+- **2026-12-15:** Zoom/pan ≠ scene movement; real in-scene motion where suitable;
+  free tools only. CH3 fact rule: real stories' facts verified, creative
+  depiction never as fact. Backup visuals = quality + topic-matched; ghatiya
+  background se kaam nahi. CH1 + CH3: Wikimedia banned.
+- **2026-12-16:** No real photos / real-person footage / random clips / image
+  slideshow on CH1, CH2, CH3; consistent full-video style; transitions/stills ≠
+  animation. References: CH1 MEMORIA, CH3 Space Between Stars; technique names
+  only when verified. Connected apps ON: dropbox, gmail, google_drive — survey
+  and reuse before building anything new. "reference-level result bina evidence
+  guarantee mat karo."
