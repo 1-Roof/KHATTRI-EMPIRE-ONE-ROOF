@@ -902,6 +902,19 @@
       "script_sha256": "e556eb7f9f6ceb6a15b7034b710aedebe5b34241b5b2f7d74cfb5082733db2b9",
       "video_sha256": "028e5d78d3e8251b9db4b874b71d7ecb2f961e78ca23a48665853c4b202bc349",
       "voice_cues_count": 0
+    },
+    {
+      "base_assets_count": 8,
+      "base_assets_fingerprint": "ceb9ac95157e5d1d2041a2c0d2dd171a53246ffe538c6a3fb7672192472e2f1c",
+      "channel": "ch1",
+      "neural_cues_count": 0,
+      "neural_upgrade_fingerprint": "ce865765a702d3c854c2253f29a71390f388650a59799859089669508bb5b6c8",
+      "quality_verdict": "PASS",
+      "recorded_at_utc": "2026-12-16T05:59:50.571362+00:00",
+      "script_id": "ben-franklin-effect-long-0:d68201a842c4",
+      "script_sha256": "d68201a842c4534e6eda55d16ce2fc97fd40a1c2cba5bdabc76ca4b67f7ed4ae",
+      "video_sha256": "5f09b81e21c96fcb08346a5505814ad4ca65fcc1a9d0223fe22544f2115fc2a3",
+      "voice_cues_count": 0
     }
   ],
   "version": 1
