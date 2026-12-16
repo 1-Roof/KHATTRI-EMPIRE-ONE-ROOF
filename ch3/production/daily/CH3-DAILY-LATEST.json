@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "3ac8f2e7d1a3",
-  "edition_index": 44,
-  "title": "OSIRIS-APEX Sees Earth from a Distance #Shorts",
-  "source_domain": "NASA.GOV",
+  "topic_id": "29f44da60197",
+  "edition_index": 45,
+  "title": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt #Shorts",
+  "source_domain": "SCIENCE.NASA.GOV",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-16T17:17:43+00:00",
+  "generated_at": "2026-12-16T17:35:17+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What should you look for in OSIRIS-APEX Sees Earth from a Distance?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: OSIRIS-APEX Sees Earth from a Distance. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What should you look for in OSIRIS-APEX Sees Earth from a Distance?\n\nNASA’s OSIRIS-APEX imaged Earth on Sept. 23, 2025, as it passed about 2,100 miles above the planet’s surface. In comparison, satellites in low Earth orbit are typically at altitudes up to about 1,200 miles (2,000 kilometers). This image, captured by the spacecraft’s StowCam imager, shows the OSIRIS-APEX instrument deck in the foreground w\n\nSource: https://www.nasa.gov/image-article/osiris-apex-sees-earth-from-a-distance/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What would you verify first in Distant View of Earth’s Shining Oceans Aids NASA?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What would you verify first in Distant View of Earth’s Shining Oceans Aids NASA?\n\nScientists looking for signs of habitability on distant planets may be able to find extraterrestrial oceans by spotting light reflected off their liquid surfaces. Researchers tested the technique by turning the robotic gaze of NASA’s asteroid-bound OSIRIS-APEX (Origins, Spectral Interpretation, Resource Identification and Security – Apoph\n\nSource: https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "OSIRIS-APEX Sees Earth from a Distance #Shorts",
-    "hook": "What should you look for in OSIRIS-APEX Sees Earth from a Distance?",
-    "caption": "What should you look for in OSIRIS-APEX Sees Earth from a Distance?\n\nNASA’s OSIRIS-APEX imaged Earth on Sept. 23, 2025, as it passed about 2,100 miles above the planet’s surface. In comparison, satellites in low Earth orbit are typically at altitudes up to about 1,200 miles (2,000 kilometers). This image, captured by the spacecraft’s StowCam imager, shows the OSIRIS-APEX instrument deck in the foreground w\n\nSource: https://www.nasa.gov/image-article/osiris-apex-sees-earth-from-a-distance/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "OSIRIS-APEX",
+    "seo_title": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt #Shorts",
+    "hook": "What would you verify first in Distant View of Earth’s Shining Oceans Aids NASA?",
+    "caption": "What would you verify first in Distant View of Earth’s Shining Oceans Aids NASA?\n\nScientists looking for signs of habitability on distant planets may be able to find extraterrestrial oceans by spotting light reflected off their liquid surfaces. Researchers tested the technique by turning the robotic gaze of NASA’s asteroid-bound OSIRIS-APEX (Origins, Spectral Interpretation, Resource Identification and Security – Apoph\n\nSource: https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Distant",
     "search_terms": [
+      "Distant",
+      "Oceans",
+      "NASA",
+      "View",
+      "Earth’s",
+      "Shining",
+      "Aids",
       "OSIRIS-APEX",
-      "Earth",
-      "miles",
-      "Sees",
-      "Distance",
-      "look",
-      "NASA’s",
-      "imaged",
-      "Sept",
-      "passed",
-      "planet’s",
-      "surface"
+      "verify",
+      "first",
+      "Scientists",
+      "looking"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "b894cd13058f1e5f0f5cffb6c933d78f12a6119a056dea853c5bb8e28f968930",
+    "source_sha256": "28e0b8e7b35446ac58f8b48578fe4314e9471b7f4460f63fd9707c80f46f1dde",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,47 +65,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "OSIRIS-APEX SEES EARTH FROM A DISTANCE",
-      "caption": "What should you look for in OSIRIS-APEX Sees Earth from a Distance?",
-      "narration": "What should you look for in OSIRIS-APEX Sees Earth from a Distance?",
-      "image_prompt": "Dramatic documentary opening shot visualizing OSIRIS-APEX Sees Earth from a Distance, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "OSIRIS-APEX Sees Earth from a Distance"
+      "on_screen": "DISTANT VIEW OF EARTH’S SHINING OCEANS AIDS NASA",
+      "caption": "What would you verify first in Distant View of Earth’s Shining Oceans Aids NASA?",
+      "narration": "What would you verify first in Distant View of Earth’s Shining Oceans Aids NASA?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "NASA’S OSIRIS-APEX IMAGED EARTH",
-      "caption": "NASA’s OSIRIS-APEX imaged Earth on Sept.",
-      "narration": "NASA’s OSIRIS-APEX imaged Earth on Sept.",
-      "image_prompt": "Close-up visual scene depicting NASA’s OSIRIS-APEX imaged Earth on Sept., crisp modern science and technology documentary photography",
-      "editorial_query": "OSIRIS-APEX Sees Earth from a Distance NASA’s OSIRIS-APEX imaged Earth on Sept."
+      "on_screen": "SCIENTISTS LOOKING FOR SIGNS",
+      "caption": "Scientists looking for signs of habitability on distant planets may be able to find extraterrestrial oceans by spotting light reflected off",
+      "narration": "Scientists looking for signs of habitability on distant planets may be able to find extraterrestrial oceans by spotting light reflected off",
+      "image_prompt": "Close-up visual scene depicting Scientists looking for signs of habitability on distant planets may be able to find extraterrestrial oceans by spotting light reflected off, crisp modern science and technology documentary photography",
+      "editorial_query": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt Scientists looking for signs of habitability on distant planets may be able to find extraterrestrial oceans by spotting light reflected off"
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "23 2025 AS IT",
-      "caption": "23, 2025, as it passed about 2,100 miles above the planet’s surface.",
-      "narration": "23, 2025, as it passed about 2,100 miles above the planet’s surface.",
-      "image_prompt": "Wide atmospheric documentary frame showing 23, 2025, as it passed about 2,100 miles above the planet’s surface., high contrast natural lighting, 8k",
-      "editorial_query": "OSIRIS-APEX Sees Earth from a Distance 23, 2025, as it passed about 2,100 miles above the planet’s surface."
+      "on_screen": "RESEARCHERS TESTED THE TECHNIQUE",
+      "caption": "Researchers tested the technique by turning the robotic gaze of NASA’s asteroid-bound OSIRIS-APEX (Origins, Spectral Interpretation",
+      "narration": "Researchers tested the technique by turning the robotic gaze of NASA’s asteroid-bound OSIRIS-APEX (Origins, Spectral Interpretation",
+      "image_prompt": "Wide atmospheric documentary frame showing Researchers tested the technique by turning the robotic gaze of NASA’s asteroid-bound OSIRIS-APEX (Origins, Spectral Interpretation, high contrast natural lighting, 8k",
+      "editorial_query": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt Researchers tested the technique by turning the robotic gaze of NASA’s asteroid-bound OSIRIS-APEX (Origins, Spectral Interpretation"
     },
     {
       "shot_id": 4,
       "beat": "impact",
-      "on_screen": "IN COMPARISON SATELLITES IN",
-      "caption": "In comparison, satellites in low Earth orbit are typically at altitudes up to about 1,200 miles (2,000 kilometers).",
-      "narration": "In comparison, satellites in low Earth orbit are typically at altitudes up to about 1,200 miles (2,000 kilometers).",
-      "image_prompt": "Futuristic cinematic perspective on OSIRIS-APEX Sees Earth from a Distance, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "OSIRIS-APEX Sees Earth from a Distance In comparison, satellites in low Earth orbit are typically at altitudes up to about 1,200 miles (2,000 kilometers)."
+      "on_screen": "THAT DISCOVERY SHIFTS HOW",
+      "caption": "That discovery shifts how experts look at distant view of earth’s shining oceans aids nasa habitable world hunt.",
+      "narration": "That discovery shifts how experts look at distant view of earth’s shining oceans aids nasa habitable world hunt.",
+      "image_prompt": "Futuristic cinematic perspective on Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt That discovery shifts how experts look at distant view of earth’s shining oceans aids nasa habitable world hunt."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "THIS IMAGE CAPTURED BY",
-      "caption": "This image, captured by the spacecraft’s StowCam imager, shows the OSIRIS-APEX instrument deck in the foreground w",
-      "narration": "This image, captured by the spacecraft’s StowCam imager, shows the OSIRIS-APEX instrument deck in the foreground w",
-      "image_prompt": "Detailed macro analytical lens on OSIRIS-APEX Sees Earth from a Distance, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "OSIRIS-APEX Sees Earth from a Distance This image, captured by the spacecraft’s StowCam imager, shows the OSIRIS-APEX instrument deck in the foreground w"
+      "on_screen": "WATCH HOW NASA BREAKING",
+      "caption": "Watch how NASA Breaking connects the key evidence behind this.",
+      "narration": "Watch how NASA Breaking connects the key evidence behind this.",
+      "image_prompt": "Detailed macro analytical lens on Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt Watch how NASA Breaking connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing OSIRIS-APEX Sees Earth from a Distance, cinematic 9:16",
-      "editorial_query": "OSIRIS-APEX Sees Earth from a Distance What should you look for in OSIRIS-APEX Sees Earth from a Distance?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt, cinematic 9:16",
+      "editorial_query": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt What would you verify first in Distant View of Earth’s Shining Oceans Aids NASA?"
     }
   ],
   "voice_roles": [
@@ -127,22 +127,22 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "OSIRIS-APEX Sees Earth from a Distance",
-        "url": "https://www.nasa.gov/image-article/osiris-apex-sees-earth-from-a-distance/",
-        "captured_at_utc": "2026-12-16T17:17:43+00:00",
-        "snapshot_text": "OSIRIS-APEX Sees Earth from a Distance — NASA’s OSIRIS-APEX imaged Earth on Sept. 23, 2025, as it passed about 2,100 miles above the planet’s surface. In comparison, satellites in low Earth orbit are typically at altitudes up to about 1,200 miles (2,000 kilometers). This image, captured by the spacecraft’s StowCam imager, shows the OSIRIS-APEX instrument deck in the foreground w (Reported via NASA Breaking: https://www.nasa.gov/image-article/osiris-apex-sees-earth-from-a-distance/)",
-        "content_sha256": "3ac8f2e7d1a3db1fbbc7ddcebc3234e7a87767eb2c176b9381eefef9e4d3eb3b"
+        "title": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt",
+        "url": "https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/",
+        "captured_at_utc": "2026-12-16T17:35:17+00:00",
+        "snapshot_text": "Distant View of Earth’s Shining Oceans Aids NASA Habitable World Hunt — Scientists looking for signs of habitability on distant planets may be able to find extraterrestrial oceans by spotting light reflected off their liquid surfaces. Researchers tested the technique by turning the robotic gaze of NASA’s asteroid-bound OSIRIS-APEX (Origins, Spectral Interpretation, Resource Identification and Security – Apoph (Reported via NASA Breaking: https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/)",
+        "content_sha256": "29f44da6019726d8c45b68f834d1ece2a27e4d7a43fe030bd1b9bf89e5d2ecc1"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "NASA’s OSIRIS-APEX imaged Earth on Sept. 23, 2025, as it passed about 2,100 miles above the planet’s surface. In comparison, satellites in low Earth orbit are typically at altitudes up to about 1,200 miles (2,000 kilometers). This image, captured by the spacecraft’s StowCam imager, shows the OSIRIS-APEX instrument deck in the foreground w",
+        "text": "Scientists looking for signs of habitability on distant planets may be able to find extraterrestrial oceans by spotting light reflected off their liquid surfaces. Researchers tested the technique by turning the robotic gaze of NASA’s asteroid-bound OSIRIS-APEX (Origins, Spectral Interpretation, Resource Identification and Security – Apoph",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
   },
-  "lead_image_url": "https://www.nasa.gov/wp-content/uploads/2026/12/stowcam-ega-image-index1842.png"
+  "lead_image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/planetary-science-division/2025/StowCam_EarthMoon_DoubleExposure_2.png?w=1024&h=768&fit=clip"
 }
