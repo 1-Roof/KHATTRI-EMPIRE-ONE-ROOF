@@ -90,6 +90,12 @@
       "status": "ERROR",
       "ts": 1797251457.247891
     },
+    "2607ea907d39f274ed8f0a9d": {
+      "event": "Pipeline Error",
+      "lane": "CH3 (DEEPTRACE)",
+      "status": "ERROR",
+      "ts": 1797401431.440735
+    },
     "2bbedc35161bfd39e3f48000": {
       "event": "100% L5 GOD TIER \u2022 Upload",
       "lane": "CH3",
