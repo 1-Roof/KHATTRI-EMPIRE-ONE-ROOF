@@ -1032,167 +1032,252 @@ def _ch3_procedural_backdrop(width: int, height: int, shot_index: int, edition_i
 
 
 def _ch3_anime_backdrop(width: int, height: int, shot_index: int, edition_index: int):
-    """Original anime-inspired space plate (owner direction2026-12-15).
+    """Code-drawn anime-style space plate for every CH3 beat.
 
-    Code-drawn cel style: one of three moods (night / dusk / surface)
-    chosen per shot so the8x8 silhouette actually differs between
-    neighbours, seeded stars, one celestial body, a mission silhouette
-    grounded on the horizon, smooth hill bands -- no text, no logos, no
-    artist imitation, rights-clean by construction. Only used for shots
-    whose visual_style is anime_inspired; real photographs keep their
-    own beats.
+    Owner direction 2026-12-16: animated start to finish, one consistent
+    style, no real photos/footage -- so this plate carries whole videos.
+
+    Two hard constraints pull against each other and both are measured:
+    (1) the publish gate (``count_distinct_pictures``) samples RENDERED
+    frames at 8x8 grey and counts a new picture only when the mean
+    absolute difference from every known picture exceeds 26.0 -- mood
+    tweaks chained to 4 clusters and the QC failed the render (run
+    49728010631); (2) the owner bar on visuals -- ghatiya output never
+    ships, so the six shots are six quality archetypes (dusk horizon /
+    giant planet / sunlit limb / nebula streak / crescent world / rocket
+    climb) whose coarse light maps differ radically: horizontal split,
+    left blob, overall bright, diagonal band, bottom-right arc, centre
+    streak.
+
+    Quality rules learned the hard way: smooth sine ridges only (spiky
+    polygons read as sawteeth), blurred layers for planet/nebula shading
+    (concentric rings band into tree-rings), no ellipse chains (they
+    read as caterpillars), no green meadow (off-topic on a space
+    channel). Never renders text. Seeded per edition inside archetype.
     """
-    import random
-
-    from PIL import Image, ImageDraw
-
-    rng = random.Random((shot_index * 7919 + edition_index * 104729 + 53) & 0x7FFFFFFF)
-    mood = shot_index % 3  #0 night,1 dusk,2 surface
-    hue = (edition_index * 17) % 60
-
-    if mood == 0:  # deep night: dark bands only
-        bands = [
-            (6 + hue // 4, 9, 30 + hue // 2),
-            (10, 14, 44 + hue // 2),
-            (16, 22, 62 + hue // 3),
-            (24, 32, 84),
-            (34, 44, 104),
-            (46, 58, 122),
-        ]
-    elif mood == 1:  # dusk: sunset ramp
-        bands = [
-            (11 + hue // 3, 16, 46 + hue),
-            (24 + hue // 2, 22, 74 + hue),
-            (52, 30, 96 + hue // 2),
-            (92, 44, 110),
-            (150, 66, 118),
-            (214, 104, 108),
-            (250, 156, 104),
-        ]
-    else:  # surface: cool sky above a warm horizon glow
-        bands = [
-            (9, 12, 34 + hue // 2),
-            (18, 26, 66),
-            (40, 54, 104),
-            (86, 92, 140),
-            (168, 122, 150),
-            (244, 178, 126),
-        ]
-
-    img = Image.new("RGB", (width, height), bands[0])
-    draw = ImageDraw.Draw(img, "RGBA")
-    n = len(bands)
-    for i, col in enumerate(bands):
-        y0 = int(height * i / n)
-        y1 = int(height * (i + 1) / n) + 1
-        draw.rectangle((0, y0, width, y1), fill=col)
-
-    # Seeded starfield (upper half; denser at night).
-    star_count = 90 if mood == 0 else 55
-    for _ in range(star_count):
-        x = rng.randrange(0, width)
-        y = rng.randrange(0, int(height * 0.55))
-        r = rng.choice((1, 1, 1, 2, 2, 3))
-        a = rng.randrange(120, 256)
-        draw.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, a))
-    for _ in range(6):
-        x = rng.randrange(int(width * 0.1), int(width * 0.9))
-        y = rng.randrange(int(height * 0.05), int(height * 0.45))
-        arm = rng.randrange(6, 14)
-        draw.line((x - arm, y, x + arm, y), fill=(255, 255, 255, 200), width=1)
-        draw.line((x, y - arm, x, y + arm), fill=(255, 255, 255, 200), width=1)
-
-    # Celestial body: size class varies hard per shot (tiny moon vs huge
-    # gas giant) so the8x8 silhouette is structurally different.
-    size_class = (shot_index * 2 + edition_index) % 3
-    if size_class == 0:
-        pr = rng.randrange(int(min(width, height) * 0.07), int(min(width, height) * 0.11))
-    elif size_class == 1:
-        pr = rng.randrange(int(min(width, height) * 0.15), int(min(width, height) * 0.21))
-    else:
-        pr = rng.randrange(int(min(width, height) * 0.26), int(min(width, height) * 0.36))
-    px = rng.randrange(int(width * 0.12), int(width * 0.88))
-    py = rng.randrange(int(height * 0.10), int(height * 0.30))
-    base = rng.choice(((236, 138, 96), (122, 168, 224), (196, 122, 186), (240, 200, 130)))
-    draw.ellipse((px - pr, py - pr, px + pr, py + pr), fill=base)
-    draw.ellipse((px - pr, py - pr + pr // 3, px + pr - pr // 4, py + pr),
-                 fill=tuple(max(0, c - 70) for c in base))
-    draw.arc((px - pr, py - pr, px + pr, py + pr), 200, 340,
-             fill=(255, 255, 255, 170), width=max(2, pr // 14))
-
-    horizon_y = int(height * 0.80)
-    # One ground line for every mood: the dark plain starts here, so the
-    # rocket base (and the hill ridge) can never float above it.
-    ground_y = horizon_y + int(height * 0.04)
-    dark = (14, 12, 26, 255)
-    rim = (255, 190, 140, 235)
-
-    # Mission silhouette GROUNDED on the horizon (never floating).
-    if shot_index % 2 == 0:
-        rx = rng.randrange(int(width * 0.2), int(width * 0.62))
-        by = ground_y
-        bw = max(26, int(width * 0.075))
-        bh = int(height * 0.16)
-        draw.polygon([
-            (rx, by - bh), (rx + bw // 2, by - bh + bh // 4),
-            (rx + bw // 2, by), (rx - bw // 2, by),
-            (rx - bw // 2, by - bh + bh // 4),
-        ], fill=dark)
-        draw.polygon([
-            (rx, by - bh - bh // 3), (rx + bw // 2, by - bh + bh // 6),
-            (rx - bw // 2, by - bh + bh // 6),
-        ], fill=dark)
-        draw.line((rx - bw // 2, by - bh + bh // 6, rx - bw // 2, by),
-                  fill=rim, width=2)
-        draw.polygon([(rx - bw // 2, by), (rx - bw, by + bh // 5),
-                      (rx - bw // 2, by - bh // 4)], fill=dark)
-        draw.polygon([(rx + bw // 2, by), (rx + bw, by + bh // 5),
-                      (rx + bw // 2, by - bh // 4)], fill=dark)
-        # exhaust glow at the pad
-        draw.ellipse((rx - bw, by - 6, rx + bw, by + 10),
-                     fill=(255, 170, 90, 120))
-    else:
-        sx = rng.randrange(int(width * 0.2), int(width * 0.75))
-        sy = rng.randrange(int(height * 0.4), int(height * 0.58))
-        body = max(20, int(min(width, height) * 0.06))
-        draw.rectangle((sx - body, sy - body // 2, sx + body, sy + body // 2),
-                       fill=dark)
-        draw.rectangle((sx - body, sy - body // 3, sx + body, sy - body // 6),
-                       fill=rim)
-        wing = int(body * 1.7)
-        for sgn in (-1, 1):
-            x0 = sx + sgn * body
-            x1 = x0 + sgn * wing
-            draw.rectangle((min(x0, x1), sy - body // 3, max(x0, x1), sy + body // 3),
-                           fill=dark)
-            for k in range(3):
-                gx0 = x0 + sgn * (wing * k) // 3
-                gx1 = x0 + sgn * (wing * (k + 1)) // 3
-                draw.rectangle((min(gx0, gx1), sy - body // 3, max(gx0, gx1), sy + body // 3),
-                               fill=(40, 70, 140, 255))
-        draw.line((sx, sy - body // 2, sx, sy - body * 2), fill=rim, width=2)
-        draw.ellipse((sx - 4, sy - body * 2 - 4, sx + 4, sy - body * 2 + 4),
-                     fill=(255, 255, 255, 240))
-
-    # Ground: smooth rolling hills (surface mood) or a flat plain band.
     import math
+    import random as _random
 
-    if mood == 2:
-        # Rolling sine ridge -- smooth polyline, never blocky steps.
-        amp = height * rng.uniform(0.025, 0.05)
-        freq = rng.uniform(1.4, 2.6)
-        phase = rng.uniform(0, 6.28)
-        ridge = [
-            (x, ground_y + amp * math.sin(freq * 6.28 * x / width + phase)
-             + amp * 0.4 * math.sin(2.7 * freq * 6.28 * x / width + phase * 1.7))
-            for x in range(0, width + 8, 8)
-        ]
-        pts = [(0, height), *ridge, (width, height)]
-        draw.polygon(pts, fill=(10, 9, 20, 255))
-        draw.line(ridge, fill=(255, 170, 120, 210), width=2, joint="curve")
+    from PIL import Image, ImageDraw, ImageFilter
+
+    rng = _random.Random(shot_index * 7919 + edition_index * 104729 + 53)
+    img = Image.new("RGB", (width, height))
+    draw = ImageDraw.Draw(img, "RGBA")
+    arch = shot_index % 6
+
+    def stars(layer_draw, count, lo=90, hi=255):
+        for _ in range(count):
+            x = rng.randrange(width)
+            y = rng.randrange(height)
+            b = rng.randrange(lo, hi)
+            layer_draw.point((x, y), fill=(b, b, min(255, b + 18), 255))
+
+    def blur_planet(cx, cy, r, lit, dark):
+        """Two-tone sphere with soft day-side shading (blur kills the
+        tree-ring banding; a crisp mask keeps the silhouette)."""
+        pl = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        pd = ImageDraw.Draw(pl)
+        for ring in range(9, 0, -1):
+            rr = r * ring // 9
+            t = 1.0 - ring / 9.0
+            col = tuple(int(lit[c] + (dark[c] - lit[c]) * t) for c in range(3))
+            ox = int((r // 3) * (1 - ring / 9.0))
+            oy = int((r // 4) * (1 - ring / 9.0))
+            pd.ellipse((cx + ox - rr, cy + oy - rr, cx + ox + rr, cy + oy + rr),
+                       fill=col + (255,))
+        pl = pl.filter(ImageFilter.GaussianBlur(radius=max(4, r // 8)))
+        mask = Image.new("L", (width, height), 0)
+        ImageDraw.Draw(mask).ellipse((cx - r, cy - r, cx + r, cy + r), fill=255)
+        img.paste(pl, (0, 0), mask)
+        # lit-edge crescent (same centre -- an offset ring reads as a bubble)
+        d2 = ImageDraw.Draw(img, "RGBA")
+        d2.arc((cx - r, cy - r, cx + r, cy + r), start=235, end=305,
+               fill=(225, 240, 255, 255), width=max(3, r // 9))
+
+    def smooth_ridge(base_y, amp, freq, fill, rim=None):
+        # ONE phase per ridge: drawing rng.uniform() inside the per-x
+        # comprehension gave every vertex its own phase -- pure noise,
+        # rendered as sawtooth teeth in the viewed v4 sheet.
+        phase0 = rng.uniform(0, 6.28)
+        ridge = [(x, base_y + amp * math.sin(freq * 2 * math.pi * x / width
+                                              + phase0))
+                 for x in range(0, width + 8, 8)]
+        draw.polygon([(0, height), *ridge, (width, height)], fill=fill)
+        if rim:
+            draw.line(ridge, fill=rim, width=3, joint="curve")
+        return ridge
+
+    def grounded_rocket(cx, base_y, scale, body=(232, 236, 244)):
+        bw = int(width * 0.085 * scale)
+        bh = int(height * 0.13 * scale)
+        top = base_y - bh
+        draw.polygon([(cx, top - int(bh * 0.45)), (cx + bw // 2, top),
+                      (cx - bw // 2, top)], fill=(206, 96, 84, 255))
+        draw.rectangle((cx - bw // 2, top, cx + bw // 2, base_y), fill=body + (255,))
+        draw.rectangle((cx - bw // 2, int(top + bh * 0.55), cx + bw // 2,
+                        int(top + bh * 0.70)), fill=(64, 96, 168, 255))
+        draw.polygon([(cx - bw // 2, base_y), (cx + bw // 2, base_y),
+                      (cx + bw, base_y + int(bh * 0.28)),
+                      (cx - bw, base_y + int(bh * 0.28))], fill=(40, 44, 64, 255))
+        for k in range(10):
+            a = 210 - k * 18
+            gy = base_y + int(bh * 0.28) + k * 8
+            draw.ellipse((cx - bw // 3 + k, gy, cx + bw // 3 - k, gy + 14),
+                         fill=(255, 176 + k * 5, 92, max(24, a)))
+
+    if arch == 0:
+        # DUSK HORIZON: warm bright sky over a smooth dark ridge --
+        # horizontal light/dark split at ~70% (v3's look, kept).
+        bands = [(20, 24, 74), (86, 48, 120), (186, 92, 132), (252, 158, 104)]
+        for step in range(44):
+            t = step / 43.0
+            seg = min(2, int(t * 3))
+            tt = t * 3 - seg
+            a, b = bands[seg], bands[seg + 1]
+            col = tuple(int(a[c] + (b[c] - a[c]) * tt) for c in range(3))
+            y0 = int(step * height * 0.70 / 44)
+            y1 = int((step + 1) * height * 0.70 / 44) + 1
+            draw.rectangle((0, y0, width, y1), fill=col + (255,))
+        stars(ImageDraw.Draw(img, "RGBA"), 60, lo=160, hi=235)
+        smooth_ridge(int(height * 0.70), int(height * 0.045), 1.6,
+                     (14, 12, 28, 255), rim=(255, 196, 148, 235))
+        grounded_rocket(rng.randrange(int(width * 0.24), int(width * 0.7)),
+                        int(height * 0.70) + 4, 1.0)
+
+    elif arch == 1:
+        # GIANT PLANET: one huge soft-shaded sphere dominating the left.
+        # Luma lifted vs v5: this frame and the crescent world (arch4)
+        # are both dark-sphere-plus-arc, and their rendered pair sat at
+        # 26.9 -- 0.9 above the QC floor. A brighter planet buys margin.
+        draw.rectangle((0, 0, width, height), fill=(11, 15, 34, 255))
+        stars(ImageDraw.Draw(img, "RGBA"), 120)
+        blur_planet(int(width * 0.34), int(height * 0.44),
+                    int(min(width, height) * 0.33), (162, 202, 250), (34, 46, 88))
+        draw.ellipse((int(width * 0.80), int(height * 0.78),
+                      int(width * 0.80) + 14, int(height * 0.78) + 14),
+                     fill=(232, 240, 255, 255))
+
+    elif arch == 2:
+        # SUNLIT LIMB: the overall-BRIGHT frame -- an orbital dawn with a
+        # glowing planet limb curving across the lower third. High luma
+        # everywhere: the anti-dark shot, no meadow, pure space.
+        top = (250, 244, 230)
+        mid = (244, 214, 168)
+        for step in range(40):
+            t = step / 39.0
+            col = tuple(int(top[c] + (mid[c] - top[c]) * t) for c in range(3))
+            y0 = int(step * height / 40)
+            draw.rectangle((0, y0, width, y1 := y0 + height // 40 + 1), fill=col + (255,))
+        # sun glow (blurred disc, top-right)
+        sun = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        sx, sy, sr = int(width * 0.74), int(height * 0.22), int(min(width, height) * 0.13)
+        ImageDraw.Draw(sun).ellipse((sx - sr, sy - sr, sx + sr, sy + sr),
+                                    fill=(255, 252, 230, 255))
+        sun = sun.filter(ImageFilter.GaussianBlur(radius=max(8, sr // 3)))
+        img.paste(sun, (0, 0), sun)
+        # planet limb: huge dark sphere rising from the bottom (bright
+        # atmosphere rim on its top edge)
+        lr = int(width * 1.5)
+        lc_x, lc_y = width // 2, height + lr - int(height * 0.30)
+        limb = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        ImageDraw.Draw(limb).ellipse((lc_x - lr, lc_y - lr, lc_x + lr, lc_y + lr),
+                                     fill=(58, 74, 110, 255))
+        limb = limb.filter(ImageFilter.GaussianBlur(radius=6))
+        img.paste(limb, (0, 0), limb)
+        d2 = ImageDraw.Draw(img, "RGBA")
+        d2.arc((lc_x - lr, lc_y - lr, lc_x + lr, lc_y + lr),
+               start=200, end=340, fill=(255, 244, 220, 255), width=max(4, width // 90))
+        # small craft silhouette crossing the bright sky
+        cx, cy = int(width * 0.30), int(height * 0.34)
+        d2.rectangle((cx - 26, cy - 7, cx + 26, cy + 7), fill=(36, 40, 58, 255))
+        d2.rectangle((cx - 7, cy - 16, cx + 7, cy + 16), fill=(36, 40, 58, 255))
+        d2.ellipse((cx + 24, cy - 4, cx + 34, cy + 4), fill=(210, 150, 90, 255))
+
+    elif arch == 3:
+        # NEBULA STREAK: one soft blurred diagonal band (blur layer --
+        # no ellipse chains) across a dark starfield.
+        draw.rectangle((0, 0, width, height), fill=(14, 10, 36, 255))
+        stars(ImageDraw.Draw(img, "RGBA"), 100)
+        band = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        bd = ImageDraw.Draw(band)
+        for k in range(30):
+            t = k / 29.0
+            x0 = int(-width * 0.15 + t * width * 1.3)
+            y0 = int(height * 1.05 - t * height * 1.25)
+            r = int(min(width, height) * (0.20 + 0.11 * math.sin(math.pi * t)))
+            col = (170, 132, 250) if k % 2 == 0 else (110, 190, 250)
+            bd.ellipse((x0 - r, y0 - r, x0 + r, y0 + r), fill=col + (95,))
+        band = band.filter(ImageFilter.GaussianBlur(radius=max(16, min(width, height) // 14)))
+        img.paste(band, (0, 0), band)
+        blur_planet(int(width * 0.76), int(height * 0.74),
+                    int(min(width, height) * 0.11), (238, 204, 156), (96, 64, 62))
+
+    elif arch == 4:
+        # CRESCENT WORLD: near-black frame with a large dark sphere in
+        # the bottom-right, lit only by a thin bright arc.
+        draw.rectangle((0, 0, width, height), fill=(5, 6, 14, 255))
+        stars(ImageDraw.Draw(img, "RGBA"), 130, lo=60, hi=215)
+        # Sphere at MID-right (not bottom): the ken-burns base darkens
+        # the bottom hard (0.66), which flattened this archetype against
+        # the rocket-climb streak (measured 17.6 < 26 at the bottom).
+        r = int(min(width, height) * 0.36)
+        cx, cy = int(width * 0.80), int(height * 0.56)
+        pl = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        ImageDraw.Draw(pl).ellipse((cx - r, cy - r, cx + r, cy + r),
+                                   fill=(34, 44, 84, 255))
+        pl = pl.filter(ImageFilter.GaussianBlur(radius=3))
+        img.paste(pl, (0, 0), pl)
+        d2 = ImageDraw.Draw(img, "RGBA")
+        # wide lit crescent on the upper-left edge: a big bright ARC is
+        # this archetype's whole coarse signature (dark frame vs A3/A5).
+        d2.arc((cx - r, cy - r, cx + r, cy + r), start=120, end=240,
+               fill=(232, 244, 255, 255), width=max(8, r // 5))
+        d2.arc((cx - r + 10, cy - r + 10, cx + r - 10, cy + r - 10),
+               start=135, end=225, fill=(170, 212, 255, 230), width=max(4, r // 10))
+
     else:
-        draw.rectangle((0, ground_y, width, height), fill=(10, 9, 20, 255))
-        draw.line((0, ground_y, width, ground_y), fill=(255, 255, 255, 60), width=1)
+        # ROCKET CLIMB: dark sky, a bright exhaust streak rising from
+        # the bottom centre (vertical bright streak light map).
+        draw.rectangle((0, 0, width, height), fill=(9, 11, 28, 255))
+        stars(ImageDraw.Draw(img, "RGBA"), 95)
+        cx = width // 2 + rng.randrange(-width // 10, width // 10)
+        streak = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        sd = ImageDraw.Draw(streak)
+        # Wide, hot launch glow: this archetype's coarse signature is an
+        # overall BRIGHT lower half (mean luma ~50 vs the crescent frame's
+        # ~17 -- dark-with-one-blob frames chained together at 18 < 26).
+        for k in range(44):
+            t = k / 43.0
+            y0 = int(height * (1.04 - 0.78 * t))
+            half = int(width * (0.20 - 0.13 * t))
+            a = 255
+            col = (255, 236, 180) if t < 0.45 else (190, 224, 255)
+            sd.ellipse((cx - half, y0 - half // 2, cx + half, y0 + half // 2),
+                       fill=col + (a,))
+        streak = streak.filter(ImageFilter.GaussianBlur(radius=max(8, width // 30)))
+        img.paste(streak, (0, 0), streak)
+        # Ambient launch glow floor: the hot streak alone zoomed OUT to a
+        # mostly-dark frame (measured 26.8 vs the crescent world at some
+        # crops). A warm bottom gradient keeps this archetype's lower
+        # half lifted at EVERY ken-burns progress.
+        gh = height // 2
+        grad = Image.new("RGBA", (1, gh))
+        for y in range(gh):
+            t = y / max(gh - 1, 1)
+            a = int(18 + 96 * (t ** 1.6))
+            grad.putpixel((0, y), (255, 196, 130, a))
+        grad = grad.resize((width, gh))
+        img.paste(grad, (0, height - gh), grad)
+        # small rocket at the streak head
+        top = int(height * 0.24)
+        bw = int(width * 0.07)
+        d2 = ImageDraw.Draw(img, "RGBA")
+        d2.polygon([(cx, top - int(bw * 0.9)), (cx + bw // 2, top + int(bw * 0.5)),
+                    (cx - bw // 2, top + int(bw * 0.5))], fill=(226, 232, 240, 255))
+        d2.rectangle((cx - bw // 2, top + int(bw * 0.5), cx + bw // 2, top + int(bw * 2.4)),
+                     fill=(226, 232, 240, 255))
+        d2.polygon([(cx - bw // 2, top + int(bw * 2.4)), (cx + bw // 2, top + int(bw * 2.4)),
+                    (cx, top + int(bw * 3.1))], fill=(206, 96, 84, 255))
 
     return img
 

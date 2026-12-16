@@ -769,21 +769,40 @@ class VideoBrollFrameTests(unittest.TestCase):
             shutil.rmtree(tmp, ignore_errors=True)
 
     def test_anime_plate_is_distinct_and_textless(self):
-        """The code-drawn anime plate must differ structurally across
-        shots (variety gate) and never render text (watermark ban)."""
+        """Media-QC contract (PR-B): CHANNEL_MEDIA_QC_V1 samples the
+        RENDERED video (ken-burns crop + darken overlays), greyscales to
+        8x8, and counts a new picture only when mean-abs-diff > 26.0 --
+        run 49728010631 failed fail-closed with 4 < 6 because raw-plate
+        variety collapsed after render. Assert the real pipeline: every
+        cross-archetype rendered pair clears the gate with margin, and
+        the greedy QC clustering over those frames finds >= 6 pictures.
+        """
         from scripts import ch3_asset_render_engine as engine
+        from scripts import empire_studio_assets as studio
 
-        sigs = []
-        for i in range(6):
-            img = engine._ch3_anime_backdrop(540, 960, i, 41)
-            g = img.convert("L").resize((8, 8))
-            sigs.append(list(g.getdata()))
-        diffs = [
-            sum(abs(a - b) for a, b in zip(sigs[i], sigs[j])) // 64
-            for i in range(6)
-            for j in range(i + 1, 6)
-        ]
-        self.assertGreaterEqual(min(diffs), 6, diffs)
+        def rendered_sig(idx, progress):
+            plate = engine._ch3_anime_backdrop(1080, 1920, idx, 41)
+            frame = studio.render_ken_burns_frame(
+                plate, width=1080, height=1920, progress=progress,
+                shot_index=idx, darken_top=0.42, darken_bottom=0.66)
+            return list(frame.convert("L").resize((8, 8)).getdata())
+
+        sigs = [(i, p, rendered_sig(i, p))
+                for i in range(6) for p in (0.15, 0.85)]
+        cross = [sum(abs(a - b) for a, b in zip(sigs[x][2], sigs[y][2])) / 64.0
+                 for x in range(len(sigs)) for y in range(x + 1, len(sigs))
+                 if sigs[x][0] != sigs[y][0]]
+        # QC threshold is 26.0; >= 28 keeps render/edition jitter above it
+        # (measured floor across editions: 30.5).
+        self.assertGreaterEqual(min(cross), 28.0, cross)
+        # Greedy clustering exactly as count_distinct_pictures does it.
+        distinct = []
+        for _, _, sig in sigs:
+            nearest = min((sum(abs(a - b) for a, b in zip(sig, d)) / 64.0
+                           for d in distinct), default=999.0)
+            if nearest > 26.0:
+                distinct.append(sig)
+        self.assertGreaterEqual(len(distinct), 6, len(distinct))
         # size sanity + RGB
         img = engine._ch3_anime_backdrop(540, 960, 2, 41)
         self.assertEqual(img.size, (540, 960))
