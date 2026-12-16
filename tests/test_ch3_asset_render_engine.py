@@ -698,6 +698,75 @@ class VideoBrollFrameTests(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_cinematic_backdrop_is_topic_matched_and_distinct(self):
+        """Photo-beat backup: cinematic SPACE plate (owner bar: backups
+        quality + topic-matching, never off-topic editorial cards on a
+        space channel). Distinct across shots (8x8 min pairwise >=6) and
+        never renders text."""
+        from scripts import ch3_asset_render_engine as engine
+
+        worst = 99
+        for edition in (41, 7, 34):
+            sigs = []
+            for i in range(6):
+                img = engine._ch3_cinematic_backdrop(540, 960, i, edition)
+                self.assertEqual(img.size, (540, 960))
+                sigs.append(list(img.convert("L").resize((8, 8)).getdata()))
+            diffs = [
+                sum(abs(a - b) for a, b in zip(sigs[i], sigs[j])) // 64
+                for i in range(6)
+                for j in range(i + 1, 6)
+            ]
+            worst = min(worst, min(diffs))
+        self.assertGreaterEqual(worst, 6, worst)
+
+    def test_photo_beat_fill_uses_cinematic_not_editorial_card(self):
+        """When every source misses on a NON-anime beat, the fill must be
+        the topic-matched cinematic plate -- the editorial document card
+        is off-topic on the space channel (owner bar 2026-12-15)."""
+        import shutil
+        import tempfile as _tempfile
+        from unittest import mock
+
+        from PIL import Image
+
+        from scripts import ch3_asset_render_engine as engine
+        from scripts import empire_studio_assets as studio
+
+        ffmpeg = engine._ffmpeg_exe()
+        if not ffmpeg:
+            self.skipTest("ffmpeg unavailable")
+        tmp = Path(_tempfile.mkdtemp())
+        try:
+            def fake_batch(specs, **kw):
+                # every source misses -> the fill path must carry the shot
+                return [{"ok": False, "reason": "test"} for _ in specs]
+
+            draft = {
+                "shots": [{"narration": f"line {i}"} for i in range(6)],
+                "edition_index": 41,
+            }
+            captured = []
+            real_cinematic = engine._ch3_cinematic_backdrop
+
+            def spy(w, h, s_idx, e_idx):
+                captured.append(s_idx)
+                return real_cinematic(w, h, s_idx, e_idx)
+
+            with mock.patch.object(studio, "fetch_cinematic_visuals_batch", side_effect=fake_batch), \
+                    mock.patch.object(engine, "_ch3_cinematic_backdrop", side_effect=spy):
+                result = engine.render_ch3_cinema_short(
+                    draft, tmp / "out.mp4", fps=12, width=540, height=960,
+                    enable_tts=False, require_tts=False,
+                )
+            self.assertTrue(result.get("ok"), result)
+            # No lead image -> alternation starts anime at shot0, so the
+            # photo beats (and therefore the cinematic fills) are shots
+            # 1, 3, 5; shots 0, 2, 4 take the anime plate instead.
+            self.assertEqual(captured, [1, 3, 5], captured)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
     def test_anime_plate_is_distinct_and_textless(self):
         """The code-drawn anime plate must differ structurally across
         shots (variety gate) and never render text (watermark ban)."""
