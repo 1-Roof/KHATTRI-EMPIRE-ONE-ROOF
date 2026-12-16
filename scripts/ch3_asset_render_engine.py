@@ -1864,7 +1864,19 @@ def render_ch3_cinema_short(
                 pending_specs.append(spec)
                 pending_indices.append(idx)
 
-        if pending_specs and studio is not None:
+        # PR725 gives every pending spec visual_style=anime_inspired, so
+        # the whole batch would be an anime-only request list. Live run
+        # 49733128218 proved that is still not safe: the AI leg answered
+        # OFF-style once (Flux + enhance=true diluted the anime tail and
+        # returned a photoreal astronaut frame -- sources
+        # pollinations_flux:1 among procedural_studio:5). Owner bar:
+        # consistent anime style, no photo looks. The animated channel
+        # therefore never asks a remote model for its picture; every beat
+        # is drawn locally (measured distinctness floor 30.5 > 26).
+        all_animated = bool(pending_specs) and all(
+            sp.get("visual_style") == "anime_inspired" for sp in pending_specs
+        )
+        if pending_specs and studio is not None and not all_animated:
             batch_fn = getattr(studio, "fetch_cinematic_visuals_batch", None)
             # allow_wikimedia=False: the owner banned Wikimedia scene images
             # for CH3 as well ("wikimedia nhi", 2026-12-14). Every spec now
@@ -1909,9 +1921,6 @@ def render_ch3_cinema_short(
         # archive.org leg must not inject real footage into the style.
         # The machinery stays wired for a future photo context; this
         # channel simply never qualifies (all specs carry the style).
-        all_animated = bool(pending_specs) and all(
-            sp.get("visual_style") == "anime_inspired" for sp in pending_specs
-        )
         if (
             studio is not None
             and allow_remote

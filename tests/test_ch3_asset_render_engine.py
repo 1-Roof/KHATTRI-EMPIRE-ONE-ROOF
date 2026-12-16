@@ -642,9 +642,13 @@ class VideoBrollFrameTests(unittest.TestCase):
     still legs remain the fallback)."""
 
     def test_every_beat_is_anime_styled_and_lead_photo_is_dropped(self):
-        """Owner direction2026-12-15: the channel identity must be
-        visible every video -- scene beats alternate anime-inspired and
-        real photograph; the lead shot keeps the real story photo."""
+        """Owner direction 2026-12-16: animated start to finish, one
+        consistent anime style, no photo looks. Since run 49733128218
+        (an AI answer came back off-style) the animated channel never
+        calls the remote batch at all -- decisive: batch spy must stay
+        empty, every fill must be the anime plate, and the cinematic
+        photo plate must stay unreachable (so no lead photo can ever
+        be fetched)."""
         import shutil
         import subprocess as sp
         import tempfile as _tempfile
@@ -664,37 +668,40 @@ class VideoBrollFrameTests(unittest.TestCase):
 
             def fake_batch(specs, **kw):
                 captured.extend(dict(sp_) for sp_ in specs)
-                out = []
-                for sp_spec in specs:
-                    kp = Path(sp_spec["out_path"])
-                    kp.parent.mkdir(parents=True, exist_ok=True)
-                    if sp_spec.get("visual_style") == "anime_inspired":
-                        engine._ch3_anime_backdrop(360, 640, 1, 41).save(kp)
-                    else:
-                        Image.new("RGB", (360, 640), (0, 160, 0)).save(kp)
-                    out.append({"ok": True, "source": "test", "path": str(kp)})
-                return out
+                return [{"ok": False, "reason": "must-not-run"} for _ in specs]
 
             draft = {
                 "shots": [{"narration": f"line {i}"} for i in range(6)],
                 "edition_index": 41,
                 "lead_image_url": "https://www.nasa.gov/lead.jpg",
+                "topic_id": "test-every-beat",
             }
-            with mock.patch.object(studio, "fetch_cinematic_visuals_batch", side_effect=fake_batch):
+            anime_calls: list[int] = []
+            cinematic_calls: list[int] = []
+            real_anime = engine._ch3_anime_backdrop
+            real_cinematic = engine._ch3_cinematic_backdrop
+
+            def spy_anime(w, h, s_idx, e_idx):
+                anime_calls.append(s_idx)
+                return real_anime(w, h, s_idx, e_idx)
+
+            def spy_cinematic(w, h, s_idx, e_idx):
+                cinematic_calls.append(s_idx)
+                return real_cinematic(w, h, s_idx, e_idx)
+
+            with mock.patch.object(studio, "fetch_cinematic_visuals_batch", side_effect=fake_batch),                     mock.patch.object(engine, "_ch3_anime_backdrop", side_effect=spy_anime),                     mock.patch.object(engine, "_ch3_cinematic_backdrop", side_effect=spy_cinematic):
                 result = engine.render_ch3_cinema_short(
                     draft, tmp / "out.mp4", fps=12, width=540, height=960,
-                    enable_tts=False, require_tts=False,
+                    enable_tts=False, require_tts=False, root=tmp,
                 )
             self.assertTrue(result.get("ok"), result)
-            # Owner direction 2026-12-16: animated start to finish, one
-            # consistent style -- every beat (lead included) is anime and
-            # no spec may carry a real-photo lead.
-            styles = [c.get("visual_style") for c in captured]
-            self.assertEqual(styles, ["anime_inspired"] * 6, styles)
-            self.assertFalse(
-                any(c.get("lead_image_url") for c in captured),
-                "lead photo must not be fetched on an animated-only channel",
-            )
+            # No remote picture request at all: with the batch unreachable
+            # there is nowhere for a real-photo lead to be fetched from.
+            self.assertEqual(captured, [], captured)
+            # Every beat (lead included) is drawn as the anime plate.
+            self.assertEqual(sorted(anime_calls), list(range(6)), anime_calls)
+            # The cinematic photo plate stays a photo-context-only path.
+            self.assertEqual(cinematic_calls, [], cinematic_calls)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
@@ -745,6 +752,7 @@ class VideoBrollFrameTests(unittest.TestCase):
             draft = {
                 "shots": [{"narration": f"line {i}"} for i in range(6)],
                 "edition_index": 41,
+                "topic_id": "test-animated-fill",
             }
             captured = []
             real_cinematic = engine._ch3_cinematic_backdrop
@@ -757,7 +765,7 @@ class VideoBrollFrameTests(unittest.TestCase):
                     mock.patch.object(engine, "_ch3_cinematic_backdrop", side_effect=spy):
                 result = engine.render_ch3_cinema_short(
                     draft, tmp / "out.mp4", fps=12, width=540, height=960,
-                    enable_tts=False, require_tts=False,
+                    enable_tts=False, require_tts=False, root=tmp,
                 )
             self.assertTrue(result.get("ok"), result)
             # Every beat is anime-styled on CH3 now: the fill must route
@@ -809,9 +817,13 @@ class VideoBrollFrameTests(unittest.TestCase):
 
     def test_video_broll_is_gated_off_on_the_animated_channel(self):
         """Owner direction 2026-12-16: CH3 = animated start to finish,
-        no real-person footage or random video clips. The archive.org
-        machinery stays wired (future photo context) but an all-anime
-        render must never call it -- decisive: spy on the fetch."""
+        no real-person footage, no random video clips, no photo looks.
+        The archive.org and remote-image machinery stays wired (future
+        photo context) but an all-anime render must never call EITHER
+        -- decisive: spy on both fetches. Run 49733128218 showed the
+        AI leg answering off-style once (photoreal astronaut frame from
+        pollinations_flux), so the batch gate matters as much as the
+        video gate."""
         import shutil
         import subprocess as sp
         import tempfile as _tempfile
@@ -835,7 +847,10 @@ class VideoBrollFrameTests(unittest.TestCase):
                 check=True, timeout=60,
             )
 
+            batch_calls = []
+
             def fake_batch(specs, **kw):
+                batch_calls.append(len(specs))
                 out = []
                 for sp_spec in specs:
                     kp = Path(sp_spec["out_path"])
@@ -854,6 +869,7 @@ class VideoBrollFrameTests(unittest.TestCase):
             draft = {
                 "shots": [{"narration": f"line {i}"} for i in range(4)],
                 "edition_index": 1,
+                "topic_id": "test-video-gate",
             }
             out_mp4 = tmp / "out.mp4"
             with mock.patch.object(studio, "fetch_cinematic_visuals_batch", side_effect=fake_batch), \
@@ -862,12 +878,17 @@ class VideoBrollFrameTests(unittest.TestCase):
                 # every remote leg the engine is willing to call
                 result = engine.render_ch3_cinema_short(
                     draft, out_mp4, fps=12, width=540, height=960,
-                    enable_tts=False, require_tts=False,
+                    enable_tts=False, require_tts=False, root=tmp,
                 )
             self.assertTrue(result.get("ok"), result)
             self.assertEqual(
                 video_calls, [],
                 "real-footage b-roll must never run on the animated channel",
+            )
+            self.assertEqual(
+                batch_calls, [],
+                "remote image batch must never run on the animated channel "
+                "(an AI answer can come back off-style -- run 49733128218)",
             )
             self.assertTrue(out_mp4.is_file())
         finally:
