@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-16T21:26:01+00:00",
+  "updated_at_utc": "2026-12-17T05:58:54+00:00",
   "ok": true,
   "repository_ok": true,
   "cloud_host": {
@@ -18,7 +18,7 @@
   "render_probe": {
     "ok": true,
     "skipped": false,
-    "cloud_percent": 100.0,
+    "cloud_percent": 90.0,
     "source": null,
     "evidence_age_hours": null
   },
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-16T21:25:57.293834+00:00",
+    "generated_at_utc": "2026-12-17T05:58:51.443737+00:00",
     "ok": true,
     "gates_checked": 6,
     "locked_lanes": [
@@ -80,37 +80,37 @@
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
     "tracked_videos": 51,
-    "total_video_views": 4334
+    "total_video_views": 4037
   },
   "live_signal_count": 7,
   "top_live_signals": [
     {
+      "source": "NASA Breaking",
+      "title": "APOD: 2026 December 17 \u2013 Geminids Between Winter Walnut Trees"
+    },
+    {
       "source": "Space.com",
-      "title": "'Rogue One' at 10: Why didn't Lucasfilm learn more lessons from the 'Star Wars' film that broke the mold?"
+      "title": "'Star Trek' head Alex Kurtzman to depart, as Skydance eyes HBO to develop new prestige Trek series"
     },
     {
       "source": "BBC Technology",
-      "title": "Google to pay record $1bn over 'pushing' AI tools on children and schools"
+      "title": "Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-attacks"
     },
     {
       "source": "Hacker News",
-      "title": "Own Your Phone Initiative"
+      "title": "Linux privilege escalation on every kernel from v4.20"
     },
     {
       "source": "Ars Technica",
       "title": "One of the most critical Windows vulnerabilities ever keeps getting hammered"
     },
     {
+      "source": "NASA Breaking",
+      "title": "Terra\u2019s Parting Shot"
+    },
+    {
       "source": "Space.com",
-      "title": "On this day in space! Dec. 16, 1962: NASA launches Explorer 16 spacecraft to hunt micrometeoroids near Earth"
-    },
-    {
-      "source": "BBC Technology",
-      "title": "US states sue OpenAI, Anthropic and Google to stop 'ultrahazardous' AI"
-    },
-    {
-      "source": "Hacker News",
-      "title": "The End of Anna's Archive"
+      "title": "'Rogue One' at 10: Why didn't Lucasfilm learn more lessons from the 'Star Wars' film that broke the mold?"
     }
   ],
   "honesty_boundaries": {

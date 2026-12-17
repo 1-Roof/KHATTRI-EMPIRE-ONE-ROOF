@@ -3,13 +3,13 @@
  "engine": {
   "best_by_total_return": "sma_cross",
   "freshness": {
-   "as_of": "2026-12-16",
+   "as_of": "2026-12-17",
    "last_bar": "2026-12-16",
    "max_stale_days": 5,
    "ok": true,
    "reason": null,
    "schema": "BACKTEST_FRESHNESS_V1",
-   "stale_days": 0
+   "stale_days": 1
   },
   "honesty_boundaries": {
    "best_of_n_is_not_a_live_edge": true,
@@ -130,7 +130,7 @@
   }
  },
  "first_date": "2025-12-17",
- "generated_utc": "2026-12-16T21:26:01+00:00",
+ "generated_utc": "2026-12-17T05:58:55+00:00",
  "last_close": 6974.080078,
  "last_date": "2026-12-16",
  "paper_only": true,
