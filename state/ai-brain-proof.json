@@ -1,8 +1,8 @@
 {
   "schema": "EMPIRE_AI_BRAIN_PROOF_V1",
-  "observed_at_utc": "2026-12-17T12:50:50.068196+00:00",
+  "observed_at_utc": "2026-12-17T13:36:29.971687+00:00",
   "question": "Reply with exactly one word: GREEN",
-  "latency_seconds": 40.91,
+  "latency_seconds": 40.47,
   "result": {
     "answered": true,
     "answer": "GREEN",
