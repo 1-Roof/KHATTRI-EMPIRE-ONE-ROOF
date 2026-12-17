@@ -668,3 +668,28 @@ class PageChromeAndTitleTagTests(unittest.TestCase):
             self.assertTrue(d["hook"].endswith("Space Force?"), d["hook"])
             self.assertNotIn("(photos)", d["hook"] + d["shots"][0]["on_screen"])
             self.assertIn("SPACE FORCE", d["shots"][0]["on_screen"])
+
+    def test_sentence_split_never_breaks_abbreviations_domains_or_parens(self):
+        # 2026-12-17: "(Dec. 17)" split into "(Dec." + "17), sending..."
+        # shipped "17 SENDING MYSTERY PAYLOADS" as an on-screen headline.
+        self.assertEqual(
+            feed._split_sentences(
+                "SpaceX launched the mission early this morning "
+                "(Dec. 17), sending payloads to orbit. Watch how Space.com connects this."
+            ),
+            [
+                "SpaceX launched the mission early this morning "
+                "(Dec. 17), sending payloads to orbit.",
+                "Watch how Space.com connects this.",
+            ],
+        )
+        # domain period has no whitespace after it; abbreviations keep
+        # their sentence; plain sentence-final periods still split.
+        self.assertEqual(
+            feed._split_sentences("Experts at NASA. The agency said U.S. forces watched."),
+            ["Experts at NASA.", "The agency said U.S. forces watched."],
+        )
+        self.assertEqual(
+            feed._split_sentences("Dr. Smith agreed with the plan."),
+            ["Dr. Smith agreed with the plan."],
+        )
