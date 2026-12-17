@@ -127,11 +127,46 @@ def validate_empire_direction() -> dict:
         except Exception:
             pass
 
+    # Check scaling & SEO master architecture
+    scaling_file = ROOT / "config" / "empire-master-scaling-and-seo-architecture.json"
+    scaling_valid = False
+    if scaling_file.is_file():
+        try:
+            scale_data = json.loads(scaling_file.read_text(encoding="utf-8"))
+            if (
+                scale_data.get("schema") == "KHATTRI_EMPIRE_MASTER_SCALING_AND_SEO_V1"
+                and len(scale_data.get("exponential_cadence_ladder", {}).get("stages", [])) == 5
+                and len(scale_data.get("audience_views_ambition_ladder", {}).get("milestones", [])) == 6
+                and len(scale_data.get("universal_seo_and_description_architecture", {}).get("description_universal_blueprint", [])) == 7
+            ):
+                scaling_valid = True
+        except Exception:
+            scaling_valid = False
+    results["scaling_and_seo_valid"] = scaling_valid
+
+    # Check multipliers matrix
+    mult_file = ROOT / "config" / "empire-10x-100x-multipliers-matrix.json"
+    multipliers_valid = False
+    if mult_file.is_file():
+        try:
+            mult_data = json.loads(mult_file.read_text(encoding="utf-8"))
+            if (
+                mult_data.get("schema") == "KHATTRI_EMPIRE_10X_100X_MULTIPLIERS_V1"
+                and len(mult_data.get("multiplier_10x_cinematic_polish", {}).get("channels", {})) == 5
+                and len(mult_data.get("multiplier_100x_speed_and_scale_ambition", {}).get("architectural_pillars", [])) == 5
+            ):
+                multipliers_valid = True
+        except Exception:
+            multipliers_valid = False
+    results["multipliers_valid"] = multipliers_valid
+
     results["ok"] = bool(
         results["pillars_intact"] == len(EXPECTED_15_PILLARS)
         and results["target_architecture_valid"]
         and results["bans_enforced"]
         and results["directives_verified"]
+        and results["scaling_and_seo_valid"]
+        and results["multipliers_valid"]
     )
 
     return results
