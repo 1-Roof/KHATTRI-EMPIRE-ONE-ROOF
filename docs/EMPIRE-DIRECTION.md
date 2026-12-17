@@ -403,3 +403,10 @@ actions; no paid resources used anywhere in this chain.
   - Enforced in `scripts/instagram_asset_render_engine.py` (`allow_wikimedia=False`),
     `scripts/ch1_video_assembler.py`, `scripts/ch3_asset_render_engine.py`,
     and pinned by unit tests.
+
+- **OWNER DIRECTION (2026-12-17): INSTAGRAM BRAND LOCK & AUTO-UNLIST OF POOR CONTENT:**
+  - **Instagram Brand:** Veloce Desk cancelled; active identity confirmed as **AURUM LOOM**
+    (Cyber-Gold on Dark, single idea luxury editorial visual storydesk).
+  - **Zero Poor Quality & Auto-Unlist:** Across all channels, poor-quality /
+    underperforming videos (`UNDERPERFORMER_GHATIYA`) must be auto-unlisted so channel
+    views and reputation are never dragged down. Quality bar is strictly `PREMIUM_100`.
