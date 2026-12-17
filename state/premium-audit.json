@@ -6,22 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-13T12:52:45.022320+00:00",
-   "subject": "credible-threat-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/credible-threat-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-13T14:48:27.788444+00:00",
    "subject": "forgone-conclusion-long-0",
    "failed_criteria": [],
@@ -2581,7 +2565,16 @@
    "graded_at_utc": "2026-12-17T08:53:39.392629+00:00",
    "subject": "draft",
    "failed_criteria": []
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-17T09:08:09.264468+00:00",
+   "subject": "draft",
+   "failed_criteria": []
   }
  ],
- "updated_at_utc": "2026-12-17T08:53:39.393030+00:00"
+ "updated_at_utc": "2026-12-17T09:08:09.264887+00:00"
 }

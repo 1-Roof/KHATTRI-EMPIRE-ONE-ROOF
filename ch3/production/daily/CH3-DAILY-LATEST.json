@@ -1,27 +1,27 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "e84bd82a4804",
+  "topic_id": "ccf6246513bc",
   "edition_index": 50,
-  "title": "SpaceX launches classified mission to orbit for the U.S. Space Force (photos) #Shorts",
+  "title": "SpaceX launches classified mission to orbit for the U.S. Space Force #Shorts",
   "source_domain": "SPACE.COM",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-17T08:53:39+00:00",
+  "generated_at": "2026-12-17T09:08:08+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What should you look for in SpaceX launches classified mission to orbit for the U.S. Space?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: SpaceX launches classified mission to orbit for the U.S. Space Force (photos). Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What should you look for in SpaceX launches classified mission to orbit for the U.S. Space?\n\nSpaceX launched the classified USSF-491 mission for the U.S. Space Force early this morning (Dec. 17), sending mystery payloads to orbit from California's central coast.\n\nSource: https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-space-force-classified-ussf-491-mission\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What should you look for in SpaceX launches classified mission to orbit for the U.S. Space Force?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: SpaceX launches classified mission to orbit for the U.S. Space Force. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What should you look for in SpaceX launches classified mission to orbit for the U.S. Space Force?\n\nSpaceX launched the classified USSF-491 mission for the U.S. Space Force early this morning (Dec. 17), sending mystery payloads to orbit from California's central coast.\n\nSource: https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-space-force-classified-ussf-491-mission\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "SpaceX launches classified mission to orbit for the U.S. Space Force (photos) #Shorts",
-    "hook": "What should you look for in SpaceX launches classified mission to orbit for the U.S. Space?",
-    "caption": "What should you look for in SpaceX launches classified mission to orbit for the U.S. Space?\n\nSpaceX launched the classified USSF-491 mission for the U.S. Space Force early this morning (Dec. 17), sending mystery payloads to orbit from California's central coast.\n\nSource: https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-space-force-classified-ussf-491-mission\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "seo_title": "SpaceX launches classified mission to orbit for the U.S. Space Force #Shorts",
+    "hook": "What should you look for in SpaceX launches classified mission to orbit for the U.S. Space Force?",
+    "caption": "What should you look for in SpaceX launches classified mission to orbit for the U.S. Space Force?\n\nSpaceX launched the classified USSF-491 mission for the U.S. Space Force early this morning (Dec. 17), sending mystery payloads to orbit from California's central coast.\n\nSource: https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-space-force-classified-ussf-491-mission\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
     "primary_keyword": "Space",
     "search_terms": [
       "Space",
@@ -29,8 +29,8 @@
       "classified",
       "mission",
       "orbit",
-      "launches",
       "Force",
+      "launches",
       "look",
       "launched",
       "early",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "ad30d3988c5682e99d1c106baf196367bc6e8c98b4d581917163148d88a9f623",
+    "source_sha256": "8b5eb6d096b3ec5fe00d31624d464aae8ac87d7b88913cbc74bc914e39bf493f",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,11 +65,11 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "SPACEX LAUNCHES CLASSIFIED MISSION TO ORBIT FOR THE U.S. SPACE",
-      "caption": "What should you look for in SpaceX launches classified mission to orbit for the U.S. Space?",
-      "narration": "What should you look for in SpaceX launches classified mission to orbit for the U.S. Space?",
-      "image_prompt": "Dramatic documentary opening shot visualizing SpaceX launches classified mission to orbit for the U.S. Space Force (photos), cinematic editorial photography, moody studio lighting",
-      "editorial_query": "SpaceX launches classified mission to orbit for the U.S. Space Force (photos)"
+      "on_screen": "SPACEX LAUNCHES CLASSIFIED MISSION TO ORBIT FOR THE U.S. SPACE FORCE",
+      "caption": "What should you look for in SpaceX launches classified mission to orbit for the U.S. Space Force?",
+      "narration": "What should you look for in SpaceX launches classified mission to orbit for the U.S. Space Force?",
+      "image_prompt": "Dramatic documentary opening shot visualizing SpaceX launches classified mission to orbit for the U.S. Space Force, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "SpaceX launches classified mission to orbit for the U.S. Space Force"
     },
     {
       "shot_id": 2,
@@ -78,7 +78,7 @@
       "caption": "SpaceX launched the classified USSF-491 mission for the U.S.",
       "narration": "SpaceX launched the classified USSF-491 mission for the U.S.",
       "image_prompt": "Close-up visual scene depicting SpaceX launched the classified USSF-491 mission for the U.S., crisp modern science and technology documentary photography",
-      "editorial_query": "SpaceX launches classified mission to orbit for the U.S. Space Force (photos) SpaceX launched the classified USSF-491 mission for the U.S."
+      "editorial_query": "SpaceX launches classified mission to orbit for the U.S. Space Force SpaceX launched the classified USSF-491 mission for the U.S."
     },
     {
       "shot_id": 3,
@@ -87,7 +87,7 @@
       "caption": "Space Force early this morning (Dec.",
       "narration": "Space Force early this morning (Dec.",
       "image_prompt": "Wide atmospheric documentary frame showing Space Force early this morning (Dec., high contrast natural lighting, 8k",
-      "editorial_query": "SpaceX launches classified mission to orbit for the U.S. Space Force (photos) Space Force early this morning (Dec."
+      "editorial_query": "SpaceX launches classified mission to orbit for the U.S. Space Force Space Force early this morning (Dec."
     },
     {
       "shot_id": 4,
@@ -95,8 +95,8 @@
       "on_screen": "17 SENDING MYSTERY PAYLOADS",
       "caption": "17), sending mystery payloads to orbit from California's central coast.",
       "narration": "17), sending mystery payloads to orbit from California's central coast.",
-      "image_prompt": "Futuristic cinematic perspective on SpaceX launches classified mission to orbit for the U.S. Space Force (photos), dramatic depth of field, rich atmospheric color",
-      "editorial_query": "SpaceX launches classified mission to orbit for the U.S. Space Force (photos) 17), sending mystery payloads to orbit from California's central coast."
+      "image_prompt": "Futuristic cinematic perspective on SpaceX launches classified mission to orbit for the U.S. Space Force, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "SpaceX launches classified mission to orbit for the U.S. Space Force 17), sending mystery payloads to orbit from California's central coast."
     },
     {
       "shot_id": 5,
@@ -104,8 +104,8 @@
       "on_screen": "WATCH HOW SPACE.COM CONNECTS",
       "caption": "Watch how Space.com connects the key evidence behind this.",
       "narration": "Watch how Space.com connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on SpaceX launches classified mission to orbit for the U.S. Space Force (photos), sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "SpaceX launches classified mission to orbit for the U.S. Space Force (photos) Watch how Space.com connects the key evidence behind this."
+      "image_prompt": "Detailed macro analytical lens on SpaceX launches classified mission to orbit for the U.S. Space Force, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "SpaceX launches classified mission to orbit for the U.S. Space Force Watch how Space.com connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing SpaceX launches classified mission to orbit for the U.S. Space Force (photos), cinematic 9:16",
-      "editorial_query": "SpaceX launches classified mission to orbit for the U.S. Space Force (photos) What should you look for in SpaceX launches classified mission to orbit for the U.S. Space?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing SpaceX launches classified mission to orbit for the U.S. Space Force, cinematic 9:16",
+      "editorial_query": "SpaceX launches classified mission to orbit for the U.S. Space Force What should you look for in SpaceX launches classified mission to orbit for the U.S. Space Force?"
     }
   ],
   "voice_roles": [
@@ -127,11 +127,11 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "SpaceX launches classified mission to orbit for the U.S. Space Force (photos)",
+        "title": "SpaceX launches classified mission to orbit for the U.S. Space Force",
         "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-space-force-classified-ussf-491-mission",
-        "captured_at_utc": "2026-12-17T08:53:39+00:00",
-        "snapshot_text": "SpaceX launches classified mission to orbit for the U.S. Space Force (photos) — SpaceX launched the classified USSF-491 mission for the U.S. Space Force early this morning (Dec. 17), sending mystery payloads to orbit from California's central coast. (Reported via Space.com: https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-space-force-classified-ussf-491-mission)",
-        "content_sha256": "e84bd82a48040432c73c6cb241a4163d0ad07b150bbb984266a0a544d0cd7716"
+        "captured_at_utc": "2026-12-17T09:08:08+00:00",
+        "snapshot_text": "SpaceX launches classified mission to orbit for the U.S. Space Force — SpaceX launched the classified USSF-491 mission for the U.S. Space Force early this morning (Dec. 17), sending mystery payloads to orbit from California's central coast. (Reported via Space.com: https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-space-force-classified-ussf-491-mission)",
+        "content_sha256": "ccf6246513bc978a38baa0d849db4cfc48938d8a0f19ca544da22d26412d5e62"
       }
     ],
     "claims": [
