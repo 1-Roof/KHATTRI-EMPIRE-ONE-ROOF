@@ -279,5 +279,61 @@ class ProceduralNoirSceneTests(unittest.TestCase):
         self.assertNotEqual(topic_a.tobytes(), topic_b.tobytes())
 
 
+class TestCH1CameraLegsAreBannedAndMotionIsReal(unittest.TestCase):
+    """Enforce the zoom-pan/slideshow ban on CH1 and verify real scene motion."""
+
+    def test_static_plate_never_moves(self):
+        from PIL import Image
+
+        img = Image.new("RGB", (400, 400), (20, 24, 32))
+        a = assembler._static_plate(img, width=360, height=640)
+        b = assembler._static_plate(img, width=360, height=640)
+        self.assertEqual(a.size, (360, 640))
+        self.assertEqual(b.size, (360, 640))
+        self.assertEqual(a.tobytes(), b.tobytes())
+
+        import inspect
+
+        params = set(inspect.signature(assembler._static_plate).parameters)
+        for camera_param in ("progress", "zoom", "pan", "shot_index", "shot_progress"):
+            self.assertNotIn(camera_param, params)
+
+    def test_assemble_video_has_no_camera_legs(self):
+        """AST enforcement: the CH1 assembler never calls render_ken_burns_frame."""
+        import ast
+        import inspect
+
+        tree = ast.parse(inspect.getsource(assembler.assemble_video))
+        called = {
+            node.func.attr if isinstance(node.func, ast.Attribute)
+            else node.func.id if isinstance(node.func, ast.Name) else ""
+            for node in ast.walk(tree) if isinstance(node, ast.Call)
+        }
+        self.assertNotIn("render_ken_burns_frame", called)
+
+    def test_scene_motion_layer_clears_the_qc_floor_without_a_camera(self):
+        """Honest motion contract: pairs 0.45s apart through the real
+        noir scene motion layer must clear the media-QC floor (0.75) and
+        the strict floor (1.25) on MAX pair delta, from scene motion alone."""
+        from PIL import Image, ImageDraw
+
+        size = (360, 640)
+
+        def canvas(t):
+            base = Image.new("RGBA", size, (12, 15, 20, 255))
+            layer = Image.new("RGBA", size, (0, 0, 0, 0))
+            assembler._draw_noir_scene_motion(
+                ImageDraw.Draw(layer, "RGBA"), width=size[0], height=size[1],
+                t=t, seed=42)
+            return Image.alpha_composite(base, layer).convert("L")
+
+        deltas = []
+        for a, b in ((0.0, 0.45), (3.0, 3.45), (6.0, 6.45), (9.0, 9.45)):
+            pa, pb = canvas(a).tobytes(), canvas(b).tobytes()
+            deltas.append(sum(abs(x - y) for x, y in zip(pa, pb)) / len(pa))
+        self.assertGreaterEqual(max(deltas), 1.25, f"Max delta {max(deltas)} below strict floor 1.25")
+        self.assertGreaterEqual(sum(deltas) / len(deltas), 0.75, f"Mean delta {sum(deltas)/len(deltas)} below floor 0.75")
+
+
 if __name__ == "__main__":
     unittest.main()
