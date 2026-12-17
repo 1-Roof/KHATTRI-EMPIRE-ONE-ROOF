@@ -130,6 +130,10 @@ def evaluate(root: Path = ROOT) -> tuple[dict[str, Any], list[str]]:
         "version": 1,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "channel": "Toonbaazi (CH2)",
+        # Mirrors readonly_control_ready/overall exactly (readiness-gate family
+        # convention): true only when every checkpoint is satisfied. The owner
+        # flag is never flipped here, so an owner-pending state stays honest.
+        "ok": ready,
         "overall": "READY" if ready else "BLOCKED",
         "readonly_control_ready": ready,
         "checks": checks,
@@ -151,6 +155,7 @@ def _blocked(root: Path, reason: str, prior_failures: list[str] | None = None) -
         "version": 1,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "channel": "Toonbaazi (CH2)",
+        "ok": False,
         "overall": "BLOCKED",
         "readonly_control_ready": False,
         "checks": {},

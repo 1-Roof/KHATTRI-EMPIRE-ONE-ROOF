@@ -121,12 +121,23 @@ class TestChannelReadinessNotifier(unittest.TestCase):
         self.assertFalse(ok)
         # DELIBERATE CHANGE (2026-12-08): this expected CH3 at 100/100, but
         # CH3's fifth milestone is `first_asset_produced` and the committed
-        # manifest's `video_path` (ch3/production/rendered/CH3-DRAFT-001.mp4)
-        # does not exist -- ch3/production/rendered/* is gitignored. The gate
-        # now withholds that milestone instead of scoring a paper-only claim,
-        # so the honest live number is 80/100. CH3 returns to 100 the moment a
-        # real render lands at the declared path.
-        self.assertIn("CH3: 80/100 [IN_PROGRESS]", msg)
+        # manifest's `video_path` does not exist on a fresh clone --
+        # ch3/production/rendered/* is gitignored. The gate withholds that
+        # milestone instead of scoring a paper-only claim, so the honest live
+        # number is 80/100. CH3 returns to 100 the moment a real render lands
+        # at the declared path. DELIBERATE CHANGE (2026-12-17): assert the
+        # gate's own rule instead of one fixed branch -- the score follows
+        # whether the manifest's declared render exists on disk right now.
+        manifest = json.loads(
+            (crn.REPO_ROOT / "ch3/production/first-asset-manifest.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        declared = crn.REPO_ROOT / manifest["video_path"]
+        if declared.is_file() and declared.stat().st_size > 0:
+            self.assertIn("CH3: 100/100 [GOD_TIER_100]", msg)
+        else:
+            self.assertIn("CH3: 80/100 [IN_PROGRESS]", msg)
         self.assertIn("Instagram: 100/100 [GOD_TIER_100]", msg)
         self.assertIn("Facebook: 80/100 [IN_PROGRESS]", msg)
         self.assertIn(

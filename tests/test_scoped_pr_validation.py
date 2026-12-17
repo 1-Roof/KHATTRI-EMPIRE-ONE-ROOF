@@ -956,6 +956,33 @@ class ScopedMetadataTests(unittest.TestCase):
             'toonbaazi/output/tb-s01e01/evidence/platform-policy-review.json',
             'tests/test_platform_policy_review_gate.py',
         }
+        expected_changes |= {
+            # The 2026-12-17 bootstrap: the dependency-bump control file, the
+            # render requirements floor raises, and every named ordinary scoped
+            # source this bootstrap changes. Paths are registered, no check is
+            # relaxed, and the deny-by-default allowlist is unchanged.
+            'config/ci-secret-scan-requirements.txt',
+            'requirements-render.txt',
+            '.claude/skills/empire/SKILL.md',
+            'config/empire-10x-100x-multipliers-matrix.json',
+            'config/empire-322-agent-target-architecture.json',
+            'config/empire-master-scaling-and-seo-architecture.json',
+            'config/empire-universal-tier-bar-architecture.json',
+            'config/empire-zero-mistake-safety-architecture.json',
+            'docs/EMPIRE-DIRECTION.md',
+            'scripts/ch2_control_gate.py',
+            'scripts/empire_direction_validator.py',
+            'scripts/overall_ceiling.py',
+            'scripts/production_gate.py',
+            'tests/test_empire_10x_100x_multipliers.py',
+            'tests/test_empire_322_agent_architecture.py',
+            'tests/test_empire_direction_validator.py',
+            'tests/test_empire_master_scaling_and_seo.py',
+            'tests/test_empire_universal_tier_bar.py',
+            'tests/test_empire_zero_mistake_safety.py',
+            'tests/test_production_gate.py',
+            'tests/test_ultimate_workboard.py',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.

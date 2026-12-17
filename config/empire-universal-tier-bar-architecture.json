@@ -1,0 +1,283 @@
+{
+  "schema": "KHATTRI_EMPIRE_UNIVERSAL_TIER_BAR_ARCHITECTURE_V1",
+  "version": "1.0.0",
+  "mandate": "IMMUTABLE_STANDING_LAW",
+  "effective_date_utc": "2026-12-17T00:00:00Z",
+  "scope": "ALL_CHANNELS_ALL_AGENTS_ALL_PLATFORMS",
+  "system_mission": "Enforce granular Tier Bar quality gates, sequential 1-2-4-8-16 verification, 10X craft filter, and 100X scale isolation across every minute detail, asset, agent, and platform in the Khattri Empire.",
+  "tier_bar_classification": {
+    "tiers": [
+      {
+        "tier_id": "TIER_1_SOVEREIGN_PLATINUM",
+        "score_range": "100/100",
+        "grade_label": "PREMIUM_100",
+        "action": "AUTHORIZED_FOR_PUBLIC_DEPLOYMENT",
+        "description": "Flawless broadcast-grade master. 0 defects, 0 warnings, full 10X craft filter verified, full 100X scale isolation verified, 16-point cryptographic hash locked. Only Tier 1 content is authorized for public dispatch."
+      },
+      {
+        "tier_id": "TIER_2_PRODUCTION_GOLD",
+        "score_range": "85-99",
+        "grade_label": "STAGING_PROD",
+        "action": "ROUTED_TO_10X_CRAFT_POLISHING_AUTO_HEAL",
+        "description": "Structurally complete. Syntax, format, and policy ban checks passed. Staging preview rendered. Auto-routes to 10X polishing engine for audio/visual/hook perfection."
+      },
+      {
+        "tier_id": "TIER_3_STAGING_SILVER",
+        "score_range": "70-84",
+        "grade_label": "SCRATCHPAD_DRAFT",
+        "action": "QUARANTINED_IN_STAGING_SEQUENTIAL_BACKOFF",
+        "description": "Draft passed basic format checks, but lacks mandatory cues, audio mastering, or thumbnail CTR compliance. Strictly blocked from public dispatch; isolated in staging."
+      },
+      {
+        "tier_id": "TIER_4_REJECT_UNDERPERFORMER",
+        "score_range": "0-69",
+        "grade_label": "QUARANTINED_OR_AUTO_UNLISTED",
+        "action": "HARD_BLOCKED_OR_AUTO_UNLIST",
+        "description": "Defective output, banned sources (Wikimedia, slideshows, unverified guesses), or live video failing 24-hour retention baseline (>50% under baseline). Automatically quarantined or unlisted."
+      }
+    ]
+  },
+  "granular_component_tier_bars": {
+    "hook_and_first_5_seconds": {
+      "tier_1_requirement": "0-3s pattern interrupt, cognitive friction hook, visual shock/reset, audio duck/riser, >70% retention expectation at 5-second mark.",
+      "banned_elements": [
+        "Generic greetings ('Hello guys', 'Welcome back')",
+        "Slow title cards",
+        "Logo stings before the hook",
+        "Static unmoving visuals"
+      ],
+      "enforcement_gate": "Deterministic regex and duration scanner in script & audio pipelines."
+    },
+    "script_narrative_and_research": {
+      "tier_1_requirement": "100% verified primary sources, dark psychology / monsoon narrative arc, 0 hallucination, word count strictly matched to target duration (CH1 130 WPM, CH2 140 WPM, CH3 150 WPM).",
+      "banned_elements": [
+        "Wikimedia text dumps",
+        "Unverified internet rumors",
+        "Generic AI fluff / buzzwords",
+        "Canon drift from character bible"
+      ],
+      "enforcement_gate": "Fact-check gate, canon continuity gate, table read review gate."
+    },
+    "voice_audio_and_sound_design": {
+      "tier_1_requirement": "EBU R128 loudness normalized to -14 LUFS, true peak <= -1.0 dBFS, voice mastered with 80Hz high-pass and de-esser, music ducked -18dB under speech, zero clipping or robotic artifacts.",
+      "banned_elements": [
+        "Robotic buzz / TTS artifacts",
+        "Audio clipping above -1.0 dBFS",
+        "Overpowering BGM drowning narration",
+        "Mismatched character voice identities"
+      ],
+      "enforcement_gate": "Voice audition registry gate, ffmpeg loudnorm pass, spectral analyzer."
+    },
+    "visuals_rigging_and_render": {
+      "tier_1_requirement": "60 FPS frame rate (RIFE neural interpolation), 43/43 keyframes locked, LivePortrait facial acting & natural blinking, MuseTalk GPU lip-sync, cubic Bezier zoom/easing.",
+      "banned_elements": [
+        "Static slideshows / Ken Burns zoom-pan",
+        "Wikimedia / CC-BY static photo dumps",
+        "Raw AI plastic deformities / missing fingers",
+        "Mismatched aspect ratios"
+      ],
+      "enforcement_gate": "2.5D rig engine, Animatic QC review gate, FFprobe stream inspector."
+    },
+    "packaging_seo_and_metadata": {
+      "tier_1_requirement": "Curiosity gap title (<60 chars, title-case keywords), 3 distinct high-contrast thumbnail variants with CTR expectation >10%, universal 7-part description blueprint, 30 algorithmic tags, 1st-hour pinned comment velocity booster.",
+      "banned_elements": [
+        "Clickbait with false promises",
+        "Empty descriptions without citations",
+        "Missing timestamps or chapter markers",
+        "Keyword stuffing without semantic coherence"
+      ],
+      "enforcement_gate": "Master scaling & SEO validator, packaging promise review gate."
+    },
+    "post_publish_algorithmic_watchdog": {
+      "tier_1_requirement": "Real-time retention monitoring. 1-hour view velocity, 24-hour retention (>60% AVD). If retention falls below baseline, auto-unlist within 48h to preserve channel ranking.",
+      "banned_elements": [
+        "Letting underperformers drag down channel authority",
+        "Zombie videos cluttering public feeds",
+        "Ignoring algorithmic velocity signals"
+      ],
+      "enforcement_gate": "Auto-unlist watchdog gate, unlist receipts ledger in state/."
+    },
+    "mobile_ui_safe_zones": {
+      "tier_1_requirement": "Strict 9:16 vertical safe margins: Top 15% clear of essential text (reserved for channel header/search), Bottom 20% clear of subtitles (reserved for platform caption gradient/sound title), Right 15% clear (reserved for like/share/comment action rail). Subtitles & key visual action strictly bound to middle 65% vertical and 85% horizontal box.",
+      "banned_elements": [
+        "Subtitles obscured by YouTube Shorts right-side like/comment buttons",
+        "Burned-in text hidden behind Instagram bottom caption bar",
+        "Key action items placed in obscured corner pixels"
+      ],
+      "enforcement_gate": "Visual bounding-box preflight validator and layout inspector."
+    },
+    "audio_intelligibility_and_multiband_ducking": {
+      "tier_1_requirement": "Speech intelligibility protected via dynamic multi-band ducking: 1kHz-4kHz dialogue clarity band carved out of background music with dynamic EQ (-4dB), master BGM sidechain ducked -18dB during voice activity, speech high-passed at 80Hz to eliminate sub-bass rumble, 0 true peak clipping above -1.0 dBFS.",
+      "banned_elements": [
+        "Overpowering music drowning out Hindi/Hinglish speech",
+        "Muffled dialogue without high-pass filter",
+        "Harsh sibilance above 6kHz without de-esser",
+        "Pumping/breathing compression artifacts"
+      ],
+      "enforcement_gate": "FFmpeg sidechain ducking filter and EBU R128 loudnorm validator."
+    }
+  },
+  "powers_of_two_operational_ladder": {
+    "cadence_ladder_1_2_4_8_16": [
+      {
+        "step": 1,
+        "label": "Foundation Launch",
+        "target": "1 sovereign video/asset per week per primary channel"
+      },
+      {
+        "step": 2,
+        "label": "Momentum Cadence",
+        "target": "2 sovereign videos/assets per week"
+      },
+      {
+        "step": 4,
+        "label": "Hyper-Growth Cadence",
+        "target": "4 sovereign videos/assets per week"
+      },
+      {
+        "step": 8,
+        "label": "Dominance Scale",
+        "target": "8 sovereign videos/assets per week across channel network"
+      },
+      {
+        "step": 16,
+        "label": "Full Syndicate Syndicate",
+        "target": "16 sovereign videos/assets per week across all 5 channels & platforms"
+      }
+    ],
+    "verification_layers_1_2_4_8_16": [
+      {
+        "layer": 1,
+        "name": "Specialist Craft Draft",
+        "description": "Primary specialist agent generates raw craft artifact (script, audio, frame, cue)."
+      },
+      {
+        "layer": 2,
+        "name": "Dual Policy & Ban Scanner",
+        "description": "Dual verification pair scans for Wikimedia, Ken Burns, unverified claims, and formatting errors."
+      },
+      {
+        "layer": 4,
+        "name": "Quad Quality Mesh",
+        "description": "Four independent checkers inspect Craft, Audio (-14 LUFS), Visuals (60 FPS), and Packaging (7-part SEO)."
+      },
+      {
+        "layer": 8,
+        "name": "Octa Council Consensus",
+        "description": "Council of 5 Sovereign Orchestrators + 3 Gate Runners verify end-to-end assemble and hash integrity."
+      },
+      {
+        "layer": 16,
+        "name": "16-Point Cryptographic Hash Release Seal",
+        "description": "16-point checksum verification locking artifact to sha256 before staging dispatch."
+      }
+    ],
+    "backoff_and_auto_heal_1_2_4_8_16": [
+      {
+        "seconds": 1,
+        "action": "Transient IO / API retry with exponential jitter"
+      },
+      {
+        "seconds": 2,
+        "action": "Parameter re-normalization & cache refresh"
+      },
+      {
+        "seconds": 4,
+        "action": "Model & engine fallback switch (secondary provider)"
+      },
+      {
+        "seconds": 8,
+        "action": "Supervisor orchestrator intervention & auto-heal queue"
+      },
+      {
+        "seconds": 16,
+        "action": "Fail-closed quarantine & sovereign notification"
+      }
+    ]
+  },
+  "multipliers_10x_and_100x_matrix": {
+    "multiplier_10x_craft_filter": {
+      "channels": {
+        "CH1": "Noir chiaroscuro visual metaphor, binaural suspense bed, dark psychology retention arc, dynamic highlighted captions",
+        "CH2": "43/43 keyframes locked, LivePortrait facial acting, MuseTalk GPU lip-sync, RIFE 60fps, monsoon cafe rain foley",
+        "CH3": "3-second shock-fact hook, kinetic data cards, on-screen primary source citation badges, zero unverified claim",
+        "Instagram": "1.5s visual pattern reset cuts, bold centered Hinglish word highlights, seamless loop, beat-synced whoosh/sfx",
+        "Facebook": "3-second muted autoplay visual hook, high readability story header, emotional payoff ending",
+        "X_Twitter": "Data-dense threads, 15-second teaser clips, high-engagement curiosity cards",
+        "Trading": "10X risk-adjusted signal verification, multi-timeframe confirmation, zero real-money order bypass without explicit owner GO"
+      }
+    },
+    "multiplier_100x_scale_isolation": {
+      "channel_isolation": "Zero cross-channel crash propagation (CH3 failure never stalls CH1/CH2)",
+      "agent_sandboxing": "Each specialist runs in an ephemeral, memory-bounded, storage-hygienic sandbox",
+      "async_job_queues": "Decoupled render, transcode, and upload worker queues",
+      "storage_hygiene": "Auto-cleanup of scratch / cache / intermediate frames (status CLEAN)"
+    }
+  },
+  "channels_and_platforms_coverage": [
+    {
+      "channel_id": "CH1",
+      "name": "Unfortunately Human",
+      "platforms": ["YouTube Longform", "YouTube Shorts"],
+      "theme": "Dark Psychology & Human Behavior",
+      "tier_1_gate": "scripts/ch1_control_gate.py"
+    },
+    {
+      "channel_id": "CH2",
+      "name": "Toonbaazi",
+      "platforms": ["YouTube Longform (7-8m 420s+)", "YouTube Shorts", "Facebook Video"],
+      "theme": "Hinglish Monsoon Cafe Comedy-Thriller 2D/2.5D Anime",
+      "tier_1_gate": "scripts/ch2_quality_gate_runner.py"
+    },
+    {
+      "channel_id": "CH3",
+      "name": "CH3 DeepTrace Research Desk",
+      "platforms": ["YouTube Shorts", "YouTube Explainer", "X/Twitter"],
+      "theme": "Verified Tech, AI & Global Mystery Explainers",
+      "tier_1_gate": "scripts/ch3_quality_gate.py"
+    },
+    {
+      "channel_id": "Instagram",
+      "name": "Instagram Reels",
+      "platforms": ["Instagram Reels (9:16)", "Stories"],
+      "theme": "Ultra-Snappy Scroll-Stopping Comedy & Hooks",
+      "tier_1_gate": "scripts/instagram_quality_gate.py"
+    },
+    {
+      "channel_id": "Facebook",
+      "name": "Facebook Native Video",
+      "platforms": ["Facebook Video", "Reels"],
+      "theme": "High-Retention Story-First Clips & Highlights",
+      "tier_1_gate": "scripts/facebook_quality_gate.py"
+    },
+    {
+      "channel_id": "Trading",
+      "name": "Khattri Trading Syndicate",
+      "platforms": ["Paper Simulation", "Signal Ledger"],
+      "theme": "Quantitative Market Alpha & Risk Management",
+      "tier_1_gate": "config/trading-risk-controls.json"
+    }
+  ],
+  "agent_hierarchy_binding_322_roles": {
+    "target_roles_total": 322,
+    "breakdown": {
+      "trading_specialists": 72,
+      "content_specialists": 250,
+      "content_per_channel": 50,
+      "content_channels_count": 5
+    },
+    "hierarchy_levels": {
+      "level_1": "Sovereign Owner (Praveen Khattri)",
+      "level_2": "One Roof Autonomous Controller",
+      "level_3": "Sovereign Council (5 Pillar Orchestrators)",
+      "level_4": "322 Specialized Execution Agents"
+    },
+    "tier_bar_enforcement_rule": "Every single agent from role 1 to 322 is structurally bound by the Tier Bar. No agent may advance an asset to downstream consumers or public staging without passing its designated verification tier."
+  },
+  "universal_binding_mandate": {
+    "status": "IMMUTABLE_STANDING_LAW",
+    "effective_immediately": "2026-12-17",
+    "zero_bypass": true,
+    "continuity_rule": "The Tier Bar and 1-2-4-8 / 10X / 100X framework applies universally across every single video, short, reel, asset, agent, and platform in perpetuity."
+  }
+}

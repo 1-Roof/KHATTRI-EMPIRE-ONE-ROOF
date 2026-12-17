@@ -1,0 +1,115 @@
+{
+  "schema": "KHATTRI_EMPIRE_322_AGENT_TARGET_ARCHITECTURE_V1",
+  "version": 1,
+  "hierarchy": {
+    "level_1_sovereign_owner": {
+      "role": "Praveen Khattri",
+      "authority": "Final sole authority across all platforms, trading, and infrastructure; owner-only gates (real money GO, public publishing flip, line progression receipts)."
+    },
+    "level_2_one_roof_core": {
+      "role": "One Roof Sovereign Core",
+      "authority": "24/7 cloud orchestration, fail-closed quality gates, deduplication, state persistence, cross-channel synchronization."
+    },
+    "level_3_orchestrators": {
+      "master_control_orchestrator": {
+        "responsibility": "Coordinates scheduled executions across all 6 lanes, monitors watchdog health, enforces storage hygiene."
+      },
+      "content_pipeline_orchestrator": {
+        "responsibility": "Directs CH1, CH2, CH3, Instagram, and Facebook daily content production according to per-channel creative bars."
+      },
+      "trading_paper_orchestrator": {
+        "responsibility": "Directs paper market research, risk simulation, strategy backtesting; strictly enforces Canon L0 real-money lock."
+      },
+      "engineering_security_orchestrator": {
+        "responsibility": "Investigate -> fix -> test -> diff/secret checks -> independent security review -> safe deploy -> live verify."
+      },
+      "sovereign_council": {
+        "pillars": [
+          {"name": "Failure Investigator", "role": "Root-cause diagnosis on any gate or workflow failure."},
+          {"name": "Principle Thinker", "role": "Deconstructs challenges to foundational first principles."},
+          {"name": "Expansionist", "role": "Formulates resilient alternatives and fallback architectures."},
+          {"name": "Outsider", "role": "Independent red-team audit for missed risks and policy traps."},
+          {"name": "Executioner", "role": "Safe, verified implementation without disrupting existing working assets."}
+        ]
+      }
+    },
+    "level_4_specialists_322_target": {
+      "target_roles_total": 322,
+      "breakdown_by_lane": {
+        "trading_desk": {
+          "target_roles": 72,
+          "focus": "Paper research, strategy backtesting, market monitoring, risk controls, simulation ledger",
+          "functional_pods": {
+            "market_data_ingestion": 12,
+            "quantitative_strategy_research": 18,
+            "risk_and_circuit_breaker_auditing": 12,
+            "paper_execution_and_journaling": 12,
+            "performance_and_pnl_simulation": 10,
+            "compliance_and_canon_lock_guard": 8
+          }
+        },
+        "ch1_unfortunately_human": {
+          "target_roles": 50,
+          "focus": "Dark psychology storytelling, MEMORIA 3D CGI cinematic lighting, deep voice narration",
+          "functional_pods": {
+            "psychology_research_and_curation": 8,
+            "tension_pacing_and_script_architecture": 10,
+            "memoria_3d_cgi_lighting_and_art": 12,
+            "deep_voice_and_binaural_audio_mastering": 8,
+            "curiosity_hooks_and_packaging": 6,
+            "fact_check_and_rights_governance": 6
+          }
+        },
+        "ch2_toonbaazi": {
+          "target_roles": 50,
+          "focus": "7-8 min animated comedy episodes, smooth 2.5D acting, multi-speaker voice acting",
+          "functional_pods": {
+            "comedy_room_and_longform_screenwriting": 10,
+            "character_acting_and_2_5d_visual_art": 12,
+            "multi_speaker_voice_and_monsoon_foley": 8,
+            "viseme_timing_and_lipsync_alignment": 8,
+            "packaging_and_mobile_readability": 6,
+            "continuity_and_self_repair_audit": 6
+          }
+        },
+        "ch3_deeptrace": {
+          "target_roles": 50,
+          "focus": "Space Between Stars anime space storytelling, real NASA missions, verified citations",
+          "functional_pods": {
+            "primary_source_nasa_radar": 10,
+            "space_between_stars_anime_visuals": 12,
+            "disclosed_ai_narration_and_audio": 8,
+            "hash_bound_citation_fact_preflight": 8,
+            "kinetic_data_cards_and_pacing": 6,
+            "media_qc_and_rights_ledger": 6
+          }
+        },
+        "instagram_reels": {
+          "target_roles": 50,
+          "focus": "Distinct Reels, 1.5s scroll-stopper hook, 9:16 mobile framing, zero guessing",
+          "functional_pods": {
+            "audience_research_and_retention": 10,
+            "visual_hook_and_text_card_design": 12,
+            "snappy_voiceover_and_beat_audio": 8,
+            "vertical_reframe_and_safe_zones": 8,
+            "caption_seo_and_loop_timing": 6,
+            "airgap_isolation_and_quality_gate": 6
+          }
+        },
+        "facebook_video": {
+          "target_roles": 50,
+          "focus": "Facebook-suitable premium packaging, CH2 native 4:5/16:9 cuts, sound-off subtitles",
+          "functional_pods": {
+            "feed_audience_pacing_research": 10,
+            "native_cut_reframe_and_branding": 12,
+            "sound_off_burned_in_typography": 8,
+            "muted_autoplay_hook_optimization": 8,
+            "shareability_copywriting": 6,
+            "meta_rights_and_payout_guard": 6
+          }
+        }
+      }
+    }
+  },
+  "truth": "322 is the target role allocation across the empire (72 trading + 50*5 content channels). It represents structured organizational depth and specialization; roster presence alone is not operational execution."
+}

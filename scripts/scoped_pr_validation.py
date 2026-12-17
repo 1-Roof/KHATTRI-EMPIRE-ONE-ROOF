@@ -45,18 +45,20 @@ CONTROL_PATHS = frozenset({
 # Single-use bootstrap. Only this exact pull_request identity may update scoped
 # controls and the identity-bearing files listed below.
 #
-# Re-pinned for PR #606: the offline scene renderer and its assembler paths,
-# plus the dated official-policy receipt the CH2 pre-render gate reads. Same rule
-# as every bootstrap before it -- paths are registered, no check is relaxed, and
-# the deny-by-default allowlist is unchanged.
-BOOTSTRAP_PR = 606
+# Re-pinned for PR #743: #575's four refused paths and the empire
+# architecture set join the named scoped sources, the dependency-bump
+# control file lands with verified hashes, CH3's score reads its real
+# draft, and CH2 safe blocks stop reporting green-empty runs. Same rule
+# as every bootstrap before it -- paths are registered, no check is
+# relaxed, and the deny-by-default allowlist is unchanged.
+BOOTSTRAP_PR = 743
 BOOTSTRAP_BRANCH = 'arena/3c89366c-youtube-uploader'
-BOOTSTRAP_BASE = 'd81ac2c369b2bab91b96dbe7c35362a01b58003c'
+BOOTSTRAP_BASE = '7f0d9b3925012643c9b8adea5243fb4ed2019fcb'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', '59bbf86ebd3c8e732d83470f506fa37dd5320e03'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', 'ccb8a6c4e9e9719703ebb6316aae2c67ee754ee6'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
     '.github/workflows/upload.yml': ('100644', 'blob', '8f26c8e177194e033d7e6e183a101e37045a655d'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', '42988d32229b308ef34798fda6f680506c771f71'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', '89d8a287e415ac096ea5fa397fcf7a2326aee170'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '2f560be501b5715b62449d83d832732cf7dcff32'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -306,6 +308,31 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     # gate test that had to become hermetic once the receipt exists.
     'toonbaazi/output/tb-s01e01/evidence/platform-policy-review.json',
     'tests/test_platform_policy_review_gate.py',
+    # Registered by the 2026-12-17 bootstrap: the dependency-bump control
+    # file plus every named ordinary scoped source this bootstrap changes.
+    # Paths are registered, no check is relaxed, and the deny-by-default
+    # allowlist is unchanged.
+    'config/ci-secret-scan-requirements.txt',
+    'requirements-render.txt',
+    '.claude/skills/empire/SKILL.md',
+    'config/empire-10x-100x-multipliers-matrix.json',
+    'config/empire-322-agent-target-architecture.json',
+    'config/empire-master-scaling-and-seo-architecture.json',
+    'config/empire-universal-tier-bar-architecture.json',
+    'config/empire-zero-mistake-safety-architecture.json',
+    'docs/EMPIRE-DIRECTION.md',
+    'scripts/ch2_control_gate.py',
+    'scripts/empire_direction_validator.py',
+    'scripts/overall_ceiling.py',
+    'scripts/production_gate.py',
+    'tests/test_empire_10x_100x_multipliers.py',
+    'tests/test_empire_322_agent_architecture.py',
+    'tests/test_empire_direction_validator.py',
+    'tests/test_empire_master_scaling_and_seo.py',
+    'tests/test_empire_universal_tier_bar.py',
+    'tests/test_empire_zero_mistake_safety.py',
+    'tests/test_production_gate.py',
+    'tests/test_ultimate_workboard.py',
 })
 
 SHA = re.compile(r'[0-9a-f]{40}\Z')
@@ -738,6 +765,35 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'tests/test_publish_exposure_audit.py',
     'scripts/ch1_video_assembler.py',
     'tests/test_ch1_video_assembler.py',
+    # Named ordinary scoped sources registered by the 2026-12-17 bootstrap.
+    # The four #575 paths lived outside every allowlist, and the empire
+    # architecture work lived outside the scoped set entirely, so none of it
+    # could land from any pull request. The bootstrap names them here instead:
+    # paths are registered, no check is relaxed, and the deny-by-default
+    # allowlist keeps every other path closed.
+    'requirements-render.txt',
+    'scripts/ch2_daily_autopilot.py',
+    'scripts/facebook_quality_gate.py',
+    'tests/test_facebook_crosspost_engine.py',
+    '.claude/skills/empire/SKILL.md',
+    'config/empire-10x-100x-multipliers-matrix.json',
+    'config/empire-322-agent-target-architecture.json',
+    'config/empire-master-scaling-and-seo-architecture.json',
+    'config/empire-universal-tier-bar-architecture.json',
+    'config/empire-zero-mistake-safety-architecture.json',
+    'docs/EMPIRE-DIRECTION.md',
+    'scripts/ch2_control_gate.py',
+    'scripts/empire_direction_validator.py',
+    'scripts/overall_ceiling.py',
+    'scripts/production_gate.py',
+    'tests/test_empire_10x_100x_multipliers.py',
+    'tests/test_empire_322_agent_architecture.py',
+    'tests/test_empire_direction_validator.py',
+    'tests/test_empire_master_scaling_and_seo.py',
+    'tests/test_empire_universal_tier_bar.py',
+    'tests/test_empire_zero_mistake_safety.py',
+    'tests/test_production_gate.py',
+    'tests/test_ultimate_workboard.py',
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.

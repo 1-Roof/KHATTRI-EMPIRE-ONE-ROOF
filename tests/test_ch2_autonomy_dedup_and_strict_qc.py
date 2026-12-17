@@ -451,13 +451,13 @@ class Ch2AutonomyDedupStrictQcTests(unittest.TestCase):
         self.assertNotIn("dry_run == false", workflow)
 
     def test_ch2_lane_is_never_green_without_a_render_candidate(self) -> None:
-        """`exit 0` must mean a real candidate, and a refusal must be red.
+        """`exit 0` must mean a real candidate, and every refusal or empty run is red.
 
-        The lane used to `exit 0` whenever the stage was a pre-render gate, which
-        is honest for missing owner evidence -- but the same shape let a premium
-        gate refuse every render for days while the job stayed green. A finished
-        render that is then refused has to fail loudly, and a zero exit with no
-        candidate has to fail too.
+        The lane used to `exit 0` whenever the stage was a pre-render gate. That
+        let a premium gate refuse every render for days while the job stayed
+        green and empty. A gated-but-unfinished run is not success: it must
+        report honestly and exit non-zero, just like a finished render that is
+        then refused.
         """
         workflow = (ROOT / ".github/workflows/ch2-daily-produce.yml").read_text(encoding="utf-8")
         self.assertIn('stage" = "premium_gate"', workflow)
@@ -466,9 +466,14 @@ class Ch2AutonomyDedupStrictQcTests(unittest.TestCase):
         self.assertIn("This is a quality failure, not a safe block.", workflow)
         self.assertIn('stage" != "render_candidate_ready"', workflow)
         self.assertIn("exited 0 without a render candidate", workflow)
-        # The two genuinely safe blocks stay safe blocks.
+        # Safe blocks are unfinished runs: non-green, honestly reported.
         self.assertIn('stage" = "pre_render_gates"', workflow)
         self.assertIn('stage" = "neural_animation_preflight"', workflow)
+        self.assertIn("intentionally NOT green", workflow)
+        block = workflow.split('if [ "$rc" -ne 0 ]; then', 1)[1]
+        safe = block.split('stage" = "pre_render_gates"', 1)[1].split('stage" = "premium_gate"', 1)[0]
+        self.assertIn("exit 1", safe)
+        self.assertNotIn("exit 0", safe)
 
     def test_all_active_cron_workflows_pass_ci_contract_audit(self) -> None:
         audit = updater.audit_ci_and_state_contracts()
