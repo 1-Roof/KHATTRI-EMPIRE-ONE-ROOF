@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "f17efec32118",
-  "edition_index": 49,
-  "title": "APOD: 2026 December 17 – Geminids Between Winter Walnut Trees #Shorts",
-  "source_domain": "SCIENCE.NASA.GOV",
+  "topic_id": "e84bd82a4804",
+  "edition_index": 50,
+  "title": "SpaceX launches classified mission to orbit for the U.S. Space Force (photos) #Shorts",
+  "source_domain": "SPACE.COM",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-17T06:37:02+00:00",
+  "generated_at": "2026-12-17T08:53:39+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What can you infer from NASA Breaking's report on APOD: 2026 December 17 – Geminids Between Winter Walnut?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: APOD: 2026 December 17 – Geminids Between Winter Walnut Trees. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What can you infer from NASA Breaking's report on APOD: 2026 December 17 – Geminids Between Winter Walnut?\n\nAPOD Science APOD APOD: 2026 December 17 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Geminid\n\nSource: https://science.nasa.gov/image-article/apod-2026-december-17-geminids-between-winter-walnut-trees/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What should you look for in SpaceX launches classified mission to orbit for the U.S. Space?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: SpaceX launches classified mission to orbit for the U.S. Space Force (photos). Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What should you look for in SpaceX launches classified mission to orbit for the U.S. Space?\n\nSpaceX launched the classified USSF-491 mission for the U.S. Space Force early this morning (Dec. 17), sending mystery payloads to orbit from California's central coast.\n\nSource: https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-space-force-classified-ussf-491-mission\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "APOD: 2026 December 17 – Geminids Between Winter Walnut Trees #Shorts",
-    "hook": "What can you infer from NASA Breaking's report on APOD: 2026 December 17 – Geminids Between Winter Walnut?",
-    "caption": "What can you infer from NASA Breaking's report on APOD: 2026 December 17 – Geminids Between Winter Walnut?\n\nAPOD Science APOD APOD: 2026 December 17 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Geminid\n\nSource: https://science.nasa.gov/image-article/apod-2026-december-17-geminids-between-winter-walnut-trees/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "APOD",
+    "seo_title": "SpaceX launches classified mission to orbit for the U.S. Space Force (photos) #Shorts",
+    "hook": "What should you look for in SpaceX launches classified mission to orbit for the U.S. Space?",
+    "caption": "What should you look for in SpaceX launches classified mission to orbit for the U.S. Space?\n\nSpaceX launched the classified USSF-491 mission for the U.S. Space Force early this morning (Dec. 17), sending mystery payloads to orbit from California's central coast.\n\nSource: https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-space-force-classified-ussf-491-mission\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Space",
     "search_terms": [
-      "APOD",
-      "December",
-      "Science",
-      "Day",
-      "Geminids",
-      "Winter",
-      "Walnut",
-      "NASA",
-      "infer",
-      "Breaking's",
-      "report",
-      "Today’s"
+      "Space",
+      "SpaceX",
+      "classified",
+      "mission",
+      "orbit",
+      "launches",
+      "Force",
+      "look",
+      "launched",
+      "early",
+      "morning",
+      "Dec"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "6202589e59db0db3de6b383df1054a17c8f73377683085638fbed27f5e6da6f6",
+    "source_sha256": "ad30d3988c5682e99d1c106baf196367bc6e8c98b4d581917163148d88a9f623",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,47 +65,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "APOD: 2026 DECEMBER 17 – GEMINIDS BETWEEN WINTER WALNUT",
-      "caption": "What can you infer from NASA Breaking's report on APOD: 2026 December 17 – Geminids Between Winter Walnut?",
-      "narration": "What can you infer from NASA Breaking's report on APOD: 2026 December 17 – Geminids Between Winter Walnut?",
-      "image_prompt": "Dramatic documentary opening shot visualizing APOD: 2026 December 17 – Geminids Between Winter Walnut Trees, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "APOD: 2026 December 17 – Geminids Between Winter Walnut Trees"
+      "on_screen": "SPACEX LAUNCHES CLASSIFIED MISSION TO ORBIT FOR THE U.S. SPACE",
+      "caption": "What should you look for in SpaceX launches classified mission to orbit for the U.S. Space?",
+      "narration": "What should you look for in SpaceX launches classified mission to orbit for the U.S. Space?",
+      "image_prompt": "Dramatic documentary opening shot visualizing SpaceX launches classified mission to orbit for the U.S. Space Force (photos), cinematic editorial photography, moody studio lighting",
+      "editorial_query": "SpaceX launches classified mission to orbit for the U.S. Space Force (photos)"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "APOD SCIENCE APOD APOD",
-      "caption": "APOD Science APOD APOD: 2026 December 17 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD",
-      "narration": "APOD Science APOD APOD: 2026 December 17 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD",
-      "image_prompt": "Close-up visual scene depicting APOD Science APOD APOD: 2026 December 17 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD, crisp modern science and technology documentary photography",
-      "editorial_query": "APOD: 2026 December 17 – Geminids Between Winter Walnut Trees APOD Science APOD APOD: 2026 December 17 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD"
+      "on_screen": "SPACEX LAUNCHED THE CLASSIFIED",
+      "caption": "SpaceX launched the classified USSF-491 mission for the U.S.",
+      "narration": "SpaceX launched the classified USSF-491 mission for the U.S.",
+      "image_prompt": "Close-up visual scene depicting SpaceX launched the classified USSF-491 mission for the U.S., crisp modern science and technology documentary photography",
+      "editorial_query": "SpaceX launches classified mission to orbit for the U.S. Space Force (photos) SpaceX launched the classified USSF-491 mission for the U.S."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "EACH DAY A DIFFERENT",
-      "caption": "Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional",
-      "narration": "Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional",
-      "image_prompt": "Wide atmospheric documentary frame showing Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional, high contrast natural lighting, 8k",
-      "editorial_query": "APOD: 2026 December 17 – Geminids Between Winter Walnut Trees Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional"
+      "on_screen": "SPACE FORCE EARLY THIS",
+      "caption": "Space Force early this morning (Dec.",
+      "narration": "Space Force early this morning (Dec.",
+      "image_prompt": "Wide atmospheric documentary frame showing Space Force early this morning (Dec., high contrast natural lighting, 8k",
+      "editorial_query": "SpaceX launches classified mission to orbit for the U.S. Space Force (photos) Space Force early this morning (Dec."
     },
     {
       "shot_id": 4,
       "beat": "impact",
-      "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at apod: 2026 december 17 – geminids between winter walnut trees.",
-      "narration": "That discovery shifts how experts look at apod: 2026 december 17 – geminids between winter walnut trees.",
-      "image_prompt": "Futuristic cinematic perspective on APOD: 2026 December 17 – Geminids Between Winter Walnut Trees, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "APOD: 2026 December 17 – Geminids Between Winter Walnut Trees That discovery shifts how experts look at apod: 2026 december 17 – geminids between winter walnut trees."
+      "on_screen": "17 SENDING MYSTERY PAYLOADS",
+      "caption": "17), sending mystery payloads to orbit from California's central coast.",
+      "narration": "17), sending mystery payloads to orbit from California's central coast.",
+      "image_prompt": "Futuristic cinematic perspective on SpaceX launches classified mission to orbit for the U.S. Space Force (photos), dramatic depth of field, rich atmospheric color",
+      "editorial_query": "SpaceX launches classified mission to orbit for the U.S. Space Force (photos) 17), sending mystery payloads to orbit from California's central coast."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "WATCH HOW NASA BREAKING",
-      "caption": "Watch how NASA Breaking connects the key evidence behind this.",
-      "narration": "Watch how NASA Breaking connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on APOD: 2026 December 17 – Geminids Between Winter Walnut Trees, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "APOD: 2026 December 17 – Geminids Between Winter Walnut Trees Watch how NASA Breaking connects the key evidence behind this."
+      "on_screen": "WATCH HOW SPACE.COM CONNECTS",
+      "caption": "Watch how Space.com connects the key evidence behind this.",
+      "narration": "Watch how Space.com connects the key evidence behind this.",
+      "image_prompt": "Detailed macro analytical lens on SpaceX launches classified mission to orbit for the U.S. Space Force (photos), sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "SpaceX launches classified mission to orbit for the U.S. Space Force (photos) Watch how Space.com connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing APOD: 2026 December 17 – Geminids Between Winter Walnut Trees, cinematic 9:16",
-      "editorial_query": "APOD: 2026 December 17 – Geminids Between Winter Walnut Trees What can you infer from NASA Breaking's report on APOD: 2026 December 17 – Geminids Between Winter Walnut?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing SpaceX launches classified mission to orbit for the U.S. Space Force (photos), cinematic 9:16",
+      "editorial_query": "SpaceX launches classified mission to orbit for the U.S. Space Force (photos) What should you look for in SpaceX launches classified mission to orbit for the U.S. Space?"
     }
   ],
   "voice_roles": [
@@ -127,22 +127,21 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "APOD: 2026 December 17 – Geminids Between Winter Walnut Trees",
-        "url": "https://science.nasa.gov/image-article/apod-2026-december-17-geminids-between-winter-walnut-trees/",
-        "captured_at_utc": "2026-12-17T06:37:02+00:00",
-        "snapshot_text": "APOD: 2026 December 17 – Geminids Between Winter Walnut Trees — APOD Science APOD APOD: 2026 December 17 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Geminid (Reported via NASA Breaking: https://science.nasa.gov/image-article/apod-2026-december-17-geminids-between-winter-walnut-trees/)",
-        "content_sha256": "f17efec32118975261044ca9a70bae1627d5a669403d96ca9860f7efaa85b6d9"
+        "title": "SpaceX launches classified mission to orbit for the U.S. Space Force (photos)",
+        "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-space-force-classified-ussf-491-mission",
+        "captured_at_utc": "2026-12-17T08:53:39+00:00",
+        "snapshot_text": "SpaceX launches classified mission to orbit for the U.S. Space Force (photos) — SpaceX launched the classified USSF-491 mission for the U.S. Space Force early this morning (Dec. 17), sending mystery payloads to orbit from California's central coast. (Reported via Space.com: https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-space-force-classified-ussf-491-mission)",
+        "content_sha256": "e84bd82a48040432c73c6cb241a4163d0ad07b150bbb984266a0a544d0cd7716"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "APOD Science APOD APOD: 2026 December 17 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Geminid",
+        "text": "SpaceX launched the classified USSF-491 mission for the U.S. Space Force early this morning (Dec. 17), sending mystery payloads to orbit from California's central coast.",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
-  },
-  "lead_image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/Nogales_Gemiìnidas.jpeg?w=1024&fit=clip"
+  }
 }
