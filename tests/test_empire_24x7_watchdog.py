@@ -190,7 +190,9 @@ class Empire24x7WatchdogTests(unittest.TestCase):
         self.assertEqual(pillars["Instagram"]["tier"], "GOD TIER")
         self.assertEqual(pillars["Instagram"]["percent"], 100)
         self.assertEqual(pillars["CH2"]["tier"], "SOLID")
-        self.assertEqual(pillars["CH2"]["percent"], 73)
+        # 8/15 review checks after render_technical_qc closed deterministically
+        # against its measured QC receipt (2026-12-17).
+        self.assertEqual(pillars["CH2"]["percent"], 77)
         self.assertEqual(pillars["CH2"]["level"], "L3 SOLID")
         self.assertEqual(pillars["Facebook"]["tier"], "SOLID")
         self.assertEqual(pillars["Facebook"]["percent"], 80)

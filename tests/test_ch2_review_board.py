@@ -25,7 +25,9 @@ class Ch2ReviewBoardTests(unittest.TestCase):
     def test_repository_review_board_counts_exact_pass_only(self) -> None:
         result = board.build_board()
         self.assertEqual(result["checks_total"], 15)
-        self.assertEqual(result["checks_exact_pass"], 7)
+        # render_technical_qc closed deterministically (2026-12-17) against a
+        # machine-measured QC receipt; the remaining 7 stay owner/creative.
+        self.assertEqual(result["checks_exact_pass"], 8)
         self.assertEqual(result["state"], "REVIEW_IN_PROGRESS")
         self.assertIs(result["ok"], False)
         self.assertIs(result["publishing_performed"], False)
