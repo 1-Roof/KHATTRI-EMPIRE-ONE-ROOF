@@ -1,8 +1,8 @@
 # Rendering only. Control-plane core uses Python standard library.
 edge-tts>=7.4.2
 kokoro-onnx>=0.4.9
-soundfile>=0.12.1
-gTTS>=2.5.0
+soundfile>=0.14.0
+gTTS>=2.5.4
 
 # CH3/Instagram/Facebook asset-render pipeline (scripts/viseme_timing_engine.py,
 # scripts/ch3_asset_render_engine.py). Chosen because every one of these is a
@@ -22,9 +22,12 @@ gTTS>=2.5.0
 # twice on the owner's real laptop (once per exact pin) before switching to
 # a range. A floor-only range lets pip's own resolver pick whichever
 # released version actually ships a matching wheel for the installed
-# Python -- verified here across Python 3.10/3.11/3.12/3.13/3.14 (win_amd64)
-# via `pip download --only-binary=:all: --python-version <ver>`: every one
-# of them resolves to a real prebuilt wheel, never a source build.
-numpy>=1.26,<3
+# Python -- verified here across Python 3.12/3.13/3.14 (win_amd64 and
+# manylinux) via `pip download --only-binary=:all: --python-version <ver>`:
+# every one of them resolves to a real prebuilt wheel, never a source build.
+# The floor is the current verified baseline; numpy 2.5.x itself requires
+# Python 3.12+, so 3.10/3.11 are outside the supported interpreter range
+# (the previous exact pin, numpy==2.4.6, already required 3.12+).
+numpy>=2.5.5,<3
 pillow>=10.0
 imageio-ffmpeg==0.8.2

@@ -218,12 +218,14 @@ CHANNELS = {
         "render": lambda: _render_media_exists("ch3/production/first-asset-manifest.json"),
         # Readiness scoring the readiness gate is circular, so this stays with
         # the real thing: the channel's own quality gate must actually pass on
-        # a real draft. CH3's only committed draft is still a placeholder, so
-        # this is honestly false until ch3_live_feed.py produces one in CI.
+        # a real draft. The daily cinema pipeline commits its live draft at
+        # ch3/production/daily/CH3-DAILY-LATEST.json; the older
+        # drafts/CH3-LIVE-LATEST.json target never existed, which left this
+        # cell permanently false against a draft that really passes the gate.
         "qc_receipts": lambda: bool(
-            _exists("ch3/production/drafts/CH3-LIVE-LATEST.json")
+            _exists("ch3/production/daily/CH3-DAILY-LATEST.json")
             and (_run("ch3_quality_gate.py",
-                      str(ROOT / "ch3/production/drafts/CH3-LIVE-LATEST.json"),
+                      str(ROOT / "ch3/production/daily/CH3-DAILY-LATEST.json"),
                       timeout=120).get("ok"))
         ),
         "publish": lambda: False,

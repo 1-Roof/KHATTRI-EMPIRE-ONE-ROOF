@@ -46,10 +46,11 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p runtime/ch2-autopilot/inbox
-          # A gated, safely-blocked run is a real state, not a failure. It is
-          # reported in the summary below and the artifact -- never as `exit 0`
-          # with nothing to show, which is how this lane stayed green and empty
-          # for five days while the premium gate refused every render.
+          # A gated, safely-blocked run is a real state -- an unfinished one.
+          # It is reported in the summary and the artifact, and the run exits
+          # non-zero: `exit 0` with nothing to show is how this lane stayed
+          # green and empty for five days while the premium gate refused every
+          # render. Green means a render candidate cleared every gate.
           set +e
           python3 scripts/ch2_quality_gate_runner.py \
             --full-auto \
@@ -72,8 +73,9 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           if [ "$rc" -ne 0 ]; then
             if [ "$stage" = "pre_render_gates" ] || [ "$stage" = "neural_animation_preflight" ]; then
-              echo "D14 safely blocked before rendering: required exact-take/rights/review/asset evidence is pending. Publishing remains OFF."
-              exit 0
+              echo "::error::CH2 D14 safely blocked at stage=$stage: required exact-take/rights/review/asset evidence is pending, so no render candidate was produced. A gated-but-unfinished run is reported honestly as non-green, never as success with nothing to show. Publishing remains OFF."
+              echo "D14 safely blocked before rendering (stage=$stage): required exact-take/rights/review/asset evidence is pending. No render candidate was produced, so this run is intentionally NOT green. Publishing remains OFF."
+              exit 1
             fi
             # A render that finished and was then refused is NOT a safe block.
             # Failing or passing the run silently is what hid a premium gate
