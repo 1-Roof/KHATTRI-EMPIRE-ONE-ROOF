@@ -47,6 +47,10 @@ def validate_empire_direction() -> dict:
         "live_token_status": None,
         "channel_audit_grades": {},
         "ok": False,
+        "scaling_and_seo_valid": False,
+        "multipliers_valid": False,
+        "zero_mistake_safety_valid": False,
+        "tier_bar_architecture_valid": False,
     }
 
     direction_file = ROOT / "docs" / "EMPIRE-DIRECTION.md"
@@ -177,6 +181,27 @@ def validate_empire_direction() -> dict:
             safety_valid = False
     results["zero_mistake_safety_valid"] = safety_valid
 
+    # Check universal tier bar architecture
+    tier_bar_file = ROOT / "config" / "empire-universal-tier-bar-architecture.json"
+    tier_bar_valid = False
+    if tier_bar_file.is_file():
+        try:
+            tb_data = json.loads(tier_bar_file.read_text(encoding="utf-8"))
+            if (
+                tb_data.get("schema") == "KHATTRI_EMPIRE_UNIVERSAL_TIER_BAR_ARCHITECTURE_V1"
+                and len(tb_data.get("tier_bar_classification", {}).get("tiers", [])) == 4
+                and len(tb_data.get("granular_component_tier_bars", {})) >= 6
+                and len(tb_data.get("powers_of_two_operational_ladder", {}).get("cadence_ladder_1_2_4_8_16", [])) == 5
+                and len(tb_data.get("powers_of_two_operational_ladder", {}).get("verification_layers_1_2_4_8_16", [])) == 5
+                and len(tb_data.get("channels_and_platforms_coverage", [])) >= 6
+                and tb_data.get("agent_hierarchy_binding_322_roles", {}).get("target_roles_total") == 322
+                and tb_data.get("universal_binding_mandate", {}).get("status") == "IMMUTABLE_STANDING_LAW"
+            ):
+                tier_bar_valid = True
+        except Exception:
+            tier_bar_valid = False
+    results["tier_bar_architecture_valid"] = tier_bar_valid
+
     results["ok"] = bool(
         results["pillars_intact"] == len(EXPECTED_15_PILLARS)
         and results["target_architecture_valid"]
@@ -185,6 +210,7 @@ def validate_empire_direction() -> dict:
         and results["scaling_and_seo_valid"]
         and results["multipliers_valid"]
         and results["zero_mistake_safety_valid"]
+        and results["tier_bar_architecture_valid"]
     )
 
     return results
