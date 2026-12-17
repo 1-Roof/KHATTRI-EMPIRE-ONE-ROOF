@@ -417,3 +417,131 @@ actions; no paid resources used anywhere in this chain.
   - **Zero Poor Quality & Auto-Unlist:** Across all channels, poor-quality /
     underperforming videos (`UNDERPERFORMER_GHATIYA`) must be auto-unlisted so channel
     views and reputation are never dragged down. Quality bar is strictly `PREMIUM_100`.
+
+## 🌍 COMPLETE CANONICAL EMPIRE SPECIFICATION (2026-12-17 MASTER SPEC)
+
+### 1. 🧠 CH1 — UNFORTUNATELY HUMAN
+- **Kaam:** USA audience ke liye English dark-psychology storytelling.
+- **Reference:** MEMORIA — cinematic look, lighting, motion aur storytelling feel.
+- **Bar:** Original high-end animation, deep voice aur nuanced psychological claims.
+- **Ban:** Wikimedia, slideshow, zoom-pan, random clips ya photos as animation.
+- **Gate:** Facts → animation → full video/audio review → rights → authorized publishing.
+- **Agent kaam:** Topic, research, script, production, SEO, analytics aur learning.
+- **Correction:** Anime style ban nahi hai.
+- **Current Status:** 100% L5 God Tier infrastructure; MEMORIA chiaroscuro prompt locked in `scripts/empire_studio_assets.py`; Ken Burns camera zoom banned; daily autopilot running in CI.
+- **Pending Work:** Full-duration cinematic motion across every shot to permanently eradicate static slideshow fallback.
+
+### 2. 🎨 CH2 — TOONBAAZI
+- **Kaam:** Original, engaging animated episodes; long episodes **7–8 min**.
+- **References:** HARD TOONZ + NOT YOUR TYPE.
+- **Bar:** Premium smooth 2.5D, expressive acting, expressions aur timing.
+- **Preserve:** Existing useful work, assets aur voice.
+- **Ban:** Wikimedia, slideshow, zoom-pan aur basic-cartoon substitute.
+- **Gate:** Duration → animation/acting → full review → rights → authorized publishing.
+- **Agent kaam:** Story, assets, voice, rendering, packaging aur audience growth.
+- **Current Status:** 449.04s (7m 29s) master render receipt ready; 43 keyframes present; review board at 7/15 certified; full cast locked (Golu=v22, Rocky=v55, Khattri=v25, Professor=v08).
+- **Pending Work:** Remaining 8 review checks deterministic closure; neural/viseme mouth & eye-blink alignment pass across all dialogue cues.
+
+### 3. 🚀 CH3 — DEEPTRACE
+- **Kaam:** USA audience ke liye English real space missions, NASA discoveries aur human journeys.
+- **Reference:** SPACE BETWEEN STARS.
+- **Bar:** Original cinematic, anime-inspired space animation aur motivational storytelling.
+- **Ban:** Wikimedia, slideshow, zoom-pan; fictional reference ko factual story banana nahi.
+- **Gate:** Facts → original animation → full video/audio review → rights → authorized publishing.
+- **Agent kaam:** Space research, fact-checking, script, animation, SEO aur analytics.
+- **Current Status:** Live NASA APOD RSS ingestion active; anime-inspired space visual engine active; camera legs banned outright; sentence splitter handles abbreviations/parentheses; media QC pass.
+- **Pending Work:** Multi-layer depth and mote animation consistency across all generated space plates; automated fact-check evidence binding.
+
+### 4. 📸 INSTAGRAM
+- **Kaam:** Distinct premium content; Veloce Desk cancelled.
+- **Reference/identity:** Existing records se verify; **guess nahi (Zero Guessing)**.
+- **Ban:** Wikimedia, slideshow aur zoom-pan—fallback mein bhi.
+- **Gate:** Identity → full audiovisual review → rights → authorized publishing.
+- **Agent kaam:** Audience, topics, Reels, packaging aur growth.
+- **Current Status:** Veloce Desk cancelled; luxury brand guesses (`AURUM LOOM`, `SIGNAL GILDED`, `VELVET CIRCUIT`) completely dropped; strictly held on standby pending owner's explicit concept.
+- **Pending Work:** Awaiting owner's explicit concept/niche; upon receipt, wire brand strings, re-theme topic bank, and run quality gate.
+
+### 5. 📘 FACEBOOK
+- **Kaam:** Distinct Facebook-suitable premium content.
+- **Reference/identity:** Existing records se verify.
+- **Reuse:** Suitable CH2 work adapt ho sakta hai; blind copy nahi.
+- **Ban:** Wikimedia, slideshow aur zoom-pan—fallback mein bhi.
+- **Gate:** Identity → full review → rights → authorized publishing.
+- **Agent kaam:** Content, page-specific packaging, scheduling aur analytics.
+- **Current Status:** `facebook_crosspost_engine.py` ready (80/100 readiness); strictly gated on verified CH2 release receipt.
+- **Pending Work:** Once CH2 EP01 releases, execute native 4:5 / 16:9 packaging with burned-in sound-off subtitles and Meta rights verification.
+
+### 6. 📈 TRADING
+- **Kaam:** Coordinated research, strategies, market monitoring, risk checks, paper ledger aur journal.
+- **Agents:** 72 trading roles target; existing duties aur safeguards reuse.
+- **Bar:** Strong research, risk, security, testing aur honest simulated reporting.
+- **Ban:** Separate explicit owner GO bina real-money orders nahi; profit/zero-loss claims bina evidence nahi.
+- **Gate:** Paper/read-only lock → risk checks → monitoring → verified reporting.
+- **Current Status:** Canon L0 Locked (`trading_finance_access: false`, 0 real trades); paper risk monitoring active.
+- **Pending Work:** Scaffolding paper research journal, strategy backtest ledger, and risk simulation checks within safe read-only boundaries.
+
+### 7. 🏠 ONE ROOF
+- **Kaam:** Platforms, trading, agents, engineer, tools, memory aur decisions coordinate.
+- **Goal:** Free cloud par bina laptop/Arena autonomous 24/7 operation.
+- **Gate:** Actual connections, scheduled work, recovery aur reporting verify.
+- **Current Status:** 12/12 workflows green; token lifecycle 6/6 green; persistent state sync via GitHub Actions.
+- **Pending Work:** Bridging remaining manual handoffs into unattended cloud scheduled jobs so end-to-end autonomy reaches 100% measured without laptop.
+
+### 8. 🛠️ ENGINEER
+- **Kaam:** Existing work investigate, fix, connect aur improve.
+- **Gate:** Investigate → fix → test → diff/secret checks → independent security review → safe deploy → live verify.
+- **Ban:** Holds bypass, useful work overwrite ya unverified cleanup nahi.
+- **Current Status:** Scoped PR validation & control plane verified; PRs #736, #737, #738 cleanly merged; 100% clean storage hygiene (0 residue).
+- **Pending Work:** Focusing engineering directly on actual video render quality and pipeline automation rather than building extra redundant tools.
+
+### 9. 🤖 AGENTS & COUNCIL
+- **Agents:** **322 roles target** — 72 trading aur 50 har content platform; roster alone proof nahi.
+- **Kaam:** Existing duties reuse; safely parallel work; mistakes challenge aur lessons share.
+- **Addition:** Verified useful gap par agent/capability add allowed; unnecessary duplicates nahi.
+- **Council:** 5 pillars (Failure Investigator, Principle Thinker, Expansionist, Outsider, Executioner) — root cause, alternatives, risks aur safe implementation.
+- **Current Status:** Roster matrix defines 200 crew across lanes; Council self-repair active in `scripts/empire_growth_self_repair_loop.py`.
+- **Pending Work:** Ensuring Council actively audits failure roots (e.g. camera ban, script dedup, caption timing) on every scheduled run without requiring owner prompts.
+
+### 10. 🧠 BRAINS, MEMORY & LEARNING
+- **Brains/models/skills:** Existing suitable capabilities reuse, test aur improve.
+- `/empire`: Complete direction, corrections aur status retrieve karke pending work continue.
+- **Learning:** Research → create → check → fix → lessons save → improve.
+- **Gate:** Same-session aur new-session retrieval separately verify.
+- **Current Status:** Persistent hindsight memory (`/home/user/.arena/hindsight/memory/2026-12-17.md`) and direction ledger actively synced.
+- **Pending Work:** Verifying new-session retrieval independence and ensuring all lessons (camera ban, caption timing, zero-guess on identity) are baked into automated preflight gates.
+
+### 11. 👑 TIERS & OVERALL QUALITY
+- **Tiers:** Master Luxury Tier, God Tier / Ultimate Extreme God-Tier aur relevant existing standards.
+- **Bar:** Ideas, facts, scripts, acting, motion, voice, sound, editing, titles, thumbnails, descriptions aur presentation.
+- **Rule:** Har platform ki identity ke hisaab se; trading par video rules nahi.
+- **Reference rule:** Feel aur quality study karo; protected material copy nahi.
+- **Current Status:** `scripts/empire_premium_grade_gate.py` enforces 100-point rubric (`PREMIUM_100`) per channel; fail-closed on any defect.
+- **Pending Work:** Achieving true 100/100 on finished renders across all channels (CH2 lipsync/acting, CH1 motion).
+
+### 12. 📊 GROWTH & PUBLISHING
+- **Growth:** Topics, hooks, SEO, CTR, retention, analytics aur audience feedback.
+- **Formats:** Long videos, Shorts/Reels, frequency aur timing audience aur capacity ke hisaab se.
+- **Publishing gate:** Full review + rights + existing permission; upload, schedule aur published state separately verify.
+- **Published videos:** Poor content assess; auto-unlist poor-performing / low-quality videos (`UNDERPERFORMER_GHATIYA`) without repetitive owner prompts.
+- **Current Status:** `scripts/empire_growth_self_repair_loop.py` armed with unlist quorum; 51 tracked videos indexed.
+- **Pending Work:** Connecting real-time YouTube retention signals to trigger auto-unlisting of retention-drop videos automatically.
+
+### 13. ⚡ SPEED, CLOUD & DEPLOYMENT
+- **Speed:** Agents, GPU, rendering aur handoffs safely parallel/improve; 10x/100x bina measurement claim nahi.
+- **Cloud:** Free only; actual GPU availability aur use verify. Cards, charges ya paid services nahi.
+- **Recovery:** Failed jobs recover, duplicate publishing avoid aur next-run state save.
+- **Deployment:** Sabka actual live operation, output aur reporting verify.
+- **Telegram:** Notifications only; delivery verify.
+- **Safety:** Holds, permissions, useful work, branches aur safeguards preserve.
+- **Current Status:** GitHub Actions free runners active; CPU ffmpeg with cached GPU keyframes fallback; SHA-256 state persistence (`[skip ci]`).
+- **Pending Work:** Maximizing CPU render speed through optimized multithreaded FFmpeg filters while keeping quality at 1080p/60fps.
+
+### 14. 🛡️ SAFETY & ZERO-WIPE
+- **Canon Continuity:** Zero wipe, zero destructive deletes, all holds preserved.
+- **Sealed Vaults:** `PERSONAL_ENCRYPTED_VAULT`, Ed25519 signing keys, 170 defense layers locked.
+- **Bans:** Universal Wikimedia ban on all 5 platforms; Ken Burns zoom ban on visual channels; real money trading locked.
+
+### 15. 🔍 JO ZAROORI CHEEZ ABHI SPECIFY NAHI HUI (Unspecified Gaps Identified)
+- **Gap A (The Render-Output Gap):** Pipelines and CI gates pass, but long-form finished video deliverables (CH2 8-minute animation, CH1 full narrative video) need actual asset generation and review closure rather than relying on mocks.
+- **Gap B (Audio Intelligibility & Acoustic Balance):** Loudness (-14 LUFS) is gated, but Hindi dialogue intelligibility against background music in CH2 needs automatic multi-band ducking verification.
+- **Gap C (Mobile UI Safe Zones on Shorts/Reels):** Subtitles and burned-in hooks must not collide with platform UI elements (YouTube Shorts right-hand buttons, Instagram Reel bottom caption gradient).
