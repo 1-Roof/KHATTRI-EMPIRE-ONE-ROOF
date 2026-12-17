@@ -3,6 +3,13 @@
   "version": 1,
   "established_at_utc": "2026-12-17T14:42:00Z",
   "owner": "Praveen Khattri",
+  "universal_binding_mandate": {
+    "effective_date": "2026-12-17",
+    "status": "IMMUTABLE_STANDING_LAW",
+    "enforcement_scope": "Mandatory for all running and future agents across the entire Khattri Empire, binding on every single video, short, reel, and asset produced without exception.",
+    "continuity_rule": "Every video derives state from previous video; every agent derives input from preceding agent hand-off.",
+    "zero_bypass_rule": "No agent, pipeline, or operator may bypass the 1-2-4-8-16 verification ladder or 10X craft filter."
+  },
   "mission": "Unified Zero-Mistake Architecture combining the 1-2-4-8-16 Sequential Verification & Backoff Ladder, 10X Craft Filter, and 100X Decoupled Scale Isolation so no bad content or broken state can ever pass.",
   "ladder_1_2_4_8_16_verification": {
     "principle": "Hierarchical fail-closed gates running from fast static checks to deep multi-platform verification, backed by bounded exponential retry backoff.",

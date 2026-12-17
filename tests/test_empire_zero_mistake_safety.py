@@ -17,6 +17,9 @@ class TestEmpireZeroMistakeSafety(unittest.TestCase):
     def test_schema_and_owner(self):
         self.assertEqual(self.data.get("schema"), "KHATTRI_EMPIRE_ZERO_MISTAKE_SAFETY_V1")
         self.assertEqual(self.data.get("owner"), "Praveen Khattri")
+        mandate = self.data.get("universal_binding_mandate", {})
+        self.assertEqual(mandate.get("status"), "IMMUTABLE_STANDING_LAW")
+        self.assertIn("running and future agents", mandate.get("enforcement_scope", ""))
 
     def test_ladder_1_2_4_8_16_layers(self):
         ladder = self.data.get("ladder_1_2_4_8_16_verification", {})

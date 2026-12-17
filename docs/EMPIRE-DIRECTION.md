@@ -591,3 +591,11 @@ Applies across ALL 5 content platforms (YouTube CH1, CH2, CH3, Instagram, Facebo
   - Strictly 3 to 8 hashtags maximum (no hashtag stuffing).
   - Clean platform-mandated AI/animation disclosure tags.
 
+### 5. Universal Binding Mandate on All Running & Future Agents (Every Single Video)
+- **Standing Law (2026-12-17):** Effective immediately and permanently, every single agent running today or created in the future must abide by this Zero-Mistake Trinity Architecture on every single video, short, reel, and post.
+- **Sequential Continuity Law:**
+  - **Video Continuity:** Every video derives its state, topic rotation, and lesson from the previous video. Duplication is structurally banned.
+  - **Agent Continuity:** Every agent strictly receives hand-off state from the preceding agent (Research → Script → Voice → Rig/Render → QC Gate → SEO Packager → Watchdog).
+- **Zero-Bypass Enforcement:** No agent or workflow may publish or advance content that fails the 1-2-4-8-16 verification ladder or drops below the 10X craft filter.
+
+
