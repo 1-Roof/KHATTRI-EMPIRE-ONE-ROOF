@@ -404,12 +404,16 @@ actions; no paid resources used anywhere in this chain.
     `scripts/ch1_video_assembler.py`, `scripts/ch3_asset_render_engine.py`,
     and pinned by unit tests.
 
-- **OWNER DIRECTION (2026-12-17): INSTAGRAM SELECTION & CONTINUOUS LUXURY WORK:**
-  - **Instagram Identity:** Veloce Desk is permanently cancelled. Owner will personally
-    select and announce the final choice among the proposals (AURUM LOOM / SIGNAL GILDED /
-    VELVET CIRCUIT); until then, do not guess or finalize prematurely.
+- **OWNER DIRECTION & CORRECTION (2026-12-17): INSTAGRAM IS NOT LUXURY — ZERO AGENT GUESSING:**
+  - **Correction:** Instagram is NOT a luxury brand/niche. Past agent proposals (AURUM LOOM / SIGNAL GILDED / VELVET CIRCUIT) were unverified guesses and are completely dropped.
+  - **Canon Rule:** Per `config/canon-continuity-registry.json` and `docs/ONE-ROOF-TRUTH.md`, Instagram is reserved pending the owner's explicit concept; no agent can invent or guess it.
+  - **Existing Records Ground Truth:**
+    - `config/ch1-youtube-launch-schedule.json` mandates `no_finance_or_trading_content: true`.
+    - `config/ig-reel-playbook.json` records the niche as ChatGPT / Creator AI Workflow Tools (45.4K viral reel framework), not luxury/finance.
+    - Google Drive records (`00-INSTAGRAM-AND-FACEBOOK-GOD-TIER-AUTOPILOT-ENGINE`) map channel-isolated profiles (`@unfortunatelyhuman_`, `ToonBaaZi`, `DeepTrace`).
+  - **Action:** Standby mode locked. Veloce Desk cancelled, luxury guesses stopped. Waiting strictly for Owner's exact concept/direction.
   - **Continuous Empire Execution:** All other channels (CH1, CH2, CH3, Facebook, Trading,
-    One Roof) continue operating under Master Luxury Tier / God Tier standards without pause.
+    One Roof) continue operating under Master Quality / God Tier standards without pause.
   - **Zero Poor Quality & Auto-Unlist:** Across all channels, poor-quality /
     underperforming videos (`UNDERPERFORMER_GHATIYA`) must be auto-unlisted so channel
     views and reputation are never dragged down. Quality bar is strictly `PREMIUM_100`.
