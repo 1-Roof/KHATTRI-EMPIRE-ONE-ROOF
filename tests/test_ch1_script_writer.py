@@ -155,6 +155,8 @@ class ScriptContentHonestyTests(unittest.TestCase):
         result = writer.build_long_script(SAMPLE_TOPIC)
         self.assertIn(SAMPLE_TOPIC["hook"], result["narration_text"])
         self.assertIn(SAMPLE_TOPIC["core_concept"], result["narration_text"])
+        # Quality bar: core_concept must not be repeated verbatim in synthesis
+        self.assertEqual(result["narration_text"].count(SAMPLE_TOPIC["core_concept"]), 1)
 
     def test_short_script_contains_given_mechanism_point_verbatim(self):
         result = writer.build_short_script(SAMPLE_TOPIC, SAMPLE_TOPIC["mechanism_points"][0], 0)

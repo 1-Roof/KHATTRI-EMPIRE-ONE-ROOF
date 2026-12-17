@@ -995,8 +995,12 @@ def build_long_script(topic: dict[str, Any]) -> dict[str, Any]:
     # dark-psychology structure, so the composer closes with a topic-driven
     # synthesis paragraph (no repeated filler -- every sentence derives from
     # this topic's own fields).
+    # Avoid verbatim repetition: core_concept is already spoken in the opening
+    # paragraph, so the synthesis references the topic title rather than
+    # repeating the full core_concept sentence.
+    title = str(topic.get("title") or topic.get("id") or "this pattern").strip()
     synthesis = _join_sentences([
-        f"Every step here points back to one thing: {topic['core_concept']}",
+        f"Every step here points back to the underlying mechanism behind {title}.",
         "Each move feels small on its own, and only the sequence gives it away, which is exactly why it works so well in everyday situations.",
         f"{topic['real_world_cue']} If you have lived this and could not name it at the time, that was the design, not bad luck.",
         "Once you can name the sequence while it is happening, the spell loses most of its power -- and the next move becomes obvious instead of confusing.",
