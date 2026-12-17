@@ -55,6 +55,8 @@ class TestEmpireUniversalTierBarArchitecture(unittest.TestCase):
             "visuals_rigging_and_render",
             "packaging_seo_and_metadata",
             "post_publish_algorithmic_watchdog",
+            "mobile_ui_safe_zones",
+            "audio_intelligibility_and_multiband_ducking",
         )
         for comp in expected_components:
             self.assertIn(comp, components)

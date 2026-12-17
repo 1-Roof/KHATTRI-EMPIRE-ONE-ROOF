@@ -96,6 +96,25 @@
         "Ignoring algorithmic velocity signals"
       ],
       "enforcement_gate": "Auto-unlist watchdog gate, unlist receipts ledger in state/."
+    },
+    "mobile_ui_safe_zones": {
+      "tier_1_requirement": "Strict 9:16 vertical safe margins: Top 15% clear of essential text (reserved for channel header/search), Bottom 20% clear of subtitles (reserved for platform caption gradient/sound title), Right 15% clear (reserved for like/share/comment action rail). Subtitles & key visual action strictly bound to middle 65% vertical and 85% horizontal box.",
+      "banned_elements": [
+        "Subtitles obscured by YouTube Shorts right-side like/comment buttons",
+        "Burned-in text hidden behind Instagram bottom caption bar",
+        "Key action items placed in obscured corner pixels"
+      ],
+      "enforcement_gate": "Visual bounding-box preflight validator and layout inspector."
+    },
+    "audio_intelligibility_and_multiband_ducking": {
+      "tier_1_requirement": "Speech intelligibility protected via dynamic multi-band ducking: 1kHz-4kHz dialogue clarity band carved out of background music with dynamic EQ (-4dB), master BGM sidechain ducked -18dB during voice activity, speech high-passed at 80Hz to eliminate sub-bass rumble, 0 true peak clipping above -1.0 dBFS.",
+      "banned_elements": [
+        "Overpowering music drowning out Hindi/Hinglish speech",
+        "Muffled dialogue without high-pass filter",
+        "Harsh sibilance above 6kHz without de-esser",
+        "Pumping/breathing compression artifacts"
+      ],
+      "enforcement_gate": "FFmpeg sidechain ducking filter and EBU R128 loudnorm validator."
     }
   },
   "powers_of_two_operational_ladder": {
