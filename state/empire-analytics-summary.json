@@ -1,49 +1,16 @@
 {
   "schema": "EMPIRE_ANALYTICS_SUMMARY_V1",
-  "updated_at_utc": "2026-12-17T06:41:23+00:00",
+  "updated_at_utc": "2026-12-17T17:24:50+00:00",
   "ok": true,
-  "mode": "LIVE_READONLY_SYNC",
-  "tracked_videos": 51,
-  "total_video_views": 4034,
-  "total_likes": 25,
-  "channels": {
-    "CH1": {
-      "status": "OK",
-      "tracked_videos": 15,
-      "channel_views": 5572,
-      "subscribers": 27,
-      "top_video_title": "The Dunning-Kruger Effect: Why the least competent people often sound more confident than you do",
-      "top_video_views": 946
-    },
-    "CH2": {
-      "status": "OK",
-      "tracked_videos": 13,
-      "channel_views": 1568,
-      "subscribers": 2,
-      "top_video_title": "Exam Me Top Kaise Kare — Mummy Ka Belan Ready 😂 #Ep54 #Shorts",
-      "top_video_views": 797
-    },
-    "CH3": {
-      "status": "OK",
-      "tracked_videos": 15,
-      "channel_views": 508,
-      "subscribers": 0,
-      "top_video_title": "Basic Object Motion #Shorts",
-      "top_video_views": 23
-    },
-    "Instagram": {
-      "status": "OK",
-      "tracked_videos": 8,
-      "channel_views": 0,
-      "subscribers": 0,
-      "top_video_title": "How hybrid Free GPU + deterministic CPU fallback delivers 100% uptime with zero fixed serv",
-      "top_video_views": 0
-    }
-  },
+  "mode": "OFFLINE_CACHED",
+  "tracked_videos": 0,
+  "total_video_views": 0,
+  "total_likes": 0,
+  "channels": {},
   "self_improve": {
-    "evaluated_count": 51,
+    "evaluated_count": 0,
     "masterpieces": 0,
-    "underperformer_unlist_candidates": 7,
+    "underperformer_unlist_candidates": 0,
     "measured_for_quorum": 0,
     "quorum_unlist_candidates": 0,
     "would_unlist_in_dry_run": 0,

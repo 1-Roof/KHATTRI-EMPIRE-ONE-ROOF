@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-17T06:41:25+00:00",
+  "updated_at_utc": "2026-12-17T17:24:51+00:00",
   "ok": true,
   "repository_ok": true,
   "cloud_host": {
@@ -17,8 +17,8 @@
   "view_only_summary": "96% L4 AUTO-PRO \u2022 326 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
   "render_probe": {
     "ok": true,
-    "skipped": false,
-    "cloud_percent": 90.0,
+    "skipped": true,
+    "cloud_percent": null,
     "source": null,
     "evidence_age_hours": null
   },
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-17T06:41:23.048849+00:00",
+    "generated_at_utc": "2026-12-17T17:24:50.976879+00:00",
     "ok": true,
     "gates_checked": 6,
     "locked_lanes": [
@@ -71,48 +71,19 @@
   "purged_count": 0,
   "ig_topic_count": 31,
   "ch3_feed_count": 6,
-  "free_gpu_mode": "CACHED_GPU_KEYFRAMES",
+  "free_gpu_mode": "CPU_10X_CINEMA_AUTOFALLBACK",
   "token_lifecycle": {
     "ok": true,
     "healthy_count": 6,
     "configured_count": 6
   },
   "analytics_summary": {
-    "mode": "LIVE_READONLY_SYNC",
-    "tracked_videos": 51,
-    "total_video_views": 4034
+    "mode": "OFFLINE_CACHED",
+    "tracked_videos": 0,
+    "total_video_views": 0
   },
-  "live_signal_count": 7,
-  "top_live_signals": [
-    {
-      "source": "NASA Breaking",
-      "title": "APOD: 2026 December 17 \u2013 Geminids Between Winter Walnut Trees"
-    },
-    {
-      "source": "Space.com",
-      "title": "'Star Trek' head Alex Kurtzman to depart, as Skydance eyes HBO to develop new prestige Trek series"
-    },
-    {
-      "source": "BBC Technology",
-      "title": "Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-attacks"
-    },
-    {
-      "source": "Hacker News",
-      "title": "Condemn Alp\u00f6ge and Anthropic's anti-scientific behavior"
-    },
-    {
-      "source": "Ars Technica",
-      "title": "One of the most critical Windows vulnerabilities ever keeps getting hammered"
-    },
-    {
-      "source": "NASA Breaking",
-      "title": "Terra\u2019s Parting Shot"
-    },
-    {
-      "source": "Space.com",
-      "title": "'Rogue One' at 10: Why didn't Lucasfilm learn more lessons from the 'Star Wars' film that broke the mold?"
-    }
-  ],
+  "live_signal_count": 0,
+  "top_live_signals": [],
   "honesty_boundaries": {
     "exposes_secrets": false,
     "authorizes_publish": false,
