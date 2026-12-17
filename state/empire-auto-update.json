@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-17T22:10:21+00:00",
+  "updated_at_utc": "2026-12-17T22:32:47+00:00",
   "ok": true,
   "repository_ok": true,
   "cloud_host": {
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-17T22:10:17.753832+00:00",
+    "generated_at_utc": "2026-12-17T22:32:42.387135+00:00",
     "ok": true,
     "gates_checked": 6,
     "locked_lanes": [
