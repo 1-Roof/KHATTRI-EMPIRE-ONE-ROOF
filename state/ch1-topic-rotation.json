@@ -1,7 +1,5 @@
 {
   "used_topic_ids": [
-    "comparison-trap",
-    "cognitive-load",
     "ego-depletion-illusion",
     "silent-resentment",
     "guilt-farming",
@@ -82,6 +80,8 @@
     "trauma-attachment",
     "splitting",
     "forced-teamwork",
-    "triple-ask"
+    "triple-ask",
+    "comparison-trap",
+    "cognitive-load"
   ]
 }
