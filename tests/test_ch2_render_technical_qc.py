@@ -375,6 +375,53 @@ class LuxuryTierMeasuresTheEncodedFileTests(unittest.TestCase):
         )
         return out
 
+    def test_a_frozen_stretch_is_detected_and_refused(self):
+        """The static slideshow fallback: pixel-frozen stretches cannot pass."""
+        import subprocess
+
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "frozen.mp4"
+            # Four pixel-frozen seconds: one still standing in for animation.
+            subprocess.run(
+                [self.ffmpeg, "-y", "-f", "lavfi",
+                 "-i", "color=c=0x285a8c:s=720x1280:d=4:r=24",
+                 "-f", "lavfi", "-i", "sine=f=300:d=4,volume=0.8",
+                 "-vf", "geq=r='20+200*(Y/H)':g='30+160*(Y/H)':b='60+120*(X/W)'",
+                 "-t", "4", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                 "-c:a", "aac", str(video)],
+                capture_output=True, check=False,
+            )
+            frozen = render_qc._detect_frozen_stretches(video, self.ffmpeg)
+            self.assertIs(frozen["measured"], True, frozen)
+            self.assertGreaterEqual(frozen["static_stretch_seconds"], 3.5, frozen)
+            self.assertGreaterEqual(frozen["freeze_events"], 1, frozen)
+            report = render_qc.evaluate_channel_media_qc(
+                video, orientation="vertical", min_duration_sec=1.0,
+                max_duration_sec=600.0,
+            )
+            self.assertTrue(
+                any("static_frozen_stretch" in f for f in report["failures"]),
+                report["failures"],
+            )
+
+    def test_a_moving_render_has_no_frozen_stretch(self):
+        import subprocess
+
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "moving.mp4"
+            subprocess.run(
+                [self.ffmpeg, "-y", "-f", "lavfi",
+                 "-i", "testsrc2=s=720x1280:d=6:r=24",
+                 "-f", "lavfi", "-i", "sine=f=300:d=6,volume=0.8",
+                 "-t", "6", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                 "-c:a", "aac", str(video)],
+                capture_output=True, check=False,
+            )
+            frozen = render_qc._detect_frozen_stretches(video, self.ffmpeg)
+            self.assertIs(frozen["measured"], True, frozen)
+            self.assertEqual(frozen["static_stretch_seconds"], 0.0, frozen)
+            self.assertEqual(frozen["freeze_events"], 0, frozen)
+
     def test_a_single_still_is_not_luxury(self):
         with tempfile.TemporaryDirectory() as tmp:
             video = self._render(Path(tmp), cuts=0, seconds=8)

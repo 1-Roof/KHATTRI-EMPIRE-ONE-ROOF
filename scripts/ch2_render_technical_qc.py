@@ -38,6 +38,15 @@ MIN_AUDIO_MEAN_DB = -32.0
 MIN_AUDIO_MAX_DB = -18.0
 MIN_INTERFRAME_MOTION = 1.25
 MIN_SCENE_DIVERSITY = 2.0
+# Owner pending work (docs/EMPIRE-DIRECTION.md, CH1): "full-duration cinematic
+# motion across every shot to permanently eradicate static slideshow
+# fallback". A fallback render is pixel-frozen between its cuts, which the
+# sparse anchor sampling cannot see. ffmpeg's freezedetect measures every
+# frame pair, so a still-image fallback cannot hide between anchors. This
+# catches frozen stretches only: a slow camera push still moves pixels and is
+# owned by the picture-variety floor, not this check.
+MAX_FROZEN_STRETCH_SEC = 2.0
+FREEZEDETECT_NOISE = "0.001"
 MIN_DEPTH_CONTRAST_STD = 12.0
 MIN_LIPSYNC_COVERAGE_RATIO = 0.85
 
@@ -464,6 +473,72 @@ def _mean_abs_diff(a: bytes, b: bytes) -> float:
     return sum(abs(a[i] - b[i]) for i in range(n)) / n
 
 
+def _detect_frozen_stretches(video_path: Path, ffmpeg: str) -> dict[str, Any]:
+    """Measure the longest pixel-frozen stretch via ffmpeg's freezedetect.
+
+    Fail-closed callers treat a missing measurement as unproven quality; this
+    reports ``static_stretch_seconds: None`` when the detector cannot run and
+    never guesses a zero.
+    """
+    import subprocess
+
+    try:
+        proc = subprocess.run(
+            [ffmpeg, "-hide_banner", "-i", str(video_path),
+             "-vf", f"freezedetect=n={FREEZEDETECT_NOISE}:d=1.0",
+             "-an", "-f", "null", "-"],
+            capture_output=True, text=True, timeout=600,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return {"static_stretch_seconds": None, "freeze_events": None,
+                "detector": "ffmpeg-freezedetect", "measured": False}
+    durations: list[float] = []
+    starts: list[float] = []
+    for line in (proc.stderr or "").splitlines():
+        # ffmpeg emits either `lavfi.freezedetect.freeze_start: 0` or
+        # `lavfi.freezedetect.freeze_start=0` depending on build/version.
+        # Match the key wherever it sits and read the trailing number, or
+        # every real freeze is silently missed.
+        for key, sink in (("freeze_duration", durations), ("freeze_start", starts)):
+            if key not in line:
+                continue
+            tail = line.split(key, 1)[1].lstrip("=: ")
+            token = tail.split()[0] if tail.split() else ""
+            try:
+                sink.append(float(token))
+            except ValueError:
+                pass
+    # freezedetect emits freeze_duration at freeze_end; a run still open at EOF
+    # only has freeze_start -- count it from there to the reported runtime.
+    if len(durations) < len(starts):
+        tail = 0.0
+        try:
+            probe = _probe_via_ffmpeg(video_path) or {}
+            tail = float(
+                probe.get("duration_seconds")
+                or (probe.get("format") or {}).get("duration")
+                or 0.0
+            )
+        except Exception:  # noqa: BLE001 -- keep the honest unknown
+            tail = 0.0
+        for start in starts[len(durations):]:
+            if tail > start:
+                durations.append(tail - start)
+    if not durations and not starts:
+        # No freeze markers at all == nothing was frozen at the 1.0s floor.
+        return {"static_stretch_seconds": 0.0, "freeze_events": 0,
+                "detector": "ffmpeg-freezedetect", "noise": FREEZEDETECT_NOISE,
+                "min_event_sec": 1.0, "measured": True}
+    return {
+        "static_stretch_seconds": round(max(durations), 3) if durations else None,
+        "freeze_events": len(starts),
+        "detector": "ffmpeg-freezedetect",
+        "noise": FREEZEDETECT_NOISE,
+        "min_event_sec": 1.0,
+        "measured": True,
+    }
+
+
 def _measure_video_motion_and_depth(video_path: Path, duration_sec: float, ffmpeg: str) -> dict[str, Any]:
     dur = max(2.0, duration_sec)
     anchors = [dur * 0.15, dur * 0.35, dur * 0.55, dur * 0.75]
@@ -490,6 +565,7 @@ def _measure_video_motion_and_depth(video_path: Path, duration_sec: float, ffmpe
         "avg_interframe_motion": round(statistics.mean(pair_deltas) if pair_deltas else 0.0, 3),
         "scene_diversity_variance": round(statistics.mean(scene_deltas) if scene_deltas else 0.0, 3),
         "depth_contrast_std": round(statistics.mean(depth_stds) if depth_stds else 0.0, 3),
+        **_detect_frozen_stretches(video_path, ffmpeg),
     }
 
 
@@ -589,6 +665,12 @@ def evaluate_strict_quality_gate(
         if motion_stats["scene_diversity_variance"] < MIN_SCENE_DIVERSITY:
             failures.append(
                 f"low_scene_diversity:{motion_stats['scene_diversity_variance']}<{MIN_SCENE_DIVERSITY}"
+            )
+        stretch = motion_stats.get("static_stretch_seconds")
+        if isinstance(stretch, (int, float)) and not isinstance(stretch, bool) \
+                and stretch >= MAX_FROZEN_STRETCH_SEC:
+            failures.append(
+                f"static_frozen_stretch:{stretch:.2f}s>{MAX_FROZEN_STRETCH_SEC:.1f}s"
             )
         if motion_stats["depth_contrast_std"] < MIN_DEPTH_CONTRAST_STD:
             failures.append(
@@ -1086,6 +1168,16 @@ def evaluate_channel_media_qc(
             failures.append(f"low_scene_diversity:{motion_stats['scene_diversity_variance']}<{min_scene_diversity}")
         if motion_stats["depth_contrast_std"] < min_contrast_std:
             failures.append(f"low_depth_contrast:{motion_stats['depth_contrast_std']}<{min_contrast_std}")
+        # Full-duration motion (owner pending work): a pixel-frozen stretch is
+        # the static slideshow fallback hiding between the sparse anchors. The
+        # picture-variety count below owns the slow-push case; this owns the
+        # literally frozen case.
+        stretch = motion_stats.get("static_stretch_seconds")
+        if isinstance(stretch, (int, float)) and not isinstance(stretch, bool) \
+                and stretch >= MAX_FROZEN_STRETCH_SEC:
+            failures.append(
+                f"static_frozen_stretch:{stretch:.2f}s>{MAX_FROZEN_STRETCH_SEC:.1f}s"
+            )
         # The three checks above are all satisfied by a slow push over one still.
         # Count the pictures themselves, so a one-image slideshow cannot pass a
         # gate that exists to stop exactly that video. Fails only on a

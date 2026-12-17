@@ -1,0 +1,37 @@
+{
+ "schema": "CH2_EP01_TECHNICAL_QC_MEASUREMENT_V1",
+ "episode": "tb-s01e01",
+ "generated_at_utc": "2026-12-17T22:40:14.528598+00:00",
+ "measured_on": "toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
+ "measurement_note": "The 171 MB master is uncommitted by design (see tb-s01e01-EP01-RENDER-RECEIPT.json storage_note). This QC measures the committed preview encode of the same 449.04s episode (same cut, lower bitrate). Numbers are machine-measured; no claim is made about the uncommitted master's bytes.",
+ "video_decodes": true,
+ "audio_decodes": true,
+ "runtime_matches": true,
+ "runtime_seconds": 449.04,
+ "runtime_bar_sec": [
+  300,
+  600
+ ],
+ "lip_sync_reviewed": false,
+ "lip_sync_reviewed_pending": "human review of mouth/eye-blink alignment across all dialogue cues (CH2 pending work: neural/viseme alignment pass) -- not machine-closable",
+ "technical_qc_passed": true,
+ "technical_qc_failures": [],
+ "measurements": {
+  "interframe_motion_variance": 45.86,
+  "scene_diversity_variance": 48.769,
+  "static_stretch_seconds": 0.0,
+  "freeze_events": 0,
+  "distinct_pictures": 39,
+  "audio_stats_keys": [
+   "max_volume_db",
+   "mean_volume_db"
+  ]
+ },
+ "honesty": {
+  "authorizes_publish": false,
+  "forgoes_owner_approvals": false,
+  "machine_measured_only": true,
+  "raster_ocr_or_lip_quality_claimed": false
+ },
+ "contract_note": "NOT the production receipt render-qc.json: that receipt requires schema=1, episode=tb-s01e01 and ALL of video_decodes/audio_decodes/runtime_matches/lip_sync_reviewed/technical_qc_passed true. Four are machine-true here; lip_sync_reviewed awaits the human viseme/eye-blink review (CH2 pending work). Writing render-qc.json now would hard-fail production_gate or fabricate evidence, so this measurement is stored under its own name until the review closes."
+}

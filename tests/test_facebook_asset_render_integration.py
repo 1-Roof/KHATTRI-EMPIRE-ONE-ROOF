@@ -109,7 +109,14 @@ def _graded_edited_source(root: Path) -> Path:
     for index in range(8):
         piece = episode / f"scene-{index}.mp4"
         r, g, b = ramps[index]
-        gradient = f"geq=r='{r}':g='{g}':b='{b}'"
+        # Time-varying light terms: the owner's bar is full-duration motion
+        # within every shot -- a pixel-frozen composition is the banned static
+        # slideshow fallback, and the measured media QC now refuses it.
+        gradient = (
+            f"geq=r='{r}+45*sin(6*T+X/200)'"
+            f":g='{g}+35*cos(5*T+Y/150)'"
+            f":b='{b}+30*sin(4*T+X/300)'"
+        )
         result = subprocess.run(
             [
                 _ffmpeg(), "-hide_banner", "-loglevel", "error", "-y",
