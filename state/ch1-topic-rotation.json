@@ -1,6 +1,5 @@
 {
   "used_topic_ids": [
-    "triple-ask",
     "comparison-trap",
     "cognitive-load",
     "ego-depletion-illusion",
@@ -82,6 +81,7 @@
     "sunk-cost",
     "trauma-attachment",
     "splitting",
-    "forced-teamwork"
+    "forced-teamwork",
+    "triple-ask"
   ]
 }
