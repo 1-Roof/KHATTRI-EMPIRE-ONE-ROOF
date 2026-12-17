@@ -1,19 +1,19 @@
 {
   "schema": "EMPIRE_ANALYTICS_SUMMARY_V1",
-  "updated_at_utc": "2026-12-17T13:50:12+00:00",
+  "updated_at_utc": "2026-12-17T22:10:17+00:00",
   "ok": true,
   "mode": "LIVE_READONLY_SYNC",
   "tracked_videos": 51,
-  "total_video_views": 3952,
+  "total_video_views": 3928,
   "total_likes": 24,
   "channels": {
     "CH1": {
       "status": "OK",
       "tracked_videos": 15,
-      "channel_views": 5572,
+      "channel_views": 5577,
       "subscribers": 27,
       "top_video_title": "The Dunning-Kruger Effect: Why the least competent people often sound more confident than you do",
-      "top_video_views": 948
+      "top_video_views": 951
     },
     "CH2": {
       "status": "OK",
@@ -26,10 +26,10 @@
     "CH3": {
       "status": "OK",
       "tracked_videos": 15,
-      "channel_views": 508,
+      "channel_views": 511,
       "subscribers": 0,
-      "top_video_title": "Jujutsu Kaisen Manga Gets 6th Stage Play in April 2027 #Shorts",
-      "top_video_views": 16
+      "top_video_title": "APOD: 2026 December 15 – Filaments on the Rotating Sun #Shorts",
+      "top_video_views": 3
     },
     "Instagram": {
       "status": "OK",
