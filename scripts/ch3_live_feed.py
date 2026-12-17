@@ -243,9 +243,54 @@ def fetch_article_item(url: str, *, source_name: str = "Direct Source", timeout:
     }
 
 
+_ABBREV_END_RE = re.compile(
+    r"(?i)\b(?:dr|mr|mrs|ms|prof|st|vs|etc|ie|eg|jan|feb|mar|apr|jun|jul|"
+    r"aug|sep|sept|oct|nov|dec|no|fig|approx)$"
+)
+
+
 def _split_sentences(text: str) -> list[str]:
-    parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", text or "") if p.strip()]
-    return parts or [text.strip()]
+    # Sentence-boundary scanner that never breaks inside a token:
+    #  - paren-aware: "(Dec. 17)" must not break at the abbreviation's
+    #    period -- the raw split shipped "17), sending mystery payloads"
+    #    as fact_2 and "17 SENDING MYSTERY PAYLOADS" as an on-screen
+    #    headline (2026-12-17 SpaceX edition);
+    #  - domain-aware: "Space.com" has no whitespace after the period,
+    #    so it is never a boundary;
+    #  - abbreviation-aware: "Dec." / "U.S." keep their sentence.
+    t = text or ""
+    n = len(t)
+    parts: list[str] = []
+    depth = 0
+    buf: list[str] = []
+    i = 0
+    while i < n:
+        ch = t[i]
+        buf.append(ch)
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth = max(0, depth - 1)
+        elif ch in ".!?" and depth == 0:
+            j = i + 1
+            if j >= n or t[j].isspace():
+                joined = "".join(buf)
+                is_abbrev = ch == "." and (
+                    re.search(r"\b[A-Za-z]\.$", joined)
+                    or bool(_ABBREV_END_RE.search(joined[:-1]))
+                )
+                if not is_abbrev:
+                    parts.append(joined)
+                    buf = []
+                    i = j
+                    while i < n and t[i].isspace():
+                        i += 1
+                    continue
+        i += 1
+    if buf:
+        parts.append("".join(buf))
+    out = [p.strip() for p in parts if p.strip()]
+    return out or [t.strip()]
 
 
 def build_ch3_draft_from_item(
