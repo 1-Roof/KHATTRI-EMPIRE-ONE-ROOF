@@ -655,3 +655,16 @@ class PageChromeAndTitleTagTests(unittest.TestCase):
                 "Each day a different image of our fascinating universe is featured."
             )
         )
+
+    def test_media_parens_are_metadata_and_the_full_title_fits_the_hook(self):
+        # "(photos)" is a media-type tag, not story copy; at the 69-char
+        # budget the real last word ("Force") must survive every core.
+        for edition in (1, 3):
+            d = self._draft(
+                title="SpaceX launches classified mission to orbit for the U.S. Space Force (photos) #Shorts",
+                edition_index=edition,
+            )
+            self.assertLessEqual(len(d["hook"]), 120)
+            self.assertTrue(d["hook"].endswith("Space Force?"), d["hook"])
+            self.assertNotIn("(photos)", d["hook"] + d["shots"][0]["on_screen"])
+            self.assertIn("SPACE FORCE", d["shots"][0]["on_screen"])

@@ -257,11 +257,13 @@ def build_ch3_draft_from_item(
 ) -> dict[str, Any]:
     now_dt = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).replace(microsecond=0)
     title = _clean_text(item.get("title") or "", 92)
-    # Trailing platform tags (#Shorts) are metadata, never spoken copy:
-    # they used to ride into the hook's headline budget and word-cut a
-    # real title word instead ("...Winter Walnut Trees" -> "...Winter
-    # Walnut?", 2026-12-17). The draft re-appends "#Shorts" downstream.
+    # Trailing platform tags (#Shorts) and media-type parens ("(photos)",
+    # "(video)") are metadata, never spoken copy: they used to ride into
+    # the hook's headline budget and word-cut a real title word instead
+    # ("...Winter Walnut Trees" -> "...Winter Walnut?", 2026-12-17). The
+    # draft re-appends "#Shorts" downstream.
     title = re.sub(r"(?:\s*#\w+)+\s*$", "", title).strip() or title
+    title = re.sub(r"\s*\([^)]{0,30}\)\s*$", "", title).strip() or title
     url = str(item.get("url") or "").strip()
     source_name = _clean_text(item.get("source_name") or "Primary Signal", 48)
     summary = _clean_text(item.get("summary") or title, 340)
@@ -309,7 +311,12 @@ def build_ch3_draft_from_item(
     except (TypeError, ValueError):
         edition_index = 1
 
-    clean_title_short = _smart_cut(title, 64)
+    # 69 = the longest hook core's title budget ("What can you infer from
+    # NASA Breaking's report on " = 50 chars + "?" = 51, 120 - 51): the
+    # full real title still fits word-safe, so a69-char headline never
+    # loses its last word (observed 2026-12-17: "...U.S. Space Force" ->
+    # "...U.S. Space?" at 64).
+    clean_title_short = _smart_cut(title, 69)
     clean_source_short = _smart_cut(source_name, 16)
     # No tight pre-cut: the hook's own 120-char word-safe budget below does
     # the clipping, so the tail ends on a whole phrase ("...growing a plant")
@@ -357,7 +364,7 @@ def build_ch3_draft_from_item(
         {
             "shot_id": 1,
             "beat": "hook",
-            "on_screen": _smart_cut(title, 64).upper(),
+            "on_screen": _smart_cut(title, 69).upper(),
             "caption": hook,
             "narration": hook,
             "image_prompt": f"Dramatic documentary opening shot visualizing {title}, cinematic editorial photography, moody studio lighting",
