@@ -1,58 +1,9 @@
 {
   "slot_id": "CH3-DRAFT-001",
-  "generated_by": "ch3_decision_engine_v3_caption_seo",
+  "generated_by": "ch3_decision_engine_v2",
   "draft_placeholder": true,
-  "hook": "Before you call a signal a trend, what source would you check first?",
-  "logline": "AI-assisted CH3 Research Desk draft using a fast-cut, on-screen text with real trend-signal citations, narrated by CH3's own disclosed AI research-host voice (config/ch3-voice-identity.json), rights-cleared against CH3's own asset ledger (config/ch3-asset-rights-ledger.json) instead of CH2's review-status.json. format; topic-specific source evidence and factual accuracy are not yet verified.",
-  "caption": "Before you call a signal a trend, what source would you check first?\n\nAI-assisted CH3 Research Desk draft using a fast-cut, on-screen text with real trend-signal citations, narrated by CH3's own disclosed AI research-host voice (config/ch3-voice-identity.json), rights-cleared against CH3's own asset ledger (config/ch3-asset-rights-ledger.json) instead of CH2's review-status.json. format; topic-specific source evidence and factual accuracy are not yet verified.\n\nAI-assisted CH3 Research Desk commentary.\n\nWhat would you check next? Share your question below.\n\n#CH3ResearchDesk #Explainer #ResearchDesk #Json",
-  "caption_seo": {
-    "schema": "CAPTION_SEO_PACKAGE_V1",
-    "channel_id": "CH3",
-    "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
-    "platform": "YouTube Shorts",
-    "locale": "en-IN",
-    "seo_title": null,
-    "hook": "Before you call a signal a trend, what source would you check first?",
-    "caption": "Before you call a signal a trend, what source would you check first?\n\nAI-assisted CH3 Research Desk draft using a fast-cut, on-screen text with real trend-signal citations, narrated by CH3's own disclosed AI research-host voice (config/ch3-voice-identity.json), rights-cleared against CH3's own asset ledger (config/ch3-asset-rights-ledger.json) instead of CH2's review-status.json. format; topic-specific source evidence and factual accuracy are not yet verified.\n\nAI-assisted CH3 Research Desk commentary.\n\nWhat would you check next? Share your question below.\n\n#CH3ResearchDesk #Explainer #ResearchDesk #Json",
-    "primary_keyword": "CH3 Research Desk",
-    "search_terms": [
-      "CH3 Research Desk",
-      "json",
-      "source",
-      "config",
-      "call",
-      "signal",
-      "trend",
-      "check",
-      "first",
-      "AI-assisted",
-      "Research",
-      "Desk"
-    ],
-    "hashtags": [
-      "#CH3ResearchDesk",
-      "#Explainer",
-      "#ResearchDesk",
-      "#Json"
-    ],
-    "cta": "What would you check next? Share your question below.",
-    "source_channel": "CH3",
-    "source_sha256": "4256fe37279a2a6a0ea4c93e4770513729f3ae5e09e38a294d4f6d85c3d304ce",
-    "source_based_terms_only": true,
-    "viral_outcome_guaranteed": false,
-    "external_trend_data_used": false,
-    "analytics_used": false,
-    "external_network_calls": 0,
-    "publish_authorized": false,
-    "review_required": true,
-    "truncation": {
-      "title": false,
-      "hook": false,
-      "caption": false
-    },
-    "truth": "Packaging suggestions only; no virality, factual accuracy, rights clearance, or publish readiness is implied."
-  },
-  "cta": "What would you check next? Share your question below.",
+  "hook": "You won't believe why this topic is blowing up right now",
+  "logline": "An AI-researched, fast-cut, on-screen text with real trend-signal citations, narrated by CH3's own disclosed AI research-host voice (config/ch3-voice-identity.json), rights-cleared against CH3's own asset ledger (config/ch3-asset-rights-ledger.json) instead of CH2's review-status.json. CH3 Research Desk short breaking down a real trending topic end-to-end.",
   "shots": [
     {
       "shot_id": 1,

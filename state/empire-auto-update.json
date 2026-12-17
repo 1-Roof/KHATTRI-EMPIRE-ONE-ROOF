@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-17T18:43:32+00:00",
+  "updated_at_utc": "2026-12-17T13:50:28+00:00",
   "ok": true,
   "repository_ok": true,
   "cloud_host": {
@@ -17,15 +17,15 @@
   "view_only_summary": "96% L4 AUTO-PRO \u2022 326 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
   "render_probe": {
     "ok": true,
-    "skipped": true,
-    "cloud_percent": null,
+    "skipped": false,
+    "cloud_percent": 90.0,
     "source": null,
     "evidence_age_hours": null
   },
   "auto_clean": {
     "ok": true,
     "removed_files": 0,
-    "removed_dirs": 3
+    "removed_dirs": 0
   },
   "auto_test": {
     "ok": true,
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-17T18:43:32.676473+00:00",
+    "generated_at_utc": "2026-12-17T13:50:12.407926+00:00",
     "ok": true,
     "gates_checked": 6,
     "locked_lanes": [
@@ -71,19 +71,48 @@
   "purged_count": 0,
   "ig_topic_count": 31,
   "ch3_feed_count": 6,
-  "free_gpu_mode": "CPU_10X_CINEMA_AUTOFALLBACK",
+  "free_gpu_mode": "CACHED_GPU_KEYFRAMES",
   "token_lifecycle": {
     "ok": true,
     "healthy_count": 6,
     "configured_count": 6
   },
   "analytics_summary": {
-    "mode": "OFFLINE_CACHED",
-    "tracked_videos": 0,
-    "total_video_views": 0
+    "mode": "LIVE_READONLY_SYNC",
+    "tracked_videos": 51,
+    "total_video_views": 3952
   },
-  "live_signal_count": 0,
-  "top_live_signals": [],
+  "live_signal_count": 7,
+  "top_live_signals": [
+    {
+      "source": "NASA Breaking",
+      "title": "APOD: 2026 December 17 \u2013 Geminids Between Winter Walnut Trees"
+    },
+    {
+      "source": "Space.com",
+      "title": "ULA starts preparing Atlas V rocket for new Starliner mission to the ISS"
+    },
+    {
+      "source": "BBC Technology",
+      "title": "England's esports team crowned champions of Europe"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Opus5.5 safeguards trigger when asking about Huawei GPU and local models"
+    },
+    {
+      "source": "Ars Technica",
+      "title": "One of the most critical Windows vulnerabilities ever keeps getting hammered"
+    },
+    {
+      "source": "NASA Breaking",
+      "title": "Terra\u2019s Parting Shot"
+    },
+    {
+      "source": "Space.com",
+      "title": "This immersive star projector gets you closer to space \u2014 now 20% off in this Walmart deal just in time for the"
+    }
+  ],
   "honesty_boundaries": {
     "exposes_secrets": false,
     "authorizes_publish": false,
