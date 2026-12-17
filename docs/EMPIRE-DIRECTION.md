@@ -404,9 +404,12 @@ actions; no paid resources used anywhere in this chain.
     `scripts/ch1_video_assembler.py`, `scripts/ch3_asset_render_engine.py`,
     and pinned by unit tests.
 
-- **OWNER DIRECTION (2026-12-17): INSTAGRAM BRAND LOCK & AUTO-UNLIST OF POOR CONTENT:**
-  - **Instagram Brand:** Veloce Desk cancelled; active identity confirmed as **AURUM LOOM**
-    (Cyber-Gold on Dark, single idea luxury editorial visual storydesk).
+- **OWNER DIRECTION (2026-12-17): INSTAGRAM SELECTION & CONTINUOUS LUXURY WORK:**
+  - **Instagram Identity:** Veloce Desk is permanently cancelled. Owner will personally
+    select and announce the final choice among the proposals (AURUM LOOM / SIGNAL GILDED /
+    VELVET CIRCUIT); until then, do not guess or finalize prematurely.
+  - **Continuous Empire Execution:** All other channels (CH1, CH2, CH3, Facebook, Trading,
+    One Roof) continue operating under Master Luxury Tier / God Tier standards without pause.
   - **Zero Poor Quality & Auto-Unlist:** Across all channels, poor-quality /
     underperforming videos (`UNDERPERFORMER_GHATIYA`) must be auto-unlisted so channel
     views and reputation are never dragged down. Quality bar is strictly `PREMIUM_100`.
