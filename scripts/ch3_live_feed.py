@@ -60,6 +60,51 @@ LIVE_FEEDS: tuple[tuple[str, str], ...] = (
 TAG_RE = re.compile(r"<[^>]+>")
 WS_RE = re.compile(r"\s+")
 
+# Page furniture, not story copy. RSS <description> on CMS sites (observed
+# 2026-12-17, science.nasa.gov via the NASA Breaking feed) opens with the
+# site menu -- "APOD Archive Submissions Index Search Calendar RSS Education
+# About Discuss APOD" -- and that sentence shipped verbatim as shot-2
+# narration. A sentence carrying 3+ distinct menu markers, or one word
+# repeated 4+ times (breadcrumb soup "APOD Science APOD APOD"), is chrome:
+# it never becomes a fact, caption, claim or on-screen line.
+_NAV_TOKENS = frozenset(
+    {
+        "archive", "submissions", "index", "search", "calendar", "rss",
+        "education", "about", "discuss", "newsletter", "subscribe", "sign",
+        "login", "contact", "privacy", "terms", "cookies", "sitemap",
+        "topics", "videos", "photos", "menu", "home", "settings",
+    }
+)
+
+
+def _narration_sane(sentence: str) -> bool:
+    """Widget/meta dumps are not speakable copy.
+
+    Guards (all fail-closed on chrome, clean prose passes untouched):
+      - raw URL soup (the GitHub-Sponsors edition 2026-12-14 shipped
+        fact_1 = "Article URL: https://..." -- the narration would have
+        read it aloud AND the editorial image query fed the subject gate);
+      - menu/nav chrome (3+ distinct nav tokens, 2026-12-17);
+      - breadcrumb repetition (one word 4+ times, same observation);
+      - near-symbol text (letters+spaces must dominate).
+    """
+    t = str(sentence or "").strip()
+    if not t or "://" in t:
+        return False
+    if re.search(r"(?i)\b(?:article url|comments url|points:|https?)\b", t):
+        return False
+    letters = sum(1 for c in t if c.isalpha() or c.isspace())
+    if letters < max(24, int(0.6 * len(t))):
+        return False
+    words = [w for w in re.split(r"[^a-z0-9#]+", t.lower()) if w]
+    if not words:
+        return False
+    if len(set(words) & _NAV_TOKENS) >= 3:
+        return False
+    if max(words.count(w) for w in set(words)) >= 4:
+        return False
+    return True
+
 
 def _clean_text(raw: str, max_len: int = 360) -> str:
     txt = html.unescape(TAG_RE.sub(" ", raw or ""))
@@ -212,9 +257,20 @@ def build_ch3_draft_from_item(
 ) -> dict[str, Any]:
     now_dt = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).replace(microsecond=0)
     title = _clean_text(item.get("title") or "", 92)
+    # Trailing platform tags (#Shorts) are metadata, never spoken copy:
+    # they used to ride into the hook's headline budget and word-cut a
+    # real title word instead ("...Winter Walnut Trees" -> "...Winter
+    # Walnut?", 2026-12-17). The draft re-appends "#Shorts" downstream.
+    title = re.sub(r"(?:\s*#\w+)+\s*$", "", title).strip() or title
     url = str(item.get("url") or "").strip()
     source_name = _clean_text(item.get("source_name") or "Primary Signal", 48)
     summary = _clean_text(item.get("summary") or title, 340)
+    # Keep only speakable source prose: menu runs and breadcrumb repeats
+    # are page chrome (see _narration_sane) and must not reach the caption
+    # body, the claims block or the fact narration.
+    _speakable = [s for s in _split_sentences(summary) if _narration_sane(s)]
+    if _speakable:
+        summary = WS_RE.sub(" ", " ".join(_speakable)).strip()
     domain = (urlparse(url).hostname or source_name).replace("www.", "").upper()
 
     snapshot_text = f"{title} — {summary} (Reported via {source_name}: {url})"
@@ -232,22 +288,6 @@ def build_ch3_draft_from_item(
         if not words:
             return _smart_cut(title, 56)
         return " ".join(words[:max_words]).upper()
-
-    def _narration_sane(sentence: str) -> bool:
-        # Widget/meta dumps are not speakable copy: the GitHub-Sponsors
-        # edition (2026-12-14) shipped fact_1 = "Article URL: https://...
-        # Comments URL: https://... Points: 215 #" -- URL soup the narration
-        # would have read aloud AND the editorial image query would have
-        # fed the subject gate (both legs fail on it). Raw URLs, http
-        # tokens and near-symbol text never become facts; clean prose
-        # (letters+spaces dominate) passes untouched.
-        t = str(sentence or "").strip()
-        if not t or "://" in t:
-            return False
-        if re.search(r"(?i)\b(?:article url|comments url|points:|https?)\b", t):
-            return False
-        letters = sum(1 for c in t if c.isalpha() or c.isspace())
-        return letters >= max(24, int(0.6 * len(t)))
 
     sentences = [s for s in _split_sentences(summary) if _narration_sane(s)]
     fact_1 = _smart_cut(sentences[0] if sentences else f"Fresh reporting from {source_name} is developing.", 140)
@@ -269,7 +309,7 @@ def build_ch3_draft_from_item(
     except (TypeError, ValueError):
         edition_index = 1
 
-    clean_title_short = _smart_cut(title, 56)
+    clean_title_short = _smart_cut(title, 64)
     clean_source_short = _smart_cut(source_name, 16)
     # No tight pre-cut: the hook's own 120-char word-safe budget below does
     # the clipping, so the tail ends on a whole phrase ("...growing a plant")
@@ -317,7 +357,7 @@ def build_ch3_draft_from_item(
         {
             "shot_id": 1,
             "beat": "hook",
-            "on_screen": _smart_cut(title, 56).upper(),
+            "on_screen": _smart_cut(title, 64).upper(),
             "caption": hook,
             "narration": hook,
             "image_prompt": f"Dramatic documentary opening shot visualizing {title}, cinematic editorial photography, moody studio lighting",

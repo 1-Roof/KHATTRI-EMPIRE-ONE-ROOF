@@ -592,3 +592,66 @@ class LeadImageTests(unittest.TestCase):
             self.assertTrue(res["ok"], res)
             draft = _json.loads((root / res["draft_path"]).read_text(encoding="utf-8"))
             self.assertNotIn("lead_image_url", draft, "press-site og:image must be dropped at the door")
+
+
+class PageChromeAndTitleTagTests(unittest.TestCase):
+    """Regression (2026-12-17 CH3 daily): menu chrome shipped as narration.
+
+    The science.nasa.gov RSS description opened with the site menu
+    ("APOD Archive Submissions Index Search Calendar RSS Education About
+    Discuss APOD") and the sentence became shot-2 narration, the claim
+    and the caption body; the #Shorts title tag then word-cut the hook's
+    headline budget and dropped the real last word ("...Winter Walnut
+    Trees" -> "...Winter Walnut?"). Chrome never becomes copy; tags are
+    metadata, never spoken.
+    """
+
+    JUNK_SUMMARY = (
+        "APOD Science APOD APOD: 2026 December 17 - Geminids Between Winter Walnut Trees "
+        "- APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD "
+        "Astronomy Picture of the Day Discover the cosmos! Each day a different image or "
+        "photograph of our fascinating universe is featured, along with a brief explanation "
+        "written by a professional astronomer."
+    )
+
+    def _draft(self, **over):
+        item = {
+            "source_name": "NASA Breaking",
+            "title": "APOD: 2026 December 17 - Geminids Between Winter Walnut Trees #Shorts",
+            "url": "https://science.nasa.gov/image-article/apod-x/",
+            "summary": self.JUNK_SUMMARY,
+            "edition_index": 1,
+        }
+        item.update(over)
+        return feed.build_ch3_draft_from_item(item)
+
+    def test_menu_chrome_never_becomes_copy(self):
+        d = self._draft()
+        blob = (
+            d["hook"]
+            + d["shots"][1]["narration"]
+            + d["source_evidence"]["claims"][0]["text"]
+            + d["caption"]
+        )
+        for chrome in ("Education About Discuss", "Archive Submissions Index", "Calendar RSS"):
+            self.assertNotIn(chrome, blob, chrome)
+        self.assertNotIn("APOD SCIENCE APOD APOD", blob.upper())
+
+    def test_hook_keeps_the_real_title_word_and_drops_the_tag(self):
+        d = self._draft()
+        self.assertIn("Winter Walnut Trees?", d["hook"])
+        self.assertNotIn("#Shorts", d["hook"])
+        self.assertIn("WINTER WALNUT TREES", d["shots"][0]["on_screen"])
+
+    def test_narration_sane_rejects_chrome_and_keeps_prose(self):
+        self.assertFalse(
+            feed._narration_sane(
+                "APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD"
+            )
+        )
+        self.assertFalse(feed._narration_sane("APOD Science APOD APOD APOD APOD"))
+        self.assertTrue(
+            feed._narration_sane(
+                "Each day a different image of our fascinating universe is featured."
+            )
+        )
