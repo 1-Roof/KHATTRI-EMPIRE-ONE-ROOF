@@ -1,7 +1,7 @@
 {
   "schema": "CH3_TOPIC_ROTATION_V1",
-  "edition_index": 52,
-  "last_url": "https://www.nasa.gov/image-article/northern-coalsack-nebula/",
+  "edition_index": 53,
+  "last_url": "https://www.space.com/space-exploration/launches-spacecraft/arianespace-ariane-6-va272-launch-european-weather-satellite",
   "used_urls": [
     "https://science.nasa.gov/image-article/apod-2011-october-8-messengers-first-day-2/",
     "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o?at_medium=RSS&at_campaign=rss",
@@ -54,8 +54,9 @@
     "https://science.nasa.gov/image-article/apod-2026-december-17-geminids-between-winter-walnut-trees/",
     "https://www.space.com/space-exploration/launches-spacecraft/ula-starts-preparing-atlas-v-rocket-for-new-starliner-mission-to-the-iss",
     "https://science.nasa.gov/earth/earth-observatory/terras-parting-shot/",
-    "https://www.nasa.gov/image-article/northern-coalsack-nebula/"
+    "https://www.nasa.gov/image-article/northern-coalsack-nebula/",
+    "https://www.space.com/space-exploration/launches-spacecraft/arianespace-ariane-6-va272-launch-european-weather-satellite"
   ],
-  "updated_at": "2026-12-17T19:34:31+00:00",
+  "updated_at": "2026-12-17T19:46:11+00:00",
   "last_theme": "space"
 }

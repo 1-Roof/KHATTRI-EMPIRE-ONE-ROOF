@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "d2592711e4d7",
-  "edition_index": 52,
-  "title": "Northern Coalsack Nebula #Shorts",
-  "source_domain": "NASA.GOV",
+  "topic_id": "bdb38c8f5e9f",
+  "edition_index": 53,
+  "title": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it #Shorts",
+  "source_domain": "SPACE.COM",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-17T19:34:31+00:00",
+  "generated_at": "2026-12-17T19:46:11+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What can you infer from NASA Breaking's report on Northern Coalsack Nebula?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: Northern Coalsack Nebula. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What can you infer from NASA Breaking's report on Northern Coalsack Nebula?\n\nThis new image from the NASA/ESA Hubble Space Telescope, released Dec. 15, 2026, features a rarely seen site of star formation.\n\nSource: https://www.nasa.gov/image-article/northern-coalsack-nebula/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What should you look for in Powerful Ariane 6 rocket launching European weather satellite to?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What should you look for in Powerful Ariane 6 rocket launching European weather satellite to?\n\nEurope's Ariane 6 heavy-lifter is scheduled to launch the Metop-SGB1 weather satellite to orbit this evening (Dec. 17), and you can watch the action live.\n\nSource: https://www.space.com/space-exploration/launches-spacecraft/arianespace-ariane-6-va272-launch-european-weather-satellite\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "Northern Coalsack Nebula #Shorts",
-    "hook": "What can you infer from NASA Breaking's report on Northern Coalsack Nebula?",
-    "caption": "What can you infer from NASA Breaking's report on Northern Coalsack Nebula?\n\nThis new image from the NASA/ESA Hubble Space Telescope, released Dec. 15, 2026, features a rarely seen site of star formation.\n\nSource: https://www.nasa.gov/image-article/northern-coalsack-nebula/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "NASA",
+    "seo_title": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it #Shorts",
+    "hook": "What should you look for in Powerful Ariane 6 rocket launching European weather satellite to?",
+    "caption": "What should you look for in Powerful Ariane 6 rocket launching European weather satellite to?\n\nEurope's Ariane 6 heavy-lifter is scheduled to launch the Metop-SGB1 weather satellite to orbit this evening (Dec. 17), and you can watch the action live.\n\nSource: https://www.space.com/space-exploration/launches-spacecraft/arianespace-ariane-6-va272-launch-european-weather-satellite\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Ariane",
     "search_terms": [
-      "NASA",
-      "Northern",
-      "Coalsack",
-      "Nebula",
-      "infer",
-      "Breaking's",
-      "report",
-      "image",
-      "ESA",
-      "Hubble",
-      "Space",
-      "Telescope"
+      "Ariane",
+      "weather",
+      "satellite",
+      "Powerful",
+      "rocket",
+      "launching",
+      "European",
+      "orbit",
+      "Watch",
+      "look",
+      "Europe's",
+      "heavy-lifter"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "31da01ea118381520ee7ef625b5514ba5193fc7c560567c0033cfdc0b9a7941f",
+    "source_sha256": "2196a210a08a137b9a27fbc93eeb8c0b3c7884a24d39324ef25c5daae6101d38",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,47 +65,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "NORTHERN COALSACK NEBULA",
-      "caption": "What can you infer from NASA Breaking's report on Northern Coalsack Nebula?",
-      "narration": "What can you infer from NASA Breaking's report on Northern Coalsack Nebula?",
-      "image_prompt": "Dramatic documentary opening shot visualizing Northern Coalsack Nebula, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "Northern Coalsack Nebula"
+      "on_screen": "POWERFUL ARIANE 6 ROCKET LAUNCHING EUROPEAN WEATHER SATELLITE TO",
+      "caption": "What should you look for in Powerful Ariane 6 rocket launching European weather satellite to?",
+      "narration": "What should you look for in Powerful Ariane 6 rocket launching European weather satellite to?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "THIS NEW IMAGE FROM",
-      "caption": "This new image from the NASA/ESA Hubble Space Telescope, released Dec. 15, 2026, features a rarely seen site of star formation.",
-      "narration": "This new image from the NASA/ESA Hubble Space Telescope, released Dec. 15, 2026, features a rarely seen site of star formation.",
-      "image_prompt": "Close-up visual scene depicting This new image from the NASA/ESA Hubble Space Telescope, released Dec. 15, 2026, features a rarely seen site of star formation., crisp modern science and technology documentary photography",
-      "editorial_query": "Northern Coalsack Nebula This new image from the NASA/ESA Hubble Space Telescope, released Dec. 15, 2026, features a rarely seen site of star formation."
+      "on_screen": "EUROPE'S ARIANE 6 HEAVY-LIFTER",
+      "caption": "Europe's Ariane 6 heavy-lifter is scheduled to launch the Metop-SGB1 weather satellite to orbit this evening (Dec. 17), and you can watch",
+      "narration": "Europe's Ariane 6 heavy-lifter is scheduled to launch the Metop-SGB1 weather satellite to orbit this evening (Dec. 17), and you can watch",
+      "image_prompt": "Close-up visual scene depicting Europe's Ariane 6 heavy-lifter is scheduled to launch the Metop-SGB1 weather satellite to orbit this evening (Dec. 17), and you can watch, crisp modern science and technology documentary photography",
+      "editorial_query": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live Europe's Ariane 6 heavy-lifter is scheduled to launch the Metop-SGB1 weather satellite to orbit this evening (Dec. 17), and you can watch"
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "RESEARCHERS AT NASA BREAKING",
-      "caption": "Researchers at NASA Breaking just published the full findings.",
-      "narration": "Researchers at NASA Breaking just published the full findings.",
-      "image_prompt": "Wide atmospheric documentary frame showing Researchers at NASA Breaking just published the full findings., high contrast natural lighting, 8k",
-      "editorial_query": "Northern Coalsack Nebula Researchers at NASA Breaking just published the full findings."
+      "on_screen": "RESEARCHERS AT SPACE.COM JUST",
+      "caption": "Researchers at Space.com just published the full findings.",
+      "narration": "Researchers at Space.com just published the full findings.",
+      "image_prompt": "Wide atmospheric documentary frame showing Researchers at Space.com just published the full findings., high contrast natural lighting, 8k",
+      "editorial_query": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live Researchers at Space.com just published the full findings."
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at northern coalsack nebula.",
-      "narration": "That discovery shifts how experts look at northern coalsack nebula.",
-      "image_prompt": "Futuristic cinematic perspective on Northern Coalsack Nebula, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "Northern Coalsack Nebula That discovery shifts how experts look at northern coalsack nebula."
+      "caption": "That discovery shifts how experts look at powerful ariane 6 rocket launching european weather satellite to orbit today: watch it live.",
+      "narration": "That discovery shifts how experts look at powerful ariane 6 rocket launching european weather satellite to orbit today: watch it live.",
+      "image_prompt": "Futuristic cinematic perspective on Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live That discovery shifts how experts look at powerful ariane 6 rocket launching european weather satellite to orbit today: watch it live."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "WATCH HOW NASA BREAKING",
-      "caption": "Watch how NASA Breaking connects the key evidence behind this.",
-      "narration": "Watch how NASA Breaking connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on Northern Coalsack Nebula, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "Northern Coalsack Nebula Watch how NASA Breaking connects the key evidence behind this."
+      "on_screen": "WATCH HOW SPACE.COM CONNECTS",
+      "caption": "Watch how Space.com connects the key evidence behind this.",
+      "narration": "Watch how Space.com connects the key evidence behind this.",
+      "image_prompt": "Detailed macro analytical lens on Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live Watch how Space.com connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Northern Coalsack Nebula, cinematic 9:16",
-      "editorial_query": "Northern Coalsack Nebula What can you infer from NASA Breaking's report on Northern Coalsack Nebula?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live, cinematic 9:16",
+      "editorial_query": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live What should you look for in Powerful Ariane 6 rocket launching European weather satellite to?"
     }
   ],
   "voice_roles": [
@@ -127,22 +127,21 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "Northern Coalsack Nebula",
-        "url": "https://www.nasa.gov/image-article/northern-coalsack-nebula/",
-        "captured_at_utc": "2026-12-17T19:34:31+00:00",
-        "snapshot_text": "Northern Coalsack Nebula — This new image from the NASA/ESA Hubble Space Telescope, released Dec. 15, 2026, features a rarely seen site of star formation. (Reported via NASA Breaking: https://www.nasa.gov/image-article/northern-coalsack-nebula/)",
-        "content_sha256": "d2592711e4d761711db73c90a99c52cef2ef3439e960c73bcf5524350d58f164"
+        "title": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live",
+        "url": "https://www.space.com/space-exploration/launches-spacecraft/arianespace-ariane-6-va272-launch-european-weather-satellite",
+        "captured_at_utc": "2026-12-17T19:46:11+00:00",
+        "snapshot_text": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live — Europe's Ariane 6 heavy-lifter is scheduled to launch the Metop-SGB1 weather satellite to orbit this evening (Dec. 17), and you can watch the action live. (Reported via Space.com: https://www.space.com/space-exploration/launches-spacecraft/arianespace-ariane-6-va272-launch-european-weather-satellite)",
+        "content_sha256": "bdb38c8f5e9f3e323f9a473f455c3a65aa15e73b9a1a7de1723dbeb7c3f59993"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "This new image from the NASA/ESA Hubble Space Telescope, released Dec. 15, 2026, features a rarely seen site of star formation.",
+        "text": "Europe's Ariane 6 heavy-lifter is scheduled to launch the Metop-SGB1 weather satellite to orbit this evening (Dec. 17), and you can watch the action live.",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
-  },
-  "lead_image_url": "https://www.nasa.gov/wp-content/uploads/2026/12/55708937897-df7c818d76-o.jpg"
+  }
 }
