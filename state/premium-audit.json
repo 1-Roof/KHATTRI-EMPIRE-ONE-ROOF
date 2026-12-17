@@ -6,22 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-13T14:55:44.186783+00:00",
-   "subject": "forgone-conclusion-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/forgone-conclusion-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-13T16:12:06.865820+00:00",
    "subject": "triangulation-long-0",
    "failed_criteria": [],
@@ -2560,7 +2544,18 @@
    "graded_at_utc": "2026-12-17T10:13:39.703516+00:00",
    "subject": "draft",
    "failed_criteria": []
+  },
+  {
+   "channel": "Instagram",
+   "ok": false,
+   "score": 80,
+   "verdict": "NOT_PREMIUM_80",
+   "graded_at_utc": "2026-12-17T10:19:52.745987+00:00",
+   "subject": "IG-DAILY-LATEST",
+   "failed_criteria": [
+    "snappy_hook_present"
+   ]
   }
  ],
- "updated_at_utc": "2026-12-17T10:13:39.704397+00:00"
+ "updated_at_utc": "2026-12-17T10:19:52.746355+00:00"
 }
