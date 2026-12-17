@@ -45,21 +45,20 @@ CONTROL_PATHS = frozenset({
 # Single-use bootstrap. Only this exact pull_request identity may update scoped
 # controls and the identity-bearing files listed below.
 #
-# Re-pinned for PR #743: #575's four refused paths and the empire
-# architecture set join the named scoped sources, the dependency-bump
-# control file lands with verified hashes, CH3's score reads its real
-# draft, and CH2 safe blocks stop reporting green-empty runs. Same rule
-# as every bootstrap before it -- paths are registered, no check is
-# relaxed, and the deny-by-default allowlist is unchanged.
-BOOTSTRAP_PR = 743
+# Re-pinned for PR #744: the all-platform Wikimedia ban becomes structural
+# (default = ban, True fail-closed) and the Instagram render engine joins the
+# named scoped sources so its fixes can land. Same rule as every bootstrap
+# before it -- paths are registered, no check is relaxed, and the
+# deny-by-default allowlist is unchanged.
+BOOTSTRAP_PR = 744
 BOOTSTRAP_BRANCH = 'arena/3c89366c-youtube-uploader'
-BOOTSTRAP_BASE = '7f0d9b3925012643c9b8adea5243fb4ed2019fcb'
+BOOTSTRAP_BASE = '319f9de1ec26cd85901318ff22fef266bbbf81ea'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', 'ccb8a6c4e9e9719703ebb6316aae2c67ee754ee6'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '57437df01dd63d5b9bbf6b6bc0b6fee32fc727fd'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
     '.github/workflows/upload.yml': ('100644', 'blob', '8f26c8e177194e033d7e6e183a101e37045a655d'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', '89d8a287e415ac096ea5fa397fcf7a2326aee170'),
-    'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '2f560be501b5715b62449d83d832732cf7dcff32'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', '9d6e5deec206931611332501d5ebd0809fd2c6b4'),
+    'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'config/channel-kit-registry.json',
@@ -333,6 +332,9 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'tests/test_empire_zero_mistake_safety.py',
     'tests/test_production_gate.py',
     'tests/test_ultimate_workboard.py',
+    # Registered by the 2026-12-17 Wikimedia-ban bootstrap: the Instagram
+    # render engine, named so its structural ban fix lands reviewed.
+    'scripts/instagram_asset_render_engine.py',
 })
 
 SHA = re.compile(r'[0-9a-f]{40}\Z')
@@ -794,6 +796,11 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'tests/test_empire_zero_mistake_safety.py',
     'tests/test_production_gate.py',
     'tests/test_ultimate_workboard.py',
+    # Registered by the 2026-12-17 Wikimedia-ban bootstrap: the Instagram
+    # render engine lived outside every allowlist, so its fallback path
+    # could not be fixed from any pull request. Named here so the structural
+    # ban fix lands reviewed; no check is relaxed.
+    'scripts/instagram_asset_render_engine.py',
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.
