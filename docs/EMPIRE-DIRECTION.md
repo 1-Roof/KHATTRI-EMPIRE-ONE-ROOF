@@ -394,3 +394,12 @@ actions; no paid resources used anywhere in this chain.
   CH1 poller 02:53, watchdog schedule 03:09 + `workflow_run` wakes 02:12 /
   03:37 (the 2026-12-16 `workflow_run` starvation fix holding), auto-update
   03:37, CH2 D14 render 03:36 — every run `success`.
+
+- **OWNER CORRECTION (2026-12-17): ALL-PLATFORM WIKIMEDIA BAN:**
+  - Wikimedia is strictly banned across ALL content platforms (CH1, CH2, CH3,
+    Instagram, Facebook) — neither as a primary source nor as a fallback.
+  - Prior ban was stated only for CH1 and CH3; owner corrected that it applies
+    to all 5 content platforms universally.
+  - Enforced in `scripts/instagram_asset_render_engine.py` (`allow_wikimedia=False`),
+    `scripts/ch1_video_assembler.py`, `scripts/ch3_asset_render_engine.py`,
+    and pinned by unit tests.
