@@ -989,6 +989,17 @@ class ScopedMetadataTests(unittest.TestCase):
             # lands reviewed. Paths are registered, no check is relaxed.
             'scripts/instagram_asset_render_engine.py',
         }
+        expected_changes |= {
+            # The 2026-12-17 QC-enforcement bootstrap: the 8-point checklist,
+            # the canonical visible-text AI ban, their tests, and the quality
+            # gates that import the canonical patterns. Paths are registered,
+            # no check is relaxed.
+            'scripts/final_output_checklist.py',
+            'scripts/visible_text_ai_ban.py',
+            'tests/test_final_output_checklist.py',
+            'scripts/facebook_quality_gate.py',
+            'scripts/instagram_quality_gate.py',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.
