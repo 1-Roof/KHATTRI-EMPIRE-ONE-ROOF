@@ -3,24 +3,6 @@
  "entries": [
   {
    "channel": "CH1",
-   "ok": false,
-   "score": 85,
-   "verdict": "NOT_PREMIUM_85",
-   "graded_at_utc": "2026-12-13T12:19:34.414920+00:00",
-   "subject": "asymmetric-transparency-short-2",
-   "failed_criteria": [
-    "dark_psychology_script_structure"
-   ],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/asymmetric-transparency-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
@@ -2604,7 +2586,16 @@
    "graded_at_utc": "2026-12-17T05:38:22.126542+00:00",
    "subject": "draft",
    "failed_criteria": []
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-17T05:56:55.187603+00:00",
+   "subject": "draft",
+   "failed_criteria": []
   }
  ],
- "updated_at_utc": "2026-12-17T05:38:22.126827+00:00"
+ "updated_at_utc": "2026-12-17T05:56:55.188057+00:00"
 }
