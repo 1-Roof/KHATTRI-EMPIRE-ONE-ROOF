@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "f572dd37cea2",
-  "edition_index": 50,
-  "title": "ULA starts preparing Atlas V rocket for new Starliner mission to the ISS #Shorts",
-  "source_domain": "SPACE.COM",
+  "topic_id": "e6a17487bce8",
+  "edition_index": 51,
+  "title": "Terra’s Parting Shot #Shorts",
+  "source_domain": "SCIENCE.NASA.GOV",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-17T13:11:57+00:00",
+  "generated_at": "2026-12-17T13:46:01+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What should you look for in ULA starts preparing Atlas V rocket for new Starliner mission to the?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: ULA starts preparing Atlas V rocket for new Starliner mission to the ISS. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What should you look for in ULA starts preparing Atlas V rocket for new Starliner mission to the?\n\nThe wheels are in motion for the next mission of Boeing's Starliner astronaut taxi, which could launch as soon as January.\n\nSource: https://www.space.com/space-exploration/launches-spacecraft/ula-starts-preparing-atlas-v-rocket-for-new-starliner-mission-to-the-iss\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What would you verify first in Terra’s Parting Shot?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: Terra’s Parting Shot. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What would you verify first in Terra’s Parting Shot?\n\nThe NASA satellite imaged the Mississippi River Delta one last time, concluding nearly 27 years of observing Earth’s land, oceans, and atmosphere.\n\nSource: https://science.nasa.gov/earth/earth-observatory/terras-parting-shot/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "ULA starts preparing Atlas V rocket for new Starliner mission to the ISS #Shorts",
-    "hook": "What should you look for in ULA starts preparing Atlas V rocket for new Starliner mission to the?",
-    "caption": "What should you look for in ULA starts preparing Atlas V rocket for new Starliner mission to the?\n\nThe wheels are in motion for the next mission of Boeing's Starliner astronaut taxi, which could launch as soon as January.\n\nSource: https://www.space.com/space-exploration/launches-spacecraft/ula-starts-preparing-atlas-v-rocket-for-new-starliner-mission-to-the-iss\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "Starliner",
+    "seo_title": "Terra’s Parting Shot #Shorts",
+    "hook": "What would you verify first in Terra’s Parting Shot?",
+    "caption": "What would you verify first in Terra’s Parting Shot?\n\nThe NASA satellite imaged the Mississippi River Delta one last time, concluding nearly 27 years of observing Earth’s land, oceans, and atmosphere.\n\nSource: https://science.nasa.gov/earth/earth-observatory/terras-parting-shot/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Terra’s",
     "search_terms": [
-      "Starliner",
-      "mission",
-      "ULA",
-      "starts",
-      "preparing",
-      "Atlas",
-      "rocket",
-      "look",
-      "wheels",
-      "motion",
-      "next",
-      "Boeing's"
+      "Terra’s",
+      "Parting",
+      "Shot",
+      "NASA",
+      "verify",
+      "first",
+      "satellite",
+      "imaged",
+      "Mississippi",
+      "River",
+      "Delta",
+      "last"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "81dd883d4ada60fbe0f3475dbef784b8510de0e3aca8df0bf1a6f6dbe762e20a",
+    "source_sha256": "dbcba69d3b3cd60085251139c3a0bd667d5d75e71bb00610e72d5dd732f3089c",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,47 +65,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "ULA STARTS PREPARING ATLAS V ROCKET FOR NEW STARLINER MISSION TO THE",
-      "caption": "What should you look for in ULA starts preparing Atlas V rocket for new Starliner mission to the?",
-      "narration": "What should you look for in ULA starts preparing Atlas V rocket for new Starliner mission to the?",
-      "image_prompt": "Dramatic documentary opening shot visualizing ULA starts preparing Atlas V rocket for new Starliner mission to the ISS, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "ULA starts preparing Atlas V rocket for new Starliner mission to the ISS"
+      "on_screen": "TERRA’S PARTING SHOT",
+      "caption": "What would you verify first in Terra’s Parting Shot?",
+      "narration": "What would you verify first in Terra’s Parting Shot?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Terra’s Parting Shot, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Terra’s Parting Shot"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "THE WHEELS ARE IN",
-      "caption": "The wheels are in motion for the next mission of Boeing's Starliner astronaut taxi, which could launch as soon as January.",
-      "narration": "The wheels are in motion for the next mission of Boeing's Starliner astronaut taxi, which could launch as soon as January.",
-      "image_prompt": "Close-up visual scene depicting The wheels are in motion for the next mission of Boeing's Starliner astronaut taxi, which could launch as soon as January., crisp modern science and technology documentary photography",
-      "editorial_query": "ULA starts preparing Atlas V rocket for new Starliner mission to the ISS The wheels are in motion for the next mission of Boeing's Starliner astronaut taxi, which could launch as soon as January."
+      "on_screen": "THE NASA SATELLITE IMAGED",
+      "caption": "The NASA satellite imaged the Mississippi River Delta one last time, concluding nearly 27 years of observing Earth’s land, oceans, and",
+      "narration": "The NASA satellite imaged the Mississippi River Delta one last time, concluding nearly 27 years of observing Earth’s land, oceans, and",
+      "image_prompt": "Close-up visual scene depicting The NASA satellite imaged the Mississippi River Delta one last time, concluding nearly 27 years of observing Earth’s land, oceans, and, crisp modern science and technology documentary photography",
+      "editorial_query": "Terra’s Parting Shot The NASA satellite imaged the Mississippi River Delta one last time, concluding nearly 27 years of observing Earth’s land, oceans, and"
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "RESEARCHERS AT SPACE.COM JUST",
-      "caption": "Researchers at Space.com just published the full findings.",
-      "narration": "Researchers at Space.com just published the full findings.",
-      "image_prompt": "Wide atmospheric documentary frame showing Researchers at Space.com just published the full findings., high contrast natural lighting, 8k",
-      "editorial_query": "ULA starts preparing Atlas V rocket for new Starliner mission to the ISS Researchers at Space.com just published the full findings."
+      "on_screen": "RESEARCHERS AT NASA BREAKING",
+      "caption": "Researchers at NASA Breaking just published the full findings.",
+      "narration": "Researchers at NASA Breaking just published the full findings.",
+      "image_prompt": "Wide atmospheric documentary frame showing Researchers at NASA Breaking just published the full findings., high contrast natural lighting, 8k",
+      "editorial_query": "Terra’s Parting Shot Researchers at NASA Breaking just published the full findings."
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at ula starts preparing atlas v rocket for new starliner mission to the iss.",
-      "narration": "That discovery shifts how experts look at ula starts preparing atlas v rocket for new starliner mission to the iss.",
-      "image_prompt": "Futuristic cinematic perspective on ULA starts preparing Atlas V rocket for new Starliner mission to the ISS, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "ULA starts preparing Atlas V rocket for new Starliner mission to the ISS That discovery shifts how experts look at ula starts preparing atlas v rocket for new starliner mission to the iss."
+      "caption": "That discovery shifts how experts look at terra’s parting shot.",
+      "narration": "That discovery shifts how experts look at terra’s parting shot.",
+      "image_prompt": "Futuristic cinematic perspective on Terra’s Parting Shot, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "Terra’s Parting Shot That discovery shifts how experts look at terra’s parting shot."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "WATCH HOW SPACE.COM CONNECTS",
-      "caption": "Watch how Space.com connects the key evidence behind this.",
-      "narration": "Watch how Space.com connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on ULA starts preparing Atlas V rocket for new Starliner mission to the ISS, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "ULA starts preparing Atlas V rocket for new Starliner mission to the ISS Watch how Space.com connects the key evidence behind this."
+      "on_screen": "WATCH HOW NASA BREAKING",
+      "caption": "Watch how NASA Breaking connects the key evidence behind this.",
+      "narration": "Watch how NASA Breaking connects the key evidence behind this.",
+      "image_prompt": "Detailed macro analytical lens on Terra’s Parting Shot, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Terra’s Parting Shot Watch how NASA Breaking connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing ULA starts preparing Atlas V rocket for new Starliner mission to the ISS, cinematic 9:16",
-      "editorial_query": "ULA starts preparing Atlas V rocket for new Starliner mission to the ISS What should you look for in ULA starts preparing Atlas V rocket for new Starliner mission to the?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Terra’s Parting Shot, cinematic 9:16",
+      "editorial_query": "Terra’s Parting Shot What would you verify first in Terra’s Parting Shot?"
     }
   ],
   "voice_roles": [
@@ -127,21 +127,22 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "ULA starts preparing Atlas V rocket for new Starliner mission to the ISS",
-        "url": "https://www.space.com/space-exploration/launches-spacecraft/ula-starts-preparing-atlas-v-rocket-for-new-starliner-mission-to-the-iss",
-        "captured_at_utc": "2026-12-17T13:11:57+00:00",
-        "snapshot_text": "ULA starts preparing Atlas V rocket for new Starliner mission to the ISS — The wheels are in motion for the next mission of Boeing's Starliner astronaut taxi, which could launch as soon as January. (Reported via Space.com: https://www.space.com/space-exploration/launches-spacecraft/ula-starts-preparing-atlas-v-rocket-for-new-starliner-mission-to-the-iss)",
-        "content_sha256": "f572dd37cea26383647d9b8ef0bf99636d5e65dc5dd00d77710e16118f98ddf3"
+        "title": "Terra’s Parting Shot",
+        "url": "https://science.nasa.gov/earth/earth-observatory/terras-parting-shot/",
+        "captured_at_utc": "2026-12-17T13:46:01+00:00",
+        "snapshot_text": "Terra’s Parting Shot — The NASA satellite imaged the Mississippi River Delta one last time, concluding nearly 27 years of observing Earth’s land, oceans, and atmosphere. (Reported via NASA Breaking: https://science.nasa.gov/earth/earth-observatory/terras-parting-shot/)",
+        "content_sha256": "e6a17487bce87c22cd14553d885e27176238c58fd00e07ac030ab023b2af198b"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "The wheels are in motion for the next mission of Boeing's Starliner astronaut taxi, which could launch as soon as January.",
+        "text": "The NASA satellite imaged the Mississippi River Delta one last time, concluding nearly 27 years of observing Earth’s land, oceans, and atmosphere.",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
-  }
+  },
+  "lead_image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/terra’s-parting-shot/terrafirstlast_tmo_20261130_th.jpg?w=1024&h=682&fit=clip"
 }
