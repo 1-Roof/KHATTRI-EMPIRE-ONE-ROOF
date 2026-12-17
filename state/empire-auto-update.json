@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-17T05:58:54+00:00",
+  "updated_at_utc": "2026-12-17T06:41:25+00:00",
   "ok": true,
   "repository_ok": true,
   "cloud_host": {
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-17T05:58:51.443737+00:00",
+    "generated_at_utc": "2026-12-17T06:41:23.048849+00:00",
     "ok": true,
     "gates_checked": 6,
     "locked_lanes": [
@@ -80,7 +80,7 @@
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
     "tracked_videos": 51,
-    "total_video_views": 4037
+    "total_video_views": 4034
   },
   "live_signal_count": 7,
   "top_live_signals": [
@@ -98,7 +98,7 @@
     },
     {
       "source": "Hacker News",
-      "title": "Linux privilege escalation on every kernel from v4.20"
+      "title": "Condemn Alp\u00f6ge and Anthropic's anti-scientific behavior"
     },
     {
       "source": "Ars Technica",
