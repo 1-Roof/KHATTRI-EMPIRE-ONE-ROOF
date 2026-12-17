@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "e6a17487bce8",
-  "edition_index": 51,
-  "title": "Terra’s Parting Shot #Shorts",
-  "source_domain": "SCIENCE.NASA.GOV",
+  "topic_id": "bdb38c8f5e9f",
+  "edition_index": 53,
+  "title": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it #Shorts",
+  "source_domain": "SPACE.COM",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-17T13:46:01+00:00",
+  "generated_at": "2026-12-17T19:46:11+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What would you verify first in Terra’s Parting Shot?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: Terra’s Parting Shot. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What would you verify first in Terra’s Parting Shot?\n\nThe NASA satellite imaged the Mississippi River Delta one last time, concluding nearly 27 years of observing Earth’s land, oceans, and atmosphere.\n\nSource: https://science.nasa.gov/earth/earth-observatory/terras-parting-shot/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What should you look for in Powerful Ariane 6 rocket launching European weather satellite to?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What should you look for in Powerful Ariane 6 rocket launching European weather satellite to?\n\nEurope's Ariane 6 heavy-lifter is scheduled to launch the Metop-SGB1 weather satellite to orbit this evening (Dec. 17), and you can watch the action live.\n\nSource: https://www.space.com/space-exploration/launches-spacecraft/arianespace-ariane-6-va272-launch-european-weather-satellite\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "Terra’s Parting Shot #Shorts",
-    "hook": "What would you verify first in Terra’s Parting Shot?",
-    "caption": "What would you verify first in Terra’s Parting Shot?\n\nThe NASA satellite imaged the Mississippi River Delta one last time, concluding nearly 27 years of observing Earth’s land, oceans, and atmosphere.\n\nSource: https://science.nasa.gov/earth/earth-observatory/terras-parting-shot/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "Terra’s",
+    "seo_title": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it #Shorts",
+    "hook": "What should you look for in Powerful Ariane 6 rocket launching European weather satellite to?",
+    "caption": "What should you look for in Powerful Ariane 6 rocket launching European weather satellite to?\n\nEurope's Ariane 6 heavy-lifter is scheduled to launch the Metop-SGB1 weather satellite to orbit this evening (Dec. 17), and you can watch the action live.\n\nSource: https://www.space.com/space-exploration/launches-spacecraft/arianespace-ariane-6-va272-launch-european-weather-satellite\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Ariane",
     "search_terms": [
-      "Terra’s",
-      "Parting",
-      "Shot",
-      "NASA",
-      "verify",
-      "first",
+      "Ariane",
+      "weather",
       "satellite",
-      "imaged",
-      "Mississippi",
-      "River",
-      "Delta",
-      "last"
+      "Powerful",
+      "rocket",
+      "launching",
+      "European",
+      "orbit",
+      "Watch",
+      "look",
+      "Europe's",
+      "heavy-lifter"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "dbcba69d3b3cd60085251139c3a0bd667d5d75e71bb00610e72d5dd732f3089c",
+    "source_sha256": "2196a210a08a137b9a27fbc93eeb8c0b3c7884a24d39324ef25c5daae6101d38",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,47 +65,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "TERRA’S PARTING SHOT",
-      "caption": "What would you verify first in Terra’s Parting Shot?",
-      "narration": "What would you verify first in Terra’s Parting Shot?",
-      "image_prompt": "Dramatic documentary opening shot visualizing Terra’s Parting Shot, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "Terra’s Parting Shot"
+      "on_screen": "POWERFUL ARIANE 6 ROCKET LAUNCHING EUROPEAN WEATHER SATELLITE TO",
+      "caption": "What should you look for in Powerful Ariane 6 rocket launching European weather satellite to?",
+      "narration": "What should you look for in Powerful Ariane 6 rocket launching European weather satellite to?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "THE NASA SATELLITE IMAGED",
-      "caption": "The NASA satellite imaged the Mississippi River Delta one last time, concluding nearly 27 years of observing Earth’s land, oceans, and",
-      "narration": "The NASA satellite imaged the Mississippi River Delta one last time, concluding nearly 27 years of observing Earth’s land, oceans, and",
-      "image_prompt": "Close-up visual scene depicting The NASA satellite imaged the Mississippi River Delta one last time, concluding nearly 27 years of observing Earth’s land, oceans, and, crisp modern science and technology documentary photography",
-      "editorial_query": "Terra’s Parting Shot The NASA satellite imaged the Mississippi River Delta one last time, concluding nearly 27 years of observing Earth’s land, oceans, and"
+      "on_screen": "EUROPE'S ARIANE 6 HEAVY-LIFTER",
+      "caption": "Europe's Ariane 6 heavy-lifter is scheduled to launch the Metop-SGB1 weather satellite to orbit this evening (Dec. 17), and you can watch",
+      "narration": "Europe's Ariane 6 heavy-lifter is scheduled to launch the Metop-SGB1 weather satellite to orbit this evening (Dec. 17), and you can watch",
+      "image_prompt": "Close-up visual scene depicting Europe's Ariane 6 heavy-lifter is scheduled to launch the Metop-SGB1 weather satellite to orbit this evening (Dec. 17), and you can watch, crisp modern science and technology documentary photography",
+      "editorial_query": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live Europe's Ariane 6 heavy-lifter is scheduled to launch the Metop-SGB1 weather satellite to orbit this evening (Dec. 17), and you can watch"
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "RESEARCHERS AT NASA BREAKING",
-      "caption": "Researchers at NASA Breaking just published the full findings.",
-      "narration": "Researchers at NASA Breaking just published the full findings.",
-      "image_prompt": "Wide atmospheric documentary frame showing Researchers at NASA Breaking just published the full findings., high contrast natural lighting, 8k",
-      "editorial_query": "Terra’s Parting Shot Researchers at NASA Breaking just published the full findings."
+      "on_screen": "RESEARCHERS AT SPACE.COM JUST",
+      "caption": "Researchers at Space.com just published the full findings.",
+      "narration": "Researchers at Space.com just published the full findings.",
+      "image_prompt": "Wide atmospheric documentary frame showing Researchers at Space.com just published the full findings., high contrast natural lighting, 8k",
+      "editorial_query": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live Researchers at Space.com just published the full findings."
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at terra’s parting shot.",
-      "narration": "That discovery shifts how experts look at terra’s parting shot.",
-      "image_prompt": "Futuristic cinematic perspective on Terra’s Parting Shot, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "Terra’s Parting Shot That discovery shifts how experts look at terra’s parting shot."
+      "caption": "That discovery shifts how experts look at powerful ariane 6 rocket launching european weather satellite to orbit today: watch it live.",
+      "narration": "That discovery shifts how experts look at powerful ariane 6 rocket launching european weather satellite to orbit today: watch it live.",
+      "image_prompt": "Futuristic cinematic perspective on Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live That discovery shifts how experts look at powerful ariane 6 rocket launching european weather satellite to orbit today: watch it live."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "WATCH HOW NASA BREAKING",
-      "caption": "Watch how NASA Breaking connects the key evidence behind this.",
-      "narration": "Watch how NASA Breaking connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on Terra’s Parting Shot, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "Terra’s Parting Shot Watch how NASA Breaking connects the key evidence behind this."
+      "on_screen": "WATCH HOW SPACE.COM CONNECTS",
+      "caption": "Watch how Space.com connects the key evidence behind this.",
+      "narration": "Watch how Space.com connects the key evidence behind this.",
+      "image_prompt": "Detailed macro analytical lens on Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live Watch how Space.com connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Terra’s Parting Shot, cinematic 9:16",
-      "editorial_query": "Terra’s Parting Shot What would you verify first in Terra’s Parting Shot?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live, cinematic 9:16",
+      "editorial_query": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live What should you look for in Powerful Ariane 6 rocket launching European weather satellite to?"
     }
   ],
   "voice_roles": [
@@ -127,22 +127,21 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "Terra’s Parting Shot",
-        "url": "https://science.nasa.gov/earth/earth-observatory/terras-parting-shot/",
-        "captured_at_utc": "2026-12-17T13:46:01+00:00",
-        "snapshot_text": "Terra’s Parting Shot — The NASA satellite imaged the Mississippi River Delta one last time, concluding nearly 27 years of observing Earth’s land, oceans, and atmosphere. (Reported via NASA Breaking: https://science.nasa.gov/earth/earth-observatory/terras-parting-shot/)",
-        "content_sha256": "e6a17487bce87c22cd14553d885e27176238c58fd00e07ac030ab023b2af198b"
+        "title": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live",
+        "url": "https://www.space.com/space-exploration/launches-spacecraft/arianespace-ariane-6-va272-launch-european-weather-satellite",
+        "captured_at_utc": "2026-12-17T19:46:11+00:00",
+        "snapshot_text": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it live — Europe's Ariane 6 heavy-lifter is scheduled to launch the Metop-SGB1 weather satellite to orbit this evening (Dec. 17), and you can watch the action live. (Reported via Space.com: https://www.space.com/space-exploration/launches-spacecraft/arianespace-ariane-6-va272-launch-european-weather-satellite)",
+        "content_sha256": "bdb38c8f5e9f3e323f9a473f455c3a65aa15e73b9a1a7de1723dbeb7c3f59993"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "The NASA satellite imaged the Mississippi River Delta one last time, concluding nearly 27 years of observing Earth’s land, oceans, and atmosphere.",
+        "text": "Europe's Ariane 6 heavy-lifter is scheduled to launch the Metop-SGB1 weather satellite to orbit this evening (Dec. 17), and you can watch the action live.",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
-  },
-  "lead_image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/terra’s-parting-shot/terrafirstlast_tmo_20261130_th.jpg?w=1024&h=682&fit=clip"
+  }
 }
