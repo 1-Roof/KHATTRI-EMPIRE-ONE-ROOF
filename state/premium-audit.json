@@ -6,22 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-14T00:21:27.382894+00:00",
-   "subject": "door-in-the-face-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/door-in-the-face-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-14T00:32:14.217729+00:00",
    "subject": "guilt-tripping-long-0",
    "failed_criteria": [],
@@ -2472,6 +2456,15 @@
    "score": 100,
    "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-17T19:46:11.389551+00:00",
+   "subject": "draft",
+   "failed_criteria": []
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-17T19:57:46.263157+00:00",
    "subject": "draft",
    "failed_criteria": []
   },
