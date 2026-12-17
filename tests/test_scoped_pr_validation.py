@@ -1000,6 +1000,15 @@ class ScopedMetadataTests(unittest.TestCase):
             'scripts/facebook_quality_gate.py',
             'scripts/instagram_quality_gate.py',
         }
+        expected_changes |= {
+            # The 2026-12-17 QC-enforcement bootstrap #2: CH2 review closure
+            # artifacts and the review-board test. Paths registered, no check
+            # is relaxed. The trading paper desk stays out of scope behind the
+            # Trading Canon name fence (FORBIDDEN_NAMES).
+            'tests/test_ch2_review_board.py',
+            'toonbaazi/output/tb-s01e01/evidence/render-technical-qc-measurement.json',
+            'toonbaazi/production/episodes/tb-s01e01/review-status.json',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.

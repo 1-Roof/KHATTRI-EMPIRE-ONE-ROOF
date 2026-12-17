@@ -45,19 +45,19 @@ CONTROL_PATHS = frozenset({
 # Single-use bootstrap. Only this exact pull_request identity may update scoped
 # controls and the identity-bearing files listed below.
 #
-# Re-pinned for PR #745: the 8-point final output checklist and the canonical
-# visible-text AI ban join the named scoped sources so the enforcement fixes
-# land, and the quality gates that import them are named in the bootstrap set.
-# Same rule as every bootstrap before it -- paths are registered, no check is
-# relaxed, and the deny-by-default allowlist is unchanged.
-BOOTSTRAP_PR = 745
+# Re-pinned for PR #746: the frozen-stretch motion gate and the CH2 review
+# closure join the named scoped sources. Same rule as every bootstrap before
+# it -- paths are registered, no check is relaxed, and the deny-by-default
+# allowlist is unchanged. The trading paper desk stays OUT: FORBIDDEN_NAMES
+# is the Trading Canon fence and is not relaxed here.
+BOOTSTRAP_PR = 746
 BOOTSTRAP_BRANCH = 'arena/3c89366c-youtube-uploader'
-BOOTSTRAP_BASE = '0a4ebe3e7ca758ad66d372f211d257f6a2181ef1'
+BOOTSTRAP_BASE = '89b69e6f9b4e91b972186a7d485aeca467baae74'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', 'ba3344cfd1a8a2df29658506e5e3d3b324764dc7'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', 'f14f7de0dbf5c1c235c04d34334ed76ec1ac583f'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
     '.github/workflows/upload.yml': ('100644', 'blob', '8f26c8e177194e033d7e6e183a101e37045a655d'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'ec8d5d1d838599161bd6c543f6ba119468a58334'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', '3963282660763a921be940ae03b9c45e4421f436'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -343,6 +343,12 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'tests/test_final_output_checklist.py',
     'scripts/facebook_quality_gate.py',
     'scripts/instagram_quality_gate.py',
+    # Registered by the 2026-12-17 QC-enforcement bootstrap #2: the CH2
+    # review-board test, the measured QC evidence artifact, and the episode
+    # review status it closes.
+    'tests/test_ch2_review_board.py',
+    'toonbaazi/output/tb-s01e01/evidence/render-technical-qc-measurement.json',
+    'toonbaazi/production/episodes/tb-s01e01/review-status.json',
 })
 
 SHA = re.compile(r'[0-9a-f]{40}\Z')
@@ -816,6 +822,10 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'scripts/visible_text_ai_ban.py',
     'tests/test_final_output_checklist.py',
     'scripts/instagram_quality_gate.py',
+    # Registered by the 2026-12-17 QC-enforcement bootstrap #2: the CH2
+    # review-board test and the measured QC evidence artifact.
+    'tests/test_ch2_review_board.py',
+    'toonbaazi/output/tb-s01e01/evidence/render-technical-qc-measurement.json',
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.
