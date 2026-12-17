@@ -78,6 +78,7 @@ live-readiness.json
 !.claude/skills/ch3-media-qc/
 !.claude/skills/empire-status-sweep/
 !.claude/skills/council-five-views/
+!.claude/skills/empire/
 
 # Session-scratch and local-only material: investigation notes, the
 # owner-actions tracker, regenerable render keyframes, sample pulls and
