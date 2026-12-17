@@ -66,6 +66,11 @@ def _result(episode, rows, failures):
         "version": 1,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "episode": episode,
+        # Gate-evaluation health, matching this script's exit-code convention
+        # (main returns 1 iff failures): a PENDING receipt set is an honest
+        # production state, not a broken gate. Release readiness stays carried
+        # separately by `release_ready`/`overall` and is never inflated here.
+        "ok": not failures,
         "overall": "BLOCKED" if failures else "READY" if release_ready else "PENDING",
         "release_ready": release_ready,
         "receipts": rows,

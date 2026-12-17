@@ -489,9 +489,18 @@ class ProductionGateTests(unittest.TestCase):
     def test_repository_without_receipts_is_pending_not_falsely_ready(self):
         report, failures = evaluate(ROOT)
         self.assertFalse(failures)
+        # The repository has been accruing real receipts (platform-policy-review
+        # verified as of 2026-12-17), so pin the invariant this test is named
+        # for -- without the full receipt set the gate stays PENDING and is
+        # never falsely ready -- instead of a volatile zero-verified snapshot.
         self.assertEqual(report["overall"], "PENDING")
         self.assertFalse(report["release_ready"])
-        self.assertEqual(report["counts"], {"verified": 0, "pending": 7, "blocked": 0})
+        self.assertEqual(
+            report["counts"]["verified"] + report["counts"]["pending"],
+            len(report["receipts"]),
+        )
+        self.assertEqual(report["counts"]["blocked"], 0)
+        self.assertLess(report["counts"]["verified"], len(report["receipts"]))
         self.assertFalse(any(report["boundaries"].values()))
 
     def test_complete_privacy_minimal_receipts_can_pass(self):

@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-17T17:24:51+00:00",
+  "updated_at_utc": "2026-12-17T18:43:32+00:00",
   "ok": true,
   "repository_ok": true,
   "cloud_host": {
@@ -25,7 +25,7 @@
   "auto_clean": {
     "ok": true,
     "removed_files": 0,
-    "removed_dirs": 0
+    "removed_dirs": 3
   },
   "auto_test": {
     "ok": true,
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-17T17:24:50.976879+00:00",
+    "generated_at_utc": "2026-12-17T18:43:32.676473+00:00",
     "ok": true,
     "gates_checked": 6,
     "locked_lanes": [

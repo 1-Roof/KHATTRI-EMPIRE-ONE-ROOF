@@ -21,6 +21,11 @@ try:
 except ModuleNotFoundError:
     from pr_change_metadata import REPOSITORY
 
+# This empire's own GitHub repository, matching the constants used by
+# empire_auto_updater.py and empire_auto_merge.py. Non-secret; used only to
+# build the fixed github.com capability-advertisement URL below.
+DEFAULT_REPOSITORY = 'praveenkhattri51296-beep/KHATTRI-EMPIRE-ONE-ROOF'
+
 MAX_CAPABILITY_BYTES = 65_536
 
 
@@ -217,9 +222,16 @@ def probe(repository: str, token: str) -> dict:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """CLI entry point. Needs a token; with none it reports unobservable."""
+    """CLI entry point. Needs a token; with none it reports unobservable.
+
+    With no explicit argument the probe targets this empire's own repository
+    (the same constant used by the auto-updater and auto-merge runners), so
+    scheduler-style bare invocations can actually observe capabilities instead
+    of failing the repository check before any probe. Fail-closed behaviour is
+    unchanged: without a token the verdict stays CAPABILITIES_NOT_OBSERVABLE.
+    """
     argv = sys.argv[1:] if argv is None else argv
-    repository = argv[0] if argv else ""
+    repository = argv[0] if argv else DEFAULT_REPOSITORY
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
     report = probe(repository, token)
     print(json.dumps(report, indent=2, ensure_ascii=False))

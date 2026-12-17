@@ -22,13 +22,19 @@ STAGES = ("canon_and_lock", "script", "assets_and_audio", "render",
           "qc_receipts", "publish", "measured_audience")
 CHANNELS = ("CH1", "CH2", "CH3", "Instagram", "Facebook", "Trading")
 
-# Current truth, carried over from overall_empire_score.py's real measurement.
+# Current truth, refreshed 2026-12-17 from overall_empire_score.py's real
+# measurement (durable in-repo evidence only: produced manifests with real
+# media on disk, executed gate verdicts, receipted publishes). A cell stays
+# false until such evidence exists -- nothing here is estimated.
 CURRENT = {
-    "CH1":       {"canon_and_lock": True,  "script": True,  "assets_and_audio": True},
-    "CH2":       {"canon_and_lock": True,  "script": True,  "assets_and_audio": True,
+    "CH1":       {"canon_and_lock": True,  "assets_and_audio": True, "render": True,
+                  "qc_receipts": True, "publish": True},
+    "CH2":       {"canon_and_lock": True,  "script": True, "assets_and_audio": True,
+                  "render": True, "qc_receipts": True},
+    "CH3":       {"canon_and_lock": True,  "script": True, "assets_and_audio": True,
                   "render": True},
-    "CH3":       {"canon_and_lock": True,  "script": True},
-    "Instagram": {"canon_and_lock": True,  "script": True},
+    "Instagram": {"canon_and_lock": True,  "script": True, "assets_and_audio": True,
+                  "render": True, "qc_receipts": True},
     "Facebook":  {"canon_and_lock": True,  "script": True},
     "Trading":   {"canon_and_lock": True},
 }
@@ -43,7 +49,12 @@ OWNER_OF = {
                   "publish": "OWNER", "measured_audience": "BLOCKED"},
     "Instagram": {"assets_and_audio": "OWNER", "render": "MACHINE", "qc_receipts": "MACHINE",
                   "publish": "OWNER", "measured_audience": "BLOCKED"},
-    "Facebook":  {"assets_and_audio": "MACHINE", "render": "MACHINE", "qc_receipts": "MACHINE",
+    # Facebook content is CH2-derived by canon: the render engine fail-closes
+    # without a CH2 source that passed exact-rights, all-review-checks and
+    # hash-bound release validation, and that release chain ends in the owner's
+    # approval receipt. Until the owner clears the CH2 source, no machine run
+    # can flip these cells, so they belong to the owner bucket, not to work.
+    "Facebook":  {"assets_and_audio": "OWNER", "render": "OWNER", "qc_receipts": "OWNER",
                   "publish": "OWNER", "measured_audience": "BLOCKED"},
     "Trading":   {"script": "BLOCKED", "assets_and_audio": "BLOCKED", "render": "BLOCKED",
                   "qc_receipts": "BLOCKED", "publish": "BLOCKED", "measured_audience": "BLOCKED"},
