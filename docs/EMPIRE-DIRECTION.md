@@ -325,6 +325,31 @@ test.
   and reuse before building anything new. "reference-level result bina evidence
   guarantee mat karo."
 
+- **2026-12-17 (direction re-issues, append):** **HIGH BAR for ALL content
+  platforms** (CH1-CH3, IG, FB): per-platform identity/reference standards;
+  video-scores/green-checks/samples are NOT quality proof; full final
+  audiovisual inspection start-to-finish; weak/boring/unnatural output never
+  passes; luxury = execution + detailed checks, not subject. **Existing tiers
+  inspect (don't name-limit):** Master Luxury Tier, God Tier / Ultimate
+  Extreme God-Tier aur baaki standards = identify + verify wiring/enforcement,
+  preserve useful parts, old scores ≠ working proof; old rules conflicting
+  with latest direction (zoom-pan/slideshow ban, CH2 7-8 min, holds, trading
+  restrictions) lose to the latest direction without discarding the rest.
+  **Scripts/storytelling bar (§7):** original valuable engaging ideas, strong
+  beginning/flow/pacing/natural language; boring/repetitive/misleading scripts
+  never pass; agents self-research/create/evaluate — no routine owner
+  approval for topic/script selection. **Natural voice (§10):** CH1 deep/dark
+  English, CH3 space storytelling, IG/FB distinct identities; reuse existing
+  voices/tools first; agents find/test free resources themselves; NO
+  unauthorized real-person voice cloning; CH2 voice preserved. **Trading
+  (§13):** coordinated agents under One Roof (72 roles target ≠ workforce);
+  paper/read-only; real-money = separate explicit owner GO; simulated ≠ real
+  performance. **Free GPU (§15):** T4/Colab/Kaggle availability + ACTUAL use
+  verified — configuration ≠ live-use proof. **Execution (§17):** short
+  evidence per result = (1) actual change (2) test/output + result (3)
+  live/scheduled verify + what's NOT verified; roster/sample/score/workflow
+  success never proof of final quality or autonomy.
+
 ## Autonomous operation evidence (verified 2026-12-16 — append only)
 
 Proof chain for "engineer works without Arena chat" (owner rule: roster or
@@ -354,3 +379,10 @@ Honest limits: Telegram HUD delivery = unverified (log blob host blocked
 for CI logs; notifier lane itself = `sent OR deduplicated = ok` verified);
 auto-heal instance = the catch-up dispatches above are the observed repair
 actions; no paid resources used anywhere in this chain.
+
+- **2026-12-17 overnight gap (22:28→04:46, zero chat):** all lanes green
+  autonomously — CH3 persists 00:14 + 00:43, FB 00:57, keepalive 01:03,
+  IG 01:56, CH1 02:11, truth snapshots 00:20 + 03:31, auto-fix 02:43,
+  CH1 poller 02:53, watchdog schedule 03:09 + `workflow_run` wakes 02:12 /
+  03:37 (the 2026-12-16 `workflow_run` starvation fix holding), auto-update
+  03:37, CH2 D14 render 03:36 — every run `success`.
