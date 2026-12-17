@@ -1591,7 +1591,7 @@ def fetch_cinematic_visual(
     height: int = 1920,
     seed: int = 1,
     editorial_query: str | None = None,
-    allow_wikimedia: bool = True,
+    allow_wikimedia: bool = False,
     lead_image_url: str | None = None,
     visual_style: str | None = None,
     ai_only: bool = False,
@@ -1600,7 +1600,7 @@ def fetch_cinematic_visual(
 
     visual_style only shapes the AI-generation leg's prompt tail
     ("anime_inspired" vs the default "photoreal"); the editorial legs
-    (NASA/Openverse/Wikimedia) still return real photographs either way,
+    (NASA/Openverse) still return real photographs either way,
     so a style miss degrades to a topic-matched photo, never a mismatch.
 
     ai_only = the caller already chose an AI-styled beat: after the
@@ -1608,6 +1608,14 @@ def fetch_cinematic_visual(
     photograph that contradicts the style (the caller's own plate is
     the fallback for that beat).
     """
+    # OWNER BAN (2026-12-17, all five content platforms): Wikimedia is
+    # banned including fallback, backup and source paths ("wikimedia chiii
+    # ... channel kharab karega", "wikimedia nhi", and the all-platform
+    # correction). The parameter survives so callers can prove they are
+    # ban-aware, but True is fail-closed: no code path may reach
+    # _fetch_wikimedia_image, and the default is the ban.
+    if allow_wikimedia:
+        return {"ok": False, "reason": "wikimedia_banned_all_platforms"}
     out_path = Path(out_path)
     # The disk cache used to short-circuit on file size alone. That is how a bad
     # image becomes permanent: any cached plate above 10 KB was served forever,
@@ -1757,7 +1765,7 @@ def fetch_cinematic_visuals_batch(
     width: int = 1080,
     height: int = 1920,
     max_workers: int = 4,
-    allow_wikimedia: bool = True,
+    allow_wikimedia: bool = False,
 ) -> list[dict[str, Any]]:
     """Fetch multiple shot/scene visuals concurrently while preserving input order."""
     from concurrent.futures import ThreadPoolExecutor

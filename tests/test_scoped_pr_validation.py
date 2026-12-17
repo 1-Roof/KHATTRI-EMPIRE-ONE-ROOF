@@ -983,6 +983,12 @@ class ScopedMetadataTests(unittest.TestCase):
             'tests/test_production_gate.py',
             'tests/test_ultimate_workboard.py',
         }
+        expected_changes |= {
+            # The 2026-12-17 Wikimedia-ban bootstrap: the Instagram render
+            # engine joins the named scoped sources so its structural ban fix
+            # lands reviewed. Paths are registered, no check is relaxed.
+            'scripts/instagram_asset_render_engine.py',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.
