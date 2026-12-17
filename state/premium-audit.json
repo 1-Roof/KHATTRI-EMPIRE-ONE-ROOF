@@ -6,54 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-13T10:51:08.583539+00:00",
-   "subject": "unspoken-boundaries-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/unspoken-boundaries-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-13T10:52:30.826522+00:00",
-   "subject": "unspoken-boundaries-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/unspoken-boundaries-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-13T10:54:16.951287+00:00",
-   "subject": "unspoken-boundaries-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/unspoken-boundaries-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-13T11:16:06.649911+00:00",
    "subject": "threat-of-exit-long-0",
    "failed_criteria": [],
@@ -2616,7 +2568,55 @@
    "failed_criteria": [
     "snappy_hook_present"
    ]
+  },
+  {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-17T02:02:49.275567+00:00",
+   "subject": "breadcrumbing-long-0",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/breadcrumbing-long-0.mp4",
+    "shots": 8,
+    "distinct_source_images": 8,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
+  },
+  {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-17T02:05:51.711882+00:00",
+   "subject": "breadcrumbing-short-1",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/breadcrumbing-short-1.mp4",
+    "shots": 5,
+    "distinct_source_images": 5,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
+  },
+  {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-17T02:09:00.655998+00:00",
+   "subject": "breadcrumbing-short-2",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/breadcrumbing-short-2.mp4",
+    "shots": 5,
+    "distinct_source_images": 5,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
   }
  ],
- "updated_at_utc": "2026-12-17T01:56:38.220819+00:00"
+ "updated_at_utc": "2026-12-17T02:09:00.656543+00:00"
 }

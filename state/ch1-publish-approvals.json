@@ -120,6 +120,16 @@
       "status": "approved",
       "title": "The Third-Party Proxy: When messages arrive through someone else"
     },
+    "19c6d60ced453455567bc6ec995d96bfeb21ce5e9d346a24b6c9215501a650aa": {
+      "auto_approved": true,
+      "consumed": false,
+      "decided_at": 1797473151,
+      "description_preview": "",
+      "message_id": null,
+      "requested_at": 1797473151,
+      "status": "approved",
+      "title": "Breadcrumbing: Just enough attention to keep you looking #shorts"
+    },
     "1a9523754dafa522ab835e949faea390d2517e7e735b45b518a8378a73ae063c": {
       "auto_approved": true,
       "consumed": false,
@@ -1480,6 +1490,16 @@
       "status": "approved",
       "title": "Why clearing every requirement still is not enough when someone keeps shifting the target on you"
     },
+    "cdbc5cdd083607fdc24532a79f8ce5bd54892d7f0f443d037bbcd99ae6440601": {
+      "auto_approved": true,
+      "consumed": false,
+      "decided_at": 1797473340,
+      "description_preview": "",
+      "message_id": null,
+      "requested_at": 1797473340,
+      "status": "approved",
+      "title": "Breadcrumbing: Just enough attention to keep you looking #shorts"
+    },
     "d0786cda63ac412c806f9908245b5ce5623873a16fd0ad4960c1b39d31ef283c": {
       "auto_approved": true,
       "consumed": false,
@@ -1549,6 +1569,16 @@
       "requested_at": 1797217046,
       "status": "approved",
       "title": "The Halo Effect: How one impressive trait quietly tricks your brain into trusting everythin\u2026 #shorts"
+    },
+    "d74890eff1e36254fdc0862017aeba3439b4f4b5b91c16fcac7d78ab352da4a3": {
+      "auto_approved": true,
+      "consumed": true,
+      "decided_at": 1797473355,
+      "description_preview": "",
+      "message_id": null,
+      "requested_at": 1797472969,
+      "status": "approved",
+      "title": "Breadcrumbing: Just enough attention to keep you looking"
     },
     "d7fb365aef58f6710d388a867d8bb15531f0d32dea8ab215ccaf075b0b4a4b39": {
       "auto_approved": true,

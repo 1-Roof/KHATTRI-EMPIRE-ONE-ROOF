@@ -993,6 +993,19 @@
       "script_sha256": "560f022cc872358d6e68502f7d693bf8a0f34909188144381361e2295e81226c",
       "video_sha256": "2f1065c53990b8d959e115298ca0d881406b2d372c0e121fec0225cdebf6f79f",
       "voice_cues_count": 0
+    },
+    {
+      "base_assets_count": 8,
+      "base_assets_fingerprint": "e0122b0b2d0a9f0f59d81d56ee0aae2e097808259aa90c7a9184035a4ce10995",
+      "channel": "ch1",
+      "neural_cues_count": 0,
+      "neural_upgrade_fingerprint": "ce865765a702d3c854c2253f29a71390f388650a59799859089669508bb5b6c8",
+      "quality_verdict": "PASS",
+      "recorded_at_utc": "2026-12-17T02:11:21.704743+00:00",
+      "script_id": "breadcrumbing-long-0:1e32e81966d7",
+      "script_sha256": "1e32e81966d72eabfe8c84cc49793484a3a7571a0c1fa0713b37ddddbd2fc140",
+      "video_sha256": "d74890eff1e36254fdc0862017aeba3439b4f4b5b91c16fcac7d78ab352da4a3",
+      "voice_cues_count": 0
     }
   ],
   "version": 1
