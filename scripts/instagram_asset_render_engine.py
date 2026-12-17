@@ -973,9 +973,9 @@ def render_cinema_reel(
         if pending_specs and studio is not None:
             batch_fn = getattr(studio, "fetch_cinematic_visuals_batch", None)
             batch_res = (
-                batch_fn(pending_specs, width=width, height=height, max_workers=4)
+                batch_fn(pending_specs, width=width, height=height, max_workers=4, allow_wikimedia=False)
                 if callable(batch_fn)
-                else [studio.fetch_cinematic_visual(**sp, width=width, height=height) for sp in pending_specs]
+                else [studio.fetch_cinematic_visual(**sp, width=width, height=height, allow_wikimedia=False) for sp in pending_specs]
             )
             for idx, sp, vres in zip(pending_indices, pending_specs, batch_res):
                 kf_path = Path(sp["out_path"])

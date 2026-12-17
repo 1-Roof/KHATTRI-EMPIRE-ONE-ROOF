@@ -713,16 +713,19 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
         return self.tmp / "scene.png"
 
     def test_a_real_photo_is_used_when_pollinations_fails(self):
+        # The Wikimedia leg is banned on every platform (2026-12-17), so the
+        # real-photo cascade now lands on Openverse CC0; the query-shape rule
+        # (subject phrase, never styling vocabulary) is unchanged.
         calls = []
         with mock.patch.object(self.studio, "_fetch_pollinations_image", return_value=None), \
-             mock.patch.object(self.studio, "_fetch_wikimedia_image",
-                               side_effect=lambda q, timeout=15.0, variant=0: (calls.append(q), b"x" * 20_000)[1]), \
+             mock.patch.object(self.studio, "_fetch_openverse_image",
+                               side_effect=lambda q, variant=0: (calls.append(q), b"x" * 20_000)[1]), \
              mock.patch.object(self.studio, "_validate_and_fit_image", return_value=True):
             result = self.studio.fetch_cinematic_visual(
                 "lone silhouette under a streetlight in a rainy alley, noir", self._spec()
             )
         self.assertTrue(result["ok"], result)
-        self.assertEqual(result["source"], "wikimedia_commons")
+        self.assertEqual(result["source"], "openverse_cc0")
         self.assertEqual(len(calls), 1)
         # The query must be a subject phrase, not the styling vocabulary.
         self.assertIn("silhouette", calls[0])
@@ -958,7 +961,7 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
         """
         seen = []
 
-        def _wiki(query, timeout=15.0, variant=0):
+        def _ov(query, variant=0):
             seen.append((query, variant))
             return None if len(seen) == 1 else b"x" * 20_000
 
@@ -968,11 +971,12 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
             "and the visitor stands there waiting"
         )
         with mock.patch.object(self.studio, "_fetch_pollinations_image", return_value=None), \
-             mock.patch.object(self.studio, "_fetch_wikimedia_image", side_effect=_wiki), \
+             mock.patch.object(self.studio, "_fetch_openverse_image", side_effect=_ov), \
              mock.patch.object(self.studio, "_validate_and_fit_image", return_value=True), \
              mock.patch.object(self.studio.time, "sleep"):
             result = self.studio.fetch_cinematic_visual(prompt, self._spec(), seed=4242)
         self.assertTrue(result["ok"], result)
+        self.assertEqual(result["source"], "openverse_cc0")
         self.assertEqual(len(seen), 2)
         for query, _variant in seen:
             # The backdrop photo subject, never the topic prose.
@@ -1234,16 +1238,16 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
         # Drained means drained: a second call must not repeat the report.
         self.assertEqual(self.studio.take_fetch_failures(), [])
 
-    def test_a_transient_wikimedia_miss_retries_with_a_different_variant(self):
-        """Wikimedia's ordered results make an identical retry useless anyway."""
+    def test_a_transient_editorial_miss_retries_with_a_different_variant(self):
+        """Ordered corpus results make an identical retry useless anyway."""
         seen_variants = []
 
-        def _wiki(query, timeout=15.0, variant=0):
+        def _ov(query, variant=0):
             seen_variants.append(variant)
             return None if len(seen_variants) == 1 else b"x" * 20_000
 
         with mock.patch.object(self.studio, "_fetch_pollinations_image", return_value=None), \
-             mock.patch.object(self.studio, "_fetch_wikimedia_image", side_effect=_wiki), \
+             mock.patch.object(self.studio, "_fetch_openverse_image", side_effect=_ov), \
              mock.patch.object(self.studio, "_validate_and_fit_image", return_value=True), \
              mock.patch.object(self.studio.time, "sleep"):
             result = self.studio.fetch_cinematic_visual(
@@ -1251,7 +1255,7 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
                 self._spec(), seed=777,
             )
         self.assertTrue(result["ok"], result)
-        self.assertEqual(result["source"], "wikimedia_commons")
+        self.assertEqual(result["source"], "openverse_cc0")
         self.assertEqual(len(seen_variants), 2)
         self.assertNotEqual(seen_variants[0], seen_variants[1])
 

@@ -1100,6 +1100,34 @@ class StudioVisualLegTests(unittest.TestCase):
         # non-space headline: NASA must stay untouched
         nasa.assert_not_called()
 
+    def test_wikimedia_is_structurally_banned_on_all_five_platforms(self):
+        # OWNER BAN (2026-12-17, all five content platforms): Wikimedia is
+        # banned including fallback, backup and source paths. The ban must be
+        # the structural default -- a per-caller courtesy flag is exactly the
+        # weak fallback the owner refused. Default False, True fail-closed,
+        # and every engine that reaches the studio carries the ban explicitly.
+        import inspect
+        from scripts import empire_studio_assets as studio
+
+        for fn in (studio.fetch_cinematic_visual, studio.fetch_cinematic_visuals_batch):
+            self.assertIs(
+                inspect.signature(fn).parameters["allow_wikimedia"].default, False,
+                fn.__name__ + " must default to the Wikimedia ban",
+            )
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "plate.png"
+            with mock.patch.object(studio, "_fetch_wikimedia_image") as wiki:
+                res = studio.fetch_cinematic_visual(
+                    "research desk overlooking glowing starfield nebula", out, allow_wikimedia=True
+                )
+        wiki.assert_not_called()
+        self.assertFalse(res["ok"])
+        self.assertEqual(res["reason"], "wikimedia_banned_all_platforms")
+        root = Path(__file__).resolve().parents[1]
+        for name in ("instagram_asset_render_engine.py", "ch1_video_assembler.py", "ch3_asset_render_engine.py"):
+            src = (root / "scripts" / name).read_text(encoding="utf-8")
+            self.assertIn("allow_wikimedia=False", src, name + " must carry the Wikimedia ban explicitly")
+
     def test_pollinations_paywall_short_circuits_the_rest_of_the_run(self):
         from scripts import empire_studio_assets as studio
 

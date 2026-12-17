@@ -625,3 +625,21 @@ Codified in `config/empire-universal-tier-bar-architecture.json` on Owner Direct
 
 
 
+
+## Enforcement evidence (append only)
+
+- **2026-12-17 WIKIMEDIA BAN — STRUCTURAL ENFORCEMENT (agent, verified):** the
+  all-platform Wikimedia ban above was documented but not structurally
+  enforced: `scripts/empire_studio_assets.py` still defaulted
+  `allow_wikimedia=True`, and `scripts/instagram_asset_render_engine.py` never
+  passed `False`, so the Instagram fallback path could still reach
+  `_fetch_wikimedia_image` (the earlier log line claiming Instagram enforcement
+  was unverified at the time). Now enforced: the default is the ban, `True` is
+  fail-closed (`wikimedia_banned_all_platforms`, never reaches the fetcher),
+  Instagram passes `allow_wikimedia=False` explicitly at both fetch sites, and
+  `tests/test_cross_channel_quality_and_dedup.py` pins the defaults, the
+  fail-closed behavior and every engine's explicit ban. CH1's evidence
+  verifier independently treats `wikimedia_commons` as a provenance failure.
+  Residual honestly noted: cached plates fetched before the ban carry no
+  source provenance and cannot be retro-identified; no new fetch is possible.
+  Verified: full suite 4797 passed / 0 failed.
