@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "3febe30485b5",
-  "edition_index": 46,
-  "title": "Perseverance Update: Thirty Scientists, Two Maps, One Crater Rim #Shorts",
+  "topic_id": "c1f0dc2f21ba",
+  "edition_index": 47,
+  "title": "NASA’s Roman Space Telescope Unveils Its First Images Next Week – And You Can Claim a #Shorts",
   "source_domain": "SCIENCE.NASA.GOV",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-17T00:08:45+00:00",
+  "generated_at": "2026-12-17T00:36:59+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What can you infer from NASA Breaking's report on Perseverance Update: Thirty Scientists, Two Maps, One?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: Perseverance Update: Thirty Scientists, Two Maps, One Crater Rim. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What can you infer from NASA Breaking's report on Perseverance Update: Thirty Scientists, Two Maps, One?\n\nWritten by Margaret Deahn, Ph.D. candidate at Purdue University Dec. 7, 2026 In August of 2024, NASA’s Mars 2020 Perseverance rover began traversing the Jezero crater rim. But before the rover could begin its climb, the team needed a context map to help them identify targets of interest for investigation by the rover. About one […]\n\nSource: https://science.nasa.gov/blog/perseverance-update-thirty-scientists-two-maps-one-crater-rim/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What should you look for in NASA’s Roman Space Telescope Unveils Its First Images?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: NASA’s Roman Space Telescope Unveils Its First Images Next Week – And You Can Claim a Pixel!. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What should you look for in NASA’s Roman Space Telescope Unveils Its First Images?\n\nQuick Summary: Click here for Roman’s FIRST IMAGES!! Extraordinary new views: With its expansive field of view, Roman’s new views are revealing the cosmos in breathtaking, never-before-seen panoramic detail. Pushing cosmic boundaries: The telescope’s first science-quality images showcase its power to unravel mysteries from dark energy to \n\nSource: https://science.nasa.gov/svs/nasas-roman-space-telescope-unveils-its-first-images-next-week-and-you-can-claim-a-pixel/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "Perseverance Update: Thirty Scientists, Two Maps, One Crater Rim #Shorts",
-    "hook": "What can you infer from NASA Breaking's report on Perseverance Update: Thirty Scientists, Two Maps, One?",
-    "caption": "What can you infer from NASA Breaking's report on Perseverance Update: Thirty Scientists, Two Maps, One?\n\nWritten by Margaret Deahn, Ph.D. candidate at Purdue University Dec. 7, 2026 In August of 2024, NASA’s Mars 2020 Perseverance rover began traversing the Jezero crater rim. But before the rover could begin its climb, the team needed a context map to help them identify targets of interest for investigation by the rover. About one […]\n\nSource: https://science.nasa.gov/blog/perseverance-update-thirty-scientists-two-maps-one-crater-rim/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "rover",
+    "seo_title": "NASA’s Roman Space Telescope Unveils Its First Images Next Week – And You Can Claim a #Shorts",
+    "hook": "What should you look for in NASA’s Roman Space Telescope Unveils Its First Images?",
+    "caption": "What should you look for in NASA’s Roman Space Telescope Unveils Its First Images?\n\nQuick Summary: Click here for Roman’s FIRST IMAGES!! Extraordinary new views: With its expansive field of view, Roman’s new views are revealing the cosmos in breathtaking, never-before-seen panoramic detail. Pushing cosmic boundaries: The telescope’s first science-quality images showcase its power to unravel mysteries from dark energy to \n\nSource: https://science.nasa.gov/svs/nasas-roman-space-telescope-unveils-its-first-images-next-week-and-you-can-claim-a-pixel/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "First",
     "search_terms": [
-      "rover",
-      "Perseverance",
-      "Update",
-      "Thirty",
-      "Scientists",
-      "Two",
-      "Maps",
-      "Crater",
-      "Rim",
-      "NASA",
-      "infer",
-      "Breaking's"
+      "First",
+      "Images",
+      "Roman’s",
+      "views",
+      "NASA’s",
+      "Roman",
+      "Space",
+      "Telescope",
+      "Unveils",
+      "look",
+      "Quick",
+      "Summary"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "028f61e3086f8e9283027e50399184bf34fdf946a5d5ec9ec68759d4b0f7ae03",
+    "source_sha256": "e579b6f4f26f7b242871cd9898c56706a8e37b094b1bb72d7db87de79f1b52ad",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,47 +65,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "PERSEVERANCE UPDATE: THIRTY SCIENTISTS, TWO MAPS, ONE",
-      "caption": "What can you infer from NASA Breaking's report on Perseverance Update: Thirty Scientists, Two Maps, One?",
-      "narration": "What can you infer from NASA Breaking's report on Perseverance Update: Thirty Scientists, Two Maps, One?",
-      "image_prompt": "Dramatic documentary opening shot visualizing Perseverance Update: Thirty Scientists, Two Maps, One Crater Rim, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "Perseverance Update: Thirty Scientists, Two Maps, One Crater Rim"
+      "on_screen": "NASA’S ROMAN SPACE TELESCOPE UNVEILS ITS FIRST IMAGES",
+      "caption": "What should you look for in NASA’s Roman Space Telescope Unveils Its First Images?",
+      "narration": "What should you look for in NASA’s Roman Space Telescope Unveils Its First Images?",
+      "image_prompt": "Dramatic documentary opening shot visualizing NASA’s Roman Space Telescope Unveils Its First Images Next Week – And You Can Claim a Pixel!, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "NASA’s Roman Space Telescope Unveils Its First Images Next Week – And You Can Claim a Pixel!"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "WRITTEN BY MARGARET DEAHN",
-      "caption": "Written by Margaret Deahn, Ph.D.",
-      "narration": "Written by Margaret Deahn, Ph.D.",
-      "image_prompt": "Close-up visual scene depicting Written by Margaret Deahn, Ph.D., crisp modern science and technology documentary photography",
-      "editorial_query": "Perseverance Update: Thirty Scientists, Two Maps, One Crater Rim Written by Margaret Deahn, Ph.D."
+      "on_screen": "QUICK SUMMARY CLICK HERE",
+      "caption": "Quick Summary: Click here for Roman’s FIRST IMAGES!!",
+      "narration": "Quick Summary: Click here for Roman’s FIRST IMAGES!!",
+      "image_prompt": "Close-up visual scene depicting Quick Summary: Click here for Roman’s FIRST IMAGES!!, crisp modern science and technology documentary photography",
+      "editorial_query": "NASA’s Roman Space Telescope Unveils Its First Images Next Week – And You Can Claim a Pixel! Quick Summary: Click here for Roman’s FIRST IMAGES!!"
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "CANDIDATE AT PURDUE UNIVERSITY",
-      "caption": "candidate at Purdue University Dec.",
-      "narration": "candidate at Purdue University Dec.",
-      "image_prompt": "Wide atmospheric documentary frame showing candidate at Purdue University Dec., high contrast natural lighting, 8k",
-      "editorial_query": "Perseverance Update: Thirty Scientists, Two Maps, One Crater Rim candidate at Purdue University Dec."
+      "on_screen": "EXTRAORDINARY NEW VIEWS WITH",
+      "caption": "Extraordinary new views: With its expansive field of view, Roman’s new views are revealing the cosmos in breathtaking, never-before-seen",
+      "narration": "Extraordinary new views: With its expansive field of view, Roman’s new views are revealing the cosmos in breathtaking, never-before-seen",
+      "image_prompt": "Wide atmospheric documentary frame showing Extraordinary new views: With its expansive field of view, Roman’s new views are revealing the cosmos in breathtaking, never-before-seen, high contrast natural lighting, 8k",
+      "editorial_query": "NASA’s Roman Space Telescope Unveils Its First Images Next Week – And You Can Claim a Pixel! Extraordinary new views: With its expansive field of view, Roman’s new views are revealing the cosmos in breathtaking, never-before-seen"
     },
     {
       "shot_id": 4,
       "beat": "impact",
-      "on_screen": "7 2026 IN AUGUST",
-      "caption": "7, 2026 In August of 2024, NASA’s Mars 2020 Perseverance rover began traversing the Jezero crater rim.",
-      "narration": "7, 2026 In August of 2024, NASA’s Mars 2020 Perseverance rover began traversing the Jezero crater rim.",
-      "image_prompt": "Futuristic cinematic perspective on Perseverance Update: Thirty Scientists, Two Maps, One Crater Rim, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "Perseverance Update: Thirty Scientists, Two Maps, One Crater Rim 7, 2026 In August of 2024, NASA’s Mars 2020 Perseverance rover began traversing the Jezero crater rim."
+      "on_screen": "PUSHING COSMIC BOUNDARIES THE",
+      "caption": "Pushing cosmic boundaries: The telescope’s first science-quality images showcase its power to unravel mysteries from dark energy to",
+      "narration": "Pushing cosmic boundaries: The telescope’s first science-quality images showcase its power to unravel mysteries from dark energy to",
+      "image_prompt": "Futuristic cinematic perspective on NASA’s Roman Space Telescope Unveils Its First Images Next Week – And You Can Claim a Pixel!, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "NASA’s Roman Space Telescope Unveils Its First Images Next Week – And You Can Claim a Pixel! Pushing cosmic boundaries: The telescope’s first science-quality images showcase its power to unravel mysteries from dark energy to"
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "BUT BEFORE THE ROVER",
-      "caption": "But before the rover could begin its climb, the team needed a context map to help them identify targets of interest for investigation by",
-      "narration": "But before the rover could begin its climb, the team needed a context map to help them identify targets of interest for investigation by",
-      "image_prompt": "Detailed macro analytical lens on Perseverance Update: Thirty Scientists, Two Maps, One Crater Rim, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "Perseverance Update: Thirty Scientists, Two Maps, One Crater Rim But before the rover could begin its climb, the team needed a context map to help them identify targets of interest for investigation by"
+      "on_screen": "WATCH HOW NASA BREAKING",
+      "caption": "Watch how NASA Breaking connects the key evidence behind this.",
+      "narration": "Watch how NASA Breaking connects the key evidence behind this.",
+      "image_prompt": "Detailed macro analytical lens on NASA’s Roman Space Telescope Unveils Its First Images Next Week – And You Can Claim a Pixel!, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "NASA’s Roman Space Telescope Unveils Its First Images Next Week – And You Can Claim a Pixel! Watch how NASA Breaking connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Perseverance Update: Thirty Scientists, Two Maps, One Crater Rim, cinematic 9:16",
-      "editorial_query": "Perseverance Update: Thirty Scientists, Two Maps, One Crater Rim What can you infer from NASA Breaking's report on Perseverance Update: Thirty Scientists, Two Maps, One?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing NASA’s Roman Space Telescope Unveils Its First Images Next Week – And You Can Claim a Pixel!, cinematic 9:16",
+      "editorial_query": "NASA’s Roman Space Telescope Unveils Its First Images Next Week – And You Can Claim a Pixel! What should you look for in NASA’s Roman Space Telescope Unveils Its First Images?"
     }
   ],
   "voice_roles": [
@@ -127,22 +127,22 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "Perseverance Update: Thirty Scientists, Two Maps, One Crater Rim",
-        "url": "https://science.nasa.gov/blog/perseverance-update-thirty-scientists-two-maps-one-crater-rim/",
-        "captured_at_utc": "2026-12-17T00:08:45+00:00",
-        "snapshot_text": "Perseverance Update: Thirty Scientists, Two Maps, One Crater Rim — Written by Margaret Deahn, Ph.D. candidate at Purdue University Dec. 7, 2026 In August of 2024, NASA’s Mars 2020 Perseverance rover began traversing the Jezero crater rim. But before the rover could begin its climb, the team needed a context map to help them identify targets of interest for investigation by the rover. About one […] (Reported via NASA Breaking: https://science.nasa.gov/blog/perseverance-update-thirty-scientists-two-maps-one-crater-rim/)",
-        "content_sha256": "3febe30485b5b617f4c1fbd0b5572b909899ad7ef881544b3fda03ab589cf25f"
+        "title": "NASA’s Roman Space Telescope Unveils Its First Images Next Week – And You Can Claim a Pixel!",
+        "url": "https://science.nasa.gov/svs/nasas-roman-space-telescope-unveils-its-first-images-next-week-and-you-can-claim-a-pixel/",
+        "captured_at_utc": "2026-12-17T00:36:59+00:00",
+        "snapshot_text": "NASA’s Roman Space Telescope Unveils Its First Images Next Week – And You Can Claim a Pixel! — Quick Summary: Click here for Roman’s FIRST IMAGES!! Extraordinary new views: With its expansive field of view, Roman’s new views are revealing the cosmos in breathtaking, never-before-seen panoramic detail. Pushing cosmic boundaries: The telescope’s first science-quality images showcase its power to unravel mysteries from dark energy to  (Reported via NASA Breaking: https://science.nasa.gov/svs/nasas-roman-space-telescope-unveils-its-first-images-next-week-and-you-can-claim-a-pixel/)",
+        "content_sha256": "c1f0dc2f21ba6028584c53cce9601b2f1a5c398e10a6a7685ae7b9ace163785d"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "Written by Margaret Deahn, Ph.D. candidate at Purdue University Dec. 7, 2026 In August of 2024, NASA’s Mars 2020 Perseverance rover began traversing the Jezero crater rim. But before the rover could begin its climb, the team needed a context map to help them identify targets of interest for investigation by the rover. About one […]",
+        "text": "Quick Summary: Click here for Roman’s FIRST IMAGES!! Extraordinary new views: With its expansive field of view, Roman’s new views are revealing the cosmos in breathtaking, never-before-seen panoramic detail. Pushing cosmic boundaries: The telescope’s first science-quality images showcase its power to unravel mysteries from dark energy to ",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
   },
-  "lead_image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/mars2020/2026/perseverance-rover-updates/Perseverance_Mars2020_blog_infographic_12-07-2026-jgre70427-fig-0003-m.jpg?w=1024&h=1002&fit=clip"
+  "lead_image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/a010000/a015100/a015123/Roman_banner.png?w=1024&h=557&fit=clip"
 }
