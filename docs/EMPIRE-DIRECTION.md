@@ -178,7 +178,7 @@ Teeno channels ki videos beginning se end tak high-end animated hon.
 ideas aur storytelling. Deep/dark, theme-matching voice. Visual reference: MEMORIA
 https://www.youtube.com/watch?v=0ue0fLWOUj8 — reference ka dark, cinematic
 psychological look, motion, feel aur quality closely target karo, lekin original
-identity, scenes aur storytelling rakho. Non-anime direction preserve karo.
+identity, scenes aur storytelling rakho.
 Reference ki animation technique deeply research aur verify karo; bina
 confirmation technique ka naam assume mat karo. Wikimedia nahi.
 
@@ -325,6 +325,14 @@ test.
   and reuse before building anything new. "reference-level result bina evidence
   guarantee mat karo."
 
+- **2026-12-17 REFERENCE CORRECTION:** the "non-anime" visual-style
+  restriction in the CH1 section above was added by owner mistake and is
+  **REMOVED** (owner prompt 2026-12-17 §6: search active places and drop
+  it; no extra visual-style restriction may be assumed). CH1 =
+  MEMORIA-inspired cinematic high-end animation with original execution;
+  CH3 keeps its anime-inspired Space Between Stars presentation; all
+  other safeguards (zoom-pan/slideshow ban, Wikimedia ban, holds,
+  trading restrictions) unchanged.
 - **2026-12-17 (direction re-issues, append):** **HIGH BAR for ALL content
   platforms** (CH1-CH3, IG, FB): per-platform identity/reference standards;
   video-scores/green-checks/samples are NOT quality proof; full final
