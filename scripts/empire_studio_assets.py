@@ -589,6 +589,11 @@ _POLLINATIONS_STYLE_TAILS: dict[str, str] = {
         "vibrant cosmic palette, cinematic composition, no text, no words, "
         "no letters, no watermark"
     ),
+    "memoria_noir": (
+        "dark psychological thriller cinematic 3D CGI animation, Autodesk Maya style, "
+        "dramatic volumetric lighting, deep chiaroscuro shadows, high atmospheric tension, "
+        "hyper-detailed cinematic composition, no text, no words, no letters, no watermark"
+    ),
 }
 
 

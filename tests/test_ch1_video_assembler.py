@@ -335,5 +335,34 @@ class TestCH1CameraLegsAreBannedAndMotionIsReal(unittest.TestCase):
         self.assertGreaterEqual(sum(deltas) / len(deltas), 0.75, f"Mean delta {sum(deltas)/len(deltas)} below floor 0.75")
 
 
+class TestCH1VisualPromptMemoriaStyling(unittest.TestCase):
+    def test_prepare_scenes_passes_memoria_noir_visual_style(self):
+        """CH1 scene preparation must pass visual_style='memoria_noir' to batch fetch."""
+        from unittest import mock
+        captured_specs = []
+
+        def _fake_batch(specs, **kwargs):
+            captured_specs.extend(specs)
+            return [{"ok": False} for _ in specs]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            with mock.patch.object(assembler.studio, "fetch_cinematic_visuals_batch", side_effect=_fake_batch):
+                assembler._prepare_ch1_scenes(
+                    ["Scene one narration.", "Scene two narration."], (1080, 1920), Path(tmp)
+                )
+
+        self.assertEqual(len(captured_specs), 2)
+        for spec in captured_specs:
+            self.assertEqual(spec.get("visual_style"), "memoria_noir")
+
+    def test_memoria_noir_style_tail_declared_in_studio_assets(self):
+        """memoria_noir style tail must specify 3D cinematic CGI styling."""
+        tail = assembler.studio._POLLINATIONS_STYLE_TAILS.get("memoria_noir", "")
+        self.assertTrue(tail, "memoria_noir style tail missing from _POLLINATIONS_STYLE_TAILS")
+        self.assertIn("cinematic", tail)
+        self.assertIn("3D", tail)
+        self.assertIn("chiaroscuro", tail)
+
+
 if __name__ == "__main__":
     unittest.main()
