@@ -492,6 +492,7 @@ def _prepare_ch1_scenes(scenes: list[str], size: tuple[int, int], cache_dir: Pat
                 "prompt": prompt,
                 "out_path": cache_dir / f"scene_{idx:02d}_{h}.png",
                 "seed": topic_seed,
+                "visual_style": "memoria_noir",
             }
         )
 
