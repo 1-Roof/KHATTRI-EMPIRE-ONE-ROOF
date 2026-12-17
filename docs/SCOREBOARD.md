@@ -1,6 +1,6 @@
 # Scoreboard — one page, no black boxes
 
-Generated: `2026-12-17T16:55:33+00:00`
+Generated: `2026-12-17T18:40:22+00:00`
 
 ## Three numbers, three different questions
 
@@ -8,7 +8,7 @@ Generated: `2026-12-17T16:55:33+00:00`
 |---|---|---|
 | 🏗️ Build health | **100%** | code, gates, tests theek hain? |
 | 🎯 Mission | **48%** | business goal pura hua? |
-| ⚡ Live 24/7 | **90.0%** | cloud bina laptop ke chalta hai? |
+| ⚡ Live 24/7 | **100.0%** | cloud bina laptop ke chalta hai? |
 
 Numbers alag hain kyunki sawaal alag hain. Koi bhi number doosre ko replace nahi karta.
 
@@ -36,19 +36,19 @@ CH2 review: **7/15** checks pass · master videos in repo: **2**
 - container live: `True`
 - contracts valid: `True`
 - state: `ONE_ROOF_CONTRACTS_VALID_NOT_LIVE`
-- observed: `2026-12-17T16:55:32.273592Z`
-- no-laptop checkpoints: `9/10`
+- observed: `2026-12-17T18:40:20.838773Z`
+- no-laptop checkpoints: `10/10`
 
 ## Channels
 
 | Channel | Live state | Reason if blocked | Evidence |
 |---|---|---|---|
-| YouTube — unfortunately human | `OWNER_PROTECTED_STATUS_ONLY` | — | approved=200 pending=0 rejected=0 |
+| YouTube — unfortunately human | `OWNER_PROTECTED_STATUS_ONLY` | — | approved=203 pending=0 rejected=0 |
 | YouTube — Toonbaazi | `BLOCKED_OPERATIONAL` | duplicate_script_and_base_image_reuse | stage=render_dedup at 2026-12-06T14:45:03.222554+00:00 |
 | YouTube — CH3 shorts | `BLOCKED_OPERATIONAL` | — | status=CH3_TOPIC_ROTATION_V1 |
 | Facebook | `BLOCKED_OPERATIONAL` | — | status=ARMED_24X7_FAIL_CLOSED |
 | Instagram | `BLOCKED_OPERATIONAL` | — | status=INSTAGRAM_TOPIC_ROTATION_V1 |
-| Telegram approval gate | `GATE_TOKEN_ALIVE` | — | token=BOT_ALIVE at 2026-12-17T06:28:07+00:00 |
+| Telegram approval gate | `GATE_TOKEN_ALIVE` | — | token=BOT_ALIVE at 2026-12-17T18:00:42+00:00 |
 
 ## Build checks that are failing
 
