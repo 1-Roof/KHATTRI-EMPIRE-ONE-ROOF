@@ -24,10 +24,9 @@ AI_DISCLOSURE_RE = re.compile(
     r"(?<![A-Za-z0-9])(?:A\.?\s*I\.?|ANIMATED|C\.?G\.?I\.?|GENERATED)(?![A-Za-z0-9])",
     re.IGNORECASE,
 )
-VISUAL_AI_TEXT_RE = re.compile(
-    r"(?<![A-Za-z0-9])(?:A\.?I\.?|ARTIFICIAL\s+INTELLIGENCE|C\.?G\.?I\.?)(?![A-Za-z0-9])",
-    re.IGNORECASE,
-)
+# Canonical banned-AI-text pattern for rendered/visible text, shared with
+# every platform gate (scripts/visible_text_ai_ban.py).
+from scripts.visible_text_ai_ban import VISUAL_AI_TEXT_RE  # noqa: E402
 DEFAULT_VISUAL_POLICY = {
     "allowed_disclosure_surfaces": ["caption", "description", "metadata"],
     "forbid_ai_disclosure_in_rendered_text": True,

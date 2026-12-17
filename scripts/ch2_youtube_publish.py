@@ -53,6 +53,7 @@ sys.path.insert(0, str(ROOT))
 from scripts import owner_publish_lock  # noqa: E402
 from scripts import ch2_control_gate  # noqa: E402
 from scripts import ch2_telegram_publish_gate as approval_gate  # noqa: E402
+from scripts import final_output_checklist  # noqa: E402
 from scripts import empire_token_lifecycle as token_lifecycle  # noqa: E402
 
 TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token"
@@ -200,6 +201,18 @@ def publish(video_path: Path, *, title: str, description: str, tags: list[str],
             f"no live CH2 autonomy approval on file for this exact video (sha256={video_sha256}); "
             "the owner's one-time EP01 sample-clip Accept must be recorded first "
             "(scripts/ch2_telegram_clip_gate.py)"
+        )
+
+    # LAST moment before credentials touch this file: the 8-point final output
+    # checklist. CH1 refuses stills/slideshows/unmeasurable renders at its own
+    # upload boundary; CH2's publish path had no render floor at all, so any
+    # file that reached it was uploaded unmeasured. Same engine, same floors,
+    # fail-closed: an unmeasurable render is refused, never assumed good.
+    checklist_refusal = final_output_checklist.refusal_reason(video_path, channel="CH2")
+    if checklist_refusal:
+        raise PublishRefused(
+            f"refusing to upload: the 8-point final output checklist refuses this render "
+            f"({checklist_refusal})"
         )
 
     client_id, client_secret, refresh_token = _parse_credentials(
