@@ -1449,35 +1449,59 @@ def _ch3_cinematic_backdrop(width: int, height: int, shot_index: int, edition_in
     return img
 
 
-def _ch3_fallback_ken_burns(img, *, width: int, height: int,
-                            progress: float, shot_index: int):
-    """Eased zoom + pan for when the studio module is unavailable.
+_CH3_SCRIM_CACHE: dict[tuple, Any] = {}
 
-    Mirrors render_ken_burns_frame's motion so a fallback render still moves:
-    without this the frame is byte-identical for the whole shot and the render
-    reads as a still image with a voiceover.
+
+def _ch3_static_plate(img, *, width: int, height: int,
+                      darken_top: float, darken_bottom: float):
+    """Full-frame STATIC plate + cinema scrim. No camera motion, ever.
+
+    Owner ban (active-path fix 2026-12-17): zoom/pan on a still plate is
+    not scene movement and must not ship, primary or fallback. Every
+    frame's motion comes from the in-scene layer
+    (_ch3_draw_scene_motion) plus the animated captions/UI composed on
+    top. This leg only fits the plate to the canvas (identical output
+    every frame) and applies the readability scrim.
     """
-    from PIL import Image
+    from PIL import Image, ImageDraw
 
-    t = max(0.0, min(1.0, float(progress)))
-    ease = 0.5 - 0.5 * math.cos(math.pi * t)
-    zoom = (1.02 + 0.11 * ease) if (shot_index % 2 == 0) else (1.13 - 0.11 * ease)
-    iw, ih = img.size
-    crop_w = max(16.0, iw / zoom)
-    crop_h = max(16.0, ih / zoom)
-    max_dx = max(0.0, iw - crop_w)
-    max_dy = max(0.0, ih - crop_h)
-    pan_dir = 1.0 if (shot_index % 3 != 1) else -1.0
-    pan_u = ease if pan_dir > 0 else (1.0 - ease)
-    x0 = max_dx * (0.2 + 0.6 * pan_u)
-    y0 = max_dy * (0.35 + 0.3 * (1.0 - ease))
-    frame = img.transform(
-        (width, height),
-        Image.Transform.EXTENT,
-        data=(x0, y0, x0 + crop_w, y0 + crop_h),
-        resample=Image.Resampling.BILINEAR,
-    )
-    return frame.convert("RGBA")
+    plate = img if img.mode == "RGBA" else img.convert("RGBA")
+    if plate.size != (width, height):
+        iw, ih = plate.size
+        scale = max(width / iw, height / ih)
+        nw = max(width, int(round(iw * scale)))
+        nh = max(height, int(round(ih * scale)))
+        if (nw, nh) != (iw, ih):
+            plate = plate.resize((nw, nh), Image.Resampling.BILINEAR)
+        x0 = (nw - width) // 2
+        y0 = (nh - height) // 2
+        plate = plate.crop((x0, y0, x0 + width, y0 + height))
+
+    key = (width, height, round(float(darken_top), 3), round(float(darken_bottom), 3))
+    scrim = _CH3_SCRIM_CACHE.get(key)
+    if scrim is None:
+        scrim = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        odraw = ImageDraw.Draw(scrim)
+        top_h = int(height * 0.28)
+        for step in range(24):
+            u = 1.0 - (step / 23.0)
+            a = int(255 * darken_top * (u ** 1.4))
+            y_a = int(step * top_h / 24)
+            y_b = int((step + 1) * top_h / 24) + 1
+            odraw.rectangle((0, y_a, width, y_b), fill=(6, 8, 14, a))
+        bot_start = int(height * 0.54)
+        bot_h = height - bot_start
+        for step in range(28):
+            u = step / 27.0
+            a = int(255 * darken_bottom * (u ** 1.25))
+            y_a = bot_start + int(step * bot_h / 28)
+            y_b = bot_start + int((step + 1) * bot_h / 28) + 1
+            odraw.rectangle((0, y_a, width, y_b), fill=(6, 8, 14, a))
+        _CH3_SCRIM_CACHE[key] = scrim
+
+    out = plate.copy()
+    out.alpha_composite(scrim)
+    return out
 
 
 def _video_frame_index(t_rel: float, n_frames: int, fps: int = 24) -> int:
@@ -1553,14 +1577,18 @@ def _ch3_draw_scene_motion(
     import random
 
     rng = random.Random(seed)
-    mote_n = 26
+    # Motion budget (2026-12-17, camera legs removed): the media-QC
+    # floor samples pairs 0.45s apart and needs a mean luma delta >=
+    # 0.75; with the plate static this layer must carry it honestly.
+    # Motes: more of them and ~1.6x faster, still alpha <= 46 (subtle).
+    mote_n = 34
     for i in range(mote_n):
         px0 = rng.random()
         py0 = rng.random()
-        speed = 0.008 + rng.random() * 0.020  # frame-heights per second
-        sway_drift = rng.uniform(-0.012, 0.012)
+        speed = 0.013 + rng.random() * 0.028  # frame-heights per second
+        sway_drift = rng.uniform(-0.016, 0.016)
         r = rng.randint(max(2, width // 480), max(4, max(3, width // 240)))
-        a = int(rng.randint(18, 42) * alpha_scale)
+        a = int(rng.randint(18, 46) * alpha_scale)
         y = (py0 + speed * t) % 1.0
         x = (px0 + sway_drift * t + 0.010 * math.sin(0.7 * t + i)) % 1.0
         cx = int(x * width)
@@ -1571,11 +1599,17 @@ def _ch3_draw_scene_motion(
         draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(255, 250, 235, a))
     # Two wide translucent light bands, phase-shifting slowly across the
     # frame: detailed lighting that MOVES (daylight drifting through a
-    # room), kept at alpha <= 16 so photographs are never washed out.
-    band_a = int(16 * alpha_scale)
+    # room). Three bands, alpha <= 18, phase speed 0.45 (was two bands,
+    # alpha 16, speed 0.16): with the camera legs gone these sweeps are
+    # the scene's large-scale luma motion and must clear the QC pair
+    # delta on their own -- still soft light, never a bar or flicker.
+    # Measured (dark plate, pairs 0.45s apart): max luma delta 2.14
+    # (media floor 0.75, strict floor 1.25) at luminance lift 5.53
+    # (subtlety cap 6.0) -- both budgets honest with margin.
+    band_a = int(18 * alpha_scale)
     if band_a >= 4:
-        for k, phase in enumerate((0.0, 2.1)):
-            off = (0.18 * math.sin(0.16 * t + phase) + 0.55 * k - 0.2) * width
+        for k, phase in enumerate((0.0, 2.1, 4.2)):
+            off = (0.26 * math.sin(0.45 * t + phase) + 0.44 * k - 0.3) * width
             draw.polygon(
                 [
                     (off - width * 0.22, 0),
@@ -1619,36 +1653,29 @@ def _ch3_cinema_frame(
     mode = layout_mode or CH3_FORENSIC_MODES[(edition_index + shot_index - 1) % len(CH3_FORENSIC_MODES)]
 
     base_bg = bg_img if bg_img is not None else _ch3_cinematic_backdrop(width, height, shot_index, edition_index)
-    if studio is not None:
-        base_rgba = studio.render_ken_burns_frame(
-            base_bg,
+    # Camera legs REMOVED (owner ban, active-path fix 2026-12-17): both
+    # the studio render_ken_burns_frame and the inline fallback were
+    # eased zoom/pan on the still plate -- banned class, primary and
+    # fallback alike, and the studio leg had even been tuned to satisfy
+    # the media-QC motion floor with camera travel. The plate is static;
+    # _ch3_draw_scene_motion + animated captions/UI below carry every
+    # frame's real motion.
+    base_rgba = _ch3_static_plate(
+        base_bg,
+        width=width,
+        height=height,
+        darken_top=0.42,
+        darken_bottom=0.66,
+    )
+    if prev_bg_img is not None and blend_alpha < 1.0:
+        prev_rgba = _ch3_static_plate(
+            prev_bg_img,
             width=width,
             height=height,
-            progress=shot_progress,
-            shot_index=shot_index,
             darken_top=0.42,
             darken_bottom=0.66,
         )
-        if prev_bg_img is not None and blend_alpha < 1.0:
-            prev_rgba = studio.render_ken_burns_frame(
-                prev_bg_img,
-                width=width,
-                height=height,
-                progress=1.0,
-                shot_index=max(0, shot_index - 1),
-                darken_top=0.42,
-                darken_bottom=0.66,
-            )
-            base_rgba = Image.blend(prev_rgba, base_rgba, max(0.0, min(1.0, blend_alpha)))
-    else:
-        # No studio module: the shot used to sit perfectly still for its whole
-        # window, which is exactly what made rendered CH3 clips look like a
-        # slideshow. Keep the same eased zoom/pan motion inline so a still
-        # frame is never written twice.
-        base_rgba = _ch3_fallback_ken_burns(
-            base_bg, width=width, height=height,
-            progress=shot_progress, shot_index=shot_index,
-        )
+        base_rgba = Image.blend(prev_rgba, base_rgba, max(0.0, min(1.0, blend_alpha)))
 
     # Scene motion layer: dust and light drifting through the frame, under
     # every UI element and independent of the camera progress above. Drawn

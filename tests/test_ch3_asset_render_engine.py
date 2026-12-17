@@ -260,42 +260,70 @@ class TestCLI:
         assert out["ok"] is True
 
 
-class TestNoSlideshowWhenStudioMissing:
-    """The owner's verdict on rendered CH3 clips was "ghatiya".
-
-    Root cause: when empire_studio_assets could not be imported the shot sat
-    perfectly still for its whole window, so every frame was byte-identical and
-    the result read as a still image with a voiceover. Motion must not depend on
-    an optional import succeeding.
+class TestCameraLegsAreBannedAndMotionIsReal:
+    """Owner ban, active-path fix 2026-12-17: zoom/pan on the plate is
+    banned primary AND fallback; the in-scene layer must carry the
+    motion honestly (it is pure PIL, so it never depended on the studio
+    import). Replaces the old fallback-ken-burns tests, which asserted
+    the now-banned behavior.
     """
 
-    def test_fallback_ken_burns_moves_the_frame(self):
+    def test_static_plate_never_moves(self):
+        """Same plate in -> byte-identical out: no progress, no camera."""
         from PIL import Image
 
-        img = Image.new("RGB", (1080, 1920), (10, 10, 12))
-        px = img.load()
-        for y in range(0, 1920, 80):
-            for x in range(0, 1080, 80):
-                for dy in range(80):
-                    for dx in range(80):
-                        if x + dx < 1080 and y + dy < 1920:
-                            px[x + dx, y + dy] = ((x * 7) % 255, (y * 5) % 255, ((x + y) * 3) % 255)
-        first = engine._ch3_fallback_ken_burns(
-            img, width=540, height=960, progress=0.0, shot_index=0)
-        later = engine._ch3_fallback_ken_burns(
-            img, width=540, height=960, progress=0.6, shot_index=0)
-        assert first.tobytes() != later.tobytes()
-
-    def test_fallback_matches_studio_motion_direction(self):
-        """Same easing/zoom formula as the studio frame, so the two paths agree."""
-        from PIL import Image
-
-        img = Image.new("RGB", (1080, 1920), (30, 30, 30))
-        a = engine._ch3_fallback_ken_burns(
-            img, width=360, height=640, progress=0.0, shot_index=1)
-        b = engine._ch3_fallback_ken_burns(
-            img, width=360, height=640, progress=1.0, shot_index=1)
+        img = Image.new("RGB", (1080, 1920), (30, 30, 40))
+        a = engine._ch3_static_plate(
+            img, width=360, height=640, darken_top=0.42, darken_bottom=0.66)
+        b = engine._ch3_static_plate(
+            img, width=360, height=640, darken_top=0.42, darken_bottom=0.66)
         assert a.size == b.size == (360, 640)
+        assert a.tobytes() == b.tobytes()
+        # no camera parameters exist on the leg at all
+        import inspect
+
+        params = set(inspect.signature(engine._ch3_static_plate).parameters)
+        for camera_param in ("progress", "zoom", "pan", "shot_index", "shot_progress"):
+            assert camera_param not in params, camera_param
+
+    def test_cinema_frame_has_no_camera_legs(self):
+        """AST enforcement: the composer never calls a zoom/pan renderer,
+        and the old inline fallback is gone from the module."""
+        import ast
+        import inspect
+
+        tree = ast.parse(inspect.getsource(engine._ch3_cinema_frame))
+        called = {
+            node.func.attr if isinstance(node.func, ast.Attribute)
+            else node.func.id if isinstance(node.func, ast.Name) else ""
+            for node in ast.walk(tree) if isinstance(node, ast.Call)
+        }
+        for banned in ("render_ken_burns_frame", "_ch3_fallback_ken_burns"):
+            assert banned not in called, f"{banned} must not be reachable from the composer"
+        assert not hasattr(engine, "_ch3_fallback_ken_burns")
+
+    def test_scene_motion_layer_clears_the_qc_floor_without_a_camera(self):
+        """Honest motion contract: pairs 0.45s apart through the real
+        composer layers must clear the media-QC floor (0.75) and the
+        strict floor (1.25) on MAX pair delta, from scene motion alone."""
+        from PIL import Image, ImageDraw
+
+        size = (360, 640)
+
+        def canvas(t):
+            base = Image.new("RGBA", size, (10, 14, 22, 255))
+            layer = Image.new("RGBA", size, (0, 0, 0, 0))
+            engine._ch3_draw_scene_motion(
+                ImageDraw.Draw(layer, "RGBA"), width=size[0], height=size[1],
+                t=t, seed=7)
+            return Image.alpha_composite(base, layer).convert("L")
+
+        deltas = []
+        for a, b in ((0.0, 0.45), (3.0, 3.45), (6.0, 6.45), (9.0, 9.45)):
+            pa, pb = canvas(a).tobytes(), canvas(b).tobytes()
+            deltas.append(sum(abs(x - y) for x, y in zip(pa, pb)) / len(pa))
+        assert max(deltas) >= 1.25, deltas
+        assert sum(deltas) / len(deltas) >= 0.75, deltas
 
 
 class TheFallbackAudioIsLevelledLikeTheNarratedOneTests(unittest.TestCase):
@@ -778,24 +806,27 @@ class VideoBrollFrameTests(unittest.TestCase):
 
     def test_anime_plate_is_distinct_and_textless(self):
         """Media-QC contract (PR-B): CHANNEL_MEDIA_QC_V1 samples the
-        RENDERED video (ken-burns crop + darken overlays), greyscales to
-        8x8, and counts a new picture only when mean-abs-diff > 26.0 --
-        run 49728010631 failed fail-closed with 4 < 6 because raw-plate
-        variety collapsed after render. Assert the real pipeline: every
-        cross-archetype rendered pair clears the gate with margin, and
-        the greedy QC clustering over those frames finds >= 6 pictures.
+        RENDERED video, greyscales to 8x8, and counts a new picture only
+        when mean-abs-diff > 26.0 -- run 49728010631 failed fail-closed
+        with 4 < 6 because raw-plate variety collapsed after render.
+        Post camera-ban (2026-12-17) the rendered plate leg is the
+        STATIC fit + scrim, so distinctness must come from the plates
+        themselves: assert every cross-archetype rendered pair clears
+        the gate with margin.
         """
         from scripts import ch3_asset_render_engine as engine
-        from scripts import empire_studio_assets as studio
 
-        def rendered_sig(idx, progress):
+        def rendered_sig(idx):
             plate = engine._ch3_anime_backdrop(1080, 1920, idx, 41)
-            frame = studio.render_ken_burns_frame(
-                plate, width=1080, height=1920, progress=progress,
-                shot_index=idx, darken_top=0.42, darken_bottom=0.66)
+            frame = engine._ch3_static_plate(
+                plate, width=1080, height=1920,
+                darken_top=0.42, darken_bottom=0.66)
             return list(frame.convert("L").resize((8, 8)).getdata())
 
-        sigs = [(i, p, rendered_sig(i, p))
+        # The plate leg is static now: progress no longer changes the
+        # frame, so both historical sample points yield the same signature
+        # (clustering still demands 6 genuinely distinct archetype plates).
+        sigs = [(i, p, rendered_sig(i))
                 for i in range(6) for p in (0.15, 0.85)]
         cross = [sum(abs(a - b) for a, b in zip(sigs[x][2], sigs[y][2])) / 64.0
                  for x in range(len(sigs)) for y in range(x + 1, len(sigs))
