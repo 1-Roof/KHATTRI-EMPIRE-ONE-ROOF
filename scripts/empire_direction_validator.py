@@ -160,6 +160,23 @@ def validate_empire_direction() -> dict:
             multipliers_valid = False
     results["multipliers_valid"] = multipliers_valid
 
+    # Check zero-mistake safety architecture
+    safety_file = ROOT / "config" / "empire-zero-mistake-safety-architecture.json"
+    safety_valid = False
+    if safety_file.is_file():
+        try:
+            safety_data = json.loads(safety_file.read_text(encoding="utf-8"))
+            if (
+                safety_data.get("schema") == "KHATTRI_EMPIRE_ZERO_MISTAKE_SAFETY_V1"
+                and len(safety_data.get("ladder_1_2_4_8_16_verification", {}).get("layers", [])) == 5
+                and len(safety_data.get("multiplier_10x_craft_filter", {}).get("checkpoints", [])) >= 4
+                and len(safety_data.get("multiplier_100x_scale_isolation", {}).get("controls", [])) == 4
+            ):
+                safety_valid = True
+        except Exception:
+            safety_valid = False
+    results["zero_mistake_safety_valid"] = safety_valid
+
     results["ok"] = bool(
         results["pillars_intact"] == len(EXPECTED_15_PILLARS)
         and results["target_architecture_valid"]
@@ -167,6 +184,7 @@ def validate_empire_direction() -> dict:
         and results["directives_verified"]
         and results["scaling_and_seo_valid"]
         and results["multipliers_valid"]
+        and results["zero_mistake_safety_valid"]
     )
 
     return results

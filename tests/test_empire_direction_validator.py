@@ -37,6 +37,7 @@ class TestEmpireDirectionValidator(unittest.TestCase):
         self.assertTrue(data.get("directives_verified"))
         self.assertTrue(data.get("scaling_and_seo_valid"))
         self.assertTrue(data.get("multipliers_valid"))
+        self.assertTrue(data.get("zero_mistake_safety_valid"))
 
     def test_validator_direct(self):
         """Verify validator function directly."""
@@ -51,6 +52,7 @@ class TestEmpireDirectionValidator(unittest.TestCase):
         self.assertTrue(res["directives_verified"])
         self.assertTrue(res["scaling_and_seo_valid"])
         self.assertTrue(res["multipliers_valid"])
+        self.assertTrue(res["zero_mistake_safety_valid"])
 
 
 if __name__ == "__main__":
