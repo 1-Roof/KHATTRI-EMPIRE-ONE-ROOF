@@ -1,6 +1,5 @@
 {
   "used_topic_ids": [
-    "learned-helplessness",
     "sunk-cost",
     "trauma-attachment",
     "splitting",
@@ -82,6 +81,7 @@
     "future-faking",
     "hoovering",
     "breadcrumbing",
-    "dopamine-debt"
+    "dopamine-debt",
+    "learned-helplessness"
   ]
 }
