@@ -45,19 +45,19 @@ CONTROL_PATHS = frozenset({
 # Single-use bootstrap. Only this exact pull_request identity may update scoped
 # controls and the identity-bearing files listed below.
 #
-# Re-pinned for PR #744: the all-platform Wikimedia ban becomes structural
-# (default = ban, True fail-closed) and the Instagram render engine joins the
-# named scoped sources so its fixes can land. Same rule as every bootstrap
-# before it -- paths are registered, no check is relaxed, and the
-# deny-by-default allowlist is unchanged.
-BOOTSTRAP_PR = 744
+# Re-pinned for PR #745: the 8-point final output checklist and the canonical
+# visible-text AI ban join the named scoped sources so the enforcement fixes
+# land, and the quality gates that import them are named in the bootstrap set.
+# Same rule as every bootstrap before it -- paths are registered, no check is
+# relaxed, and the deny-by-default allowlist is unchanged.
+BOOTSTRAP_PR = 745
 BOOTSTRAP_BRANCH = 'arena/3c89366c-youtube-uploader'
-BOOTSTRAP_BASE = '319f9de1ec26cd85901318ff22fef266bbbf81ea'
+BOOTSTRAP_BASE = '0a4ebe3e7ca758ad66d372f211d257f6a2181ef1'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', '57437df01dd63d5b9bbf6b6bc0b6fee32fc727fd'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', 'ba3344cfd1a8a2df29658506e5e3d3b324764dc7'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
     '.github/workflows/upload.yml': ('100644', 'blob', '8f26c8e177194e033d7e6e183a101e37045a655d'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', '9d6e5deec206931611332501d5ebd0809fd2c6b4'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'ec8d5d1d838599161bd6c543f6ba119468a58334'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -335,6 +335,14 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     # Registered by the 2026-12-17 Wikimedia-ban bootstrap: the Instagram
     # render engine, named so its structural ban fix lands reviewed.
     'scripts/instagram_asset_render_engine.py',
+    # Registered by the 2026-12-17 QC-enforcement bootstrap: the 8-point
+    # final output checklist, the canonical visible-text AI ban, their tests,
+    # and the quality gates that import the canonical patterns.
+    'scripts/final_output_checklist.py',
+    'scripts/visible_text_ai_ban.py',
+    'tests/test_final_output_checklist.py',
+    'scripts/facebook_quality_gate.py',
+    'scripts/instagram_quality_gate.py',
 })
 
 SHA = re.compile(r'[0-9a-f]{40}\Z')
@@ -801,6 +809,13 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     # could not be fixed from any pull request. Named here so the structural
     # ban fix lands reviewed; no check is relaxed.
     'scripts/instagram_asset_render_engine.py',
+    # Registered by the 2026-12-17 QC-enforcement bootstrap: the 8-point
+    # final output checklist, the canonical visible-text AI ban, their tests,
+    # and the Instagram quality gate that imports the canonical pattern.
+    'scripts/final_output_checklist.py',
+    'scripts/visible_text_ai_ban.py',
+    'tests/test_final_output_checklist.py',
+    'scripts/instagram_quality_gate.py',
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.

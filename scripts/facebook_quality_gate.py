@@ -16,24 +16,20 @@ config/ch3-content-direction.json).
 from __future__ import annotations
 
 import json
-import re
+import re  # noqa: F401 -- kept for downstream callers
 import sys
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_SOURCE_CHANNELS = ("CH2",)
-VISUAL_AI_TEXT_RE = re.compile(
-    r"(?<![A-Za-z0-9])(?:A\.?\s*I\.?|ARTIFICIAL\s+INTELLIGENCE|C\.?G\.?I\.?)"
-    r"(?![A-Za-z0-9])",
-    re.IGNORECASE,
-)
-AI_DISCLOSURE_MARKER_RE = re.compile(
-    r"(?<![A-Za-z0-9])(?:A\.?\s*I\.?|ARTIFICIAL\s+INTELLIGENCE)"
-    r"[\s-]{0,4}(?:generated|assisted|created|disclos(?:ed|ure)?)(?![A-Za-z0-9])|"
-    r"(?<![A-Za-z0-9])(?:generated|assisted|created|disclos(?:ed|ure)?)"
-    r"[\s-]{0,4}(?:A\.?\s*I\.?|ARTIFICIAL\s+INTELLIGENCE)(?![A-Za-z0-9])",
-    re.IGNORECASE,
+# Single canonical banned-AI-text patterns for rendered/visible text. All
+# five platforms refuse the same strings for the same reason: the owner banned
+# AI names/mentions/watermarks inside the frame (2026-12-17), while platform
+# disclosure copy on caption/description/metadata surfaces stays allowed.
+from scripts.visible_text_ai_ban import (  # noqa: E402
+    AI_DISCLOSURE_MARKER_RE,
+    VISUAL_AI_TEXT_RE,
 )
 EXPECTED_VISUAL_POLICY = {
     "allowed_disclosure_surfaces": ["caption", "description", "metadata"],

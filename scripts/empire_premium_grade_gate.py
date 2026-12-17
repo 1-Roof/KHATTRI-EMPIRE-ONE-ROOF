@@ -668,13 +668,25 @@ def evaluate(channel: str, *, video_path: Path | None = None,
                           "earned": weight if passed else 0, "passed": passed})
     score = int(round((earned / possible) * 100)) if possible else 0
     verdict = "PREMIUM_100" if score == 100 else f"NOT_PREMIUM_{score}"
+    # Owner hard ban (docs/EMPIRE-DIRECTION.md): no AI name/mention/watermark in
+    # the frame. Score alone must never wave a banned string through, so the
+    # scan is a hard failure on top of the weighted rubric. Declared
+    # visible-text surfaces only (overlays, subtitles, watermark text) --
+    # platform-mandated disclosure copy on caption/description/metadata
+    # surfaces stays allowed, exactly as the Facebook/Instagram gates define.
+    try:
+        from scripts.visible_text_ai_ban import visible_text_violations
+    except ModuleNotFoundError:  # direct script execution
+        from visible_text_ai_ban import visible_text_violations  # type: ignore
+    hard_failures = visible_text_violations(draft or {}, extra or {})
     return {
         "schema": "KHATTRI_PREMIUM_GRADE_GATE_V1",
         "channel": channel,
-        "ok": score == 100,
+        "ok": score == 100 and not hard_failures,
         "score": score,
         "verdict": verdict,
         "breakdown": breakdown,
+        "failures": hard_failures,
         "graded_at_utc": datetime.now(timezone.utc).isoformat(),
         "honesty_boundaries": {
             "authorizes_publish": False,
