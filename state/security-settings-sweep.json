@@ -1,18 +1,352 @@
 {
   "private_vulnerability_reporting": true,
   "code_scanning_open_alerts": 36,
-  "secret_scanning_open_alerts": "unavailable_to_workflow_token",
-  "code_scanning_analyses": 18,
-  "code_scanning_tools": [
-    "?"
+  "code_scanning_alert_details": [
+    {
+      "number": 36,
+      "rule_id": "py/bind-socket-all-network-interfaces",
+      "severity": "error",
+      "security_severity": "medium",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "kit-source-v11.23/app/scripts/boot_preflight.py"
+    },
+    {
+      "number": 35,
+      "rule_id": "py/clear-text-logging-sensitive-data",
+      "severity": "error",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "deployment/ch1_ch2_worker/worker.py"
+    },
+    {
+      "number": 34,
+      "rule_id": "py/clear-text-logging-sensitive-data",
+      "severity": "error",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "kit-source-v11.23/app/deployment/ch1_ch2_worker/worker.py"
+    },
+    {
+      "number": 33,
+      "rule_id": "py/clear-text-logging-sensitive-data",
+      "severity": "error",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "kit-source-v11.23/safe_cleanup.py"
+    },
+    {
+      "number": 32,
+      "rule_id": "py/clear-text-logging-sensitive-data",
+      "severity": "error",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "scripts/overall_empire_score.py"
+    },
+    {
+      "number": 31,
+      "rule_id": "py/clear-text-logging-sensitive-data",
+      "severity": "error",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "scripts/owner_intervention_gate.py"
+    },
+    {
+      "number": 30,
+      "rule_id": "py/clear-text-logging-sensitive-data",
+      "severity": "error",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "kit-source-v11.23/app/scripts/laptop_24x7_worker.py"
+    },
+    {
+      "number": 29,
+      "rule_id": "py/clear-text-logging-sensitive-data",
+      "severity": "error",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "main.py"
+    },
+    {
+      "number": 28,
+      "rule_id": "py/clear-text-logging-sensitive-data",
+      "severity": "error",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "scripts/empire_token_lifecycle.py"
+    },
+    {
+      "number": 27,
+      "rule_id": "py/clear-text-logging-sensitive-data",
+      "severity": "error",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "scripts/ch1_youtube_oauth_consent.py"
+    },
+    {
+      "number": 26,
+      "rule_id": "py/clear-text-logging-sensitive-data",
+      "severity": "error",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "scripts/ch1_youtube_oauth_consent.py"
+    },
+    {
+      "number": 25,
+      "rule_id": "py/clear-text-logging-sensitive-data",
+      "severity": "error",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "scripts/ch1_youtube_oauth_consent.py"
+    },
+    {
+      "number": 24,
+      "rule_id": "py/clear-text-logging-sensitive-data",
+      "severity": "error",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "scripts/ch1_youtube_consent_handoff.py"
+    },
+    {
+      "number": 23,
+      "rule_id": "py/clear-text-logging-sensitive-data",
+      "severity": "error",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "scripts/ch1_secrets_dropbox_sync.py"
+    },
+    {
+      "number": 22,
+      "rule_id": "py/clear-text-storage-sensitive-data",
+      "severity": "error",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "tests/test_secret_vault.py"
+    },
+    {
+      "number": 21,
+      "rule_id": "py/clear-text-storage-sensitive-data",
+      "severity": "error",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "tests/test_secret_vault.py"
+    },
+    {
+      "number": 20,
+      "rule_id": "py/clear-text-storage-sensitive-data",
+      "severity": "error",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "tests/test_secret_vault.py"
+    },
+    {
+      "number": 19,
+      "rule_id": "py/clear-text-storage-sensitive-data",
+      "severity": "error",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "tests/test_secret_vault.py"
+    },
+    {
+      "number": 18,
+      "rule_id": "py/clear-text-storage-sensitive-data",
+      "severity": "error",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "tests/test_secret_vault.py"
+    },
+    {
+      "number": 17,
+      "rule_id": "py/clear-text-storage-sensitive-data",
+      "severity": "error",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "tests/test_secret_vault.py"
+    },
+    {
+      "number": 16,
+      "rule_id": "py/clear-text-storage-sensitive-data",
+      "severity": "error",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "deployment/tests/test_ch1_ch2_worker.py"
+    },
+    {
+      "number": 15,
+      "rule_id": "py/clear-text-storage-sensitive-data",
+      "severity": "error",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "scripts/pillar_owner_approval.py"
+    },
+    {
+      "number": 14,
+      "rule_id": "py/clear-text-storage-sensitive-data",
+      "severity": "error",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "bridge/owner-pairing/bridge_pair.py"
+    },
+    {
+      "number": 13,
+      "rule_id": "py/incomplete-url-substring-sanitization",
+      "severity": "warning",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "tests/test_instagram_cinema_and_resumable.py"
+    },
+    {
+      "number": 12,
+      "rule_id": "py/incomplete-url-substring-sanitization",
+      "severity": "warning",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "tests/test_cross_channel_quality_and_dedup.py"
+    },
+    {
+      "number": 11,
+      "rule_id": "py/incomplete-url-substring-sanitization",
+      "severity": "warning",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "tests/test_cross_channel_quality_and_dedup.py"
+    },
+    {
+      "number": 10,
+      "rule_id": "py/incomplete-url-substring-sanitization",
+      "severity": "warning",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "tests/test_ch2_video_assembler.py"
+    },
+    {
+      "number": 9,
+      "rule_id": "py/incomplete-url-substring-sanitization",
+      "severity": "warning",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "tests/test_ch2_video_assembler.py"
+    },
+    {
+      "number": 8,
+      "rule_id": "py/incomplete-url-substring-sanitization",
+      "severity": "warning",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "tests/test_ch2_video_assembler.py"
+    },
+    {
+      "number": 7,
+      "rule_id": "py/incomplete-url-substring-sanitization",
+      "severity": "warning",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "tests/test_ch2_video_assembler.py"
+    },
+    {
+      "number": 6,
+      "rule_id": "py/incomplete-url-substring-sanitization",
+      "severity": "warning",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "tests/test_ch2_video_assembler.py"
+    },
+    {
+      "number": 5,
+      "rule_id": "py/incomplete-url-substring-sanitization",
+      "severity": "warning",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "tests/test_ch2_video_assembler.py"
+    },
+    {
+      "number": 4,
+      "rule_id": "py/incomplete-url-substring-sanitization",
+      "severity": "warning",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "scripts/empire_token_lifecycle.py"
+    },
+    {
+      "number": 3,
+      "rule_id": "py/insecure-protocol",
+      "severity": "warning",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "scripts/one_roof_keepalive.py"
+    },
+    {
+      "number": 2,
+      "rule_id": "js/xss-through-dom",
+      "severity": "warning",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "dashboard/animatic-review.html"
+    },
+    {
+      "number": 1,
+      "rule_id": "js/xss-through-dom",
+      "severity": "warning",
+      "security_severity": "high",
+      "tool": "CodeQL",
+      "state": "open",
+      "path": "dashboard/animatic-review-v1.html"
+    }
   ],
+  "code_scanning_alerts_by_rule": {
+    "py/bind-socket-all-network-interfaces": 1,
+    "py/clear-text-logging-sensitive-data": 13,
+    "py/clear-text-storage-sensitive-data": 9,
+    "py/incomplete-url-substring-sanitization": 10,
+    "py/insecure-protocol": 1,
+    "js/xss-through-dom": 2
+  },
+  "secret_scanning_open_alerts": "unavailable_to_workflow_token",
+  "code_scanning_analyses": 20,
+  "code_scanning_tools": [
+    "CodeQL"
+  ],
+  "latest_analysis_at": "2026-12-18T14:13:12Z",
   "active_rulesets": [
     "main-protection"
   ],
   "status": "failed",
   "failures": [
-    "code_scanning_open_alerts=36",
-    "CodeQL analyses missing"
+    "code_scanning_open_alerts=36"
   ],
   "secret_values_included": false
 }
