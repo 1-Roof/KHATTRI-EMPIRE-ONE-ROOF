@@ -46,6 +46,23 @@ class PolicyTests(unittest.TestCase):
         with self.assertRaises(agent.UnlistRefused):
             agent.require_apply_authorization(policy)
 
+    def test_policy_covers_all_channels_and_scope_never_shrinks(self):
+        """Owner directive 2026-12-18: ghatiya unlist across ALL channels
+        ('sabhi channels'), never a fixed list of old videos. The coverage
+        may never shrink below CH1+CH2+CH3 and the safety rails stay fixed."""
+        policy = agent.load_policy()
+        self.assertEqual(set(policy["channel_env"]), {"CH1", "CH2", "CH3"})
+        for key in ("CH1", "CH2", "CH3"):
+            spec = policy["channel_env"][key]
+            self.assertIn("credentials_env", spec)
+            self.assertIn("tokens_env", spec)
+        self.assertTrue(policy["never_delete"])
+        self.assertTrue(policy["view_preservation_required"])
+        self.assertEqual(policy["view_loss_policy"], "HALT_LANE_AND_ALERT")
+        self.assertEqual(policy["platforms"]["youtube"], "APPLY")
+        self.assertEqual(policy["platforms"]["facebook"], "REPORT_ONLY")
+        self.assertEqual(policy["platforms"]["instagram"], "REPORT_ONLY")
+
 
 class PlanTests(unittest.TestCase):
     def test_quorum_candidate_is_staged_and_weak_rows_are_kept(self):

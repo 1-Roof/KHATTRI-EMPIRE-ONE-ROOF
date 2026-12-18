@@ -28,7 +28,8 @@ it. A row never claims a state the tools did not report.
 | CodeQL code scanning | GitHub Actions, push/PR/weekly | green |
 | One Roof panel + keepalive | GitHub Actions, 10-15 min | green |
 | Auto-heal watchdog | GitHub Actions, every 15 min | green (heartbeat persisted `[skip ci]`) |
-| 24/7 worker container | Render (`youtube-uploader-qbs4`) | answers `/one-roof` (probe fresh in `state/one-roof-live.json`) |
+| 24/7 worker container | Render (`youtube-uploader-qbs4`) | answers `/one-roof`; **image packaged + 10/10 checkpoints = 100%** (owner Manual Deploy 2026-12-18) |
+| Ghatiya auto-unlist (ALL channels) | GitHub Actions, daily | **36 receipted unlists on CH1** (`@unfortunatelyhuman_`), views preserved on every one; CH1+CH2+CH3 all covered by policy `channel_env` + quorum (CH2/CH3 have no published videos yet); FB/IG report-only; never delete |
 
 No laptop. No manual step. GitHub Actions + Render is the runtime. Free
 forever stack: `docs/FREE-LIFETIME-STACK.md` (₹0, zero-laptop, test-enforced).
@@ -58,8 +59,6 @@ Verified 2026-12-18 from live tools unless marked carried:
 | CH2 review closure | review board **8/15 exact-pass; 7 pending owner-or-creative**: voice-consent + table-read, animatic retention evidence, asset rights, independent-review declaration, mobile thumbnail-promise test, current-platform dark-comedy review, owner approval | **owner/creative** — these are evidence items only humans can honestly supply; the render chain refuses to manufacture them |
 | CH2 render runs red | by design while the 7 items wait — "a gated-but-unfinished run is reported honestly as non-green" | follows the 7 items |
 | Cloud backups | **done 2026-12-18**: Drive (re-verified sha256) + Dropbox (`/KHATTRI-EMPIRE-FREE-BACKUPS`) + git — receipts in `state/free-lifetime-cloud-backup-receipts.json` | nothing pending; re-run per session |
-| Render container image | carried from 2026-12-07: narrow image `NOT_PACKAGED_IN_CONTAINER`, 1/10 checkpoints — unverified today | owner: Render dashboard → Manual Deploy (image pinned in `render.yaml`) |
-| YouTube unlist of the 2 old videos | carried: unlist executor + approval workflow exist; last known hold = token scope | owner: one Google "Allow" tap if the scope is still the hold |
 | CH3 | `BLOCKED_NO_LIVE_RESEARCH_FEED` (lane status tool) | OR3 work, no owner action |
 | Facebook | `BLOCKED_NO_VERIFIED_CH2_RELEASE` | follows CH2 |
 | Instagram | `BLOCKED_INDEPENDENT_CONTENT_NOT_READY` | OR3 work; zero-guessing locked |
@@ -78,7 +77,7 @@ runtime readiness. They are different scores and they move independently:
 |---|---|---|
 | System integrity | **100/100** (2026-12-18, `ultimate_status.py`) | control-plane and test completeness |
 | Mission completion | **59/100** (2026-12-18, score v3) | channels that actually shipped work |
-| 24/7 readiness (inside the container) | 10/10 checkpoints → 50% after the new image | cloud surfaces proven from inside the runtime |
+| 24/7 readiness (inside the container) | **10/10 checkpoints = 100%** (2026-12-18, image packaged after the owner's Manual Deploy) | cloud surfaces proven from inside the runtime |
 
 None of them is "the system is fake". They measure different things.
 
