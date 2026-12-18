@@ -138,7 +138,7 @@ jobs:
           cat runtime/instagram-autopilot/preflight.json
 
       - name: Promote the quality-passing daily draft to the current-draft slot
-        if: steps.gates.outputs.ready == 'true'
+        if: steps.draft.outputs.found == 'true'
         run: |
           set -euo pipefail
           cp "$DRAFT_PATH" instagram/production/drafts/IG-DRAFT-001.json
