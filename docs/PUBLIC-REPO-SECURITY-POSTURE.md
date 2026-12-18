@@ -111,6 +111,13 @@ Bare-digit rules are deliberately not enforced (see scanner docstring).
   up code scanning). Alerts + malware alerts remain ON, so vulnerabilities are
   still detected; the two OFF toggles only control auto-patch PRs. Owner: one
   tap each to re-enable (recommended). Truth recorded, not guessed.
+- **Both toggles RE-ENABLED 2026-12-18 16:23** (owner screenshot): security
+  + grouped updates back **ON**. The security surface is now complete: every
+  recommended toggle ON (Secret Protection, Push protection, Dependency graph,
+  dependency submission, Dependabot alerts, Malware alerts, auto-triage,
+  security + grouped updates, Private vulnerability reporting) plus CodeQL
+  (agent-shipped). AI scans / Agentic autofix stay OFF (AI credits — owner
+  choice). **Status: 100% of the recommended set is ON.**
 - **CodeQL: ENABLED 2026-12-18 by agent** (advanced setup, zero manual) —
   `.github/workflows/codeql.yml` scans python + javascript on push/PR/weekly
   with the pinned node24 `github/codeql-action` v4.39.7 (commit
@@ -134,6 +141,12 @@ Bare-digit rules are deliberately not enforced (see scanner docstring).
   runs daily — public-surface scan, hygiene gate, 322-roster verify, direction
   validator and the safety regressions — failing closed and persisting a
   secret-free report (`state/security-safety-sweep-report.json` [skip ci]).
+- **Dependabot PR runbook (zero manual):** with security + version updates
+  ON, Dependabot opens patch PRs. They fail the scoped lane by design (no
+  owner marker — deny-by-default). Processing rule: the agent reviews each
+  bump in-session (diff = dependency manifests only, tests green, no secret
+  changes), then merges through the normal reviewed dance with the owner
+  marker. Nothing merges unreviewed; nothing needs the owner's hands.
 - History exposure of the Gmail address (item 2.1) is permanent unless the
   owner rewrites history (NOT recommended — it breaks PR/CI provenance and
   "existing work disturb mat karo").
