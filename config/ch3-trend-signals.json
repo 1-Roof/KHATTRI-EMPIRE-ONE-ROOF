@@ -1,8 +1,18 @@
 {
   "schema": "CH3_TREND_SIGNALS_V1",
   "channel": "CH3",
-  "feed_state": "EMPTY_NO_LIVE_SOURCE",
-  "signals": [],
-  "network_fetch_performed": false,
-  "truth": "Empty local feed template only. It contains no live trend research, source snapshots, or evidence."
+  "feed_state": "LIVE_SOURCE_ATTRIBUTED",
+  "signals": [
+    {
+      "signal_id": "070c1397c6b9-1",
+      "topic": "Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form #Shorts",
+      "observed_at_utc": "2026-12-18T15:31:42+00:00",
+      "source_url": "https://science.nasa.gov/missions/webb/evidence-stacks-up-nasas-webb-details-some-of-first-stars-to-form/",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "070c1397c6b90c051dc96c76af449aac7e0617db775ec332b1337a0ed152d75e",
+      "evidence_state": "hash_bound_snapshot"
+    }
+  ],
+  "network_fetch_performed": true,
+  "truth": "Live primary-source signals recorded by ch3_live_feed.py from preserved fetch evidence: each row's snapshot_sha256 binds it to the captured text at snapshot_path. Rows past the 72h freshness window are marked stale, never deleted silently."
 }
