@@ -550,3 +550,24 @@ class IdentityMigrationAndRedLineTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PatternLanguagePolicyPins(unittest.TestCase):
+    """Owner's content-direction locks (2026-12-18): mixed pattern + smooth
+    country-wise language policy."""
+
+    def test_pattern_rotation_is_the_three_part_mix(self):
+        from scripts.instagram_quality_gate import ACTIVE_IDENTITY
+        rotation = ACTIVE_IDENTITY["pattern_rotation"]
+        self.assertIn("nostalgia", rotation)
+        self.assertIn("dark_emotional", rotation)
+        self.assertIn("hybrid", rotation)
+        self.assertGreaterEqual(rotation.count("nostalgia"), 2)
+
+    def test_language_policy_is_english_first_smooth_and_country_aware(self):
+        from scripts.instagram_quality_gate import ACTIVE_IDENTITY
+        policy = ACTIVE_IDENTITY["language_policy"].lower()
+        self.assertIn("english-first", policy)
+        self.assertIn("country-wise", policy)
+        self.assertIn("robotic", policy)
+        self.assertIn("smooth", policy)
