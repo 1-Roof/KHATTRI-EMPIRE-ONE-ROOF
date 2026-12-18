@@ -1076,6 +1076,16 @@ class ScopedMetadataTests(unittest.TestCase):
             'scripts/dependency_review_baseline.py',
             'tests/test_dependency_review_baseline.py',
         }
+        expected_changes |= {
+            # 2026-12-18 free-lifetime bootstrap #12: the free-only stack
+            # truth (zero-cost inventory, cloud backup receipts,
+            # zero-laptop / zero-manual guarantee) and its structural pins.
+            'docs/FREE-LIFETIME-STACK.md',
+            'scripts/free_lifetime_stack.py',
+            'tests/test_free_lifetime_stack.py',
+            'state/free-lifetime-stack.json',
+            'state/free-lifetime-cloud-backup-receipts.json',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.

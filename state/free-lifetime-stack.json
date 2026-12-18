@@ -1,0 +1,123 @@
+{
+  "cloud_backups": [
+    {
+      "action": "verified_existing_copy_sha256_match",
+      "cost_usd": 0,
+      "file_id": "1cmzWgzy87hegIbGrIhfiO7vp7pv5DlTq",
+      "first_backed_up": "2026-11-13",
+      "item": "owner-safe-archive/Owner-Safe-Archive-v1.zip",
+      "owner_only": true,
+      "paid": false,
+      "parent_id": "14hKKGyvGOrlhAM8dD9Jd7csC0IKe8Cxy",
+      "sha256": "1bdfcf8ebd465dbf6a737783fa90fbab244970a2af5d3e270a84e8a599fdc1c7",
+      "size_bytes": 41635,
+      "target": "google_drive",
+      "verified_at": "2026-12-18T12:37:00Z"
+    },
+    {
+      "action": "uploaded_new_copy",
+      "cost_usd": 0,
+      "file_id": "1dzvvACeTYuUOSYh0a3zHJo-FBd0wgkaT",
+      "first_backed_up": "2026-12-18",
+      "item": "owner-safe-archive/ARCHIVE-MANIFEST-SHA256.json",
+      "owner_only": true,
+      "paid": false,
+      "parent_id": "14hKKGyvGOrlhAM8dD9Jd7csC0IKe8Cxy",
+      "sha256": "2e245cb562add90fd5959497d900918703fb8e675e00476435f26b75eb350652",
+      "size_bytes": 801,
+      "target": "google_drive",
+      "verified_at": "2026-12-18T12:37:30Z"
+    },
+    {
+      "action": "uploaded_new_copy",
+      "content_hash": "6f9e1d6d569e26b20846b1b8fd42f1b4763b75eae7c2bee191380256971b845b",
+      "cost_usd": 0,
+      "first_backed_up": "2026-12-18",
+      "item": "owner-safe-archive/Owner-Safe-Archive-v1.zip",
+      "owner_only": true,
+      "paid": false,
+      "path": "/KHATTRI-EMPIRE-FREE-BACKUPS/Owner-Safe-Archive-v1.zip",
+      "rev": "01662e7c6eea110000000033cc3ff71",
+      "sha256": "1bdfcf8ebd465dbf6a737783fa90fbab244970a2af5d3e270a84e8a599fdc1c7",
+      "size_bytes": 41635,
+      "target": "dropbox",
+      "verified_at": "2026-12-18T12:37:54Z"
+    },
+    {
+      "action": "uploaded_new_copy",
+      "content_hash": "53fee3c2d10b125a27954be8cc143c84d97ba10daa01791283731004523d1bbf",
+      "cost_usd": 0,
+      "first_backed_up": "2026-12-18",
+      "item": "owner-safe-archive/ARCHIVE-MANIFEST-SHA256.json",
+      "owner_only": true,
+      "paid": false,
+      "path": "/KHATTRI-EMPIRE-FREE-BACKUPS/ARCHIVE-MANIFEST-SHA256.json",
+      "rev": "01662e7c6faa8e6000000033cc3ff71",
+      "sha256": "2e245cb562add90fd5959497d900918703fb8e675e00476435f26b75eb350652",
+      "size_bytes": 801,
+      "target": "dropbox",
+      "verified_at": "2026-12-18T12:37:55Z"
+    }
+  ],
+  "direction_reference": "docs/EMPIRE-DIRECTION.md",
+  "free_only_gate": "fail_closed_on_any_paid_resource",
+  "generated_at_utc": "2026-12-18T12:39:30.090833+00:00",
+  "mandate": "FREE LIFETIME: only free tiers, no paid anything, no laptop, zero manual work, free cloud storage + hosting + live 24/7",
+  "paid_resources": 0,
+  "platform_plan_mapping_reference": "docs/PLATFORM-PLAN-MAPPING.md (PREMIUM_100 bars/tiers) \u2014 premium output bars stay owner-fixed; the free stack must never degrade them",
+  "resources": [
+    {
+      "cost_usd": 0,
+      "paid": false,
+      "resource": "GitHub (public repository)",
+      "role": "source of truth + 24/7 cloud host (Actions crons run the empire around the clock; public repos get unlimited free Actions minutes)",
+      "runs_without_laptop": true,
+      "tier": "FREE"
+    },
+    {
+      "cost_usd": 0,
+      "paid": false,
+      "resource": "GitHub Actions + artifacts (90-day retention)",
+      "role": "free cloud compute and report artifacts for every gate, sweep and produce workflow",
+      "runs_without_laptop": true,
+      "tier": "FREE"
+    },
+    {
+      "cost_usd": 0,
+      "paid": false,
+      "resource": "Google Drive (free 15 GB tier)",
+      "role": "free cloud storage \u2014 owner-safe archive backups with sha256-verified receipts (owner-only, never public)",
+      "runs_without_laptop": true,
+      "tier": "FREE"
+    },
+    {
+      "cost_usd": 0,
+      "paid": false,
+      "resource": "Dropbox (free 2 GB tier)",
+      "role": "free cloud storage \u2014 second independent copy of the owner-safe archive (KHATTRI-EMPIRE-FREE-BACKUPS folder)",
+      "runs_without_laptop": true,
+      "tier": "FREE"
+    },
+    {
+      "cost_usd": 0,
+      "paid": false,
+      "resource": "Gmail (free)",
+      "role": "owner notification channel",
+      "runs_without_laptop": true,
+      "tier": "FREE"
+    },
+    {
+      "cost_usd": 0,
+      "paid": false,
+      "resource": "Arena agent sessions + live previews",
+      "role": "free cloud live \u2014 the agent works cloud-side; between sessions GitHub Actions carries 24/7 continuity",
+      "runs_without_laptop": true,
+      "tier": "FREE"
+    }
+  ],
+  "schema": "KHATTRI_FREE_LIFETIME_STACK_V1",
+  "secret_values_included": false,
+  "total_cost_usd": 0,
+  "zero_laptop_guarantee": true,
+  "zero_manual_guarantee": true
+}
