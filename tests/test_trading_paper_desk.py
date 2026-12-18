@@ -350,3 +350,49 @@ class DryRunBatchTests(unittest.TestCase):
             self.assertIn("expected", rec)
             self.assertIn("actual", rec)
             self.assertTrue(rec["green"], rec)
+
+
+class PaperSessionTests(unittest.TestCase):
+    def test_session_receipt_is_paper_and_honest(self):
+        r = desk.run_paper_session(
+            session_id="paper-test-1", ts_utc="2026-12-18T12:00:00Z",
+            mode="forward", data_source="delta_public_api:test",
+            snapshot={"symbol": "BTCUSDT", "mark_price": 100.0,
+                      "spot_price": 100.1, "mark_change_24h_pct": 1.2,
+                      "volume": 5.0})
+        self.assertEqual(r["schema"], "TRADING_PAPER_SESSION_V1")
+        self.assertFalse(r["real_money_order_path_exists"])
+        self.assertIn("not evidence of profit", r["honesty"])
+        self.assertEqual(set(r["votes"]), set(desk.ALL_BOTS))
+
+    def test_bad_snapshot_votes_all_no_fail_closed(self):
+        votes = desk.paper_votes_from_snapshot({"mark_price": "junk"})
+        self.assertTrue(all(v is False for v in votes.values()))
+
+    def test_ledger_counts_only_forward_feed_days(self):
+        import tempfile, os
+        path = os.path.join(tempfile.mkdtemp(), "ledger.jsonl")
+        for i, (mode, feed, day) in enumerate([
+                ("forward", True, "2026-12-01"), ("forward", True, "2026-12-01"),
+                ("forward", True, "2026-12-02"), ("forward", False, "2026-12-03"),
+                ("historical", True, "2026-12-04")]):
+            snap = {"symbol": "BTCUSDT", "mark_price": 100.0, "spot_price": 100.0,
+                    "mark_change_24h_pct": 1.0, "volume": 1.0} if feed else None
+            r = desk.run_paper_session(session_id=f"s{i}", ts_utc=day + "T12:00:00Z",
+                                       mode=mode,
+                                       data_source="src" if feed else "no_feed",
+                                       snapshot=snap)
+            desk.append_session_ledger(r, path=path)
+        receipts = desk.read_session_ledger(path)
+        c = desk.readiness_from_ledger(receipts)
+        self.assertEqual(c["paper_track_days"], 2)   # 12-01, 12-02 only
+        self.assertEqual(c["feedless_sessions"], 1)  # 12-03 never counts
+        self.assertEqual(c["historical_sessions"], 1)
+        self.assertFalse(c["track_ready"])
+
+    def test_fourteen_forward_days_makes_track_ready(self):
+        receipts = [{"mode": "forward", "feed_ok": True,
+                     "ts_utc": f"2027-01-{d:02d}T12:00:00Z"} for d in range(1, 15)]
+        c = desk.readiness_from_ledger(receipts)
+        self.assertTrue(c["track_ready"])
+        self.assertEqual(c["paper_track_days"], 14)

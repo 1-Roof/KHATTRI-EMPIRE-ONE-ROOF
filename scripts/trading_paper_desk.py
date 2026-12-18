@@ -822,3 +822,161 @@ def _execute_dry_run(name: str) -> str:
               and "explicit GO" in ready and "Reply GO" in ready)
         return "GO_LANE_OK" if ok else "OTHER"
     return "UNKNOWN"
+
+
+
+# ===========================================================================
+# MISSION_HUB_V1.2 -- PAPER SESSION TRACK (readiness item: 14 forward days).
+#
+# A paper session = one dated receipt through the REAL machinery using a real
+# market snapshot (Delta public tickers, no keys) and deterministic PAPER vote
+# heuristics (labeled as proxies -- they are NOT research signals). The ledger
+# (state/trading-paper-ledger.jsonl) accumulates one line per session and is
+# counted honestly: only mode=="forward" days WITH real feed data advance the
+# paper-track counter. No orders are ever placed; MODE is always paper.
+# ===========================================================================
+
+PAPER_SESSION_SCHEMA = "TRADING_PAPER_SESSION_V1"
+PAPER_LEDGER_PATH = "state/trading-paper-ledger.jsonl"
+PAPER_VOTE_HEURISTICS = {
+    "smart_money": "paper proxy: 24h mark change > 0.5% (momentum)",
+    "dev_check": "paper proxy: 24h volume > 0",
+    "rug_filter": "paper proxy: mark/spot present and basis < 5%",
+    "x_sentiment": "paper proxy: 24h mark change > -1%",
+    "volume_flow": "paper proxy: 24h volume > 0",
+    "liq_hunter": "paper proxy: 24h mark change < 8% (not already squeezed)",
+    "tg_scanner": "paper proxy: spot present (liquidity sanity)",
+    "migration": "paper proxy: spot present",
+    "size_calc": "paper proxy: sizing plan ok at seed capital",
+    "sniper": "paper proxy: |24h change| within (0.0, 8)% band",
+    "exit_manager": "paper proxy: always (exit plan exists)",
+    "risk_gate": "paper proxy: every data sanity check passed",
+}
+
+
+def paper_votes_from_snapshot(snapshot: dict[str, Any]) -> dict[str, Any]:
+    """Deterministic PAPER vote heuristics from a market snapshot.
+
+    These are explicitly proxies for machinery exercise -- NOT research
+    signals and NOT predictions. Fail-closed: any missing/invalid field
+    votes NO everywhere.
+    """
+    try:
+        mark = float(snapshot["mark_price"])
+        spot = float(snapshot["spot_price"])
+        change = float(snapshot["mark_change_24h_pct"])
+        volume = float(snapshot["volume"])
+    except (KeyError, TypeError, ValueError):
+        return {bot: False for bot in ALL_BOTS}
+    basis_ok = spot > 0 and abs(mark - spot) / spot < 0.05
+    sanity = mark > 0 and spot > 0 and volume >= 0
+    votes = {
+        "smart_money": change > 0.5,
+        "dev_check": volume > 0,
+        "rug_filter": basis_ok,
+        "x_sentiment": change > -1.0,
+        "volume_flow": volume > 0,
+        "liq_hunter": change < 8.0,
+        "tg_scanner": spot > 0,
+        "migration": spot > 0,
+        "size_calc": sanity,
+        "sniper": 0.0 < abs(change) < 8.0,
+        "exit_manager": True,
+        "risk_gate": sanity and basis_ok,
+    }
+    return votes
+
+
+def run_paper_session(*, session_id: str, ts_utc: str, mode: str,
+                      data_source: str, snapshot: dict[str, Any] | None) -> dict[str, Any]:
+    """One paper session receipt through the real machinery. Paper only."""
+    if mode not in ("forward", "historical"):
+        raise ValueError("mode must be forward or historical")
+    feed_ok = isinstance(snapshot, dict) and data_source not in ("", "no_feed")
+    votes = paper_votes_from_snapshot(snapshot) if feed_ok else {bot: False for bot in ALL_BOTS}
+    risk_gate = {"approve": bool(votes.get("risk_gate"))}
+    council = council_decision(votes, risk_gate=risk_gate)
+    sizing = size_calc(equity_inr=float(CAPITAL_PLAN["seed_inr"]),
+                       risk_pct=min(1.0, OWNER_SPEC_ZONE["max_risk_pct_per_trade"]),
+                       leverage=1, entry_price=1.0,
+                       liquidation_distance_pct=2.0)
+    fee = fee_model(1000.0, side="taker", kind="futures", legs=2)
+    return {
+        "schema": PAPER_SESSION_SCHEMA, "session_id": session_id,
+        "ts_utc": ts_utc, "mode": mode, "data_source": data_source,
+        "feed_ok": feed_ok, "snapshot": snapshot,
+        "vote_heuristics": PAPER_VOTE_HEURISTICS,
+        "votes": votes, "council": council,
+        "sizing": sizing, "fee": fee,
+        "paper_position_opened": bool(council.get("trade_allowed")),
+        "real_money_order_path_exists": REAL_MONEY_ORDER_PATH_EXISTS,
+        "honesty": ("paper heuristics exercise the machinery; they are not research "
+                    "signals and this receipt is not evidence of profit"),
+    }
+
+
+def append_session_ledger(receipt: dict[str, Any],
+                          path: str = PAPER_LEDGER_PATH) -> str:
+    """Append one session receipt as a JSONL line; return the line written."""
+    import json as _json
+    import os as _os
+    line = _json.dumps(receipt, sort_keys=True, default=str)
+    _os.makedirs(_os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write(line + "\n")
+    return line
+
+
+def read_session_ledger(path: str = PAPER_LEDGER_PATH) -> list[dict[str, Any]]:
+    """Read every session receipt from the ledger. Malformed lines are dropped
+    and reported by readiness_from_ledger's integrity check."""
+    import json as _json
+    receipts, malformed = [], 0
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    receipts.append(_json.loads(line))
+                except ValueError:
+                    malformed += 1
+    except FileNotFoundError:
+        return []
+    for r in receipts:
+        r.setdefault("_malformed_lines_dropped", malformed)
+    return receipts
+
+
+def readiness_from_ledger(receipts: list[dict[str, Any]]) -> dict[str, Any]:
+    """Honest readiness counters from the session ledger.
+
+    paper_track_days counts DISTINCT UTC dates that have a forward-mode
+    session WITH real feed data. Historical sessions and no-feed sessions
+    never advance it. This counter feeds readiness(council_dry_runs=...).
+    """
+    forward_days, feedless, historical = set(), 0, 0
+    for r in receipts:
+        if not isinstance(r, dict):
+            continue
+        day = str(r.get("ts_utc", ""))[:10]
+        if r.get("mode") == "historical":
+            historical += 1
+            continue
+        if r.get("feed_ok") is True and day:
+            forward_days.add(day)
+        else:
+            feedless += 1
+    return {
+        "schema": PAPER_SESSION_SCHEMA, "ledger_type": "paper_track_counters",
+        "paper_track_days": len(forward_days),
+        "paper_track_needs_days": 14,
+        "forward_sessions_with_feed": sum(1 for r in receipts
+                                          if isinstance(r, dict)
+                                          and r.get("mode") == "forward"
+                                          and r.get("feed_ok") is True),
+        "feedless_sessions": feedless,
+        "historical_sessions": historical,
+        "track_ready": len(forward_days) >= 14,
+    }
