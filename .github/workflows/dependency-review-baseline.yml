@@ -1,0 +1,111 @@
+name: Dependency review baseline — weekly rule-based truth
+
+on:
+  schedule:
+    - cron: '41 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+  security-events: read
+
+concurrency:
+  group: dependency-review-baseline
+  cancel-in-progress: false
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Dependabot alerts probe (fail on open critical, honest fallback)
+        id: alerts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          python3 - <<'PY' > /tmp/alerts-probe.json
+          import json, os, urllib.error, urllib.request
+          repo = os.environ.get('GITHUB_REPOSITORY', '')
+          url = f'https://api.github.com/repos/{repo}/dependabot/alerts?state=open&per_page=100'
+          req = urllib.request.Request(url, headers={
+              'Authorization': f"Bearer {os.environ.get('GH_TOKEN', '')}",
+              'Accept': 'application/vnd.github+json',
+              'X-GitHub-Api-Version': '2022-11-28',
+          })
+          try:
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  alerts = json.load(resp)
+          except urllib.error.HTTPError as exc:
+              if exc.code in (403, 404):
+                  print(json.dumps({'status': 'unavailable_to_token'}))
+                  raise SystemExit(0)
+              raise
+          crit = sum(1 for a in alerts
+                     if str(a.get('security_advisory', {}).get('severity', '')).lower() == 'critical')
+          print(json.dumps({'status': 'ok', 'open_total': len(alerts),
+                            'open_critical': crit}))
+          PY
+          echo "Dependabot alerts posture:"
+          cat /tmp/alerts-probe.json
+          # fail on open critical dependency alerts
+          python3 - <<'PY'
+          import json, sys
+          probe = json.load(open('/tmp/alerts-probe.json'))
+          if probe.get('status') == 'unavailable_to_token':
+              print('unavailable_to_token — platform refused the alerts API; '
+                    'the daily security-safety sweep gate stays authoritative.')
+              sys.exit(0)
+          if int(probe.get('open_critical', 0)) > 0:
+              print('OPEN CRITICAL dependency alerts present — blocking.')
+              sys.exit(1)
+          print('no open critical alerts')
+          PY
+
+      - name: Weekly dependency-review baseline (rule-based, no AI needed)
+        id: baseline
+        run: |
+          python3 scripts/dependency_review_baseline.py \
+            --output state/dependency-review-baseline.json \
+            --alerts-json /tmp/alerts-probe.json
+          echo 'baseline report:'
+          python3 -c "import json; d=json.load(open('state/dependency-review-baseline.json')); print(json.dumps({k: d[k] for k in ('schema','method','ai_summaries','manifest_count','verdict','secret_values_included')}))"
+
+      - name: Safety regressions (baseline contract, hygiene, checkout scope)
+        id: safety_tests
+        env:
+          PYTHONPATH: .:tests
+        run: |
+          python3 -B -m unittest -q \
+            test_dependency_review_baseline \
+            test_repository_hygiene \
+            test_ci_checkout_scope
+
+      - name: Baseline report row (values never printed)
+        id: row
+        run: |
+          echo '## Dependency review baseline (weekly, rule-based) — DEPENDENCY_REVIEW_BASELINE_V1'
+          echo 'method: rule_based_baseline | ai_summaries: disabled_by_owner_choice'
+          echo 'fail on open critical dependency alerts; unavailable_to_token is the honest fallback'
+
+      - name: Persist baseline state [skip ci]
+        id: persist
+        run: |
+          python3 scripts/git_persist_state.py \
+            --branch "${{ github.ref_name }}" \
+            --message "Dependency review baseline weekly persist [skip ci]" \
+            --files state/dependency-review-baseline.json
+
+      - name: Upload baseline report artifact
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: dependency-review-baseline-${{ github.run_number }}
+          path: state/dependency-review-baseline.json
+          retention-days: 90

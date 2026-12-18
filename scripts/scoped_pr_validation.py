@@ -45,19 +45,20 @@ CONTROL_PATHS = frozenset({
 # Single-use bootstrap. Only this exact pull_request identity may update scoped
 # controls and the identity-bearing files listed below.
 #
-# Re-pinned for PR #746: the frozen-stretch motion gate and the CH2 review
-# closure join the named scoped sources. Same rule as every bootstrap before
-# it -- paths are registered, no check is relaxed, and the deny-by-default
-# allowlist is unchanged. The trading paper desk stays OUT: FORBIDDEN_NAMES
-# is the Trading Canon fence and is not relaxed here.
-BOOTSTRAP_PR = 757
-BOOTSTRAP_BRANCH = 'arena/3c89366c-youtube-uploader'
-BOOTSTRAP_BASE = '3cf4f8d151dd4d786f874167fd35b337b6dcc17a'
+# Re-pinned for PR #759: the weekly rule-based dependency-review baseline
+# (manifest diff, honest Dependabot alerts fallback, rule verdicts) joins the
+# named scoped sources. Same rule as every bootstrap before it -- paths are
+# registered, no check is relaxed, and the deny-by-default allowlist is
+# unchanged. The trading paper desk stays OUT: FORBIDDEN_NAMES is the Trading
+# Canon fence and is not relaxed here.
+BOOTSTRAP_PR = 759
+BOOTSTRAP_BRANCH = 'arena/a8964c98-youtube-uploader'
+BOOTSTRAP_BASE = 'c4ead4e474b98a3d03da28b7ee2b14604d962234'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', 'b8c5677adcf72228d8d8feb3cdbca5149a7f4d7c'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '613e9faba1c0864008c4a704f50389d087a0e0a6'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
     '.github/workflows/upload.yml': ('100644', 'blob', '8f26c8e177194e033d7e6e183a101e37045a655d'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', '6c47b8e83d27102169abae49252ad8fc0bf01c15'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'cc172893d5fa03749ece9e38e0c29049b5693d0e'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -395,6 +396,12 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     # v4.39.7) and its structural pins.
     '.github/workflows/codeql.yml',
     'tests/test_codeql_workflow.py',
+    # Registered by the 2026-12-18 dependency-baseline bootstrap #11: the
+    # weekly rule-based dependency-review baseline (manifest diff, honest
+    # Dependabot alerts fallback, rule verdicts) and its structural pins.
+    '.github/workflows/dependency-review-baseline.yml',
+    'scripts/dependency_review_baseline.py',
+    'tests/test_dependency_review_baseline.py',
 })
 
 SHA = re.compile(r'[0-9a-f]{40}\Z')
@@ -459,6 +466,12 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     # v4.39.7) and its structural pins.
     '.github/workflows/codeql.yml',
     'tests/test_codeql_workflow.py',
+    # Registered by the 2026-12-18 dependency-baseline bootstrap #11: the
+    # weekly rule-based dependency-review baseline (manifest diff, honest
+    # Dependabot alerts fallback, rule verdicts) and its structural pins.
+    '.github/workflows/dependency-review-baseline.yml',
+    'scripts/dependency_review_baseline.py',
+    'tests/test_dependency_review_baseline.py',
     # Named ordinary scoped sources. These lived only in the read-only test
     # support catalog, which made them control-pinned by inheritance and therefore
     # impossible to change from a normal pull request. The bootstrap that edits

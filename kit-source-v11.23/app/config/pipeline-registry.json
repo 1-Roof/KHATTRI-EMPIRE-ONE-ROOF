@@ -257,6 +257,12 @@
    "schedule": "26 6 * * 1",
    "external_publish": false,
    "destructive_actions": false
+  },
+  "dependency-review-baseline.yml": {
+   "purpose": "weekly rule-based dependency-review baseline (manifest diff, Dependabot alerts posture with honest unavailable_to_token fallback, rule verdicts); the honest fallback while AI dependency summaries stay off by owner choice; fails on open critical alerts and persists a secret-free report",
+   "schedule": "41 5 * * 1",
+   "external_publish": false,
+   "destructive_actions": false
   }
  },
  "retired_workflows": [

@@ -1068,6 +1068,14 @@ class ScopedMetadataTests(unittest.TestCase):
             '.github/workflows/codeql.yml',
             'tests/test_codeql_workflow.py',
         }
+        expected_changes |= {
+            # 2026-12-18 dependency-baseline bootstrap #11: the weekly
+            # rule-based dependency-review baseline (manifest diff, honest
+            # Dependabot alerts fallback, rule verdicts) and its structural pins.
+            '.github/workflows/dependency-review-baseline.yml',
+            'scripts/dependency_review_baseline.py',
+            'tests/test_dependency_review_baseline.py',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.
