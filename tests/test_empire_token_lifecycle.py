@@ -102,7 +102,7 @@ class EmpireTokenLifecycleTests(unittest.TestCase):
         self.assertTrue(all("getMe" in u and "getUpdates" not in u for u in seen_urls))
 
     def test_youtube_iphone_paste_rescue_variants(self) -> None:
-        base_json = '{"installed":{"client_id":"682758480637-test.apps.googleusercontent.com","project_id":"babloo-tube","client_secret":"GOCSPX-secret_val","redirect_uris":["http://localhost"]}}'
+        base_json = '{"installed":{"client_id":"synthetic-client-id.apps.googleusercontent.com","project_id":"synthetic-project","client_secret":"GOCSPX-synthetic_val","redirect_uris":["http://localhost"]}}'
         variants = [
             base_json[:-1],  # clipped final brace on iPhone
             "\u200b\ufeff" + base_json.replace('"', "\u201c", 1).replace('"', "\u201d", 1).replace(" ", "\xa0"),
@@ -113,8 +113,8 @@ class EmpireTokenLifecycleTests(unittest.TestCase):
             parsed, diag = lifecycle._parse_yt_creds(raw, "rtok_secret_xyz")
             self.assertIsNotNone(parsed, msg=f"failed variant diag={diag}")
             cid, csec, rtok = parsed
-            self.assertEqual(cid, "682758480637-test.apps.googleusercontent.com")
-            self.assertEqual(csec, "GOCSPX-secret_val")
+            self.assertEqual(cid, "synthetic-client-id.apps.googleusercontent.com")
+            self.assertEqual(csec, "GOCSPX-synthetic_val")
             self.assertEqual(rtok, "rtok_secret_xyz")
 
     def test_write_redacted_state_contains_no_secrets(self) -> None:
