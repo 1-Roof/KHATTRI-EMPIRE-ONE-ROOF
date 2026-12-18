@@ -42,15 +42,17 @@ DAILY_DRAFT_REL = Path("ch3/production/daily/CH3-DAILY-LATEST.json")
 SIGNAL_FRESHNESS_HOURS_MAX = 72
 SIGNAL_ROWS_MAX = 30
 
-# Owner niche rule (re-pin 2026-12-15): Space/NASA is CH3's COMMON
-# topic -- real space missions, discoveries and human journeys as
-# engaging motivational storytelling. Unrelated anime-motivation
-# stories no longer alternate in as a second theme (the 2026-12-14
-# "abse anime" alternation is superseded); anime is a VISUAL style
-# option, never a topic. AI-topic stories stay banned outright
-# (_ai_topic_title), and pick_unseen_item() requires space-theme
-# eligibility with a fail-closed hold when nothing space-themed is
-# left.
+# Owner niche rule (re-pin 2026-12-18): REAL SPACE + SCI-FI facts are
+# CH3's topic -- space missions, discoveries, astronomy/astrophysics and
+# real science behind sci-fi, told as cinematic anime-style motivational
+# storytelling (Space Between Stars reference bar, 80/20 creative mix).
+# Owner 2026-12-18: "space/sci-fi ✅ and nasa ❌" -- NASA is at most a
+# rights-cleared FACT SOURCE with honest attribution, never the channel
+# identity or branding. The channel NAME is the owner's own pick (pending).
+# Unrelated anime-motivation stories stay excluded as a topic (anime is a
+# VISUAL style option, never a topic). AI-topic stories stay banned
+# outright (_ai_topic_title), and pick_unseen_item() requires space/sci-fi
+# theme eligibility with a fail-closed hold when nothing themed is left.
 LIVE_FEEDS: tuple[tuple[str, str], ...] = (
     ("NASA Breaking", "https://www.nasa.gov/rss/dyn/breaking_news.rss"),
     ("Space.com", "https://www.space.com/feeds/all"),
@@ -598,7 +600,10 @@ _AI_TOPIC_TITLE_RE = re.compile(
 _SPACE_THEME_TITLE_RE = re.compile(
     r"(?i)\b(?:nasa|space|orbit|orbital|lunar|moon|mars|rocket|satellite|"
     r"telescope|galaxy|nebula|astronaut|cosmos|asteroid|comet|exoplanet|"
-    r"solar system|spacex|launch pad)\b"
+    r"solar system|spacex|launch pad|sci-fi|scifi|science fiction|"
+    r"interstellar|black hole|quasar|dark matter|dark energy|supernova|"
+    r"starship|rover|probe|observatory|astronomy|astrophysics|cosmology|"
+    r"exoplanets|habitable zone|light year|light-year)\b"
 )
 # Anime / motivation title classifier (re-purposed 2026-12-15): this no
 # longer qualifies a shipping niche -- it LABELS anime-motivation

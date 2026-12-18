@@ -82,14 +82,26 @@ class RefusalTests(unittest.TestCase):
                 ig.publish_reel(ROOT / "no-draft.json", ROOT / "no-video.mp4")
         self.assertTrue("readiness" in str(ctx.exception) or "draft" in str(ctx.exception))
 
-    def test_the_owner_lock_refuses_instagram_first(self):
-        """With the shipped lock, nothing else is even consulted."""
+    def test_the_owner_lock_is_consulted_first_and_can_refuse(self):
+        """Lock-first fail-closed order. The shipped lock authorizes
+        instagram (owner GO 2026-12-18 quoted in
+        config/owner-publish-lock.json); this pins the refusal path so any
+        future owner hold refuses before anything else is even consulted."""
         import os
         from unittest import mock
-        with mock.patch.dict(os.environ, {"IG_PUBLISH_AUTHORIZED": "true"}, clear=False):
-            with self.assertRaises(ig.InstagramPublishRefused) as ctx:
-                ig.publish_reel(ROOT / "no-draft.json", ROOT / "no-video.mp4")
+        refusing = {"authorized": False, "state": "LOCKED_BY_OWNER", "reason": "test-refusal"}
+        with mock.patch("scripts.instagram_graph_publish.owner_publish_lock.evaluate",
+                        return_value=refusing):
+            with mock.patch.dict(os.environ, {"IG_PUBLISH_AUTHORIZED": "true"}, clear=False):
+                with self.assertRaises(ig.InstagramPublishRefused) as ctx:
+                    ig.publish_reel(ROOT / "no-draft.json", ROOT / "no-video.mp4")
         self.assertIn("owner publish lock refuses Instagram", str(ctx.exception))
+        self.assertIn("LOCKED_BY_OWNER", str(ctx.exception))
+
+    def test_the_shipped_lock_authorizes_instagram_on_the_owner_go(self):
+        from scripts import owner_publish_lock
+        lock = owner_publish_lock.evaluate("instagram")
+        self.assertIs(lock.get("authorized"), True)
 
     def test_the_publish_switch_is_read_as_a_strict_string(self):
         import inspect

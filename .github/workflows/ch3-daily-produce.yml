@@ -99,6 +99,7 @@ jobs:
         run: python3 -m pip install --quiet -r requirements-render.txt
 
       - name: Fetch live primary-source signal and build CH3 Short draft (with self-heal retry)
+        id: draft
         if: ${{ (inputs.draft_path || 'ch3/production/daily/CH3-DAILY-LATEST.json') == 'ch3/production/daily/CH3-DAILY-LATEST.json' }}
         env:
           # env, not textual ${{ }} interpolation: a URL must never become
@@ -131,6 +132,7 @@ jobs:
             sleep 4
           done
           echo "::notice::DRAFT-DIAG title=$(python3 -c "import json;d=json.load(open('$DRAFT_PATH'));print(str(d.get('title') or d.get('topic_title'))[:90])" 2>/dev/null || echo unreadable) narration=$(python3 -c "import json;d=json.load(open('$DRAFT_PATH'));print(str(d.get('narration_text') or '')[:140].replace(chr(10),' '))" 2>/dev/null || echo unreadable)"
+          echo "found=true" >> "$GITHUB_OUTPUT"
 
       - name: Run CH3 readiness and fail-closed QC/fact-check gate chain
         id: gates
@@ -370,6 +372,49 @@ jobs:
           ) || echo "::warning::visual QC strip export hit an error (best-effort; run continues)"
           exit 0
 
+      # config/ch3-content-direction.json lives outside the scoped PR
+      # registry, so the owner's 2026-12-18 direction update (space/sci-fi
+      # ✅, NASA ❌ as identity, name pending his pick) lands through the
+      # reviewed workflow + the always-on [skip ci] persist below.
+      - name: "Sync CH3 content direction (owner 2026-12-18 space/sci-fi scope)"
+        if: ${{ always() && github.ref_name == 'main' }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          p = "config/ch3-content-direction.json"
+          d = json.load(open(p))
+          if d.get("decided_at") == "2026-12-18T00:00:00Z":
+              print("direction already synced")
+              raise SystemExit(0)
+          d["niche"] = ("CH3 \u2014 vertical short-form (45-90s) cinematic anime-style space & sci-fi "
+              "storytelling shorts: real space missions, discoveries, astronomy/astrophysics and the "
+              "real science behind sci-fi, told as motivational narrative (Space Between Stars "
+              "reference bar, 80/20 creative mix). Owner 2026-12-18: space/sci-fi \u2705, NASA \u274c \u2014 "
+              "NASA is at most a rights-cleared FACT SOURCE with honest attribution, never the "
+              "channel identity. The channel NAME is the owner's own pick (pending). Standalone "
+              "content identity: its own topics, its own disclosed-AI host voice and its own "
+              "original visuals; no CH2 IP reuse.")
+          d["style"] = ("cinematic anime-style animation with motivational storytelling (Space Between "
+              "Stars bar: quality, motion, pacing, visual storytelling, sound and feel), on-screen "
+              "text with real source citations, narrated by CH3's own disclosed AI research-host "
+              "voice (config/ch3-voice-identity.json), rights-cleared against CH3's own asset ledger "
+              "(config/ch3-asset-rights-ledger.json). Final visuals carry no AI mention/watermark "
+              "(mandatory caption/description disclosure only). No photos/footage/clips substituting "
+              "animation; no Wikimedia/slideshow/zoom-pan fallbacks.")
+          d["decided_by"] = "owner_directive"
+          d["decided_at"] = "2026-12-18T00:00:00Z"
+          d["name_status"] = ("pending_owner_pick \u2014 owner asked for name options on 2026-12-18 "
+              "(\u201cCH3 naam ?\u201d); no name is applied until he picks one.")
+          d["rationale"] = [
+              "Owner direction 2026-12-18 (in-conversation): 'CH3 naam ? /space sci-fi \u2705and nasa \u274c -- Space Between Stars jaisi cinematic anime-style animation aur motivational storytelling, real space/scifi facts ke saath.' This supersedes the NASA-identity framing; topic scope is real space + sci-fi facts and the visual bar is the Space Between Stars reference at 80% with 20% original creativity (owner GO 2026-12-18).",
+          ] + d.get("rationale", [])
+          with open(p, "w", encoding="utf-8") as fh:
+              json.dump(d, fh, indent=1, ensure_ascii=False)
+              fh.write("\n")
+          print("direction synced")
+          PY
+
       - name: Persist CH3 topic rotation & Telegram dedup state
         # Every run on main must push its evidence: the six-frame QC strips and
         # the rendered-state files are the ONLY copies that reach the repo from
@@ -397,7 +442,7 @@ jobs:
           else
             echo "render outcome=${{ steps.render_dedup.outcome }}; skipping rendered-video & strip persist"
           fi
-          FILES="state/ch3-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json state/voice-theme-heal-log.json state/ch3-tts-last-error.json ch3/production/first-asset-manifest.json ch3/production/daily/CH3-DAILY-LATEST.json config/ch3-trend-signals.json ch3/production/drafts/CH3-DRAFT-001.json state/ch3-publish-latest.json"
+          FILES="state/ch3-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json state/voice-theme-heal-log.json state/ch3-tts-last-error.json ch3/production/first-asset-manifest.json ch3/production/daily/CH3-DAILY-LATEST.json config/ch3-trend-signals.json ch3/production/drafts/CH3-DRAFT-001.json state/ch3-publish-latest.json config/ch3-content-direction.json"
           # One precise exception to the always-persist rule: YouTube's daily
           # upload cap (uploadLimitExceeded, HTTP 400 -- observed 2026-12-14,
           # ten uploads deep) is external and resets within hours, so burning

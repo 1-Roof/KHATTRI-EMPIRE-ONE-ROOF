@@ -76,19 +76,29 @@ jobs:
             } >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      # Owner direction, 2026-12-13: "Purana Veloce Desk content cancelled
-      # hai. Usko continue mat karo; Instagram ke liye nayi distinct
-      # identity aur suitable content banao." Draft generation and the
-      # fail-closed gate chain stay on -- they are direction-neutral
-      # machinery and keep the daily readiness evidence -- but nothing is
-      # rendered from the cancelled identity. When the owner's new IG
-      # direction lands, delete this step and the two render_enabled
-      # conditions it feeds below.
-      - name: Report the cancelled Veloce Desk direction
+      # Owner direction 2026-12-13: the previous Instagram identity is
+      # cancelled; a new distinct identity is required. The identity NAME is
+      # the owner's own pick (he directed name/content choices must be asked
+      # first; options are with him). Single source of truth:
+      # scripts.instagram_quality_gate.ACTIVE_IDENTITY. Until
+      # owner_approved=true nothing is promoted, rendered or published.
+      - name: Report the owner-approved active Instagram identity
         id: direction
         run: |
-          echo "render_enabled=false" >> "$GITHUB_OUTPUT"
-          echo "::notice::IG Veloce Desk direction is cancelled by the owner: draft and gates run, render is skipped."
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          from scripts.instagram_quality_gate import ACTIVE_IDENTITY
+          brand = str(ACTIVE_IDENTITY.get("brand_name") or "").strip()
+          approved = ACTIVE_IDENTITY.get("owner_approved") is True and bool(brand)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write("render_enabled=%s\n" % ("true" if approved else "false"))
+              fh.write("active_brand=%s\n" % brand)
+          if approved:
+              print("::notice::Instagram identity owner-approved: %s" % brand)
+          else:
+              print("::notice::Instagram identity awaiting the owner's name pick -- promote/render/publish stay off (fail-closed).")
+          PY
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
@@ -98,6 +108,7 @@ jobs:
         run: python3 -m pip install --quiet -r requirements-render.txt
 
       - name: Generate rotated daily Instagram production draft
+        id: draft
         if: ${{ (inputs.draft_path || 'instagram/production/daily/IG-DAILY-LATEST.json') == 'instagram/production/daily/IG-DAILY-LATEST.json' }}
         run: |
           set -euo pipefail
@@ -108,7 +119,34 @@ jobs:
           if [ "${{ github.event_name }}" != "schedule" ] && [ "${{ inputs.dry_run }}" != "false" ]; then
             EXTRA_ARGS="$EXTRA_ARGS --no-rotate"
           fi
-          python3 scripts/instagram_content_pipeline.py --daily --out "$DRAFT_PATH" $EXTRA_ARGS
+          python3 scripts/instagram_content_pipeline.py --daily --out "$DRAFT_PATH" $EXTRA_ARGS || {
+            # The frozen generator self-QCs its raw output against the
+            # production gate and exits non-zero while the draft still
+            # carries the pre-migration identity -- expected until the
+            # identity migration step below scrubs it. A missing/empty
+            # output file is still a hard failure.
+            [ -s "$DRAFT_PATH" ] || exit 1
+            echo "::notice::generator self-QC flagged the pre-migration draft (identity migration runs next)"
+          }
+          echo "found=true" >> "$GITHUB_OUTPUT"
+
+      - name: Apply the owner-approved active identity (fail-closed migration)
+        id: identity
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, pathlib
+          from scripts.instagram_quality_gate import ACTIVE_IDENTITY
+          if ACTIVE_IDENTITY.get("owner_approved") is not True:
+              print("::notice::identity migration skipped -- awaiting the owner's name pick (fail-closed)")
+              raise SystemExit(0)
+          from scripts.instagram_asset_render_engine import apply_active_identity
+          path = pathlib.Path(os.environ["DRAFT_PATH"])
+          draft = json.loads(path.read_text(encoding="utf-8"))
+          migrated = apply_active_identity(draft)
+          path.write_text(json.dumps(migrated, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          print("::notice::draft migrated to the owner-approved active Instagram identity")
+          PY
 
       - name: Run Instagram readiness and fail-closed quality gate
         id: gates
@@ -138,7 +176,7 @@ jobs:
           cat runtime/instagram-autopilot/preflight.json
 
       - name: Promote the quality-passing daily draft to the current-draft slot
-        if: steps.draft.outputs.found == 'true'
+        if: steps.draft.outputs.found == 'true' && steps.direction.outputs.render_enabled == 'true'
         run: |
           set -euo pipefail
           cp "$DRAFT_PATH" instagram/production/drafts/IG-DRAFT-001.json
@@ -207,7 +245,8 @@ jobs:
           python3 scripts/instagram_graph_publish.py --draft "$DRAFT_PATH" --video "$VIDEO_PATH" > runtime/instagram-autopilot/publish-result.json
           cat runtime/instagram-autopilot/publish-result.json
           python3 scripts/telegram_render_dedup.py --record --channel instagram --video "$VIDEO_PATH" --draft "$DRAFT_PATH" --quality-verdict "PASS"
-          python3 scripts/empire_event_notifier.py --lane "INSTAGRAM (@veloce_desk)" --event "24x7 Reel Auto-Published" --summary "Bhai Veloce Desk ka naya 10x Cinema Reel auto-upload ho gaya!" --status OK | tee /tmp/notify.json
+          ACTIVE_BRAND="${{ steps.direction.outputs.active_brand }}"
+          python3 scripts/empire_event_notifier.py --lane "INSTAGRAM ($ACTIVE_BRAND)" --event "24x7 Reel Auto-Published" --summary "Bhai $ACTIVE_BRAND ka naya 10x Cinema Reel auto-upload ho gaya!" --status OK | tee /tmp/notify.json
           python3 - <<'NOTIFYCHK'
           import json
           try:
@@ -280,7 +319,7 @@ jobs:
           NOTIFYCHK
 
       - name: Persist Instagram topic rotation & Telegram dedup state
-        if: ${{ always() && github.ref_name == 'main' && (github.event_name == 'schedule' || inputs.dry_run == false) }}
+        if: ${{ always() && github.ref_name == 'main' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
