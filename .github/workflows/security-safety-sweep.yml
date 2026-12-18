@@ -22,6 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       - name: Public surface scan (tracked tree, values never printed)
         id: surface
@@ -51,6 +52,7 @@ jobs:
 
       - name: Dependabot alerts (fail on open critical)
         id: dependabot
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
