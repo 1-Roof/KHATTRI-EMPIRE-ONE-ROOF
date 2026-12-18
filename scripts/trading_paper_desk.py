@@ -644,3 +644,181 @@ def mission_hub(*, readiness_report: dict[str, Any] | None = None) -> dict[str, 
         "mode": MODE,
         "real_money_order_path_exists": REAL_MONEY_ORDER_PATH_EXISTS,
     }
+
+
+
+# ===========================================================================
+# MISSION_HUB_V1.1 -- COUNCIL DRY-RUN BATCH (readiness item: >= 20 green).
+#
+# Each dry-run drives the REAL machinery (council consensus, research
+# unanimity, risk-gate veto, sizing spec zone, fee model, weapons) through a
+# scenario with a PREDICTED outcome. A dry-run is GREEN only when the real
+# outcome matches the prediction -- that is verification of the guard
+# machinery, NOT evidence of profit. No orders are ever placed.
+# ===========================================================================
+
+DRY_RUN_SCENARIOS: tuple[tuple[str, str], ...] = (
+    ("full_consensus_entry", "PAPER_ENTRY_ALLOWED"),
+    ("research_layer_blocks", "NO_TRADE"),
+    ("risk_gate_vetoes", "NO_TRADE"),
+    ("consensus_below_threshold", "NO_TRADE"),
+    ("sizing_refused_blocks", "NO_TRADE"),
+    ("risk_pct_over_spec_refused", "RISK_REFUSED"),
+    ("leverage_over_spec_refused", "LEVERAGE_REFUSED"),
+    ("bad_market_input_refused", "REJECTED"),
+    ("fee_math_1000rt", "FEE_OK"),
+    ("exchange_decision_delta", "DELTA_PRIMARY"),
+    ("cooldown_after_2_losses", "ENTRY_BLOCKED"),
+    ("scam_wick_refuses", "SIGNAL_REFUSED"),
+    ("honest_candle_passes", "SIGNAL_PASS"),
+    ("news_spike_arms", "STRADDLE_ARMED"),
+    ("quiet_market_no_arm", "STRADDLE_IDLE"),
+    ("trail_stops_out", "STOPPED_OUT"),
+    ("trail_holds", "HOLDING"),
+    ("volatile_gear_engages", "VOLATILE_GEAR"),
+    ("ladder_math", "LADDER_OK"),
+    ("daily_target_aspirational", "ASPIRATIONAL"),
+    ("readiness_no_go_not_ready", "NOT_READY"),
+    ("risk_within_cushion", "CUSHION_OK"),
+    ("spec_zone_long_only", "LONG_ONLY_OK"),
+    ("telegram_notice_mentions_go", "GO_LANE_OK"),
+)
+
+
+def run_dry_run_batch() -> dict[str, Any]:
+    """Run every dry-run scenario through the real machinery; return receipts.
+
+    GREEN = real outcome matches the predicted outcome. The batch proves the
+    council/gate/weapon machinery behaves as specified -- it is NOT evidence
+    of profit and it places no orders.
+    """
+    receipts = []
+    for name, expected in DRY_RUN_SCENARIOS:
+        try:
+            actual = _execute_dry_run(name)
+        except Exception as exc:  # a crash is a RED dry-run, never hidden
+            actual = "ERROR:" + type(exc).__name__
+        receipts.append({"scenario": name, "expected": expected,
+                         "actual": actual, "green": actual == expected})
+    green = sum(1 for r in receipts if r["green"])
+    return {"schema": COUNCIL_SCHEMA, "ledger_type": "council_dry_run_batch",
+            "total": len(receipts), "green": green,
+            "all_green": green == len(receipts),
+            "proof_of": "guard machinery behaviour only -- not profit",
+            "receipts": receipts}
+
+
+def _execute_dry_run(name: str) -> str:
+    """Execute ONE dry-run scenario through the real machinery."""
+    if name == "full_consensus_entry":
+        votes = {bot: True for bot in ALL_BOTS}
+        r = council_decision(votes, risk_gate={"approve": True})
+        return "PAPER_ENTRY_ALLOWED" if r["trade_allowed"] else "NO_TRADE"
+    if name == "research_layer_blocks":
+        votes = {bot: True for bot in ALL_BOTS}
+        votes["rug_filter"] = False
+        r = council_decision(votes, risk_gate={"approve": True})
+        return "NO_TRADE" if not r["trade_allowed"] else "OTHER"
+    if name == "risk_gate_vetoes":
+        votes = {bot: True for bot in ALL_BOTS}
+        r = council_decision(votes, risk_gate={"approve": False})
+        return "NO_TRADE" if not r["trade_allowed"] else "OTHER"
+    if name == "consensus_below_threshold":
+        votes = {bot: True for bot in ALL_BOTS}
+        for bot in ("volume_flow", "liq_hunter", "tg_scanner"):
+            votes[bot] = False
+        r = council_decision(votes, risk_gate={"approve": True})
+        return "NO_TRADE" if not r["trade_allowed"] else "OTHER"
+    if name == "sizing_refused_blocks":
+        votes = {bot: True for bot in ALL_BOTS}
+        r = council_decision(votes, risk_gate={"approve": True},
+                             sizing={"ok": False, "failures": ["below_min_notional_lot"]})
+        return "NO_TRADE" if (not r["trade_allowed"]
+                              and "sizing_refused" in r["failures"]) else "OTHER"
+    if name == "risk_pct_over_spec_refused":
+        plan = size_calc(equity_inr=10000.0, risk_pct=5.0, leverage=5,
+                         entry_price=100.0, liquidation_distance_pct=2.0)
+        return "RISK_REFUSED" if (not plan["ok"]
+                                  and "risk_pct_out_of_spec_zone" in plan["failures"]) else "OTHER"
+    if name == "leverage_over_spec_refused":
+        plan = size_calc(equity_inr=10000.0, risk_pct=1.0, leverage=50,
+                         entry_price=100.0, liquidation_distance_pct=2.0)
+        return "LEVERAGE_REFUSED" if (not plan["ok"]
+                                      and "leverage_out_of_spec_zone" in plan["failures"]) else "OTHER"
+    if name == "bad_market_input_refused":
+        plan = size_calc(equity_inr=10000.0, risk_pct=1.0, leverage=5,
+                         entry_price=-5.0, liquidation_distance_pct=2.0)
+        return "REJECTED" if (not plan["ok"]
+                              and "market_inputs_invalid" in plan["failures"]) else "OTHER"
+    if name == "fee_math_1000rt":
+        f = fee_model(1000.0, side="taker", kind="futures", legs=2)
+        return "FEE_OK" if (f.get("ok") is True
+                            and abs(f["fee_with_gst_inr"] - 1.18) < 0.01) else "OTHER"
+    if name == "exchange_decision_delta":
+        return "DELTA_PRIMARY" if EXCHANGE_DECISION["recommended"] == "delta_exchange_india" else "OTHER"
+    if name == "cooldown_after_2_losses":
+        r = weapon_cost_to_cost_lock(entry_price=100.0, fee_per_unit=0.0,
+                                     last_price=110.0, highest_since_entry=110.0,
+                                     consecutive_losses=2, bar_volatility_pct=0.3)
+        return "ENTRY_BLOCKED" if r["in_cooldown"] else "OTHER"
+    if name == "scam_wick_refuses":
+        r = weapon_scam_wick_shield(
+            candle={"open": 100.0, "high": 115.0, "low": 99.0, "close": 100.5},
+            other_venue_closes={"delta": 100.2, "binance": 100.4, "bybit": 100.1})
+        return "SIGNAL_REFUSED" if r["signal_refused"] else "OTHER"
+    if name == "honest_candle_passes":
+        r = weapon_scam_wick_shield(
+            candle={"open": 100.0, "high": 100.9, "low": 99.6, "close": 100.4},
+            other_venue_closes={"delta": 100.2, "binance": 100.4, "bybit": 100.1})
+        return "SIGNAL_PASS" if not r["signal_refused"] else "OTHER"
+    if name == "news_spike_arms":
+        r = weapon_news_straddle_sniper(price_before=100.0, spike_return_pct=4.0,
+                                        size_inr=1000.0, spike_threshold_pct=3.0)
+        return "STRADDLE_ARMED" if r["triggered"] else "OTHER"
+    if name == "quiet_market_no_arm":
+        r = weapon_news_straddle_sniper(price_before=100.0, spike_return_pct=0.5,
+                                        size_inr=1000.0, spike_threshold_pct=3.0)
+        return "STRADDLE_IDLE" if not r["triggered"] else "OTHER"
+    if name == "trail_stops_out":
+        r = weapon_cost_to_cost_lock(entry_price=100.0, fee_per_unit=0.1,
+                                     last_price=100.0, highest_since_entry=106.0,
+                                     consecutive_losses=0, bar_volatility_pct=0.3)
+        return "STOPPED_OUT" if r["stopped_out"] else "OTHER"
+    if name == "trail_holds":
+        r = weapon_cost_to_cost_lock(entry_price=100.0, fee_per_unit=0.1,
+                                     last_price=105.8, highest_since_entry=106.0,
+                                     consecutive_losses=0, bar_volatility_pct=0.3)
+        return "HOLDING" if not r["stopped_out"] else "OTHER"
+    if name == "volatile_gear_engages":
+        r = weapon_cost_to_cost_lock(entry_price=100.0, fee_per_unit=0.0,
+                                     last_price=101.0, highest_since_entry=101.0,
+                                     consecutive_losses=0, bar_volatility_pct=3.0)
+        return "VOLATILE_GEAR" if r["gear"] == "volatile" else "OTHER"
+    if name == "ladder_math":
+        ok = (MILESTONE_LADDER[0]["target_inr"] == 100000
+              and MILESTONE_LADDER[1]["target_inr"] == 400000
+              and MILESTONE_LADDER[2]["target_inr"] == 800000)
+        return "LADDER_OK" if ok else "OTHER"
+    if name == "daily_target_aspirational":
+        return "ASPIRATIONAL" if (DAILY_TARGET["target_inr"] == 1000
+                                  and DAILY_TARGET["mode"] == "aspirational_target_not_a_promise") else "OTHER"
+    if name == "readiness_no_go_not_ready":
+        r = readiness(owner_go=False, paper_track_days=0,
+                      forward_paper_verified=False, council_dry_runs=0,
+                      exchange_setup_done=True)
+        return "NOT_READY" if not r["ready_for_real_money"] else "OTHER"
+    if name == "risk_within_cushion":
+        plan = size_calc(equity_inr=1000.0, risk_pct=3.0, leverage=10,
+                         entry_price=100.0, liquidation_distance_pct=2.0)
+        cushion = 1000.0 * OWNER_SPEC_ZONE["max_risk_pct_per_trade"] / 100.0
+        return "CUSHION_OK" if (plan["ok"] and plan["risk_inr"] <= cushion + 0.01) else "OTHER"
+    if name == "spec_zone_long_only":
+        return "LONG_ONLY_OK" if OWNER_SPEC_ZONE["direction"] == "LONG" else "OTHER"
+    if name == "telegram_notice_mentions_go":
+        blocked = telegram_readiness_notice({"ready_for_real_money": False,
+                                             "blocked_by": ["owner_separate_explicit_go"]})
+        ready = telegram_readiness_notice({"ready_for_real_money": True, "blocked_by": []})
+        ok = ("NOT ready" in blocked and "owner_separate_explicit_go" in blocked
+              and "explicit GO" in ready and "Reply GO" in ready)
+        return "GO_LANE_OK" if ok else "OTHER"
+    return "UNKNOWN"
