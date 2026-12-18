@@ -4,6 +4,15 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
+      "signal_id": "0921e6d53287-1",
+      "topic": "NASA-Supported Mission to Test Cryogenic Propellant Technologies #Shorts",
+      "observed_at_utc": "2026-12-18T22:26:16+00:00",
+      "source_url": "https://www.nasa.gov/directorates/rtmd/nasa-supported-mission-to-test-cryogenic-propellant-technologies/",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "0921e6d53287edd6039b9b0f94f477dcd6977b4176c8268c059450bf8bbf46a0",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
       "signal_id": "cbfc1dd87ec7-1",
       "topic": "On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a #Shorts",
       "observed_at_utc": "2026-12-18T22:02:20+00:00",

@@ -205,6 +205,13 @@ class CouncilTwelveBotTests(unittest.TestCase):
                                   sizing={"ok": False})
         self.assertIn("sizing_refused", d["failures"])
 
+    def test_research_layer_must_be_unanimous(self):
+        votes = self._all_yes()
+        votes["rug_filter"] = False
+        d = desk.council_decision(votes, risk_gate={"approve": True})
+        self.assertFalse(d["trade_allowed"])
+        self.assertIn("research_layer_not_unanimous:rug_filter", d["failures"])
+
 
 class SpecZoneAndFeesTests(unittest.TestCase):
     def test_leverage_above_10x_refused(self):
@@ -258,10 +265,3 @@ class RealMoneyReadinessTests(unittest.TestCase):
         notice = desk.telegram_readiness_notice(r)
         self.assertIn("NOT ready", notice)
         self.assertIn("paper_track_record_14d_plus", notice)
-
-    def test_research_layer_must_be_unanimous(self):
-        votes = self._all_yes()
-        votes["rug_filter"] = False
-        d = desk.council_decision(votes, risk_gate={"approve": True})
-        self.assertFalse(d["trade_allowed"])
-        self.assertIn("research_layer_not_unanimous:rug_filter", d["failures"])
