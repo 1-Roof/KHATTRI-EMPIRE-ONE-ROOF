@@ -372,11 +372,13 @@ jobs:
           ) || echo "::warning::visual QC strip export hit an error (best-effort; run continues)"
           exit 0
 
-      # config/ch3-content-direction.json lives outside the scoped PR
-      # registry, so the owner's 2026-12-18 direction update (space/sci-fi
-      # ✅, NASA ❌ as identity, name pending his pick) lands through the
-      # reviewed workflow + the always-on [skip ci] persist below.
-      - name: "Sync CH3 content direction (owner 2026-12-18 space/sci-fi scope)"
+      # config/ch3-content-direction.json is a TEST_SUPPORT/control data
+      # file whose sanctioned evolution route is this reviewed workflow's
+      # own always-on [skip ci] persist (same class as ch3-trend-signals).
+      # Owner 2026-12-18: CH3 name = "Starlit Beyond Orbit" (he combined
+      # the offered options), short description "Infinite space sci-fi
+      # stories", pure-English content; NASA de-branded as identity.
+      - name: "Sync CH3 content direction (owner 2026-12-18 name + space/sci-fi scope)"
         if: ${{ always() && github.ref_name == 'main' }}
         run: |
           set -euo pipefail
@@ -384,17 +386,20 @@ jobs:
           import json
           p = "config/ch3-content-direction.json"
           d = json.load(open(p))
-          if d.get("decided_at") == "2026-12-18T00:00:00Z":
+          if d.get("decided_at") == "2026-12-18T00:00:00Z" and d.get("display_name") == "Starlit Beyond Orbit":
               print("direction already synced")
               raise SystemExit(0)
-          d["niche"] = ("CH3 \u2014 vertical short-form (45-90s) cinematic anime-style space & sci-fi "
-              "storytelling shorts: real space missions, discoveries, astronomy/astrophysics and the "
-              "real science behind sci-fi, told as motivational narrative (Space Between Stars "
-              "reference bar, 80/20 creative mix). Owner 2026-12-18: space/sci-fi \u2705, NASA \u274c \u2014 "
-              "NASA is at most a rights-cleared FACT SOURCE with honest attribution, never the "
-              "channel identity. The channel NAME is the owner's own pick (pending). Standalone "
-              "content identity: its own topics, its own disclosed-AI host voice and its own "
-              "original visuals; no CH2 IP reuse.")
+          d["display_name"] = "Starlit Beyond Orbit"
+          d["short_description"] = "Infinite space sci-fi stories"
+          d["content_language"] = "en-pure"
+          d["niche"] = ("Starlit Beyond Orbit \u2014 vertical short-form (45-90s) cinematic "
+              "anime-style space & sci-fi storytelling shorts: real space missions, "
+              "discoveries, astronomy/astrophysics and the real science behind sci-fi, told "
+              "as motivational narrative (Space Between Stars reference bar, 80/20 creative "
+              "mix). Owner 2026-12-18: space/sci-fi \u2705, NASA \u274c \u2014 NASA is at most a "
+              "rights-cleared FACT SOURCE with honest attribution, never the channel "
+              "identity. Pure-English content. Standalone content identity: its own topics, "
+              "its own disclosed-AI host voice and its own original visuals; no CH2 IP reuse.")
           d["style"] = ("cinematic anime-style animation with motivational storytelling (Space Between "
               "Stars bar: quality, motion, pacing, visual storytelling, sound and feel), on-screen "
               "text with real source citations, narrated by CH3's own disclosed AI research-host "
@@ -404,8 +409,15 @@ jobs:
               "animation; no Wikimedia/slideshow/zoom-pan fallbacks.")
           d["decided_by"] = "owner_directive"
           d["decided_at"] = "2026-12-18T00:00:00Z"
-          d["name_status"] = ("pending_owner_pick \u2014 owner asked for name options on 2026-12-18 "
-              "(\u201cCH3 naam ?\u201d); no name is applied until he picks one.")
+          d["name_status"] = ("decided by owner 2026-12-18 \u2014 'Starlit Beyond Orbit' "
+              "(owner combined the offered options); short description 'Infinite space "
+              "sci-fi stories'; content language pure English.")
+          d["name_provenance"] = {
+              "decided_by": "owner",
+              "decided_at": "2026-12-18",
+              "decision": "owner combined the offered options into 'Starlit Beyond Orbit' and set the short description 'infinite space scifi stories' with pure-English content",
+              "previous_name": "CH3 Research Desk (superseded; never in published text)",
+          }
           d["rationale"] = [
               "Owner direction 2026-12-18 (in-conversation): 'CH3 naam ? /space sci-fi \u2705and nasa \u274c -- Space Between Stars jaisi cinematic anime-style animation aur motivational storytelling, real space/scifi facts ke saath.' This supersedes the NASA-identity framing; topic scope is real space + sci-fi facts and the visual bar is the Space Between Stars reference at 80% with 20% original creativity (owner GO 2026-12-18).",
           ] + d.get("rationale", [])

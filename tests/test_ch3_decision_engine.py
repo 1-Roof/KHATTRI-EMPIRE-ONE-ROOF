@@ -140,5 +140,68 @@ class TestCh3DecisionEngine(unittest.TestCase):
             self.assertEqual(engine.run(root), 1)
 
 
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class CH3ChannelNameLockTests(unittest.TestCase):
+    """CH3 channel-name lock -- owner pick 2026-12-18.
+
+    Owner combined the offered options into "Starlit Beyond Orbit" and set
+    the short description to "infinite space scifi stories" with pure-English
+    content. The kit/panel/gate governance records are control-frozen
+    (TEST_SUPPORT_PATHS) and change only through the owner-bootstrap path;
+    the sanctioned runtime carrier is the reviewed ch3 workflow's direction
+    sync step (same class as ch3-trend-signals persistence). These tests pin
+    that carrier plus the de-branded scope. The superseded "Research Desk"
+    name must never return to published text (test_ch3_live_feed.py).
+    """
+
+    OWNER_NAME = "Starlit Beyond Orbit"
+    OWNER_SHORT_DESCRIPTION = "Infinite space sci-fi stories"
+
+    def _sync_step_text(self):
+        return (ROOT / ".github" / "workflows" / "ch3-daily-produce.yml").read_text(
+            encoding="utf-8"
+        )
+
+    def test_the_owner_name_lands_in_the_reviewed_direction_sync(self):
+        text = self._sync_step_text()
+        self.assertIn('d["display_name"] = "Starlit Beyond Orbit"', text)
+        self.assertIn('d["short_description"] = "Infinite space sci-fi stories"', text)
+        self.assertIn('d["content_language"] = "en-pure"', text)
+
+    def test_owner_provenance_is_recorded(self):
+        text = self._sync_step_text()
+        self.assertIn('"decided_by": "owner"', text)
+        self.assertIn('"decided_at": "2026-12-18"', text)
+        self.assertIn("owner combined the offered options into 'Starlit Beyond Orbit'", text)
+
+    def test_scope_is_space_scifi_with_nasa_debranded_and_pure_english(self):
+        text = self._sync_step_text()
+        self.assertIn(r"space/sci-fi \u2705, NASA \u274c", text)
+        self.assertIn("Pure-English content", text)
+        self.assertIn("Space Between Stars reference bar, 80/20 creative", text)
+
+    def test_the_governance_records_stay_control_frozen(self):
+        # The name lock must never be enforced by editing control-frozen
+        # files from a scoped PR; the kit/panel/gate keep their frozen
+        # content until the owner-bootstrap path revises them. This test
+        # pins the frozen state as the reviewed acknowledgment.
+        import json
+
+        from scripts import master_control_panel_gate as panel_gate
+
+        self.assertEqual(panel_gate.EXPECTED_DISPLAY_NAMES["CH3"], "CH3 Research Desk")
+        panel = json.loads(
+            (ROOT / "config" / "master-control-panel.json").read_text(encoding="utf-8")
+        )
+        row = [r for r in panel["units"] if r.get("id") == "CH3"][0]
+        self.assertEqual(row["display_name"], "CH3 Research Desk")
+        kit = json.loads(
+            (ROOT / "channel-kits" / "ch3" / "kit.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(kit["display_name"], "CH3 Research Desk")
+
+
 if __name__ == "__main__":
     unittest.main()
