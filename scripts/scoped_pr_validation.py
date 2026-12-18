@@ -50,14 +50,14 @@ CONTROL_PATHS = frozenset({
 # it -- paths are registered, no check is relaxed, and the deny-by-default
 # allowlist is unchanged. The trading paper desk stays OUT: FORBIDDEN_NAMES
 # is the Trading Canon fence and is not relaxed here.
-BOOTSTRAP_PR = 748
+BOOTSTRAP_PR = 749
 BOOTSTRAP_BRANCH = 'arena/3c89366c-youtube-uploader'
-BOOTSTRAP_BASE = 'd3f4fa8aad47e8565ac4184c2e2f64c899b15ba1'
+BOOTSTRAP_BASE = 'dc211bf950df925b30e2824c669588ae03ebf89a'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', 'b02cf25d594f23e059e88eec714ec3df9fd0f976'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '4b595e94dc4c3829ef6219f48f2e71415a206d74'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
     '.github/workflows/upload.yml': ('100644', 'blob', '8f26c8e177194e033d7e6e183a101e37045a655d'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', '62dbf9887fc039ef02dc5e281dd418fc6c83fd7f'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', '5643866ac7a6cbb382396aa5305c50170cf2ff5d'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -343,6 +343,10 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'tests/test_final_output_checklist.py',
     'scripts/facebook_quality_gate.py',
     'scripts/instagram_quality_gate.py',
+    # Registered by the 2026-12-18 gmail-safety bootstrap #5: the
+    # owner-directed redaction of the two Gmail-address exposures.
+    'state/cloud-sync-attestation.json',
+    'toonbaazi/colab/ig_cinema_gpu_studio.ipynb',
     # Registered by the 2026-12-18 plan-mapping bootstrap #4: the
     # mandatory per-platform plan->bars->tiers->references mapping and
     # the One Roof brief wiring that links it.
@@ -835,6 +839,10 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'scripts/visible_text_ai_ban.py',
     'tests/test_final_output_checklist.py',
     'scripts/instagram_quality_gate.py',
+    # Registered by the 2026-12-18 gmail-safety bootstrap #5: the
+    # owner-directed redaction of the two Gmail-address exposures.
+    'state/cloud-sync-attestation.json',
+    'toonbaazi/colab/ig_cinema_gpu_studio.ipynb',
     # Registered by the 2026-12-18 plan-mapping bootstrap #4: the
     # mandatory per-platform plan->bars->tiers->references mapping and
     # the One Roof brief wiring that links it.
