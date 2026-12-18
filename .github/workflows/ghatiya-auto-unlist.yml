@@ -1,0 +1,71 @@
+name: Ghatiya auto-unlist — quorum-gated, view-preserving, receipted
+
+on:
+  schedule:
+    - cron: '25 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'apply (default) or plan (dry-run only)'
+        required: false
+        default: 'apply'
+        type: choice
+        options:
+          - apply
+          - plan
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: ghatiya-auto-unlist
+  cancel-in-progress: false
+
+jobs:
+  unlist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Quorum-gated auto-unlist (apply | plan)
+        env:
+          YT_CREDENTIALS: ${{ secrets.YT_CREDENTIALS }}
+          YT_TOKENS_MAIN: ${{ secrets.YT_TOKENS_MAIN }}
+          CH2_YT_CREDENTIALS: ${{ secrets.CH2_YT_CREDENTIALS }}
+          CH2_YT_TOKENS_MAIN: ${{ secrets.CH2_YT_TOKENS_MAIN }}
+          CH3_YT_CREDENTIALS: ${{ secrets.CH3_YT_CREDENTIALS }}
+          CH3_YT_TOKENS: ${{ secrets.CH3_YT_TOKENS }}
+        run: |
+          set -euo pipefail
+          MODE="${{ inputs.mode || 'apply' }}"
+          RUN_ID="gha-${{ github.run_id }}"
+          if [ "$MODE" = "plan" ]; then
+            python3 -B scripts/ghatiya_auto_unlist_agent.py --run-id "$RUN_ID"
+          else
+            python3 -B scripts/ghatiya_auto_unlist_agent.py --apply --run-id "$RUN_ID"
+          fi
+
+      - name: Persist auto-unlist run report [skip ci]
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 scripts/git_persist_state.py \
+            --branch "${{ github.ref_name }}" \
+            --message "Ghatiya auto-unlist: persist run report [skip ci]" \
+            --files state/ghatiya-auto-unlist-report.json
+
+      - name: Upload auto-unlist receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ghatiya-auto-unlist-${{ github.run_id }}
+          path: |
+            state/ghatiya-auto-unlist-report.json
+            state/youtube-unlist-receipts/
+          retention-days: 90

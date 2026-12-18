@@ -1038,6 +1038,16 @@ class ScopedMetadataTests(unittest.TestCase):
             'toonbaazi/output/tb-s01e01/evidence/render-technical-qc-measurement.json',
             'toonbaazi/production/episodes/tb-s01e01/review-status.json',
         }
+        expected_changes |= {
+            # 2026-12-18 ghatiya-auto-unlist bootstrap #7: the
+            # quorum-gated, view-preserving auto-unlist agent for ghatiya
+            # underperformers (owner directive; never-delete, receipted;
+            # Facebook/Instagram report-only).
+            '.github/workflows/ghatiya-auto-unlist.yml',
+            'config/ghatiya-auto-unlist-policy.json',
+            'scripts/ghatiya_auto_unlist_agent.py',
+            'tests/test_ghatiya_auto_unlist_agent.py',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.

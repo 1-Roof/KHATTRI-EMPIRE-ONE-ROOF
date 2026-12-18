@@ -46,7 +46,8 @@
         "PREMIUM_100"
       ],
       "references": [
-        "MEMORIA -- cinematic look, lighting, motion aur storytelling feel"
+        "MEMORIA -- cinematic look, lighting, motion aur storytelling feel",
+        "Ghatiya underperformer auto-unlist lifecycle (quorum-gated, view-preserving, never-delete) -- scripts/ghatiya_auto_unlist_agent.py + config/ghatiya-auto-unlist-policy.json (owner directive 2026-12-18)"
       ],
       "status": "100% L5 God Tier infrastructure; MEMORIA chiaroscuro prompt locked in scripts/empire_studio_assets.py; Ken Burns banned; daily autopilot running in CI",
       "pending_work": "Full-duration cinematic motion across every shot to permanently eradicate static slideshow fallback",
@@ -55,7 +56,10 @@
         "evidence": [
           "scripts/ch2_render_technical_qc.py",
           "scripts/visible_text_ai_ban.py",
-          "scripts/final_output_checklist.py"
+          "scripts/final_output_checklist.py",
+          "scripts/ghatiya_auto_unlist_agent.py",
+          "config/ghatiya-auto-unlist-policy.json",
+          "state/youtube-unlist-receipts/"
         ]
       }
     },
@@ -82,7 +86,8 @@
       ],
       "references": [
         "HARD TOONZ",
-        "NOT YOUR TYPE"
+        "NOT YOUR TYPE",
+        "Ghatiya underperformer auto-unlist lifecycle (quorum-gated, view-preserving, never-delete) -- scripts/ghatiya_auto_unlist_agent.py + config/ghatiya-auto-unlist-policy.json (owner directive 2026-12-18)"
       ],
       "status": "449.04s (7m 29s) master render receipt ready; 43 keyframes; review board 8/15 certified (render_technical_qc closed deterministically); cast locked (Golu=v22, Rocky=v55, Khattri=v25, Professor=v08)",
       "pending_work": "Remaining 7 owner/creative review checks with named closure evidence; neural/viseme mouth & eye-blink alignment pass across all dialogue cues",
@@ -92,7 +97,10 @@
         "evidence": [
           "toonbaazi/production/episodes/tb-s01e01/review-status.json",
           "toonbaazi/output/tb-s01e01/evidence/render-technical-qc-measurement.json",
-          "tests/test_ch2_review_board.py"
+          "tests/test_ch2_review_board.py",
+          "scripts/ghatiya_auto_unlist_agent.py",
+          "config/ghatiya-auto-unlist-policy.json",
+          "state/youtube-unlist-receipts/"
         ]
       }
     },
@@ -117,7 +125,8 @@
       ],
       "references": [
         "SPACE BETWEEN STARS",
-        "NASA (facts layer -- real missions, APOD, discoveries)"
+        "NASA (facts layer -- real missions, APOD, discoveries)",
+        "Ghatiya underperformer auto-unlist lifecycle (quorum-gated, view-preserving, never-delete) -- scripts/ghatiya_auto_unlist_agent.py + config/ghatiya-auto-unlist-policy.json (owner directive 2026-12-18)"
       ],
       "status": "Live NASA APOD RSS ingestion active; anime-inspired space visual engine active; camera legs banned; media QC pass",
       "pending_work": "Multi-layer depth and mote animation consistency across all generated space plates; automated fact-check evidence binding",
@@ -125,7 +134,10 @@
         "evidence": [
           "ch3/",
           "tests/test_ch3_fact_check_gate.py",
-          "tests/test_ch3_quality_gate.py"
+          "tests/test_ch3_quality_gate.py",
+          "scripts/ghatiya_auto_unlist_agent.py",
+          "config/ghatiya-auto-unlist-policy.json",
+          "state/youtube-unlist-receipts/"
         ]
       }
     },
@@ -179,7 +191,8 @@
         "PREMIUM_100"
       ],
       "references": [
-        "Existing records se verify (identity/reuse sources)"
+        "Existing records se verify (identity/reuse sources)",
+        "Ghatiya underperformer detection is REPORT-ONLY here (no automated action; owner directive 2026-12-18)"
       ],
       "status": "facebook_crosspost_engine.py ready (80/100 readiness); strictly gated on verified CH2 release receipt",
       "pending_work": "Once CH2 EP01 releases, execute native 4:5 / 16:9 packaging with burned-in sound-off subtitles and Meta rights verification",

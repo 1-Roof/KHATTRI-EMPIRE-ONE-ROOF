@@ -239,6 +239,12 @@
    "dry_run_only": true,
    "external_publish": false,
    "destructive_actions": false
+  },
+  "ghatiya-auto-unlist.yml": {
+   "purpose": "quorum-gated auto-unlist of ghatiya underperformer videos across YouTube channels (view-preserving, never-delete, receipted) per the owner's 2026-12-18 directive; Facebook/Instagram report-only",
+   "schedule": "25 */6 * * *",
+   "external_publish": false,
+   "destructive_actions": false
   }
  },
  "retired_workflows": [
