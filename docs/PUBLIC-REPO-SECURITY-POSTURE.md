@@ -99,6 +99,15 @@ Bare-digit rules are deliberately not enforced (see scanner docstring).
     already handled; CodeQL adds code-vulnerability scanning.
   - *AI Scan features* — off is fine (they consume AI credits).
   - *Copilot Autofix* — already ON (owner setting).
+- **Dependency scanning + private reporting: ENABLED 2026-12-18** (owner
+  screenshots, 09:06 local): *Dependency graph* **ON**, *Automatic dependency
+  submission* **Enabled**, *Dependabot alerts* **ON**, *Dependabot auto-triage
+  rules* 1 rule enabled, *Private vulnerability reporting* **ON** (submission
+  requirements live: CWE assignment Off, daily advisory limit 10, trusted
+  reporters empty). *Malware alerts* is the one visible toggle still **Off** —
+  **recommended ON** (free, catches malicious packages). The previously
+  recommended toggles are therefore owner-verified closed except malware
+  alerts; everything else in this list stays as-is.
 - History exposure of the Gmail address (item 2.1) is permanent unless the
   owner rewrites history (NOT recommended — it breaks PR/CI provenance and
   "existing work disturb mat karo").

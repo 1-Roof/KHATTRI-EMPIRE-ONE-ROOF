@@ -50,14 +50,14 @@ CONTROL_PATHS = frozenset({
 # it -- paths are registered, no check is relaxed, and the deny-by-default
 # allowlist is unchanged. The trading paper desk stays OUT: FORBIDDEN_NAMES
 # is the Trading Canon fence and is not relaxed here.
-BOOTSTRAP_PR = 752
+BOOTSTRAP_PR = 753
 BOOTSTRAP_BRANCH = 'arena/3c89366c-youtube-uploader'
-BOOTSTRAP_BASE = 'd9ba9cd882d15140a0eb32578dc185a2ffa10527'
+BOOTSTRAP_BASE = '71c5291e00a2db979a2084afb3d6d0367a73c04e'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', '2df58cf45f7d60d1cfe91e6e488605c06ee6d55c'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', 'b268a48561da30f79aeba8fe1c5a2cf5ffff45dc'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
     '.github/workflows/upload.yml': ('100644', 'blob', '8f26c8e177194e033d7e6e183a101e37045a655d'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', '67cf211afeb0b6868cab5682b702f34454eee644'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', '501b30ae7b28bbd1bc913edee292ddecd072d495'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -378,6 +378,13 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'config/ghatiya-auto-unlist-policy.json',
     'scripts/ghatiya_auto_unlist_agent.py',
     'tests/test_ghatiya_auto_unlist_agent.py',
+    # Registered by the 2026-12-18 322-roster bootstrap #8: the One Roof
+    # 322-agent target roster, its generator/verifier and the single-place
+    # hierarchy doc (orchestrators, bars/tiers/gates, deny-only authority).
+    'config/empire-322-agent-roster.json',
+    'docs/ONE-ROOF-HIERARCHY.md',
+    'scripts/empire_322_roster.py',
+    'tests/test_empire_322_roster.py',
 })
 
 SHA = re.compile(r'[0-9a-f]{40}\Z')
@@ -426,6 +433,12 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'config/ghatiya-auto-unlist-policy.json',
     'scripts/ghatiya_auto_unlist_agent.py',
     'tests/test_ghatiya_auto_unlist_agent.py',
+    # Registered by the 2026-12-18 322-roster bootstrap #8: the One Roof
+    # 322-agent target roster, its generator/verifier and hierarchy doc.
+    'config/empire-322-agent-roster.json',
+    'docs/ONE-ROOF-HIERARCHY.md',
+    'scripts/empire_322_roster.py',
+    'tests/test_empire_322_roster.py',
     # Named ordinary scoped sources. These lived only in the read-only test
     # support catalog, which made them control-pinned by inheritance and therefore
     # impossible to change from a normal pull request. The bootstrap that edits
