@@ -1,16 +1,16 @@
 {
   "schema": "EMPIRE_ANALYTICS_SUMMARY_V1",
-  "updated_at_utc": "2026-12-18T13:25:52+00:00",
+  "updated_at_utc": "2026-12-18T22:04:54+00:00",
   "ok": true,
   "mode": "LIVE_READONLY_SYNC",
   "tracked_videos": 51,
-  "total_video_views": 3929,
+  "total_video_views": 3928,
   "total_likes": 24,
   "channels": {
     "CH1": {
       "status": "OK",
       "tracked_videos": 15,
-      "channel_views": 5255,
+      "channel_views": 5256,
       "subscribers": 27,
       "top_video_title": "The Dunning-Kruger Effect: Why the least competent people often sound more confident than you do",
       "top_video_views": 951
@@ -26,10 +26,10 @@
     "CH3": {
       "status": "OK",
       "tracked_videos": 15,
-      "channel_views": 517,
+      "channel_views": 524,
       "subscribers": 0,
       "top_video_title": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it #Shorts",
-      "top_video_views": 4
+      "top_video_views": 6
     },
     "Instagram": {
       "status": "OK",
