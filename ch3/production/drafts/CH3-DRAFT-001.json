@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "4a1df2c28291",
+  "topic_id": "cbfc1dd87ec7",
   "edition_index": 62,
-  "title": "The James Webb Space Telescope is finally leading astronomers to the universe's first #Shorts",
+  "title": "On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a #Shorts",
   "source_domain": "SPACE.COM",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-18T20:10:31+00:00",
+  "generated_at": "2026-12-18T22:02:20+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What should you look for in The James Webb Space Telescope is finally leading astronomers to the?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: The James Webb Space Telescope is finally leading astronomers to the universe's first stars. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What should you look for in The James Webb Space Telescope is finally leading astronomers to the?\n\nThe James Webb Space Telescope has observed a \"pristine\" galaxy unspoiled by heavy elements, leading scientists closer to the first stars born just 100 million years after the Big Bang.\n\nSource: https://www.space.com/astronomy/james-webb-space-telescope/the-james-webb-space-telescope-is-finally-leading-astronomers-to-the-universes-first-stars\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What should you look for in On this day in space! Dec. 18, 1999: NASA launches Terra?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a 27-ye. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What should you look for in On this day in space! Dec. 18, 1999: NASA launches Terra?\n\nOn Dec. 18, 1999, NASA launched its flagship Terra satellite into Earth's orbit to collect data about Earth's changing climate.\n\nSource: https://www.space.com/space-exploration/on-this-day-in-space-december-18-2026\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "The James Webb Space Telescope is finally leading astronomers to the universe's first #Shorts",
-    "hook": "What should you look for in The James Webb Space Telescope is finally leading astronomers to the?",
-    "caption": "What should you look for in The James Webb Space Telescope is finally leading astronomers to the?\n\nThe James Webb Space Telescope has observed a \"pristine\" galaxy unspoiled by heavy elements, leading scientists closer to the first stars born just 100 million years after the Big Bang.\n\nSource: https://www.space.com/astronomy/james-webb-space-telescope/the-james-webb-space-telescope-is-finally-leading-astronomers-to-the-universes-first-stars\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "Space",
+    "seo_title": "On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a #Shorts",
+    "hook": "What should you look for in On this day in space! Dec. 18, 1999: NASA launches Terra?",
+    "caption": "What should you look for in On this day in space! Dec. 18, 1999: NASA launches Terra?\n\nOn Dec. 18, 1999, NASA launched its flagship Terra satellite into Earth's orbit to collect data about Earth's changing climate.\n\nSource: https://www.space.com/space-exploration/on-this-day-in-space-december-18-2026\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Dec",
     "search_terms": [
-      "Space",
-      "James",
-      "Webb",
-      "Telescope",
-      "leading",
-      "finally",
-      "astronomers",
-      "first",
+      "Dec",
+      "NASA",
+      "Terra",
+      "space",
+      "Earth's",
+      "day",
+      "launches",
+      "satellite",
       "look",
-      "observed",
-      "pristine",
-      "galaxy"
+      "launched",
+      "flagship",
+      "orbit"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "4d0fe592783f49205d50ba50707ce65004d0d4848d0785bf9071304f7a23031f",
+    "source_sha256": "556720e1b990ff8bd7e7c17ae17cc8dd8be4f4a741496a9f9b561676612e1861",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,20 +65,20 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "THE JAMES WEBB SPACE TELESCOPE IS FINALLY LEADING ASTRONOMERS TO THE",
-      "caption": "What should you look for in The James Webb Space Telescope is finally leading astronomers to the?",
-      "narration": "What should you look for in The James Webb Space Telescope is finally leading astronomers to the?",
-      "image_prompt": "Dramatic documentary opening shot visualizing The James Webb Space Telescope is finally leading astronomers to the universe's first stars, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "The James Webb Space Telescope is finally leading astronomers to the universe's first stars"
+      "on_screen": "ON THIS DAY IN SPACE! DEC. 18, 1999: NASA LAUNCHES TERRA",
+      "caption": "What should you look for in On this day in space! Dec. 18, 1999: NASA launches Terra?",
+      "narration": "What should you look for in On this day in space! Dec. 18, 1999: NASA launches Terra?",
+      "image_prompt": "Dramatic documentary opening shot visualizing On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a 27-ye, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a 27-ye"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "THE JAMES WEBB SPACE",
-      "caption": "The James Webb Space Telescope has observed a \"pristine\" galaxy unspoiled by heavy elements, leading scientists closer to the first stars",
-      "narration": "The James Webb Space Telescope has observed a \"pristine\" galaxy unspoiled by heavy elements, leading scientists closer to the first stars",
-      "image_prompt": "Close-up visual scene depicting The James Webb Space Telescope has observed a \"pristine\" galaxy unspoiled by heavy elements, leading scientists closer to the first stars, crisp modern science and technology documentary photography",
-      "editorial_query": "The James Webb Space Telescope is finally leading astronomers to the universe's first stars The James Webb Space Telescope has observed a \"pristine\" galaxy unspoiled by heavy elements, leading scientists closer to the first stars"
+      "on_screen": "ON DEC 18 1999",
+      "caption": "On Dec. 18, 1999, NASA launched its flagship Terra satellite into Earth's orbit to collect data about Earth's changing climate.",
+      "narration": "On Dec. 18, 1999, NASA launched its flagship Terra satellite into Earth's orbit to collect data about Earth's changing climate.",
+      "image_prompt": "Close-up visual scene depicting On Dec. 18, 1999, NASA launched its flagship Terra satellite into Earth's orbit to collect data about Earth's changing climate., crisp modern science and technology documentary photography",
+      "editorial_query": "On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a 27-ye On Dec. 18, 1999, NASA launched its flagship Terra satellite into Earth's orbit to collect data about Earth's changing climate."
     },
     {
       "shot_id": 3,
@@ -87,16 +87,16 @@
       "caption": "Researchers at Space.com just published the full findings.",
       "narration": "Researchers at Space.com just published the full findings.",
       "image_prompt": "Wide atmospheric documentary frame showing Researchers at Space.com just published the full findings., high contrast natural lighting, 8k",
-      "editorial_query": "The James Webb Space Telescope is finally leading astronomers to the universe's first stars Researchers at Space.com just published the full findings."
+      "editorial_query": "On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a 27-ye Researchers at Space.com just published the full findings."
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at the james webb space telescope is finally leading astronomers to the universe's first stars.",
-      "narration": "That discovery shifts how experts look at the james webb space telescope is finally leading astronomers to the universe's first stars.",
-      "image_prompt": "Futuristic cinematic perspective on The James Webb Space Telescope is finally leading astronomers to the universe's first stars, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "The James Webb Space Telescope is finally leading astronomers to the universe's first stars That discovery shifts how experts look at the james webb space telescope is finally leading astronomers to the universe's first stars."
+      "caption": "That discovery shifts how experts look at on this day in space! dec. 18, 1999: nasa launches terra earth-watching satellite on a 27-ye.",
+      "narration": "That discovery shifts how experts look at on this day in space! dec. 18, 1999: nasa launches terra earth-watching satellite on a 27-ye.",
+      "image_prompt": "Futuristic cinematic perspective on On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a 27-ye, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a 27-ye That discovery shifts how experts look at on this day in space! dec. 18, 1999: nasa launches terra earth-watching satellite on a 27-ye."
     },
     {
       "shot_id": 5,
@@ -104,8 +104,8 @@
       "on_screen": "WATCH HOW SPACE.COM CONNECTS",
       "caption": "Watch how Space.com connects the key evidence behind this.",
       "narration": "Watch how Space.com connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on The James Webb Space Telescope is finally leading astronomers to the universe's first stars, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "The James Webb Space Telescope is finally leading astronomers to the universe's first stars Watch how Space.com connects the key evidence behind this."
+      "image_prompt": "Detailed macro analytical lens on On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a 27-ye, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a 27-ye Watch how Space.com connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing The James Webb Space Telescope is finally leading astronomers to the universe's first stars, cinematic 9:16",
-      "editorial_query": "The James Webb Space Telescope is finally leading astronomers to the universe's first stars What should you look for in The James Webb Space Telescope is finally leading astronomers to the?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a 27-ye, cinematic 9:16",
+      "editorial_query": "On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a 27-ye What should you look for in On this day in space! Dec. 18, 1999: NASA launches Terra?"
     }
   ],
   "voice_roles": [
@@ -127,17 +127,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "The James Webb Space Telescope is finally leading astronomers to the universe's first stars",
-        "url": "https://www.space.com/astronomy/james-webb-space-telescope/the-james-webb-space-telescope-is-finally-leading-astronomers-to-the-universes-first-stars",
-        "captured_at_utc": "2026-12-18T20:10:31+00:00",
-        "snapshot_text": "The James Webb Space Telescope is finally leading astronomers to the universe's first stars — The James Webb Space Telescope has observed a \"pristine\" galaxy unspoiled by heavy elements, leading scientists closer to the first stars born just 100 million years after the Big Bang. (Reported via Space.com: https://www.space.com/astronomy/james-webb-space-telescope/the-james-webb-space-telescope-is-finally-leading-astronomers-to-the-universes-first-stars)",
-        "content_sha256": "4a1df2c28291c58312897aa488864bbd1d61605a1b9949becb7339c7f2343b69"
+        "title": "On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a 27-ye",
+        "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-18-2026",
+        "captured_at_utc": "2026-12-18T22:02:20+00:00",
+        "snapshot_text": "On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a 27-ye — On Dec. 18, 1999, NASA launched its flagship Terra satellite into Earth's orbit to collect data about Earth's changing climate. (Reported via Space.com: https://www.space.com/space-exploration/on-this-day-in-space-december-18-2026)",
+        "content_sha256": "cbfc1dd87ec70cba77359302edd0467bcffea6555b5c4990d912c2768b50252f"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "The James Webb Space Telescope has observed a \"pristine\" galaxy unspoiled by heavy elements, leading scientists closer to the first stars born just 100 million years after the Big Bang.",
+        "text": "On Dec. 18, 1999, NASA launched its flagship Terra satellite into Earth's orbit to collect data about Earth's changing climate.",
         "source_ids": [
           "SRC-LIVE-001"
         ]
