@@ -1,6 +1,5 @@
 {
   "used_topic_ids": [
-    "silent-resentment",
     "guilt-farming",
     "ambiguous-threat",
     "baiting",
@@ -82,6 +81,7 @@
     "triple-ask",
     "comparison-trap",
     "cognitive-load",
-    "ego-depletion-illusion"
+    "ego-depletion-illusion",
+    "silent-resentment"
   ]
 }
