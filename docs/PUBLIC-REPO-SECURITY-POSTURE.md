@@ -105,6 +105,19 @@ Bare-digit rules are deliberately not enforced (see scanner docstring).
   rules* 1 rule enabled, *Private vulnerability reporting* **ON** (submission
   requirements live: CWE assignment Off, daily advisory limit 10, trusted
   reporters empty).
+- **Toggle flips observed 2026-12-18 16:03** (owner screenshot): *Dependabot
+  security updates* and *Grouped security updates* show **OFF** again after
+  being ON at 15:53 (cause unknown — possibly a UI side effect while setting
+  up code scanning). Alerts + malware alerts remain ON, so vulnerabilities are
+  still detected; the two OFF toggles only control auto-patch PRs. Owner: one
+  tap each to re-enable (recommended). Truth recorded, not guessed.
+- **CodeQL: ENABLED 2026-12-18 by agent** (advanced setup, zero manual) —
+  `.github/workflows/codeql.yml` scans python + javascript on push/PR/weekly
+  with the pinned node24 `github/codeql-action` v4.39.7 (commit
+  536ab0cf61cdc964bbc218ac93b5274e7c297b2c). Results feed the owner's
+  check-run failure threshold (High or higher). Copilot Autofix (owner ON) now
+  has the CodeQL alerts it needs. AI scans stay OFF (AI credits — owner
+  choice); Agentic autofix OFF (AI credits).
 - **Malware alerts: ENABLED 2026-12-18** (owner screenshot, 15:30 local).
 - **Dependabot security updates + Grouped security updates: ENABLED
   2026-12-18** (owner screenshot, 15:53 local) — every recommended

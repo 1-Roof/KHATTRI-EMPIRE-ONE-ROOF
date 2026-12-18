@@ -1062,6 +1062,12 @@ class ScopedMetadataTests(unittest.TestCase):
             '.github/workflows/security-safety-sweep.yml',
             'tests/test_security_safety_sweep.py',
         }
+        expected_changes |= {
+            # 2026-12-18 codeql bootstrap #10: the CodeQL advanced-setup
+            # code-scanning workflow and its structural pins.
+            '.github/workflows/codeql.yml',
+            'tests/test_codeql_workflow.py',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.
