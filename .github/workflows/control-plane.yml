@@ -653,6 +653,10 @@ jobs:
               'tests/test_final_output_checklist.py',
               'scripts/facebook_quality_gate.py',
               'scripts/instagram_quality_gate.py',
+              # Registered by the 2026-12-18 gmail-safety bootstrap #5: the
+              # owner-directed redaction of the two Gmail-address exposures.
+              'state/cloud-sync-attestation.json',
+              'toonbaazi/colab/ig_cinema_gpu_studio.ipynb',
               # Registered by the 2026-12-18 plan-mapping bootstrap #4: the
               # mandatory per-platform plan->bars->tiers->references mapping and
               # the One Roof brief wiring that links it.
@@ -1145,6 +1149,10 @@ jobs:
               'scripts/visible_text_ai_ban.py',
               'tests/test_final_output_checklist.py',
               'scripts/instagram_quality_gate.py',
+              # Registered by the 2026-12-18 gmail-safety bootstrap #5: the
+              # owner-directed redaction of the two Gmail-address exposures.
+              'state/cloud-sync-attestation.json',
+              'toonbaazi/colab/ig_cinema_gpu_studio.ipynb',
               # Registered by the 2026-12-18 plan-mapping bootstrap #4: the
               # mandatory per-platform plan->bars->tiers->references mapping and
               # the One Roof brief wiring that links it.
@@ -2867,6 +2875,7 @@ jobs:
                                           'scripts/workflow_heartbeat.py',
                                           'scripts/youtube_unlist_executor.py',
                                           'state/backend-audit-receipt.json',
+                                          'state/cloud-sync-attestation.json',
                                           'state/free-tool-fallback-chains.json',
                                           'state/full-inventory.json',
                                           'state/one-roof-live.json',
@@ -3000,6 +3009,7 @@ jobs:
                                           'tests/test_youtube_unlist_executor.py',
                                           'tools/build_laptop_kit.py',
                                           'toonbaazi/characters.json',
+                                          'toonbaazi/colab/ig_cinema_gpu_studio.ipynb',
                                           'toonbaazi/output/tb-s01e01/evidence/platform-policy-review.json',
                                           'toonbaazi/output/tb-s01e01/evidence/render-technical-qc-measurement.json',
                                           'toonbaazi/production/episodes/tb-s01e01/active-animatic-assets.json',

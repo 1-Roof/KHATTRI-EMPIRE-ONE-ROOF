@@ -1001,6 +1001,12 @@ class ScopedMetadataTests(unittest.TestCase):
             'scripts/instagram_quality_gate.py',
         }
         expected_changes |= {
+            # The 2026-12-18 gmail-safety bootstrap #5: owner-directed
+            # redaction of the two Gmail-address exposures.
+            'state/cloud-sync-attestation.json',
+            'toonbaazi/colab/ig_cinema_gpu_studio.ipynb',
+        }
+        expected_changes |= {
             # The 2026-12-18 plan-mapping bootstrap #4: the mandatory
             # per-platform plan mapping and the One Roof brief wiring.
             'config/platform-plan-mapping.json',

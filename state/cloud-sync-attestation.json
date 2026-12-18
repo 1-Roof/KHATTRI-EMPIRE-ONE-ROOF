@@ -26,9 +26,10 @@
       "proof": "Dropbox files/upload returned rev + content_hash + size",
       "account": {
         "display_name": "Trill",
-        "email": "praveenkhattri51296@gmail.com",
+        "email": "p***@gmail.com",
         "account_type": "basic",
-        "country": "IN"
+        "country": "IN",
+        "email_sha256": "c1072388e9a1e1597c773e3914df72e654a61b4a188e9c77891638ce8f80fb82"
       },
       "root_folder": {
         "name": "KHATTRI-EMPIRE-ONE-ROOF",
@@ -52,5 +53,6 @@
     "CLOUD_SYNC_TOKEN": "One long-lived Dropbox token in Actions lets the runner push every future render without a chat session. Drive needs a service-account JSON, which is a second credential.",
     "why_it_matters": "Right now a render is synced when a session uploads it. A 24/7 loop needs a token that outlives the chat."
   },
-  "authorizes_publish": false
+  "authorizes_publish": false,
+  "redaction_note": "2026-12-18 owner-directed safety redaction (\"gmail adress ka kro kuch safe\"): the provider-verbatim account e-mail is masked and its exact value is bound by email_sha256 for integrity verification. All other claims remain the verbatim provider responses."
 }

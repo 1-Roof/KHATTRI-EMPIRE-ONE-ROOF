@@ -21,18 +21,20 @@ GitHub API in the audit session.
 
 ## 2. What the audit found (pre-existing exposure — honest list)
 
-1. **Owner's Gmail address — 2 pre-existing exposures**, both already in git
-   history (re-editing now does not un-publish them):
-   - `state/cloud-sync-attestation.json` (1 occurrence, inside a provider
-     response the file itself declares "copied verbatim"; same file also
-     exposes Google Drive + Dropbox **folder IDs**).
-   - `toonbaazi/colab/ig_cinema_gpu_studio.ipynb` (`git config user.email`
-     setup lines in the Colab GPU-studio notebook).
-   No credential material in either. **Owner options:** (a) keep as-is,
-   (b) re-issue the attestation with the local-part masked + address sha256
-   kept for integrity, (c) switch the notebook to the GitHub noreply address
-   in a future revision. Acknowledged in `config/public-surface-allowlist.json`
-   until the owner decides.
+1. **Owner's Gmail address — 2 pre-existing exposures, RESOLVED 2026-12-18**
+   (owner direction: "gmail adress ka kro kuch safe"):
+   - `state/cloud-sync-attestation.json` — account e-mail **masked** (local-part
+     `***`), exact value bound by `email_sha256` for integrity verification,
+     `redaction_note` added; all other claims remain the verbatim provider
+     responses. Drive/Dropbox folder IDs remain (folder IDs are access
+     metadata, protected by provider ACLs, not credentials).
+   - `toonbaazi/colab/ig_cinema_gpu_studio.ipynb` — `git config user.email`
+     switched to the GitHub **noreply** identity
+     (`praveenkhattri51296-beep@users.noreply.github.com`).
+   The public-surface allowlist acknowledgements were **removed** — the gate
+   now enforces the absence of these addresses in the tree. **History note
+   (honest):** the original bytes remain in git history; the exposure is
+   closed for all future state but not un-published from the past.
 2. **Vault packages are unencrypted ZIPs** (`personal-vault/Owner-Secure-Vault-v2.zip`,
    `owner-safe-archive/Owner-Safe-Archive-v1.zip` incl. nested `Owner-Guardian-v4.zip`):
    contents were opened and inventoried — **tooling scripts only** (PowerShell/

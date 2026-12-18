@@ -343,6 +343,10 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'tests/test_final_output_checklist.py',
     'scripts/facebook_quality_gate.py',
     'scripts/instagram_quality_gate.py',
+    # Registered by the 2026-12-18 gmail-safety bootstrap #5: the
+    # owner-directed redaction of the two Gmail-address exposures.
+    'state/cloud-sync-attestation.json',
+    'toonbaazi/colab/ig_cinema_gpu_studio.ipynb',
     # Registered by the 2026-12-18 plan-mapping bootstrap #4: the
     # mandatory per-platform plan->bars->tiers->references mapping and
     # the One Roof brief wiring that links it.
@@ -835,6 +839,10 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'scripts/visible_text_ai_ban.py',
     'tests/test_final_output_checklist.py',
     'scripts/instagram_quality_gate.py',
+    # Registered by the 2026-12-18 gmail-safety bootstrap #5: the
+    # owner-directed redaction of the two Gmail-address exposures.
+    'state/cloud-sync-attestation.json',
+    'toonbaazi/colab/ig_cinema_gpu_studio.ipynb',
     # Registered by the 2026-12-18 plan-mapping bootstrap #4: the
     # mandatory per-platform plan->bars->tiers->references mapping and
     # the One Roof brief wiring that links it.
