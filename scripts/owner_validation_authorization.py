@@ -21,7 +21,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OWNER = "praveenkhattri51296-beep"
+OWNER = "1-Roof"
 REPOSITORY = OWNER + "/KHATTRI-EMPIRE-ONE-ROOF"
 # The repository was renamed from youtube-uploader after this owner comment was
 # written. Live API identity above uses the current name; the pinned historical

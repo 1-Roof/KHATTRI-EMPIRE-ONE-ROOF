@@ -334,7 +334,7 @@ jobs:
           from dataclasses import dataclass
           from pathlib import Path
           
-          OWNER = 'praveenkhattri51296-beep'
+          OWNER = '1-Roof'
           REPO_NAME = 'KHATTRI-EMPIRE-ONE-ROOF'
           REPOSITORY = OWNER + '/' + REPO_NAME
           MARKER = 'OWNER_SCOPED_PR_VALIDATION_V1'
@@ -2377,7 +2377,7 @@ jobs:
           # BEGIN CLEAN-RUNNER SCOPED RECHECK
           import base64, hashlib, json, os, re, sys, types, urllib.request
           from pathlib import Path
-          repo = 'praveenkhattri51296-beep/KHATTRI-EMPIRE-ONE-ROOF'
+          repo = '1-Roof/KHATTRI-EMPIRE-ONE-ROOF'
           sha = os.environ.get('GITHUB_WORKFLOW_SHA', '')
           token = os.environ.get('GH_TOKEN', '')
           if not re.fullmatch(r'[0-9a-f]{40}', sha) or not token or any(c in token for c in '\r\n'):
@@ -2464,7 +2464,7 @@ jobs:
           # BEGIN CLEAN-RUNNER SCOPED RECHECK
           import base64, hashlib, json, os, re, sys, types, urllib.request
           from pathlib import Path
-          repo = 'praveenkhattri51296-beep/KHATTRI-EMPIRE-ONE-ROOF'
+          repo = '1-Roof/KHATTRI-EMPIRE-ONE-ROOF'
           sha = os.environ.get('GITHUB_WORKFLOW_SHA', '')
           token = os.environ.get('GH_TOKEN', '')
           if not re.fullmatch(r'[0-9a-f]{40}', sha) or not token or any(c in token for c in '\r\n'):
@@ -2536,7 +2536,7 @@ jobs:
           import json, os, re, subprocess, sys
           from pathlib import Path
           SHA = re.compile(r'[0-9a-f]{40}\Z')
-          REPOSITORY = 'praveenkhattri51296-beep/KHATTRI-EMPIRE-ONE-ROOF'
+          REPOSITORY = '1-Roof/KHATTRI-EMPIRE-ONE-ROOF'
           WORKFLOW = '.github/workflows/control-plane.yml'
           MAIN_REF = 'refs/heads/main'
           SCOPED_PATHS = (
