@@ -357,7 +357,9 @@ def run_apply(plan: dict[str, Any], policy: dict[str, Any], *, run_id: str,
         "deletes_performed": False,
         "uploads_performed": False,
     }
-    REPORT_PATH.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n",
+    report_path = root / "state" / "ghatiya-auto-unlist-report.json"
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n",
                            encoding="utf-8")
     return report
 

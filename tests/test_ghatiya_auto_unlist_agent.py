@@ -120,11 +120,13 @@ class ApplyTests(unittest.TestCase):
             self.assertEqual(receipt["views_before"], 500)
 
     def test_view_increase_is_preserved(self):
-        api = FakeApi(views=500, after_views=503)
-        result = agent.apply_one("AAAAAAAAAA", api, expected_channel_id=api.channel,
-                                 run_id="20261218-000001-agent")
-        self.assertTrue(result["views_preserved"])
-        self.assertEqual(result["views_after"], 503)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            api = FakeApi(views=500, after_views=503)
+            result = agent.apply_one("AAAAAAAAAA", api, expected_channel_id=api.channel,
+                                     run_id="20261218-000001-agent", root=root)
+            self.assertTrue(result["views_preserved"])
+            self.assertEqual(result["views_after"], 503)
 
     def test_view_loss_halts_with_anomaly_receipt(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -139,19 +141,23 @@ class ApplyTests(unittest.TestCase):
             self.assertFalse(receipt["views_preserved"])
 
     def test_ownership_mismatch_is_refused(self):
-        api = FakeApi(channel="UC" + "b" * 22)
-        with self.assertRaises(agent.UnlistRefused):
-            agent.apply_one("AAAAAAAAAA", api, expected_channel_id="UC" + "a" * 22,
-                            run_id="20261218-000003-agent")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            api = FakeApi(channel="UC" + "b" * 22)
+            with self.assertRaises(agent.UnlistRefused):
+                agent.apply_one("AAAAAAAAAA", api, expected_channel_id="UC" + "a" * 22,
+                                run_id="20261218-000003-agent", root=root)
 
     def test_channel_without_credentials_is_skipped_not_guessed(self):
         policy = agent.load_policy()
         plan = {"staged_youtube": [{"video_id": "AAAAAAAAAA", "channel": "CH3_DEEPTRACE"}],
                 "report_only": []}
-        report = agent.run_apply(plan, policy, run_id="20261218-000004-agent", env={})
-        self.assertEqual(report["executed"], [])
-        self.assertEqual(report["skipped"][0]["reason"], "channel_credentials_absent")
-        self.assertFalse(report["deletes_performed"])
+        with tempfile.TemporaryDirectory() as tmp:
+            report = agent.run_apply(plan, policy, run_id="20261218-000004-agent",
+                                     env={}, root=Path(tmp))
+            self.assertEqual(report["executed"], [])
+            self.assertEqual(report["skipped"][0]["reason"], "channel_credentials_absent")
+            self.assertFalse(report["deletes_performed"])
 
 
 class NeverDeleteTests(unittest.TestCase):
