@@ -265,3 +265,72 @@ class RealMoneyReadinessTests(unittest.TestCase):
         notice = desk.telegram_readiness_notice(r)
         self.assertIn("NOT ready", notice)
         self.assertIn("paper_track_record_14d_plus", notice)
+
+
+class WeaponTests(unittest.TestCase):
+    """Owner master-points #3, #8, #14 as paper weapons (claim words are
+    targets, never guarantees)."""
+
+    def test_cost_to_cost_lock_trails_above_cost_and_flags_cooldown(self):
+        r = desk.weapon_cost_to_cost_lock(
+            entry_price=100.0, fee_per_unit=0.12, last_price=104.9,
+            highest_since_entry=105.0, consecutive_losses=2,
+            bar_volatility_pct=0.4)
+        self.assertTrue(r["ok"])
+        self.assertEqual(r["gear"], "calm")
+        self.assertGreaterEqual(r["lock_level"], r["cost_level"])
+        self.assertTrue(r["in_cooldown"])
+        self.assertFalse(r["stopped_out"])
+
+    def test_cost_to_cost_lock_stops_out_at_the_lock(self):
+        r = desk.weapon_cost_to_cost_lock(
+            entry_price=100.0, fee_per_unit=0.12, last_price=99.9,
+            highest_since_entry=100.2, consecutive_losses=0,
+            bar_volatility_pct=3.0)
+        self.assertEqual(r["gear"], "volatile")
+        self.assertTrue(r["stopped_out"])
+
+    def test_scam_wick_shield_refuses_one_venue_wick(self):
+        r = desk.weapon_scam_wick_shield(
+            candle={"open": 100.0, "high": 112.0, "low": 99.5, "close": 100.5},
+            other_venue_closes={"delta": 100.2, "binance": 100.4, "bybit": 100.1})
+        self.assertTrue(r["scam_wick_detected"])
+        self.assertTrue(r["signal_refused"])
+        self.assertEqual(r["owner_point"], 3)
+
+    def test_scam_wick_shield_passes_honest_candle(self):
+        r = desk.weapon_scam_wick_shield(
+            candle={"open": 100.0, "high": 100.8, "low": 99.7, "close": 100.4},
+            other_venue_closes={"delta": 100.2, "binance": 100.4, "bybit": 100.1})
+        self.assertFalse(r["scam_wick_detected"])
+        self.assertFalse(r["signal_refused"])
+
+    def test_news_straddle_needs_the_threshold(self):
+        quiet = desk.weapon_news_straddle_sniper(price_before=100.0, spike_return_pct=1.0,
+                                                 size_inr=100.0, spike_threshold_pct=3.0)
+        self.assertFalse(quiet["triggered"])
+        spike = desk.weapon_news_straddle_sniper(price_before=100.0, spike_return_pct=4.2,
+                                                 size_inr=100.0, spike_threshold_pct=3.0)
+        self.assertTrue(spike["triggered"])
+        self.assertEqual(spike["legs"], ["long_paper", "short_paper"])
+
+
+class MissionHubTests(unittest.TestCase):
+    def test_hub_consolidates_capital_ladder_weapons_and_honesty(self):
+        h = desk.mission_hub()
+        self.assertEqual(h["capital_plan"]["seed_inr"], 1000)
+        self.assertEqual(h["capital_plan"]["seed_type"], "one_time_lifetime")
+        self.assertEqual(h["capital_plan"]["venue_allocation"]["delta_exchange_india"], 1000)
+        self.assertEqual(h["milestone_ladder"][-1]["target_inr"], 800000)
+        self.assertEqual(set(h["weapons"]),
+                         {"cost_to_cost_lock", "scam_wick_shield", "news_straddle_sniper"})
+        self.assertTrue(h["honesty"]["reference_claims_unverified"])
+        self.assertFalse(h["real_money_order_path_exists"])
+
+    def test_hub_embeds_the_readiness_report_when_given(self):
+        r = desk.readiness(owner_go=False, paper_track_days=1,
+                           forward_paper_verified=False, council_dry_runs=0,
+                           exchange_setup_done=False)
+        h = desk.mission_hub(readiness_report=r)
+        self.assertFalse(h["readiness"]["ready_for_real_money"])
+        self.assertEqual(h["council"]["bots"], 12)
