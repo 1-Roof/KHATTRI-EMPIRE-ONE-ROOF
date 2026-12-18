@@ -81,13 +81,24 @@ Bare-digit rules are deliberately not enforced (see scanner docstring).
   agent sandbox's shallow fetch and is retracted. Consequence: the historical
   exposure of the two Gmail addresses **remains fully in git history** — the
   options in section 2 stand unchanged.
-- **GitHub secret scanning + push protection are NOT confirmed enabled** (API
-  shows `security_and_analysis: null`; the agent token cannot change repo
-  settings — 403). For a public repo GitHub offers secret scanning across the
-  **entire git history** for free. **Owner action: Settings → Code security →
-  enable Secret scanning + Push protection.** This is the one platform-side
-  protection the local gate cannot replace, because local scans see the current
-  tree while history keeps every past byte.
+- **GitHub Secret Protection + Push protection: ENABLED 2026-12-18** (owner
+  turned both on in Settings → Code security; verified by the owner's
+  screenshots — the agent's integration token cannot read the
+  `security_and_analysis` field either way, so the screenshots are the
+  evidence). This closes the platform-side gap: Secret Protection monitors the
+  **entire git history** for partner secret patterns (alerts go to partners for
+  public repos), and Push protection blocks pushes containing supported
+  secrets. Combined with the local public-surface gate (current tree) the two
+  layers now cover tree + history.
+- **Remaining OFF toggles (owner's choice, recommendations given):**
+  - *Dependabot alerts + Dependency graph* — **recommended ON** (free; catches
+    vulnerable dependencies; the dependency graph is required for alerts).
+  - *Private vulnerability reporting* — **recommended ON** (lets researchers
+    report privately instead of via public issues).
+  - *CodeQL analysis* — optional (UI setup wizard); secret/leak coverage is
+    already handled; CodeQL adds code-vulnerability scanning.
+  - *AI Scan features* — off is fine (they consume AI credits).
+  - *Copilot Autofix* — already ON (owner setting).
 - History exposure of the Gmail address (item 2.1) is permanent unless the
   owner rewrites history (NOT recommended — it breaks PR/CI provenance and
   "existing work disturb mat karo").
