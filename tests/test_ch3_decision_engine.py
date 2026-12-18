@@ -205,3 +205,13 @@ class CH3ChannelNameLockTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BrandAssetsStagePin(unittest.TestCase):
+    """Owner 2026-12-18: DP/banner artwork is the FINAL stage on every channel;
+    the ch3 direction sync step must keep carrying the lock."""
+
+    def test_ch3_sync_step_carries_brand_assets_stage(self):
+        text = open('.github/workflows/ch3-daily-produce.yml', encoding='utf-8').read()
+        self.assertIn('brand_assets_stage', text)
+        self.assertIn('FINAL production stage', text)

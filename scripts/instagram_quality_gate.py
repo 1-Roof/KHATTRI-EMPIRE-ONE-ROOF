@@ -79,6 +79,10 @@ ACTIVE_IDENTITY: dict[str, Any] = {
                        "automatic language adaptation; delivery and voice must "
                        "be smooth and natural (owner: 'ekdum smooth robotic "
                        "nahi') -- never robotic text-to-speech",
+    "brand_assets_stage": "DP + banner + final name = LAST stage (owner instruction "
+                          "2026-12-18); the owner provides the photo at the end -- no "
+                          "brand artwork blocks content work, and identity stays locked "
+                          "until owner_approved=True with the final name",
     "creative_reference": "IG nostalgia-cinematic-POV set 2026-12-18 "
                           "(nostalgic_worlds_ai, dreamora_worlds_ai, "
                           "3absy_ai_studio, dreams_makers1, tuboltsev.ai, "

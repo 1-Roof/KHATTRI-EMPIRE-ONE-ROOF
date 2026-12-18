@@ -571,3 +571,10 @@ class PatternLanguagePolicyPins(unittest.TestCase):
         self.assertIn("country-wise", policy)
         self.assertIn("robotic", policy)
         self.assertIn("smooth", policy)
+
+    def test_brand_assets_come_last_and_wait_for_owner(self):
+        from scripts.instagram_quality_gate import ACTIVE_IDENTITY
+        stage = ACTIVE_IDENTITY["brand_assets_stage"].lower()
+        self.assertIn("final name", stage)
+        self.assertIn("last", stage)
+        self.assertIn("owner", stage)
