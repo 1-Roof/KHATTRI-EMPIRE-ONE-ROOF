@@ -8,13 +8,9 @@
     "status": "unavailable_to_token"
   },
   "fail_on_open_critical": true,
-  "generated_at_utc": "2026-12-18T12:28:28.933569+00:00",
+  "generated_at_utc": "2026-12-18T12:46:15.712548+00:00",
   "manifest_changes": {
-    "added": [
-      ".github/dependabot.yml",
-      "config/free-tool-pins.json",
-      "requirements-test.txt"
-    ],
+    "added": [],
     "changed": [],
     "removed": []
   },
@@ -25,13 +21,13 @@
     "requirements-test.txt": "614dbee66d97d91fde954b42431da7ccd60bb809dc7234cf3364982d84186ead"
   },
   "method": "rule_based_baseline",
-  "previous_schema": null,
+  "previous_schema": "KHATTRI_DEPENDENCY_REVIEW_BASELINE_V1",
   "rule_verdicts": [
     {
-      "detail": "manifests moved since the last baseline; the reviewed merge dance (tests green, owner marker) is mandatory",
-      "result": "review_required",
+      "detail": "manifests unchanged",
+      "result": "no_change",
       "rule": "manifest_change_requires_green_tests",
-      "triggered": true
+      "triggered": false
     },
     {
       "detail": "alerts unreadable with this token; sweep gate authoritative",
@@ -48,5 +44,5 @@
   ],
   "schema": "KHATTRI_DEPENDENCY_REVIEW_BASELINE_V1",
   "secret_values_included": false,
-  "verdict": "changes_reviewed"
+  "verdict": "clean"
 }
