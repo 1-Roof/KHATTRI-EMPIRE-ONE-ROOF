@@ -1001,6 +1001,13 @@ class ScopedMetadataTests(unittest.TestCase):
             'scripts/instagram_quality_gate.py',
         }
         expected_changes |= {
+            # The 2026-12-18 plan-mapping bootstrap #4: the mandatory
+            # per-platform plan mapping and the One Roof brief wiring.
+            'config/platform-plan-mapping.json',
+            'docs/PLATFORM-PLAN-MAPPING.md',
+            'tests/test_platform_plan_mapping.py',
+        }
+        expected_changes |= {
             # The 2026-12-17 public-surface bootstrap #3: the public-repo
             # leak gate (scanner, allowlist, workflow, posture doc). Paths
             # registered, no check is relaxed.

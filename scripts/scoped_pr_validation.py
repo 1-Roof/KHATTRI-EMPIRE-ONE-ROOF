@@ -343,6 +343,12 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'tests/test_final_output_checklist.py',
     'scripts/facebook_quality_gate.py',
     'scripts/instagram_quality_gate.py',
+    # Registered by the 2026-12-18 plan-mapping bootstrap #4: the
+    # mandatory per-platform plan->bars->tiers->references mapping and
+    # the One Roof brief wiring that links it.
+    'config/platform-plan-mapping.json',
+    'docs/PLATFORM-PLAN-MAPPING.md',
+    'tests/test_platform_plan_mapping.py',
     # Registered by the 2026-12-17 public-surface bootstrap #3: the
     # public-repo leak gate (scanner, allowlist, workflow, posture doc).
     'scripts/public_surface_scan.py',
@@ -829,6 +835,12 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'scripts/visible_text_ai_ban.py',
     'tests/test_final_output_checklist.py',
     'scripts/instagram_quality_gate.py',
+    # Registered by the 2026-12-18 plan-mapping bootstrap #4: the
+    # mandatory per-platform plan->bars->tiers->references mapping and
+    # the One Roof brief wiring that links it.
+    'config/platform-plan-mapping.json',
+    'docs/PLATFORM-PLAN-MAPPING.md',
+    'tests/test_platform_plan_mapping.py',
     # Registered by the 2026-12-17 public-surface bootstrap #3: the
     # public-repo leak gate (scanner, allowlist, workflow, posture doc).
     'scripts/public_surface_scan.py',

@@ -653,6 +653,12 @@ jobs:
               'tests/test_final_output_checklist.py',
               'scripts/facebook_quality_gate.py',
               'scripts/instagram_quality_gate.py',
+              # Registered by the 2026-12-18 plan-mapping bootstrap #4: the
+              # mandatory per-platform plan->bars->tiers->references mapping and
+              # the One Roof brief wiring that links it.
+              'config/platform-plan-mapping.json',
+              'docs/PLATFORM-PLAN-MAPPING.md',
+              'tests/test_platform_plan_mapping.py',
               # Registered by the 2026-12-17 public-surface bootstrap #3: the
               # public-repo leak gate (scanner, allowlist, workflow, posture doc).
               'scripts/public_surface_scan.py',
@@ -1139,6 +1145,12 @@ jobs:
               'scripts/visible_text_ai_ban.py',
               'tests/test_final_output_checklist.py',
               'scripts/instagram_quality_gate.py',
+              # Registered by the 2026-12-18 plan-mapping bootstrap #4: the
+              # mandatory per-platform plan->bars->tiers->references mapping and
+              # the One Roof brief wiring that links it.
+              'config/platform-plan-mapping.json',
+              'docs/PLATFORM-PLAN-MAPPING.md',
+              'tests/test_platform_plan_mapping.py',
               # Registered by the 2026-12-17 public-surface bootstrap #3: the
               # public-repo leak gate (scanner, allowlist, workflow, posture doc).
               'scripts/public_surface_scan.py',
@@ -2535,6 +2547,7 @@ jobs:
                                           'config/pillar-brand-signature-contract.json',
                                           'config/pillar-security-contract.json',
                                           'config/pipeline-registry.json',
+                                          'config/platform-plan-mapping.json',
                                           'config/public-surface-allowlist.json',
                                           'config/scoped-pr-test-support.json',
                                           'config/strict-line-progression.json',
@@ -2590,6 +2603,7 @@ jobs:
                                           'docs/ONE-ROOF-STATUS.md',
                                           'docs/OWNER-PUBLISH-LOCK.md',
                                           'docs/OWNER-VAULT-AND-PROJECTS.md',
+                                          'docs/PLATFORM-PLAN-MAPPING.md',
                                           'docs/PUBLIC-REPO-SECURITY-POSTURE.md',
                                           'docs/REPOSITORY-HYGIENE.md',
                                           'docs/SCOREBOARD.md',
@@ -2964,6 +2978,7 @@ jobs:
                                           'tests/test_owner_voice_theme_preference_proposal.py',
                                           'tests/test_personal_vault.py',
                                           'tests/test_pillar_control_plane_report.py',
+                                          'tests/test_platform_plan_mapping.py',
                                           'tests/test_platform_policy_review_gate.py',
                                           'tests/test_production_gate.py',
                                           'tests/test_production_scoreboard.py',

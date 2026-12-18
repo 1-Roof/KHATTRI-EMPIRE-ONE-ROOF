@@ -1,0 +1,166 @@
+{
+  "schema": "PLATFORM_PLAN_MAPPING_V1",
+  "updated_utc": "2026-12-18T00:00:00Z",
+  "source_of_truth": "docs/EMPIRE-DIRECTION.md (2026-12-17 MASTER SPEC + append-only logs)",
+  "truth": "Every row maps one platform's PLAN to its mandatory BARS, TIERS and REFERENCES exactly as the owner's direction states them. Nothing here is invented: names, bans, gates and pending work are extracted from the master spec; enforcement fields record what is machine-enforced in this repository right now. INSTAGRAM references stay OWNER_LOCKED_ZERO_GUESSING -- that platform's reference/identity may only come from the owner's explicit concept (Zero Guessing rule).",
+  "universal": {
+    "tier_bar": "PREMIUM_100 -- 100-point rubric per channel, fail-closed on any defect (scripts/empire_premium_grade_gate.py)",
+    "tier_ladder": ["Master Luxury Tier", "God Tier / L5", "Ultimate Extreme God-Tier", "Tier 1 Sovereign Platinum (PREMIUM_100)"],
+    "platform_rule": "Har platform ki identity ke hisaab se; trading par video rules nahi",
+    "reference_rule": "Feel aur quality study karo; protected material copy nahi. Technique names only when verified.",
+    "output_checklist": "8-point output checklist per platform (scripts/final_output_checklist.py, 5-lane wiring)",
+    "universal_bans": ["Wikimedia on all 5 platforms incl. fallback/backup/source paths", "slideshow", "zoom-pan / Ken Burns camera zoom", "photos/real-person footage as animation", "AI mention/watermark in final videos", "exact reference copying"]
+  },
+  "platforms": {
+    "CH1_UNFORTUNATELY_HUMAN": {
+      "plan": {
+        "kaam": "USA audience ke liye English dark-psychology storytelling",
+        "gate": "Facts -> animation -> full video/audio review -> rights -> authorized publishing",
+        "agent_work": "Topic, research, script, production, SEO, analytics aur learning"
+      },
+      "bars": {
+        "platform_bar": "Original high-end animation, deep voice aur nuanced psychological claims",
+        "identity_note": "Anime style ban nahi hai",
+        "bans": ["Wikimedia", "slideshow", "zoom-pan", "random clips ya photos as animation"]
+      },
+      "tiers": ["Master Luxury Tier", "God Tier / L5", "PREMIUM_100"],
+      "references": ["MEMORIA -- cinematic look, lighting, motion aur storytelling feel"],
+      "status": "100% L5 God Tier infrastructure; MEMORIA chiaroscuro prompt locked in scripts/empire_studio_assets.py; Ken Burns banned; daily autopilot running in CI",
+      "pending_work": "Full-duration cinematic motion across every shot to permanently eradicate static slideshow fallback",
+      "enforcement": {
+        "frozen_stretch_gate": "scripts/ch2_render_technical_qc.py -- both media-QC layers refuse pixel-frozen stretches >= 2.0s (merged 2026-12-17)",
+        "evidence": ["scripts/ch2_render_technical_qc.py", "scripts/visible_text_ai_ban.py", "scripts/final_output_checklist.py"]
+      }
+    },
+    "CH2_TOONBAAZI": {
+      "plan": {
+        "kaam": "Original engaging animated episodes; long episodes 7-8 min",
+        "gate": "Duration -> animation/acting -> full review -> rights -> authorized publishing",
+        "agent_work": "Story, assets, voice, rendering, packaging aur audience growth"
+      },
+      "bars": {
+        "platform_bar": "Premium smooth 2.5D, expressive acting, expressions aur timing",
+        "preserve": "Existing useful work, assets aur voice (locked voice/assets)",
+        "bans": ["Wikimedia", "slideshow", "zoom-pan", "basic-cartoon substitute"]
+      },
+      "tiers": ["Master Luxury Tier", "Hard Toonz premium bar", "PREMIUM_100"],
+      "references": ["HARD TOONZ", "NOT YOUR TYPE"],
+      "status": "449.04s (7m 29s) master render receipt ready; 43 keyframes; review board 8/15 certified (render_technical_qc closed deterministically); cast locked (Golu=v22, Rocky=v55, Khattri=v25, Professor=v08)",
+      "pending_work": "Remaining 7 owner/creative review checks with named closure evidence; neural/viseme mouth & eye-blink alignment pass across all dialogue cues",
+      "enforcement": {
+        "review_board": "toonbaazi/production/episodes/tb-s01e01/review-status.json (8 pass / 7 pending, honest)",
+        "qc_measurement": "toonbaazi/output/tb-s01e01/evidence/render-technical-qc-measurement.json (motion 45.86 / 39 pictures / 0 freezes; lip_sync_reviewed: false)",
+        "evidence": ["toonbaazi/production/episodes/tb-s01e01/review-status.json", "toonbaazi/output/tb-s01e01/evidence/render-technical-qc-measurement.json", "tests/test_ch2_review_board.py"]
+      }
+    },
+    "CH3_DEEPTRACE": {
+      "plan": {
+        "kaam": "USA audience ke liye English real space missions, NASA discoveries aur human journeys",
+        "gate": "Facts -> original animation -> full video/audio review -> rights -> authorized publishing",
+        "agent_work": "Space research, fact-checking, script, animation, SEO aur analytics"
+      },
+      "bars": {
+        "platform_bar": "Original cinematic, anime-inspired space animation aur motivational storytelling",
+        "bans": ["Wikimedia", "slideshow", "zoom-pan", "fictional reference ko factual story banana nahi"]
+      },
+      "tiers": ["Master Luxury Tier", "PREMIUM_100"],
+      "references": ["SPACE BETWEEN STARS", "NASA (facts layer -- real missions, APOD, discoveries)"],
+      "status": "Live NASA APOD RSS ingestion active; anime-inspired space visual engine active; camera legs banned; media QC pass",
+      "pending_work": "Multi-layer depth and mote animation consistency across all generated space plates; automated fact-check evidence binding",
+      "enforcement": {
+        "evidence": ["ch3/", "tests/test_ch3_fact_check_gate.py", "tests/test_ch3_quality_gate.py"]
+      }
+    },
+    "INSTAGRAM": {
+      "plan": {
+        "kaam": "Distinct premium content; Veloce Desk cancelled",
+        "gate": "Identity -> full audiovisual review -> rights -> authorized publishing",
+        "agent_work": "Audience, topics, Reels, packaging aur growth (STANDBY -- locked)"
+      },
+      "bars": {
+        "platform_bar": "Distinct premium content -- identity only from owner's explicit concept",
+        "bans": ["Wikimedia", "slideshow", "zoom-pan (fallback mein bhi)", "invented brand identities (all previously guessed luxury brand names were dropped and must not propagate)"]
+      },
+      "tiers": ["Master Luxury Tier (on concept receipt)", "PREMIUM_100"],
+      "references": ["OWNER_LOCKED_ZERO_GUESSING"],
+      "status": "Veloce Desk cancelled; luxury brand guesses completely dropped; strictly held on standby pending owner's explicit concept",
+      "pending_work": "Awaiting owner's explicit concept/niche; upon receipt, wire brand strings, re-theme topic bank, and run quality gate",
+      "enforcement": {
+        "evidence": ["tests/test_instagram_readiness_gate.py", "tests/test_instagram_quality_gate.py"]
+      }
+    },
+    "FACEBOOK": {
+      "plan": {
+        "kaam": "Distinct Facebook-suitable premium content",
+        "gate": "Identity -> full review -> rights -> authorized publishing",
+        "agent_work": "Content, page-specific packaging, scheduling aur analytics"
+      },
+      "bars": {
+        "platform_bar": "Distinct Facebook identity; suitable CH2 work adapt ho sakta hai, blind copy nahi",
+        "bans": ["Wikimedia", "slideshow", "zoom-pan (fallback mein bhi)"]
+      },
+      "tiers": ["Master Luxury Tier", "PREMIUM_100"],
+      "references": ["Existing records se verify (identity/reuse sources)"],
+      "status": "facebook_crosspost_engine.py ready (80/100 readiness); strictly gated on verified CH2 release receipt",
+      "pending_work": "Once CH2 EP01 releases, execute native 4:5 / 16:9 packaging with burned-in sound-off subtitles and Meta rights verification",
+      "enforcement": {
+        "evidence": ["tests/test_facebook_asset_render_integration.py", "tests/test_facebook_quality_gate.py"]
+      }
+    },
+    "TRADING": {
+      "plan": {
+        "kaam": "Coordinated research, strategies, market monitoring, risk checks, paper ledger aur journal",
+        "gate": "Paper/read-only lock -> risk checks -> monitoring -> verified reporting",
+        "agent_work": "72 trading roles target; existing duties aur safeguards reuse (322 roles = target architecture only)"
+      },
+      "bars": {
+        "platform_bar": "Strong research, risk, security, testing aur honest simulated reporting",
+        "bans": ["real-money orders bina separate explicit owner GO", "profit/zero-loss claims bina evidence", "look-ahead bias / overfit / stale data / misleading claims", "backtest != live edge"]
+      },
+      "tiers": ["Canon L0 locked (trading_finance_access: false)"],
+      "references": ["Owner trading restrictions (corrections log: trading restrictions unchanged)"],
+      "status": "Canon L0 Locked; 0 real trades; paper risk monitoring active",
+      "pending_work": "Paper research journal, strategy backtest ledger, risk simulation scaffolding -- code complete + tested but HELD behind the FORBIDDEN_NAMES Trading Canon fence (owner decision: carve-out / owner-side placement / drop)",
+      "enforcement": {
+        "name_fence": "scripts/scoped_pr_validation.py FORBIDDEN_NAMES (trading|finance|financial|money|bank|jarvis) -- not relaxed, not dodged",
+        "evidence": ["scripts/scoped_pr_validation.py"]
+      }
+    },
+    "ONE_ROOF": {
+      "plan": {
+        "kaam": "Platforms, trading, agents, engineer, tools, memory aur decisions coordinate",
+        "gate": "Actual connections, scheduled work, recovery aur reporting verify",
+        "goal": "Free cloud par bina laptop/Arena autonomous 24/7 operation"
+      },
+      "bars": {
+        "platform_bar": "Measured autonomy without laptop; free-only infra with real evidence",
+        "bans": ["paid services", "fake claims", "speed claims without baseline"]
+      },
+      "tiers": ["Autonomy measured, never assumed"],
+      "references": ["Owner direction: 'zero manual, sab ek jagah One Roof'"],
+      "status": "12/12 workflows green; token lifecycle green; persistent state sync via GitHub Actions [skip ci]",
+      "pending_work": "Bridging remaining manual handoffs into unattended cloud scheduled jobs so end-to-end autonomy reaches 100% measured without laptop",
+      "enforcement": {
+        "evidence": ["docs/PUBLIC-REPO-SECURITY-POSTURE.md", "docs/PLATFORM-PLAN-MAPPING.md", "OWNER-BRIEF.md"]
+      }
+    },
+    "ENGINEER": {
+      "plan": {
+        "kaam": "Existing work investigate, fix, connect aur improve",
+        "gate": "Investigate -> fix -> test -> diff/secret checks -> independent security review -> safe deploy -> live verify",
+        "agent_work": "Engineering focused on actual video render quality and pipeline automation"
+      },
+      "bars": {
+        "platform_bar": "Holds bypass nahi, useful work overwrite nahi, unverified cleanup nahi",
+        "bans": ["renaming to evade guards", "check relaxation in scoped lane"]
+      },
+      "tiers": ["Scoped PR validation (deny-by-default allowlist)"],
+      "references": ["Owner rule: enforce not mapping and plan"],
+      "status": "Scoped PR validation & control plane verified; storage hygiene 0 residue; public-surface gate live",
+      "pending_work": "Focusing engineering directly on actual video render quality and pipeline automation rather than building extra redundant tools",
+      "enforcement": {
+        "evidence": ["scripts/scoped_pr_validation.py", "scripts/public_surface_scan.py"]
+      }
+    }
+  }
+}
