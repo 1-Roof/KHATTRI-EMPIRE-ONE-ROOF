@@ -73,6 +73,12 @@ Bare-digit rules are deliberately not enforced (see scanner docstring).
 
 ## 5. Residual risks + owner actions (once, no repeat)
 
+- **History status (2026-12-18, verified after a full fetch):** the default-branch
+  history is **intact** (~2,890 commits; the pinned backup/initial-head objects
+  resolve again). An earlier "history rebuilt" observation was an artifact of the
+  agent sandbox's shallow fetch and is retracted. Consequence: the historical
+  exposure of the two Gmail addresses **remains fully in git history** — the
+  options in section 2 stand unchanged.
 - **GitHub secret scanning + push protection are NOT confirmed enabled** (API
   shows `security_and_analysis: null`; the agent token cannot change repo
   settings — 403). For a public repo GitHub offers secret scanning across the
