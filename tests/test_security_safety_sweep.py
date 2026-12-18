@@ -40,9 +40,16 @@ class SweepWorkflowTests(unittest.TestCase):
                         "test_repository_hygiene",
                         "test_ci_checkout_scope",
                         "test_empire_322_roster",
+                        "dependabot/alerts",
                         "scripts/git_persist_state.py"):
             with self.subTest(command=command):
                 self.assertIn(command, self.text)
+
+    def test_dependabot_alerts_fail_on_critical_only(self):
+        self.assertIn("fail on open critical", self.text)
+        self.assertIn('"critical", 0) > 0', self.text)
+        self.assertIn("unavailable_to_token", self.text)
+        self.assertIn("security-events: read", self.text)
 
     def test_actions_are_registry_pinned(self):
         pins = self.registry["action_pins"]

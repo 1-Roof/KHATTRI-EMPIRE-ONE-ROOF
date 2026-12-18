@@ -53,6 +53,12 @@ Total: **322** roles (target 322).
 - Trading roles additionally carry `canon_l0_real_money_lock` — real money needs the owner's separate explicit GO.
 - Instagram roles carry `owner_locked_zero_guessing` — reference stays the locked marker.
 
+## Security enforcement (zero leakage)
+
+- Daily sweep: `.github/workflows/security-safety-sweep.yml` — public-surface scan, hygiene gate, 322-roster verify, direction validator, safety regressions, Dependabot alerts (fails on open critical).
+- Owner-verified GitHub toggles (2026-12-18): Secret Protection, Push protection, Dependency graph, Dependabot alerts, Malware alerts, Dependabot security + grouped updates, Private vulnerability reporting — recorded in `docs/PUBLIC-REPO-SECURITY-POSTURE.md`.
+- Repository secrets never enter agent-run CI; scans print presence only, never values.
+
 ## Named agents
 
 - Runtime agents: **12** · Creative agents: **22** (`config/agent-registry.json`, exact-allowlist fail-closed).
