@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "070c1397c6b9",
-  "edition_index": 59,
-  "title": "Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form #Shorts",
-  "source_domain": "SCIENCE.NASA.GOV",
+  "topic_id": "05552f1b97e0",
+  "edition_index": 60,
+  "title": "NASA Announces New Awards for 11 Innovative Aerospace Concepts #Shorts",
+  "source_domain": "NASA.GOV",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-18T15:31:42+00:00",
+  "generated_at": "2026-12-18T15:57:32+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What should you look for in Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What should you look for in Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form?\n\nNASA’s James Webb Space Telescope may have provided the first look at some of the earliest stars to form in the universe — “pristine” stars without elements heavier than hydrogen and helium. Researchers have long waited for direct evidence about the universe’s oldest stars, because what’s known to date about these “Population III stars” i\n\nSource: https://science.nasa.gov/missions/webb/evidence-stacks-up-nasas-webb-details-some-of-first-stars-to-form/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What would you verify first in NASA Announces New Awards for 11 Innovative Aerospace Concepts?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: NASA Announces New Awards for 11 Innovative Aerospace Concepts. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What would you verify first in NASA Announces New Awards for 11 Innovative Aerospace Concepts?\n\nNASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential to lead to breakthroughs ranging from radiation-protection therapy for astronauts on deep space missions to hopping robots that could explore one of Saturn’s moons. The multi-phase program funds early-s\n\nSource: https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form #Shorts",
-    "hook": "What should you look for in Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form?",
-    "caption": "What should you look for in Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form?\n\nNASA’s James Webb Space Telescope may have provided the first look at some of the earliest stars to form in the universe — “pristine” stars without elements heavier than hydrogen and helium. Researchers have long waited for direct evidence about the universe’s oldest stars, because what’s known to date about these “Population III stars” i\n\nSource: https://science.nasa.gov/missions/webb/evidence-stacks-up-nasas-webb-details-some-of-first-stars-to-form/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "Stars",
+    "seo_title": "NASA Announces New Awards for 11 Innovative Aerospace Concepts #Shorts",
+    "hook": "What would you verify first in NASA Announces New Awards for 11 Innovative Aerospace Concepts?",
+    "caption": "What would you verify first in NASA Announces New Awards for 11 Innovative Aerospace Concepts?\n\nNASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential to lead to breakthroughs ranging from radiation-protection therapy for astronauts on deep space missions to hopping robots that could explore one of Saturn’s moons. The multi-phase program funds early-s\n\nSource: https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Innovative",
     "search_terms": [
-      "Stars",
-      "Webb",
-      "Evidence",
-      "NASA’s",
-      "First",
-      "Form",
-      "look",
-      "Stacks",
-      "Details",
-      "James",
-      "Space",
-      "Telescope"
+      "Innovative",
+      "Concepts",
+      "NASA",
+      "program",
+      "Announces",
+      "Awards",
+      "Aerospace",
+      "NIAC",
+      "deep",
+      "verify",
+      "first",
+      "NASA’s"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "5028e02b9f828577d9daed0296b0f9310b0c2f8069af7e9d5d277b71a4dbac5f",
+    "source_sha256": "356141b334d02d217b0ae65d5c6d5bb5549874dbe8ad1ce73b11efe535e74e47",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,38 +65,38 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "EVIDENCE STACKS UP: NASA’S WEBB DETAILS SOME OF FIRST STARS TO FORM",
-      "caption": "What should you look for in Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form?",
-      "narration": "What should you look for in Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form?",
-      "image_prompt": "Dramatic documentary opening shot visualizing Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form"
+      "on_screen": "NASA ANNOUNCES NEW AWARDS FOR 11 INNOVATIVE AEROSPACE CONCEPTS",
+      "caption": "What would you verify first in NASA Announces New Awards for 11 Innovative Aerospace Concepts?",
+      "narration": "What would you verify first in NASA Announces New Awards for 11 Innovative Aerospace Concepts?",
+      "image_prompt": "Dramatic documentary opening shot visualizing NASA Announces New Awards for 11 Innovative Aerospace Concepts, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "NASA Announces New Awards for 11 Innovative Aerospace Concepts"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "NASA’S JAMES WEBB SPACE",
-      "caption": "NASA’s James Webb Space Telescope may have provided the first look at some of the earliest stars to form in the universe — “pristine” stars",
-      "narration": "NASA’s James Webb Space Telescope may have provided the first look at some of the earliest stars to form in the universe — “pristine” stars",
-      "image_prompt": "Close-up visual scene depicting NASA’s James Webb Space Telescope may have provided the first look at some of the earliest stars to form in the universe — “pristine” stars, crisp modern science and technology documentary photography",
-      "editorial_query": "Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form NASA’s James Webb Space Telescope may have provided the first look at some of the earliest stars to form in the universe — “pristine” stars"
+      "on_screen": "NASA’S INNOVATIVE ADVANCED CONCEPTS",
+      "caption": "NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential",
+      "narration": "NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential",
+      "image_prompt": "Close-up visual scene depicting NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential, crisp modern science and technology documentary photography",
+      "editorial_query": "NASA Announces New Awards for 11 Innovative Aerospace Concepts NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential"
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "RESEARCHERS HAVE LONG WAITED",
-      "caption": "Researchers have long waited for direct evidence about the universe’s oldest stars, because what’s known to date about these “Population",
-      "narration": "Researchers have long waited for direct evidence about the universe’s oldest stars, because what’s known to date about these “Population",
-      "image_prompt": "Wide atmospheric documentary frame showing Researchers have long waited for direct evidence about the universe’s oldest stars, because what’s known to date about these “Population, high contrast natural lighting, 8k",
-      "editorial_query": "Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form Researchers have long waited for direct evidence about the universe’s oldest stars, because what’s known to date about these “Population"
+      "on_screen": "THE MULTI-PHASE PROGRAM FUNDS",
+      "caption": "The multi-phase program funds early-s",
+      "narration": "The multi-phase program funds early-s",
+      "image_prompt": "Wide atmospheric documentary frame showing The multi-phase program funds early-s, high contrast natural lighting, 8k",
+      "editorial_query": "NASA Announces New Awards for 11 Innovative Aerospace Concepts The multi-phase program funds early-s"
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at evidence stacks up: nasa’s webb details some of first stars to form.",
-      "narration": "That discovery shifts how experts look at evidence stacks up: nasa’s webb details some of first stars to form.",
-      "image_prompt": "Futuristic cinematic perspective on Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form That discovery shifts how experts look at evidence stacks up: nasa’s webb details some of first stars to form."
+      "caption": "That discovery shifts how experts look at nasa announces new awards for 11 innovative aerospace concepts.",
+      "narration": "That discovery shifts how experts look at nasa announces new awards for 11 innovative aerospace concepts.",
+      "image_prompt": "Futuristic cinematic perspective on NASA Announces New Awards for 11 Innovative Aerospace Concepts, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "NASA Announces New Awards for 11 Innovative Aerospace Concepts That discovery shifts how experts look at nasa announces new awards for 11 innovative aerospace concepts."
     },
     {
       "shot_id": 5,
@@ -104,8 +104,8 @@
       "on_screen": "WATCH HOW NASA BREAKING",
       "caption": "Watch how NASA Breaking connects the key evidence behind this.",
       "narration": "Watch how NASA Breaking connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form Watch how NASA Breaking connects the key evidence behind this."
+      "image_prompt": "Detailed macro analytical lens on NASA Announces New Awards for 11 Innovative Aerospace Concepts, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "NASA Announces New Awards for 11 Innovative Aerospace Concepts Watch how NASA Breaking connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form, cinematic 9:16",
-      "editorial_query": "Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form What should you look for in Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing NASA Announces New Awards for 11 Innovative Aerospace Concepts, cinematic 9:16",
+      "editorial_query": "NASA Announces New Awards for 11 Innovative Aerospace Concepts What would you verify first in NASA Announces New Awards for 11 Innovative Aerospace Concepts?"
     }
   ],
   "voice_roles": [
@@ -127,22 +127,22 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form",
-        "url": "https://science.nasa.gov/missions/webb/evidence-stacks-up-nasas-webb-details-some-of-first-stars-to-form/",
-        "captured_at_utc": "2026-12-18T15:31:42+00:00",
-        "snapshot_text": "Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form — NASA’s James Webb Space Telescope may have provided the first look at some of the earliest stars to form in the universe — “pristine” stars without elements heavier than hydrogen and helium. Researchers have long waited for direct evidence about the universe’s oldest stars, because what’s known to date about these “Population III stars” i (Reported via NASA Breaking: https://science.nasa.gov/missions/webb/evidence-stacks-up-nasas-webb-details-some-of-first-stars-to-form/)",
-        "content_sha256": "070c1397c6b90c051dc96c76af449aac7e0617db775ec332b1337a0ed152d75e"
+        "title": "NASA Announces New Awards for 11 Innovative Aerospace Concepts",
+        "url": "https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/",
+        "captured_at_utc": "2026-12-18T15:57:32+00:00",
+        "snapshot_text": "NASA Announces New Awards for 11 Innovative Aerospace Concepts — NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential to lead to breakthroughs ranging from radiation-protection therapy for astronauts on deep space missions to hopping robots that could explore one of Saturn’s moons. The multi-phase program funds early-s (Reported via NASA Breaking: https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/)",
+        "content_sha256": "05552f1b97e0febea46ecb48a99c67300b2616d01caa23b676818cfee7cc6018"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "NASA’s James Webb Space Telescope may have provided the first look at some of the earliest stars to form in the universe — “pristine” stars without elements heavier than hydrogen and helium. Researchers have long waited for direct evidence about the universe’s oldest stars, because what’s known to date about these “Population III stars” i",
+        "text": "NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential to lead to breakthroughs ranging from radiation-protection therapy for astronauts on deep space missions to hopping robots that could explore one of Saturn’s moons. The multi-phase program funds early-s",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
   },
-  "lead_image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2026/12/STScI-01M4RGRNK1RM91ZMJHWVPRT7C6.jpg?w=1024&h=496&fit=clip"
+  "lead_image_url": "https://www.nasa.gov/wp-content/uploads/2026/12/2026-niac-ph-ii-web-graphic-banner-montage-final.png"
 }

@@ -4,6 +4,15 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
+      "signal_id": "05552f1b97e0-1",
+      "topic": "NASA Announces New Awards for 11 Innovative Aerospace Concepts #Shorts",
+      "observed_at_utc": "2026-12-18T15:57:32+00:00",
+      "source_url": "https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "05552f1b97e0febea46ecb48a99c67300b2616d01caa23b676818cfee7cc6018",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
       "signal_id": "070c1397c6b9-1",
       "topic": "Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form #Shorts",
       "observed_at_utc": "2026-12-18T15:31:42+00:00",
