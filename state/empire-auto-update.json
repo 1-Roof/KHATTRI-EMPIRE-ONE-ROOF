@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-18T05:57:51+00:00",
+  "updated_at_utc": "2026-12-18T12:53:51+00:00",
   "ok": true,
   "repository_ok": true,
   "cloud_host": {
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-18T05:57:40.910267+00:00",
+    "generated_at_utc": "2026-12-18T12:53:45.712362+00:00",
     "ok": true,
     "gates_checked": 6,
     "locked_lanes": [
@@ -80,21 +80,25 @@
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
     "tracked_videos": 51,
-    "total_video_views": 3931
+    "total_video_views": 3929
   },
   "live_signal_count": 7,
   "top_live_signals": [
     {
       "source": "NASA Breaking",
-      "title": "APOD: 2026 December 18 \u2013 Candidate GRB Lens Pair"
+      "title": "Perseverance Update: The Martian Graffiti Artist"
     },
     {
       "source": "Space.com",
-      "title": "NASA targeting Jan. 19 for bounceback launch of Boeing's Starliner astronaut taxi"
+      "title": "December's full moon is the biggest of 2026 \u2014 but will you notice the difference?"
     },
     {
       "source": "BBC Technology",
-      "title": "Anthropic unveils hundreds of potential biological AI discoveries"
+      "title": "Meta loses legal challenge against Ofcom's Online Safety Act fines"
+    },
+    {
+      "source": "Hacker News",
+      "title": "IP address retention by ISPs approved in Germany"
     },
     {
       "source": "Ars Technica",
@@ -102,15 +106,11 @@
     },
     {
       "source": "NASA Breaking",
-      "title": "A Gold View of the Blue Planet"
+      "title": "APOD: 2026 December 18 \u2013 Candidate GRB Lens Pair"
     },
     {
       "source": "Space.com",
-      "title": "On this day in space! Dec. 17, 2012: NASA's twin GRAIL spacecraft crash into the moon after running out of fue"
-    },
-    {
-      "source": "BBC Technology",
-      "title": "Crypto thefts soar past $9bn to new high, researchers say"
+      "title": "NASA targeting Jan. 19 for bounceback launch of Boeing's Starliner astronaut taxi"
     }
   ],
   "honesty_boundaries": {
