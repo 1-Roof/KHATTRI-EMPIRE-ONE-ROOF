@@ -35,12 +35,12 @@
     "contracts_valid": true,
     "endpoint": "https://youtube-uploader-qbs4.onrender.com/one-roof",
     "missing_checkpoints": [],
-    "observed_at_utc": "2026-12-18T19:03:23.266520Z",
+    "observed_at_utc": "2026-12-18T20:57:49.916319Z",
     "passed": 10,
     "state": "ONE_ROOF_CONTRACTS_VALID_NOT_LIVE",
     "total": 10
   },
-  "generated_at_utc": "2026-12-18T19:03:24+00:00",
+  "generated_at_utc": "2026-12-18T20:57:51+00:00",
   "lane_states": {
     "ch1": "OWNER_PROTECTED_STATUS_ONLY",
     "ch2": "BLOCKED_PRODUCTION_NOT_READY",
@@ -52,7 +52,7 @@
   "lanes": [
     {
       "blocker": "publish receipts (owner run) not recorded",
-      "evidence": "approved=233 pending=0 rejected=0",
+      "evidence": "approved=236 pending=0 rejected=0",
       "label": "YouTube \u2014 unfortunately human",
       "lane": "CH1",
       "live_state": "OWNER_PROTECTED_STATUS_ONLY",
