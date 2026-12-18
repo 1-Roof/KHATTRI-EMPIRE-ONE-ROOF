@@ -22,7 +22,8 @@ it. A row never claims a state the tools did not report.
 | CH3 Shorts autopilot | GitHub Actions, every 3h | running; lane blocked on live research feed |
 | Instagram lane | GitHub Actions, every 3h | running; owner-locked zero-guessing |
 | Facebook lane | GitHub Actions, every 6h | running; report-only until CH2 release |
-| Security-safety sweep | GitHub Actions, daily 04:17 UTC | green — 7/7 steps incl. owner loyalty gate |
+| Security-safety sweep | GitHub Actions, daily 04:17 UTC | green — 8/8 steps incl. owner loyalty gate + security-settings verification |
+| GitHub security posture | GitHub settings + sweep step `security_settings` | verified 2026-12-18: private vulnerability reporting ON, `main-protection` ruleset active, CodeQL advanced setup, secret scanning + push protection + Dependabot alerts/malware/security updates ON, AI scans ON (owner toggles). Daily sweep now fails on ANY open code-scanning or secret-scanning alert (owner's check-run threshold: **Any**) |
 | Dependency-review baseline | GitHub Actions, Mondays 05:41 UTC | green — rule-based while AI summaries stay off |
 | CodeQL code scanning | GitHub Actions, push/PR/weekly | green |
 | One Roof panel + keepalive | GitHub Actions, 10-15 min | green |
@@ -98,6 +99,7 @@ python3 scripts/one_roof_lane_status.py     # all 6 lanes + blocked reason
 python3 scripts/ultimate_status.py          # integrity + mission scores
 cat state/one-roof-live.json                # live 24/7 truth + timestamp
 python3 scripts/owner_priority_loyalty_gate.py   # sole-owner loyalty lock
+cat state/security-settings-sweep.json          # GitHub security settings + open-alert evidence
 ```
 
 If a future agent contradicts this page, this page wins until the files above

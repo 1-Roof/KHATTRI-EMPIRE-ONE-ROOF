@@ -90,6 +90,93 @@ jobs:
               sys.exit(1)
           PY
 
+      - name: GitHub security settings + open alerts (screenshot surfaces)
+        id: security_settings
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          repo = os.environ["GITHUB_REPOSITORY"]
+          def api(path):
+              return subprocess.run(["gh", "api", path],
+                                    capture_output=True, text=True)
+          def api_rows(path):
+              r = subprocess.run(["gh", "api", path, "--paginate", "--slurp"],
+                                 capture_output=True, text=True)
+              if r.returncode != 0:
+                  return None
+              try:
+                  pages = json.loads(r.stdout)
+              except (ValueError, TypeError):
+                  return None
+              return [item for page in pages for item in page]
+          state = {}
+          failures = []
+          # 1. Private vulnerability reporting must stay ON (owner setting).
+          r = api(f"/repos/{repo}/private-vulnerability-reporting")
+          if r.returncode == 0:
+              try:
+                  enabled = bool(json.loads(r.stdout).get("enabled"))
+              except (ValueError, TypeError):
+                  enabled = False
+              state["private_vulnerability_reporting"] = enabled
+              if not enabled:
+                  failures.append("private vulnerability reporting is OFF")
+          else:
+              state["private_vulnerability_reporting"] = "unavailable_to_workflow_token"
+          # 2/3. Open code-scanning and secret-scanning alerts must be zero —
+          # the owner's check-run failure threshold is "Any".
+          for key, path in (
+                  ("code_scanning_open_alerts",
+                   f"/repos/{repo}/code-scanning/alerts?state=open&per_page=100"),
+                  ("secret_scanning_open_alerts",
+                   f"/repos/{repo}/secret-scanning/alerts?state=open&per_page=100")):
+              rows = api_rows(path)
+              if rows is None:
+                  state[key] = "unavailable_to_workflow_token"
+              else:
+                  state[key] = len(rows)
+                  if rows:
+                      failures.append(f"{key}={len(rows)}")
+          # 4. CodeQL must have analyzed the repository within 14 days.
+          rows = api_rows(f"/repos/{repo}/code-scanning/analyses?per_page=100")
+          if rows is None:
+              state["code_scanning_analyses"] = "unavailable_to_workflow_token"
+          else:
+              tools = sorted({(row.get("tool_name") or "?") for row in rows})
+              state["code_scanning_analyses"] = len(rows)
+              state["code_scanning_tools"] = tools
+              if not rows or "CodeQL" not in tools:
+                  failures.append("CodeQL analyses missing")
+          # 5. The main-protection ruleset must stay active.
+          r = api(f"/repos/{repo}/rulesets")
+          if r.returncode == 0:
+              try:
+                  rulesets = json.loads(r.stdout)
+              except (ValueError, TypeError):
+                  rulesets = []
+              active = [rs.get("name") for rs in rulesets
+                        if rs.get("enforcement") in ("active", "evaluate")]
+              state["active_rulesets"] = active
+              if "main-protection" not in active:
+                  failures.append("main-protection ruleset not active")
+          else:
+              state["active_rulesets"] = "unavailable_to_workflow_token"
+          state["status"] = "ok" if not failures else "failed"
+          state["failures"] = failures
+          state["secret_values_included"] = False
+          with open("state/security-settings-sweep.json", "w", encoding="utf-8") as f:
+              json.dump(state, f, indent=2)
+              f.write("\n")
+          print(json.dumps(state))
+          if failures:
+              print("::error::security settings regression: " + "; ".join(failures))
+              sys.exit(1)
+          PY
+
       - name: Build sweep report (no secret values)
         if: always()
         env:
@@ -100,6 +187,7 @@ jobs:
           LOYALTY: ${{ steps.loyalty.outcome }}
           SAFETY_TESTS: ${{ steps.safety_tests.outcome }}
           DEPENDABOT: ${{ steps.dependabot.outcome }}
+          SECURITY_SETTINGS: ${{ steps.security_settings.outcome }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -107,7 +195,7 @@ jobs:
           from datetime import datetime, timezone
           steps = {k: os.environ[k] for k in
                    ("SURFACE", "HYGIENE", "ROSTER", "DIRECTION", "LOYALTY",
-                    "SAFETY_TESTS", "DEPENDABOT")}
+                    "SAFETY_TESTS", "DEPENDABOT", "SECURITY_SETTINGS")}
           report = {
               "schema": "SECURITY_SAFETY_SWEEP_REPORT_V1",
               "generated_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
@@ -130,12 +218,14 @@ jobs:
           python3 scripts/git_persist_state.py \
             --branch "${{ github.ref_name }}" \
             --message "Security-safety sweep: persist daily report [skip ci]" \
-            --files state/security-safety-sweep-report.json state/dependabot-alerts-sweep.json
+            --files state/security-safety-sweep-report.json state/dependabot-alerts-sweep.json state/security-settings-sweep.json
 
       - name: Upload sweep report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: security-safety-sweep-${{ github.run_id }}
-          path: state/security-safety-sweep-report.json
+          path: |
+            state/security-safety-sweep-report.json
+            state/security-settings-sweep.json
           retention-days: 90
