@@ -154,6 +154,12 @@ jobs:
           echo "ready=$READY" >> "$GITHUB_OUTPUT"
           cat runtime/ch3-autopilot/preflight.json
 
+      - name: Promote the quality-passing daily draft to the current-draft slot
+        if: steps.gates.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          cp "$DRAFT_PATH" ch3/production/drafts/CH3-DRAFT-001.json
+
       - name: Auto-wire Free GPU Bridge for CH3 frames (falls back to 10x CPU Forensic Cinema)
         if: steps.gates.outputs.ready == 'true'
         env:
@@ -263,6 +269,33 @@ jobs:
           print('::%s title=Telegram delivery::telegram sent=%s reason=%s' % ('notice' if ok else 'error', str(ok).lower(), reason))
           NOTIFYCHK
 
+      - name: Record the publish verdict receipt (what happened this cycle, never ambiguous)
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime, json, pathlib
+          result_path = pathlib.Path("runtime/ch3-autopilot/publish-result.json")
+          verdict = {"schema": "CH3_PUBLISH_VERDICT_V1"}
+          if result_path.is_file():
+              try:
+                  verdict.update(json.loads(result_path.read_text(encoding="utf-8")))
+              except (OSError, json.JSONDecodeError):
+                  verdict.update({"published": False, "reason": "publish_result_unreadable"})
+          else:
+              verdict.update({"published": False,
+                              "reason": "publish_step_did_not_run_this_cycle"})
+          verdict["recorded_at_utc"] = datetime.datetime.now(
+              datetime.timezone.utc).isoformat().replace("+00:00", "Z")
+          pathlib.Path("state/ch3-publish-latest.json").write_text(
+              json.dumps(verdict, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          summary = {k: verdict.get(k) for k in
+                     ("published", "video_id", "privacy", "creds_present",
+                      "authorized_env", "refused_reason", "reason")}
+          print(json.dumps(summary, indent=2))
+          print("::notice::CH3-PUBLISH-VERDICT " + json.dumps(summary, sort_keys=True))
+          PY
+
       - name: Notify owner immediately on CH3 pipeline error
         if: failure()
         env:
@@ -364,7 +397,7 @@ jobs:
           else
             echo "render outcome=${{ steps.render_dedup.outcome }}; skipping rendered-video & strip persist"
           fi
-          FILES="state/ch3-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json state/voice-theme-heal-log.json state/ch3-tts-last-error.json ch3/production/first-asset-manifest.json ch3/production/daily/CH3-DAILY-LATEST.json"
+          FILES="state/ch3-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json state/voice-theme-heal-log.json state/ch3-tts-last-error.json ch3/production/first-asset-manifest.json ch3/production/daily/CH3-DAILY-LATEST.json config/ch3-trend-signals.json ch3/production/drafts/CH3-DRAFT-001.json state/ch3-publish-latest.json"
           # One precise exception to the always-persist rule: YouTube's daily
           # upload cap (uploadLimitExceeded, HTTP 400 -- observed 2026-12-14,
           # ten uploads deep) is external and resets within hours, so burning

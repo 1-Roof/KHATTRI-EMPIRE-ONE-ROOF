@@ -38,6 +38,9 @@ ROTATION_STATE_REL = Path("state/ch3-topic-rotation.json")
 SIGNALS_REL = Path("config/ch3-trend-signals.json")
 VOICE_IDENTITY_REL = Path("config/ch3-voice-identity.json")
 DAILY_DRAFT_REL = Path("ch3/production/daily/CH3-DAILY-LATEST.json")
+# Mirrors config/ch3-trend-feed-contract.json (CH3_TREND_FEED_CONTRACT_V1).
+SIGNAL_FRESHNESS_HOURS_MAX = 72
+SIGNAL_ROWS_MAX = 30
 
 # Owner niche rule (re-pin 2026-12-15): Space/NASA is CH3's COMMON
 # topic -- real space missions, discoveries and human journeys as
@@ -719,6 +722,84 @@ def pick_unseen_item(
     return chosen_with_ed
 
 
+def _record_signal(root: Path, draft: dict[str, Any], *, snapshot_path: str) -> None:
+    """Record this real fetch as contract-compliant, source-attributed signals.
+
+    The channel-kit lane gate refuses CH3 while the live trend feed in
+    ``config/ch3-trend-signals.json`` is empty. Every row here is copied from
+    the preserved fetch evidence in the draft (CH3_SOURCE_EVIDENCE_V1) --
+    nothing is invented: the https URL, the captured UTC time and the
+    snapshot text hash come straight from the fetch, and each row is bound to
+    the file that still holds its exact snapshot text. Rows past the
+    contract's 72-hour freshness window stay as named history and are marked
+    stale, never deleted silently.
+    """
+    evidence = draft.get("source_evidence")
+    sources = evidence.get("sources") if isinstance(evidence, dict) else None
+    if not isinstance(sources, list):
+        sources = []
+    path = root / SIGNALS_REL
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(doc, dict):
+            doc = {}
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        doc = {}
+    rows = doc.get("signals")
+    rows = [row for row in rows if isinstance(row, dict)] if isinstance(rows, list) else []
+    now = datetime.now(timezone.utc)
+    topic_id = str(draft.get("topic_id") or "signal")
+    for index, src in enumerate(sources):
+        if not isinstance(src, dict):
+            continue
+        url = str(src.get("url") or "")
+        if not url.startswith("https://"):
+            continue
+        signal_id = f"{topic_id}-{index + 1}"
+        rows = [row for row in rows if row.get("signal_id") != signal_id]
+        rows.append({
+            "signal_id": signal_id,
+            "topic": str(draft.get("title") or src.get("title") or "")[:200],
+            "observed_at_utc": str(
+                src.get("captured_at_utc") or now.isoformat().replace("+00:00", "Z")
+            ),
+            "source_url": url,
+            "snapshot_path": snapshot_path,
+            "snapshot_sha256": str(src.get("content_sha256") or ""),
+            "evidence_state": "hash_bound_snapshot",
+        })
+    kept: list[dict[str, Any]] = []
+    for row in rows[-SIGNAL_ROWS_MAX:]:
+        row = dict(row)
+        try:
+            observed = datetime.fromisoformat(
+                str(row.get("observed_at_utc")).replace("Z", "+00:00")
+            )
+            age_hours = (now - observed).total_seconds() / 3600.0
+        except ValueError:
+            age_hours = float("inf")
+        if age_hours > SIGNAL_FRESHNESS_HOURS_MAX:
+            row["evidence_state"] = "stale_freshness_window_passed"
+        kept.append(row)
+    kept.sort(key=lambda row: str(row.get("observed_at_utc")), reverse=True)
+    document = {
+        "schema": "CH3_TREND_SIGNALS_V1",
+        "channel": "CH3",
+        "feed_state": "LIVE_SOURCE_ATTRIBUTED" if kept else "EMPTY_NO_LIVE_SOURCE",
+        "signals": kept,
+        "network_fetch_performed": True,
+        "truth": (
+            "Live primary-source signals recorded by ch3_live_feed.py from "
+            "preserved fetch evidence: each row's snapshot_sha256 binds it to "
+            "the captured text at snapshot_path. Rows past the 72h freshness "
+            "window are marked stale, never deleted silently."
+        ),
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n",
+                    encoding="utf-8")
+
+
 def run_live(
     *,
     root: Path = ROOT,
@@ -779,6 +860,11 @@ def run_live(
     target = out_path or (root / DAILY_DRAFT_REL)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(draft, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    snapshot_rel = (
+        str(target.relative_to(root)) if target.is_relative_to(root) else str(target)
+    )
+    _record_signal(root, draft, snapshot_path=snapshot_rel)
 
     return {
         "ok": True,

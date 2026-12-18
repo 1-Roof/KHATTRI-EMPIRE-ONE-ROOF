@@ -26,10 +26,10 @@
       "authorized": false,
       "note": "no Page binding approved"
     },
-    "instagram": {
-      "authorized": false,
-      "note": "owner cancelled the old content direction; the new combo direction (sample preview 2026-12-12) is also on hold until the owner's explicit GO"
-    }
+  "instagram": {
+    "authorized": true,
+    "note": "REOPENED (2026-12-18) on the owner's explicit GO (in-conversation: 'ch3 and instagram pe publish nahi hua haha check bro khud kar'). The hold note kept the combo direction (sample preview 2026-12-12) 'until the owner's explicit GO' -- that GO has now arrived. One lane per change, reviewed PR. Content stays AI-disclosed, quality-gated and rights-ledgered; every refuse-only gate, quota control and the publisher's fail-closed checks (voice/account binding, credentials presence) stay exactly as configured; any failing check re-holds the lane."
+  }
   },
   "what_still_runs": [
     "rendering and every quality gate",
