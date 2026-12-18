@@ -1,7 +1,7 @@
 {
   "schema": "CH3_TOPIC_ROTATION_V1",
-  "edition_index": 54,
-  "last_url": "https://www.nasa.gov/general/nasa-updates-exploration-architecture-to-align-with-space-policy/",
+  "edition_index": 55,
+  "last_url": "https://www.nasa.gov/news-release/nasa-leaders-gene-kranz-to-discuss-moon-base-mission-control/",
   "used_urls": [
     "https://science.nasa.gov/image-article/apod-2011-october-8-messengers-first-day-2/",
     "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o?at_medium=RSS&at_campaign=rss",
@@ -56,8 +56,9 @@
     "https://science.nasa.gov/earth/earth-observatory/terras-parting-shot/",
     "https://www.nasa.gov/image-article/northern-coalsack-nebula/",
     "https://www.space.com/space-exploration/launches-spacecraft/arianespace-ariane-6-va272-launch-european-weather-satellite",
-    "https://www.nasa.gov/general/nasa-updates-exploration-architecture-to-align-with-space-policy/"
+    "https://www.nasa.gov/general/nasa-updates-exploration-architecture-to-align-with-space-policy/",
+    "https://www.nasa.gov/news-release/nasa-leaders-gene-kranz-to-discuss-moon-base-mission-control/"
   ],
-  "updated_at": "2026-12-17T19:57:45+00:00",
+  "updated_at": "2026-12-18T00:39:36+00:00",
   "last_theme": "space"
 }
