@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-18T12:53:51+00:00",
+  "updated_at_utc": "2026-12-18T13:26:09+00:00",
   "ok": true,
   "repository_ok": true,
   "cloud_host": {
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-18T12:53:45.712362+00:00",
+    "generated_at_utc": "2026-12-18T13:25:52.493128+00:00",
     "ok": true,
     "gates_checked": 6,
     "locked_lanes": [
@@ -90,7 +90,7 @@
     },
     {
       "source": "Space.com",
-      "title": "December's full moon is the biggest of 2026 \u2014 but will you notice the difference?"
+      "title": "Mystery radio signal from nearby star could be coming from a hidden planet"
     },
     {
       "source": "BBC Technology",
@@ -98,7 +98,7 @@
     },
     {
       "source": "Hacker News",
-      "title": "IP address retention by ISPs approved in Germany"
+      "title": "Show HN: Everything Is Shit Now"
     },
     {
       "source": "Ars Technica",
@@ -110,7 +110,7 @@
     },
     {
       "source": "Space.com",
-      "title": "NASA targeting Jan. 19 for bounceback launch of Boeing's Starliner astronaut taxi"
+      "title": "December's full moon is the biggest of 2026 \u2014 but will you notice the difference?"
     }
   ],
   "honesty_boundaries": {
