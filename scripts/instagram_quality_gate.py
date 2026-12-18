@@ -69,6 +69,21 @@ ACTIVE_IDENTITY: dict[str, Any] = {
     "brand_name": "",
     "note": "pending owner name pick (options offered 2026-12-18); "
             "cancelled identity: Veloce Desk (owner direction 2026-12-13)",
+    # Content direction locked by owner 2026-12-18 (40M-view reference set):
+    # a mixed pattern -- kabhi dark emotional, kab mix -- never one note.
+    "niche": "nostalgia cinematic AI POV (childhood cartoons grown up, "
+             "old neighbourhoods, memories) + dark emotional duality + hybrid",
+    "pattern_rotation": ["nostalgia", "nostalgia", "dark_emotional",
+                         "nostalgia", "hybrid"],
+    "language_policy": "English-first for the global audience; country-wise "
+                       "automatic language adaptation; delivery and voice must "
+                       "be smooth and natural (owner: 'ekdum smooth robotic "
+                       "nahi') -- never robotic text-to-speech",
+    "creative_reference": "IG nostalgia-cinematic-POV set 2026-12-18 "
+                          "(nostalgic_worlds_ai, dreamora_worlds_ai, "
+                          "3absy_ai_studio, dreams_makers1, tuboltsev.ai, "
+                          "s1408tudio, soft_respawn) -- matched on the FREE "
+                          "stack, reference assets never copied",
 }
 
 
