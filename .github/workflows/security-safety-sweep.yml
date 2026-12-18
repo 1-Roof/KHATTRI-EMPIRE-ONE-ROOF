@@ -40,6 +40,10 @@ jobs:
         id: direction
         run: python3 scripts/empire_direction_validator.py
 
+      - name: Owner priority & loyalty gate (KHATTRI sole-owner lock)
+        id: loyalty
+        run: python3 scripts/owner_priority_loyalty_gate.py
+
       - name: Safety regressions (public surface, hygiene, checkout scope, roster)
         id: safety_tests
         env:
@@ -93,6 +97,7 @@ jobs:
           HYGIENE: ${{ steps.hygiene.outcome }}
           ROSTER: ${{ steps.roster.outcome }}
           DIRECTION: ${{ steps.direction.outcome }}
+          LOYALTY: ${{ steps.loyalty.outcome }}
           SAFETY_TESTS: ${{ steps.safety_tests.outcome }}
           DEPENDABOT: ${{ steps.dependabot.outcome }}
         run: |
@@ -101,8 +106,8 @@ jobs:
           import json, os
           from datetime import datetime, timezone
           steps = {k: os.environ[k] for k in
-                   ("SURFACE", "HYGIENE", "ROSTER", "DIRECTION", "SAFETY_TESTS",
-                    "DEPENDABOT")}
+                   ("SURFACE", "HYGIENE", "ROSTER", "DIRECTION", "LOYALTY",
+                    "SAFETY_TESTS", "DEPENDABOT")}
           report = {
               "schema": "SECURITY_SAFETY_SWEEP_REPORT_V1",
               "generated_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),

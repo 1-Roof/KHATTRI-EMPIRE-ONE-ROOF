@@ -55,7 +55,8 @@ Total: **322** roles (target 322).
 
 ## Security enforcement (zero leakage)
 
-- Daily sweep: `.github/workflows/security-safety-sweep.yml` — public-surface scan, hygiene gate, 322-roster verify, direction validator, safety regressions, Dependabot alerts (fails on open critical).
+- Daily sweep: `.github/workflows/security-safety-sweep.yml` — public-surface scan, hygiene gate, 322-roster verify, direction validator, owner priority & loyalty gate, safety regressions, Dependabot alerts (fails on open critical).
+- Sole-owner loyalty (KHATTRI): `config/owner-khattri-priority-loyalty-charter.json` + `scripts/owner_priority_loyalty_gate.py` — priority-1 owner lock and seven loyalty oaths, verified daily by the sweep, and required intact by `scripts/owner_publish_lock.py` (state `BLOCKED_LOYALTY_CHARTER`) before any lane on any platform publishes.
 - Owner-verified GitHub toggles (2026-12-18): Secret Protection, Push protection, Dependency graph, Dependabot alerts, Malware alerts, Dependabot security + grouped updates, Private vulnerability reporting — recorded in `docs/PUBLIC-REPO-SECURITY-POSTURE.md`.
 - Repository secrets never enter agent-run CI; scans print presence only, never values.
 

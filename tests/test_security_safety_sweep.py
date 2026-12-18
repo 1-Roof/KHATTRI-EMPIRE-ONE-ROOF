@@ -36,6 +36,7 @@ class SweepWorkflowTests(unittest.TestCase):
                         "scripts/hygiene_gate.py",
                         "scripts/empire_322_roster.py --verify",
                         "scripts/empire_direction_validator.py",
+                        "scripts/owner_priority_loyalty_gate.py",
                         "test_public_surface_scan",
                         "test_repository_hygiene",
                         "test_ci_checkout_scope",
@@ -68,6 +69,12 @@ class SweepWorkflowTests(unittest.TestCase):
     def test_report_carries_no_secret_values(self):
         self.assertIn('"secret_values_included": False', self.text)
         self.assertIn("SECURITY_SAFETY_SWEEP_REPORT_V1", self.text)
+
+    def test_owner_loyalty_gate_runs_daily_and_is_receipted(self):
+        self.assertIn("id: loyalty", self.text)
+        self.assertIn("LOYALTY: ${{ steps.loyalty.outcome }}", self.text)
+        self.assertIn('"LOYALTY"', self.text)
+        self.assertIn("KHATTRI sole-owner lock", self.text)
 
 
 if __name__ == "__main__":

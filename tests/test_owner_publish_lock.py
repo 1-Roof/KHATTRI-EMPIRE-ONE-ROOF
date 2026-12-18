@@ -28,6 +28,32 @@ def _write(root: Path, document) -> None:
     path.write_text(json.dumps(document), encoding="utf-8")
 
 
+def _charter_document():
+    return {
+        "schema": lock.CHARTER_SCHEMA,
+        "version": 1,
+        "supreme_owner": "KHATTRI",
+        "priority_order": ["1_OWNER_KHATTRI_TIME_SAFETY_AND_CONTROL",
+                           "2_TREASURY_VAULT_100_AND_EMPIRE_170_LAYER_SECURITY"],
+        "loyalty_oaths": {
+            "zero_secret_or_token_leak": True,
+            "zero_permanent_video_or_asset_deletion": True,
+            "zero_unauthorized_money_movement": True,
+            "zero_bypass_of_rule_40_or_owner_gates": True,
+            "zero_fake_readiness_or_fabricated_rpm": True,
+            "zero_nag_spam_respects_owner_peace": True,
+            "airgapped_5_channel_zero_mix_enforced": True,
+        },
+    }
+
+
+def _write_charter(root: Path, document=None) -> None:
+    path = root / lock.CHARTER_REL
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(document if document is not None
+                               else _charter_document()), encoding="utf-8")
+
+
 def _document(state="LOCKED", lanes=None):
     return {
         "schema": lock.SCHEMA,
@@ -87,6 +113,7 @@ class LockSemanticsTests(unittest.TestCase):
         self._tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self._tmp.cleanup)
         self.root = Path(self._tmp.name)
+        _write_charter(self.root)
 
     def test_open_plus_a_named_lane_authorizes_only_that_lane(self):
         _write(self.root, _document(state="OPEN", lanes={
@@ -285,6 +312,70 @@ class LiveRefusalTests(unittest.TestCase):
         )
         if ig_res["lock_state"] != "OPEN":
             self.assertFalse(ig_res["lock_authorized"])
+
+
+class LoyaltyCharterGateTests(unittest.TestCase):
+    """Sole-owner KHATTRI loyalty layer: publish refuses on charter drift."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.root = Path(self._tmp.name)
+        _write_charter(self.root)
+        _write(self.root, _document(state="OPEN", lanes={
+            "ch1": {"authorized": True},
+        }))
+
+    def test_intact_charter_authorizes_the_owner_opened_lane(self):
+        verdict = lock.evaluate("ch1", root=self.root)
+        self.assertIs(verdict["authorized"], True)
+        self.assertEqual(verdict["state"], "OWNER_AUTHORIZED")
+
+    def test_missing_charter_blocks_even_an_owner_opened_lane(self):
+        (self.root / lock.CHARTER_REL).unlink()
+        verdict = lock.evaluate("ch1", root=self.root)
+        self.assertIs(verdict["authorized"], False)
+        self.assertEqual(verdict["state"], "BLOCKED_LOYALTY_CHARTER")
+
+    def test_symlinked_charter_is_refused(self):
+        (self.root / lock.CHARTER_REL).unlink()
+        outside = Path(self._tmp.name).parent / "outside-charter.json"
+        outside.write_text(json.dumps(_charter_document()), encoding="utf-8")
+        (self.root / lock.CHARTER_REL).symlink_to(outside)
+        verdict = lock.evaluate("ch1", root=self.root)
+        self.assertIs(verdict["authorized"], False)
+        self.assertEqual(verdict["state"], "BLOCKED_LOYALTY_CHARTER")
+
+    def test_wrong_supreme_owner_blocks(self):
+        doc = _charter_document()
+        doc["supreme_owner"] = "NOT_KHATTRI"
+        _write_charter(self.root, doc)
+        verdict = lock.evaluate("ch1", root=self.root)
+        self.assertIs(verdict["authorized"], False)
+        self.assertEqual(verdict["state"], "BLOCKED_LOYALTY_CHARTER")
+        self.assertIn("supreme owner", verdict["reason"])
+
+    def test_broken_oath_blocks(self):
+        doc = _charter_document()
+        doc["loyalty_oaths"]["zero_secret_or_token_leak"] = False
+        _write_charter(self.root, doc)
+        verdict = lock.evaluate("ch1", root=self.root)
+        self.assertIs(verdict["authorized"], False)
+        self.assertEqual(verdict["state"], "BLOCKED_LOYALTY_CHARTER")
+
+    def test_wrong_priority_order_blocks(self):
+        doc = _charter_document()
+        doc["priority_order"][0] = "2_SOMETHING_ELSE_FIRST"
+        _write_charter(self.root, doc)
+        verdict = lock.evaluate("ch1", root=self.root)
+        self.assertIs(verdict["authorized"], False)
+        self.assertEqual(verdict["state"], "BLOCKED_LOYALTY_CHARTER")
+
+    def test_shipped_charter_is_intact_for_every_lane(self):
+        for lane in sorted(lock.KNOWN_LANES):
+            with self.subTest(lane=lane):
+                ok, note = lock._charter_intact(Path(lock.__file__).resolve().parents[1])
+                self.assertTrue(ok, note)
 
 
 if __name__ == "__main__":
