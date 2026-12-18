@@ -17,7 +17,7 @@
     "rule": "only video containers outside samples/ count as a master"
   },
   "ch2_review": {
-    "checks_exact_pass": 7,
+    "checks_exact_pass": 8,
     "checks_total": 15,
     "pending": [
       "animatic_retention",
@@ -25,7 +25,6 @@
       "dark_comedy_target_review",
       "original_plot_dialogue_and_composition_declaration",
       "owner_story_approval",
-      "render_technical_qc",
       "title_thumbnail_promise_match",
       "voice_consent_and_table_read"
     ]
@@ -36,12 +35,12 @@
     "contracts_valid": true,
     "endpoint": "https://youtube-uploader-qbs4.onrender.com/one-roof",
     "missing_checkpoints": [],
-    "observed_at_utc": "2026-12-17T22:31:37.972113Z",
+    "observed_at_utc": "2026-12-18T00:17:34.726631Z",
     "passed": 10,
     "state": "ONE_ROOF_CONTRACTS_VALID_NOT_LIVE",
     "total": 10
   },
-  "generated_at_utc": "2026-12-17T22:31:39+00:00",
+  "generated_at_utc": "2026-12-18T00:17:35+00:00",
   "lane_states": {
     "ch1": "OWNER_PROTECTED_STATUS_ONLY",
     "ch2": "BLOCKED_PRODUCTION_NOT_READY",
@@ -53,7 +52,7 @@
   "lanes": [
     {
       "blocker": "publish receipts (owner run) not recorded",
-      "evidence": "approved=209 pending=0 rejected=0",
+      "evidence": "approved=212 pending=0 rejected=0",
       "label": "YouTube \u2014 unfortunately human",
       "lane": "CH1",
       "live_state": "OWNER_PROTECTED_STATUS_ONLY",
