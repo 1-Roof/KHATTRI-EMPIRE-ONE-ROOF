@@ -36,6 +36,76 @@ DEFAULT_VISUAL_POLICY = {
 }
 
 
+def _active_brand() -> str:
+    """The owner-approved active Instagram identity.
+
+    Single source of truth: config/instagram-caption-seo-profile.json
+    (owner-approved combo direction, GO 2026-12-18). Older brand values in
+    legacy config can never win here: the cancelled identity must not render
+    or publish again (owner direction 2026-12-13).
+    """
+    path = ROOT / "config" / "instagram-caption-seo-profile.json"
+    try:
+        profile = json.loads(path.read_text(encoding="utf-8"))
+        brand = profile.get("brand_name") if isinstance(profile, dict) else None
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        brand = None
+    if not isinstance(brand, str) or not brand.strip():
+        raise ValueError("active Instagram identity profile is missing brand_name")
+    return brand.strip()
+
+
+# Owner red lines (2026-12-18, all five channels): photos, real-person
+# footage and random clips may never substitute animation; slideshow and
+# zoom-pan are banned even as fallbacks. The gate refuses any draft that
+# declares such a source or technique, so a banned fallback cannot reach a
+# render even if an engine regresses.
+BANNED_VISUAL_FALLBACK_KEYS = (
+    "photo", "photo_path", "photograph", "real_photo", "real_footage",
+    "footage", "footage_path", "stock", "stock_image", "stock_clip",
+    "random_clip", "clip_path", "wikimedia", "slideshow", "zoom_pan",
+    "zoompan", "ken_burns", "image_slideshow",
+)
+
+# Owner direction 2026-12-13: the Veloce Desk identity is cancelled. Any
+# draft still carrying it must fail closed -- the identity-migration step
+# rebrands to the owner-approved Khattri Visual Desk identity first.
+CANCELLED_IDENTITY_TOKENS = ("veloce",)
+
+
+def _cancelled_identity_hits(asset: dict[str, Any]) -> list[str]:
+    hits: list[str] = []
+    def walk(node: Any, path: str) -> None:
+        if isinstance(node, dict):
+            for key, value in node.items():
+                walk(value, f"{path}.{key}" if path else str(key))
+        elif isinstance(node, list):
+            for index, value in enumerate(node):
+                walk(value, f"{path}[{index}]")
+        elif isinstance(node, str):
+            lowered = node.casefold()
+            for token in CANCELLED_IDENTITY_TOKENS:
+                if token in lowered:
+                    hits.append(f"{path or 'asset'}:{token}")
+    walk(asset, "")
+    return hits
+
+
+def _banned_fallback_keys(asset: Any, path: str = "") -> list[str]:
+    hits: list[str] = []
+    if isinstance(asset, dict):
+        for key, value in asset.items():
+            key_folded = str(key).casefold()
+            here = f"{path}.{key}" if path else str(key)
+            if key_folded in BANNED_VISUAL_FALLBACK_KEYS:
+                hits.append(here)
+            hits.extend(_banned_fallback_keys(value, here))
+    elif isinstance(asset, list):
+        for index, value in enumerate(asset):
+            hits.extend(_banned_fallback_keys(value, f"{path}[{index}]"))
+    return hits
+
+
 def _visual_policy() -> dict[str, Any]:
     path = ROOT / "config" / "ig-reel-playbook.json"
     try:
@@ -56,11 +126,24 @@ def _visual_policy() -> dict[str, Any]:
     return merged
 
 
+def _visual_policy_for(asset: dict[str, Any]) -> dict[str, Any]:
+    """Identity-aware policy: only identity-bound drafts must carry the
+    owner-approved ACTIVE brand. Unbound drafts are the frozen generator's
+    raw self-QC output (it stamps its legacy brand by frozen contract), so
+    the legacy policy applies to them; the production boundary is the
+    identity-migration step, which binds the draft (identity_bound=true)
+    and scrubs every cancelled-identity token."""
+    policy = _visual_policy()
+    if isinstance(asset, dict) and asset.get("identity_bound") is True:
+        policy = {**policy, "channel_brand": _active_brand()}
+    return policy
+
+
 def evaluate_visible_text(asset: dict[str, Any]) -> dict[str, Any]:
     """Gate renderer-owned text layers; this is not OCR or raster-image review."""
     if not isinstance(asset, dict):
         return {"ok": False, "failures": ["visual_text_asset_invalid"], "scanned_fields": 0}
-    policy = _visual_policy()
+    policy = _visual_policy_for(asset)
     failures: list[str] = []
     scanned: list[tuple[str, str]] = []
     shots = asset.get("shots")
@@ -141,6 +224,17 @@ def evaluate_asset(asset: dict[str, Any]) -> dict[str, Any]:
         return {"ok": False, "failures": ["asset is not an object"]}
     visual_gate = evaluate_visible_text(asset)
     failures.extend(visual_gate.get("failures", []))
+    # Owner red lines (2026-12-18): banned visual fallbacks (photos/footage/
+    # clips substituting animation, slideshow, zoom-pan, Wikimedia) are
+    # refused in every path. Cancelled-identity tokens are refused at the
+    # production boundary (identity-bound drafts only): the frozen generator
+    # stamps its legacy brand in raw self-QC output by contract, and the
+    # identity-migration step must scrub every token before binding.
+    if asset.get("identity_bound") is True:
+        for hit in _cancelled_identity_hits(asset):
+            failures.append(f"cancelled_identity_token:{hit}")
+    for key_path in _banned_fallback_keys(asset):
+        failures.append(f"banned_visual_fallback_key:{key_path}")
     if asset.get("draft_placeholder") is not False:
         failures.append("draft_placeholder must be explicitly false for production-ready Instagram content")
 

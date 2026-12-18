@@ -23,6 +23,7 @@ import importlib.util
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -530,6 +531,81 @@ def _draw_karaoke_caption(
             cursor_x += ww
 
 
+def active_brand_name() -> str:
+    """Owner-approved active Instagram identity name (single config source)."""
+    profile_path = ROOT / "config" / "instagram-caption-seo-profile.json"
+    profile = json.loads(profile_path.read_text(encoding="utf-8"))
+    brand = profile.get("brand_name") if isinstance(profile, dict) else None
+    if not isinstance(brand, str) or not brand.strip():
+        raise ValueError("active Instagram identity profile is missing brand_name")
+    return brand.strip()
+
+
+def apply_active_identity(asset: dict) -> dict:
+    """Rebrand a generated draft to the owner-approved active Instagram identity.
+
+    The upstream generator (scripts/instagram_content_pipeline.py) is frozen
+    outside the scoped registry and still stamps the cancelled Veloce Desk
+    identity. This function is the fail-closed identity boundary: every
+    identity string is rewritten to the owner-approved Khattri Visual Desk
+    identity (combo direction sample 2026-12-12, explicit GO 2026-12-18),
+    and if any cancelled token survives anywhere in the document the
+    migration raises so the run stops before gates, render or publish.
+    """
+    if not isinstance(asset, dict):
+        raise ValueError("identity migration requires a draft object")
+    profile_path = ROOT / "config" / "instagram-caption-seo-profile.json"
+    profile = json.loads(profile_path.read_text(encoding="utf-8"))
+    brand = profile.get("brand_name") if isinstance(profile, dict) else None
+    if not isinstance(brand, str) or not brand.strip():
+        raise ValueError("active Instagram identity profile is missing brand_name")
+    brand = brand.strip()
+    hashtag = "#" + brand.replace(" ", "")
+
+    replacements = (
+        ("Disclosed AI visual storydesk by Veloce Desk.",
+         f"Disclosed AI visual storydesk by {brand}."),
+        ("Made with disclosed AI tools by Veloce Desk.",
+         f"Made with disclosed AI tools by {brand}."),
+        ("#VeloceDesk", hashtag),
+        ("Veloce Desk", brand),
+        ("VELOCE DESK", brand.upper()),
+        ("veloce desk", brand.casefold()),
+    )
+
+    def scrub(text: str) -> str:
+        def repl(match: "re.Match[str]") -> str:
+            token = match.group(0)
+            core = re.sub(r"[ _-]", "", token).casefold()
+            if core.endswith("desk"):
+                tight = brand.replace(" ", "")
+                return ("#" + tight) if token.startswith("#") else tight
+            return brand.split()[0]
+        return re.sub(r"#?veloce(?:[ _-]?desk)?", repl, text, flags=re.I)
+
+    def rewrite(node: Any) -> Any:
+        if isinstance(node, dict):
+            return {str(k): rewrite(v) for k, v in node.items()}
+        if isinstance(node, list):
+            return [rewrite(v) for v in node]
+        if isinstance(node, str):
+            out = scrub(node)
+            for old, new in replacements:
+                out = out.replace(old, new)
+            return out
+        return node
+
+    migrated = rewrite(asset)
+    migrated["studio_brand"] = brand.upper()
+    migrated["identity_bound"] = True
+    residue = json.dumps(migrated, ensure_ascii=False).casefold()
+    if "veloce" in residue:
+        raise ValueError(
+            "cancelled identity token survived migration — refusing to render"
+        )
+    return migrated
+
+
 def _render_cinema_frame(
     *,
     width: int,
@@ -548,7 +624,7 @@ def _render_cinema_frame(
     blend_alpha: float = 1.0,
     caption_cues: list[dict[str, Any]] | None = None,
     current_time_s: float = 0.0,
-    brand_tag: str = "VELOCE DESK",
+    brand_tag: str | None = None,
     edition_index: int = 1,
     layout_mode: str | None = None,
     fonts: dict[str, Any] | None = None,
@@ -668,7 +744,7 @@ def _render_cinema_frame(
     # 3. Minimalist Editorial Masthead
     mast_y = max(34, int(height * 0.048))
     mast_ink = (86, 58, 60, 235) if is_nostalgia else (248, 250, 255, 235)
-    draw.text((pad_x, mast_y), brand_tag.upper(), fill=mast_ink, font=fonts["badge"])
+    draw.text((pad_x, mast_y), (brand_tag or active_brand_name()).upper(), fill=mast_ink, font=fonts["badge"])
 
     # 4. Three-second design-grade HOOK/VALUE/SOLUTION/CTA glass card.
     card_box: tuple[int, int, int, int] | None = None

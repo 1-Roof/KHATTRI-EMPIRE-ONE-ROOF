@@ -99,6 +99,7 @@ jobs:
         run: python3 -m pip install --quiet -r requirements-render.txt
 
       - name: Fetch live primary-source signal and build CH3 Short draft (with self-heal retry)
+        id: draft
         if: ${{ (inputs.draft_path || 'ch3/production/daily/CH3-DAILY-LATEST.json') == 'ch3/production/daily/CH3-DAILY-LATEST.json' }}
         env:
           # env, not textual ${{ }} interpolation: a URL must never become
@@ -131,6 +132,7 @@ jobs:
             sleep 4
           done
           echo "::notice::DRAFT-DIAG title=$(python3 -c "import json;d=json.load(open('$DRAFT_PATH'));print(str(d.get('title') or d.get('topic_title'))[:90])" 2>/dev/null || echo unreadable) narration=$(python3 -c "import json;d=json.load(open('$DRAFT_PATH'));print(str(d.get('narration_text') or '')[:140].replace(chr(10),' '))" 2>/dev/null || echo unreadable)"
+          echo "found=true" >> "$GITHUB_OUTPUT"
 
       - name: Run CH3 readiness and fail-closed QC/fact-check gate chain
         id: gates

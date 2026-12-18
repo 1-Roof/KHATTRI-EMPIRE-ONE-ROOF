@@ -453,5 +453,76 @@ class InstagramCinemaAndResumableTests(unittest.TestCase):
             self.assertEqual(d1["asset"]["studio_brand"], "VELOCE DESK")
 
 
+class IdentityMigrationAndRedLineTests(unittest.TestCase):
+    """Owner red lines (2026-12-18) + identity migration fail-closed tests.
+
+    The identity NAME is the owner's pick and lives only in
+    config/instagram-caption-seo-profile.json -- these tests assert the
+    MACHINERY (migration, refusal, gates), never a specific name string.
+    """
+
+    def _active_brand(self) -> str:
+        from scripts.instagram_asset_render_engine import active_brand_name
+        return active_brand_name()
+
+    def _generated_draft(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "state").mkdir()
+            for fname in ("instagram-persona-strategy.json", "instagram-topic-bank.json"):
+                (root / "config").mkdir(exist_ok=True)
+                (root / "config" / fname).write_text(
+                    (ROOT / "config" / fname).read_text(encoding="utf-8"), encoding="utf-8")
+            return instagram_content_pipeline.build_daily_production_draft(
+                root, advance_rotation=True).get("asset")
+
+    def test_migration_rebrands_and_leaves_no_cancelled_token(self):
+        from scripts.instagram_asset_render_engine import apply_active_identity
+        brand = self._active_brand()
+        draft = self._generated_draft()
+        self.assertIn("veloce", json.dumps(draft).casefold())  # raw generator stamps it
+        migrated = apply_active_identity(draft)
+        self.assertNotIn("veloce", json.dumps(migrated).casefold())
+        self.assertEqual(migrated["studio_brand"], brand.upper())
+        cap = migrated["caption"]
+        self.assertTrue(brand in cap or brand.replace(" ", "") in cap)
+
+    def test_migration_refuses_when_a_cancelled_token_survives(self):
+        from scripts.instagram_asset_render_engine import apply_active_identity
+        draft = {"caption": "hello", "weird_key_Veloce_Ref": "x"}
+        with self.assertRaises(ValueError):
+            apply_active_identity(draft)
+
+    def test_quality_gate_binds_identity_and_rejects_unmigrated_cancelled_draft(self):
+        draft = self._generated_draft()
+        raw = instagram_quality_gate.evaluate_asset(draft)
+        self.assertTrue(raw["ok"], raw.get("failures"))  # generator self-QC contract (unbound)
+        draft["identity_bound"] = True
+        bound = instagram_quality_gate.evaluate_asset(draft)
+        self.assertFalse(bound["ok"])
+        self.assertTrue(any(f.startswith("cancelled_identity_token:") for f in bound["failures"]))
+        self.assertTrue(any(f.startswith("unapproved_visual_branding:") for f in bound["failures"]))
+
+    def test_quality_gate_rejects_banned_visual_fallback_keys(self):
+        brand = self._active_brand()
+        asset = {
+            "draft_placeholder": False,
+            "identity_bound": True,
+            "caption": "Disclosed AI visual storydesk by %s." % brand,
+            "disclosed_as_ai": True,
+            "studio_brand": brand.upper(),
+            "shots": [{"on_screen": "A CLEAN CREATOR STORY", "slideshow": True}],
+        }
+        report = instagram_quality_gate.evaluate_asset(asset)
+        self.assertFalse(report["ok"])
+        self.assertTrue(any(f.startswith("banned_visual_fallback_key:") for f in report["failures"]))
+
+    def test_quality_gate_passes_the_migrated_identity_draft(self):
+        from scripts.instagram_asset_render_engine import apply_active_identity
+        migrated = apply_active_identity(self._generated_draft())
+        report = instagram_quality_gate.evaluate_asset(migrated)
+        self.assertTrue(report["ok"], report.get("failures"))
+
+
 if __name__ == "__main__":
     unittest.main()
