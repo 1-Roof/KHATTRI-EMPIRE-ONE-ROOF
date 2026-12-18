@@ -1,298 +1,304 @@
 {
-  "version": 1,
-  "mode": "fail-closed",
-  "current_workflows": {
-    "brain-chain-proof.yml": {
-      "purpose": "daily read-only proof of the 4-hop free brain chain; prints the verdict, writes nothing",
-      "schedule": "43 5 * * *",
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "ch1-channel-id-lookup.yml": {
-      "purpose": "read-only CH1 YouTube channel ID lookup diagnostic",
-      "schedule": null,
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "ch1-consent-handoff.yml": {
-      "purpose": "one-time owner-phone handoff that exchanges a Google consent code for CH1 upload authority; prints a URL, never reads a token",
-      "schedule": "manual only",
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "ch1-daily-produce.yml": {
-      "purpose": "CH1 autonomous daily producer and Telegram approval request (publish remains gated by Telegram approval and CH1_AUTOPILOT_PUBLISH_ENABLED)",
-      "schedule": "0 */6 * * *",
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "ch1-owner-control-handoff.yml": {
-      "purpose": "one-time owner phone proof that mints the CH1 owner receipt; refuses to re-run against a live lane",
-      "schedule": "manual only",
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "ch1-produce-artifact-inspect.yml": {
-      "purpose": "read-only CH1 artifact inspection helper",
-      "schedule": null,
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "ch1-produce-diag.yml": {
-      "purpose": "read-only CH1 produce diagnostics snapshot helper",
-      "schedule": null,
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "ch1-publish-approved.yml": {
-      "purpose": "CH1 publish-on-approval poller gated by Telegram approval and CH1_AUTOPILOT_PUBLISH_ENABLED",
-      "schedule": "*/10 * * * *",
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "ch1-telegram-diagnostic.yml": {
-      "purpose": "read-only CH1 Telegram diagnostic",
-      "schedule": null,
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "ch2-daily-produce.yml": {
-      "purpose": "CH2 Toonbaazi daily autopilot gated by CH2 readiness, EP01 owner gates, and CH2_PUBLISH_AUTHORIZED",
-      "schedule": "30 */6 * * *",
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "ch2-master-release.yml": {
-      "purpose": "ingest + measure the owner's finished CH2 master from Drive, send it to the owner on Telegram, and invoke ONLY the single gated publisher script; never publishes on its own \u2014 the owner-only lock flag must be true first",
-      "schedule": "manual only",
-      "external_publish": false,
-      "destructive_actions": false,
-      "publish_path": "scripts/ch2_youtube_publish.py (refuses unless the owner lock flag is true)",
-      "owner_lock_flag": "config/toonbaazi-channel-lock.json external_publish_authorized"
-    },
-    "ch2-scope-widen.yml": {
-      "purpose": "one-time owner phone handoff that widens CH2 YouTube scopes; prints a URL, never reads a token",
-      "schedule": "manual only",
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "ch3-daily-produce.yml": {
-      "purpose": "CH3 DeepTrace Shorts fail-closed autopilot gated by CH3_AUTOPILOT_ENABLED and CH3_PUBLISH_AUTHORIZED",
-      "schedule": "15 */3 * * *",
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "channel-readiness-notify.yml": {
-      "purpose": "read-only 5-channel (CH1/CH2/CH3/Instagram/Facebook) score report sent to the owner's own Telegram chat via channel_readiness_notifier.py; no repo writes, no publish-capable secret, owner-opt-in gated via the CHANNEL_READINESS_NOTIFY_ENABLED repo variable (schedule trigger is a no-op until the owner sets it; manual workflow_dispatch is always allowed as its own explicit owner action)",
-      "schedule": "*/15 * * * *",
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "control-plane.yml": {
-      "purpose": "tests, hygiene, exact agent and team-evidence scoring, status, doctor, ultimate report and safe agent cycle",
-      "schedule": "17 */6 * * *",
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "empire-24x7-watchdog.yml": {
-      "purpose": "24/7 Watchdog monitoring 10 workflows, Free GPU bridge, 170-layer vault, and Sovereign HUD notifications",
-      "schedule": "*/15 * * * *",
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "empire-ai-brain-proof.yml": {
-      "purpose": "Ask the AI chain a real question with only GITHUB_TOKEN; record which provider answered.",
-      "external_publish": false,
-      "destructive_actions": false,
-      "triggers": [
-        "schedule(*/6h)",
-        "workflow_dispatch",
-        "push(scripts)"
-      ]
-    },
-    "empire-auto-ops.yml": {
-      "purpose": "24/7 keeper: safe auto-fix, merge only green scoped PRs, verify the live container answers.",
-      "external_publish": false,
-      "destructive_actions": false,
-      "triggers": [
-        "schedule(*/30)",
-        "workflow_dispatch",
-        "push(main)"
-      ]
-    },
-    "empire-auto-update.yml": {
-      "purpose": "24/7 autonomous auto-updater syncing 75/75 audit, self-repair loop, live RSS signals, and telemetry snapshot",
-      "schedule": "20 */6 * * *",
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "empire-env-attest.yml": {
-      "purpose": "Record which required secrets exist, presence only, so a local probe never confuses 'absent here' with 'absent in the repo'.",
-      "external_publish": false,
-      "destructive_actions": false,
-      "triggers": [
-        "schedule(*/1h)",
-        "workflow_dispatch",
-        "push(main)"
-      ]
-    },
-    "empire-lifetime-clone.yml": {
-      "purpose": "weekly private Hugging Face clone of irreplaceable owner assets (dry-run by default)",
-      "schedule": "17 4 * * 1",
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "empire-token-lifecycle.yml": {
-      "purpose": "12h 5-lane lifetime OAuth/Meta/Telegram token renewal and health probe without printing secrets",
-      "schedule": "0 */12 * * *",
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "envcheck.yml": {
-      "purpose": "manual secret-presence check without printing or persisting values",
-      "schedule": null,
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "facebook-daily-produce.yml": {
-      "purpose": "Facebook Native fail-closed autopilot gated by CH2 EP01 release and FB_PUBLISH_AUTHORIZED",
-      "schedule": "50 */6 * * *",
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "instagram-daily-produce.yml": {
-      "purpose": "Instagram Veloce Desk Reels fail-closed autopilot gated by IG_AUTOPILOT_ENABLED and IG_PUBLISH_AUTHORIZED",
-      "schedule": "45 */3 * * *",
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "non-ch1-channel-kit-operations.yml": {
-      "purpose": "read-only One Roof status report for CH1, CH2, Facebook, Instagram, CH3 and Trading; no publishing, trading, account mutation or shared queue",
-      "schedule": "0 */6 * * *",
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "one-roof-cloud-keepalive.yml": {
-      "purpose": "Probe the free Render container every 10 minutes so it never sleeps; records what answered.",
-      "external_publish": false,
-      "destructive_actions": false,
-      "triggers": [
-        "schedule(*/10)",
-        "workflow_dispatch"
-      ]
-    },
-    "one-roof-drive-sync.yml": {
-      "purpose": "Push every release render to Google Drive from the runner; reports NOT_CONFIGURED when the service-account secret is absent.",
-      "external_publish": false,
-      "destructive_actions": false,
-      "triggers": [
-        "schedule",
-        "workflow_dispatch",
-        "push(paths)"
-      ]
-    },
-    "one-roof-dropbox-sync.yml": {
-      "purpose": "Push every release render to Dropbox from the runner; reports NOT_CONFIGURED when the token secret is absent.",
-      "external_publish": false,
-      "destructive_actions": false,
-      "triggers": [
-        "schedule",
-        "workflow_dispatch",
-        "push(paths)"
-      ]
-    },
-    "one-roof-live-snapshot.yml": {
-      "name": "One Roof live truth snapshot",
-      "schedule": "*/10 * * * *",
-      "purpose": "writes the single committed owner-facing truth file state/one-roof-live.json and rebuilds the owner scoreboard; review-only, never authorizes publishing",
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "unlist-approval.yml": {
-      "purpose": "manual owner-phrase-confirmed YouTube unlist for two pre-authorized CH1 videos (public->unlisted only; no upload/delete, no schedule)",
-      "schedule": null,
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "unlist-lane-doctor.yml": {
-      "purpose": "read-only presence check for the three unlist secrets; prints booleans only, never values",
-      "schedule": null,
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "upload.yml": {
-      "purpose": "manual slug format preflight only",
-      "schedule": null,
-      "dry_run_only": true,
-      "external_publish": false,
-      "destructive_actions": false
-    },
-    "v1-proof-precheck.yml": {
-      "purpose": "manual report-only public readiness contract validation; no checkout, credentials, merge or deployment",
-      "schedule": null,
-      "dry_run_only": true,
-      "external_publish": false,
-      "destructive_actions": false
-    }
+ "version": 1,
+ "mode": "fail-closed",
+ "current_workflows": {
+  "brain-chain-proof.yml": {
+   "purpose": "daily read-only proof of the 4-hop free brain chain; prints the verdict, writes nothing",
+   "schedule": "43 5 * * *",
+   "external_publish": false,
+   "destructive_actions": false
   },
-  "retired_workflows": [
-    "bootstrap.yml",
-    "full.yml",
-    "jarvis-offline.yml",
-    "publish.yml",
-    "run.yml",
-    "watchdog.yml"
-  ],
-  "retired_agents": [
-    "babloo-auto",
-    "JARVIS-PATCH",
-    "scripts/cloud_autopilot.py",
-    "scripts/ecosystem_lock.py",
-    "scripts/panel_vault.py",
-    "scripts/yt_upload.py",
-    "scripts/auto_publish.py",
-    "scripts/dark_channel_control.py",
-    "scripts/render_queue.py",
-    "scripts/short_from_long.py",
-    "scripts/doctor.py",
-    "scripts/tool_scout.py",
-    "autopilot/dark_channel.py",
-    "state/content-drafts.json"
-  ],
-  "rules": {
-    "unknown_workflow_blocks": true,
-    "retired_workflow_blocks": true,
-    "retired_agent_blocks": true,
-    "actions_commit_pinned": true,
-    "auto_merge": false,
-    "self_modification": false
+  "ch1-channel-id-lookup.yml": {
+   "purpose": "read-only CH1 YouTube channel ID lookup diagnostic",
+   "schedule": null,
+   "external_publish": false,
+   "destructive_actions": false
   },
-  "verified_against_github_releases_at": "2026-12-05",
-  "action_pins": {
-    "actions/cache": {
-      "release": "v6.1.0",
-      "commit": "55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
-      "runtime": "node24"
-    },
-    "actions/checkout": {
-      "release": "v7.0.1",
-      "commit": "3d3c42e5aac5ba805825da76410c181273ba90b1",
-      "runtime": "node24"
-    },
-    "actions/download-artifact": {
-      "release": "v8.0.2",
-      "commit": "9000827ccba6bdab643e8b6fd33ac0654aef8333",
-      "runtime": "node24"
-    },
-    "actions/setup-python": {
-      "release": "v7.1.0",
-      "commit": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
-      "runtime": "node24"
-    },
-    "actions/upload-artifact": {
-      "release": "v7.0.2",
-      "commit": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
-      "runtime": "node24"
-    }
+  "ch1-consent-handoff.yml": {
+   "purpose": "one-time owner-phone handoff that exchanges a Google consent code for CH1 upload authority; prints a URL, never reads a token",
+   "schedule": "manual only",
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "ch1-daily-produce.yml": {
+   "purpose": "CH1 autonomous daily producer and Telegram approval request (publish remains gated by Telegram approval and CH1_AUTOPILOT_PUBLISH_ENABLED)",
+   "schedule": "0 */6 * * *",
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "ch1-owner-control-handoff.yml": {
+   "purpose": "one-time owner phone proof that mints the CH1 owner receipt; refuses to re-run against a live lane",
+   "schedule": "manual only",
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "ch1-produce-artifact-inspect.yml": {
+   "purpose": "read-only CH1 artifact inspection helper",
+   "schedule": null,
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "ch1-produce-diag.yml": {
+   "purpose": "read-only CH1 produce diagnostics snapshot helper",
+   "schedule": null,
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "ch1-publish-approved.yml": {
+   "purpose": "CH1 publish-on-approval poller gated by Telegram approval and CH1_AUTOPILOT_PUBLISH_ENABLED",
+   "schedule": "*/10 * * * *",
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "ch1-telegram-diagnostic.yml": {
+   "purpose": "read-only CH1 Telegram diagnostic",
+   "schedule": null,
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "ch2-daily-produce.yml": {
+   "purpose": "CH2 Toonbaazi daily autopilot gated by CH2 readiness, EP01 owner gates, and CH2_PUBLISH_AUTHORIZED",
+   "schedule": "30 */6 * * *",
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "ch2-master-release.yml": {
+   "purpose": "ingest + measure the owner's finished CH2 master from Drive, send it to the owner on Telegram, and invoke ONLY the single gated publisher script; never publishes on its own — the owner-only lock flag must be true first",
+   "schedule": "manual only",
+   "external_publish": false,
+   "destructive_actions": false,
+   "publish_path": "scripts/ch2_youtube_publish.py (refuses unless the owner lock flag is true)",
+   "owner_lock_flag": "config/toonbaazi-channel-lock.json external_publish_authorized"
+  },
+  "ch2-scope-widen.yml": {
+   "purpose": "one-time owner phone handoff that widens CH2 YouTube scopes; prints a URL, never reads a token",
+   "schedule": "manual only",
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "ch3-daily-produce.yml": {
+   "purpose": "CH3 DeepTrace Shorts fail-closed autopilot gated by CH3_AUTOPILOT_ENABLED and CH3_PUBLISH_AUTHORIZED",
+   "schedule": "15 */3 * * *",
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "channel-readiness-notify.yml": {
+   "purpose": "read-only 5-channel (CH1/CH2/CH3/Instagram/Facebook) score report sent to the owner's own Telegram chat via channel_readiness_notifier.py; no repo writes, no publish-capable secret, owner-opt-in gated via the CHANNEL_READINESS_NOTIFY_ENABLED repo variable (schedule trigger is a no-op until the owner sets it; manual workflow_dispatch is always allowed as its own explicit owner action)",
+   "schedule": "*/15 * * * *",
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "control-plane.yml": {
+   "purpose": "tests, hygiene, exact agent and team-evidence scoring, status, doctor, ultimate report and safe agent cycle",
+   "schedule": "17 */6 * * *",
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "empire-24x7-watchdog.yml": {
+   "purpose": "24/7 Watchdog monitoring 10 workflows, Free GPU bridge, 170-layer vault, and Sovereign HUD notifications",
+   "schedule": "*/15 * * * *",
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "empire-ai-brain-proof.yml": {
+   "purpose": "Ask the AI chain a real question with only GITHUB_TOKEN; record which provider answered.",
+   "external_publish": false,
+   "destructive_actions": false,
+   "triggers": [
+    "schedule(*/6h)",
+    "workflow_dispatch",
+    "push(scripts)"
+   ]
+  },
+  "empire-auto-ops.yml": {
+   "purpose": "24/7 keeper: safe auto-fix, merge only green scoped PRs, verify the live container answers.",
+   "external_publish": false,
+   "destructive_actions": false,
+   "triggers": [
+    "schedule(*/30)",
+    "workflow_dispatch",
+    "push(main)"
+   ]
+  },
+  "empire-auto-update.yml": {
+   "purpose": "24/7 autonomous auto-updater syncing 75/75 audit, self-repair loop, live RSS signals, and telemetry snapshot",
+   "schedule": "20 */6 * * *",
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "empire-env-attest.yml": {
+   "purpose": "Record which required secrets exist, presence only, so a local probe never confuses 'absent here' with 'absent in the repo'.",
+   "external_publish": false,
+   "destructive_actions": false,
+   "triggers": [
+    "schedule(*/1h)",
+    "workflow_dispatch",
+    "push(main)"
+   ]
+  },
+  "empire-lifetime-clone.yml": {
+   "purpose": "weekly private Hugging Face clone of irreplaceable owner assets (dry-run by default)",
+   "schedule": "17 4 * * 1",
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "empire-token-lifecycle.yml": {
+   "purpose": "12h 5-lane lifetime OAuth/Meta/Telegram token renewal and health probe without printing secrets",
+   "schedule": "0 */12 * * *",
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "envcheck.yml": {
+   "purpose": "manual secret-presence check without printing or persisting values",
+   "schedule": null,
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "facebook-daily-produce.yml": {
+   "purpose": "Facebook Native fail-closed autopilot gated by CH2 EP01 release and FB_PUBLISH_AUTHORIZED",
+   "schedule": "50 */6 * * *",
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "instagram-daily-produce.yml": {
+   "purpose": "Instagram Veloce Desk Reels fail-closed autopilot gated by IG_AUTOPILOT_ENABLED and IG_PUBLISH_AUTHORIZED",
+   "schedule": "45 */3 * * *",
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "non-ch1-channel-kit-operations.yml": {
+   "purpose": "read-only One Roof status report for CH1, CH2, Facebook, Instagram, CH3 and Trading; no publishing, trading, account mutation or shared queue",
+   "schedule": "0 */6 * * *",
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "one-roof-cloud-keepalive.yml": {
+   "purpose": "Probe the free Render container every 10 minutes so it never sleeps; records what answered.",
+   "external_publish": false,
+   "destructive_actions": false,
+   "triggers": [
+    "schedule(*/10)",
+    "workflow_dispatch"
+   ]
+  },
+  "one-roof-drive-sync.yml": {
+   "purpose": "Push every release render to Google Drive from the runner; reports NOT_CONFIGURED when the service-account secret is absent.",
+   "external_publish": false,
+   "destructive_actions": false,
+   "triggers": [
+    "schedule",
+    "workflow_dispatch",
+    "push(paths)"
+   ]
+  },
+  "one-roof-dropbox-sync.yml": {
+   "purpose": "Push every release render to Dropbox from the runner; reports NOT_CONFIGURED when the token secret is absent.",
+   "external_publish": false,
+   "destructive_actions": false,
+   "triggers": [
+    "schedule",
+    "workflow_dispatch",
+    "push(paths)"
+   ]
+  },
+  "one-roof-live-snapshot.yml": {
+   "name": "One Roof live truth snapshot",
+   "schedule": "*/10 * * * *",
+   "purpose": "writes the single committed owner-facing truth file state/one-roof-live.json and rebuilds the owner scoreboard; review-only, never authorizes publishing",
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "public-surface-gate.yml": {
+   "purpose": "public-repo surface gate: blocks new credential/PII findings in the tracked tree on every push and pull request; presence-only reporting (values never printed)",
+   "schedule": "on: push + pull_request (no cron)",
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "unlist-approval.yml": {
+   "purpose": "manual owner-phrase-confirmed YouTube unlist for two pre-authorized CH1 videos (public->unlisted only; no upload/delete, no schedule)",
+   "schedule": null,
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "unlist-lane-doctor.yml": {
+   "purpose": "read-only presence check for the three unlist secrets; prints booleans only, never values",
+   "schedule": null,
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "upload.yml": {
+   "purpose": "manual slug format preflight only",
+   "schedule": null,
+   "dry_run_only": true,
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "v1-proof-precheck.yml": {
+   "purpose": "manual report-only public readiness contract validation; no checkout, credentials, merge or deployment",
+   "schedule": null,
+   "dry_run_only": true,
+   "external_publish": false,
+   "destructive_actions": false
   }
+ },
+ "retired_workflows": [
+  "bootstrap.yml",
+  "full.yml",
+  "jarvis-offline.yml",
+  "publish.yml",
+  "run.yml",
+  "watchdog.yml"
+ ],
+ "retired_agents": [
+  "babloo-auto",
+  "JARVIS-PATCH",
+  "scripts/cloud_autopilot.py",
+  "scripts/ecosystem_lock.py",
+  "scripts/panel_vault.py",
+  "scripts/yt_upload.py",
+  "scripts/auto_publish.py",
+  "scripts/dark_channel_control.py",
+  "scripts/render_queue.py",
+  "scripts/short_from_long.py",
+  "scripts/doctor.py",
+  "scripts/tool_scout.py",
+  "autopilot/dark_channel.py",
+  "state/content-drafts.json"
+ ],
+ "rules": {
+  "unknown_workflow_blocks": true,
+  "retired_workflow_blocks": true,
+  "retired_agent_blocks": true,
+  "actions_commit_pinned": true,
+  "auto_merge": false,
+  "self_modification": false
+ },
+ "verified_against_github_releases_at": "2026-12-05",
+ "action_pins": {
+  "actions/cache": {
+   "release": "v6.1.0",
+   "commit": "55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+   "runtime": "node24"
+  },
+  "actions/checkout": {
+   "release": "v7.0.1",
+   "commit": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+   "runtime": "node24"
+  },
+  "actions/download-artifact": {
+   "release": "v8.0.2",
+   "commit": "9000827ccba6bdab643e8b6fd33ac0654aef8333",
+   "runtime": "node24"
+  },
+  "actions/setup-python": {
+   "release": "v7.1.0",
+   "commit": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+   "runtime": "node24"
+  },
+  "actions/upload-artifact": {
+   "release": "v7.0.2",
+   "commit": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+   "runtime": "node24"
+  }
+ }
 }

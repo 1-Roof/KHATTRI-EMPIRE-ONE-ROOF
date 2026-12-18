@@ -1,0 +1,94 @@
+# PUBLIC REPOSITORY — SECURITY POSTURE (honest audit, 2026-12-17)
+
+This repository is **public by owner choice**: code, brain, memory and plans are
+deliberately visible. Passwords and keys stay private. This document is the
+single One Roof place that records what is exposed, what protects it, what the
+2026-12-17 audit actually found, and what remains an owner decision. Nothing
+here is guessed — every line below was verified against the tracked tree or the
+GitHub API in the audit session.
+
+## 1. What is public by design (not a leak)
+
+| Surface | Where | Verdict |
+|---|---|---|
+| Code | whole repo | intended ("code dikh raha hai") |
+| Brain | `kit-source-v11.23/`, `.claude/skills/`, `config/empire-322-agent-target-architecture.json` | intended architecture, no credentials |
+| Memory | `state/*.json`, `docs/CONTINUE-HERE.md`, `docs/EMPIRE-DIRECTION.md` | intended (owner said memory is visible) |
+| Plans | `config/ultimate-master-workboard.json`, `OWNER-BRIEF.md`, `dashboard/` | intended |
+| Owner/brand name | "Praveen Khattri" / KHATTRI-EMPIRE in configs, docs | brand identity, by design |
+| Creative identity | "Himachali/North-Indian college comedy world" in Toonbaazi briefs | creative setting, by design |
+| Operational metadata | GitHub run IDs, commit SHAs, check-run IDs in docs | harmless |
+
+## 2. What the audit found (pre-existing exposure — honest list)
+
+1. **Owner's Gmail address — 2 pre-existing exposures**, both already in git
+   history (re-editing now does not un-publish them):
+   - `state/cloud-sync-attestation.json` (1 occurrence, inside a provider
+     response the file itself declares "copied verbatim"; same file also
+     exposes Google Drive + Dropbox **folder IDs**).
+   - `toonbaazi/colab/ig_cinema_gpu_studio.ipynb` (`git config user.email`
+     setup lines in the Colab GPU-studio notebook).
+   No credential material in either. **Owner options:** (a) keep as-is,
+   (b) re-issue the attestation with the local-part masked + address sha256
+   kept for integrity, (c) switch the notebook to the GitHub noreply address
+   in a future revision. Acknowledged in `config/public-surface-allowlist.json`
+   until the owner decides.
+2. **Vault packages are unencrypted ZIPs** (`personal-vault/Owner-Secure-Vault-v2.zip`,
+   `owner-safe-archive/Owner-Safe-Archive-v1.zip` incl. nested `Owner-Guardian-v4.zip`):
+   contents were opened and inventoried — **tooling scripts only** (PowerShell/
+   cmd/js helpers + README + SHA256SUMS). No keys, no tokens, no personal data.
+3. **Credential scan of the tracked tree: ZERO real credentials.** 11 pattern
+   hits reviewed one by one — all detector definitions or synthetic test
+   fixtures (each acknowledged in the allowlist with a reason). This matches the
+   owner's statement that passwords and keys are private.
+
+Government-ID shapes (PAN/Aadhaar) and phone numbers: **none real** — all
+matches were GitHub run IDs / SHA digests (verified by context sampling).
+Bare-digit rules are deliberately not enforced (see scanner docstring).
+
+## 3. Protections that already existed (verified, kept)
+
+| Protection | Where | What it does |
+|---|---|---|
+| Security rules | `SECURITY.md` | no OAuth/tokens/cookies/passwords/keys in repo; presence-only reporting |
+| Ignore rules | `.gitignore` | `config/credentials.json`, `config/tokens-*.json`, `state/*.db*`, Drive sources, render outputs |
+| CI secret scanner | `config/ci-secret-scan-requirements.txt` (hash-pinned install) run from `control-plane.yml` | pattern scanner over the tree in CI |
+| Artifact secret gate | `scripts/ci_artifact_secret_gate.py` | scans job-controlled status inputs, never prints candidates |
+| Secret review tooling | `scripts/secret_review_context.py`, `scripts/secret_review_scope.py`, `scripts/laptop_secret_candidates.py` | structured review of suspected secret material |
+| Security contract gate | `scripts/pillar_security_contract_gate.py` | pillar-level security contract enforcement |
+| Runtime vault | `autopilot/secret_vault.py` | fail-closed local vault; credentials.json/tokens never tracked |
+| Laptop firewall | `kit-source-v11.23/app/scripts/secret_firewall.py` | device-side secret firewall |
+| Secrets never printed | `scripts/ch1_secrets_dropbox_sync.py` etc. | pushes to GitHub Actions secrets via `gh secret set`, values never echoed |
+| Notifier credentials via env | `scripts/one_roof_gmail_notifier.py` | `GMAIL_SENDER`/`GMAIL_APP_PASSWORD`/`GMAIL_RECIPIENT` from environment/secrets, no hardcoded creds |
+| Send-mode off by default | `config/control-plane.json` | external publishing/destructive actions default off |
+
+## 4. What was implemented in this audit (no repo-privacy change needed)
+
+| New protection | Where | What it does |
+|---|---|---|
+| Public-surface gate | `scripts/public_surface_scan.py` | blocks **new** credential/PII findings in the tracked tree; presence-only output (sha256 prefixes, never values) |
+| Honest disclosure inventory | `config/public-surface-allowlist.json` | every acknowledged pre-existing exposure with reason + decision owner |
+| CI wiring | `.github/workflows/public-surface-gate.yml` | runs the gate on every push and PR |
+| Tests | `tests/test_public_surface_scan.py` | detection, allowlist, presence-only, and "committed tree is clean under shipped allowlist" integration |
+
+## 5. Residual risks + owner actions (once, no repeat)
+
+- **GitHub secret scanning + push protection are NOT confirmed enabled** (API
+  shows `security_and_analysis: null`; the agent token cannot change repo
+  settings — 403). For a public repo GitHub offers secret scanning across the
+  **entire git history** for free. **Owner action: Settings → Code security →
+  enable Secret scanning + Push protection.** This is the one platform-side
+  protection the local gate cannot replace, because local scans see the current
+  tree while history keeps every past byte.
+- History exposure of the Gmail address (item 2.1) is permanent unless the
+  owner rewrites history (NOT recommended — it breaks PR/CI provenance and
+  "existing work disturb mat karo").
+- The Dropbox `00-token-security-vault` was never read and never synced into
+  the repo (verified during recon).
+
+## 6. Mandatory direction references
+
+Per-platform premium bars, tiers (Tier 0–4, `PREMIUM_100`), Hard Toonz Bar,
+Achievement Bar, output checklists and per-platform reference techniques live
+in `docs/EMPIRE-DIRECTION.md` — the single source of owner direction. This
+posture document is referenced from there and must stay consistent with it.

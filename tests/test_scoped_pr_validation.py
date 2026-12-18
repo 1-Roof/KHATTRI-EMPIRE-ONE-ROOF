@@ -1001,6 +1001,16 @@ class ScopedMetadataTests(unittest.TestCase):
             'scripts/instagram_quality_gate.py',
         }
         expected_changes |= {
+            # The 2026-12-17 public-surface bootstrap #3: the public-repo
+            # leak gate (scanner, allowlist, workflow, posture doc). Paths
+            # registered, no check is relaxed.
+            'scripts/public_surface_scan.py',
+            'tests/test_public_surface_scan.py',
+            'config/public-surface-allowlist.json',
+            '.github/workflows/public-surface-gate.yml',
+            'docs/PUBLIC-REPO-SECURITY-POSTURE.md',
+        }
+        expected_changes |= {
             # The 2026-12-17 QC-enforcement bootstrap #2: CH2 review closure
             # artifacts and the review-board test. Paths registered, no check
             # is relaxed. The trading paper desk stays out of scope behind the

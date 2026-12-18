@@ -50,14 +50,14 @@ CONTROL_PATHS = frozenset({
 # it -- paths are registered, no check is relaxed, and the deny-by-default
 # allowlist is unchanged. The trading paper desk stays OUT: FORBIDDEN_NAMES
 # is the Trading Canon fence and is not relaxed here.
-BOOTSTRAP_PR = 746
+BOOTSTRAP_PR = 747
 BOOTSTRAP_BRANCH = 'arena/3c89366c-youtube-uploader'
-BOOTSTRAP_BASE = '89b69e6f9b4e91b972186a7d485aeca467baae74'
+BOOTSTRAP_BASE = 'ef8639b48300da6aaf23bb78d53bb5ad13c0bcb2'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', 'f14f7de0dbf5c1c235c04d34334ed76ec1ac583f'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', 'f6050992d14edbd71dd5c2683992b4960f36c3a7'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
     '.github/workflows/upload.yml': ('100644', 'blob', '8f26c8e177194e033d7e6e183a101e37045a655d'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', '3963282660763a921be940ae03b9c45e4421f436'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'd4da1ae3dff3fd7c8f6d6dd2469e7e70dcea12c4'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -343,6 +343,13 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'tests/test_final_output_checklist.py',
     'scripts/facebook_quality_gate.py',
     'scripts/instagram_quality_gate.py',
+    # Registered by the 2026-12-17 public-surface bootstrap #3: the
+    # public-repo leak gate (scanner, allowlist, workflow, posture doc).
+    'scripts/public_surface_scan.py',
+    'tests/test_public_surface_scan.py',
+    'config/public-surface-allowlist.json',
+    '.github/workflows/public-surface-gate.yml',
+    'docs/PUBLIC-REPO-SECURITY-POSTURE.md',
     # Registered by the 2026-12-17 QC-enforcement bootstrap #2: the CH2
     # review-board test, the measured QC evidence artifact, and the episode
     # review status it closes.
@@ -822,6 +829,13 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'scripts/visible_text_ai_ban.py',
     'tests/test_final_output_checklist.py',
     'scripts/instagram_quality_gate.py',
+    # Registered by the 2026-12-17 public-surface bootstrap #3: the
+    # public-repo leak gate (scanner, allowlist, workflow, posture doc).
+    'scripts/public_surface_scan.py',
+    'tests/test_public_surface_scan.py',
+    'config/public-surface-allowlist.json',
+    '.github/workflows/public-surface-gate.yml',
+    'docs/PUBLIC-REPO-SECURITY-POSTURE.md',
     # Registered by the 2026-12-17 QC-enforcement bootstrap #2: the CH2
     # review-board test and the measured QC evidence artifact.
     'tests/test_ch2_review_board.py',
