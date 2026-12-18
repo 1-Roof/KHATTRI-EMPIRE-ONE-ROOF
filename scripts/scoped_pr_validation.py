@@ -50,14 +50,14 @@ CONTROL_PATHS = frozenset({
 # it -- paths are registered, no check is relaxed, and the deny-by-default
 # allowlist is unchanged. The trading paper desk stays OUT: FORBIDDEN_NAMES
 # is the Trading Canon fence and is not relaxed here.
-BOOTSTRAP_PR = 753
+BOOTSTRAP_PR = 754
 BOOTSTRAP_BRANCH = 'arena/3c89366c-youtube-uploader'
-BOOTSTRAP_BASE = '71c5291e00a2db979a2084afb3d6d0367a73c04e'
+BOOTSTRAP_BASE = '9d795c704dcb904832e9582571221b2d426eb5f8'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', 'b268a48561da30f79aeba8fe1c5a2cf5ffff45dc'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '1caa5049a37345a65771621344e775695c343e6b'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
     '.github/workflows/upload.yml': ('100644', 'blob', '8f26c8e177194e033d7e6e183a101e37045a655d'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', '501b30ae7b28bbd1bc913edee292ddecd072d495'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', '48479688f3f4681aa3029f0f4b68b0ba9c49dde0'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -385,6 +385,11 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'docs/ONE-ROOF-HIERARCHY.md',
     'scripts/empire_322_roster.py',
     'tests/test_empire_322_roster.py',
+    # Registered by the 2026-12-18 security-sweep bootstrap #9: the daily
+    # security-safety sweep (public surface, hygiene, 322-roster, direction,
+    # safety regressions) and its structural pins.
+    '.github/workflows/security-safety-sweep.yml',
+    'tests/test_security_safety_sweep.py',
 })
 
 SHA = re.compile(r'[0-9a-f]{40}\Z')
@@ -439,6 +444,11 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'docs/ONE-ROOF-HIERARCHY.md',
     'scripts/empire_322_roster.py',
     'tests/test_empire_322_roster.py',
+    # Registered by the 2026-12-18 security-sweep bootstrap #9: the daily
+    # security-safety sweep (public surface, hygiene, 322-roster, direction,
+    # safety regressions) and its structural pins.
+    '.github/workflows/security-safety-sweep.yml',
+    'tests/test_security_safety_sweep.py',
     # Named ordinary scoped sources. These lived only in the read-only test
     # support catalog, which made them control-pinned by inheritance and therefore
     # impossible to change from a normal pull request. The bootstrap that edits

@@ -1,0 +1,67 @@
+"""The daily security-safety sweep must stay complete, pinned and secret-free.
+
+Pins: the workflow runs every scanner and gate (public surface, hygiene gate,
+322-roster verify, direction validator, safety regressions), uses only
+registry-pinned actions, carries no repository secrets, and the persisted
+report never contains secret values.
+"""
+from __future__ import annotations
+
+import json
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+WORKFLOW = ROOT / ".github" / "workflows" / "security-safety-sweep.yml"
+
+
+class SweepWorkflowTests(unittest.TestCase):
+    def setUp(self):
+        self.text = WORKFLOW.read_text(encoding="utf-8")
+        self.registry = json.loads(
+            (ROOT / "config" / "pipeline-registry.json").read_text(encoding="utf-8"))
+
+    def test_workflow_is_registered_with_safe_flags(self):
+        entry = self.registry["current_workflows"]["security-safety-sweep.yml"]
+        self.assertFalse(entry["external_publish"])
+        self.assertFalse(entry["destructive_actions"])
+        self.assertTrue(entry["schedule"])
+        kit = json.loads((ROOT / "kit-source-v11.23" / "app" / "config" /
+                          "pipeline-registry.json").read_text(encoding="utf-8"))
+        self.assertIn("security-safety-sweep.yml", kit["current_workflows"])
+
+    def test_every_scanner_and_gate_runs(self):
+        for command in ("scripts/public_surface_scan.py",
+                        "scripts/hygiene_gate.py",
+                        "scripts/empire_322_roster.py --verify",
+                        "scripts/empire_direction_validator.py",
+                        "test_public_surface_scan",
+                        "test_repository_hygiene",
+                        "test_ci_checkout_scope",
+                        "test_empire_322_roster",
+                        "scripts/git_persist_state.py"):
+            with self.subTest(command=command):
+                self.assertIn(command, self.text)
+
+    def test_actions_are_registry_pinned(self):
+        pins = self.registry["action_pins"]
+        for match in re.finditer(r"uses:\s*([^\s@]+)@([a-f0-9]{40})", self.text):
+            action, commit = match.group(1), match.group(2)
+            with self.subTest(action=action):
+                self.assertEqual(pins[action]["commit"], commit)
+
+    def test_no_repository_secrets_are_exposed(self):
+        self.assertNotIn("secrets.", self.text)
+        # The only token allowed is the ephemeral Actions token.
+        self.assertNotRegex(self.text, r"\$\{\{\s*secrets\.")
+        self.assertIn("GH_TOKEN: ${{ github.token }}", self.text)
+        self.assertIn("persist-credentials: false", self.text)
+
+    def test_report_carries_no_secret_values(self):
+        self.assertIn('"secret_values_included": False', self.text)
+        self.assertIn("SECURITY_SAFETY_SWEEP_REPORT_V1", self.text)
+
+
+if __name__ == "__main__":
+    unittest.main()

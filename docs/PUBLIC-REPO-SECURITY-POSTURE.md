@@ -104,10 +104,17 @@ Bare-digit rules are deliberately not enforced (see scanner docstring).
   submission* **Enabled**, *Dependabot alerts* **ON**, *Dependabot auto-triage
   rules* 1 rule enabled, *Private vulnerability reporting* **ON** (submission
   requirements live: CWE assignment Off, daily advisory limit 10, trusted
-  reporters empty). *Malware alerts* is the one visible toggle still **Off** —
-  **recommended ON** (free, catches malicious packages). The previously
-  recommended toggles are therefore owner-verified closed except malware
-  alerts; everything else in this list stays as-is.
+  reporters empty).
+- **Malware alerts: ENABLED 2026-12-18** (owner screenshot, 15:30 local) —
+  the last recommended toggle is now closed. Remaining visible OFF toggles,
+  owner's choice: *Dependabot security updates* (auto-PRs for alert patches;
+  recommended ON — Dependabot PRs still pass the fail-closed scoped lane and
+  merge only through reviewed changes) and *Grouped security updates* (optional
+  convenience). Nothing in the security-relevant set is left weak by default.
+- **Auto enforcement (agent-shipped):** `.github/workflows/security-safety-sweep.yml`
+  runs daily — public-surface scan, hygiene gate, 322-roster verify, direction
+  validator and the safety regressions — failing closed and persisting a
+  secret-free report (`state/security-safety-sweep-report.json` [skip ci]).
 - History exposure of the Gmail address (item 2.1) is permanent unless the
   owner rewrites history (NOT recommended — it breaks PR/CI provenance and
   "existing work disturb mat karo").
