@@ -1,0 +1,52 @@
+{
+  "ai_summaries": "disabled_by_owner_choice",
+  "dependabot_alerts": {
+    "fail_on_open_critical": true,
+    "note": "platform refused the alerts API for this token; the daily security-safety sweep gate carries the same honest fallback and stays authoritative",
+    "open_critical": null,
+    "open_total": null,
+    "status": "unavailable_to_token"
+  },
+  "fail_on_open_critical": true,
+  "generated_at_utc": "2026-12-18T12:28:28.933569+00:00",
+  "manifest_changes": {
+    "added": [
+      ".github/dependabot.yml",
+      "config/free-tool-pins.json",
+      "requirements-test.txt"
+    ],
+    "changed": [],
+    "removed": []
+  },
+  "manifest_count": 3,
+  "manifests": {
+    ".github/dependabot.yml": "cd8eaaa5040cb6edfda9ed536c67282c3db9e67fe0cc7b863ef3da08792f2b11",
+    "config/free-tool-pins.json": "be384b7fea48e04a0c32cc09f6d5078ac881261576165cb40a45b8d8c9c5bba4",
+    "requirements-test.txt": "614dbee66d97d91fde954b42431da7ccd60bb809dc7234cf3364982d84186ead"
+  },
+  "method": "rule_based_baseline",
+  "previous_schema": null,
+  "rule_verdicts": [
+    {
+      "detail": "manifests moved since the last baseline; the reviewed merge dance (tests green, owner marker) is mandatory",
+      "result": "review_required",
+      "rule": "manifest_change_requires_green_tests",
+      "triggered": true
+    },
+    {
+      "detail": "alerts unreadable with this token; sweep gate authoritative",
+      "result": "unknown_token_limited",
+      "rule": "block_on_open_critical_alerts",
+      "triggered": false
+    },
+    {
+      "detail": "AI dependency summaries stay disabled by owner choice (AI credits); this rule-based baseline is the honest fallback and needs no AI to be complete",
+      "result": "rule_based_sufficient",
+      "rule": "ai_summaries_not_required_for_weekly_truth",
+      "triggered": true
+    }
+  ],
+  "schema": "KHATTRI_DEPENDENCY_REVIEW_BASELINE_V1",
+  "secret_values_included": false,
+  "verdict": "changes_reviewed"
+}
