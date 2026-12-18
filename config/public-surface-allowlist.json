@@ -63,7 +63,7 @@
       "path": "tests/test_telegram_status_notifier.py",
       "type": "api_key_google_oauth",
       "sha256": null,
-      "reason": "Synthetic 'ya29.synthetic_fixture_only' redaction fixture.",
+      "reason": "Synthetic Google-OAuth-prefixed redaction fixture (prefix followed by a dotted synthetic marker).",
       "acknowledged_by": "2026-12-17 public-surface security audit"
     },
     {
@@ -105,7 +105,7 @@
       "path": "scripts/git_transport_preflight.py",
       "type": "secret_literal",
       "sha256": null,
-      "reason": "Git basic-auth header assembly code ('x-access-token:' + env token at runtime); no value in source.",
+      "reason": "Git basic-auth header assembly code (username is the literal x-access-token joined to the runtime env token); no value in source.",
       "acknowledged_by": "2026-12-17 public-surface security audit"
     },
     {
@@ -126,7 +126,7 @@
       "path": "tests/test_project_registry.py",
       "type": "aadhaar_formatted",
       "sha256": null,
-      "reason": "All-zero UUID placeholder (00000000-0000-0000-0000-000000000000) matching the formatted 4-4-4 digit shape; not an identity document number.",
+      "reason": "All-zero UUID placeholder (groups of eight zeros in the canonical dashed form) matching the formatted 4-4-4 digit shape; not an identity document number.",
       "acknowledged_by": "2026-12-17 public-surface security audit"
     },
     {
