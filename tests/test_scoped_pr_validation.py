@@ -1001,6 +1001,12 @@ class ScopedMetadataTests(unittest.TestCase):
             'scripts/instagram_quality_gate.py',
         }
         expected_changes |= {
+            # The 2026-12-18 trading-desk bootstrap #6: the owner-authorized
+            # read-only paper desk (exact name-fence exceptions).
+            'scripts/trading_paper_desk.py',
+            'tests/test_trading_paper_desk.py',
+        }
+        expected_changes |= {
             # The 2026-12-18 gmail-safety bootstrap #5: owner-directed
             # redaction of the two Gmail-address exposures.
             'state/cloud-sync-attestation.json',
@@ -1379,3 +1385,26 @@ class SyntheticSparseCheckoutTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class NameFenceExceptionTests(unittest.TestCase):
+    """The name fence keeps its teeth: exactly two owner-authorized paths."""
+
+    def test_exceptions_are_exactly_the_owner_authorized_two(self):
+        self.assertEqual(
+            scoped.OWNER_AUTHORIZED_NAME_FENCE_EXCEPTIONS,
+            {'scripts/trading_paper_desk.py', 'tests/test_trading_paper_desk.py'})
+
+    def test_fence_still_blocks_every_other_trading_family_name(self):
+        for name in ('scripts/money_bot.py', 'scripts/trading_order_router.py',
+                     'scripts/finance_ledger.py', 'scripts/bank_sync.py',
+                     'scripts/jarvis_core.py'):
+            with self.subTest(path=name):
+                self.assertTrue(scoped.FORBIDDEN_NAMES.search(name))
+                self.assertNotIn(name, scoped.OWNER_AUTHORIZED_NAME_FENCE_EXCEPTIONS)
+
+    def test_catalog_gate_keeps_the_fence_without_exceptions(self):
+        # The test-support catalog path rule stays strict: no fence word ever,
+        # not even the two authorized scoped paths (which are PR-changeable
+        # sources, never catalog fixtures).
+        self.assertTrue(scoped.FORBIDDEN_NAMES.search('scripts/trading_paper_desk.py'))

@@ -343,6 +343,10 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'tests/test_final_output_checklist.py',
     'scripts/facebook_quality_gate.py',
     'scripts/instagram_quality_gate.py',
+    # Registered by the 2026-12-18 trading-desk bootstrap #6: the
+    # owner-authorized read-only paper desk (exact name-fence exceptions).
+    'scripts/trading_paper_desk.py',
+    'tests/test_trading_paper_desk.py',
     # Registered by the 2026-12-18 gmail-safety bootstrap #5: the
     # owner-directed redaction of the two Gmail-address exposures.
     'state/cloud-sync-attestation.json',
@@ -373,6 +377,19 @@ BRANCH = re.compile(r'arena/[A-Za-z0-9_-]{1,80}\Z')
 VALID_PATH = re.compile(r'[A-Za-z0-9._/ -]+\Z')
 WINDOWS_RESERVED = re.compile(r'(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\..*)?\Z', re.IGNORECASE)
 FORBIDDEN_NAMES = re.compile(r'trading|finance|financial|money|bank|jarvis', re.IGNORECASE)
+# Owner-authorized EXACT exceptions to the name fence, pinned to two paths.
+# Owner direction 2026-12-18 ("khud kro / krdo safely secure sab kaam") over
+# the master spec's Trading pending work: "Scaffolding paper research journal,
+# strategy backtest ledger, and risk simulation checks within safe read-only
+# boundaries" (docs/EMPIRE-DIRECTION.md section 6). The desk is read-only
+# paper tooling with NO order path (AST-pinned by tests/test_trading_paper_desk.py)
+# and no real-money capability (Trading Canon L0 stays locked). The fence still
+# rejects every other trading/finance/money/bank/jarvis name in scoped inputs,
+# and it is unchanged for the test-support catalog.
+OWNER_AUTHORIZED_NAME_FENCE_EXCEPTIONS = frozenset({
+    'scripts/trading_paper_desk.py',
+    'tests/test_trading_paper_desk.py',
+})
 ARCHIVE_SUFFIXES = ('.zip', '.tar', '.tar.gz', '.tgz', '.7z', '.rar', '.db', '.sqlite', '.sqlite3')
 ALLOWED_CHANGE_TYPES = frozenset({'ADDED', 'MODIFIED', 'DELETED'})
 MAX_RESPONSE = 4_000_000
@@ -839,6 +856,10 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'scripts/visible_text_ai_ban.py',
     'tests/test_final_output_checklist.py',
     'scripts/instagram_quality_gate.py',
+    # Registered by the 2026-12-18 trading-desk bootstrap #6: the
+    # owner-authorized read-only paper desk (exact name-fence exceptions).
+    'scripts/trading_paper_desk.py',
+    'tests/test_trading_paper_desk.py',
     # Registered by the 2026-12-18 gmail-safety bootstrap #5: the
     # owner-directed redaction of the two Gmail-address exposures.
     'state/cloud-sync-attestation.json',
@@ -1013,7 +1034,9 @@ def _validate_scope_policy() -> None:
     excluded_folded = {p.casefold() for p in EXCLUDED_PATHS}
     for path in SCOPED_PATHS:
         if (not _valid_path(path) or path.casefold() in excluded_folded
-                or FORBIDDEN_NAMES.search(path) or path.lower().endswith(ARCHIVE_SUFFIXES)):
+                or (FORBIDDEN_NAMES.search(path)
+                    and path not in OWNER_AUTHORIZED_NAME_FENCE_EXCEPTIONS)
+                or path.lower().endswith(ARCHIVE_SUFFIXES)):
             raise ScopeError('scope policy invalid')
 
 
@@ -1222,7 +1245,9 @@ def collect_changed_files(identity: Identity, token: str, fetch,
             path, change_type = row['path'], row['changeType']
             if (not _valid_path(path) or type(change_type) is not str
                     or change_type not in ALLOWED_CHANGE_TYPES
-                    or FORBIDDEN_NAMES.search(path) or path.lower().endswith(ARCHIVE_SUFFIXES)):
+                    or (FORBIDDEN_NAMES.search(path)
+                        and path not in OWNER_AUTHORIZED_NAME_FENCE_EXCEPTIONS)
+                    or path.lower().endswith(ARCHIVE_SUFFIXES)):
                 raise ScopeError('changed path outside scoped inputs')
             folded = path.casefold()
             if folded in seen_paths or folded in excluded_folded or path not in allowed_changes:
