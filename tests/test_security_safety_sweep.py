@@ -99,6 +99,16 @@ class SweepWorkflowTests(unittest.TestCase):
         self.assertIn("code_scanning_alert_details", self.text)
         self.assertIn("code_scanning_alerts_by_rule", self.text)
 
+    def test_code_scanning_alerts_are_baseline_named_and_new_fails(self):
+        self.assertIn("CODE_SCANNING_BASELINE", self.text)
+        self.assertIn("NEW code scanning alerts", self.text)
+        self.assertIn("baseline_resolved_alerts", self.text)
+        self.assertIn("baseline_known_alerts", self.text)
+        entries = re.findall(r"\n\s+(\d+): \('(?:py|js)/", self.text)
+        self.assertEqual(len(entries), 36, "every known alert stays named in the baseline")
+        self.assertEqual(sorted(map(int, entries)), list(range(1, 37)))
+        self.assertIn("not editable", self.text)
+
 
 if __name__ == "__main__":
     unittest.main()
