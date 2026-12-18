@@ -95,7 +95,9 @@ class SweepWorkflowTests(unittest.TestCase):
         self.assertIn("security settings regression", self.text)
         self.assertIn("private vulnerability reporting is OFF", self.text)
         self.assertIn("main-protection ruleset not active", self.text)
-        self.assertIn("CodeQL analyses missing", self.text)
+        self.assertIn("code scanning analyses stale", self.text)
+        self.assertIn("code_scanning_alert_details", self.text)
+        self.assertIn("code_scanning_alerts_by_rule", self.text)
 
 
 if __name__ == "__main__":
