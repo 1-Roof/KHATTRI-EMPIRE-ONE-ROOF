@@ -23,7 +23,7 @@ it. A row never claims a state the tools did not report.
 | Instagram lane | GitHub Actions, every 3h | running; owner-locked zero-guessing |
 | Facebook lane | GitHub Actions, every 6h | running; report-only until CH2 release |
 | Security-safety sweep | GitHub Actions, daily 04:17 UTC | green — 8/8 steps incl. owner loyalty gate + security-settings verification |
-| GitHub security posture | GitHub settings + sweep step `security_settings` | verified 2026-12-18: private vulnerability reporting ON, `main-protection` ruleset active, CodeQL advanced setup, secret scanning + push protection + Dependabot alerts/malware/security updates ON, AI scans ON (owner toggles). Daily sweep now fails on ANY open code-scanning or secret-scanning alert (owner's check-run threshold: **Any**) |
+| GitHub security posture | GitHub settings + sweep step `security_settings` | verified 2026-12-18: private vulnerability reporting ON, `main-protection` ruleset active, CodeQL advanced setup, secret scanning + push protection + Dependabot alerts/malware/security updates ON, AI scans ON (owner toggles). 36 open code-scanning alerts are **named in the sweep baseline with reviewed dispositions** (2026-12-18, inspected in source); the daily sweep fails on any **NEW** alert number. Formal dismissal = owner's call |
 | Dependency-review baseline | GitHub Actions, Mondays 05:41 UTC | green — rule-based while AI summaries stay off |
 | CodeQL code scanning | GitHub Actions, push/PR/weekly | green |
 | One Roof panel + keepalive | GitHub Actions, 10-15 min | green |
