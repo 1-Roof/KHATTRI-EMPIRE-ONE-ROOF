@@ -1,10 +1,7 @@
 {
-  "schema": "CH3_YOUTUBE_PUBLISH_RESULT_V1",
-  "ok": true,
-  "published": true,
-  "video_id": "Gk9Y6-4Q1MI",
-  "privacy": "public",
-  "intent_id": "185bef70edf242edd34ec0e951f5d113",
-  "uploaded_video_path": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/ch3/production/rendered/CH3-DAILY-LATEST.mp4",
-  "recorded_at_utc": "2026-12-18T16:04:02.007091Z"
+  "schema": "CH3_PUBLISH_VERDICT_V1",
+  "ok": false,
+  "published": false,
+  "refused_reason": "YouTube API HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"\n      }\n    ]\n  }\n}\n",
+  "recorded_at_utc": "2026-12-18T18:00:27.239592Z"
 }

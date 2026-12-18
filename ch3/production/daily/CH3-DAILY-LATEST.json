@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "05552f1b97e0",
-  "edition_index": 60,
-  "title": "NASA Announces New Awards for 11 Innovative Aerospace Concepts #Shorts",
-  "source_domain": "NASA.GOV",
+  "topic_id": "32f1391f665d",
+  "edition_index": 62,
+  "title": "EIC: Earth Science Technology Office #Shorts",
+  "source_domain": "SCIENCE.NASA.GOV",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-18T15:57:32+00:00",
+  "generated_at": "2026-12-18T17:53:21+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What would you verify first in NASA Announces New Awards for 11 Innovative Aerospace Concepts?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: NASA Announces New Awards for 11 Innovative Aerospace Concepts. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What would you verify first in NASA Announces New Awards for 11 Innovative Aerospace Concepts?\n\nNASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential to lead to breakthroughs ranging from radiation-protection therapy for astronauts on deep space missions to hopping robots that could explore one of Saturn’s moons. The multi-phase program funds early-s\n\nSource: https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What should you look for in EIC: Earth Science Technology Office?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: EIC: Earth Science Technology Office. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What should you look for in EIC: Earth Science Technology Office?\n\nThe Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance our understanding of Earth’s natural systems. Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore new instrument desi\n\nSource: https://science.nasa.gov/svs/eic-earth-science-technology-office/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "NASA Announces New Awards for 11 Innovative Aerospace Concepts #Shorts",
-    "hook": "What would you verify first in NASA Announces New Awards for 11 Innovative Aerospace Concepts?",
-    "caption": "What would you verify first in NASA Announces New Awards for 11 Innovative Aerospace Concepts?\n\nNASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential to lead to breakthroughs ranging from radiation-protection therapy for astronauts on deep space missions to hopping robots that could explore one of Saturn’s moons. The multi-phase program funds early-s\n\nSource: https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "Innovative",
+    "seo_title": "EIC: Earth Science Technology Office #Shorts",
+    "hook": "What should you look for in EIC: Earth Science Technology Office?",
+    "caption": "What should you look for in EIC: Earth Science Technology Office?\n\nThe Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance our understanding of Earth’s natural systems. Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore new instrument desi\n\nSource: https://science.nasa.gov/svs/eic-earth-science-technology-office/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Science",
     "search_terms": [
-      "Innovative",
-      "Concepts",
+      "Science",
+      "Earth",
+      "Technology",
+      "Office",
+      "ESTO",
+      "EIC",
       "NASA",
+      "look",
       "program",
-      "Announces",
-      "Awards",
-      "Aerospace",
-      "NIAC",
-      "deep",
-      "verify",
-      "first",
-      "NASA’s"
+      "within",
+      "Division",
+      "ESD"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "356141b334d02d217b0ae65d5c6d5bb5549874dbe8ad1ce73b11efe535e74e47",
+    "source_sha256": "53ec30729ebf9c1a3465f509641757debf3747e5be2e0edf2e6a47c1bc9a3068",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,38 +65,38 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "NASA ANNOUNCES NEW AWARDS FOR 11 INNOVATIVE AEROSPACE CONCEPTS",
-      "caption": "What would you verify first in NASA Announces New Awards for 11 Innovative Aerospace Concepts?",
-      "narration": "What would you verify first in NASA Announces New Awards for 11 Innovative Aerospace Concepts?",
-      "image_prompt": "Dramatic documentary opening shot visualizing NASA Announces New Awards for 11 Innovative Aerospace Concepts, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "NASA Announces New Awards for 11 Innovative Aerospace Concepts"
+      "on_screen": "EIC: EARTH SCIENCE TECHNOLOGY OFFICE",
+      "caption": "What should you look for in EIC: Earth Science Technology Office?",
+      "narration": "What should you look for in EIC: Earth Science Technology Office?",
+      "image_prompt": "Dramatic documentary opening shot visualizing EIC: Earth Science Technology Office, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "EIC: Earth Science Technology Office"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "NASA’S INNOVATIVE ADVANCED CONCEPTS",
-      "caption": "NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential",
-      "narration": "NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential",
-      "image_prompt": "Close-up visual scene depicting NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential, crisp modern science and technology documentary photography",
-      "editorial_query": "NASA Announces New Awards for 11 Innovative Aerospace Concepts NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential"
+      "on_screen": "THE EARTH SCIENCE TECHNOLOGY",
+      "caption": "The Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance",
+      "narration": "The Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance",
+      "image_prompt": "Close-up visual scene depicting The Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance, crisp modern science and technology documentary photography",
+      "editorial_query": "EIC: Earth Science Technology Office The Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance"
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "THE MULTI-PHASE PROGRAM FUNDS",
-      "caption": "The multi-phase program funds early-s",
-      "narration": "The multi-phase program funds early-s",
-      "image_prompt": "Wide atmospheric documentary frame showing The multi-phase program funds early-s, high contrast natural lighting, 8k",
-      "editorial_query": "NASA Announces New Awards for 11 Innovative Aerospace Concepts The multi-phase program funds early-s"
+      "on_screen": "THROUGH AN OPEN COMPETITIVE",
+      "caption": "Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore",
+      "narration": "Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore",
+      "image_prompt": "Wide atmospheric documentary frame showing Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore, high contrast natural lighting, 8k",
+      "editorial_query": "EIC: Earth Science Technology Office Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore"
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at nasa announces new awards for 11 innovative aerospace concepts.",
-      "narration": "That discovery shifts how experts look at nasa announces new awards for 11 innovative aerospace concepts.",
-      "image_prompt": "Futuristic cinematic perspective on NASA Announces New Awards for 11 Innovative Aerospace Concepts, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "NASA Announces New Awards for 11 Innovative Aerospace Concepts That discovery shifts how experts look at nasa announces new awards for 11 innovative aerospace concepts."
+      "caption": "That discovery shifts how experts look at eic: earth science technology office.",
+      "narration": "That discovery shifts how experts look at eic: earth science technology office.",
+      "image_prompt": "Futuristic cinematic perspective on EIC: Earth Science Technology Office, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "EIC: Earth Science Technology Office That discovery shifts how experts look at eic: earth science technology office."
     },
     {
       "shot_id": 5,
@@ -104,8 +104,8 @@
       "on_screen": "WATCH HOW NASA BREAKING",
       "caption": "Watch how NASA Breaking connects the key evidence behind this.",
       "narration": "Watch how NASA Breaking connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on NASA Announces New Awards for 11 Innovative Aerospace Concepts, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "NASA Announces New Awards for 11 Innovative Aerospace Concepts Watch how NASA Breaking connects the key evidence behind this."
+      "image_prompt": "Detailed macro analytical lens on EIC: Earth Science Technology Office, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "EIC: Earth Science Technology Office Watch how NASA Breaking connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing NASA Announces New Awards for 11 Innovative Aerospace Concepts, cinematic 9:16",
-      "editorial_query": "NASA Announces New Awards for 11 Innovative Aerospace Concepts What would you verify first in NASA Announces New Awards for 11 Innovative Aerospace Concepts?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing EIC: Earth Science Technology Office, cinematic 9:16",
+      "editorial_query": "EIC: Earth Science Technology Office What should you look for in EIC: Earth Science Technology Office?"
     }
   ],
   "voice_roles": [
@@ -127,22 +127,22 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "NASA Announces New Awards for 11 Innovative Aerospace Concepts",
-        "url": "https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/",
-        "captured_at_utc": "2026-12-18T15:57:32+00:00",
-        "snapshot_text": "NASA Announces New Awards for 11 Innovative Aerospace Concepts — NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential to lead to breakthroughs ranging from radiation-protection therapy for astronauts on deep space missions to hopping robots that could explore one of Saturn’s moons. The multi-phase program funds early-s (Reported via NASA Breaking: https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/)",
-        "content_sha256": "05552f1b97e0febea46ecb48a99c67300b2616d01caa23b676818cfee7cc6018"
+        "title": "EIC: Earth Science Technology Office",
+        "url": "https://science.nasa.gov/svs/eic-earth-science-technology-office/",
+        "captured_at_utc": "2026-12-18T17:53:21+00:00",
+        "snapshot_text": "EIC: Earth Science Technology Office — The Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance our understanding of Earth’s natural systems. Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore new instrument desi (Reported via NASA Breaking: https://science.nasa.gov/svs/eic-earth-science-technology-office/)",
+        "content_sha256": "32f1391f665df2baaf2fec8707187f0b5efc082b6c856e441a4590bb9b0bb1a7"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential to lead to breakthroughs ranging from radiation-protection therapy for astronauts on deep space missions to hopping robots that could explore one of Saturn’s moons. The multi-phase program funds early-s",
+        "text": "The Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance our understanding of Earth’s natural systems. Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore new instrument desi",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
   },
-  "lead_image_url": "https://www.nasa.gov/wp-content/uploads/2026/12/2026-niac-ph-ii-web-graphic-banner-montage-final.png"
+  "lead_image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/eic/eic-videos/eic--esto/ESTO_Still2.png?w=1024&h=288&fit=clip"
 }
