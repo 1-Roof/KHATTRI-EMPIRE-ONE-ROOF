@@ -1,0 +1,140 @@
+{
+  "schema": "PUBLIC_SURFACE_ALLOWLIST_V1",
+  "updated_utc": "2026-12-17T00:00:00Z",
+  "truth": "This is the honest disclosure inventory of the PUBLIC repository. Every entry acknowledges something already visible in the tracked tree; nothing here is a credential. New findings fail scripts/public_surface_scan.py until added here with a reason. Presence only -- values are never stored in this file, only sha256 digests where an exact text is acknowledged.",
+  "entries": [
+    {
+      "path": "state/cloud-sync-attestation.json",
+      "type": "email",
+      "sha256": null,
+      "reason": "PRE-EXISTING EXPOSURE #1, owner notified 2026-12-17: the owner's Gmail address appears once inside a provider response copied verbatim (the file's own truth statement requires verbatim bytes). Same file also exposes Google Drive and Dropbox folder IDs. No credential material. Owner options: keep verbatim evidence as-is, or re-issue the attestation with the local-part masked and the sha256 of the address retained for integrity. Git history keeps the original reachable either way.",
+      "acknowledged_by": "2026-12-17 public-surface security audit"
+    },
+    {
+      "path": "toonbaazi/colab/ig_cinema_gpu_studio.ipynb",
+      "type": "email",
+      "sha256": null,
+      "reason": "PRE-EXISTING EXPOSURE #2, owner notified 2026-12-17: the same owner Gmail address is embedded in git-identity setup lines (git config user.email) inside the Colab GPU-studio notebook. Functional (Colab commits need an identity) but publicly visible. Owner option: switch the notebook to the GitHub noreply address (praveenkhattri51296-beep@users.noreply.github.com) in a future notebook revision; history keeps the original.",
+      "acknowledged_by": "2026-12-17 public-surface security audit"
+    },
+    {
+      "path": "main.py",
+      "type": "private_key_armor",
+      "sha256": null,
+      "reason": "Redaction engine marker list (private-key armor header used as a search needle), not key material.",
+      "acknowledged_by": "2026-12-17 public-surface security audit"
+    },
+    {
+      "path": "kit-source-v11.23/app/scripts/secret_firewall.py",
+      "type": "private_key_armor",
+      "sha256": null,
+      "reason": "Detector self-test fixture bytes inside the laptop-side secret firewall scanner.",
+      "acknowledged_by": "2026-12-17 public-surface security audit"
+    },
+    {
+      "path": "tests/test_ch1_launch_schedule_gate.py",
+      "type": "private_key_armor",
+      "sha256": null,
+      "reason": "Synthetic key file written by the test (body is 'AAAA'), then asserted to be blocked.",
+      "acknowledged_by": "2026-12-17 public-surface security audit"
+    },
+    {
+      "path": "tests/test_secret_vault.py",
+      "type": "private_key_armor",
+      "sha256": null,
+      "reason": "Explicit SYNTHETIC PRIVATE KEY fixture for vault round-trip tests.",
+      "acknowledged_by": "2026-12-17 public-surface security audit"
+    },
+    {
+      "path": "tests/test_telegram_status_notifier.py",
+      "type": "private_key_armor",
+      "sha256": null,
+      "reason": "Notifier redaction test fixture (asserts the notifier strips PEM markers).",
+      "acknowledged_by": "2026-12-17 public-surface security audit"
+    },
+    {
+      "path": "tests/test_telegram_status_notifier.py",
+      "type": "api_key_github",
+      "sha256": null,
+      "reason": "Synthetic 'ghp_synthetic_fixture_only' redaction fixture.",
+      "acknowledged_by": "2026-12-17 public-surface security audit"
+    },
+    {
+      "path": "tests/test_telegram_status_notifier.py",
+      "type": "api_key_google_oauth",
+      "sha256": null,
+      "reason": "Synthetic 'ya29.synthetic_fixture_only' redaction fixture.",
+      "acknowledged_by": "2026-12-17 public-surface security audit"
+    },
+    {
+      "path": "tests/test_ch2_master_ingest.py",
+      "type": "api_key_google_oauth",
+      "sha256": null,
+      "reason": "Redaction assertion fixture (assertIn check that 'ya29.' never survives redaction).",
+      "acknowledged_by": "2026-12-17 public-surface security audit"
+    },
+    {
+      "path": "tests/test_public_surface_scan.py",
+      "type": "*",
+      "sha256": null,
+      "reason": "This gate's own test file embeds synthetic needles to prove detection; every needle is generated in-test and matches the fixture conventions above.",
+      "acknowledged_by": "2026-12-17 public-surface security audit"
+    },
+    {
+      "path": "bridge/ch1-verifier-v10/verifier.py",
+      "type": "secret_literal",
+      "sha256": null,
+      "reason": "Google's public OAuth token endpoint URL (oauth2.googleapis.com/token) assigned to a TOKEN constant; a well-known public URL, not a secret.",
+      "acknowledged_by": "2026-12-17 public-surface security audit"
+    },
+    {
+      "path": "deployment/tests/test_shadow_probe.py",
+      "type": "secret_literal",
+      "sha256": null,
+      "reason": "SECRET=\"synthetic\" settings fixture asserted to be handled.",
+      "acknowledged_by": "2026-12-17 public-surface security audit"
+    },
+    {
+      "path": "scripts/ch1_youtube_oauth_consent.py",
+      "type": "secret_literal",
+      "sha256": null,
+      "reason": "input() prompt text for the interactive OAuth consent flow; the script never stores the typed value in source.",
+      "acknowledged_by": "2026-12-17 public-surface security audit"
+    },
+    {
+      "path": "scripts/git_transport_preflight.py",
+      "type": "secret_literal",
+      "sha256": null,
+      "reason": "Git basic-auth header assembly code ('x-access-token:' + env token at runtime); no value in source.",
+      "acknowledged_by": "2026-12-17 public-surface security audit"
+    },
+    {
+      "path": "tests/test_ch1_session_observer.py",
+      "type": "secret_literal",
+      "sha256": null,
+      "reason": "secret = \"fixture-private-token\" test fixture.",
+      "acknowledged_by": "2026-12-17 public-surface security audit"
+    },
+    {
+      "path": "tests/test_ch1_telegram_publish_gate.py",
+      "type": "secret_literal",
+      "sha256": null,
+      "reason": "Telegram's own public documentation sample bot-token format (123456:ABC-DEF...) used as publish-gate fixture.",
+      "acknowledged_by": "2026-12-17 public-surface security audit"
+    },
+    {
+      "path": "tests/test_project_registry.py",
+      "type": "aadhaar_formatted",
+      "sha256": null,
+      "reason": "All-zero UUID placeholder (00000000-0000-0000-0000-000000000000) matching the formatted 4-4-4 digit shape; not an identity document number.",
+      "acknowledged_by": "2026-12-17 public-surface security audit"
+    },
+    {
+      "path": "tests/test_qwen_local_brain.py",
+      "type": "secret_literal",
+      "sha256": null,
+      "reason": "token=\"hf_supersecretvalue\" verify-rejection fixture.",
+      "acknowledged_by": "2026-12-17 public-surface security audit"
+    }
+  ]
+}

@@ -343,6 +343,13 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'tests/test_final_output_checklist.py',
     'scripts/facebook_quality_gate.py',
     'scripts/instagram_quality_gate.py',
+    # Registered by the 2026-12-17 public-surface bootstrap #3: the
+    # public-repo leak gate (scanner, allowlist, workflow, posture doc).
+    'scripts/public_surface_scan.py',
+    'tests/test_public_surface_scan.py',
+    'config/public-surface-allowlist.json',
+    '.github/workflows/public-surface-gate.yml',
+    'docs/PUBLIC-REPO-SECURITY-POSTURE.md',
     # Registered by the 2026-12-17 QC-enforcement bootstrap #2: the CH2
     # review-board test, the measured QC evidence artifact, and the episode
     # review status it closes.
@@ -822,6 +829,13 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'scripts/visible_text_ai_ban.py',
     'tests/test_final_output_checklist.py',
     'scripts/instagram_quality_gate.py',
+    # Registered by the 2026-12-17 public-surface bootstrap #3: the
+    # public-repo leak gate (scanner, allowlist, workflow, posture doc).
+    'scripts/public_surface_scan.py',
+    'tests/test_public_surface_scan.py',
+    'config/public-surface-allowlist.json',
+    '.github/workflows/public-surface-gate.yml',
+    'docs/PUBLIC-REPO-SECURITY-POSTURE.md',
     # Registered by the 2026-12-17 QC-enforcement bootstrap #2: the CH2
     # review-board test and the measured QC evidence artifact.
     'tests/test_ch2_review_board.py',

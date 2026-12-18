@@ -653,6 +653,13 @@ jobs:
               'tests/test_final_output_checklist.py',
               'scripts/facebook_quality_gate.py',
               'scripts/instagram_quality_gate.py',
+              # Registered by the 2026-12-17 public-surface bootstrap #3: the
+              # public-repo leak gate (scanner, allowlist, workflow, posture doc).
+              'scripts/public_surface_scan.py',
+              'tests/test_public_surface_scan.py',
+              'config/public-surface-allowlist.json',
+              '.github/workflows/public-surface-gate.yml',
+              'docs/PUBLIC-REPO-SECURITY-POSTURE.md',
               # Registered by the 2026-12-17 QC-enforcement bootstrap #2: the CH2
               # review-board test, the measured QC evidence artifact, and the episode
               # review status it closes.
@@ -1132,6 +1139,13 @@ jobs:
               'scripts/visible_text_ai_ban.py',
               'tests/test_final_output_checklist.py',
               'scripts/instagram_quality_gate.py',
+              # Registered by the 2026-12-17 public-surface bootstrap #3: the
+              # public-repo leak gate (scanner, allowlist, workflow, posture doc).
+              'scripts/public_surface_scan.py',
+              'tests/test_public_surface_scan.py',
+              'config/public-surface-allowlist.json',
+              '.github/workflows/public-surface-gate.yml',
+              'docs/PUBLIC-REPO-SECURITY-POSTURE.md',
               # Registered by the 2026-12-17 QC-enforcement bootstrap #2: the CH2
               # review-board test and the measured QC evidence artifact.
               'tests/test_ch2_review_board.py',
@@ -2428,6 +2442,7 @@ jobs:
                                           '.github/workflows/non-ch1-channel-kit-operations.yml',
                                           '.github/workflows/one-roof-cloud-keepalive.yml',
                                           '.github/workflows/one-roof-live-snapshot.yml',
+                                          '.github/workflows/public-surface-gate.yml',
                                           '.github/workflows/unlist-approval.yml',
                                           '.github/workflows/unlist-lane-doctor.yml',
                                           '.github/workflows/upload.yml',
@@ -2520,6 +2535,7 @@ jobs:
                                           'config/pillar-brand-signature-contract.json',
                                           'config/pillar-security-contract.json',
                                           'config/pipeline-registry.json',
+                                          'config/public-surface-allowlist.json',
                                           'config/scoped-pr-test-support.json',
                                           'config/strict-line-progression.json',
                                           'config/supreme-v1-architecture-map.json',
@@ -2574,6 +2590,7 @@ jobs:
                                           'docs/ONE-ROOF-STATUS.md',
                                           'docs/OWNER-PUBLISH-LOCK.md',
                                           'docs/OWNER-VAULT-AND-PROJECTS.md',
+                                          'docs/PUBLIC-REPO-SECURITY-POSTURE.md',
                                           'docs/REPOSITORY-HYGIENE.md',
                                           'docs/SCOREBOARD.md',
                                           'docs/SECRET-VAULT.md',
@@ -2811,6 +2828,7 @@ jobs:
                                           'scripts/production_gate.py',
                                           'scripts/production_scoreboard.py',
                                           'scripts/protected_checkout_scope.py',
+                                          'scripts/public_surface_scan.py',
                                           'scripts/publish_exposure_audit.py',
                                           'scripts/publish_gate_drift_audit.py',
                                           'scripts/qwen_local_brain.py',
@@ -2950,6 +2968,7 @@ jobs:
                                           'tests/test_production_gate.py',
                                           'tests/test_production_scoreboard.py',
                                           'tests/test_project_registry.py',
+                                          'tests/test_public_surface_scan.py',
                                           'tests/test_publish_exposure_audit.py',
                                           'tests/test_publish_gate_drift_audit.py',
                                           'tests/test_qwen_local_brain.py',
