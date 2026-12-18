@@ -386,7 +386,8 @@ jobs:
           import json
           p = "config/ch3-content-direction.json"
           d = json.load(open(p))
-          if d.get("decided_at") == "2026-12-18T00:00:00Z" and d.get("display_name") == "Starlit Beyond Orbit":
+          if (d.get("decided_at") == "2026-12-18T00:00:00Z" and d.get("display_name") == "Starlit Beyond Orbit"
+                  and d.get("brand_assets_stage")):
               print("direction already synced")
               raise SystemExit(0)
           d["display_name"] = "Starlit Beyond Orbit"
@@ -407,6 +408,8 @@ jobs:
               "(config/ch3-asset-rights-ledger.json). Final visuals carry no AI mention/watermark "
               "(mandatory caption/description disclosure only). No photos/footage/clips substituting "
               "animation; no Wikimedia/slideshow/zoom-pan fallbacks.")
+          d["brand_assets_stage"] = ("DP + banner artwork is the FINAL production stage, after the "
+              "content pipeline (owner instruction 2026-12-18). No brand artwork blocks content work.")
           d["decided_by"] = "owner_directive"
           d["decided_at"] = "2026-12-18T00:00:00Z"
           d["name_status"] = ("decided by owner 2026-12-18 \u2014 'Starlit Beyond Orbit' "
