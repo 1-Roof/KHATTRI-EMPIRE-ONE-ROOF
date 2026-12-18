@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "3b9d03b5f707",
-  "edition_index": 61,
-  "title": "Space Station Festivities #Shorts",
-  "source_domain": "NASA.GOV",
+  "topic_id": "32f1391f665d",
+  "edition_index": 62,
+  "title": "EIC: Earth Science Technology Office #Shorts",
+  "source_domain": "SCIENCE.NASA.GOV",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-18T17:44:19+00:00",
+  "generated_at": "2026-12-18T17:53:21+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What can you infer from NASA Breaking's report on Space Station Festivities?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: Space Station Festivities. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What can you infer from NASA Breaking's report on Space Station Festivities?\n\nNASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon pose for a festive holiday portrait aboard the International Space Station’s Unity module on Dec. 14, 2026.\n\nSource: https://www.nasa.gov/image-article/space-station-festivities/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What should you look for in EIC: Earth Science Technology Office?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: EIC: Earth Science Technology Office. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What should you look for in EIC: Earth Science Technology Office?\n\nThe Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance our understanding of Earth’s natural systems. Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore new instrument desi\n\nSource: https://science.nasa.gov/svs/eic-earth-science-technology-office/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "Space Station Festivities #Shorts",
-    "hook": "What can you infer from NASA Breaking's report on Space Station Festivities?",
-    "caption": "What can you infer from NASA Breaking's report on Space Station Festivities?\n\nNASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon pose for a festive holiday portrait aboard the International Space Station’s Unity module on Dec. 14, 2026.\n\nSource: https://www.nasa.gov/image-article/space-station-festivities/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "Space",
+    "seo_title": "EIC: Earth Science Technology Office #Shorts",
+    "hook": "What should you look for in EIC: Earth Science Technology Office?",
+    "caption": "What should you look for in EIC: Earth Science Technology Office?\n\nThe Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance our understanding of Earth’s natural systems. Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore new instrument desi\n\nSource: https://science.nasa.gov/svs/eic-earth-science-technology-office/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Science",
     "search_terms": [
-      "Space",
+      "Science",
+      "Earth",
+      "Technology",
+      "Office",
+      "ESTO",
+      "EIC",
       "NASA",
-      "astronaut",
-      "Station",
-      "Festivities",
-      "infer",
-      "Breaking's",
-      "report",
-      "astronauts",
-      "Jessica",
-      "Watkins",
-      "Luke"
+      "look",
+      "program",
+      "within",
+      "Division",
+      "ESD"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "e00539864ed23e6aba62ede44851d7db74c97db4a83a163e38cd085dc52b75b3",
+    "source_sha256": "53ec30729ebf9c1a3465f509641757debf3747e5be2e0edf2e6a47c1bc9a3068",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,38 +65,38 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "SPACE STATION FESTIVITIES",
-      "caption": "What can you infer from NASA Breaking's report on Space Station Festivities?",
-      "narration": "What can you infer from NASA Breaking's report on Space Station Festivities?",
-      "image_prompt": "Dramatic documentary opening shot visualizing Space Station Festivities, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "Space Station Festivities"
+      "on_screen": "EIC: EARTH SCIENCE TECHNOLOGY OFFICE",
+      "caption": "What should you look for in EIC: Earth Science Technology Office?",
+      "narration": "What should you look for in EIC: Earth Science Technology Office?",
+      "image_prompt": "Dramatic documentary opening shot visualizing EIC: Earth Science Technology Office, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "EIC: Earth Science Technology Office"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "NASA ASTRONAUTS JESSICA WATKINS",
-      "caption": "NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon pose",
-      "narration": "NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon pose",
-      "image_prompt": "Close-up visual scene depicting NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon pose, crisp modern science and technology documentary photography",
-      "editorial_query": "Space Station Festivities NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon pose"
+      "on_screen": "THE EARTH SCIENCE TECHNOLOGY",
+      "caption": "The Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance",
+      "narration": "The Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance",
+      "image_prompt": "Close-up visual scene depicting The Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance, crisp modern science and technology documentary photography",
+      "editorial_query": "EIC: Earth Science Technology Office The Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance"
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "RESEARCHERS AT NASA BREAKING",
-      "caption": "Researchers at NASA Breaking just published the full findings.",
-      "narration": "Researchers at NASA Breaking just published the full findings.",
-      "image_prompt": "Wide atmospheric documentary frame showing Researchers at NASA Breaking just published the full findings., high contrast natural lighting, 8k",
-      "editorial_query": "Space Station Festivities Researchers at NASA Breaking just published the full findings."
+      "on_screen": "THROUGH AN OPEN COMPETITIVE",
+      "caption": "Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore",
+      "narration": "Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore",
+      "image_prompt": "Wide atmospheric documentary frame showing Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore, high contrast natural lighting, 8k",
+      "editorial_query": "EIC: Earth Science Technology Office Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore"
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at space station festivities.",
-      "narration": "That discovery shifts how experts look at space station festivities.",
-      "image_prompt": "Futuristic cinematic perspective on Space Station Festivities, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "Space Station Festivities That discovery shifts how experts look at space station festivities."
+      "caption": "That discovery shifts how experts look at eic: earth science technology office.",
+      "narration": "That discovery shifts how experts look at eic: earth science technology office.",
+      "image_prompt": "Futuristic cinematic perspective on EIC: Earth Science Technology Office, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "EIC: Earth Science Technology Office That discovery shifts how experts look at eic: earth science technology office."
     },
     {
       "shot_id": 5,
@@ -104,8 +104,8 @@
       "on_screen": "WATCH HOW NASA BREAKING",
       "caption": "Watch how NASA Breaking connects the key evidence behind this.",
       "narration": "Watch how NASA Breaking connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on Space Station Festivities, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "Space Station Festivities Watch how NASA Breaking connects the key evidence behind this."
+      "image_prompt": "Detailed macro analytical lens on EIC: Earth Science Technology Office, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "EIC: Earth Science Technology Office Watch how NASA Breaking connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Space Station Festivities, cinematic 9:16",
-      "editorial_query": "Space Station Festivities What can you infer from NASA Breaking's report on Space Station Festivities?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing EIC: Earth Science Technology Office, cinematic 9:16",
+      "editorial_query": "EIC: Earth Science Technology Office What should you look for in EIC: Earth Science Technology Office?"
     }
   ],
   "voice_roles": [
@@ -127,22 +127,22 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "Space Station Festivities",
-        "url": "https://www.nasa.gov/image-article/space-station-festivities/",
-        "captured_at_utc": "2026-12-18T17:44:19+00:00",
-        "snapshot_text": "Space Station Festivities — NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon pose for a festive holiday portrait aboard the International Space Station’s Unity module on Dec. 14, 2026. (Reported via NASA Breaking: https://www.nasa.gov/image-article/space-station-festivities/)",
-        "content_sha256": "3b9d03b5f707e1be7269771ad8d64540bae57f82ff3259d6863f369818c80791"
+        "title": "EIC: Earth Science Technology Office",
+        "url": "https://science.nasa.gov/svs/eic-earth-science-technology-office/",
+        "captured_at_utc": "2026-12-18T17:53:21+00:00",
+        "snapshot_text": "EIC: Earth Science Technology Office — The Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance our understanding of Earth’s natural systems. Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore new instrument desi (Reported via NASA Breaking: https://science.nasa.gov/svs/eic-earth-science-technology-office/)",
+        "content_sha256": "32f1391f665df2baaf2fec8707187f0b5efc082b6c856e441a4590bb9b0bb1a7"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon pose for a festive holiday portrait aboard the International Space Station’s Unity module on Dec. 14, 2026.",
+        "text": "The Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance our understanding of Earth’s natural systems. Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore new instrument desi",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
   },
-  "lead_image_url": "https://www.nasa.gov/wp-content/uploads/2026/12/iss075e0311075orig.jpg"
+  "lead_image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/eic/eic-videos/eic--esto/ESTO_Still2.png?w=1024&h=288&fit=clip"
 }

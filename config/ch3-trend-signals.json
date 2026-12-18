@@ -4,6 +4,15 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
+      "signal_id": "32f1391f665d-1",
+      "topic": "EIC: Earth Science Technology Office #Shorts",
+      "observed_at_utc": "2026-12-18T17:53:21+00:00",
+      "source_url": "https://science.nasa.gov/svs/eic-earth-science-technology-office/",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "32f1391f665df2baaf2fec8707187f0b5efc082b6c856e441a4590bb9b0bb1a7",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
       "signal_id": "3b9d03b5f707-1",
       "topic": "Space Station Festivities #Shorts",
       "observed_at_utc": "2026-12-18T17:44:19+00:00",
