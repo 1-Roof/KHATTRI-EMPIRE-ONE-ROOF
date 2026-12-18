@@ -1,71 +1,131 @@
 {
-  "schema": "CHANNEL_PRODUCTION_KIT_V1",
-  "version": 1,
-  "channel_id": "CH3",
-  "display_name": "CH3 Research Desk",
-  "platform": "YouTube",
-  "identity": {
-    "contract": "config/ch3-content-direction.json",
-    "key": "persona_type",
-    "value": "disclosed_ai_standalone_research_desk",
-    "identity_scope": "independent topics, host voice, rights ledger and original visuals; no CH2/Toonbaazi or Instagram asset/voice reuse"
-  },
-  "source_policy": {
-    "allowed_channels": ["CH3"],
-    "rights_gate": "config/ch3-asset-rights-ledger.json",
-    "require_fresh_cited_trend_signal": true,
-    "unknown_origin_assets_allowed": false
-  },
-  "production_team": [
-    {"role": "local_signal_validator_and_ranker", "entrypoint": "scripts/ch3_trend_research.py", "responsibility": "Validate fresh local HTTPS-attributed, hash-bound snapshots and rank by observation time; no live trend fetching or popularity claim."},
-    {"role": "desk_editor_and_writer", "entrypoint": "scripts/ch3_decision_engine.py", "responsibility": "Bind an explicit editor-supplied outline to a validated CH3 signal and citation coverage; invents no facts and does not fact-check."},
-    {"role": "citation_coverage_preflight", "entrypoint": "scripts/ch3_fact_check_gate.py", "responsibility": "Require fresh HTTPS source snapshots, verified SHA-256 digests and claim-to-source references; this does not verify factual accuracy."},
-    {"role": "independent_fact_check_handoff", "entrypoint": "scripts/ch3_independent_review_handoff.py", "responsibility": "Prepare a claim/source/hash-bound reviewer packet only after citation coverage passes; no independent reviewer, factual verdict, rights clearance or publish authority is inferred."},
-    {"role": "visual_preview_producer", "entrypoint": "scripts/ch3_asset_render_engine.py", "responsibility": "Render a silent procedural text preview under the preview directory only; no voiceover, rights clearance, production render or publication is claimed."},
-    {"role": "rights_disclosure_and_quality_guardian", "entrypoint": "scripts/ch3_quality_gate.py", "responsibility": "Check CH3's own rights ledger, visible AI disclosure, source evidence and content quality."},
-    {"role": "channel_scoped_youtube_publisher", "entrypoint": "scripts/ch3_youtube_publish.py", "responsibility": "Consume validated CH3 metadata under the isolated CH3 credential namespace; publishing remains blocked until channel binding and authorization are configured."},
-    {"role": "publish_authority_guardian", "entrypoint": "scripts/ch3_publish_authority_gate.py", "responsibility": "Read-only preflight for the absent owner-approved channel-ID binding and publishing grant; this gate cannot publish."}
+ "schema": "CHANNEL_PRODUCTION_KIT_V1",
+ "version": 1,
+ "channel_id": "CH3",
+ "display_name": "Starlit Beyond Orbit",
+ "platform": "YouTube",
+ "identity": {
+  "contract": "config/ch3-content-direction.json",
+  "key": "persona_type",
+  "value": "disclosed_ai_standalone_research_desk",
+  "identity_scope": "independent topics, host voice, rights ledger and original visuals; no CH2/Toonbaazi or Instagram asset/voice reuse"
+ },
+ "source_policy": {
+  "allowed_channels": [
+   "CH3"
   ],
-  "security_gates": [
-    "scripts/ch3_quality_gate.py",
-    "scripts/ch3_fact_check_gate.py",
-    "config/ch3-asset-rights-ledger.json",
-    "config/ch3-voice-identity.json",
-    "scripts/ch3_readiness_gate.py",
-    "scripts/ch3_youtube_publish.py",
-    "scripts/ch3_publish_authority_gate.py"
-  ],
-  "scheduler": {
-    "workflow": ".github/workflows/non-ch1-channel-kit-operations.yml",
-    "cron": "0 */6 * * *",
-    "opt_in_variable": "none; scheduled job is read-only preflight, not production or publishing",
-    "workflow_scope": "periodic operations-readiness report only"
+  "rights_gate": "config/ch3-asset-rights-ledger.json",
+  "require_fresh_cited_trend_signal": true,
+  "unknown_origin_assets_allowed": false
+ },
+ "production_team": [
+  {
+   "role": "local_signal_validator_and_ranker",
+   "entrypoint": "scripts/ch3_trend_research.py",
+   "responsibility": "Validate fresh local HTTPS-attributed, hash-bound snapshots and rank by observation time; no live trend fetching or popularity claim."
   },
-  "publishing": {
-    "publisher": "scripts/ch3_youtube_publish.py",
-    "default_enabled": false,
-    "owner_authorization_contract": "CH3_PUBLISH_AUTHORIZED and an owner-approved channel-ID binding are not provisioned",
-    "owner_approved_channel_binding": false,
-    "required_environment_names": ["CH3_PUBLISH_AUTHORIZED", "CH3_YT_CREDENTIALS", "CH3_YT_TOKENS_MAIN", "CH3_EXPECTED_CHANNEL_ID"],
-    "privacy_default": "publisher code is present but no owner-approved channel binding or publishing authorization is configured"
+  {
+   "role": "desk_editor_and_writer",
+   "entrypoint": "scripts/ch3_decision_engine.py",
+   "responsibility": "Bind an explicit editor-supplied outline to a validated CH3 signal and citation coverage; invents no facts and does not fact-check."
   },
-  "runtime_requirements": [
-    "Fresh, attributed trend data from a real authorized source; the current local trend feed is missing.",
-    "A complete, fact-checked script rather than a placeholder outline.",
-    "A real rendered video and voiceover present on the runtime, not only a manifest in Git.",
-    "The CH3 YouTube publisher code is present; an owner-approved channel-ID binding, independent authorization and scoped credentials must be provisioned before any upload.",
-    "Owner-controlled always-on runtime and fresh heartbeat evidence are not present in this repository."
-  ],
-  "caption_seo": {"framework": "scripts/viral_caption_seo_framework.py", "policy": "config/viral-caption-seo-policy.json", "profile": "config/ch3-caption-seo-profile.json", "output_field": "caption_seo", "viral_outcome_guaranteed": false, "publishing_enabled": false},
-  "branding": {
-    "profile_picture": "channel-kits/ch3/branding/profile-picture.png",
-    "format": "PNG",
-    "dimensions": [1024, 1024],
-    "crop_safe": "Selected DeepTrace mark; keep all key detail inside a 72% circular-crop-safe area.",
-    "banner": "channel-kits/ch3/branding/channel-banner.png",
-    "banner_format": "PNG",
-    "banner_dimensions": [2048, 1152],
-    "banner_safe_area": "Keep DeepTrace title and emblem centered inside the channel-art safe area; edge texture may crop on devices.",
-    "asset_state": "OWNER_REPORTED_APPLIED_NOT_INDEPENDENTLY_VERIFIED"
+  {
+   "role": "citation_coverage_preflight",
+   "entrypoint": "scripts/ch3_fact_check_gate.py",
+   "responsibility": "Require fresh HTTPS source snapshots, verified SHA-256 digests and claim-to-source references; this does not verify factual accuracy."
+  },
+  {
+   "role": "independent_fact_check_handoff",
+   "entrypoint": "scripts/ch3_independent_review_handoff.py",
+   "responsibility": "Prepare a claim/source/hash-bound reviewer packet only after citation coverage passes; no independent reviewer, factual verdict, rights clearance or publish authority is inferred."
+  },
+  {
+   "role": "visual_preview_producer",
+   "entrypoint": "scripts/ch3_asset_render_engine.py",
+   "responsibility": "Render a silent procedural text preview under the preview directory only; no voiceover, rights clearance, production render or publication is claimed."
+  },
+  {
+   "role": "rights_disclosure_and_quality_guardian",
+   "entrypoint": "scripts/ch3_quality_gate.py",
+   "responsibility": "Check CH3's own rights ledger, visible AI disclosure, source evidence and content quality."
+  },
+  {
+   "role": "channel_scoped_youtube_publisher",
+   "entrypoint": "scripts/ch3_youtube_publish.py",
+   "responsibility": "Consume validated CH3 metadata under the isolated CH3 credential namespace; publishing remains blocked until channel binding and authorization are configured."
+  },
+  {
+   "role": "publish_authority_guardian",
+   "entrypoint": "scripts/ch3_publish_authority_gate.py",
+   "responsibility": "Read-only preflight for the absent owner-approved channel-ID binding and publishing grant; this gate cannot publish."
   }
+ ],
+ "security_gates": [
+  "scripts/ch3_quality_gate.py",
+  "scripts/ch3_fact_check_gate.py",
+  "config/ch3-asset-rights-ledger.json",
+  "config/ch3-voice-identity.json",
+  "scripts/ch3_readiness_gate.py",
+  "scripts/ch3_youtube_publish.py",
+  "scripts/ch3_publish_authority_gate.py"
+ ],
+ "scheduler": {
+  "workflow": ".github/workflows/non-ch1-channel-kit-operations.yml",
+  "cron": "0 */6 * * *",
+  "opt_in_variable": "none; scheduled job is read-only preflight, not production or publishing",
+  "workflow_scope": "periodic operations-readiness report only"
+ },
+ "publishing": {
+  "publisher": "scripts/ch3_youtube_publish.py",
+  "default_enabled": false,
+  "owner_authorization_contract": "CH3_PUBLISH_AUTHORIZED and an owner-approved channel-ID binding are not provisioned",
+  "owner_approved_channel_binding": false,
+  "required_environment_names": [
+   "CH3_PUBLISH_AUTHORIZED",
+   "CH3_YT_CREDENTIALS",
+   "CH3_YT_TOKENS_MAIN",
+   "CH3_EXPECTED_CHANNEL_ID"
+  ],
+  "privacy_default": "publisher code is present but no owner-approved channel binding or publishing authorization is configured"
+ },
+ "runtime_requirements": [
+  "Fresh, attributed trend data from a real authorized source; the current local trend feed is missing.",
+  "A complete, fact-checked script rather than a placeholder outline.",
+  "A real rendered video and voiceover present on the runtime, not only a manifest in Git.",
+  "The CH3 YouTube publisher code is present; an owner-approved channel-ID binding, independent authorization and scoped credentials must be provisioned before any upload.",
+  "Owner-controlled always-on runtime and fresh heartbeat evidence are not present in this repository."
+ ],
+ "caption_seo": {
+  "framework": "scripts/viral_caption_seo_framework.py",
+  "policy": "config/viral-caption-seo-policy.json",
+  "profile": "config/ch3-caption-seo-profile.json",
+  "output_field": "caption_seo",
+  "viral_outcome_guaranteed": false,
+  "publishing_enabled": false
+ },
+ "branding": {
+  "profile_picture": "channel-kits/ch3/branding/profile-picture.png",
+  "format": "PNG",
+  "dimensions": [
+   1024,
+   1024
+  ],
+  "crop_safe": "Selected DeepTrace mark; keep all key detail inside a 72% circular-crop-safe area.",
+  "banner": "channel-kits/ch3/branding/channel-banner.png",
+  "banner_format": "PNG",
+  "banner_dimensions": [
+   2048,
+   1152
+  ],
+  "banner_safe_area": "Keep DeepTrace title and emblem centered inside the channel-art safe area; edge texture may crop on devices.",
+  "asset_state": "OWNER_REPORTED_APPLIED_NOT_INDEPENDENTLY_VERIFIED"
+ },
+ "short_description": "Infinite space sci-fi stories",
+ "content_language": "en-pure",
+ "name_provenance": {
+  "decided_by": "owner",
+  "decided_at": "2026-12-18",
+  "decision": "owner combined the offered options into 'Starlit Beyond Orbit' and set the short description 'infinite space scifi stories' with pure-English content",
+  "previous_name": "CH3 Research Desk (superseded; never in published text)"
+ }
 }

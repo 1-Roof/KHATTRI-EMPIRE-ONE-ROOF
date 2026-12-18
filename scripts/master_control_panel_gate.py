@@ -34,7 +34,11 @@ EXPECTED_DISPLAY_NAMES = {
     "CH2": "Toonbaazi",
     "FACEBOOK": "Facebook",
     "INSTAGRAM": "Instagram",
-    "CH3": "CH3 Research Desk",
+    # Owner pick 2026-12-18 (combined the offered options himself):
+    # "Starlit Beyond Orbit" -- short description "infinite space scifi
+    # stories", pure-English content. Supersedes "CH3 Research Desk",
+    # which must never appear in published text.
+    "CH3": "Starlit Beyond Orbit",
     "TRADING": None,
 }
 EXPECTED_LANES = {
