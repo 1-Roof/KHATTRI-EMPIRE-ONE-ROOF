@@ -334,3 +334,19 @@ class MissionHubTests(unittest.TestCase):
         h = desk.mission_hub(readiness_report=r)
         self.assertFalse(h["readiness"]["ready_for_real_money"])
         self.assertEqual(h["council"]["bots"], 12)
+
+
+class DryRunBatchTests(unittest.TestCase):
+    def test_dry_run_batch_all_green(self):
+        r = desk.run_dry_run_batch()
+        self.assertTrue(r["all_green"], r["receipts"])
+        self.assertEqual(r["total"], 24)
+        self.assertEqual(r["green"], 24)
+        self.assertIn("not profit", r["proof_of"])
+
+    def test_dry_run_receipts_predict_before_verify(self):
+        r = desk.run_dry_run_batch()
+        for rec in r["receipts"]:
+            self.assertIn("expected", rec)
+            self.assertIn("actual", rec)
+            self.assertTrue(rec["green"], rec)
