@@ -346,7 +346,7 @@ def _gate_rate() -> float:
 ORG_CHART = {
     "schema": "KHATTRI_EMPIRE_ORCHESTRATOR_V1",
     "hierarchy": [
-        "Owner (Praveen Khattri) — publish, trade, spend, secrets, lane reopen",
+        "Sovereign Owner — publish, trade, spend, secrets, lane reopen",
         "One Roof orchestrator — duty roll-call, dispatch, escalation, verify→merge→deploy",
         "Platform orchestrators — CH1, CH2, CH3, Facebook, Instagram, Trading, Brain/Security",
         "Specialist agents — runtime + creative roster, bounded by the authority matrix",

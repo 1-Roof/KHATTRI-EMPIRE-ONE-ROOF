@@ -103,3 +103,27 @@ def test_trading_surface_stays_owner_authorized_and_scan_clean():
     findings = [item for item in pss.scan_tree(ROOT)
                 if fence.search(str(item.get("path", "")))]
     assert findings == []
+
+
+NEEDLE_NAME = "Prav" + "een"
+NEEDLE_PROJNUM = "6827" + "58480637"
+NEEDLE_PROJID = "bab" + "loo" + "-" + "tube"
+
+
+def test_detects_owner_personal_name():
+    f = pss.scan_bytes("o.txt", b"by " + NEEDLE_NAME.encode() + b" K", {"entries": []})
+    assert [x["type"] for x in f] == ["owner_personal_name"]
+    assert f[0]["class"] == "identifier"
+
+
+def test_detects_gcp_project_identifiers():
+    data = (NEEDLE_PROJNUM + " " + NEEDLE_PROJID).encode()
+    kinds = {x["type"] for x in pss.scan_bytes("p.txt", data, {"entries": []})}
+    assert {"gcp_project_number", "gcp_project_id"} <= kinds
+
+
+def test_identifier_values_never_printed():
+    f = pss.scan_bytes("x.txt", NEEDLE_NAME.encode(), {"entries": []})
+    dumped = json.dumps(f)
+    assert NEEDLE_NAME not in dumped
+    assert f[0]["match_sha12"] == hashlib.sha256(NEEDLE_NAME.encode()).hexdigest()[:12]

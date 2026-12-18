@@ -16,7 +16,7 @@ class TestEmpire10x100xMultipliers(unittest.TestCase):
 
     def test_schema_and_owner(self):
         self.assertEqual(self.data.get("schema"), "KHATTRI_EMPIRE_10X_100X_MULTIPLIERS_V1")
-        self.assertEqual(self.data.get("owner"), "Praveen Khattri")
+        self.assertEqual(self.data.get("owner"), "Sovereign Owner")
         self.assertIn("10X Cinematic Polish", self.data.get("core_philosophy", ""))
         self.assertIn("100X Speed & Scale Ambition", self.data.get("core_philosophy", ""))
 
