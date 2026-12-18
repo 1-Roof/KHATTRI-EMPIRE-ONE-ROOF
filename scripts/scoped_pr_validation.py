@@ -50,7 +50,7 @@ CONTROL_PATHS = frozenset({
 # it -- paths are registered, no check is relaxed, and the deny-by-default
 # allowlist is unchanged. The trading paper desk stays OUT: FORBIDDEN_NAMES
 # is the Trading Canon fence and is not relaxed here.
-BOOTSTRAP_PR = 749
+BOOTSTRAP_PR = 750
 BOOTSTRAP_BRANCH = 'arena/3c89366c-youtube-uploader'
 BOOTSTRAP_BASE = 'a503f4709d567e1e14d20e21ef6d2c8021d7cb7d'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
