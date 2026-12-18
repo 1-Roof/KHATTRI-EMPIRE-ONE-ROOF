@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "3cc6465c1ed9",
-  "edition_index": 57,
-  "title": "Perseverance Update: The Martian Graffiti Artist #Shorts",
+  "topic_id": "e71958194321",
+  "edition_index": 58,
+  "title": "APOD: 2026 December 18 – Candidate GRB Lens Pair #Shorts",
   "source_domain": "SCIENCE.NASA.GOV",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-18T09:41:25+00:00",
+  "generated_at": "2026-12-18T10:02:43+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What would you verify first in Perseverance Update: The Martian Graffiti Artist?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: Perseverance Update: The Martian Graffiti Artist. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What would you verify first in Perseverance Update: The Martian Graffiti Artist?\n\nThe rocks of the crater interior […]\n\nSource: https://science.nasa.gov/blog/perseverance-update-the-martian-graffiti-artist/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What can you infer from NASA Breaking's report on APOD: 2026 December 18 – Candidate GRB Lens Pair?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: APOD: 2026 December 18 – Candidate GRB Lens Pair. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What can you infer from NASA Breaking's report on APOD: 2026 December 18 – Candidate GRB Lens Pair?\n\nEach day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer.\n\nSource: https://science.nasa.gov/image-article/apod-2026-december-18-candidate-grb-lens-pair/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "Perseverance Update: The Martian Graffiti Artist #Shorts",
-    "hook": "What would you verify first in Perseverance Update: The Martian Graffiti Artist?",
-    "caption": "What would you verify first in Perseverance Update: The Martian Graffiti Artist?\n\nThe rocks of the crater interior […]\n\nSource: https://science.nasa.gov/blog/perseverance-update-the-martian-graffiti-artist/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "Perseverance",
+    "seo_title": "APOD: 2026 December 18 – Candidate GRB Lens Pair #Shorts",
+    "hook": "What can you infer from NASA Breaking's report on APOD: 2026 December 18 – Candidate GRB Lens Pair?",
+    "caption": "What can you infer from NASA Breaking's report on APOD: 2026 December 18 – Candidate GRB Lens Pair?\n\nEach day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer.\n\nSource: https://science.nasa.gov/image-article/apod-2026-december-18-candidate-grb-lens-pair/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "APOD",
     "search_terms": [
-      "Perseverance",
-      "Update",
-      "Martian",
-      "Graffiti",
-      "Artist",
-      "verify",
-      "first",
-      "rocks",
-      "crater",
-      "interior",
-      "Source",
-      "science"
+      "APOD",
+      "December",
+      "Candidate",
+      "GRB",
+      "Lens",
+      "Pair",
+      "NASA",
+      "infer",
+      "Breaking's",
+      "report",
+      "day",
+      "different"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "a0925852f99735c5bfa6f1ec0c20e543e13bdea4705d749b616a3f791e1932b6",
+    "source_sha256": "e7c937567649aedaad0387671686d7d4d0eecc936493849a07e56c6c584f3c64",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,20 +65,20 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "PERSEVERANCE UPDATE: THE MARTIAN GRAFFITI ARTIST",
-      "caption": "What would you verify first in Perseverance Update: The Martian Graffiti Artist?",
-      "narration": "What would you verify first in Perseverance Update: The Martian Graffiti Artist?",
-      "image_prompt": "Dramatic documentary opening shot visualizing Perseverance Update: The Martian Graffiti Artist, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "Perseverance Update: The Martian Graffiti Artist"
+      "on_screen": "APOD: 2026 DECEMBER 18 – CANDIDATE GRB LENS PAIR",
+      "caption": "What can you infer from NASA Breaking's report on APOD: 2026 December 18 – Candidate GRB Lens Pair?",
+      "narration": "What can you infer from NASA Breaking's report on APOD: 2026 December 18 – Candidate GRB Lens Pair?",
+      "image_prompt": "Dramatic documentary opening shot visualizing APOD: 2026 December 18 – Candidate GRB Lens Pair, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "APOD: 2026 December 18 – Candidate GRB Lens Pair"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "THE ROCKS OF THE",
-      "caption": "The rocks of the crater interior […]",
-      "narration": "The rocks of the crater interior […]",
-      "image_prompt": "Close-up visual scene depicting The rocks of the crater interior […], crisp modern science and technology documentary photography",
-      "editorial_query": "Perseverance Update: The Martian Graffiti Artist The rocks of the crater interior […]"
+      "on_screen": "EACH DAY A DIFFERENT",
+      "caption": "Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional",
+      "narration": "Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional",
+      "image_prompt": "Close-up visual scene depicting Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional, crisp modern science and technology documentary photography",
+      "editorial_query": "APOD: 2026 December 18 – Candidate GRB Lens Pair Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional"
     },
     {
       "shot_id": 3,
@@ -87,16 +87,16 @@
       "caption": "Researchers at NASA Breaking just published the full findings.",
       "narration": "Researchers at NASA Breaking just published the full findings.",
       "image_prompt": "Wide atmospheric documentary frame showing Researchers at NASA Breaking just published the full findings., high contrast natural lighting, 8k",
-      "editorial_query": "Perseverance Update: The Martian Graffiti Artist Researchers at NASA Breaking just published the full findings."
+      "editorial_query": "APOD: 2026 December 18 – Candidate GRB Lens Pair Researchers at NASA Breaking just published the full findings."
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at perseverance update: the martian graffiti artist.",
-      "narration": "That discovery shifts how experts look at perseverance update: the martian graffiti artist.",
-      "image_prompt": "Futuristic cinematic perspective on Perseverance Update: The Martian Graffiti Artist, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "Perseverance Update: The Martian Graffiti Artist That discovery shifts how experts look at perseverance update: the martian graffiti artist."
+      "caption": "That discovery shifts how experts look at apod: 2026 december 18 – candidate grb lens pair.",
+      "narration": "That discovery shifts how experts look at apod: 2026 december 18 – candidate grb lens pair.",
+      "image_prompt": "Futuristic cinematic perspective on APOD: 2026 December 18 – Candidate GRB Lens Pair, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "APOD: 2026 December 18 – Candidate GRB Lens Pair That discovery shifts how experts look at apod: 2026 december 18 – candidate grb lens pair."
     },
     {
       "shot_id": 5,
@@ -104,8 +104,8 @@
       "on_screen": "WATCH HOW NASA BREAKING",
       "caption": "Watch how NASA Breaking connects the key evidence behind this.",
       "narration": "Watch how NASA Breaking connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on Perseverance Update: The Martian Graffiti Artist, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "Perseverance Update: The Martian Graffiti Artist Watch how NASA Breaking connects the key evidence behind this."
+      "image_prompt": "Detailed macro analytical lens on APOD: 2026 December 18 – Candidate GRB Lens Pair, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "APOD: 2026 December 18 – Candidate GRB Lens Pair Watch how NASA Breaking connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Perseverance Update: The Martian Graffiti Artist, cinematic 9:16",
-      "editorial_query": "Perseverance Update: The Martian Graffiti Artist What would you verify first in Perseverance Update: The Martian Graffiti Artist?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing APOD: 2026 December 18 – Candidate GRB Lens Pair, cinematic 9:16",
+      "editorial_query": "APOD: 2026 December 18 – Candidate GRB Lens Pair What can you infer from NASA Breaking's report on APOD: 2026 December 18 – Candidate GRB Lens Pair?"
     }
   ],
   "voice_roles": [
@@ -127,22 +127,22 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "Perseverance Update: The Martian Graffiti Artist",
-        "url": "https://science.nasa.gov/blog/perseverance-update-the-martian-graffiti-artist/",
-        "captured_at_utc": "2026-12-18T09:41:25+00:00",
-        "snapshot_text": "Perseverance Update: The Martian Graffiti Artist — The rocks of the crater interior […] (Reported via NASA Breaking: https://science.nasa.gov/blog/perseverance-update-the-martian-graffiti-artist/)",
-        "content_sha256": "3cc6465c1ed9558907b44fd1418101f14600f3d59f3f4df762a8c78d39b17e9c"
+        "title": "APOD: 2026 December 18 – Candidate GRB Lens Pair",
+        "url": "https://science.nasa.gov/image-article/apod-2026-december-18-candidate-grb-lens-pair/",
+        "captured_at_utc": "2026-12-18T10:02:43+00:00",
+        "snapshot_text": "APOD: 2026 December 18 – Candidate GRB Lens Pair — Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. (Reported via NASA Breaking: https://science.nasa.gov/image-article/apod-2026-december-18-candidate-grb-lens-pair/)",
+        "content_sha256": "e71958194321412889a8b13f769020f42156e13be080ceea8da793f42e6d3bc4"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "The rocks of the crater interior […]",
+        "text": "Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer.",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
   },
-  "lead_image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia26752/PIA26752.jpg?w=1024&h=869&fit=clip"
+  "lead_image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/GrbLensB_FermiSwift_3200.jpg?w=1024&h=576&fit=clip"
 }
