@@ -50,14 +50,14 @@ CONTROL_PATHS = frozenset({
 # it -- paths are registered, no check is relaxed, and the deny-by-default
 # allowlist is unchanged. The trading paper desk stays OUT: FORBIDDEN_NAMES
 # is the Trading Canon fence and is not relaxed here.
-BOOTSTRAP_PR = 754
+BOOTSTRAP_PR = 757
 BOOTSTRAP_BRANCH = 'arena/3c89366c-youtube-uploader'
-BOOTSTRAP_BASE = '7d563b114605784f7d31797f76b563274ddff7e0'
+BOOTSTRAP_BASE = '3cf4f8d151dd4d786f874167fd35b337b6dcc17a'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', '1caa5049a37345a65771621344e775695c343e6b'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', 'b8c5677adcf72228d8d8feb3cdbca5149a7f4d7c'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
     '.github/workflows/upload.yml': ('100644', 'blob', '8f26c8e177194e033d7e6e183a101e37045a655d'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', '48479688f3f4681aa3029f0f4b68b0ba9c49dde0'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', '6c47b8e83d27102169abae49252ad8fc0bf01c15'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -390,6 +390,11 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     # safety regressions) and its structural pins.
     '.github/workflows/security-safety-sweep.yml',
     'tests/test_security_safety_sweep.py',
+    # Registered by the 2026-12-18 codeql bootstrap #10: the CodeQL
+    # advanced-setup code-scanning workflow (pinned node24 codeql-action
+    # v4.39.7) and its structural pins.
+    '.github/workflows/codeql.yml',
+    'tests/test_codeql_workflow.py',
 })
 
 SHA = re.compile(r'[0-9a-f]{40}\Z')
@@ -449,6 +454,11 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     # safety regressions) and its structural pins.
     '.github/workflows/security-safety-sweep.yml',
     'tests/test_security_safety_sweep.py',
+    # Registered by the 2026-12-18 codeql bootstrap #10: the CodeQL
+    # advanced-setup code-scanning workflow (pinned node24 codeql-action
+    # v4.39.7) and its structural pins.
+    '.github/workflows/codeql.yml',
+    'tests/test_codeql_workflow.py',
     # Named ordinary scoped sources. These lived only in the read-only test
     # support catalog, which made them control-pinned by inheritance and therefore
     # impossible to change from a normal pull request. The bootstrap that edits
