@@ -45,20 +45,20 @@ CONTROL_PATHS = frozenset({
 # Single-use bootstrap. Only this exact pull_request identity may update scoped
 # controls and the identity-bearing files listed below.
 #
-# Re-pinned for PR #759: the weekly rule-based dependency-review baseline
-# (manifest diff, honest Dependabot alerts fallback, rule verdicts) joins the
-# named scoped sources. Same rule as every bootstrap before it -- paths are
-# registered, no check is relaxed, and the deny-by-default allowlist is
-# unchanged. The trading paper desk stays OUT: FORBIDDEN_NAMES is the Trading
-# Canon fence and is not relaxed here.
-BOOTSTRAP_PR = 759
-BOOTSTRAP_BRANCH = 'arena/a8964c98-youtube-uploader'
-BOOTSTRAP_BASE = 'c4ead4e474b98a3d03da28b7ee2b14604d962234'
+# Re-pinned for PR #761: the free-lifetime stack truth (free-only resource
+# inventory, cloud backup receipts, zero-laptop / zero-manual guarantee)
+# joins the named scoped sources. Same rule as every bootstrap before it --
+# paths are registered, no check is relaxed, and the deny-by-default
+# allowlist is unchanged. The trading paper desk stays OUT: FORBIDDEN_NAMES
+# is the Trading Canon fence and is not relaxed here.
+BOOTSTRAP_PR = 761
+BOOTSTRAP_BRANCH = 'arena/8356b331-youtube-uploader'
+BOOTSTRAP_BASE = '933dc7e53df992b330659039c3d9a5b5f016812b'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', '613e9faba1c0864008c4a704f50389d087a0e0a6'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', 'a2c858e716aa2e0b31316bcfb60d656fa1d2d7a9'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
     '.github/workflows/upload.yml': ('100644', 'blob', '8f26c8e177194e033d7e6e183a101e37045a655d'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'cc172893d5fa03749ece9e38e0c29049b5693d0e'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', '67f9b8862124a5d960976cf6d186125dab20b9d1'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -402,6 +402,14 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     '.github/workflows/dependency-review-baseline.yml',
     'scripts/dependency_review_baseline.py',
     'tests/test_dependency_review_baseline.py',
+    # Registered by the 2026-12-18 free-lifetime bootstrap #12: the
+    # free-only stack truth (zero-cost inventory, cloud backup receipts,
+    # zero-laptop / zero-manual guarantee) and its structural pins.
+    'docs/FREE-LIFETIME-STACK.md',
+    'scripts/free_lifetime_stack.py',
+    'tests/test_free_lifetime_stack.py',
+    'state/free-lifetime-stack.json',
+    'state/free-lifetime-cloud-backup-receipts.json',
 })
 
 SHA = re.compile(r'[0-9a-f]{40}\Z')
@@ -472,6 +480,14 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     '.github/workflows/dependency-review-baseline.yml',
     'scripts/dependency_review_baseline.py',
     'tests/test_dependency_review_baseline.py',
+    # Registered by the 2026-12-18 free-lifetime bootstrap #12: the
+    # free-only stack truth (zero-cost inventory, cloud backup receipts,
+    # zero-laptop / zero-manual guarantee) and its structural pins.
+    'docs/FREE-LIFETIME-STACK.md',
+    'scripts/free_lifetime_stack.py',
+    'tests/test_free_lifetime_stack.py',
+    'state/free-lifetime-stack.json',
+    'state/free-lifetime-cloud-backup-receipts.json',
     # Named ordinary scoped sources. These lived only in the read-only test
     # support catalog, which made them control-pinned by inheritance and therefore
     # impossible to change from a normal pull request. The bootstrap that edits

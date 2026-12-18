@@ -1,0 +1,60 @@
+[
+  {
+    "target": "google_drive",
+    "item": "owner-safe-archive/Owner-Safe-Archive-v1.zip",
+    "file_id": "1cmzWgzy87hegIbGrIhfiO7vp7pv5DlTq",
+    "parent_id": "14hKKGyvGOrlhAM8dD9Jd7csC0IKe8Cxy",
+    "size_bytes": 41635,
+    "sha256": "1bdfcf8ebd465dbf6a737783fa90fbab244970a2af5d3e270a84e8a599fdc1c7",
+    "action": "verified_existing_copy_sha256_match",
+    "first_backed_up": "2026-11-13",
+    "verified_at": "2026-12-18T12:37:00Z",
+    "owner_only": true,
+    "paid": false,
+    "cost_usd": 0
+  },
+  {
+    "target": "google_drive",
+    "item": "owner-safe-archive/ARCHIVE-MANIFEST-SHA256.json",
+    "file_id": "1dzvvACeTYuUOSYh0a3zHJo-FBd0wgkaT",
+    "parent_id": "14hKKGyvGOrlhAM8dD9Jd7csC0IKe8Cxy",
+    "size_bytes": 801,
+    "sha256": "2e245cb562add90fd5959497d900918703fb8e675e00476435f26b75eb350652",
+    "action": "uploaded_new_copy",
+    "first_backed_up": "2026-12-18",
+    "verified_at": "2026-12-18T12:37:30Z",
+    "owner_only": true,
+    "paid": false,
+    "cost_usd": 0
+  },
+  {
+    "target": "dropbox",
+    "item": "owner-safe-archive/Owner-Safe-Archive-v1.zip",
+    "path": "/KHATTRI-EMPIRE-FREE-BACKUPS/Owner-Safe-Archive-v1.zip",
+    "rev": "01662e7c6eea110000000033cc3ff71",
+    "size_bytes": 41635,
+    "sha256": "1bdfcf8ebd465dbf6a737783fa90fbab244970a2af5d3e270a84e8a599fdc1c7",
+    "content_hash": "6f9e1d6d569e26b20846b1b8fd42f1b4763b75eae7c2bee191380256971b845b",
+    "action": "uploaded_new_copy",
+    "first_backed_up": "2026-12-18",
+    "verified_at": "2026-12-18T12:37:54Z",
+    "owner_only": true,
+    "paid": false,
+    "cost_usd": 0
+  },
+  {
+    "target": "dropbox",
+    "item": "owner-safe-archive/ARCHIVE-MANIFEST-SHA256.json",
+    "path": "/KHATTRI-EMPIRE-FREE-BACKUPS/ARCHIVE-MANIFEST-SHA256.json",
+    "rev": "01662e7c6faa8e6000000033cc3ff71",
+    "size_bytes": 801,
+    "sha256": "2e245cb562add90fd5959497d900918703fb8e675e00476435f26b75eb350652",
+    "content_hash": "53fee3c2d10b125a27954be8cc143c84d97ba10daa01791283731004523d1bbf",
+    "action": "uploaded_new_copy",
+    "first_backed_up": "2026-12-18",
+    "verified_at": "2026-12-18T12:37:55Z",
+    "owner_only": true,
+    "paid": false,
+    "cost_usd": 0
+  }
+]
