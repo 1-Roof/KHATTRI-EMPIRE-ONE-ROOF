@@ -1056,6 +1056,12 @@ class ScopedMetadataTests(unittest.TestCase):
             'scripts/empire_322_roster.py',
             'tests/test_empire_322_roster.py',
         }
+        expected_changes |= {
+            # 2026-12-18 security-sweep bootstrap #9: the daily
+            # security-safety sweep and its structural pins.
+            '.github/workflows/security-safety-sweep.yml',
+            'tests/test_security_safety_sweep.py',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.

@@ -1,0 +1,96 @@
+name: Security-safety sweep — auto scan, zero leakage
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: security-safety-sweep
+  cancel-in-progress: false
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Public surface scan (tracked tree, values never printed)
+        id: surface
+        run: python3 scripts/public_surface_scan.py
+
+      - name: Hygiene gate (registries, retention, packages, boundaries)
+        id: hygiene
+        run: python3 scripts/hygiene_gate.py
+
+      - name: 322-roster hierarchy verify (fail-closed on drift)
+        id: roster
+        run: python3 scripts/empire_322_roster.py --verify
+
+      - name: Direction and architecture integrity
+        id: direction
+        run: python3 scripts/empire_direction_validator.py
+
+      - name: Safety regressions (public surface, hygiene, checkout scope, roster)
+        id: safety_tests
+        env:
+          PYTHONPATH: ".:tests"
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest -q \
+            test_public_surface_scan test_repository_hygiene \
+            test_ci_checkout_scope test_empire_322_roster
+
+      - name: Build sweep report (no secret values)
+        if: always()
+        env:
+          SURFACE: ${{ steps.surface.outcome }}
+          HYGIENE: ${{ steps.hygiene.outcome }}
+          ROSTER: ${{ steps.roster.outcome }}
+          DIRECTION: ${{ steps.direction.outcome }}
+          SAFETY_TESTS: ${{ steps.safety_tests.outcome }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          steps = {k: os.environ[k] for k in
+                   ("SURFACE", "HYGIENE", "ROSTER", "DIRECTION", "SAFETY_TESTS")}
+          report = {
+              "schema": "SECURITY_SAFETY_SWEEP_REPORT_V1",
+              "generated_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+              "steps": {k.lower(): v for k, v in steps.items()},
+              "ok": all(v == "success" for v in steps.values()),
+              "secret_values_included": False,
+          }
+          with open("state/security-safety-sweep-report.json", "w", encoding="utf-8") as f:
+              json.dump(report, f, indent=2, ensure_ascii=False)
+              f.write("\n")
+          print(json.dumps(report, indent=2))
+          PY
+
+      - name: Persist sweep report [skip ci]
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 scripts/git_persist_state.py \
+            --branch "${{ github.ref_name }}" \
+            --message "Security-safety sweep: persist daily report [skip ci]" \
+            --files state/security-safety-sweep-report.json
+
+      - name: Upload sweep report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: security-safety-sweep-${{ github.run_id }}
+          path: state/security-safety-sweep-report.json
+          retention-days: 90
