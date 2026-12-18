@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "32f1391f665d",
+  "topic_id": "4a1df2c28291",
   "edition_index": 62,
-  "title": "EIC: Earth Science Technology Office #Shorts",
-  "source_domain": "SCIENCE.NASA.GOV",
+  "title": "The James Webb Space Telescope is finally leading astronomers to the universe's first #Shorts",
+  "source_domain": "SPACE.COM",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-18T17:53:21+00:00",
+  "generated_at": "2026-12-18T20:10:31+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What should you look for in EIC: Earth Science Technology Office?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: EIC: Earth Science Technology Office. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What should you look for in EIC: Earth Science Technology Office?\n\nThe Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance our understanding of Earth’s natural systems. Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore new instrument desi\n\nSource: https://science.nasa.gov/svs/eic-earth-science-technology-office/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What should you look for in The James Webb Space Telescope is finally leading astronomers to the?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: The James Webb Space Telescope is finally leading astronomers to the universe's first stars. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What should you look for in The James Webb Space Telescope is finally leading astronomers to the?\n\nThe James Webb Space Telescope has observed a \"pristine\" galaxy unspoiled by heavy elements, leading scientists closer to the first stars born just 100 million years after the Big Bang.\n\nSource: https://www.space.com/astronomy/james-webb-space-telescope/the-james-webb-space-telescope-is-finally-leading-astronomers-to-the-universes-first-stars\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "EIC: Earth Science Technology Office #Shorts",
-    "hook": "What should you look for in EIC: Earth Science Technology Office?",
-    "caption": "What should you look for in EIC: Earth Science Technology Office?\n\nThe Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance our understanding of Earth’s natural systems. Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore new instrument desi\n\nSource: https://science.nasa.gov/svs/eic-earth-science-technology-office/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "Science",
+    "seo_title": "The James Webb Space Telescope is finally leading astronomers to the universe's first #Shorts",
+    "hook": "What should you look for in The James Webb Space Telescope is finally leading astronomers to the?",
+    "caption": "What should you look for in The James Webb Space Telescope is finally leading astronomers to the?\n\nThe James Webb Space Telescope has observed a \"pristine\" galaxy unspoiled by heavy elements, leading scientists closer to the first stars born just 100 million years after the Big Bang.\n\nSource: https://www.space.com/astronomy/james-webb-space-telescope/the-james-webb-space-telescope-is-finally-leading-astronomers-to-the-universes-first-stars\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Space",
     "search_terms": [
-      "Science",
-      "Earth",
-      "Technology",
-      "Office",
-      "ESTO",
-      "EIC",
-      "NASA",
+      "Space",
+      "James",
+      "Webb",
+      "Telescope",
+      "leading",
+      "finally",
+      "astronomers",
+      "first",
       "look",
-      "program",
-      "within",
-      "Division",
-      "ESD"
+      "observed",
+      "pristine",
+      "galaxy"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "53ec30729ebf9c1a3465f509641757debf3747e5be2e0edf2e6a47c1bc9a3068",
+    "source_sha256": "4d0fe592783f49205d50ba50707ce65004d0d4848d0785bf9071304f7a23031f",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,47 +65,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "EIC: EARTH SCIENCE TECHNOLOGY OFFICE",
-      "caption": "What should you look for in EIC: Earth Science Technology Office?",
-      "narration": "What should you look for in EIC: Earth Science Technology Office?",
-      "image_prompt": "Dramatic documentary opening shot visualizing EIC: Earth Science Technology Office, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "EIC: Earth Science Technology Office"
+      "on_screen": "THE JAMES WEBB SPACE TELESCOPE IS FINALLY LEADING ASTRONOMERS TO THE",
+      "caption": "What should you look for in The James Webb Space Telescope is finally leading astronomers to the?",
+      "narration": "What should you look for in The James Webb Space Telescope is finally leading astronomers to the?",
+      "image_prompt": "Dramatic documentary opening shot visualizing The James Webb Space Telescope is finally leading astronomers to the universe's first stars, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "The James Webb Space Telescope is finally leading astronomers to the universe's first stars"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "THE EARTH SCIENCE TECHNOLOGY",
-      "caption": "The Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance",
-      "narration": "The Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance",
-      "image_prompt": "Close-up visual scene depicting The Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance, crisp modern science and technology documentary photography",
-      "editorial_query": "EIC: Earth Science Technology Office The Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance"
+      "on_screen": "THE JAMES WEBB SPACE",
+      "caption": "The James Webb Space Telescope has observed a \"pristine\" galaxy unspoiled by heavy elements, leading scientists closer to the first stars",
+      "narration": "The James Webb Space Telescope has observed a \"pristine\" galaxy unspoiled by heavy elements, leading scientists closer to the first stars",
+      "image_prompt": "Close-up visual scene depicting The James Webb Space Telescope has observed a \"pristine\" galaxy unspoiled by heavy elements, leading scientists closer to the first stars, crisp modern science and technology documentary photography",
+      "editorial_query": "The James Webb Space Telescope is finally leading astronomers to the universe's first stars The James Webb Space Telescope has observed a \"pristine\" galaxy unspoiled by heavy elements, leading scientists closer to the first stars"
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "THROUGH AN OPEN COMPETITIVE",
-      "caption": "Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore",
-      "narration": "Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore",
-      "image_prompt": "Wide atmospheric documentary frame showing Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore, high contrast natural lighting, 8k",
-      "editorial_query": "EIC: Earth Science Technology Office Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore"
+      "on_screen": "RESEARCHERS AT SPACE.COM JUST",
+      "caption": "Researchers at Space.com just published the full findings.",
+      "narration": "Researchers at Space.com just published the full findings.",
+      "image_prompt": "Wide atmospheric documentary frame showing Researchers at Space.com just published the full findings., high contrast natural lighting, 8k",
+      "editorial_query": "The James Webb Space Telescope is finally leading astronomers to the universe's first stars Researchers at Space.com just published the full findings."
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at eic: earth science technology office.",
-      "narration": "That discovery shifts how experts look at eic: earth science technology office.",
-      "image_prompt": "Futuristic cinematic perspective on EIC: Earth Science Technology Office, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "EIC: Earth Science Technology Office That discovery shifts how experts look at eic: earth science technology office."
+      "caption": "That discovery shifts how experts look at the james webb space telescope is finally leading astronomers to the universe's first stars.",
+      "narration": "That discovery shifts how experts look at the james webb space telescope is finally leading astronomers to the universe's first stars.",
+      "image_prompt": "Futuristic cinematic perspective on The James Webb Space Telescope is finally leading astronomers to the universe's first stars, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "The James Webb Space Telescope is finally leading astronomers to the universe's first stars That discovery shifts how experts look at the james webb space telescope is finally leading astronomers to the universe's first stars."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "WATCH HOW NASA BREAKING",
-      "caption": "Watch how NASA Breaking connects the key evidence behind this.",
-      "narration": "Watch how NASA Breaking connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on EIC: Earth Science Technology Office, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "EIC: Earth Science Technology Office Watch how NASA Breaking connects the key evidence behind this."
+      "on_screen": "WATCH HOW SPACE.COM CONNECTS",
+      "caption": "Watch how Space.com connects the key evidence behind this.",
+      "narration": "Watch how Space.com connects the key evidence behind this.",
+      "image_prompt": "Detailed macro analytical lens on The James Webb Space Telescope is finally leading astronomers to the universe's first stars, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "The James Webb Space Telescope is finally leading astronomers to the universe's first stars Watch how Space.com connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing EIC: Earth Science Technology Office, cinematic 9:16",
-      "editorial_query": "EIC: Earth Science Technology Office What should you look for in EIC: Earth Science Technology Office?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing The James Webb Space Telescope is finally leading astronomers to the universe's first stars, cinematic 9:16",
+      "editorial_query": "The James Webb Space Telescope is finally leading astronomers to the universe's first stars What should you look for in The James Webb Space Telescope is finally leading astronomers to the?"
     }
   ],
   "voice_roles": [
@@ -127,22 +127,21 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "EIC: Earth Science Technology Office",
-        "url": "https://science.nasa.gov/svs/eic-earth-science-technology-office/",
-        "captured_at_utc": "2026-12-18T17:53:21+00:00",
-        "snapshot_text": "EIC: Earth Science Technology Office — The Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance our understanding of Earth’s natural systems. Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore new instrument desi (Reported via NASA Breaking: https://science.nasa.gov/svs/eic-earth-science-technology-office/)",
-        "content_sha256": "32f1391f665df2baaf2fec8707187f0b5efc082b6c856e441a4590bb9b0bb1a7"
+        "title": "The James Webb Space Telescope is finally leading astronomers to the universe's first stars",
+        "url": "https://www.space.com/astronomy/james-webb-space-telescope/the-james-webb-space-telescope-is-finally-leading-astronomers-to-the-universes-first-stars",
+        "captured_at_utc": "2026-12-18T20:10:31+00:00",
+        "snapshot_text": "The James Webb Space Telescope is finally leading astronomers to the universe's first stars — The James Webb Space Telescope has observed a \"pristine\" galaxy unspoiled by heavy elements, leading scientists closer to the first stars born just 100 million years after the Big Bang. (Reported via Space.com: https://www.space.com/astronomy/james-webb-space-telescope/the-james-webb-space-telescope-is-finally-leading-astronomers-to-the-universes-first-stars)",
+        "content_sha256": "4a1df2c28291c58312897aa488864bbd1d61605a1b9949becb7339c7f2343b69"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "The Earth Science Technology Office (ESTO) is a NASA program within the Earth Science Division (ESD) investing in technologies to advance our understanding of Earth’s natural systems. Through an open, competitive solicitation process, ESTO provides grants to universities, corporations, and other institutions to explore new instrument desi",
+        "text": "The James Webb Space Telescope has observed a \"pristine\" galaxy unspoiled by heavy elements, leading scientists closer to the first stars born just 100 million years after the Big Bang.",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
-  },
-  "lead_image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/eic/eic-videos/eic--esto/ESTO_Still2.png?w=1024&h=288&fit=clip"
+  }
 }

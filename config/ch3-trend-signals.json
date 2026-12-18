@@ -4,6 +4,15 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
+      "signal_id": "4a1df2c28291-1",
+      "topic": "The James Webb Space Telescope is finally leading astronomers to the universe's first #Shorts",
+      "observed_at_utc": "2026-12-18T20:10:31+00:00",
+      "source_url": "https://www.space.com/astronomy/james-webb-space-telescope/the-james-webb-space-telescope-is-finally-leading-astronomers-to-the-universes-first-stars",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "4a1df2c28291c58312897aa488864bbd1d61605a1b9949becb7339c7f2343b69",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
       "signal_id": "32f1391f665d-1",
       "topic": "EIC: Earth Science Technology Office #Shorts",
       "observed_at_utc": "2026-12-18T17:53:21+00:00",
