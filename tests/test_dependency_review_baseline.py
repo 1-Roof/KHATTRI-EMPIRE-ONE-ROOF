@@ -72,6 +72,10 @@ class BaselineWorkflowPins(unittest.TestCase):
         self.assertIn("GH_TOKEN: ${{ github.token }}", self.text)
         self.assertIn("persist-credentials: false", self.text)
         self.assertIn("fetch-depth: 0", self.text)
+        # The persist step pushes state and must carry the ephemeral token too.
+        persist = self.text.split("Persist baseline state [skip ci]", 1)[1]
+        persist = persist.split("- name:", 1)[0]
+        self.assertIn("GH_TOKEN: ${{ github.token }}", persist)
 
     def test_report_carries_no_secret_values(self):
         self.assertIn("DEPENDENCY_REVIEW_BASELINE_V1", self.text)
