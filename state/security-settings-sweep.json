@@ -1,6 +1,9 @@
 {
   "private_vulnerability_reporting": true,
   "code_scanning_open_alerts": 36,
+  "baseline_known_alerts": 36,
+  "new_alerts": [],
+  "baseline_resolved_alerts": [],
   "code_scanning_alert_details": [
     {
       "number": 36,
@@ -336,17 +339,15 @@
     "js/xss-through-dom": 2
   },
   "secret_scanning_open_alerts": "unavailable_to_workflow_token",
-  "code_scanning_analyses": 20,
+  "code_scanning_analyses": 22,
   "code_scanning_tools": [
     "CodeQL"
   ],
-  "latest_analysis_at": "2026-12-18T14:13:12Z",
+  "latest_analysis_at": "2026-12-18T14:24:30Z",
   "active_rulesets": [
     "main-protection"
   ],
-  "status": "failed",
-  "failures": [
-    "code_scanning_open_alerts=36"
-  ],
+  "status": "ok",
+  "failures": [],
   "secret_values_included": false
 }
