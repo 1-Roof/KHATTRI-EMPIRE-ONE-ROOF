@@ -4,6 +4,15 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
+      "signal_id": "cbfc1dd87ec7-1",
+      "topic": "On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a #Shorts",
+      "observed_at_utc": "2026-12-18T22:02:20+00:00",
+      "source_url": "https://www.space.com/space-exploration/on-this-day-in-space-december-18-2026",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "cbfc1dd87ec70cba77359302edd0467bcffea6555b5c4990d912c2768b50252f",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
       "signal_id": "4a1df2c28291-1",
       "topic": "The James Webb Space Telescope is finally leading astronomers to the universe's first #Shorts",
       "observed_at_utc": "2026-12-18T20:10:31+00:00",
