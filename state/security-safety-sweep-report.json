@@ -1,11 +1,12 @@
 {
   "schema": "SECURITY_SAFETY_SWEEP_REPORT_V1",
-  "generated_at_utc": "2026-12-18T12:46:13.908838Z",
+  "generated_at_utc": "2026-12-18T13:01:25.117669Z",
   "steps": {
     "surface": "success",
     "hygiene": "success",
     "roster": "success",
     "direction": "success",
+    "loyalty": "success",
     "safety_tests": "success",
     "dependabot": "success"
   },
