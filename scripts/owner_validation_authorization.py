@@ -26,7 +26,12 @@ REPOSITORY = OWNER + "/KHATTRI-EMPIRE-ONE-ROOF"
 # The repository was renamed from youtube-uploader after this owner comment was
 # written. Live API identity above uses the current name; the pinned historical
 # document below keeps the name it was hashed under so its sha256 still verifies.
-HISTORICAL_REPOSITORY = OWNER + "/youtube-uploader"
+# The historical document is frozen history: the pinned sha256 covers the body
+# exactly as written in 2026-11 under the then-live account name. The account
+# was later renamed (owner decision), so live identity checks use OWNER above
+# while the pinned document keeps its original values verbatim.
+HISTORICAL_OWNER = "praveenkhattri51296-beep"
+HISTORICAL_REPOSITORY = HISTORICAL_OWNER + "/youtube-uploader"
 PR_NUMBER = 64
 BRANCH = "arena/7ddb0b1d-youtube-uploader"
 INITIAL_HEAD = "fe2f4b5cc8e18ba29e88efd6bd501f6e2316595b"
@@ -35,7 +40,7 @@ COMMENT_BODY_SHA256 = "61ba75d7a080cd7937649e7dcaf7f2e14d673bf89f3fe6436d0e7ee86
 MARKER = "OWNER_DELEGATED_VALIDATION_V1"
 EXPECTED_DOCUMENT = {
     "schema": MARKER,
-    "owner": OWNER,
+    "owner": HISTORICAL_OWNER,
     "owner_attested_as_trusted_reviewer": True,
     "repository": HISTORICAL_REPOSITORY,
     "pull_request": PR_NUMBER,
