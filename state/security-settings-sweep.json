@@ -1,0 +1,18 @@
+{
+  "private_vulnerability_reporting": true,
+  "code_scanning_open_alerts": 36,
+  "secret_scanning_open_alerts": "unavailable_to_workflow_token",
+  "code_scanning_analyses": 18,
+  "code_scanning_tools": [
+    "?"
+  ],
+  "active_rulesets": [
+    "main-protection"
+  ],
+  "status": "failed",
+  "failures": [
+    "code_scanning_open_alerts=36",
+    "CodeQL analyses missing"
+  ],
+  "secret_values_included": false
+}
