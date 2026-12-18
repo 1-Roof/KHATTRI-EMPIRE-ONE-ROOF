@@ -1,6 +1,5 @@
 {
   "used_topic_ids": [
-    "double-bind",
     "moving-baseline",
     "withholding-affection",
     "constant-criticism",
@@ -82,6 +81,7 @@
     "silent-resentment",
     "guilt-farming",
     "ambiguous-threat",
-    "baiting"
+    "baiting",
+    "double-bind"
   ]
 }
