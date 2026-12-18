@@ -159,3 +159,19 @@ Per-platform premium bars, tiers (Tier 0–4, `PREMIUM_100`), Hard Toonz Bar,
 Achievement Bar, output checklists and per-platform reference techniques live
 in `docs/EMPIRE-DIRECTION.md` — the single source of owner direction. This
 posture document is referenced from there and must stay consistent with it.
+
+## 7. Weekly dependency-review baseline (rule-based honest fallback)
+
+AI dependency summaries / AI code scanning stay **OFF by owner choice** (AI
+credits). To keep the weekly dependency-review cadence complete without them,
+`.github/workflows/dependency-review-baseline.yml` runs every Monday 05:41 UTC
+and on dispatch: `scripts/dependency_review_baseline.py` diffs the watched
+dependency manifests against the last persisted baseline, records the
+Dependabot alerts posture (honest `unavailable_to_token` when the platform
+refuses the API — the daily sweep gate stays authoritative), and emits rule
+verdicts (`manifest_change_requires_green_tests`,
+`block_on_open_critical_alerts`, `ai_summaries_not_required_for_weekly_truth`).
+It fails closed on open CRITICAL alerts, persists
+`state/dependency-review-baseline.json` with `[skip ci]`, and the report never
+carries secret values. When the owner enables AI summaries later, they layer
+on top of this baseline — it is never removed.
