@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "05552f1b97e0",
-  "edition_index": 60,
-  "title": "NASA Announces New Awards for 11 Innovative Aerospace Concepts #Shorts",
+  "topic_id": "3b9d03b5f707",
+  "edition_index": 61,
+  "title": "Space Station Festivities #Shorts",
   "source_domain": "NASA.GOV",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-18T15:57:32+00:00",
+  "generated_at": "2026-12-18T17:44:19+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What would you verify first in NASA Announces New Awards for 11 Innovative Aerospace Concepts?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: NASA Announces New Awards for 11 Innovative Aerospace Concepts. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What would you verify first in NASA Announces New Awards for 11 Innovative Aerospace Concepts?\n\nNASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential to lead to breakthroughs ranging from radiation-protection therapy for astronauts on deep space missions to hopping robots that could explore one of Saturn’s moons. The multi-phase program funds early-s\n\nSource: https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What can you infer from NASA Breaking's report on Space Station Festivities?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: Space Station Festivities. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What can you infer from NASA Breaking's report on Space Station Festivities?\n\nNASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon pose for a festive holiday portrait aboard the International Space Station’s Unity module on Dec. 14, 2026.\n\nSource: https://www.nasa.gov/image-article/space-station-festivities/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "NASA Announces New Awards for 11 Innovative Aerospace Concepts #Shorts",
-    "hook": "What would you verify first in NASA Announces New Awards for 11 Innovative Aerospace Concepts?",
-    "caption": "What would you verify first in NASA Announces New Awards for 11 Innovative Aerospace Concepts?\n\nNASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential to lead to breakthroughs ranging from radiation-protection therapy for astronauts on deep space missions to hopping robots that could explore one of Saturn’s moons. The multi-phase program funds early-s\n\nSource: https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "Innovative",
+    "seo_title": "Space Station Festivities #Shorts",
+    "hook": "What can you infer from NASA Breaking's report on Space Station Festivities?",
+    "caption": "What can you infer from NASA Breaking's report on Space Station Festivities?\n\nNASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon pose for a festive holiday portrait aboard the International Space Station’s Unity module on Dec. 14, 2026.\n\nSource: https://www.nasa.gov/image-article/space-station-festivities/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Space",
     "search_terms": [
-      "Innovative",
-      "Concepts",
+      "Space",
       "NASA",
-      "program",
-      "Announces",
-      "Awards",
-      "Aerospace",
-      "NIAC",
-      "deep",
-      "verify",
-      "first",
-      "NASA’s"
+      "astronaut",
+      "Station",
+      "Festivities",
+      "infer",
+      "Breaking's",
+      "report",
+      "astronauts",
+      "Jessica",
+      "Watkins",
+      "Luke"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "356141b334d02d217b0ae65d5c6d5bb5549874dbe8ad1ce73b11efe535e74e47",
+    "source_sha256": "e00539864ed23e6aba62ede44851d7db74c97db4a83a163e38cd085dc52b75b3",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,38 +65,38 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "NASA ANNOUNCES NEW AWARDS FOR 11 INNOVATIVE AEROSPACE CONCEPTS",
-      "caption": "What would you verify first in NASA Announces New Awards for 11 Innovative Aerospace Concepts?",
-      "narration": "What would you verify first in NASA Announces New Awards for 11 Innovative Aerospace Concepts?",
-      "image_prompt": "Dramatic documentary opening shot visualizing NASA Announces New Awards for 11 Innovative Aerospace Concepts, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "NASA Announces New Awards for 11 Innovative Aerospace Concepts"
+      "on_screen": "SPACE STATION FESTIVITIES",
+      "caption": "What can you infer from NASA Breaking's report on Space Station Festivities?",
+      "narration": "What can you infer from NASA Breaking's report on Space Station Festivities?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Space Station Festivities, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Space Station Festivities"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "NASA’S INNOVATIVE ADVANCED CONCEPTS",
-      "caption": "NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential",
-      "narration": "NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential",
-      "image_prompt": "Close-up visual scene depicting NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential, crisp modern science and technology documentary photography",
-      "editorial_query": "NASA Announces New Awards for 11 Innovative Aerospace Concepts NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential"
+      "on_screen": "NASA ASTRONAUTS JESSICA WATKINS",
+      "caption": "NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon pose",
+      "narration": "NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon pose",
+      "image_prompt": "Close-up visual scene depicting NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon pose, crisp modern science and technology documentary photography",
+      "editorial_query": "Space Station Festivities NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon pose"
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "THE MULTI-PHASE PROGRAM FUNDS",
-      "caption": "The multi-phase program funds early-s",
-      "narration": "The multi-phase program funds early-s",
-      "image_prompt": "Wide atmospheric documentary frame showing The multi-phase program funds early-s, high contrast natural lighting, 8k",
-      "editorial_query": "NASA Announces New Awards for 11 Innovative Aerospace Concepts The multi-phase program funds early-s"
+      "on_screen": "RESEARCHERS AT NASA BREAKING",
+      "caption": "Researchers at NASA Breaking just published the full findings.",
+      "narration": "Researchers at NASA Breaking just published the full findings.",
+      "image_prompt": "Wide atmospheric documentary frame showing Researchers at NASA Breaking just published the full findings., high contrast natural lighting, 8k",
+      "editorial_query": "Space Station Festivities Researchers at NASA Breaking just published the full findings."
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at nasa announces new awards for 11 innovative aerospace concepts.",
-      "narration": "That discovery shifts how experts look at nasa announces new awards for 11 innovative aerospace concepts.",
-      "image_prompt": "Futuristic cinematic perspective on NASA Announces New Awards for 11 Innovative Aerospace Concepts, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "NASA Announces New Awards for 11 Innovative Aerospace Concepts That discovery shifts how experts look at nasa announces new awards for 11 innovative aerospace concepts."
+      "caption": "That discovery shifts how experts look at space station festivities.",
+      "narration": "That discovery shifts how experts look at space station festivities.",
+      "image_prompt": "Futuristic cinematic perspective on Space Station Festivities, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "Space Station Festivities That discovery shifts how experts look at space station festivities."
     },
     {
       "shot_id": 5,
@@ -104,8 +104,8 @@
       "on_screen": "WATCH HOW NASA BREAKING",
       "caption": "Watch how NASA Breaking connects the key evidence behind this.",
       "narration": "Watch how NASA Breaking connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on NASA Announces New Awards for 11 Innovative Aerospace Concepts, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "NASA Announces New Awards for 11 Innovative Aerospace Concepts Watch how NASA Breaking connects the key evidence behind this."
+      "image_prompt": "Detailed macro analytical lens on Space Station Festivities, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Space Station Festivities Watch how NASA Breaking connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing NASA Announces New Awards for 11 Innovative Aerospace Concepts, cinematic 9:16",
-      "editorial_query": "NASA Announces New Awards for 11 Innovative Aerospace Concepts What would you verify first in NASA Announces New Awards for 11 Innovative Aerospace Concepts?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Space Station Festivities, cinematic 9:16",
+      "editorial_query": "Space Station Festivities What can you infer from NASA Breaking's report on Space Station Festivities?"
     }
   ],
   "voice_roles": [
@@ -127,22 +127,22 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "NASA Announces New Awards for 11 Innovative Aerospace Concepts",
-        "url": "https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/",
-        "captured_at_utc": "2026-12-18T15:57:32+00:00",
-        "snapshot_text": "NASA Announces New Awards for 11 Innovative Aerospace Concepts — NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential to lead to breakthroughs ranging from radiation-protection therapy for astronauts on deep space missions to hopping robots that could explore one of Saturn’s moons. The multi-phase program funds early-s (Reported via NASA Breaking: https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/)",
-        "content_sha256": "05552f1b97e0febea46ecb48a99c67300b2616d01caa23b676818cfee7cc6018"
+        "title": "Space Station Festivities",
+        "url": "https://www.nasa.gov/image-article/space-station-festivities/",
+        "captured_at_utc": "2026-12-18T17:44:19+00:00",
+        "snapshot_text": "Space Station Festivities — NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon pose for a festive holiday portrait aboard the International Space Station’s Unity module on Dec. 14, 2026. (Reported via NASA Breaking: https://www.nasa.gov/image-article/space-station-festivities/)",
+        "content_sha256": "3b9d03b5f707e1be7269771ad8d64540bae57f82ff3259d6863f369818c80791"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "NASA’s Innovative Advanced Concepts program (NIAC) has selected 11 awardees for continued support of research projects with the potential to lead to breakthroughs ranging from radiation-protection therapy for astronauts on deep space missions to hopping robots that could explore one of Saturn’s moons. The multi-phase program funds early-s",
+        "text": "NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon pose for a festive holiday portrait aboard the International Space Station’s Unity module on Dec. 14, 2026.",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
   },
-  "lead_image_url": "https://www.nasa.gov/wp-content/uploads/2026/12/2026-niac-ph-ii-web-graphic-banner-montage-final.png"
+  "lead_image_url": "https://www.nasa.gov/wp-content/uploads/2026/12/iss075e0311075orig.jpg"
 }

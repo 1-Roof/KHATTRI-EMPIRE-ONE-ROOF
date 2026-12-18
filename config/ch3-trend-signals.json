@@ -4,6 +4,15 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
+      "signal_id": "3b9d03b5f707-1",
+      "topic": "Space Station Festivities #Shorts",
+      "observed_at_utc": "2026-12-18T17:44:19+00:00",
+      "source_url": "https://www.nasa.gov/image-article/space-station-festivities/",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "3b9d03b5f707e1be7269771ad8d64540bae57f82ff3259d6863f369818c80791",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
       "signal_id": "05552f1b97e0-1",
       "topic": "NASA Announces New Awards for 11 Innovative Aerospace Concepts #Shorts",
       "observed_at_utc": "2026-12-18T15:57:32+00:00",
