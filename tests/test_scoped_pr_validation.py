@@ -1048,6 +1048,14 @@ class ScopedMetadataTests(unittest.TestCase):
             'scripts/ghatiya_auto_unlist_agent.py',
             'tests/test_ghatiya_auto_unlist_agent.py',
         }
+        expected_changes |= {
+            # 2026-12-18 322-roster bootstrap #8: the One Roof 322-agent
+            # target roster, its generator/verifier and hierarchy doc.
+            'config/empire-322-agent-roster.json',
+            'docs/ONE-ROOF-HIERARCHY.md',
+            'scripts/empire_322_roster.py',
+            'tests/test_empire_322_roster.py',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.
