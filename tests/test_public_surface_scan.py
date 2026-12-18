@@ -80,8 +80,26 @@ def test_shipped_allowlist_keeps_public_tree_clean():
     assert findings == [], f"unacknowledged public-surface findings: {findings}"
 
 
-def test_tracked_trading_files_stay_unscanned_and_untracked():
-    # Held trading desk files exist on disk but are NOT part of the public
-    # surface (not tracked); the scanner only walks git ls-files.
+def test_trading_surface_stays_owner_authorized_and_scan_clean():
+    # Owner-authorized reality (PR #750 + OWNER_AUTHORIZED_NAME_FENCE_EXCEPTIONS):
+    # the read-only trading paper desk IS tracked behind exactly two name-fence
+    # exceptions. No other trading-named path may enter the tracked surface, and
+    # the tracked trading surface must stay free of secret findings (the scanner
+    # walks git ls-files).
+    import re
+
     tracked = set(pss.iter_tracked_files(ROOT))
-    assert "scripts/trading_paper_desk.py" not in tracked
+    fence = re.compile(r"trading|finance|financial|money|bank|jarvis", re.I)
+    authorized = {
+        "scripts/trading_paper_desk.py",
+        "tests/test_trading_paper_desk.py",
+        "state/trading-go-ping.json",
+        "state/trading-paper-monitor.json",
+        "config/ch1-topic-bank.json",
+        "config/instagram-topic-bank.json",
+    }
+    hits = {path for path in tracked if fence.search(path)}
+    assert hits <= authorized, sorted(hits - authorized)
+    findings = [item for item in pss.scan_tree(ROOT)
+                if fence.search(str(item.get("path", "")))]
+    assert findings == []
