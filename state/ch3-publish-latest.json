@@ -1,0 +1,10 @@
+{
+  "schema": "CH3_YOUTUBE_PUBLISH_RESULT_V1",
+  "ok": true,
+  "published": true,
+  "video_id": "wVyBIS4jZ0E",
+  "privacy": "public",
+  "intent_id": "48fc1524acea44078362194e5d45dc2c",
+  "uploaded_video_path": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/ch3/production/rendered/CH3-DAILY-LATEST.mp4",
+  "recorded_at_utc": "2026-12-18T15:36:13.114168Z"
+}
