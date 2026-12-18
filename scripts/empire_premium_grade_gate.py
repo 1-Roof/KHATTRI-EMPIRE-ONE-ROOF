@@ -134,6 +134,14 @@ CREATIVE_MIX = {
     "original_creativity_weight": 0.2,
     "reference_assets_copied": False,
     "bars_tiers_gates_unchanged": True,
+    "trading_adaptation": {
+        "reference_quality_and_feel_weight": 0.8,
+        "original_creativity_weight": 0.2,
+        "note": "same 80/20 mix applied to trading in trading's own terms: "
+                "reference-grade quant research rigor and reporting quality "
+                "80% + original strategy/research creativity 20%; every "
+                "existing risk, paper-only and real-money lock bar unchanged",
+    },
     "source": "owner GO 2026-12-18 (in-conversation)",
 }
 

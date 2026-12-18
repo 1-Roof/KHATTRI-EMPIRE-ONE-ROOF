@@ -78,20 +78,19 @@ jobs:
 
       # Owner direction 2026-12-13: the previous Instagram identity is
       # cancelled; a new distinct identity is required. The identity NAME is
-      # the owner's own pick (options were put to him on 2026-12-18): this
-      # step stays fail-closed until he confirms it in
-      # config/instagram-caption-seo-profile.json (owner_approved: true).
-      # Until then drafts and gates run (daily readiness evidence) but
-      # nothing is promoted, rendered or published under any identity.
+      # the owner's own pick (he directed name/content choices must be asked
+      # first; options are with him). Single source of truth:
+      # scripts.instagram_quality_gate.ACTIVE_IDENTITY. Until
+      # owner_approved=true nothing is promoted, rendered or published.
       - name: Report the owner-approved active Instagram identity
         id: direction
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import json, os, pathlib
-          profile = json.loads(pathlib.Path("config/instagram-caption-seo-profile.json").read_text(encoding="utf-8"))
-          brand = str(profile.get("brand_name") or "").strip()
-          approved = profile.get("owner_approved") is True and bool(brand)
+          import os
+          from scripts.instagram_quality_gate import ACTIVE_IDENTITY
+          brand = str(ACTIVE_IDENTITY.get("brand_name") or "").strip()
+          approved = ACTIVE_IDENTITY.get("owner_approved") is True and bool(brand)
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
               fh.write("render_enabled=%s\n" % ("true" if approved else "false"))
               fh.write("active_brand=%s\n" % brand)
@@ -137,6 +136,10 @@ jobs:
           set -euo pipefail
           python3 - <<'PY'
           import json, os, pathlib
+          from scripts.instagram_quality_gate import ACTIVE_IDENTITY
+          if ACTIVE_IDENTITY.get("owner_approved") is not True:
+              print("::notice::identity migration skipped -- awaiting the owner's name pick (fail-closed)")
+              raise SystemExit(0)
           from scripts.instagram_asset_render_engine import apply_active_identity
           path = pathlib.Path(os.environ["DRAFT_PATH"])
           draft = json.loads(path.read_text(encoding="utf-8"))

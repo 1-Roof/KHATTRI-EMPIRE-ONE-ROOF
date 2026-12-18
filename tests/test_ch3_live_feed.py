@@ -239,9 +239,10 @@ class TopicDirectionTests(unittest.TestCase):
         self.assertEqual(picked["url"], "https://s.example/4")
 
     def test_off_niche_general_item_never_ships(self):
-        # Re-pin (2026-12-15): the niche is Space/NASA ONLY -- anime-
-        # motivation no longer alternates in as a topic. A general
-        # non-AI story is still off-niche, so the pool holds honestly.
+        # Re-pin (2026-12-18): the niche is REAL SPACE + SCI-FI facts only
+        # (owner: space/sci-fi ✅, NASA ❌ as identity) -- anime-motivation
+        # never alternates in as a topic. A general non-AI story is still
+        # off-niche, so the pool holds honestly.
         import tempfile
         from pathlib import Path as _P
 
@@ -250,6 +251,19 @@ class TopicDirectionTests(unittest.TestCase):
         ]
         with tempfile.TemporaryDirectory() as td:
             self.assertIsNone(feed.pick_unseen_item(items, root=_P(td)))
+
+    def test_scifi_and_space_science_titles_are_on_theme(self):
+        # Owner direction 2026-12-18: real space/sci-fi facts are CH3's
+        # topic scope (not a NASA-identity channel).
+        for title in (
+            "How interstellar travel bends real physics",
+            "The science behind classic sci-fi warp drives",
+            "Astronomers map a habitable-zone exoplanet",
+            "Astrophysics of black holes explained",
+        ):
+            with self.subTest(title=title):
+                self.assertTrue(feed._space_theme_item(
+                    {"source_name": "Space.com", "title": title}))
 
     def test_anime_feed_is_removed_with_the_space_only_topic(self):
         # Owner direction 2026-12-15: Space/NASA is CH3's common topic and

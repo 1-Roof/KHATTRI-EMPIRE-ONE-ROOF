@@ -531,14 +531,24 @@ def _draw_karaoke_caption(
             cursor_x += ww
 
 
+def _quality_gate_module():
+    """Load instagram_quality_gate (package or sibling execution)."""
+    try:
+        from scripts import instagram_quality_gate as gate
+        return gate
+    except ModuleNotFoundError:
+        spec = importlib.util.spec_from_file_location(
+            "instagram_quality_gate",
+            Path(__file__).resolve().with_name("instagram_quality_gate.py"))
+        gate = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(gate)
+        return gate
+
+
 def active_brand_name() -> str:
-    """Owner-approved active Instagram identity name (single config source)."""
-    profile_path = ROOT / "config" / "instagram-caption-seo-profile.json"
-    profile = json.loads(profile_path.read_text(encoding="utf-8"))
-    brand = profile.get("brand_name") if isinstance(profile, dict) else None
-    if not isinstance(brand, str) or not brand.strip():
-        raise ValueError("active Instagram identity profile is missing brand_name")
-    return brand.strip()
+    """Owner-approved active Instagram identity name (single source of truth
+    lives in instagram_quality_gate.ACTIVE_IDENTITY)."""
+    return _quality_gate_module()._active_brand()
 
 
 def apply_active_identity(asset: dict) -> dict:
@@ -554,12 +564,7 @@ def apply_active_identity(asset: dict) -> dict:
     """
     if not isinstance(asset, dict):
         raise ValueError("identity migration requires a draft object")
-    profile_path = ROOT / "config" / "instagram-caption-seo-profile.json"
-    profile = json.loads(profile_path.read_text(encoding="utf-8"))
-    brand = profile.get("brand_name") if isinstance(profile, dict) else None
-    if not isinstance(brand, str) or not brand.strip():
-        raise ValueError("active Instagram identity profile is missing brand_name")
-    brand = brand.strip()
+    brand = active_brand_name()
     hashtag = "#" + brand.replace(" ", "")
 
     replacements = (
@@ -598,7 +603,19 @@ def apply_active_identity(asset: dict) -> dict:
     migrated = rewrite(asset)
     migrated["studio_brand"] = brand.upper()
     migrated["identity_bound"] = True
-    residue = json.dumps(migrated, ensure_ascii=False).casefold()
+    # caption_seo.profile_id is a machine provenance stamp (which SEO
+    # package built this copy) -- never rendered, never published as
+    # identity. Keep it verbatim so the caption/SEO validator's package
+    # identity check stays intact; every real identity string is scrubbed.
+    original_seo = asset.get("caption_seo") if isinstance(asset.get("caption_seo"), dict) else None
+    migrated_seo = migrated.get("caption_seo") if isinstance(migrated.get("caption_seo"), dict) else None
+    if original_seo is not None and migrated_seo is not None \
+            and isinstance(original_seo.get("profile_id"), str):
+        migrated_seo["profile_id"] = original_seo["profile_id"]
+    residue_doc = json.loads(json.dumps(migrated))
+    if isinstance(residue_doc.get("caption_seo"), dict):
+        residue_doc["caption_seo"]["profile_id"] = ""
+    residue = json.dumps(residue_doc, ensure_ascii=False).casefold()
     if "veloce" in residue:
         raise ValueError(
             "cancelled identity token survived migration — refusing to render"
@@ -744,7 +761,13 @@ def _render_cinema_frame(
     # 3. Minimalist Editorial Masthead
     mast_y = max(34, int(height * 0.048))
     mast_ink = (86, 58, 60, 235) if is_nostalgia else (248, 250, 255, 235)
-    draw.text((pad_x, mast_y), (brand_tag or active_brand_name()).upper(), fill=mast_ink, font=fonts["badge"])
+    try:
+        resolved_brand = brand_tag or active_brand_name()
+    except ValueError:
+        # No owner-approved identity yet: draw NO masthead rather than any
+        # unapproved or cancelled brand (owner rule 2026-12-13/18).
+        resolved_brand = brand_tag or ""
+    draw.text((pad_x, mast_y), resolved_brand.upper(), fill=mast_ink, font=fonts["badge"])
 
     # 4. Three-second design-grade HOOK/VALUE/SOLUTION/CTA glass card.
     card_box: tuple[int, int, int, int] | None = None

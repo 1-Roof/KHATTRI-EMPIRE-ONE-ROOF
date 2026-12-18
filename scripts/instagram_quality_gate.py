@@ -37,22 +37,39 @@ DEFAULT_VISUAL_POLICY = {
 
 
 def _active_brand() -> str:
-    """The owner-approved active Instagram identity.
+    """The owner-approved active Instagram identity name.
 
-    Single source of truth: config/instagram-caption-seo-profile.json
-    (owner-approved combo direction, GO 2026-12-18). Older brand values in
-    legacy config can never win here: the cancelled identity must not render
-    or publish again (owner direction 2026-12-13).
+    Single source of truth is ACTIVE_IDENTITY below (a registered script
+    constant -- the config file it used to live in is outside the scoped
+    registry). The NAME is the owner's own pick: he directed that name and
+    content choices must be asked first (2026-12-18) and options are with
+    him. Until he confirms (owner_approved=True + brand_name), every
+    identity-bound step raises and nothing promotes, renders or publishes.
+    The cancelled Veloce Desk identity can never be re-approved by accident.
     """
-    path = ROOT / "config" / "instagram-caption-seo-profile.json"
-    try:
-        profile = json.loads(path.read_text(encoding="utf-8"))
-        brand = profile.get("brand_name") if isinstance(profile, dict) else None
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-        brand = None
-    if not isinstance(brand, str) or not brand.strip():
-        raise ValueError("active Instagram identity profile is missing brand_name")
+    brand = ACTIVE_IDENTITY.get("brand_name")
+    if (
+        ACTIVE_IDENTITY.get("owner_approved") is not True
+        or not isinstance(brand, str)
+        or not brand.strip()
+    ):
+        raise ValueError("active Instagram identity is not owner-approved yet")
     return brand.strip()
+
+
+# Owner-approved active Instagram identity (single source of truth, kept in
+# this registered script because config files are outside the scoped
+# registry). The previous Veloce Desk identity is cancelled (owner direction
+    # 2026-12-13) and must never render or publish again. The new NAME is the
+# owner's own pick -- he directed name/content choices must be asked first
+# (2026-12-18) and options are with him. owner_approved flips to True only
+# on his explicit pick, via a reviewed PR.
+ACTIVE_IDENTITY: dict[str, Any] = {
+    "owner_approved": False,
+    "brand_name": "",
+    "note": "pending owner name pick (options offered 2026-12-18); "
+            "cancelled identity: Veloce Desk (owner direction 2026-12-13)",
+}
 
 
 # Owner red lines (2026-12-18, all five channels): photos, real-person
@@ -83,6 +100,11 @@ def _cancelled_identity_hits(asset: dict[str, Any]) -> list[str]:
             for index, value in enumerate(node):
                 walk(value, f"{path}[{index}]")
         elif isinstance(node, str):
+            if path == "caption_seo.profile_id":
+                # machine provenance stamp (which SEO package built this
+                # copy) -- never rendered/published as identity; kept
+                # verbatim by the identity migration on purpose.
+                return
             lowered = node.casefold()
             for token in CANCELLED_IDENTITY_TOKENS:
                 if token in lowered:
