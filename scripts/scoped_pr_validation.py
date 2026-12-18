@@ -52,7 +52,7 @@ CONTROL_PATHS = frozenset({
 # is the Trading Canon fence and is not relaxed here.
 BOOTSTRAP_PR = 748
 BOOTSTRAP_BRANCH = 'arena/3c89366c-youtube-uploader'
-BOOTSTRAP_BASE = 'c3efd923e28ad9c4bafdbe92a077a181b71903a7'
+BOOTSTRAP_BASE = 'd3f4fa8aad47e8565ac4184c2e2f64c899b15ba1'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
     '.github/workflows/control-plane.yml': ('100644', 'blob', 'b02cf25d594f23e059e88eec714ec3df9fd0f976'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
