@@ -96,7 +96,10 @@ jobs:
 
       - name: Persist baseline state [skip ci]
         id: persist
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           python3 scripts/git_persist_state.py \
             --branch "${{ github.ref_name }}" \
             --message "Dependency review baseline weekly persist [skip ci]" \
