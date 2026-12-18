@@ -1,6 +1,5 @@
 {
   "used_topic_ids": [
-    "withholding-affection",
     "constant-criticism",
     "attention-as-currency",
     "apology-cycle",
@@ -82,6 +81,7 @@
     "ambiguous-threat",
     "baiting",
     "double-bind",
-    "moving-baseline"
+    "moving-baseline",
+    "withholding-affection"
   ]
 }
