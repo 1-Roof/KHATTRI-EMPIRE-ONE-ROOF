@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-18T05:30:23+00:00",
+  "updated_at_utc": "2026-12-18T05:57:51+00:00",
   "ok": true,
   "repository_ok": true,
   "cloud_host": {
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-18T05:30:01.960830+00:00",
+    "generated_at_utc": "2026-12-18T05:57:40.910267+00:00",
     "ok": true,
     "gates_checked": 6,
     "locked_lanes": [
@@ -86,7 +86,7 @@
   "top_live_signals": [
     {
       "source": "NASA Breaking",
-      "title": "NASA Leaders, Gene Kranz to Discuss Moon Base Mission Control"
+      "title": "APOD: 2026 December 18 \u2013 Candidate GRB Lens Pair"
     },
     {
       "source": "Space.com",
@@ -97,20 +97,20 @@
       "title": "Anthropic unveils hundreds of potential biological AI discoveries"
     },
     {
-      "source": "Hacker News",
-      "title": "Keycloak authentication bypass/account takeover vulnerability"
-    },
-    {
       "source": "Ars Technica",
       "title": "One of the most critical Windows vulnerabilities ever keeps getting hammered"
     },
     {
       "source": "NASA Breaking",
-      "title": "Curiosity Blog, Sols 5097\u20135103: Flaky Layers and a Sprinkling of Dark Pebbles"
+      "title": "A Gold View of the Blue Planet"
     },
     {
       "source": "Space.com",
       "title": "On this day in space! Dec. 17, 2012: NASA's twin GRAIL spacecraft crash into the moon after running out of fue"
+    },
+    {
+      "source": "BBC Technology",
+      "title": "Crypto thefts soar past $9bn to new high, researchers say"
     }
   ],
   "honesty_boundaries": {
