@@ -1,6 +1,6 @@
 {
   "schema": "FREE_VIDEO_SOURCE_PROBE_V1",
-  "observed_at_utc": "2026-12-18T17:38:28.083916+00:00",
+  "observed_at_utc": "2026-12-18T21:51:05.017680+00:00",
   "nasa_video": {
     "status": 200,
     "hits": 405,
@@ -10,7 +10,7 @@
   },
   "archive_org": {
     "status": 200,
-    "hits": 4210,
+    "hits": 4211,
     "items": [
       {
         "identifier": "Flickr-6084552554",
