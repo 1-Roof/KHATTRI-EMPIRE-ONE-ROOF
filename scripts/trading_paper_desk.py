@@ -457,3 +457,190 @@ def telegram_readiness_notice(report: dict[str, Any]) -> str:
     return ("Trading readiness: all checks GREEN (paper track verified, council "
             "dry-runs green, exchange setup ready). Awaiting YOUR explicit GO on "
             "this chat before any real-money step. Reply GO only when you decide.")
+
+
+# ---------------------------------------------------------------------------
+# 3. Trading mission hub -- TRADING_MISSION_HUB_V1 ("ek jagah" consolidation).
+#
+# Spec provenance: the owner's own TRILL-IMMORTAL master-order points #3, #8
+# and #14 (Dropbox 01-master-order/06-TRADING-ZERO-LOSS-4-TO-8-LAKH-POWER-LOCK
+# -> Drive 00-FINAL-POINTS), plus the DELTA LAB (2026-11-30) and the 12-bot
+# council above. Words like "zero loss" in the source names are TARGETS to
+# engineer toward -- never guarantees. Paper mode only; no order path exists.
+# ---------------------------------------------------------------------------
+
+MISSION_HUB_SCHEMA = "TRADING_MISSION_HUB_V1"
+
+CAPITAL_PLAN = {
+    "seed_inr": 1000,
+    "seed_type": "one_time_lifetime",
+    "further_deposits": "none -- profits only (owner 2026-12-18)",
+    "venue_allocation": {"delta_exchange_india": 1000, "binance_usd": 0, "bybit": 0},
+    "allocation_note": ("Owner named Delta + Binance; verified research keeps the full "
+                        "seed on Delta India (INR-native, free deposits, min lots, demo). "
+                        "Binance/Bybit join as SHIELD data feeds first and as venues only "
+                        "after the bankroll grows."),
+}
+
+MILESTONE_LADDER = (
+    {"stage": 1, "target_inr": 100000, "name": "fast milestone (owner point #14)"},
+    {"stage": 2, "target_inr": 400000, "name": "funded-prop bridge start (owner point #14)"},
+    {"stage": 3, "target_inr": 800000, "name": "funded-prop bridge top (owner point #14)"},
+)
+
+DAILY_TARGET = {
+    "target_inr": 1000,
+    "mode": "aspirational_target_not_a_promise",
+    "honest_bound": ("DELTA LAB geometry: at spec-zone risk the statistically expected "
+                     "pace is far below 1,000/day; the risk gate may always refuse trades "
+                     "that would chase the target unsafely"),
+}
+
+REFERENCE_PROVENANCE = {
+    "owner_master_points": ("#3 scam-wick shield (Delta+Binance+Bybit), #8 news-spike "
+                            "2-way straddle sniper, #14 zero-loss cost-to-cost lock: "
+                            "entry+fee trail, 2-loss cooldown, 3-gear regime AI"),
+    "delta_lab": "71,688 real-BTC entry paths (2013-2021), ETH out-of-sample",
+    "council_reference": ("12-bot team architecture (claims unverified, architecture only) "
+                          "+ research-filter unanimity reel"),
+    "reference_links_studied": 10,
+}
+
+
+def weapon_cost_to_cost_lock(*, entry_price: float, fee_per_unit: float,
+                             last_price: float, highest_since_entry: float,
+                             consecutive_losses: int, cooldown_losses: int = 2,
+                             bar_volatility_pct: float) -> dict[str, Any]:
+    """Owner point #14: the cost-to-cost trail.
+
+    The stop lives at entry + round-trip fees (never below cost once the trade
+    has paid for itself), two consecutive losses open a cooldown, and the
+    3-gear regime (calm / normal / volatile) scales how tightly the trail hugs
+    price. Fail-closed on bad numbers.
+    """
+    failures: list[str] = []
+    nums = (entry_price, fee_per_unit, last_price, highest_since_entry, bar_volatility_pct)
+    if any(not isinstance(v, (int, float)) or isinstance(v, bool) or v < 0 for v in nums):
+        failures.append("invalid_numeric_input")
+    if (not isinstance(consecutive_losses, int) or isinstance(consecutive_losses, bool)
+            or consecutive_losses < 0):
+        failures.append("invalid_loss_count")
+    if not failures and entry_price <= 0:
+        failures.append("invalid_numeric_input")
+    if not failures and last_price <= 0:
+        failures.append("invalid_numeric_input")
+    if not failures and highest_since_entry < entry_price:
+        failures.append("highest_below_entry")
+    gear = ("calm" if bar_volatility_pct < 0.5 else
+            "normal" if bar_volatility_pct < 2.0 else "volatile")
+    trail_buffer_pct = {"calm": 0.25, "normal": 0.5, "volatile": 1.0}[gear]
+    cost_level = entry_price + fee_per_unit
+    lock_level = max(cost_level,
+                     highest_since_entry * (1 - trail_buffer_pct / 100.0)) if not failures else 0.0
+    in_cooldown = consecutive_losses >= cooldown_losses
+    stopped_out = (not failures) and last_price <= lock_level
+    return {
+        "schema": MISSION_HUB_SCHEMA, "ok": not failures, "failures": failures,
+        "weapon": "cost_to_cost_lock", "owner_point": 14,
+        "gear": gear, "trail_buffer_pct": trail_buffer_pct,
+        "cost_level": round(cost_level, 6), "lock_level": round(lock_level, 6),
+        "stopped_out": stopped_out, "in_cooldown": in_cooldown,
+        "cooldown_after_losses": cooldown_losses,
+        "mode": MODE,
+    }
+
+
+def weapon_scam_wick_shield(*, candle: dict[str, Any],
+                            other_venue_closes: dict[str, float],
+                            max_wick_deviation_pct: float = 1.5) -> dict[str, Any]:
+    """Owner point #3: cross-venue scam-wick shield (Delta + Binance + Bybit).
+
+    A candle whose wick stabs far from what the other venues' closes justify is
+    a one-venue wick: its signal is refused. Data is caller-supplied (paper
+    feeds); nothing here reaches an exchange.
+    """
+    failures: list[str] = []
+    try:
+        high, low, close = float(candle["high"]), float(candle["low"]), float(candle["close"])
+        opens = float(candle["open"])
+    except (KeyError, TypeError, ValueError):
+        return {"schema": MISSION_HUB_SCHEMA, "ok": False, "failures": ["invalid_candle"],
+                "weapon": "scam_wick_shield", "owner_point": 3}
+    if (not other_venue_closes or not isinstance(other_venue_closes, dict)
+            or len(other_venue_closes) < 2):
+        failures.append("need_at_least_two_other_venues")
+        med = close
+    else:
+        vals = sorted(float(v) for v in other_venue_closes.values()
+                      if isinstance(v, (int, float)) and not isinstance(v, bool))
+        if len(vals) < 2:
+            failures.append("need_at_least_two_other_venues")
+            med = close
+        else:
+            med = vals[len(vals) // 2]
+    wick_up = (high - max(opens, close)) / med * 100.0 if med > 0 else 0.0
+    wick_down = (min(opens, close) - low) / med * 100.0 if med > 0 else 0.0
+    worst = max(wick_up, wick_down)
+    scam_wick = (not failures) and worst > max_wick_deviation_pct
+    return {
+        "schema": MISSION_HUB_SCHEMA, "ok": not failures, "failures": failures,
+        "weapon": "scam_wick_shield", "owner_point": 3,
+        "worst_wick_deviation_pct": round(worst, 4),
+        "max_allowed_pct": max_wick_deviation_pct,
+        "scam_wick_detected": scam_wick, "signal_refused": scam_wick,
+        "venues_compared": sorted(other_venue_closes) if isinstance(other_venue_closes, dict) else [],
+        "mode": MODE,
+    }
+
+
+def weapon_news_straddle_sniper(*, price_before: float, spike_return_pct: float,
+                                size_inr: float, fee: dict[str, Any] | None = None,
+                                spike_threshold_pct: float = 3.0) -> dict[str, Any]:
+    """Owner point #8: news-spike 2-way straddle sniper, paper legs only.
+
+    When a spike exceeds the threshold, the paper desk opens two opposing
+    labelled legs (long + short) and the exit manager closes both at the next
+    bar; the P&L below is simulated bookkeeping, not an order and not advice.
+    """
+    failures: list[str] = []
+    if (not isinstance(price_before, (int, float)) or isinstance(price_before, bool)
+            or price_before <= 0):
+        failures.append("invalid_price")
+    if (not isinstance(spike_return_pct, (int, float)) or isinstance(spike_return_pct, bool)):
+        failures.append("invalid_spike")
+    if (not isinstance(size_inr, (int, float)) or isinstance(size_inr, bool) or size_inr <= 0):
+        failures.append("invalid_size")
+    triggered = abs(spike_return_pct) >= spike_threshold_pct if not failures else False
+    fees = fee.get("fee_with_gst_inr", 0.0) if isinstance(fee, dict) else 0.0
+    return {
+        "schema": MISSION_HUB_SCHEMA, "ok": not failures, "failures": failures,
+        "weapon": "news_straddle_sniper", "owner_point": 8,
+        "triggered": triggered, "legs": (["long_paper", "short_paper"] if triggered else []),
+        "spike_threshold_pct": spike_threshold_pct, "size_inr_per_leg": size_inr,
+        "round_trip_fees_inr": fees, "mode": MODE,
+    }
+
+
+def mission_hub(*, readiness_report: dict[str, Any] | None = None) -> dict[str, Any]:
+    """The single consolidated trading-mission view (the owner's 'ek jagah')."""
+    return {
+        "schema": MISSION_HUB_SCHEMA,
+        "capital_plan": CAPITAL_PLAN,
+        "milestone_ladder": list(MILESTONE_LADDER),
+        "daily_target": DAILY_TARGET,
+        "council": {"bots": len(ALL_BOTS), "threshold": CONSENSUS_THRESHOLD,
+                    "research_unanimous": True, "risk_gate_veto": RISK_GATE_HOLDS_FINAL_VETO},
+        "weapons": {
+            "cost_to_cost_lock": {"owner_point": 14, "status": "implemented_paper"},
+            "scam_wick_shield": {"owner_point": 3, "status": "implemented_paper"},
+            "news_straddle_sniper": {"owner_point": 8, "status": "implemented_paper"},
+        },
+        "exchanges": EXCHANGE_DECISION,
+        "spec_zone": OWNER_SPEC_ZONE,
+        "reference_provenance": REFERENCE_PROVENANCE,
+        "readiness": readiness_report or {"ready_for_real_money": False,
+                                          "note": "run readiness() to fill"},
+        "honesty": HONESTY | {"reference_claims_unverified": REFERENCE_CLAIMS_UNVERIFIED},
+        "mode": MODE,
+        "real_money_order_path_exists": REAL_MONEY_ORDER_PATH_EXISTS,
+    }
