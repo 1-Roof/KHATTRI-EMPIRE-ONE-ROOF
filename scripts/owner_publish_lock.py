@@ -38,6 +38,17 @@ LOCK_REL = Path("config/owner-publish-lock.json")
 SCHEMA = "OWNER_PUBLISH_LOCK_V1"
 KNOWN_LANES = frozenset({"ch1", "ch2", "ch3", "facebook", "instagram"})
 MAX_LOCK_BYTES = 64 * 1024
+# Sole-owner loyalty layer (owner mandate 2026-12-18: "ONLY sole owner KHATTRI
+# hierarchy ... mere liye loyalty"). Publishing is refused unless the owner's
+# Priority & Loyalty Charter is intact: sole owner KHATTRI, priority-1 lock,
+# all seven loyalty oaths true. Checked inline (no import) so this gate keeps
+# its single-file fail-closed reading; the full gate
+# (scripts/owner_priority_loyalty_gate.py) runs daily in the safety sweep.
+CHARTER_REL = Path("config/owner-khattri-priority-loyalty-charter.json")
+CHARTER_SCHEMA = "KHATTRI_OWNER_PRIORITY_AND_LOYALTY_CHARTER_V1"
+SUPREME_OWNER = "KHATTRI"
+PRIORITY_ONE = "1_OWNER_KHATTRI_TIME_SAFETY_AND_CONTROL"
+OATH_COUNT = 7
 
 
 class PublishLockError(Exception):
@@ -72,6 +83,35 @@ def _read_lock(root: Path) -> dict[str, Any]:
     if document.get("schema") != SCHEMA:
         raise PublishLockError("owner publish lock schema is not the expected one")
     return document
+
+
+def _charter_intact(root: Path) -> tuple[bool, str]:
+    """Fail-closed read of the sole-owner Priority & Loyalty Charter."""
+    cursor = root / CHARTER_REL
+    try:
+        if not cursor.exists() or cursor.is_symlink():
+            return False, "owner loyalty charter missing or not a regular file"
+        if not stat.S_ISREG(cursor.lstat().st_mode):
+            return False, "owner loyalty charter is not a regular file"
+        resolved = cursor.resolve(strict=True)
+        if not resolved.is_relative_to(root.resolve(strict=True)):
+            return False, "owner loyalty charter resolves outside the repository"
+        document = json.loads(resolved.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        return False, f"owner loyalty charter unreadable: {type(exc).__name__}"
+    if not isinstance(document, dict) or document.get("schema") != CHARTER_SCHEMA:
+        return False, "owner loyalty charter schema is not the expected one"
+    if document.get("supreme_owner") != SUPREME_OWNER:
+        return False, "loyalty charter supreme owner is not KHATTRI"
+    oaths = document.get("loyalty_oaths")
+    if not isinstance(oaths, dict) or len(oaths) != OATH_COUNT \
+            or any(v is not True for v in oaths.values()):
+        return False, "loyalty oaths incomplete or broken"
+    priorities = document.get("priority_order")
+    if not isinstance(priorities, list) or not priorities \
+            or priorities[0] != PRIORITY_ONE:
+        return False, "owner priority order is not locked at position 1"
+    return True, "charter intact"
 
 
 def evaluate(lane: str, *, root: Path = ROOT) -> dict[str, Any]:
@@ -113,6 +153,15 @@ def evaluate(lane: str, *, root: Path = ROOT) -> dict[str, Any]:
             "authorized": False,
             "state": "LANE_NOT_AUTHORIZED",
             "reason": f"lane {lane!r} is not individually authorized in the owner publish lock",
+        }
+    charter_ok, charter_note = _charter_intact(root)
+    if not charter_ok:
+        return {
+            "schema": "OWNER_PUBLISH_VERDICT_V1",
+            "lane": lane,
+            "authorized": False,
+            "state": "BLOCKED_LOYALTY_CHARTER",
+            "reason": charter_note,
         }
     return {
         "schema": "OWNER_PUBLISH_VERDICT_V1",
