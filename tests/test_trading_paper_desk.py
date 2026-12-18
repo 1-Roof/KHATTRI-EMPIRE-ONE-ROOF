@@ -163,3 +163,105 @@ class RiskSimulationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CouncilTwelveBotTests(unittest.TestCase):
+    """The 12-bot council (TRADING_COUNCIL_V1): consensus, veto, spec zone."""
+
+    def _all_yes(self):
+        return {bot: True for bot in desk.ALL_BOTS}
+
+    def test_twelve_yes_and_risk_approval_allows_the_paper_trade(self):
+        sizing = desk.size_calc(equity_inr=3000, risk_pct=3.0, leverage=10,
+                                entry_price=100.0, liquidation_distance_pct=10.0)
+        d = desk.council_decision(self._all_yes(), risk_gate={"approve": True},
+                                  sizing=sizing)
+        self.assertTrue(d["trade_allowed"], d["failures"])
+        self.assertEqual(d["yes_count"], 12)
+
+    def test_nine_of_twelve_refuses_no_consensus_no_trade(self):
+        votes = self._all_yes()
+        for bot in ("smart_money", "dev_check", "rug_filter"):
+            votes[bot] = False
+        d = desk.council_decision(votes, risk_gate={"approve": True})
+        self.assertFalse(d["trade_allowed"])
+        self.assertIn("consensus_below_threshold:9/10", d["failures"])
+
+    def test_risk_gate_veto_beats_eleven_yes(self):
+        votes = self._all_yes()
+        votes["risk_gate"] = False
+        d = desk.council_decision(votes, risk_gate={"approve": False})
+        self.assertFalse(d["trade_allowed"])
+        self.assertIn("risk_gate_veto", d["failures"])
+        self.assertTrue(d["risk_gate_holds_final_veto"])
+
+    def test_missing_votes_are_fail_closed(self):
+        d = desk.council_decision({}, risk_gate={"approve": True})
+        self.assertFalse(d["trade_allowed"])
+        self.assertEqual(len(d["missing"]), 12)
+
+    def test_sizing_refusal_blocks_the_trade(self):
+        d = desk.council_decision(self._all_yes(), risk_gate={"approve": True},
+                                  sizing={"ok": False})
+        self.assertIn("sizing_refused", d["failures"])
+
+    def test_research_layer_must_be_unanimous(self):
+        votes = self._all_yes()
+        votes["rug_filter"] = False
+        d = desk.council_decision(votes, risk_gate={"approve": True})
+        self.assertFalse(d["trade_allowed"])
+        self.assertIn("research_layer_not_unanimous:rug_filter", d["failures"])
+
+
+class SpecZoneAndFeesTests(unittest.TestCase):
+    def test_leverage_above_10x_refused(self):
+        r = desk.size_calc(equity_inr=1500, risk_pct=3.0, leverage=11,
+                           entry_price=100.0, liquidation_distance_pct=10.0)
+        self.assertFalse(r["ok"])
+        self.assertIn("leverage_out_of_spec_zone", r["failures"])
+
+    def test_risk_above_3pct_refused(self):
+        r = desk.size_calc(equity_inr=1500, risk_pct=3.5, leverage=5,
+                           entry_price=100.0, liquidation_distance_pct=10.0)
+        self.assertIn("risk_pct_out_of_spec_zone", r["failures"])
+
+    def test_below_min_notional_lot_refused(self):
+        r = desk.size_calc(equity_inr=1000, risk_pct=1.0, leverage=10,
+                           entry_price=100.0, liquidation_distance_pct=30.0)
+        self.assertFalse(r["ok"])
+        self.assertIn("below_min_notional_lot", r["failures"])
+
+    def test_fee_model_matches_owner_delta_lab_round_trip(self):
+        f = desk.fee_model(1000, side="taker", kind="futures", legs=2)
+        self.assertTrue(f["ok"])
+        self.assertAlmostEqual(f["fee_with_gst_inr"], 1.18, places=2)
+
+    def test_exchange_decision_prefers_delta_for_the_spec_zone(self):
+        self.assertEqual(desk.EXCHANGE_DECISION["recommended"], "delta_exchange_india")
+        self.assertFalse(desk.EXCHANGE_DECISION["binance_usd"]["fits_spec_zone_at_1000_inr"])
+        self.assertTrue(desk.REFERENCE_CLAIMS_UNVERIFIED)
+
+
+class RealMoneyReadinessTests(unittest.TestCase):
+    def test_never_ready_without_owner_go(self):
+        r = desk.readiness(owner_go=False, paper_track_days=30,
+                           forward_paper_verified=True, council_dry_runs=50,
+                           exchange_setup_done=True)
+        self.assertFalse(r["ready_for_real_money"])
+        self.assertIn("owner_separate_explicit_go", r["blocked_by"])
+
+    def test_all_green_reports_ready_and_notice_asks_for_go(self):
+        r = desk.readiness(owner_go=True, paper_track_days=14,
+                           forward_paper_verified=True, council_dry_runs=20,
+                           exchange_setup_done=True)
+        self.assertTrue(r["ready_for_real_money"])
+        notice = desk.telegram_readiness_notice(r)
+        self.assertIn("Awaiting YOUR explicit GO", notice)
+
+    def test_not_ready_notice_lists_blockers(self):
+        r = desk.readiness(owner_go=False, paper_track_days=3,
+                           forward_paper_verified=False, council_dry_runs=0,
+                           exchange_setup_done=False)
+        notice = desk.telegram_readiness_notice(r)
+        self.assertIn("NOT ready", notice)
+        self.assertIn("paper_track_record_14d_plus", notice)
