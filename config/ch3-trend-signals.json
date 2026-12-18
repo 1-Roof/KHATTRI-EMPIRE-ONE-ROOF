@@ -1,8 +1,18 @@
 {
   "schema": "CH3_TREND_SIGNALS_V1",
   "channel": "CH3",
-  "feed_state": "EMPTY_NO_LIVE_SOURCE",
-  "signals": [],
-  "network_fetch_performed": false,
-  "truth": "Empty local feed template only. It contains no live trend research, source snapshots, or evidence."
+  "feed_state": "LIVE_SOURCE_ATTRIBUTED",
+  "signals": [
+    {
+      "signal_id": "e71958194321-1",
+      "topic": "APOD: 2026 December 18 – Candidate GRB Lens Pair #Shorts",
+      "observed_at_utc": "2026-12-18T10:02:43+00:00",
+      "source_url": "https://science.nasa.gov/image-article/apod-2026-december-18-candidate-grb-lens-pair/",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "e71958194321412889a8b13f769020f42156e13be080ceea8da793f42e6d3bc4",
+      "evidence_state": "hash_bound_snapshot"
+    }
+  ],
+  "network_fetch_performed": true,
+  "truth": "Live primary-source signals recorded by ch3_live_feed.py from preserved fetch evidence: each row's snapshot_sha256 binds it to the captured text at snapshot_path. Rows past the 72h freshness window are marked stale, never deleted silently."
 }

@@ -137,6 +137,12 @@ jobs:
           echo "ready=$READY" >> "$GITHUB_OUTPUT"
           cat runtime/instagram-autopilot/preflight.json
 
+      - name: Promote the quality-passing daily draft to the current-draft slot
+        if: steps.gates.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          cp "$DRAFT_PATH" instagram/production/drafts/IG-DRAFT-001.json
+
       - name: Auto-wire Free GPU Bridge for IG keyframes (falls back to 10x CPU Cinema)
         if: steps.gates.outputs.ready == 'true' && steps.direction.outputs.render_enabled == 'true'
         env:
@@ -219,6 +225,33 @@ jobs:
           print('::%s title=Telegram delivery::telegram sent=%s reason=%s' % ('notice' if ok else 'error', str(ok).lower(), reason))
           NOTIFYCHK
 
+      - name: Record the publish verdict receipt (what happened this cycle, never ambiguous)
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime, json, pathlib
+          result_path = pathlib.Path("runtime/instagram-autopilot/publish-result.json")
+          verdict = {"schema": "INSTAGRAM_PUBLISH_VERDICT_V1"}
+          if result_path.is_file():
+              try:
+                  verdict.update(json.loads(result_path.read_text(encoding="utf-8")))
+              except (OSError, json.JSONDecodeError):
+                  verdict.update({"published": False, "reason": "publish_result_unreadable"})
+          else:
+              verdict.update({"published": False,
+                              "reason": "publish_step_did_not_run_this_cycle"})
+          verdict["recorded_at_utc"] = datetime.datetime.now(
+              datetime.timezone.utc).isoformat().replace("+00:00", "Z")
+          pathlib.Path("state/instagram-publish-latest.json").write_text(
+              json.dumps(verdict, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          summary = {k: verdict.get(k) for k in
+                     ("published", "media_id", "creds_present",
+                      "authorized_env", "refused_reason", "reason")}
+          print(json.dumps(summary, indent=2))
+          print("::notice::IG-PUBLISH-VERDICT " + json.dumps(summary, sort_keys=True))
+          PY
+
       - name: Notify owner immediately on Instagram pipeline error
         if: failure()
         env:
@@ -256,7 +289,7 @@ jobs:
           python3 scripts/git_persist_state.py \
             --branch "${{ github.ref_name }}" \
             --message "Instagram autopilot: persist topic rotation & dedup state [skip ci]" \
-            --files state/instagram-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json
+            --files state/instagram-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json instagram/production/drafts/IG-DRAFT-001.json state/instagram-publish-latest.json
 
       # Premium audit entries MUST reach main even on dry-run dispatches; without
       # this the gate scores recorded by the preflight step die on the runner.
