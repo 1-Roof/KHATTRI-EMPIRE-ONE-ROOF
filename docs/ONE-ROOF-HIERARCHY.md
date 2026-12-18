@@ -7,7 +7,7 @@ Do not hand-edit; `--verify` fails closed on drift.
 
 ## L1 -- Sovereign owner
 
-- **Praveen Khattri** — Final sole authority across all platforms, trading, and infrastructure; owner-only gates (real money GO, public publishing flip, line progression receipts).
+- **Sovereign Owner** — Final sole authority across all platforms, trading, and infrastructure; owner-only gates (real money GO, public publishing flip, line progression receipts).
 
 ## L2 -- One Roof core
 

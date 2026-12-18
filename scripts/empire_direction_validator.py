@@ -82,7 +82,7 @@ def validate_empire_direction() -> dict:
 
             if (
                 arch.get("schema") == "KHATTRI_EMPIRE_322_AGENT_TARGET_ARCHITECTURE_V1"
-                and lvl1.get("role") == "Praveen Khattri"
+                and lvl1.get("role") == "Sovereign Owner"
                 and lvl4.get("target_roles_total") == 322
                 and len(hierarchy) == 4
                 and len(council.get("pillars", [])) == 5

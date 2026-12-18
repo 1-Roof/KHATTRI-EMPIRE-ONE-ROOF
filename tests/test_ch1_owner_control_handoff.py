@@ -31,7 +31,7 @@ import verifier as portable  # noqa: E402
 from scripts import ch1_owner_control_handoff as handoff  # noqa: E402
 from scripts import ch1_owner_receipt_gate as gate  # noqa: E402
 
-CLIENT_ID = "682758480637-example.apps.googleusercontent.com"
+CLIENT_ID = "000000000000-example.apps.googleusercontent.com"
 CHANNEL_ID = "UCuy4vdFV3fHUmbhXCKmSHtg"
 
 

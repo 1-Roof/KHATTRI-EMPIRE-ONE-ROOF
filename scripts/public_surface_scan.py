@@ -62,6 +62,16 @@ PII_PATTERNS: dict[str, re.Pattern[bytes]] = {
     "aadhaar_formatted": re.compile(rb"\b\d{4}[-\s]\d{4}[-\s]\d{4}\b"),
 }
 
+# Owner/identity identifiers (R1 of the 2026-12-18 public/private split
+# ledger): the owner's personal name and the real Google Cloud project id /
+# number must never spread through the public tree. Presence-only like every
+# other class; detector literals are acknowledged in the allowlist below.
+IDENTIFIER_PATTERNS: dict[str, re.Pattern[bytes]] = {
+    "owner_personal_name": re.compile(rb"Praveen"),
+    "gcp_project_id": re.compile(rb"babloo[-_]?tube", re.IGNORECASE),
+    "gcp_project_number": re.compile(rb"682758480637"),
+}
+
 # Reserved documentation domains are never real inboxes (RFC 2606 / RFC 6761
 # plus GitHub's own noreply address) and may appear in fixtures freely.
 RESERVED_EMAIL_DOMAINS = (
@@ -141,6 +151,17 @@ def scan_bytes(path: str, data: bytes, allowlist: dict) -> list[dict]:
                 "type": kind,
                 "class": "pii",
                 "match_sha12": sha12(value),
+            })
+    for kind, rx in IDENTIFIER_PATTERNS.items():
+        for m in rx.finditer(data):
+            if _acknowledged(allowlist, path, kind, m.group(0)):
+                continue
+            findings.append({
+                "path": path,
+                "line": data[: m.start()].count(b"\n") + 1,
+                "type": kind,
+                "class": "identifier",
+                "match_sha12": sha12(m.group(0)),
             })
     return findings
 
