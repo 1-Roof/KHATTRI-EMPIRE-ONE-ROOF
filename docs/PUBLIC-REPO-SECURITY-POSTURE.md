@@ -105,12 +105,18 @@ Bare-digit rules are deliberately not enforced (see scanner docstring).
   rules* 1 rule enabled, *Private vulnerability reporting* **ON** (submission
   requirements live: CWE assignment Off, daily advisory limit 10, trusted
   reporters empty).
-- **Malware alerts: ENABLED 2026-12-18** (owner screenshot, 15:30 local) —
-  the last recommended toggle is now closed. Remaining visible OFF toggles,
-  owner's choice: *Dependabot security updates* (auto-PRs for alert patches;
-  recommended ON — Dependabot PRs still pass the fail-closed scoped lane and
-  merge only through reviewed changes) and *Grouped security updates* (optional
-  convenience). Nothing in the security-relevant set is left weak by default.
+- **Malware alerts: ENABLED 2026-12-18** (owner screenshot, 15:30 local).
+- **Dependabot security updates + Grouped security updates: ENABLED
+  2026-12-18** (owner screenshot, 15:53 local) — every recommended
+  security toggle is now ON (Secret Protection, Push protection, Dependency
+  graph, Automatic dependency submission, Dependabot alerts, Malware alerts,
+  auto-triage rules, security + grouped updates, Private vulnerability
+  reporting). The integration token cannot read the toggles' API endpoints
+  (403, same as `security_and_analysis`), so the owner's screenshots remain
+  the evidence. The Code Security / CodeQL section was visible in the last
+  screenshot; its toggle state is not verifiable from the crop (CodeQL
+  remains optional). Dependabot PRs that follow from these toggles pass the
+  same fail-closed scoped lane and merge only through reviewed changes.
 - **Auto enforcement (agent-shipped):** `.github/workflows/security-safety-sweep.yml`
   runs daily — public-surface scan, hygiene gate, 322-roster verify, direction
   validator and the safety regressions — failing closed and persisting a

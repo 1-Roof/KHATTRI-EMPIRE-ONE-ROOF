@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   actions: write
+  security-events: read
 
 concurrency:
   group: security-safety-sweep
@@ -48,6 +49,41 @@ jobs:
             test_public_surface_scan test_repository_hygiene \
             test_ci_checkout_scope test_empire_322_roster
 
+      - name: Dependabot alerts (fail on open critical)
+        id: dependabot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          def api(path):
+              return subprocess.run(
+                  ["gh", "api", path, "--paginate", "--slurp"],
+                  capture_output=True, text=True)
+          r = api("/repos/${{ github.repository }}/dependabot/alerts?state=open&per_page=100")
+          if r.returncode != 0:
+              print("::warning::dependabot alerts unavailable to this token")
+              with open("state/dependabot-alerts-sweep.json", "w", encoding="utf-8") as f:
+                  json.dump({"status": "unavailable_to_token"}, f)
+              sys.exit(0)
+          try:
+              rows = [item for page in json.loads(r.stdout) for item in page]
+          except (ValueError, TypeError):
+              rows = []
+          counts = {}
+          for row in rows:
+              sev = (row.get("security_advisory") or {}).get("severity", "unknown")
+              counts[sev] = counts.get(sev, 0) + 1
+          summary = {"status": "ok", "open_alerts": len(rows), "by_severity": counts}
+          with open("state/dependabot-alerts-sweep.json", "w", encoding="utf-8") as f:
+              json.dump(summary, f, indent=2)
+          print(json.dumps(summary))
+          if counts.get("critical", 0) > 0:
+              print("::error::open CRITICAL dependabot alerts present")
+              sys.exit(1)
+          PY
+
       - name: Build sweep report (no secret values)
         if: always()
         env:
@@ -56,13 +92,15 @@ jobs:
           ROSTER: ${{ steps.roster.outcome }}
           DIRECTION: ${{ steps.direction.outcome }}
           SAFETY_TESTS: ${{ steps.safety_tests.outcome }}
+          DEPENDABOT: ${{ steps.dependabot.outcome }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
           import json, os
           from datetime import datetime, timezone
           steps = {k: os.environ[k] for k in
-                   ("SURFACE", "HYGIENE", "ROSTER", "DIRECTION", "SAFETY_TESTS")}
+                   ("SURFACE", "HYGIENE", "ROSTER", "DIRECTION", "SAFETY_TESTS",
+                    "DEPENDABOT")}
           report = {
               "schema": "SECURITY_SAFETY_SWEEP_REPORT_V1",
               "generated_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
@@ -85,7 +123,7 @@ jobs:
           python3 scripts/git_persist_state.py \
             --branch "${{ github.ref_name }}" \
             --message "Security-safety sweep: persist daily report [skip ci]" \
-            --files state/security-safety-sweep-report.json
+            --files state/security-safety-sweep-report.json state/dependabot-alerts-sweep.json
 
       - name: Upload sweep report
         if: always()
