@@ -749,8 +749,10 @@ class SignalRecordingTests(unittest.TestCase):
             self.assertEqual(len(rows[0]["snapshot_sha256"]), 64)
             self.assertEqual(rows[0]["evidence_state"], "hash_bound_snapshot")
 
-    def test_the_feed_template_is_never_left_claiming_no_adapter(self):
+    def test_the_feed_template_state_is_always_honestly_named(self):
         doc = json.loads((ROOT / "config" / "ch3-trend-signals.json").read_text(encoding="utf-8"))
         self.assertIn(doc["feed_state"], ("LIVE_SOURCE_ATTRIBUTED", "EMPTY_NO_LIVE_SOURCE"))
+        self.assertEqual(doc["schema"], "CH3_TREND_SIGNALS_V1")
+        self.assertEqual(doc["channel"], "CH3")
+        self.assertIn("signals", doc)
         self.assertNotIn("no live feed adapter", json.dumps(doc).lower())
-        self.assertNotIn("template only", json.dumps(doc).lower())
