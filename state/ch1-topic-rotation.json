@@ -1,6 +1,5 @@
 {
   "used_topic_ids": [
-    "moral-licensing",
     "clock-shifting",
     "neediness-shame",
     "hope-dealing",
@@ -82,6 +81,7 @@
     "attention-as-currency",
     "apology-cycle",
     "hyperviligance",
-    "self-silencing"
+    "self-silencing",
+    "moral-licensing"
   ]
 }
