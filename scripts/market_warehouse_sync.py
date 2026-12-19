@@ -49,15 +49,19 @@ def fetch_page(symbol: str, resolution: str, start_ts: int, end_ts: int,
     reported so the record says what actually worked - never a guess.
     """
     last_error: Exception | None = None
-    for scale, label in ((1, "seconds"), (1000, "milliseconds")):
-        url = DELTA_CANDLES_URL.format(symbol=symbol, resolution=resolution,
-                                       start=start_ts * scale, end=end_ts * scale)
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-            raw = json.loads(urllib.request.urlopen(req, timeout=timeout).read()).get("result") or []
-        except Exception as exc:
-            last_error = exc
-            continue
+    tried: list[str] = []
+    for res_value in (resolution, "900", "15"):
+        for scale, label in ((1, "seconds"), (1000, "milliseconds")):
+            url = DELTA_CANDLES_URL.format(symbol=symbol, resolution=res_value,
+                                           start=start_ts * scale, end=end_ts * scale)
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+                raw = json.loads(urllib.request.urlopen(req, timeout=timeout).read()).get("result") or []
+            except Exception as exc:
+                code = getattr(exc, "code", None)
+                tried.append(f"{res_value}/{label}/HTTP{code or type(exc).__name__}")
+                last_error = exc
+                continue
         rows: list[dict[str, Any]] = []
         for c in raw:
             try:
@@ -78,9 +82,9 @@ def fetch_page(symbol: str, resolution: str, start_ts: int, end_ts: int,
             except (TypeError, ValueError, KeyError):
                 continue
         if rows:
-            return rows, label
+            return rows, f"{res_value}/{label}"
     if last_error is not None:
-        raise last_error
+        raise RuntimeError(";".join(tried)) from last_error
     return [], None
 
 
@@ -99,7 +103,7 @@ def bootstrap(symbol: str = "BTCUSDT", resolution: str = "15m",
         try:
             rows, fmt = fetch_page(symbol, resolution, start_ts, end_ts)
         except Exception as exc:  # network honesty: record, continue
-            errors.append(type(exc).__name__)
+            errors.append(f"{type(exc).__name__}: {exc}")
             break
         if not rows:
             break

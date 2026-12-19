@@ -146,7 +146,7 @@ class SyncTests(unittest.TestCase):
         finally:
             s.fetch_page = old
         self.assertEqual(report["pages_fetched"], 0)
-        self.assertEqual(report["errors"], ["OSError"])
+        self.assertTrue(report["errors"] and report["errors"][0].startswith("OSError"))
         self.assertEqual(report["warehouse"]["candles"], 0)
 
     def test_no_personal_names(self):
