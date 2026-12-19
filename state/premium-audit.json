@@ -6,22 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-17T02:02:49.275567+00:00",
-   "subject": "breadcrumbing-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/breadcrumbing-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-17T02:05:51.711882+00:00",
    "subject": "breadcrumbing-short-1",
    "failed_criteria": [],
@@ -2417,6 +2401,15 @@
    "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-19T19:58:28.577275+00:00",
    "subject": "IG-DAILY-LATEST",
+   "failed_criteria": []
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-19T20:00:27.152869+00:00",
+   "subject": "draft",
    "failed_criteria": []
   },
   {
