@@ -1547,6 +1547,300 @@
         }
       ],
       "caption": "POV: the last light stayed golden, and every road home felt longer.\n\nAn original AI-assisted visual memory from Veloce Desk. Save this for later.\n\n#ai #nostalgia #pov #memories"
+    },
+    {
+      "id": "ig-nostalgia-anime-01",
+      "title": "Golden Hour With The Hero We Grew Up With",
+      "visual_theme": "nostalgia_golden_hour",
+      "hook": "You spent your childhood cheering for him. He spent his saving worlds.",
+      "shots": [
+        {
+          "shot_id": "S1",
+          "beat": "hook",
+          "on_screen": "THE HERO WE GREW UP WITH",
+          "caption": "THE HERO WE GREW UP WITH",
+          "narration": "You spent your childhood cheering for him.",
+          "image_prompt": "Original cinematic animation: a spiky-haired golden-aura anime hero silhouette on a sunset cliff, warm golden-hour light, dreamy nostalgic atmosphere"
+        },
+        {
+          "shot_id": "S2",
+          "beat": "scene",
+          "on_screen": "WORLDS HE SAVED",
+          "caption": "WORLDS HE SAVED",
+          "narration": "He saved worlds while we saved his stickers.",
+          "image_prompt": "Original cinematic animation: a child's old room with faded hero posters and evening sun rays"
+        },
+        {
+          "shot_id": "S3",
+          "beat": "emotion",
+          "on_screen": "WE GREW UP TOO",
+          "caption": "WE GREW UP TOO",
+          "narration": "We grew up. He stayed the same age.",
+          "image_prompt": "Original cinematic animation: an adult sitting quietly, a glowing hero silhouette reflected in the window"
+        },
+        {
+          "shot_id": "S4",
+          "beat": "memory",
+          "on_screen": "STILL THERE",
+          "caption": "STILL THERE",
+          "narration": "Somewhere inside, the kid is still cheering.",
+          "image_prompt": "Original cinematic animation: golden dust particles, an old TV glow in a dark room"
+        },
+        {
+          "shot_id": "S5",
+          "beat": "close",
+          "on_screen": "THOSE QUIET DAYS",
+          "caption": "THOSE QUIET DAYS",
+          "narration": "And that is enough.",
+          "image_prompt": "Original cinematic animation: a warm sunset over an old rooftop, soft film grain, peaceful"
+        }
+      ],
+      "caption": "Some heroes never left. They just waited in our memories. #ai #nostalgia #pov #memories #anime"
+    },
+    {
+      "id": "ig-nostalgia-cartoon-01",
+      "title": "The Street Where We Were Kids",
+      "visual_theme": "nostalgia_golden_hour",
+      "hook": "That street is gone. The laughter is not.",
+      "shots": [
+        {
+          "shot_id": "S1",
+          "beat": "hook",
+          "on_screen": "THE STREET WHERE WE WERE KIDS",
+          "caption": "THE STREET WHERE WE WERE KIDS",
+          "narration": "That street is gone. The laughter is not.",
+          "image_prompt": "Original cinematic animation: an old Indian neighbourhood street at golden hour, kids playing, dreamy nostalgia"
+        },
+        {
+          "shot_id": "S2",
+          "beat": "scene",
+          "on_screen": "NO PHONES, NO PLANS",
+          "caption": "NO PHONES, NO PLANS",
+          "narration": "We had nothing. We had everything.",
+          "image_prompt": "Original cinematic animation: a mischievous cartoon-style kid racing a bicycle past old shops"
+        },
+        {
+          "shot_id": "S3",
+          "beat": "emotion",
+          "on_screen": "EVENING CALLS",
+          "caption": "EVENING CALLS",
+          "narration": "Someone always called us home.",
+          "image_prompt": "Original cinematic animation: warm windows glowing at dusk, a mother calling from a balcony"
+        },
+        {
+          "shot_id": "S4",
+          "beat": "memory",
+          "on_screen": "GONE, NOT FORGOTTEN",
+          "caption": "GONE, NOT FORGOTTEN",
+          "narration": "The buildings changed. We did not.",
+          "image_prompt": "Original cinematic animation: the same street empty at night, fireflies and memories floating"
+        },
+        {
+          "shot_id": "S5",
+          "beat": "close",
+          "on_screen": "THOSE QUIET DAYS",
+          "caption": "THOSE QUIET DAYS",
+          "narration": "Go back in your mind tonight.",
+          "image_prompt": "Original cinematic animation: golden-hour rooftop with kites in the sky, peaceful"
+        }
+      ],
+      "caption": "Every gully had a story. Every kid had a plan. #ai #nostalgia #pov #memories #childhood"
+    },
+    {
+      "id": "ig-emotion-dosti-01",
+      "title": "The Bench Where We Sat For Hours",
+      "visual_theme": "nostalgia_golden_hour",
+      "hook": "We never said much. We never had to.",
+      "shots": [
+        {
+          "shot_id": "S1",
+          "beat": "hook",
+          "on_screen": "THE BENCH",
+          "caption": "THE BENCH",
+          "narration": "We never said much. We never had to.",
+          "image_prompt": "Original cinematic animation: two friends on an old park bench at golden hour, shared earphones, warm light"
+        },
+        {
+          "shot_id": "S2",
+          "beat": "scene",
+          "on_screen": "ONE CHAI, TWO STRAWS",
+          "caption": "ONE CHAI, TWO STRAWS",
+          "narration": "Arguments over nothing. Loyalty over everything.",
+          "image_prompt": "Original cinematic animation: two cups of chai on a wall, evening street behind"
+        },
+        {
+          "shot_id": "S3",
+          "beat": "emotion",
+          "on_screen": "YEARS PASSED",
+          "caption": "YEARS PASSED",
+          "narration": "Cities changed. Numbers changed.",
+          "image_prompt": "Original cinematic animation: an empty bench in rain, a phone showing an old photo"
+        },
+        {
+          "shot_id": "S4",
+          "beat": "memory",
+          "on_screen": "PICKED UP WHERE WE LEFT",
+          "caption": "PICKED UP WHERE WE LEFT",
+          "narration": "Some bonds survive distance.",
+          "image_prompt": "Original cinematic animation: two adult silhouettes laughing on the same bench, golden hour"
+        },
+        {
+          "shot_id": "S5",
+          "beat": "close",
+          "on_screen": "THOSE QUIET DAYS",
+          "caption": "THOSE QUIET DAYS",
+          "narration": "Call them tonight.",
+          "image_prompt": "Original cinematic animation: sunset sky with two kites flying together, peaceful"
+        }
+      ],
+      "caption": "Some friendships do not need words. #ai #nostalgia #pov #memories #friendship"
+    },
+    {
+      "id": "ig-emotion-relation-01",
+      "title": "Monsoon, Chai, And The Words We Never Said",
+      "visual_theme": "nostalgia_golden_hour",
+      "hook": "Some feelings live longer than the people who caused them.",
+      "shots": [
+        {
+          "shot_id": "S1",
+          "beat": "hook",
+          "on_screen": "THE WORDS WE NEVER SAID",
+          "caption": "THE WORDS WE NEVER SAID",
+          "narration": "Some feelings live longer than the people who caused them.",
+          "image_prompt": "Original cinematic animation: a rainy window, two silhouettes with chai, warm indoor light, melancholic"
+        },
+        {
+          "shot_id": "S2",
+          "beat": "scene",
+          "on_screen": "THE LETTER",
+          "caption": "THE LETTER",
+          "narration": "Written. Rewritten. Never sent.",
+          "image_prompt": "Original cinematic animation: an old handwritten letter on a wooden table, rain sounds outside"
+        },
+        {
+          "shot_id": "S3",
+          "beat": "emotion",
+          "on_screen": "THE TRAIN",
+          "caption": "THE TRAIN",
+          "narration": "She waved. The train moved. The city stayed.",
+          "image_prompt": "Original cinematic animation: a train window view of a wet city platform at dusk"
+        },
+        {
+          "shot_id": "S4",
+          "beat": "memory",
+          "on_screen": "THE SONG",
+          "caption": "THE SONG",
+          "narration": "That song still stops time.",
+          "image_prompt": "Original cinematic animation: an old radio glowing on a windowsill, rain drops, soft light"
+        },
+        {
+          "shot_id": "S5",
+          "beat": "close",
+          "on_screen": "THOSE QUIET DAYS",
+          "caption": "THOSE QUIET DAYS",
+          "narration": "Some feelings are home.",
+          "image_prompt": "Original cinematic animation: monsoon skyline at golden hour break, peaceful"
+        }
+      ],
+      "caption": "Some stories end. The feeling stays. #ai #nostalgia #pov #memories #love"
+    },
+    {
+      "id": "ig-healing-peace-01",
+      "title": "A Tired Soul Finds A Quiet Rooftop",
+      "visual_theme": "nostalgia_golden_hour",
+      "hook": "You are not broken. You are just tired.",
+      "shots": [
+        {
+          "shot_id": "S1",
+          "beat": "hook",
+          "on_screen": "A TIRED SOUL",
+          "caption": "A TIRED SOUL",
+          "narration": "You are not broken. You are just tired.",
+          "image_prompt": "Original cinematic animation: a weary young man with beard climbing old stairs to a rooftop at dusk, warm light"
+        },
+        {
+          "shot_id": "S2",
+          "beat": "scene",
+          "on_screen": "CITY NOISE BELOW",
+          "caption": "CITY NOISE BELOW",
+          "narration": "Everyone wants something. The sky wants nothing.",
+          "image_prompt": "Original cinematic animation: a city skyline from a quiet rooftop, kites and birds, golden hour"
+        },
+        {
+          "shot_id": "S3",
+          "beat": "emotion",
+          "on_screen": "THE FIRST BREATH",
+          "caption": "THE FIRST BREATH",
+          "narration": "Breathe. No one needs you for a minute.",
+          "image_prompt": "Original cinematic animation: close-up of closed eyes feeling the wind, soft golden glow"
+        },
+        {
+          "shot_id": "S4",
+          "beat": "memory",
+          "on_screen": "OLD WOUNDS, NEW LIGHT",
+          "caption": "OLD WOUNDS, NEW LIGHT",
+          "narration": "Healing is quiet work.",
+          "image_prompt": "Original cinematic animation: sunrise after a long night, dew on an old railing"
+        },
+        {
+          "shot_id": "S5",
+          "beat": "close",
+          "on_screen": "THOSE QUIET DAYS",
+          "caption": "THOSE QUIET DAYS",
+          "narration": "Stay here a while.",
+          "image_prompt": "Original cinematic animation: peaceful empty rooftop with warm morning light, dreamy"
+        }
+      ],
+      "caption": "Peace is not a place. It is a pause. #ai #nostalgia #pov #memories #healing"
+    },
+    {
+      "id": "ig-dark-emotion-01",
+      "title": "He Smiled So Nobody Would Ask",
+      "visual_theme": "nostalgia_golden_hour",
+      "hook": "The strongest ones are the ones nobody checks on.",
+      "shots": [
+        {
+          "shot_id": "S1",
+          "beat": "hook",
+          "on_screen": "HE SMILED",
+          "caption": "HE SMILED",
+          "narration": "So nobody would ask.",
+          "image_prompt": "Original cinematic animation: a man with a warm smile standing in a cold blue night city, cinematic duality lighting"
+        },
+        {
+          "shot_id": "S2",
+          "beat": "scene",
+          "on_screen": "THE MASK",
+          "caption": "THE MASK",
+          "narration": "Everyone knew his name. Nobody knew his nights.",
+          "image_prompt": "Original cinematic animation: a reflection in a window showing a tired face behind the smile"
+        },
+        {
+          "shot_id": "S3",
+          "beat": "emotion",
+          "on_screen": "THE DOOR",
+          "caption": "THE DOOR",
+          "narration": "He locks his pain outside before entering home.",
+          "image_prompt": "Original cinematic animation: a man pausing at his front door at night, warm light leaking under it"
+        },
+        {
+          "shot_id": "S4",
+          "beat": "memory",
+          "on_screen": "THE SCREAM",
+          "caption": "THE SCREAM",
+          "narration": "Some storms make no sound.",
+          "image_prompt": "Original cinematic animation: rain hammering a silent rooftop, one chair, one cup"
+        },
+        {
+          "shot_id": "S5",
+          "beat": "close",
+          "on_screen": "THOSE QUIET DAYS",
+          "caption": "THOSE QUIET DAYS",
+          "narration": "If you are him: it is okay to rest.",
+          "image_prompt": "Original cinematic animation: dawn breaking over the city, soft warm light, hopeful"
+        }
+      ],
+      "caption": "Behind every easy smile, there is a war you never saw. #ai #nostalgia #pov #memories #darkemotional"
     }
   ]
 }

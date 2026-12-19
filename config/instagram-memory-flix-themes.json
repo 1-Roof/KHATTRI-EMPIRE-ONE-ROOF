@@ -1,0 +1,23 @@
+{
+  "schema": "MEMORY_FLIX_THEME_MATRIX_V1",
+  "owner_direction_2026_12_19": "instagram pe hoti toh h and references video toh h hi jinme purane humare favourite cartoons -- kabhi emotional, variation kabhi mood ke hisaab se, kabhi relation, kabhi cartoon -- empire ke agents mere instagram ke: kabhi favourite cartoons ke saath, kabhi anime Goku etc, Shinchan, purane saare cartoons anime yaar ke saath -- kabhi relationship, kabhi dosti, kabhi chill, kabhi personal life trauma -- thaka hara insaan zindagi se door shanti mein -- and saara kuch!",
+  "core_emotion": "thaka hara insaan zindagi se door shanti mein (a tired soul finding peace) = the beating heart of Memory Flix",
+  "character_families": [
+    "anime heroes (Goku/Dragon Ball vibes, Naruto vibes, shonen golden-era)",
+    "childhood cartoons (Shinchan, Tom & Jerry, Doraemon, Oggy, Scooby, SpongeBob, Courage, Ben 10, Pokemon vibes)",
+    "old-school desi cartoon era (Doordarshan/Cartoon Network nostalgia)",
+    "original Memory Flix character (owner likeness) as the narrator/soul of the reel"
+  ],
+  "moods": [
+    {"mood": "relationship_love", "music": "soft_piano_lofi", "scene": "monsoon windows, chai, letters, two shadows"},
+    {"mood": "dosti_friendship", "music": "desi_lofi", "scene": "benches, cycles, cricket gullies, shared earphones"},
+    {"mood": "chill_peace", "music": "desi_lofi", "scene": "rooftops at golden hour, kites, evening chai"},
+    {"mood": "trauma_healing", "music": "soft_piano_lofi", "scene": "empty stations, quiet rooms, rain, dawn after long nights"},
+    {"mood": "dark_emotional", "music": "soft_piano_lofi", "scene": "masks, duality, city nights, locked pain"},
+    {"mood": "inspirational_nostalgia", "music": "desi_lofi", "scene": "hero silhouettes, sunsets, childhood courage"},
+    {"mood": "humour_warm", "music": "desi_lofi", "scene": "street mischief, school days, silly memories"}
+  ],
+  "matching_rule": "owner 2026-12-19: 'matching ho saara content ekdum' -- audio + visuals + captions = ONE mood per reel; hybrid rotation across reels keeps variety; never one boring note",
+  "ip_care": "AI-reimagined nostalgia in the reference accounts' formula: generated art inspired by beloved characters, never copied assets/clips/photos; reference assets never copied; takedown path = auto-unlist never delete (owner rule); Memory Flix original character stays the channel's own face",
+  "pattern_rotation_unchanged": ["nostalgia", "nostalgia", "dark_emotional", "nostalgia", "hybrid"]
+}
