@@ -92,6 +92,34 @@ SCENES = {
                      (522, 332), (397, 197), (332, 62),
                      (625, 408), (700, 424), (508, 866), (418, 846)],
         "split_y": 465.0,
+        "fx": "rain",
+    },
+    # polish-1-rooftop (1188x881): V1 with steaming tea, starry skyline (quiet mood)
+    "rooftop": {
+        "person": [(520, 25), (770, 30), (845, 95), (870, 300), (890, 430), (1015, 530),
+                   (1055, 881), (115, 881), (175, 555), (325, 480), (395, 300),
+                   (412, 145), (468, 52)],
+        "umbrella": [(0, 0), (0, 1), (1, 0), (1, 1)],
+        "split_y": 470.0,
+        "fx": "none",
+    },
+    # polish-4-bike (1188x881): V1 laughing on bike, sakura road at sunset (joy)
+    "bike": {
+        "person": [(505, 38), (768, 52), (802, 175), (788, 335), (832, 472), (882, 602),
+                   (888, 668), (872, 881), (238, 881), (252, 762), (302, 690), (172, 642),
+                   (152, 558), (242, 470), (332, 418), (432, 332), (468, 172), (482, 72)],
+        "umbrella": [(0, 0), (0, 1), (1, 0), (1, 1)],
+        "split_y": 505.0,
+        "fx": "petals",
+    },
+    # setB-5-carnival (1188x881): V1 laughing with cotton candy, neon carnival (fun)
+    "carnival": {
+        "person": [(432, 30), (818, 45), (865, 182), (848, 422), (802, 548), (968, 612),
+                   (978, 881), (102, 881), (122, 702), (198, 598), (332, 548),
+                   (398, 422), (392, 182)],
+        "umbrella": [(0, 0), (0, 1), (1, 0), (1, 1)],
+        "split_y": 560.0,
+        "fx": "bokeh",
     },
 }
 
@@ -179,23 +207,51 @@ def render(scene: str, src: str, out: str, seconds: float, seed: int) -> None:
         stm = np.asarray(stm.filter(ImageFilter.GaussianBlur(30))).astype(np.float32) / 255.0 * mid_m
         fr = fr * (1 - stm[..., None]) + shim * stm[..., None]
 
-        # ---- rain at 2 depths (drifts with camera = parallax rain!) ----
-        rain = Image.new("RGB", (W, H), (0, 0, 0))
-        rd = ImageDraw.Draw(rain)
-        rain_far.draw(rd, t, -camx * 0.35)
-        rain_near.draw(rd, t, -camx * 1.15)
-        rain = rain.filter(ImageFilter.GaussianBlur(0.7))
-        fr = np.clip(fr * 0.94 + np.asarray(rain).astype(np.float32) * 0.85, 0, 255)
+        fx = cfg.get("fx", "rain")
+        if fx == "rain":
+            # ---- rain at 2 depths (drifts with camera = parallax rain!) ----
+            rain = Image.new("RGB", (W, H), (0, 0, 0))
+            rd = ImageDraw.Draw(rain)
+            rain_far.draw(rd, t, -camx * 0.35)
+            rain_near.draw(rd, t, -camx * 1.15)
+            rain = rain.filter(ImageFilter.GaussianBlur(0.7))
+            fr = np.clip(fr * 0.94 + np.asarray(rain).astype(np.float32) * 0.85, 0, 255)
 
-        # ---- splash rings on street ----
-        rings = Image.new("RGB", (W, H), (0, 0, 0))
-        rg = ImageDraw.Draw(rings)
-        for x, y, ph in zip(sp_x - camx * 0.55, sp_y, sp_ph):
-            p = ((t * 0.8 + ph) % 1.0)
-            r = 4 + 26 * p
-            rg.ellipse((x - r, y - r * 0.34, x + r, y + r * 0.34), outline=(190, 210, 232), width=2)
-        rings = rings.filter(ImageFilter.GaussianBlur(1.6))
-        fr = np.clip(fr + np.asarray(rings).astype(np.float32) * 0.8, 0, 255)
+            # ---- splash rings on street ----
+            rings = Image.new("RGB", (W, H), (0, 0, 0))
+            rg = ImageDraw.Draw(rings)
+            for x, y, ph in zip(sp_x - camx * 0.55, sp_y, sp_ph):
+                p = ((t * 0.8 + ph) % 1.0)
+                r = 4 + 26 * p
+                rg.ellipse((x - r, y - r * 0.34, x + r, y + r * 0.34), outline=(190, 210, 232), width=2)
+            rings = rings.filter(ImageFilter.GaussianBlur(1.6))
+            fr = np.clip(fr + np.asarray(rings).astype(np.float32) * 0.8, 0, 255)
+        elif fx == "petals":
+            # ---- sakura petals at 2 depths (pink, swaying = parallax petals!) ----
+            petals = Image.new("RGB", (W, H), (0, 0, 0))
+            pd = ImageDraw.Draw(petals)
+            for depth, layer in enumerate((rain_far, rain_near)):
+                for x, y in zip(layer.x + (-camx * (0.4 + 0.8 * depth)),
+                                (layer.y + layer.sp * t * 0.35) % (H + 300) - 150):
+                    sway = 18 * np.sin(t * 1.4 + x * 0.02 + depth)
+                    r = 4 + depth * 3
+                    pd.ellipse((x + sway - r, y - r * 0.6, x + sway + r, y + r * 0.6),
+                               fill=(232, 170, 196))
+            petals = petals.filter(ImageFilter.GaussianBlur(1.1))
+            fr = np.clip(fr * 0.97 + np.asarray(petals).astype(np.float32) * 0.75, 0, 255)
+        elif fx == "bokeh":
+            # ---- carnival bokeh: warm glow dots twinkling up (parallax!) ----
+            bok = Image.new("RGB", (W, H), (0, 0, 0))
+            bd = ImageDraw.Draw(bok)
+            for i, (x, y, ln) in enumerate(zip(rain_near.x + (-camx * 0.9),
+                                               (rain_near.y + rain_near.sp * t * 0.22) % (H + 300) - 150,
+                                               rain_near.ln)):
+                tw = 0.55 + 0.45 * np.sin(t * 2.2 + i * 1.7)
+                r = (5 + (i % 4) * 3) * tw
+                col = (255, int(190 + 50 * tw), int(110 + 60 * tw))
+                bd.ellipse((x - r, y - r, x + r, y + r), fill=col)
+            bok = bok.filter(ImageFilter.GaussianBlur(4.5))
+            fr = np.clip(fr * 0.92 + np.asarray(bok).astype(np.float32) * 0.9, 0, 255)
 
         fr += (rng.random((H, W, 1)).astype(np.float32) - 0.5) * 8.0
         proc.stdin.write(np.clip(fr, 0, 255).astype(np.uint8).tobytes())
