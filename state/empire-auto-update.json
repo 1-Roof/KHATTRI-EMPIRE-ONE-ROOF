@@ -1,8 +1,8 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-19T12:49:21+00:00",
-  "ok": true,
-  "repository_ok": true,
+  "updated_at_utc": "2026-12-19T17:12:43+00:00",
+  "ok": false,
+  "repository_ok": false,
   "cloud_host": {
     "state": "ATTESTED",
     "ok": true,
@@ -28,10 +28,10 @@
     "removed_dirs": 0
   },
   "auto_test": {
-    "ok": true,
+    "ok": false,
     "skipped": false,
     "tests_ran": 336,
-    "returncode": 0
+    "returncode": 1
   },
   "ci_contract_audit": {
     "ok": true,
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-19T12:49:14.008394+00:00",
+    "generated_at_utc": "2026-12-19T17:12:25.816756+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -63,7 +63,7 @@
   },
   "tight_sync_score": "75/75",
   "allocated_crew_sum": 200,
-  "hygiene_ok": true,
+  "hygiene_ok": false,
   "panel_ok": true,
   "growth_channels_wired": 5,
   "repaired_count": 0,
@@ -79,7 +79,7 @@
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
     "tracked_videos": 51,
-    "total_video_views": 3922
+    "total_video_views": 3938
   },
   "live_signal_count": 7,
   "top_live_signals": [
@@ -89,7 +89,7 @@
     },
     {
       "source": "Space.com",
-      "title": "Doomsday is here! 5 sci-fi movies where the world actually does end"
+      "title": "SpaceX Starship Flight 16 live updates: Starship prepares for Sunday launch, double-landing try"
     },
     {
       "source": "BBC Technology",
@@ -97,7 +97,7 @@
     },
     {
       "source": "Hacker News",
-      "title": "Wix refunded my com domain transfer, locked my account, and now claims ownership"
+      "title": "Mitnc \u2013 MIT for everyone except Anthropic license"
     },
     {
       "source": "Ars Technica",
@@ -109,7 +109,7 @@
     },
     {
       "source": "Space.com",
-      "title": "'Dune: Part Three' vs 'Dune: Messiah': The 5 biggest changes between the movie and the book"
+      "title": "SpaceX launches 24 Amazon internet satellites to orbit from Florida (video, photos)"
     }
   ],
   "honesty_boundaries": {
