@@ -990,6 +990,20 @@ def build_separate_pillar_notifications(snapshot: dict[str, Any]) -> list[str]:
 def send_telegram_hud(text: str, token: str, chat_id: str) -> dict[str, Any]:
     if not TOKEN_RE.fullmatch(token or "") or not CHAT_ID_RE.fullmatch(str(chat_id or "")):
         return {"sent": False, "reason": "telegram_credentials_not_configured"}
+    try:  # OWNER RULE 2026-12-19: 30-min gap for routine pings; important = instant.
+        import sys as _sys
+        from pathlib import Path as _P
+        _root = str(_P(__file__).resolve().parents[1])
+        if _root not in _sys.path:
+            _sys.path.insert(0, _root)
+        from scripts.notification_governor import gate as _governor_gate
+        _gov = _governor_gate("telegram", text)
+        if _gov.get("action") == "buffer":
+            return {"sent": False, "reason": "governor_buffered_30min"}
+        if _gov.get("digest_prefix"):
+            text = _gov["digest_prefix"] + text
+    except Exception:  # noqa: BLE001
+        pass
     payload = urllib.parse.urlencode(
         {
             "chat_id": str(chat_id),

@@ -387,6 +387,17 @@ def notify(token: str, chat_id: str, text: str) -> None:
     a delivery failure here never blocks or reverses the publish."""
     if not TOKEN_RE.fullmatch(token) or not CHAT_ID_RE.fullmatch(str(chat_id)):
         return
+    try:  # OWNER RULE 2026-12-19: 30-min gap for routine pings; important = instant.
+        import sys as _sys
+        from pathlib import Path as _P
+        _root = str(_P(__file__).resolve().parents[1])
+        if _root not in _sys.path:
+            _sys.path.insert(0, _root)
+        from scripts.notification_governor import gate as _governor_gate
+        if _governor_gate("telegram", text).get("action") == "buffer":
+            return
+    except Exception:  # noqa: BLE001
+        pass
     _telegram_call(token, "sendMessage", {"chat_id": chat_id, "text": (text or "")[:4000]})
 
 

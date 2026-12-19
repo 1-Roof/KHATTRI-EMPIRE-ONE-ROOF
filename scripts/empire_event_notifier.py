@@ -33,6 +33,11 @@ TOKEN_RE = re.compile(r"^\d{6,14}:[A-Za-z0-9_-]{20,80}$")
 CHAT_ID_RE = re.compile(r"^-?\d{5,20}$")
 SECRET_LIKE_RE = re.compile(r"(ya29\.[A-Za-z0-9_-]+|EAAG[A-Za-z0-9]+|1//[A-Za-z0-9_-]+|gh[ps]_[A-Za-z0-9]+)")
 
+try:  # OWNER RULE 2026-12-19: 30-min gap for routine pings; important = instant.
+    from scripts.notification_governor import gate as _governor_gate
+except Exception:  # noqa: BLE001 - standalone execution fallback
+    _governor_gate = None  # type: ignore[assignment]
+
 _OK_EMOJIS: tuple[str, ...] = ("✅", "⚡", "🚀", "🛸", "🔥", "📡")
 
 _VIEW_ONLY_VARIATIONS: tuple[str, ...] = (
@@ -66,6 +71,12 @@ def send_telegram(text: str) -> dict[str, Any]:
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not TOKEN_RE.fullmatch(token) or not CHAT_ID_RE.fullmatch(chat_id):
         return {"sent": False, "reason": "telegram_not_configured"}
+    if _governor_gate is not None:
+        _gov = _governor_gate("telegram", text)
+        if _gov.get("action") == "buffer":
+            return {"sent": False, "reason": "governor_buffered_30min"}
+        if _gov.get("digest_prefix"):
+            text = _gov["digest_prefix"] + text
     payload = urllib.parse.urlencode(
         {
             "chat_id": chat_id,
@@ -125,6 +136,12 @@ def send_gmail(subject: str, body: str) -> dict[str, Any]:
     recipient = os.environ.get("GMAIL_RECIPIENT", "").strip() or sender
     if not (sender and app_pw and recipient):
         return {"sent": False, "reason": "gmail_not_configured"}
+    if _governor_gate is not None:
+        _gov = _governor_gate("gmail", f"{subject}\n{body}")
+        if _gov.get("action") == "buffer":
+            return {"sent": False, "reason": "governor_buffered_30min"}
+        if _gov.get("digest_prefix"):
+            body = _gov["digest_prefix"].replace("*", "") + body
     msg = EmailMessage()
     msg["Subject"] = _sanitize(subject)[:160]
     msg["From"] = sender
