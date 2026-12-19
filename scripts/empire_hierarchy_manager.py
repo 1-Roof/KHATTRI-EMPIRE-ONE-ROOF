@@ -1,0 +1,144 @@
+"""Empire hierarchy manager (2026-12-19) - one view over every agent layer.
+
+Owner ask: handle the full hierarchy - per-channel ~50 agents, the 322-agent
+target roster, the 200-army elastic workforce, and who manages whom. Four
+authoritative artifacts already define the layers; this module merges them
+into one verifiable hierarchy report and cross-checks their numbers:
+
+  L4  config/empire-322-agent-roster.json          - 322 target roles (50/lane)
+      config/channel-agent-teams.json              - named live leads + managers
+      config/empire-full-channel-crew-matrix.json  - 200-army crew allocation
+      config/agent-hiring-policy.json              - elastic 200 workforce policy
+
+Read-only: it verifies and reports, never claims an agent live without the
+artifact checks of scripts/channel_agent_manager.py.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts import channel_agent_manager  # noqa: E402
+
+ROSTER_PATH = ROOT / "config" / "empire-322-agent-roster.json"
+CREW_PATH = ROOT / "config" / "empire-full-channel-crew-matrix.json"
+HIRING_PATH = ROOT / "config" / "agent-hiring-policy.json"
+
+# Roster lane -> channel-agent-teams key.
+LANE_TO_TEAM = {
+    "ch1_unfortunately_human": "CH1_UNFORTUNATELY_HUMAN",
+    "ch2_toonbaazi": "CH2_TOONBAAZI",
+    "ch3_deeptrace": "CH3_STARLIT_BEYOND_ORBIT",
+    "instagram_reels": "INSTAGRAM",
+    "facebook_video": "FACEBOOK",
+    "trading_desk": "SHARED_ONE_ROOF",
+}
+
+
+class HierarchyError(RuntimeError):
+    pass
+
+
+def _load(path: Path) -> dict[str, Any]:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError as exc:
+        raise HierarchyError(f"hierarchy artifact missing: {path.name}") from exc
+
+
+def load_layers() -> dict[str, Any]:
+    roster = _load(ROSTER_PATH)
+    crew = _load(CREW_PATH)
+    hiring = _load(HIRING_PATH)
+    teams = channel_agent_manager.load_teams()
+    if len(roster.get("roles") or []) != 322:
+        raise HierarchyError("roster no longer holds 322 roles")
+    return {"roster": roster, "crew": crew, "hiring": hiring, "teams": teams}
+
+
+def hierarchy_report(layers: dict[str, Any] | None = None) -> dict[str, Any]:
+    layers = layers or load_layers()
+    roles = layers["roster"]["roles"]
+    lane_counts = Counter(r.get("lane") for r in roles)
+    pod_map: dict[str, list[str]] = {}
+    for r in roles:
+        pod_map.setdefault(str(r.get("lane")), [])
+        pod = str(r.get("pod"))
+        if pod not in pod_map[str(r.get("lane"))]:
+            pod_map[str(r.get("lane"))].append(pod)
+
+    leads = channel_agent_manager.resolve_all(layers["teams"])
+    crew_channels = layers["crew"].get("channels") or {}
+    elastic = layers["hiring"].get("elastic_200_workforce") or {}
+
+    channels: dict[str, Any] = {}
+    for lane, team_key in LANE_TO_TEAM.items():
+        team = leads["teams"].get(team_key, {})
+        crew_row = {}
+        for crew_key, crew_val in crew_channels.items():
+            if team_key.startswith(crew_key.upper().replace("INSTAGRAM", "INSTAGRAM")):
+                crew_row = crew_val
+                break
+        channels[team_key] = {
+            "roster_lane": lane,
+            "target_roles": lane_counts.get(lane, 0),
+            "pods": pod_map.get(lane, []),
+            "manager": team.get("manager", {}),
+            "named_leads": team.get("workers", []),
+            "army_allocated_crew": crew_row.get("allocated_crew_count"),
+            "voice_config": crew_row.get("voice_config"),
+        }
+
+    counts = {
+        "roster_total": len(roles),
+        "named_leads_total": leads["agent_counts"]["total"],
+        "named_leads_live": leads["agent_counts"]["live"],
+        "army_total": elastic.get("total_empire_workforce"),
+        "army_core": elastic.get("core_sovereign_allowlist"),
+        "army_elastic": elastic.get("vetted_elastic_subworkers"),
+    }
+    return {
+        "schema": "EMPIRE_HIERARCHY_REPORT_V1",
+        "levels": {
+            "L1": "Sovereign Owner - final sole authority (owner-only gates)",
+            "L2": "One Roof core - 24/7 orchestration",
+            "L3": "Orchestrators - content pipeline, trading paper, engineering security, master control",
+            "L4": "Per-channel divisions - named leads over 50-role target pods with 200-army crews",
+        },
+        "channels": channels,
+        "counts": counts,
+    }
+
+
+def format_brief(report: dict[str, Any]) -> str:
+    lines = []
+    for name, row in report["channels"].items():
+        m = row.get("manager") or {}
+        pods = ", ".join(row.get("pods") or [])
+        lines.append(
+            f"{name}: MANAGER {m.get('id', '?')}[{str(m.get('status', '?'))[0]}] | "
+            f"{row['target_roles']} target roles in {len(row['pods'] or [])} pods | "
+            f"army crew {row['army_allocated_crew']} | pods: {pods}"
+        )
+    c = report["counts"]
+    lines.append(
+        f"TOTAL: roster {c['roster_total']} | named leads {c['named_leads_live']}/{c['named_leads_total']} LIVE | "
+        f"army {c['army_total']} (core {c['army_core']} + elastic {c['army_elastic']})"
+    )
+    return "\n".join(lines)
+
+
+def main() -> int:
+    print(format_brief(hierarchy_report()))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
