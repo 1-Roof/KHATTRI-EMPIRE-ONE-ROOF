@@ -247,6 +247,23 @@ def process_episode(
     if not metadata["publish_eligible_on_title_policy"]:
         return {**result, "stage": "metadata", "reason": metadata["title_policy_violations"]}
 
+    # Thumbnail for the episode (CH2 spec in the channel toolkit): generated
+    # from our own render, fail-soft - a thumbnail problem never blocks the
+    # premium gate chain. Ready the moment the owner enables publishing.
+    try:
+        from scripts.channel_thumbnail_toolkit import (
+            compose_thumbnail as _tt_compose,
+            pick_strong_frame as _tt_pick)
+        _tt_dir = video_path.parent
+        _frame = _tt_pick(video_path, _tt_dir / f"{video_path.stem}.frame.jpg", samples=6)
+        _thumb = _tt_compose(
+            Path(_frame["frame"]), _tt_dir / f"{video_path.stem}.thumb.jpg",
+            focal_text=str(metadata.get("title") or "NEW EPISODE"), channel="CH2")
+        Path(_frame["frame"]).unlink(missing_ok=True)
+        result["thumbnail"] = _thumb
+    except Exception as _t_exc:
+        result["thumbnail"] = {"ok": False, "reason": type(_t_exc).__name__}
+
     try:
         premium = evaluate_ch2_premium(
             package_path, video_path, package, metadata, render_result=render_result
