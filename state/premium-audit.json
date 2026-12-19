@@ -6,22 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-15T15:19:06.966805+00:00",
-   "subject": "framing-effect-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/framing-effect-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-15T15:22:08.045066+00:00",
    "subject": "framing-effect-short-2",
    "failed_criteria": [],
@@ -2609,7 +2593,16 @@
     "images_per_shot": 1.0,
     "reuse_suspected": false
    }
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-19T11:07:20.550549+00:00",
+   "subject": "draft",
+   "failed_criteria": []
   }
  ],
- "updated_at_utc": "2026-12-19T09:55:59.336899+00:00"
+ "updated_at_utc": "2026-12-19T11:07:20.550949+00:00"
 }
