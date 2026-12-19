@@ -41,6 +41,7 @@ jobs:
           result = send_telegram(text)
           print(text)
           print("telegram:", json.dumps(result, default=str)[:200])
+          report["telegram_send"] = result
           with open("state/daily-review-report.json", "w") as fh:
               json.dump(report, fh, indent=1)
           PY
