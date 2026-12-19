@@ -110,6 +110,32 @@ def channel_teams(fast: bool) -> dict[str, Any]:
             "ok": ok and all(lanes.values()), "detail": str(teams)[:120]}
 
 
+def hygiene_sync(fast: bool) -> dict[str, Any]:
+    """Auto-update-sync + hygiene everywhere (Owner: no bypass, no skip, no guess)."""
+    import yaml
+    bad = []
+    for p in sorted((ROOT / "config").glob("*.json")):
+        try:
+            json.load(open(p))
+        except Exception as exc:  # noqa: BLE001
+            bad.append(f"json:{p.name}:{type(exc).__name__}")
+    for p in sorted((ROOT / ".github/workflows").glob("*.yml")):
+        try:
+            yaml.safe_load(open(p))
+        except Exception as exc:  # noqa: BLE001
+            bad.append(f"yaml:{p.name}:{type(exc).__name__}")
+    reg = json.load(open(ROOT / "config/empire-army-training-registry.json"))
+    untrained = [k for k, v in reg["departments"].items() if v.get("trained") is not True]
+    staged_state = [l for l in subprocess.run(["git", "status", "--porcelain"],
+                                              capture_output=True, text=True).stdout.splitlines()
+                    if "state/" in l and l[:2].strip() in ("A", "M")]
+    checks = {"configs_ok": not any(b.startswith("json:") for b in bad),
+              "workflows_ok": not any(b.startswith("yaml:") for b in bad),
+              "registry_trained": not untrained,
+              "state_not_staged": not staged_state}
+    return {"checks": checks, "ok": all(checks.values()), "detail": (bad + untrained)[:4]}
+
+
 LANES = {
     "master_control": master_control,
     "content": content_orchestrator,
@@ -117,6 +143,7 @@ LANES = {
     "engineering_security": engineering_security,
     "council": council,
     "channel_teams": channel_teams,
+    "hygiene_sync": hygiene_sync,
 }
 
 

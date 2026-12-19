@@ -17,8 +17,8 @@ def test_dispatch_fast_all_lanes():
     assert hands, "no handoff written"
     d = json.loads(hands[-1].read_text(encoding="utf-8"))
     assert d["schema"] == "EMPIRE_AGENT_DISPATCH_V1"
-    assert d["lanes_total"] == 6
-    assert d["lanes_ok"] == 6, f"lane failures: {[k for k,v in d['results'].items() if not v['ok']]}"
+    assert d["lanes_total"] == 7
+    assert d["lanes_ok"] == 7, f"lane failures: {[k for k,v in d['results'].items() if not v['ok']]}"
     assert p.returncode == 0
 
 
@@ -27,4 +27,5 @@ def test_lanes_cover_hierarchy():
     import empire_agent_dispatch as ad
 
     assert set(ad.LANES) == {"master_control", "content", "paper_trading",
-                             "engineering_security", "council", "channel_teams"}
+                             "engineering_security", "council", "channel_teams",
+                             "hygiene_sync"}
