@@ -246,8 +246,11 @@ class DutyOrchestratorTests(unittest.TestCase):
         from scripts import overall_empire_score as scoring
 
         chart = scoring.ORG_CHART
-        self.assertEqual(
-            chart["hierarchy"][0].startswith("Owner"), True,
+        # The R1 owner-identifier sweep renamed the level to "Sovereign Owner";
+        # the invariant under test is that the owner level is FIRST.
+        first_level = chart["hierarchy"][0]
+        self.assertTrue(
+            first_level.startswith(("Owner", "Sovereign Owner")),
             "Owner must be the first level of the hierarchy",
         )
         self.assertIn("One Roof", chart["hierarchy"][1])
