@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "157a5731586a",
-  "edition_index": 67,
-  "title": "APOD: 2026 December 19 – Pinhole Panorama Solargraph #Shorts",
-  "source_domain": "SCIENCE.NASA.GOV",
+  "topic_id": "e496600ee40a",
+  "edition_index": 68,
+  "title": "Doomsday is here! 5 sci-fi movies where the world actually does end #Shorts",
+  "source_domain": "SPACE.COM",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-19T11:07:20+00:00",
+  "generated_at": "2026-12-19T12:16:31+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What can you infer from NASA Breaking's report on APOD: 2026 December 19 – Pinhole Panorama Solargraph?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: APOD: 2026 December 19 – Pinhole Panorama Solargraph. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What can you infer from NASA Breaking's report on APOD: 2026 December 19 – Pinhole Panorama Solargraph?\n\nEach day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer.\n\nSource: https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What should you look for in Doomsday is here! 5 sci-fi movies where the world actually does end?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: Doomsday is here! 5 sci-fi movies where the world actually does end. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What should you look for in Doomsday is here! 5 sci-fi movies where the world actually does end?\n\nAvengers: Doomsday is bringing annihilation, but there are other sci-fi movies about the end of the world that you need to watch.\n\nSource: https://www.space.com/entertainment/space-movies-shows/doomsday-is-here-5-sci-fi-movies-where-the-world-actually-does-end\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "APOD: 2026 December 19 – Pinhole Panorama Solargraph #Shorts",
-    "hook": "What can you infer from NASA Breaking's report on APOD: 2026 December 19 – Pinhole Panorama Solargraph?",
-    "caption": "What can you infer from NASA Breaking's report on APOD: 2026 December 19 – Pinhole Panorama Solargraph?\n\nEach day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer.\n\nSource: https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "APOD",
+    "seo_title": "Doomsday is here! 5 sci-fi movies where the world actually does end #Shorts",
+    "hook": "What should you look for in Doomsday is here! 5 sci-fi movies where the world actually does end?",
+    "caption": "What should you look for in Doomsday is here! 5 sci-fi movies where the world actually does end?\n\nAvengers: Doomsday is bringing annihilation, but there are other sci-fi movies about the end of the world that you need to watch.\n\nSource: https://www.space.com/entertainment/space-movies-shows/doomsday-is-here-5-sci-fi-movies-where-the-world-actually-does-end\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Doomsday",
     "search_terms": [
-      "APOD",
-      "December",
-      "Pinhole",
-      "Panorama",
-      "Solargraph",
-      "NASA",
-      "infer",
-      "Breaking's",
-      "report",
-      "day",
-      "different",
-      "image"
+      "Doomsday",
+      "sci-fi",
+      "movies",
+      "world",
+      "end",
+      "actually",
+      "look",
+      "Avengers",
+      "bringing",
+      "annihilation",
+      "need",
+      "watch"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "d585063d2bd0d2cd1a9272c0af0f5db50f2885764a4f2e457b6377bf2ab0c8f0",
+    "source_sha256": "ea34fa1d83da8c7afcf005d050befec20ec1ae99fc16b84ca5fa7a15cf0c3d05",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,47 +65,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "APOD: 2026 DECEMBER 19 – PINHOLE PANORAMA SOLARGRAPH",
-      "caption": "What can you infer from NASA Breaking's report on APOD: 2026 December 19 – Pinhole Panorama Solargraph?",
-      "narration": "What can you infer from NASA Breaking's report on APOD: 2026 December 19 – Pinhole Panorama Solargraph?",
-      "image_prompt": "Dramatic documentary opening shot visualizing APOD: 2026 December 19 – Pinhole Panorama Solargraph, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "APOD: 2026 December 19 – Pinhole Panorama Solargraph"
+      "on_screen": "DOOMSDAY IS HERE! 5 SCI-FI MOVIES WHERE THE WORLD ACTUALLY DOES END",
+      "caption": "What should you look for in Doomsday is here! 5 sci-fi movies where the world actually does end?",
+      "narration": "What should you look for in Doomsday is here! 5 sci-fi movies where the world actually does end?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Doomsday is here! 5 sci-fi movies where the world actually does end, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Doomsday is here! 5 sci-fi movies where the world actually does end"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "EACH DAY A DIFFERENT",
-      "caption": "Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional",
-      "narration": "Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional",
-      "image_prompt": "Close-up visual scene depicting Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional, crisp modern science and technology documentary photography",
-      "editorial_query": "APOD: 2026 December 19 – Pinhole Panorama Solargraph Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional"
+      "on_screen": "AVENGERS DOOMSDAY IS BRINGING",
+      "caption": "Avengers: Doomsday is bringing annihilation, but there are other sci-fi movies about the end of the world that you need to watch.",
+      "narration": "Avengers: Doomsday is bringing annihilation, but there are other sci-fi movies about the end of the world that you need to watch.",
+      "image_prompt": "Close-up visual scene depicting Avengers: Doomsday is bringing annihilation, but there are other sci-fi movies about the end of the world that you need to watch., crisp modern science and technology documentary photography",
+      "editorial_query": "Doomsday is here! 5 sci-fi movies where the world actually does end Avengers: Doomsday is bringing annihilation, but there are other sci-fi movies about the end of the world that you need to watch."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "RESEARCHERS AT NASA BREAKING",
-      "caption": "Researchers at NASA Breaking just published the full findings.",
-      "narration": "Researchers at NASA Breaking just published the full findings.",
-      "image_prompt": "Wide atmospheric documentary frame showing Researchers at NASA Breaking just published the full findings., high contrast natural lighting, 8k",
-      "editorial_query": "APOD: 2026 December 19 – Pinhole Panorama Solargraph Researchers at NASA Breaking just published the full findings."
+      "on_screen": "RESEARCHERS AT SPACE.COM JUST",
+      "caption": "Researchers at Space.com just published the full findings.",
+      "narration": "Researchers at Space.com just published the full findings.",
+      "image_prompt": "Wide atmospheric documentary frame showing Researchers at Space.com just published the full findings., high contrast natural lighting, 8k",
+      "editorial_query": "Doomsday is here! 5 sci-fi movies where the world actually does end Researchers at Space.com just published the full findings."
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at apod: 2026 december 19 – pinhole panorama solargraph.",
-      "narration": "That discovery shifts how experts look at apod: 2026 december 19 – pinhole panorama solargraph.",
-      "image_prompt": "Futuristic cinematic perspective on APOD: 2026 December 19 – Pinhole Panorama Solargraph, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "APOD: 2026 December 19 – Pinhole Panorama Solargraph That discovery shifts how experts look at apod: 2026 december 19 – pinhole panorama solargraph."
+      "caption": "That discovery shifts how experts look at doomsday is here! 5 sci-fi movies where the world actually does end.",
+      "narration": "That discovery shifts how experts look at doomsday is here! 5 sci-fi movies where the world actually does end.",
+      "image_prompt": "Futuristic cinematic perspective on Doomsday is here! 5 sci-fi movies where the world actually does end, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "Doomsday is here! 5 sci-fi movies where the world actually does end That discovery shifts how experts look at doomsday is here! 5 sci-fi movies where the world actually does end."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "WATCH HOW NASA BREAKING",
-      "caption": "Watch how NASA Breaking connects the key evidence behind this.",
-      "narration": "Watch how NASA Breaking connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on APOD: 2026 December 19 – Pinhole Panorama Solargraph, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "APOD: 2026 December 19 – Pinhole Panorama Solargraph Watch how NASA Breaking connects the key evidence behind this."
+      "on_screen": "WATCH HOW SPACE.COM CONNECTS",
+      "caption": "Watch how Space.com connects the key evidence behind this.",
+      "narration": "Watch how Space.com connects the key evidence behind this.",
+      "image_prompt": "Detailed macro analytical lens on Doomsday is here! 5 sci-fi movies where the world actually does end, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Doomsday is here! 5 sci-fi movies where the world actually does end Watch how Space.com connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing APOD: 2026 December 19 – Pinhole Panorama Solargraph, cinematic 9:16",
-      "editorial_query": "APOD: 2026 December 19 – Pinhole Panorama Solargraph What can you infer from NASA Breaking's report on APOD: 2026 December 19 – Pinhole Panorama Solargraph?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Doomsday is here! 5 sci-fi movies where the world actually does end, cinematic 9:16",
+      "editorial_query": "Doomsday is here! 5 sci-fi movies where the world actually does end What should you look for in Doomsday is here! 5 sci-fi movies where the world actually does end?"
     }
   ],
   "voice_roles": [
@@ -127,22 +127,21 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "APOD: 2026 December 19 – Pinhole Panorama Solargraph",
-        "url": "https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/",
-        "captured_at_utc": "2026-12-19T11:07:20+00:00",
-        "snapshot_text": "APOD: 2026 December 19 – Pinhole Panorama Solargraph — Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. (Reported via NASA Breaking: https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/)",
-        "content_sha256": "157a5731586acad94ba5badc2840d295501922e8e7e18a3cb12546c0c20c2d74"
+        "title": "Doomsday is here! 5 sci-fi movies where the world actually does end",
+        "url": "https://www.space.com/entertainment/space-movies-shows/doomsday-is-here-5-sci-fi-movies-where-the-world-actually-does-end",
+        "captured_at_utc": "2026-12-19T12:16:31+00:00",
+        "snapshot_text": "Doomsday is here! 5 sci-fi movies where the world actually does end — Avengers: Doomsday is bringing annihilation, but there are other sci-fi movies about the end of the world that you need to watch. (Reported via Space.com: https://www.space.com/entertainment/space-movies-shows/doomsday-is-here-5-sci-fi-movies-where-the-world-actually-does-end)",
+        "content_sha256": "e496600ee40adde84504bf64eea81c43d9fa06410308883a2bbd668d14d32ca7"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer.",
+        "text": "Avengers: Doomsday is bringing annihilation, but there are other sci-fi movies about the end of the world that you need to watch.",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
-  },
-  "lead_image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/FisheyeSolargraphyPanorama360Milovanova.jpg?w=1024&h=1024&fit=clip"
+  }
 }

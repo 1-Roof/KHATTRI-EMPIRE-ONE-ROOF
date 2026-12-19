@@ -1,10 +1,6 @@
 {
-  "schema": "CH3_YOUTUBE_PUBLISH_RESULT_V1",
-  "ok": true,
-  "published": true,
-  "video_id": "PX_IKxU_wDo",
-  "privacy": "public",
-  "intent_id": "ad148b6880b5058099d5af0d8776efe7",
-  "uploaded_video_path": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/ch3/production/rendered/CH3-DAILY-LATEST.mp4",
-  "recorded_at_utc": "2026-12-19T11:13:26.332285Z"
+  "schema": "CH3_PUBLISH_VERDICT_V1",
+  "published": false,
+  "reason": "publish_result_unreadable",
+  "recorded_at_utc": "2026-12-19T12:21:08.176506Z"
 }
