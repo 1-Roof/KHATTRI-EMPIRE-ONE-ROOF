@@ -10,6 +10,12 @@
 
 ## 0. EXECUTION RULES (v4 prompt, word-to-word essentials)
 
+- **V1 CHARACTER CANON (owner pics = source of truth, 2026-12-19)**: face =
+  owner pic (beard, brows, ear piercing); **face tattoo NO** (only face marks
+  banned); **neck honeycomb tattoo YES**; **arm/hand tattoos YES — EXACTLY as
+  owner pics** (dense dark blackwork sleeve on upper arm + black ornamental
+  tribal linework on forearm/hand); body = visibly built ("lage ki body h",
+  not skinny, not huge); **hoodie BLACK**. Any character render must match.
 - **"1 HI BANA" (owner 2026-12-19)**: ONE quality deliverable per need —
   NEVER many similar variants / scene-swap template repeats ("ghatiya same
   repeat" + "1 hi bana tu kya alag alag bana raha h"). Quality > count.

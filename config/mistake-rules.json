@@ -56,6 +56,38 @@
       "root_cause": "delivery discipline",
       "rule": "ONE_DELIVERABLE_NOT_VARIANTS",
       "status": "active"
+    },
+    {
+      "id": "ledger-1797721969",
+      "ts": "2026-12-19T23:12:49Z",
+      "correction": "owner 2026-12-19: face tattoo NO, baaki (neck/hand) tattoos ALLOWED — character exactly like V1 pic (turn-140 tattoos-hatao PARTIALLY REVERSED: only face marks banned); 'character jesa pic m tha vesa' + 'acha kar rahe ho lage raho' (direction approved)",
+      "root_cause": "character canon",
+      "rule": "V1_TATTOO_FACE_NO_NECK_HAND_YES",
+      "status": "active"
+    },
+    {
+      "id": "ledger-1797722088",
+      "ts": "2026-12-19T23:14:48Z",
+      "correction": "owner 2026-12-19: character body = SLEEPER BUILD (slim look, subtly built) + hoodie BLACK (not cream); face tattoo NO, neck/hand tattoos ALLOWED; character exactly like pic",
+      "root_cause": "character canon",
+      "rule": "V1_SLEEPER_BUILD_BLACK_HOODIE",
+      "status": "active"
+    },
+    {
+      "id": "ledger-1797722198",
+      "ts": "2026-12-19T23:16:38Z",
+      "correction": "owner 2026-12-19 refinement: body = fit-medium with thodi visible shape (chest/shoulders give hoodie shape), NOT skinny, NOT bulky",
+      "root_cause": "character canon",
+      "rule": "V1_BODY_MEDIUM_SHAPE",
+      "status": "active"
+    },
+    {
+      "id": "ledger-1797722401",
+      "ts": "2026-12-19T23:20:01Z",
+      "correction": "owner 2026-12-19: hand/arm tattoo EXACTLY as owner pics (dense dark blackwork sleeve upper arm + black ornamental tribal linework forearm/hand) + body visibly built (lage ki body h, not skinny not huge); rest as-is",
+      "root_cause": "character canon",
+      "rule": "V1_ARM_TATTOO_PIC_EXACT_BODY_BUILT",
+      "status": "active"
     }
   ]
 }
