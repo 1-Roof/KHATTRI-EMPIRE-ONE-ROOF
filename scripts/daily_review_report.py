@@ -81,6 +81,17 @@ def build_report(now_utc: str = "") -> dict[str, Any]:
                           "state": oos["state"]}
     except Exception:
         trading["oos"] = None
+    try:
+        from scripts.trading_paper_desk import readiness_from_ledger
+        ready = readiness_from_ledger(ledger_rows)
+        trading["readiness"] = {
+            "paper_track_days": ready.get("paper_track_days"),
+            "needs_days": ready.get("paper_track_needs_days"),
+            "track_ready": ready.get("track_ready"),
+            "quorum_passed": ready.get("quorum_passed_sessions"),
+        }
+    except Exception:
+        trading["readiness"] = None
     return {
         "schema": "DAILY_REVIEW_REPORT_V1",
         "generated_at_utc": now_utc,
@@ -110,6 +121,17 @@ def format_short(report: dict[str, Any]) -> str:
     oos = t.get("oos")
     if oos:
         lines.append(f"OOS: {val(oos.get('evaluated'))}/{val(oos.get('target'))} closes | forward {val(oos.get('forward'))}/50 | {val(oos.get('state'))}")
+    ready = t.get("readiness")
+    if ready:
+        blockers = []
+        if not ready.get("track_ready"):
+            blockers.append(f"track {val(ready.get('paper_track_days'))}/{val(ready.get('needs_days'))}d")
+        if oos and (oos.get("evaluated") or 0) < (oos.get("target") or 1000):
+            blockers.append(f"oos {val(oos.get('evaluated'))}/{val(oos.get('target'))}")
+        if oos and (oos.get("forward") or 0) < 50:
+            blockers.append(f"fwd {val(oos.get('forward'))}/50")
+        blockers.append("owner-GO locked")
+        lines.append(f"Readiness: track {val(ready.get('paper_track_days'))}/{val(ready.get('needs_days'))}d | quorum {val(ready.get('quorum_passed'))} | blockers: {', '.join(blockers)}")
     return "\n".join(lines)
 
 
