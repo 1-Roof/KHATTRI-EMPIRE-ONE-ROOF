@@ -1,6 +1,6 @@
 {
  "schema": "DAILY_REVIEW_REPORT_V1",
- "generated_at_utc": "2026-12-19T15:38:56.683407Z",
+ "generated_at_utc": "2026-12-19T15:41:29.983770Z",
  "reviews": {
   "evaluated": 51,
   "masterpieces": 0,
@@ -37,9 +37,8 @@
   "no_daily_owner_permission_needed": true
  },
  "telegram_send": {
-  "sent": false,
-  "reason": "HTTPError",
-  "http_status": 400,
-  "body": "{\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: can't parse entities: Can't find end of the entity starting at byte offset 280\"}"
+  "sent": true,
+  "status": 200,
+  "fallback": "plain_text"
  }
 }
