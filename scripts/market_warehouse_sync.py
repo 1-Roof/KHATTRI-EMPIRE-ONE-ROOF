@@ -29,7 +29,7 @@ from scripts.oos_verifier import oos_progress  # noqa: E402
 
 DELTA_CANDLES_URL = ("https://api.delta.exchange/v2/history/candles"
                      "?symbol={symbol}&resolution={resolution}&start={start}&end={end}")
-PAGE_SECONDS = 15 * 1000  # 1000 x 15m candles per page
+PAGE_SECONDS = 900 * 1000  # 1000 x 15m candles per page (900s each)
 USER_AGENT = "khattri-empire"
 
 

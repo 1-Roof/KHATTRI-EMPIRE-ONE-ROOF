@@ -36,9 +36,13 @@ jobs:
           sys.path.insert(0, ".")
           from scripts.market_warehouse_sync import bootstrap
           report = bootstrap(pages=int("${{ inputs.pages || 4 }}"))
+          # Persist the report inside the repo so the exact fetch outcome is
+          # readable from origin/main even when CI log storage is unreachable.
+          with open("state/market-warehouse-sync-report.json", "w") as fh:
+              json.dump(report, fh, indent=1)
           print(json.dumps(report, indent=1))
-          if report.get("errors") and not report.get("pages_fetched"):
-              print("::warning::market warehouse sync fetch failed: " + ",".join(report["errors"]))
+          if not report.get("pages_fetched"):
+              raise SystemExit(1)
           PY
 
       - name: Persist warehouse on main [skip ci]
@@ -47,7 +51,7 @@ jobs:
           set -euo pipefail
           git config user.name "khattri-empire-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add state/market-warehouse.jsonl
+          git add -A
           if git diff --cached --quiet; then
             echo "nothing new to persist"
             exit 0
