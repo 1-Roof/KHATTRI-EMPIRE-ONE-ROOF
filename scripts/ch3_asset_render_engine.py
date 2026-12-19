@@ -2320,6 +2320,11 @@ def main(argv: list[str] | None = None) -> int:
         draft_path = ROOT / "ch3" / "production" / "drafts" / "CH3-DRAFT-001.json" if not raw_argv else Path(raw_argv[0])
         audio = Path(raw_argv[1]) if len(raw_argv) > 1 else None
         result = produce_first_asset(draft_path, audio_wav_path=audio)
+        try:
+            from scripts.learning_feedback import content_guidance as _learning_guidance
+            result["learnings_guidance"] = _learning_guidance(max_items=4)["guidance"]
+        except Exception:
+            pass
         print(json.dumps(result, indent=2))
         return 0 if result.get("ok") else 1
 
@@ -2338,6 +2343,11 @@ def main(argv: list[str] | None = None) -> int:
         )
     else:
         result = produce_first_asset(Path(args.draft_path))
+    try:
+        from scripts.learning_feedback import content_guidance as _learning_guidance
+        result["learnings_guidance"] = _learning_guidance(max_items=4)["guidance"]
+    except Exception:
+        pass
     print(json.dumps(result, indent=2))
     return 0 if result.get("ok") else 1
 

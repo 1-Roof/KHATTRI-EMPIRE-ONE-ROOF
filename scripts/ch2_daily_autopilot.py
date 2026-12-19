@@ -264,6 +264,14 @@ def process_episode(
     except Exception as _t_exc:
         result["thumbnail"] = {"ok": False, "reason": type(_t_exc).__name__}
 
+    # Performance -> content learning loop (advisory, fail-soft): carry the
+    # recurring measured-performance lessons into this episode's brief.
+    try:
+        from scripts.learning_feedback import content_guidance as _learning_guidance
+        result["learnings_guidance"] = _learning_guidance(max_items=4)["guidance"]
+    except Exception:
+        result["learnings_guidance"] = []
+
     try:
         premium = evaluate_ch2_premium(
             package_path, video_path, package, metadata, render_result=render_result
