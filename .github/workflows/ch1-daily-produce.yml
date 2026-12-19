@@ -498,6 +498,37 @@ jobs:
           print('::%s title=Telegram delivery::telegram sent=%s reason=%s' % ('notice' if ok else 'error', str(ok).lower(), reason))
           NOTIFYCHK
 
+      # Fail-closed technical QC (incl. the -14 LUFS bar) on every rendered CH1
+      # video, before the owner review upload. Same shared QC the CH2/CH3
+      # pipelines run: ebur128 integrated loudness, audio peaks, motion and
+      # resolution gates. Any mp4 failing QC fails the run - no silent uploads
+      # of off-bar audio.
+      - name: Technical QC with -14 LUFS enforcement on rendered CH1 videos
+        if: always()
+        run: |
+          set -uo pipefail
+          shopt -s nullglob
+          vids=(runtime/ch1-autopilot/*.mp4)
+          if [ ${#vids[@]} -eq 0 ]; then
+            echo "no rendered mp4s in runtime/ch1-autopilot - nothing to QC"
+            exit 0
+          fi
+          fail=0
+          for v in "${vids[@]}"; do
+            dims=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$v" 2>/dev/null || echo "0x0")
+            w=${dims%x*}; h=${dims#*x}
+            orient=landscape
+            if [ "${h:-0}" -gt "${w:-0}" ]; then orient=vertical; fi
+            echo "== QC $(basename "$v") (${dims} -> ${orient})"
+            if python3 scripts/ch2_render_technical_qc.py "$v" --channel-media-qc --require-luxury --orientation "$orient" --min-duration-sec 5 --max-duration-sec 180 > "runtime/ch1-autopilot/qc-$(basename "$v").json"; then
+              echo "QC PASS $(basename "$v")"
+            else
+              echo "::error::QC FAIL $(basename "$v") - see qc-$(basename "$v").json"
+              fail=1
+            fi
+          done
+          exit $fail
+
       - name: Upload rendered videos as a workflow artifact (owner review copy)
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
