@@ -4,6 +4,15 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
+      "signal_id": "837c850d99f6-1",
+      "topic": "Space Technology Early Stage Innovations Smallsat Technology Partnerships Released #Shorts",
+      "observed_at_utc": "2026-12-19T03:26:47+00:00",
+      "source_url": "https://www.nasa.gov/directorates/stmd/small-spacecraft-technology-program/early-stage-innovations-smallsat-technology-partnerships/",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "837c850d99f6129326840c13eb05637f8284731d552f3c28e9aac4aa132c56f7",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
       "signal_id": "0921e6d53287-1",
       "topic": "NASA-Supported Mission to Test Cryogenic Propellant Technologies #Shorts",
       "observed_at_utc": "2026-12-18T22:26:16+00:00",
