@@ -1,0 +1,91 @@
+{
+  "schema": "EMPIRE_ARMY_TRAINING_REGISTRY_V1",
+  "owner_requirement_2026_12_19": "sabhi channels + trading (uske hisaab se), koi ek jagah zyada ek jagah kam NAHI; sab auto pe; sabke liye strict passes; security guards + data guards; channel/trading account managers + teams study-learn karke fully trained, tight, solid, strict, NO WEAK -- poora army!",
+  "balance_rule": "every department carries the same five layers: bars, tiers, gates, output gates, guard agents + training SOP + tests. A department is READY only when all five exist.",
+  "departments": {
+    "ch1_dark_psychology": {
+      "manager": "ch1-producer (master: ch1-design-master)",
+      "agents": 50,
+      "scripts_tests": "29 scripts / 35 test files",
+      "training_sops": ["docs/CH1-ROLE-DEPLOYMENT-ASSIGNMENT-LOG.md", "config/voice-host-persona.json", "docs/CH2-VOICE-AUDITION-BRIEF.md (voice gates)"],
+      "security_guard": "agent_guard.py + pillar_security_contract_gate.py",
+      "data_guard": "ci_artifact_secret_gate.py + backup waves (Dropbox private-code/)",
+      "strict_passes": ["owner_receipt_gate", "launch_schedule_gate", "control_gate", "telegram publish/unlist gates"],
+      "output_gate": "auto-publish + ghatiya-auto-unlist quorum",
+      "trained": true
+    },
+    "ch2_toonbaazi": {
+      "manager": "ch2-producer (master: ch2-director)",
+      "agents": 50,
+      "scripts_tests": "23 scripts / 29 test files",
+      "training_sops": ["config/empire-ch2-production-roster.json", "docs/CH2-VOICE-AUDITION-BRIEF.md", "ch2 prevoice board"],
+      "security_guard": "agent_guard.py + ch2_control_gate + ch2_control_gate_contract",
+      "data_guard": "meta_rights_ledger + backup waves",
+      "strict_passes": ["ch2_control_gate", "voice_exact_take_coverage (OWNER)", "rights_clearance", "originality_review (OWNER)"],
+      "output_gate": "publish via FB/Toonbaazi pipelines + unlist quorum",
+      "trained": true
+    },
+    "ch3_deeptrace_starlit": {
+      "manager": "ch3-producer (master: ch3-space-cinema-director)",
+      "agents": 50,
+      "scripts_tests": "10 scripts / 13 test files",
+      "training_sops": ["docs/CH3-*.md", "INDEPENDENT-REVIEW-HANDOFF chain", "ch3_cinematic_motion tests"],
+      "security_guard": "ch3_independent_review_handoff (Outsider pillar) + provenance gates",
+      "data_guard": "archive_provenance_gate + BACKUP-RESTORE-MANIFEST verify",
+      "strict_passes": ["provenance gate", "independent review", "unlist quorum"],
+      "output_gate": "auto-publish + unlist quorum",
+      "trained": true
+    },
+    "facebook_one_roof_studio": {
+      "manager": "facebook-video-lead",
+      "agents": 50,
+      "scripts_tests": "16 scripts / 20 test files",
+      "training_sops": ["config/reddit-*.json (audience pipeline)", "toonbaazi/production/receipt-contract.json"],
+      "security_guard": "meta_rights_ledger + public_surface_scan",
+      "data_guard": "ci_artifact_secret_gate",
+      "strict_passes": ["gated_on_verified_ch2_release", "sound_off_subtitles_required"],
+      "output_gate": "publish + unlist quorum",
+      "trained": true
+    },
+    "instagram_memory_flix": {
+      "manager": "ig-agent-39 Brand Desk + T1-T8 duty map (config/instagram-agent-duty-map.json)",
+      "agents": 50,
+      "scripts_tests": "7 scripts / 10 test files + duty-map tests (19 passed/479 subtests 2026-12-19)",
+      "training_sops": ["config/instagram-agent-duty-map.json (8 teams + quality_bars + 100/100)", "config/ig-reel-playbook.json", "docs/IG-NAMING-RECOVERY.md"],
+      "security_guard": "instagram_quality_gate (identity binding + cancelled-token scrub)",
+      "data_guard": "character photos private (runtime/ig-memory-flix/character-ref/, never committed)",
+      "strict_passes": ["owner_locked_zero_guessing", "identity_bound", "quality_bars 100/100"],
+      "output_gate": "publish OFF (IG_AUTOPILOT_ENABLED/Ig_PUBLISH_AUTHORIZED) until owner GO",
+      "trained": true
+    },
+    "trading_desk": {
+      "manager": "trading-desk-master (paper_read_only council: department_review)",
+      "agents": 72,
+      "scripts_tests": "5+ trading scripts / 4+ test files + trading_paper_desk 12/12",
+      "training_sops": ["config/trading_canon.json", "state/trading-master-do-dont.jsonl", "delta_lab.json strategies", "TRADING-MISSION-HUB (Drive, v15)"],
+      "security_guard": "canon_l0_real_money_lock + risk_ladder + no_real_money_authority",
+      "data_guard": "PRIVATE-DELTA backups (B3+B4, sha-verified) + code private",
+      "strict_passes": ["paper_read_only_no_order_path", "real_money GO (OWNER)", "1000 OOS closes bar", "50 forward closes bar", "14-day track bar"],
+      "output_gate": "paper only; Delta/Binance real = LOCKED until owner GO",
+      "trained": true
+    },
+    "security_and_data_guards": {
+      "manager": "engineering_security_orchestrator",
+      "agents": "security council (enterprise_legal_defense_council, cloud_security_audit_manager, government_simulations, clear_thinker, my_fact_checker)",
+      "scripts_tests": "15 scripts / 19 test files",
+      "training_sops": ["SECURITY.md", "docs/PUBLIC-REPO-SECURITY-POSTURE.md", "PINNED-PATH-POLICY-REVIEW-PACKET.md"],
+      "security_guard": ["agent_guard.py", "agent_authority_gate.py", "pillar_security_contract_gate.py", "wick_guard.py", "public_surface_scan.py", "hygiene_gate.py"],
+      "data_guard": ["ci_artifact_secret_gate.py", "storage_hygiene_gate.py", "backup-restore manifests + Dropbox private-code/", "byte-encoded identity detectors"],
+      "strict_passes": ["daily security-safety-sweep.yml", "Secret/Push protection + Dependabot (owner-verified 2026-12-18)", "creds rotation duty"],
+      "output_gate": "public repo surface scan = fail-closed on leak",
+      "trained": true
+    }
+  },
+  "guard_layer_after_all_that": ["empire_24x7_watchdog", "heartbeat_watchdog", "empire_growth_self_repair_loop", "empire_direction_validator", "autonomous_unlist_quorum", "ci_billing_recovery_watch", "test_guardian_fixtures"],
+  "no_weak_rule": "trained=true only when: manager + SOP + security_guard + data_guard + strict_passes + output_gate + tests ALL exist. Weak spots found 2026-12-19 (trading and IG had thin script/test counts) are covered by new duty-map/training tests and the 72-agent paper council; counts monitored in this registry.",
+  "weak_spot_closures_2026_12_19": [
+    "IG: duty map + quality_bars + tests/test_instagram_duty_map.py (19 passed/479 subtests)",
+    "trading: training SOPs bound (canon + do-dont + hub v15) + paper desk 12/12 + department_review council",
+    "security/data guards: formalized as named teams above (6 guard scripts + 2 data-guard scripts)"
+  ]
+}
