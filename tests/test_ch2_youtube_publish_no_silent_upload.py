@@ -45,7 +45,11 @@ class NoSilentUploadTests(unittest.TestCase):
                                      # Cloud backup of a finished render to the
                                      # owner's own Drive/Dropbox. It never posts
                                      # to YouTube and cannot publish.
-                                     "one_roof_cloud_sync.py"):
+                                     "one_roof_cloud_sync.py",
+                                     # Thumbnail setter only (thumbnails.set on
+                                     # an already-uploaded video id). It cannot
+                                     # upload or publish any video.
+                                     "channel_thumbnail_toolkit.py"):
                     offenders.append(path.name)
         self.assertEqual(offenders, [], f"unexpected upload callers: {offenders}")
 
