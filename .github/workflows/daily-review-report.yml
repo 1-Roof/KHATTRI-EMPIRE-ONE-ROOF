@@ -1,0 +1,64 @@
+name: Daily review report — auto short report to Telegram
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-review-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11'
+
+      - name: Generate and send the daily short report
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, sys
+          from datetime import datetime, timezone
+          sys.path.insert(0, ".")
+          from scripts.daily_review_report import build_report, format_short
+          from scripts.empire_event_notifier import send_telegram
+          now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+          report = build_report(now)
+          text = "📊 Daily Review (auto) " + now[:10] + "\n" + format_short(report)
+          result = send_telegram(text)
+          print(text)
+          print("telegram:", json.dumps(result, default=str)[:200])
+          with open("state/daily-review-report.json", "w") as fh:
+              json.dump(report, fh, indent=1)
+          PY
+
+      - name: Persist report state on main [skip ci]
+        if: ${{ always() && github.ref_name == 'main' }}
+        run: |
+          set -euo pipefail
+          git config user.name "khattri-empire-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing new to persist"
+            exit 0
+          fi
+          git commit -m "Daily review report [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin main && exit 0
+            sleep 5
+          done
+          exit 1

@@ -72,6 +72,15 @@ def build_report(now_utc: str = "") -> dict[str, Any]:
         last = ledger_rows[-1]
         trading["last_session"] = last.get("session_id")
         trading["quorum_ok"] = last.get("quorum_ok")
+    try:
+        from scripts.oos_verifier import oos_progress
+        oos = oos_progress()
+        trading["oos"] = {"evaluated": oos["oos_closes_evaluated"],
+                          "target": oos["target_oos_closes"],
+                          "forward": oos["forward_closes"],
+                          "state": oos["state"]}
+    except Exception:
+        trading["oos"] = None
     return {
         "schema": "DAILY_REVIEW_REPORT_V1",
         "generated_at_utc": now_utc,
@@ -98,6 +107,9 @@ def format_short(report: dict[str, Any]) -> str:
         f"deletes {val(u.get('deletes_performed'))} (never-delete held)",
         f"Trading: ledger {val(t.get('ledger_rows'))} rows | last {val(t.get('last_session'))} | quorum_ok {val(t.get('quorum_ok'))}",
     ]
+    oos = t.get("oos")
+    if oos:
+        lines.append(f"OOS: {val(oos.get('evaluated'))}/{val(oos.get('target'))} closes | forward {val(oos.get('forward'))}/50 | {val(oos.get('state'))}")
     return "\n".join(lines)
 
 
