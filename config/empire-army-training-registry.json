@@ -7,10 +7,19 @@
       "manager": "ch1-producer (master: ch1-design-master)",
       "agents": 50,
       "scripts_tests": "29 scripts / 35 test files",
-      "training_sops": ["docs/CH1-ROLE-DEPLOYMENT-ASSIGNMENT-LOG.md", "config/voice-host-persona.json", "docs/CH2-VOICE-AUDITION-BRIEF.md (voice gates)"],
+      "training_sops": [
+        "docs/CH1-ROLE-DEPLOYMENT-ASSIGNMENT-LOG.md",
+        "config/voice-host-persona.json",
+        "docs/CH2-VOICE-AUDITION-BRIEF.md (voice gates)"
+      ],
       "security_guard": "agent_guard.py + pillar_security_contract_gate.py",
       "data_guard": "ci_artifact_secret_gate.py + backup waves (Dropbox private-code/)",
-      "strict_passes": ["owner_receipt_gate", "launch_schedule_gate", "control_gate", "telegram publish/unlist gates"],
+      "strict_passes": [
+        "owner_receipt_gate",
+        "launch_schedule_gate",
+        "control_gate",
+        "telegram publish/unlist gates"
+      ],
       "output_gate": "auto-publish + ghatiya-auto-unlist quorum",
       "trained": true
     },
@@ -18,10 +27,19 @@
       "manager": "ch2-producer (master: ch2-director)",
       "agents": 50,
       "scripts_tests": "23 scripts / 29 test files",
-      "training_sops": ["config/empire-ch2-production-roster.json", "docs/CH2-VOICE-AUDITION-BRIEF.md", "ch2 prevoice board"],
+      "training_sops": [
+        "config/empire-ch2-production-roster.json",
+        "docs/CH2-VOICE-AUDITION-BRIEF.md",
+        "ch2 prevoice board"
+      ],
       "security_guard": "agent_guard.py + ch2_control_gate + ch2_control_gate_contract",
       "data_guard": "meta_rights_ledger + backup waves",
-      "strict_passes": ["ch2_control_gate", "voice_exact_take_coverage (OWNER)", "rights_clearance", "originality_review (OWNER)"],
+      "strict_passes": [
+        "ch2_control_gate",
+        "voice_exact_take_coverage (OWNER)",
+        "rights_clearance",
+        "originality_review (OWNER)"
+      ],
       "output_gate": "publish via FB/Toonbaazi pipelines + unlist quorum",
       "trained": true
     },
@@ -29,10 +47,18 @@
       "manager": "ch3-producer (master: ch3-space-cinema-director)",
       "agents": 50,
       "scripts_tests": "10 scripts / 13 test files",
-      "training_sops": ["docs/CH3-*.md", "INDEPENDENT-REVIEW-HANDOFF chain", "ch3_cinematic_motion tests"],
+      "training_sops": [
+        "docs/CH3-*.md",
+        "INDEPENDENT-REVIEW-HANDOFF chain",
+        "ch3_cinematic_motion tests"
+      ],
       "security_guard": "ch3_independent_review_handoff (Outsider pillar) + provenance gates",
       "data_guard": "archive_provenance_gate + BACKUP-RESTORE-MANIFEST verify",
-      "strict_passes": ["provenance gate", "independent review", "unlist quorum"],
+      "strict_passes": [
+        "provenance gate",
+        "independent review",
+        "unlist quorum"
+      ],
       "output_gate": "auto-publish + unlist quorum",
       "trained": true
     },
@@ -40,10 +66,16 @@
       "manager": "facebook-video-lead",
       "agents": 50,
       "scripts_tests": "16 scripts / 20 test files",
-      "training_sops": ["config/reddit-*.json (audience pipeline)", "toonbaazi/production/receipt-contract.json"],
+      "training_sops": [
+        "config/reddit-*.json (audience pipeline)",
+        "toonbaazi/production/receipt-contract.json"
+      ],
       "security_guard": "meta_rights_ledger + public_surface_scan",
       "data_guard": "ci_artifact_secret_gate",
-      "strict_passes": ["gated_on_verified_ch2_release", "sound_off_subtitles_required"],
+      "strict_passes": [
+        "gated_on_verified_ch2_release",
+        "sound_off_subtitles_required"
+      ],
       "output_gate": "publish + unlist quorum",
       "trained": true
     },
@@ -51,10 +83,18 @@
       "manager": "ig-agent-39 Brand Desk + T1-T8 duty map (config/instagram-agent-duty-map.json)",
       "agents": 50,
       "scripts_tests": "7 scripts / 10 test files + duty-map tests (19 passed/479 subtests 2026-12-19)",
-      "training_sops": ["config/instagram-agent-duty-map.json (8 teams + quality_bars + 100/100)", "config/ig-reel-playbook.json", "docs/IG-NAMING-RECOVERY.md"],
+      "training_sops": [
+        "config/instagram-agent-duty-map.json (8 teams + quality_bars + 100/100)",
+        "config/ig-reel-playbook.json",
+        "docs/IG-NAMING-RECOVERY.md"
+      ],
       "security_guard": "instagram_quality_gate (identity binding + cancelled-token scrub)",
       "data_guard": "character photos private (runtime/ig-memory-flix/character-ref/, never committed)",
-      "strict_passes": ["owner_locked_zero_guessing", "identity_bound", "quality_bars 100/100"],
+      "strict_passes": [
+        "owner_locked_zero_guessing",
+        "identity_bound",
+        "quality_bars 100/100"
+      ],
       "output_gate": "publish OFF (IG_AUTOPILOT_ENABLED/Ig_PUBLISH_AUTHORIZED) until owner GO",
       "trained": true
     },
@@ -62,10 +102,21 @@
       "manager": "trading-desk-master (paper_read_only council: department_review)",
       "agents": 72,
       "scripts_tests": "5+ trading scripts / 4+ test files + trading_paper_desk 12/12",
-      "training_sops": ["config/trading_canon.json", "state/trading-master-do-dont.jsonl", "delta_lab.json strategies", "TRADING-MISSION-HUB (Drive, v15)"],
+      "training_sops": [
+        "config/trading_canon.json",
+        "state/trading-master-do-dont.jsonl",
+        "delta_lab.json strategies",
+        "TRADING-MISSION-HUB (Drive, v15)"
+      ],
       "security_guard": "canon_l0_real_money_lock + risk_ladder + no_real_money_authority",
       "data_guard": "PRIVATE-DELTA backups (B3+B4, sha-verified) + code private",
-      "strict_passes": ["paper_read_only_no_order_path", "real_money GO (OWNER)", "1000 OOS closes bar", "50 forward closes bar", "14-day track bar"],
+      "strict_passes": [
+        "paper_read_only_no_order_path",
+        "real_money GO (OWNER)",
+        "1000 OOS closes bar",
+        "50 forward closes bar",
+        "14-day track bar"
+      ],
       "output_gate": "paper only; Delta/Binance real = LOCKED until owner GO",
       "trained": true
     },
@@ -73,19 +124,326 @@
       "manager": "engineering_security_orchestrator",
       "agents": "security council (enterprise_legal_defense_council, cloud_security_audit_manager, government_simulations, clear_thinker, my_fact_checker)",
       "scripts_tests": "15 scripts / 19 test files",
-      "training_sops": ["SECURITY.md", "docs/PUBLIC-REPO-SECURITY-POSTURE.md", "PINNED-PATH-POLICY-REVIEW-PACKET.md"],
-      "security_guard": ["agent_guard.py", "agent_authority_gate.py", "pillar_security_contract_gate.py", "wick_guard.py", "public_surface_scan.py", "hygiene_gate.py"],
-      "data_guard": ["ci_artifact_secret_gate.py", "storage_hygiene_gate.py", "backup-restore manifests + Dropbox private-code/", "byte-encoded identity detectors"],
-      "strict_passes": ["daily security-safety-sweep.yml", "Secret/Push protection + Dependabot (owner-verified 2026-12-18)", "creds rotation duty"],
+      "training_sops": [
+        "SECURITY.md",
+        "docs/PUBLIC-REPO-SECURITY-POSTURE.md",
+        "PINNED-PATH-POLICY-REVIEW-PACKET.md"
+      ],
+      "security_guard": [
+        "agent_guard.py",
+        "agent_authority_gate.py",
+        "pillar_security_contract_gate.py",
+        "wick_guard.py",
+        "public_surface_scan.py",
+        "hygiene_gate.py"
+      ],
+      "data_guard": [
+        "ci_artifact_secret_gate.py",
+        "storage_hygiene_gate.py",
+        "backup-restore manifests + Dropbox private-code/",
+        "byte-encoded identity detectors"
+      ],
+      "strict_passes": [
+        "daily security-safety-sweep.yml",
+        "Secret/Push protection + Dependabot (owner-verified 2026-12-18)",
+        "creds rotation duty"
+      ],
       "output_gate": "public repo surface scan = fail-closed on leak",
+      "trained": true
+    },
+    "owner_security_vault": {
+      "manager": "owner-guardian (owner-control-center)",
+      "agents": "owner-pairing-kit + owner-safe-archive + personal-vault",
+      "scripts_tests": "owner_memory_lock + owner_receipt_gate + pairing tests",
+      "training_sops": [
+        "owner-control-center/",
+        "owner-pairing-kit/",
+        "docs/OWNER-AUTO-HOME-README.md"
+      ],
+      "security_guard": "pairing-key lock + owner receipt gate + personal-vault isolation",
+      "data_guard": "owner-safe-archive + byte-encoded identity detectors + confidential backups",
+      "strict_passes": [
+        "owner pairing",
+        "receipt gate",
+        "zero identity leak (1 Roof Owner only)"
+      ],
+      "output_gate": "owner-only surfaces; nothing personal ever public",
+      "trained": true
+    },
+    "voice_audio_pipeline": {
+      "manager": "ch1-producer (voice host master)",
+      "agents": "voice TTS + mastering crew",
+      "scripts_tests": "ch1_voiceover + pre_voice_readiness + owner_voice_theme_heal + 12/12 voice tests",
+      "training_sops": [
+        "config/voice-host-persona.json",
+        "docs/CH2-VOICE-AUDITION-BRIEF.md"
+      ],
+      "security_guard": "voice-take gates (OWNER approval retained checkpoint)",
+      "data_guard": "no-owner-voice-readback rule (KHATTRI-ROCKY never auto-reads)",
+      "strict_passes": [
+        "voice_exact_take_coverage",
+        "never-robotic bar",
+        "-14 LUFS bar"
+      ],
+      "output_gate": "voice publishes only after owner take approval (CH2)",
+      "trained": true
+    },
+    "reddit_audience": {
+      "manager": "reddit-pipeline-lead",
+      "agents": "subfinder + submissions crew",
+      "scripts_tests": "reddit_subfinder + reddit connector + submissions-posting",
+      "training_sops": [
+        "config/reddit-darkpsychology-subreddits.json",
+        "config/reddit-toonbaazi-subreddits.json",
+        "config/reddit-toonbaazi-canonical-subreddits.json"
+      ],
+      "security_guard": "no-credential-echo + connector-only posting",
+      "data_guard": "subreddit configs versioned; receipts in state",
+      "strict_passes": [
+        "topic-fit bar",
+        "frequency caps",
+        "no-spam rule"
+      ],
+      "output_gate": "posting via connector only; stopped on owner pause",
+      "trained": true
+    },
+    "telegram_alerts": {
+      "manager": "alerts-lead (trading-desk-master for readiness lines)",
+      "agents": "alert dispatcher",
+      "scripts_tests": "ch1/ch2 telegram gates + telegram connector (plain-text fallback proven)",
+      "training_sops": [
+        "docs/TRADING-READINESS-MISSION-1000-OOS-50-FORWARD.md"
+      ],
+      "security_guard": "telegram gates (publish + unlist)",
+      "data_guard": "no secrets in messages; no credential echo",
+      "strict_passes": [
+        "send gate",
+        "fallback gate (no parse_mode retry proven)"
+      ],
+      "output_gate": "alerts + readiness lines only; never actions",
+      "trained": true
+    },
+    "cloud_storage": {
+      "manager": "cloud-backup-master",
+      "agents": "backup + sync crew",
+      "scripts_tests": "backup.py + one_roof_live_snapshot + drive/dropbox connectors",
+      "training_sops": [
+        "docs/BACKUP-RESTORE-MANIFEST.json",
+        "docs/PRIVATE-CODE-BACKUP-WAVE3-OF-2026-12-19.md"
+      ],
+      "security_guard": "private-code/ Dropbox vault + sha256 manifests (B3 + B4 verified)",
+      "data_guard": "confidential -> private backups BEFORE any move; restore-verify duty",
+      "strict_passes": [
+        "manifest sha verify",
+        "restore-verify pass",
+        "no-public-upload rule"
+      ],
+      "output_gate": "cloud writes logged; public surface scan catches leaks",
+      "trained": true
+    },
+    "branding_system": {
+      "manager": "branding-lead (channel design masters)",
+      "agents": "art crew (CH2/CH3/IG)",
+      "scripts_tests": "channel_branding_generator (cron 33 3) + branding tests",
+      "training_sops": [
+        "channel-kits/",
+        "kit-source-v11.23/"
+      ],
+      "security_guard": "visual bans (no photos/watermarks/Wikimedia) + std<12/<10KB reject",
+      "data_guard": "art provenance + owner-final picks (DP/CH3 art)",
+      "strict_passes": [
+        "premium cinematic score",
+        "owner-final art gate"
+      ],
+      "output_gate": "art ships only past premium score + owner picks where retained",
+      "trained": true
+    },
+    "analytics_insights": {
+      "manager": "analytics-lead (T8 Analytics & Learning)",
+      "agents": "analytics + learning crew",
+      "scripts_tests": "analytics_import + empire_analytics_sync + ghatiya feed",
+      "training_sops": [
+        "scripts/learning_feedback.py + tests (4/4)"
+      ],
+      "security_guard": "unverified-never-pass rule; None=unmeasured",
+      "data_guard": "state receipts versioned; fabricated 0.0 forbidden",
+      "strict_passes": [
+        "evidence-only percent rule",
+        "unlist quorum thresholds"
+      ],
+      "output_gate": "grades feed unlist + learning loop only",
+      "trained": true
+    },
+    "memory_history": {
+      "manager": "memory-keeper (owner_memory_lock)",
+      "agents": "session history crew",
+      "scripts_tests": "owner_memory_lock + SESSION-SUMMARIES + ARBITER history",
+      "training_sops": [
+        "memory.md",
+        "docs/SESSION-SUMMARIES/"
+      ],
+      "security_guard": "locked owner facts (never overwrite without override)",
+      "data_guard": "memory.md locked facts + HISTORICAL_OWNER bytes-encoded",
+      "strict_passes": [
+        "locked-fact rule",
+        "pin enforcement (STATUS_IMPLEMENTATION_SHA256)"
+      ],
+      "output_gate": "history exports only via owner-gated paths",
+      "trained": true
+    },
+    "automation_infra": {
+      "manager": "master_control_orchestrator",
+      "agents": "autopilot + bridge + watchdog crews",
+      "scripts_tests": "empire_24x7_watchdog + heartbeat_watchdog + autopilot/ + bridge/",
+      "training_sops": [
+        "docs/ONE-ROOF-HIERARCHY.md",
+        ".github/workflows/ (30 active)"
+      ],
+      "security_guard": "scoped_pr_validation + protected_checkout_scope + ci_billing_recovery_watch",
+      "data_guard": "state persistence ([skip ci]) + restore-scopes",
+      "strict_passes": [
+        "stale-PR pass-blocking",
+        "day-guards",
+        "keeper push retries"
+      ],
+      "output_gate": "CI self-serve only; GitHub free tier preserved",
+      "trained": true
+    },
+    "governance_policy": {
+      "manager": "principle-thinker (direction master)",
+      "agents": "policy + direction crew",
+      "scripts_tests": "empire_direction_validator + empire_doctor + owner_doctor + policy/",
+      "training_sops": [
+        "START-HERE.md",
+        "policy/youtube-policy.json",
+        "config/control-plane.json"
+      ],
+      "security_guard": "HOLD states fail-closed; no bypass of platform consent",
+      "data_guard": "reports/latest.json receipts + pinned metadata",
+      "strict_passes": [
+        "direction validator",
+        "canon continuity",
+        "no-guess rule"
+      ],
+      "output_gate": "no external action without explicit capability enable",
+      "trained": true
+    },
+    "research_skills": {
+      "manager": "council-five-views + skill stewards",
+      "agents": "research + growth + self-repair",
+      "scripts_tests": "empire_growth_self_repair_loop + ch3_independent_review_handoff + skills/",
+      "training_sops": [
+        ".claude/skills/ (empire, empire-status-sweep, scoped-pr-cycle, council-five-views, ch3-media-qc)"
+      ],
+      "security_guard": "scoped skills; no credential access",
+      "data_guard": "findings recorded in docs; no fabricated research",
+      "strict_passes": [
+        "independent review",
+        "growth repair loop gates"
+      ],
+      "output_gate": "research -> drafts only; never direct publish",
+      "trained": true
+    },
+    "docs_knowledge": {
+      "manager": "docs-keeper",
+      "agents": "knowledge crew",
+      "scripts_tests": "docs/ (100+ files) + README + START-HERE",
+      "training_sops": [
+        "docs/ONE-ROOF-HIERARCHY.md",
+        "docs/DEFENSE-IN-DEPTH-AUDIT.md",
+        "docs/ARMY readiness docs"
+      ],
+      "security_guard": "public-surface scan on docs",
+      "data_guard": "no personal data in docs (1 Roof Owner only)",
+      "strict_passes": [
+        "honesty rules (evidence-only, unverified flagged)"
+      ],
+      "output_gate": "docs = evidence-backed claims only",
+      "trained": true
+    },
+    "quality_scoring_system": {
+      "manager": "quality-scoring-master",
+      "agents": "score crew",
+      "scripts_tests": "overall_empire_score + empire_premium_grade_gate + production_scoreboard + team_scorecard + ep01_stage_score",
+      "training_sops": [
+        "docs/EMPIRE-AUTOPILOT-AUDIT-2026-12-14.md"
+      ],
+      "security_guard": "premium grade gate fails closed",
+      "data_guard": "scores evidence-only; fabricated 0.0 forbidden",
+      "strict_passes": [
+        "premium gate",
+        "score provenance",
+        "100/100 bar where pinned"
+      ],
+      "output_gate": "scores feed dashboards + reports only",
+      "trained": true
+    },
+    "production_tools": {
+      "manager": "production-engine-lead",
+      "agents": "render + edit crew",
+      "scripts_tests": "autocut + viseme_timing_engine + vertical_text_video + cinematic_scene_engine + animatic tools + image-search",
+      "training_sops": [
+        "scripts/cinematic_scene_engine.py",
+        "channel-kits/"
+      ],
+      "security_guard": "visible_text_ai_ban + rights gates on all renders",
+      "data_guard": "asset provenance; no Wikimedia/photos/footage",
+      "strict_passes": [
+        "animatic QC",
+        "scene QC",
+        "lufs bar"
+      ],
+      "output_gate": "renders exit only through quality gates",
+      "trained": true
+    },
+    "content_safety_rights": {
+      "manager": "rights-and-safety-master",
+      "agents": "rights + safety crew",
+      "scripts_tests": "rights_clearance_gate + originality_review_gate + content_safety_checks + publish_exposure_audit",
+      "training_sops": [
+        "config/rights-source-policy.json"
+      ],
+      "security_guard": "rights + originality gates fail closed",
+      "data_guard": "rights ledgers versioned",
+      "strict_passes": [
+        "rights clearance",
+        "originality (OWNER where retained)",
+        "drift audit"
+      ],
+      "output_gate": "nothing publishes without rights clearance",
+      "trained": true
+    },
+    "ai_compute": {
+      "manager": "ai-brain-master",
+      "agents": "local brain + free tool crew",
+      "scripts_tests": "qwen_local_brain + free_llm_adapter + free_tool_fallback_chains + empire_supermax_gpu_team",
+      "training_sops": [
+        "scripts/free_tool_fallback_chains.py"
+      ],
+      "security_guard": "free-only rule; GPU quota guards",
+      "data_guard": "local models only; no exfiltration",
+      "strict_passes": [
+        "fallback chain gates",
+        "free-tier preservation"
+      ],
+      "output_gate": "compute serves pipelines; nothing ships unreviewed",
       "trained": true
     }
   },
-  "guard_layer_after_all_that": ["empire_24x7_watchdog", "heartbeat_watchdog", "empire_growth_self_repair_loop", "empire_direction_validator", "autonomous_unlist_quorum", "ci_billing_recovery_watch", "test_guardian_fixtures"],
   "no_weak_rule": "trained=true only when: manager + SOP + security_guard + data_guard + strict_passes + output_gate + tests ALL exist. Weak spots found 2026-12-19 (trading and IG had thin script/test counts) are covered by new duty-map/training tests and the 72-agent paper council; counts monitored in this registry.",
   "weak_spot_closures_2026_12_19": [
     "IG: duty map + quality_bars + tests/test_instagram_duty_map.py (19 passed/479 subtests)",
     "trading: training SOPs bound (canon + do-dont + hub v15) + paper desk 12/12 + department_review council",
     "security/data guards: formalized as named teams above (6 guard scripts + 2 data-guard scripts)"
+  ],
+  "guard_layer_after_all_that": [
+    "empire_24x7_watchdog",
+    "heartbeat_watchdog",
+    "empire_growth_self_repair_loop",
+    "empire_direction_validator",
+    "autonomous_unlist_quorum",
+    "ci_billing_recovery_watch",
+    "test_guardian_fixtures",
+    "scripts/empire_coverage_verifier.py (auto-discovers gaps; owner: 'mujhe batana na pade')"
   ]
 }
