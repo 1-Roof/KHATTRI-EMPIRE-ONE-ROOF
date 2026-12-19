@@ -166,7 +166,8 @@ def rescue_plan_for(video: dict, now: datetime) -> dict:
     video_id = str(video.get("video_id") or video.get("slug") or "unknown")
     title = str(video.get("title") or "")
     published = _parse_time(video.get("published_at"))
-    ctr = _as_float(video.get("ctr"))
+    ctr = _as_float(video.get("ctr") if video.get("ctr") is not None
+                    else video.get("ctr_pct"))
     age_hours = None
     if published is not None:
         age_hours = (now - published).total_seconds() / 3600.0
