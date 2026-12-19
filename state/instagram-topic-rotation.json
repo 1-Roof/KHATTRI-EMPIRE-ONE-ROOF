@@ -1,7 +1,7 @@
 {
   "schema": "INSTAGRAM_TOPIC_ROTATION_V1",
-  "edition_index": 48,
-  "last_topic_id": "ig-nostalgia-anime-01",
+  "edition_index": 49,
+  "last_topic_id": "ig-nostalgia-cartoon-01",
   "used_topic_ids": [
     "ig-ai-workflow-01",
     "ig-ai-workflow-02",
@@ -34,7 +34,8 @@
     "ig-ai-workflow-29",
     "ig-ai-workflow-30",
     "ig-nostalgia-pov-01",
-    "ig-nostalgia-anime-01"
+    "ig-nostalgia-anime-01",
+    "ig-nostalgia-cartoon-01"
   ],
-  "updated_at": "2026-12-19T20:10:17+00:00"
+  "updated_at": "2026-12-19T20:57:07+00:00"
 }
