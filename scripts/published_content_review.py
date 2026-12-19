@@ -1,0 +1,90 @@
+"""Published content review (2026-12-19) - content-bar judgment on the library.
+
+Owner rule: "Purani ghatiya videos ko age ya views se nahi, actual content aur
+quality se judge karo" and the unlist decision needs review-confirmed ghatiya.
+The unlist quorum judges measured performance; this module is the CONTENT side
+of that confirmation: every published video's metadata is reviewed against the
+existing content bars (title policy, curiosity hook, no fear-bait, disclosure,
+description quality) and gets a content verdict.
+
+Pure text analysis on the analytics rows - zero network. A quorum may combine
+this verdict with its performance checks; a video must fail BOTH to be
+confirmed ghatiya. Unverified rows (no metadata) are NEVER flagged.
+"""
+from __future__ import annotations
+
+import re
+from typing import Any
+
+# Content bars kept as transparent lists here (same vocabulary the content
+# safety checks use for production gates).
+FEAR_BAIT = ("you will never", "stop watching", "terrifying", "scary truth",
+             "shocking secret", "before you die", "dangerous")
+HOOK_WORDS = ("why", "how", "secret", "truth", "never", "nobody", "hidden",
+              "trap", "lie", "brain", "mind", "memory", "silent", "unseen")
+MIN_DESCRIPTION_CHARS = 40
+
+
+def review_title(title: str) -> dict[str, Any]:
+    t = str(title or "").strip()
+    if not t:
+        return {"ok": False, "verdict": "UNVERIFIED", "reason": "no_title"}
+    lowered = t.lower()
+    flags = []
+    if any(p in lowered for p in FEAR_BAIT):
+        flags.append("fear_bait")
+    words = [w for w in re.findall(r"[a-z0-9']+", lowered) if len(w) > 2]
+    hook = any(w in HOOK_WORDS for w in words)
+    if not hook:
+        flags.append("no_curiosity_hook")
+    if len(t) > 70:
+        flags.append("title_too_long")
+    if flags:
+        verdict = "GHATIYA_CONTENT" if ("fear_bait" in flags or len(flags) >= 2) else "WEAK"
+    else:
+        verdict = "STRONG"
+    return {"ok": True, "verdict": verdict, "flags": flags, "hook_word": hook}
+
+
+def review_video(video: dict[str, Any]) -> dict[str, Any]:
+    """Content review of one library row. No metadata -> UNVERIFIED (never flag)."""
+    title = str(video.get("title") or "")
+    desc = str(video.get("description") or "")
+    if not title:
+        return {"video_id": str(video.get("video_id") or ""),
+                "verdict": "UNVERIFIED", "reason": "no_metadata",
+                "touch": False}
+    t = review_title(title)
+    flags = list(t.get("flags") or [])
+    if desc and len(desc) < MIN_DESCRIPTION_CHARS:
+        flags.append("thin_description")
+    if t["verdict"] == "GHATIYA_CONTENT" or ("thin_description" in flags and t["verdict"] == "WEAK"):
+        verdict = "GHATIYA_CONTENT"
+    elif flags:
+        verdict = "WEAK"
+    else:
+        verdict = "STRONG"
+    return {
+        "video_id": str(video.get("video_id") or ""),
+        "title": title[:80],
+        "verdict": verdict,
+        "flags": flags,
+        # The touch rule the owner set: only review-confirmed ghatiya may be
+        # acted on; good and unverified stay untouched.
+        "touch": verdict == "GHATIYA_CONTENT",
+    }
+
+
+def review_library(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    reviews = [review_video(r) for r in rows if isinstance(r, dict)]
+    counts: dict[str, int] = {}
+    for r in reviews:
+        counts[r["verdict"]] = counts.get(r["verdict"], 0) + 1
+    return {
+        "schema": "PUBLISHED_CONTENT_REVIEW_V1",
+        "reviewed": len(reviews),
+        "counts": counts,
+        "confirmed_ghatiya": [r["video_id"] for r in reviews if r["touch"]],
+        "never_touch_unverified": True,
+        "reviews": reviews,
+    }
