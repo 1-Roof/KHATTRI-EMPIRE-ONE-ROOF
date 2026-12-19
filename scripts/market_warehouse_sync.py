@@ -50,18 +50,23 @@ def fetch_page(symbol: str, resolution: str, start_ts: int, end_ts: int,
     """
     last_error: Exception | None = None
     tried: list[str] = []
-    for res_value in (resolution, "900", "15"):
-        for scale, label in ((1, "seconds"), (1000, "milliseconds")):
-            url = DELTA_CANDLES_URL.format(symbol=symbol, resolution=res_value,
-                                           start=start_ts * scale, end=end_ts * scale)
-            try:
-                req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-                raw = json.loads(urllib.request.urlopen(req, timeout=timeout).read()).get("result") or []
-            except Exception as exc:
-                code = getattr(exc, "code", None)
-                tried.append(f"{res_value}/{label}/HTTP{code or type(exc).__name__}")
-                last_error = exc
-                continue
+    # Probing learned (2026-12-19 live diagnosis): the endpoint accepts ONLY
+    # resolution=15m with unix SECONDS (other resolutions and ms windows give
+    # HTTP 400), and windows requesting more rows than its per-request cap
+    # come back empty. So the window shrinks until rows appear.
+    for window_rows in (300, 100, 20):
+        end_probe = end_ts
+        start_probe = end_ts - window_rows * 900
+        url = DELTA_CANDLES_URL.format(symbol=symbol, resolution="15m",
+                                       start=start_probe, end=end_probe)
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            raw = json.loads(urllib.request.urlopen(req, timeout=timeout).read()).get("result") or []
+        except Exception as exc:
+            code = getattr(exc, "code", None)
+            tried.append(f"rows{window_rows}/HTTP{code or type(exc).__name__}")
+            last_error = exc
+            continue
         rows: list[dict[str, Any]] = []
         for c in raw:
             try:
@@ -82,7 +87,8 @@ def fetch_page(symbol: str, resolution: str, start_ts: int, end_ts: int,
             except (TypeError, ValueError, KeyError):
                 continue
         if rows:
-            return rows, f"{res_value}/{label}"
+            return rows, f"15m/seconds/rows{window_rows}"
+        tried.append(f"rows{window_rows}/empty")
     if last_error is not None:
         raise RuntimeError(";".join(tried)) from last_error
     return [], None
