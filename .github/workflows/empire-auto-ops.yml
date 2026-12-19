@@ -130,6 +130,19 @@ jobs:
               session_id="paper-" + now.strftime("%Y%m%d-%H%M"),
               ts_utc=now.strftime("%Y-%m-%dT%H:%M:%SZ"))["vote_summary"]
           vote_summary["weapon_signals"] = weapon_signals
+          # Paper risk math (owner capital context): what a sized paper
+          # position would look like on this snapshot. Recorded, never an
+          # order. Fail-soft like the weapons.
+          try:
+              from scripts.position_sizer import milestone_tier, position_size
+              mark = float((snapshot or {}).get("mark_price") or 0)
+              vote_summary["paper_risk_math"] = {
+                  "tier": milestone_tier(1000.0),
+                  "example_long_at_3pct_stop": position_size(
+                      capital=1000.0, entry=mark, stop=mark * 0.97) if mark else {"ok": False},
+              }
+          except Exception as rexc:
+              vote_summary["paper_risk_math"] = {"ok": False, "error": type(rexc).__name__}
           receipt = run_paper_session(
               session_id="paper-" + now.strftime("%Y%m%d-%H%M"),
               ts_utc=now.strftime("%Y-%m-%dT%H:%M:%SZ"),
