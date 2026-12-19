@@ -80,16 +80,42 @@ def send_telegram(text: str) -> dict[str, Any]:
             body = json.loads(resp.read().decode("utf-8"))
         return {"sent": bool(body.get("ok")), "status": resp.status}
     except Exception as exc:  # noqa: BLE001
-        detail: dict[str, Any] = {"sent": False, "reason": f"{type(exc).__name__}"}
         code = getattr(exc, "code", None)
-        if code is not None:
-            detail["http_status"] = int(code)
+        raw = b""
         try:
-            body = getattr(exc, "read", lambda: b"")()
-            if body:
-                detail["body"] = body.decode("utf-8", "replace")[:300]
+            raw = getattr(exc, "read", lambda: b"")()
         except Exception:  # noqa: BLE001
             pass
+        # Markdown entity parse errors (unbalanced _ * [ etc.) are a delivery
+        # bug, not a transport failure: retry once as plain text so reports
+        # always land.
+        if code == 400 and b"parse entities" in raw:
+            plain = urllib.parse.urlencode(
+                {
+                    "chat_id": chat_id,
+                    "text": _sanitize(text)[:3800],
+                    "disable_web_page_preview": "true",
+                }
+            ).encode("utf-8")
+            req2 = urllib.request.Request(
+                f"https://api.telegram.org/bot{token}/sendMessage", data=plain, method="POST")
+            try:
+                with urllib.request.urlopen(req2, timeout=15) as resp2:
+                    body2 = json.loads(resp2.read().decode("utf-8"))
+                return {"sent": bool(body2.get("ok")), "status": resp2.status,
+                        "fallback": "plain_text"}
+            except Exception as exc2:  # noqa: BLE001
+                exc = exc2
+                code = getattr(exc2, "code", None)
+                try:
+                    raw = getattr(exc2, "read", lambda: b"")()
+                except Exception:  # noqa: BLE001
+                    raw = b""
+        detail: dict[str, Any] = {"sent": False, "reason": f"{type(exc).__name__}"}
+        if code is not None:
+            detail["http_status"] = int(code)
+        if raw:
+            detail["body"] = raw.decode("utf-8", "replace")[:300]
         return detail
 
 
