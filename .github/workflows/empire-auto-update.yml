@@ -235,8 +235,16 @@ jobs:
           except SystemExit:
               raise
           except Exception as exc:
-              print("::warning::GO ping step failed: %s" % exc)
+            print("::warning::GO ping step failed: %s" % exc)
           PY
+
+      # One-shot READY alert (owner spec: "jab real money ke liye sab done ho
+      # toh khud bata dena Telegram pe"). Fires at most once when the honest
+      # 14-day paper-track counters reach track_ready; daily status pings are
+      # separate. Reporting only -- nothing here unlocks real money.
+      - name: Trading GO-readiness one-shot alert (report only)
+        if: ${{ github.ref_name == 'main' && inputs.dry_run != true }}
+        run: python3 scripts/go_readiness_alert.py --send
 
       - name: Persist secret-free auto-update & Telegram dedup snapshot
         if: ${{ always() && github.ref_name == 'main' }}
