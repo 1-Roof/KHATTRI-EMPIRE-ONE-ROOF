@@ -1,6 +1,5 @@
 {
   "used_topic_ids": [
-    "attention-as-currency",
     "apology-cycle",
     "hyperviligance",
     "self-silencing",
@@ -82,6 +81,7 @@
     "double-bind",
     "moving-baseline",
     "withholding-affection",
-    "constant-criticism"
+    "constant-criticism",
+    "attention-as-currency"
   ]
 }
