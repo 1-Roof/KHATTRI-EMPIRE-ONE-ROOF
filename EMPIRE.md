@@ -8,6 +8,23 @@
 
 ---
 
+## 0. EXECUTION RULES (v4 prompt, word-to-word essentials)
+
+- **NO repeat/template-swap deliveries** (owner 2026-12-19: "same repeat videos
+  = ghatiya, delete!") — every deliverable must differ in FORMAT/TECHNIQUE
+  family and pass a tiny owner-style-bar proof BEFORE any long build. CH1/CH2/
+  CH3/IG/FB each run their OWN distinctive pipeline (MEMORIA story / HardToonz
+  animation+lip-sync / Starlit sci-fi+fact-check / 2.5D+frame-by-frame / FB
+  native) — never one template reused across channels.
+- **Overall empire duties** = map+verify EVERY manager/orchestrator/council/
+  agent/team duty (evidence: hierarchy 322 roster, 46/46 leads LIVE, 200 army;
+  channel-agent chains 46/46 LIVE — `empire_hierarchy_manager` +
+  `channel_agent_manager` + dispatch lanes!). Roster ≠ operation: verify
+  scheduled execution + handoffs + results.
+- **Green status ≠ content-quality proof.** Never stop at plan/draft/config/
+  test — fix gaps, test, deploy, sync. Missing evidence = honest owner-action,
+  never a fabricated pass.
+
 ## 1. DIRECTION (current)
 
 1. **Existing work first** — locate, verify, preserve. No blind restart, no
