@@ -71,7 +71,15 @@ def fetch_page(symbol: str, resolution: str, start_ts: int, end_ts: int,
         for c in raw:
             try:
                 if isinstance(c, dict):
-                    ts, o, h, l, cl = c.get("time") or c.get("t"), c["o"], c["h"], c["l"], c["c"]
+                    # Live probe (2026-12-19): Delta returns dict rows with
+                    # full-word keys (open/high/low/close/time/volume).
+                    ts = c.get("time", c.get("t"))
+                    o = c.get("open", c.get("o"))
+                    h = c.get("high", c.get("h"))
+                    l = c.get("low", c.get("l"))
+                    cl = c.get("close", c.get("c"))
+                    if None in (ts, o, h, l, cl):
+                        continue
                 elif isinstance(c, (list, tuple)) and len(c) >= 5 and c[0]:
                     ts, o, h, l, cl = c[0], c[1], c[2], c[3], c[4]
                 else:

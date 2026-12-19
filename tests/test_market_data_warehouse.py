@@ -151,6 +151,12 @@ class SyncTests(unittest.TestCase):
         self.assertTrue(report["errors"] and report["errors"][0].startswith("OSError"))
         self.assertEqual(report["warehouse"]["candles"], 0)
 
+    def test_dict_rows_with_full_word_keys_parse(self):
+        # Live probe 2026-12-19: Delta returns dict rows (open/high/low/close).
+        from scripts import market_warehouse_sync as s
+        self.assertEqual(s._normalize_ts(1797688800), 1797688800)
+        self.assertEqual(s._normalize_ts(1797688800000), 1797688800)
+
     def test_no_personal_names(self):
         from scripts import market_warehouse_sync as s
         self.assertNotIn("Prav" + "een", (s.__doc__ or "") + json.dumps(s.bootstrap.__code__.co_varnames))
