@@ -6,22 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-17T05:25:21.153076+00:00",
-   "subject": "dopamine-debt-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/dopamine-debt-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-17T05:28:02.479248+00:00",
    "subject": "dopamine-debt-short-1",
    "failed_criteria": [],
@@ -2394,6 +2378,15 @@
    "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-19T20:05:24.430413+00:00",
    "subject": "IG-DAILY-LATEST",
+   "failed_criteria": []
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-19T20:06:48.251415+00:00",
+   "subject": "draft",
    "failed_criteria": []
   },
   {
