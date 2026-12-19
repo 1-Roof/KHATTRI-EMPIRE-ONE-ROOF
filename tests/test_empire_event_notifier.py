@@ -66,6 +66,7 @@ class SendFallbackTests(unittest.TestCase):
     def _env(self, patch):
         patch.setenv("TELEGRAM_BOT_TOKEN", self.VALID_TOKEN)
         patch.setenv("TELEGRAM_CHAT_ID", self.VALID_CHAT)
+        patch.setenv("NOTIFICATION_GOV_DISABLED", "1")  # transport tests exercise transport, not the 30-min governor
 
     def test_parse_entity_400_retries_plain_and_delivers(self):
         from unittest import mock
@@ -98,6 +99,7 @@ class SendFallbackTests(unittest.TestCase):
         with mock.patch.dict(os.environ, {
                 "TELEGRAM_BOT_TOKEN": self.VALID_TOKEN,
                 "TELEGRAM_CHAT_ID": self.VALID_CHAT,
+                "NOTIFICATION_GOV_DISABLED": "1",
         }), mock.patch.object(n.urllib.request, "urlopen", fake_urlopen):
             result = n.send_telegram("Plain report line | with _ stray underscore")
 
@@ -119,6 +121,7 @@ class SendFallbackTests(unittest.TestCase):
         with mock.patch.dict(os.environ, {
                 "TELEGRAM_BOT_TOKEN": self.VALID_TOKEN,
                 "TELEGRAM_CHAT_ID": self.VALID_CHAT,
+                "NOTIFICATION_GOV_DISABLED": "1",
         }), mock.patch.object(n.urllib.request, "urlopen", fake_urlopen):
             result = n.send_telegram("hello")
 

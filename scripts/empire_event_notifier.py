@@ -71,10 +71,10 @@ def send_telegram(text: str) -> dict[str, Any]:
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not TOKEN_RE.fullmatch(token) or not CHAT_ID_RE.fullmatch(chat_id):
         return {"sent": False, "reason": "telegram_not_configured"}
-    if _governor_gate is not None:
+    if _governor_gate is not None and not os.environ.get("NOTIFICATION_GOV_DISABLED"):
         _gov = _governor_gate("telegram", text)
         if _gov.get("action") == "buffer":
-            return {"sent": False, "reason": "governor_buffered_30min"}
+            return {"sent": False, "reason": "governor_buffered_30min", "buffered": True, "http_status": None}
         if _gov.get("digest_prefix"):
             text = _gov["digest_prefix"] + text
     payload = urllib.parse.urlencode(
@@ -136,10 +136,10 @@ def send_gmail(subject: str, body: str) -> dict[str, Any]:
     recipient = os.environ.get("GMAIL_RECIPIENT", "").strip() or sender
     if not (sender and app_pw and recipient):
         return {"sent": False, "reason": "gmail_not_configured"}
-    if _governor_gate is not None:
+    if _governor_gate is not None and not os.environ.get("NOTIFICATION_GOV_DISABLED"):
         _gov = _governor_gate("gmail", f"{subject}\n{body}")
         if _gov.get("action") == "buffer":
-            return {"sent": False, "reason": "governor_buffered_30min"}
+            return {"sent": False, "reason": "governor_buffered_30min", "buffered": True, "http_status": None}
         if _gov.get("digest_prefix"):
             body = _gov["digest_prefix"].replace("*", "") + body
     msg = EmailMessage()
