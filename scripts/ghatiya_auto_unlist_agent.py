@@ -123,6 +123,26 @@ def build_plan(metrics: list[dict[str, Any]], policy: dict[str, Any]) -> dict[st
     A row whose content side is STRONG/WEAK/UNVERIFIED drops to report_only.
     """
     batch = autonomous_unlist_quorum.run_quorum_batch(metrics)
+    # Owner §12 2026-12-19: metadata is NEVER a substitute for real video/
+    # audio review. For every quorum candidate, fetch the actual published
+    # file (free yt-dlp, own content only) so review_media() runs on real
+    # media. A failed fetch leaves the row UNVERIFIED -> never touched.
+    media_fetched = 0
+    try:
+        from scripts import library_media_fetch  # noqa: WPS433 (runtime import)
+
+        row_by_id = {str(r.get("video_id") or ""): r for r in metrics}
+        for decision in batch.get("dry_run_candidates", []):
+            vid = str(decision.get("video_id") or "")
+            row = row_by_id.get(vid)
+            if row is None or row.get("source_path"):
+                continue
+            fetched = library_media_fetch.fetch_source(vid)
+            if fetched:
+                row["source_path"] = fetched
+                media_fetched += 1
+    except Exception:  # fetch side is evidence, never a crash source
+        pass
     content_by_id = {}
     try:
         from scripts import published_content_review  # noqa: WPS433 (runtime import)
@@ -160,6 +180,10 @@ def build_plan(metrics: list[dict[str, Any]], policy: dict[str, Any]) -> dict[st
         "generated_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "quorum": "autonomous_unlist_quorum (all checks mandatory)",
         "content_confirmation": "required (published_content_review)" if require_content else "quorum_only",
+        # Visibility (owner: green status is never proof): an empty run must
+        # be visibly empty, not silently "successful".
+        "metrics_rows": len(metrics),
+        "media_fetched": media_fetched,
         "staged_youtube": staged,
         "report_only": report_only,
         "dry_run": True,
