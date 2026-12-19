@@ -46,7 +46,7 @@ jobs:
           PY
 
       - name: Persist warehouse on main [skip ci]
-        if: ${{ github.ref_name == 'main' }}
+        if: ${{ always() && github.ref_name == 'main' }}
         run: |
           set -euo pipefail
           git config user.name "khattri-empire-bot"
