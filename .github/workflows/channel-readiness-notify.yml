@@ -30,7 +30,7 @@ name: Live channel readiness notifier (owner opt-in, read-only)
 # something this file can change.
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "13,43 * * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -49,6 +49,13 @@ jobs:
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Restore notification governor state
+        uses: actions/cache@v4
+        with:
+          path: state/notification-governor.json
+          key: notif-gov-${{ github.run_id }}
+          restore-keys: |
+            notif-gov-
         with:
           persist-credentials: false
 

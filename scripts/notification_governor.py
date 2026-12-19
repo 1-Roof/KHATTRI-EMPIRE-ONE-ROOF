@@ -24,13 +24,17 @@ MIN_GAP_SECONDS = int(os.environ.get("NOTIFICATION_MIN_GAP_SECONDS", str(30 * 60
 BUFFER_MAX = 6
 
 _IMPORTANT_RE = re.compile(
-    r"(🚨|⚠️|❌|ERROR|FAIL|BLOCKED|HOLD|URGENT|STRIKE|EXPIRED|"
-    r"owner|approval|approve|GO needed|action needed|"
-    r"publish|published|upload|monetiz|revenue|payout|milestone|"
-    r"viral|breakthrough|\bhit\b|\bwon\b|\bwin\b)",
+    r"(🚨|⚠️|❌|STRIKE|EXPIRED|URGENT|"
+    r"action needed|GO needed|approval needed|owner action|"
+    r"monetiz|revenue|payout|milestone|viral|breakthrough)",
     re.IGNORECASE,
 )
 _IMPORTANT_STATUS = {"ERROR", "FAIL", "FAILED", "BLOCKED", "HOLD", "WARN", "URGENT"}
+
+# Fresh-state fallback (CI runs with no persisted state): routine pings may only
+# leave during the first minutes of each 30-min slot -> max 2 routine sends per
+# window even with zero shared state.
+_SLOT_WINDOW_SECONDS = 5 * 60
 
 
 def is_important(text: str, status: str = "") -> bool:
@@ -69,6 +73,10 @@ def gate(kind: str, text: str, status: str = "", now_ts: float | None = None) ->
     )
     important = is_important(text, status)
     gap_ok = (now - float(ch.get("last_sent_ts") or 0.0)) >= MIN_GAP_SECONDS
+    fresh = float(ch.get("last_sent_ts") or 0.0) == 0.0
+    # Fresh state (CI with no cache): routine pings only inside the slot window.
+    if fresh and not important:
+        gap_ok = (now % MIN_GAP_SECONDS) < _SLOT_WINDOW_SECONDS
 
     if important or gap_ok:
         buffered = list(ch.get("buffer") or [])

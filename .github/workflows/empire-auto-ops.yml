@@ -8,7 +8,7 @@ name: Khattri Empire — auto-fix, auto-merge, auto-deploy
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "17,47 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -37,6 +37,13 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Restore notification governor state
+        uses: actions/cache@v4
+        with:
+          path: state/notification-governor.json
+          key: notif-gov-${{ github.run_id }}
+          restore-keys: |
+            notif-gov-
         with:
           fetch-depth: 0
 
