@@ -43,7 +43,7 @@ jobs:
           try:
               with open("state/daily-review-report.json") as fh:
                   prev = json.load(fh)
-              prev_day = str(prev.get("generated_at", ""))[:10]
+              prev_day = str(prev.get("generated_at_utc", ""))[:10]
               if prev_day == now.strftime("%Y-%m-%d") and \
                       (prev.get("telegram_send") or {}).get("sent") is True:
                   print("skip: today's report already delivered")
