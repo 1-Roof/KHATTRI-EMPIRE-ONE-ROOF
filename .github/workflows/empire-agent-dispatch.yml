@@ -1,0 +1,33 @@
+name: empire-agent-dispatch
+on:
+  workflow_dispatch:
+  schedule:
+    # two-offset cron (GitHub drops events) — 30-min cadence, governor-safe
+    - cron: "21,51 * * * *"
+permissions:
+  contents: read
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38
+        with:
+          python-version: "3.11"
+      - name: Restore notification governor state
+        uses: actions/cache@v4
+        with:
+          path: state/notification-governor.json
+          key: notif-gov-${{ github.run_id }}
+          restore-keys: |
+            notif-gov-
+      - name: Dispatch agents (real duty checks)
+        run: python3 scripts/empire_agent_dispatch.py --fast
+      - name: Handoff artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-dispatch-handoff
+          path: state/agent-dispatch-*.json
+          if-no-files-found: ignore
