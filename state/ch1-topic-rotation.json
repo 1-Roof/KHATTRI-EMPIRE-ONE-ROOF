@@ -1,6 +1,5 @@
 {
   "used_topic_ids": [
-    "hope-dealing",
     "manufactured-urgency",
     "relationship-audit",
     "grey-rocking",
@@ -82,6 +81,7 @@
     "self-silencing",
     "moral-licensing",
     "clock-shifting",
-    "neediness-shame"
+    "neediness-shame",
+    "hope-dealing"
   ]
 }
