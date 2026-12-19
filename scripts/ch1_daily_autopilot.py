@@ -837,6 +837,27 @@ def produce(
                 file=sys.stderr,
             )
 
+            # Thumbnail for this render (the documented CH1 gap: "CH1 has no
+            # thumbnail-image step yet"). Generated from our own render via the
+            # channel toolkit and dropped in runtime/ch1-autopilot/images/,
+            # where the EXIF scrubber auto-activates per its own contract.
+            # Fail-soft: a thumbnail problem never blocks production.
+            try:
+                from scripts.channel_thumbnail_toolkit import (
+                    compose_thumbnail as _tt_compose,
+                    pick_strong_frame as _tt_pick)
+                _img_dir = RUNTIME_DIR / "images"
+                _img_dir.mkdir(parents=True, exist_ok=True)
+                _frame = _tt_pick(video_path, _img_dir / f"{video_path.stem}.frame.jpg", samples=6)
+                _thumb = _tt_compose(
+                    Path(_frame["frame"]), _img_dir / f"{video_path.stem}.thumb.jpg",
+                    focal_text=str(meta.get("title") or "UNSEEN TRUTH"), channel="CH1")
+                Path(_frame["frame"]).unlink(missing_ok=True)
+                print("::notice::CH1 thumbnail %s", _thumb["thumbnail"], file=sys.stderr)
+            except Exception as _t_exc:
+                print("::warning::CH1 thumbnail step skipped: %s" % type(_t_exc).__name__,
+                      file=sys.stderr)
+
         # LAST AUTO STEP: premium grade gate (owner rule: 100/100 or it does
         # not advance to approval). Fail-closed: below-100 renders are recorded
         # and skipped, never sent for approval.
