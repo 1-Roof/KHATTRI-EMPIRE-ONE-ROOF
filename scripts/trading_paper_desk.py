@@ -35,11 +35,23 @@ HONESTY = (
 
 def run_paper_session(*, session_id: str, ts_utc: str, mode: str,
                       data_source: str,
-                      snapshot: dict[str, Any] | None) -> dict[str, Any]:
+                      snapshot: dict[str, Any] | None,
+                      vote_summary: dict[str, Any] | None = None,
+                      candidates_rejected: int | None = None,
+                      doubling_milestone: int | None = None) -> dict[str, Any]:
     """Record one paper-mode market session receipt. Fail-closed on bad data.
 
     The receipt captures what the market looked like and that a session was
     run. It makes no predictions, takes no positions, and places no orders.
+
+    Optional skill-bar counters (all generic tallies, no strategy values):
+    - vote_summary: {"agents_total", "agents_approve", "quorum_threshold",
+      "risk_veto"} from whatever private council produced the session.
+      quorum_ok is computed here and is fail-closed: missing, malformed or
+      vetoed summaries record quorum_ok=False (unknown never counts as pass).
+    - candidates_rejected: how many candidates died at the gates this session.
+    - doubling_milestone: which doubling step the paper equity sits at
+      (the private session runner computes it; this desk only tallies).
     """
     if mode not in SESSION_MODES:
         raise ValueError("mode must be forward or historical")
@@ -58,6 +70,28 @@ def run_paper_session(*, session_id: str, ts_utc: str, mode: str,
                 clean_snapshot, feed_ok = None, False
         except (KeyError, TypeError, ValueError):
             clean_snapshot, feed_ok = None, False
+    quorum_ok = False
+    clean_votes: dict[str, Any] | None = None
+    if isinstance(vote_summary, dict):
+        try:
+            total = int(vote_summary["agents_total"])
+            approve = int(vote_summary["agents_approve"])
+            threshold = int(vote_summary["quorum_threshold"])
+            veto = bool(vote_summary.get("risk_veto", False))
+            valid = (total > 0 and 0 <= approve <= total and 0 < threshold <= total)
+            clean_votes = {
+                "agents_total": total, "agents_approve": approve,
+                "quorum_threshold": threshold, "risk_veto": veto,
+            }
+            quorum_ok = bool(valid and not veto and approve >= threshold)
+        except (KeyError, TypeError, ValueError):
+            clean_votes, quorum_ok = None, False
+    clean_rejected: int | None = None
+    if isinstance(candidates_rejected, int) and not isinstance(candidates_rejected, bool) and candidates_rejected >= 0:
+        clean_rejected = candidates_rejected
+    clean_milestone: int | None = None
+    if isinstance(doubling_milestone, int) and not isinstance(doubling_milestone, bool) and doubling_milestone >= 0:
+        clean_milestone = doubling_milestone
     return {
         "schema": SCHEMA,
         "session_id": session_id,
@@ -66,6 +100,10 @@ def run_paper_session(*, session_id: str, ts_utc: str, mode: str,
         "data_source": data_source,
         "feed_ok": feed_ok,
         "snapshot": clean_snapshot,
+        "vote_summary": clean_votes,
+        "quorum_ok": quorum_ok,
+        "candidates_rejected": clean_rejected,
+        "doubling_milestone": clean_milestone,
         "real_money_order_path_exists": REAL_MONEY_ORDER_PATH_EXISTS,
         "honesty": HONESTY,
     }
@@ -113,10 +151,20 @@ def readiness_from_ledger(receipts: list[dict[str, Any]]) -> dict[str, Any]:
     never advance it. The private readiness gate consumes these counters.
     """
     forward_days, feedless, historical = set(), 0, 0
+    quorum_passed, veto_blocks, rejected_total, max_milestone = 0, 0, 0, 0
     for r in receipts:
         if not isinstance(r, dict):
             continue
         day = str(r.get("ts_utc", ""))[:10]
+        if r.get("quorum_ok") is True:
+            quorum_passed += 1
+        votes = r.get("vote_summary")
+        if isinstance(votes, dict) and votes.get("risk_veto") is True:
+            veto_blocks += 1
+        if isinstance(r.get("candidates_rejected"), int):
+            rejected_total += r["candidates_rejected"]
+        if isinstance(r.get("doubling_milestone"), int) and r["doubling_milestone"] > max_milestone:
+            max_milestone = r["doubling_milestone"]
         if r.get("mode") == "historical":
             historical += 1
             continue
@@ -135,5 +183,9 @@ def readiness_from_ledger(receipts: list[dict[str, Any]]) -> dict[str, Any]:
                                           and r.get("feed_ok") is True),
         "feedless_sessions": feedless,
         "historical_sessions": historical,
+        "quorum_passed_sessions": quorum_passed,
+        "risk_veto_blocks": veto_blocks,
+        "candidates_rejected_total": rejected_total,
+        "max_doubling_milestone": max_milestone,
         "track_ready": len(forward_days) >= TRACK_NEED_DAYS,
     }
