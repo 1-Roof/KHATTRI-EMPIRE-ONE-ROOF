@@ -2,6 +2,7 @@
  "schema": "MARKET_WAREHOUSE_SYNC_V1",
  "symbol": "BTCUSDT",
  "resolution": "15m",
+ "timestamp_format": null,
  "pages_fetched": 0,
  "candles_added": 0,
  "warehouse": {
@@ -20,5 +21,7 @@
    "forward_pct": 4.0
   }
  },
- "errors": []
+ "errors": [
+  "HTTPError"
+ ]
 }
