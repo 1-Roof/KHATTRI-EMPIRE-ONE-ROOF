@@ -74,6 +74,26 @@ class LessonTests(unittest.TestCase):
         self.assertFalse(any("Weak packaging" in lesson for lesson in out["lessons"]))
 
 
+class MeasurementHonestyTests(unittest.TestCase):
+    """2026-12-19 owner rule: unverified data never judges a video."""
+
+    def test_missing_metrics_are_unverified_not_ghatiya(self):
+        g = v.grade_video_performance({"video_id": "u1", "title": "t", "views": 900,
+                                       "ctr_pct": None, "avg_retention_pct": None})
+        self.assertEqual(g["verdict"], "UNVERIFIED_METRICS")
+        self.assertNotEqual(g["recommended_action"], "STAGE_UNLIST_FOR_OWNER_APPROVAL")
+
+    def test_partial_measurement_waits(self):
+        g = v.grade_video_performance({"video_id": "u2", "title": "t", "views": 900,
+                                       "ctr_pct": 0.0, "avg_retention_pct": None})
+        self.assertEqual(g["verdict"], "PARTIAL_DATA")
+
+    def test_measured_zero_is_still_judged(self):
+        # A real measured 0% CTR is a measurement and keeps the old behavior.
+        g = v.grade_video_performance(metric(ctr=0.0, ret=0.0))
+        self.assertEqual(g["verdict"], "UNDERPERFORMER_GHATIYA")
+
+
 class BatchTests(unittest.TestCase):
     def test_the_batch_counts_each_verdict(self):
         doc = v.evaluate_batch([metric(vid="a", ctr=7, ret=50),

@@ -24,8 +24,15 @@ if str(ROOT) not in sys.path:
 def grade_video_performance(metric: dict[str, Any]) -> dict[str, Any]:
     vid = str(metric.get("video_id") or "")
     title = str(metric.get("title") or "")
-    ctr_pct = float(metric.get("ctr_pct") or 0.0)
-    avg_retention_pct = float(metric.get("avg_retention_pct") or 0.0)
+    # Measurement honesty (2026-12-19): a missing CTR/retention is NOT zero.
+    # Unverified data must never condemn a video (owner rule: achhi ya unverified
+    # videos ko na chhein) and must never crown one either.
+    _ctr_raw = metric.get("ctr_pct")
+    _ret_raw = metric.get("avg_retention_pct")
+    ctr_measured = isinstance(_ctr_raw, (int, float)) and not isinstance(_ctr_raw, bool)
+    ret_measured = isinstance(_ret_raw, (int, float)) and not isinstance(_ret_raw, bool)
+    ctr_pct = float(_ctr_raw) if ctr_measured else 0.0
+    avg_retention_pct = float(_ret_raw) if ret_measured else 0.0
     views = int(metric.get("views") or 0)
 
     if views < 100:
@@ -35,6 +42,29 @@ def grade_video_performance(metric: dict[str, Any]) -> dict[str, Any]:
             "verdict": "INSUFFICIENT_DATA",
             "recommended_action": "WAIT_FOR_SAMPLE_WINDOW",
             "lessons": ["Under 100 views; keep public during discovery window."],
+        }
+
+    if not ctr_measured and not ret_measured:
+        return {
+            "video_id": vid,
+            "title": title,
+            "ctr_pct": None,
+            "avg_retention_pct": None,
+            "views": views,
+            "verdict": "UNVERIFIED_METRICS",
+            "recommended_action": "WAIT_FOR_MEASUREMENT",
+            "lessons": ["CTR/retention not measured; unverified data never judges a video."],
+        }
+    if not (ctr_measured and ret_measured):
+        return {
+            "video_id": vid,
+            "title": title,
+            "ctr_pct": ctr_pct if ctr_measured else None,
+            "avg_retention_pct": avg_retention_pct if ret_measured else None,
+            "views": views,
+            "verdict": "PARTIAL_DATA",
+            "recommended_action": "WAIT_FOR_FULL_MEASUREMENT",
+            "lessons": ["Only one of CTR/retention measured; wait before judging."],
         }
 
     lessons: list[str] = []

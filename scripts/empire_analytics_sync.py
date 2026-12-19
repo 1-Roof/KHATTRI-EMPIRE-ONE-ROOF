@@ -245,9 +245,12 @@ def fetch_youtube_lane_metrics(
                 "likes": likes,
                 "comments": comments,
                 "engagement_rate_pct": eng_rate,
-                # Data API v3 omits CTR/retention; keep explicit 0.0 unless CSV-imported
-                "ctr_pct": 0.0,
-                "avg_retention_pct": 0.0,
+                # Data API v3 omits CTR/retention. None = NOT MEASURED. Never
+                # fabricate 0.0 here: a placeholder zero reads as "measured 0%"
+                # downstream and would condemn unverified videos (owner rule:
+                # achhi ya unverified videos ko na chhein).
+                "ctr_pct": None,
+                "avg_retention_pct": None,
             }
         )
 
