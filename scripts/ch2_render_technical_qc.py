@@ -36,6 +36,9 @@ MAX_DURATION_SEC = 1800.0
 ALLOWED_VIDEO_CODECS = {"h264", "hevc", "h265", "vp9", "av1"}
 MIN_AUDIO_MEAN_DB = -32.0
 MIN_AUDIO_MAX_DB = -18.0
+# Owner quality bar: finished audio must sit on -14 LUFS integrated (EBU R128)
+TARGET_LUFS = -14.0
+LUFS_TOLERANCE = 1.5
 MIN_INTERFRAME_MOTION = 1.25
 MIN_SCENE_DIVERSITY = 2.0
 # Owner pending work (docs/EMPIRE-DIRECTION.md, CH1): "full-duration cinematic
@@ -281,9 +284,28 @@ def _measure_audio_stats(video_path: Path, ffmpeg: str) -> dict[str, Any]:
     err = proc.stderr or ""
     m_mean = re.search(r"mean_volume:\s*([-\d.]+)\s*dB", err)
     m_max = re.search(r"max_volume:\s*([-\d.]+)\s*dB", err)
+    # Integrated loudness (EBU R128) is the real bar the owner specified
+    # (-14 LUFS). volumedetect's mean/peak dB are only crude proxies - they
+    # cannot tell -14 LUFS from -16 LUFS. Measure it properly; None when
+    # unmeasurable so the older checks stay the fail-closed backstop.
+    lufs: float | None = None
+    try:
+        proc2 = subprocess.run(
+            [ffmpeg, "-i", str(video_path), "-af", "ebur128", "-f", "null", "-"],
+            capture_output=True,
+            text=True,
+            timeout=90,
+            check=False,
+        )
+        matches = re.findall(r"I:\s*(-?\d+(?:\.\d+)?)\s*LUFS", proc2.stderr or "")
+        if matches:
+            lufs = float(matches[-1])
+    except Exception:
+        lufs = None
     return {
         "mean_volume_db": float(m_mean.group(1)) if m_mean else -99.0,
         "max_volume_db": float(m_max.group(1)) if m_max else -99.0,
+        "integrated_lufs": lufs,
     }
 
 
@@ -656,6 +678,11 @@ def evaluate_strict_quality_gate(
         if audio_stats["max_volume_db"] < MIN_AUDIO_MAX_DB:
             failures.append(
                 f"audio_peak_too_low:{audio_stats['max_volume_db']:.1f}dB<{MIN_AUDIO_MAX_DB:.1f}dB"
+            )
+        measured_lufs = audio_stats.get("integrated_lufs")
+        if measured_lufs is not None and abs(measured_lufs - TARGET_LUFS) > LUFS_TOLERANCE:
+            failures.append(
+                f"audio_lufs_off_target:{measured_lufs:.1f}LUFS!={TARGET_LUFS:.1f}+/-{LUFS_TOLERANCE:.1f}"
             )
         motion_stats = _measure_video_motion_and_depth(video_path, dur, ffmpeg)
         if motion_stats["interframe_motion_variance"] < MIN_INTERFRAME_MOTION:

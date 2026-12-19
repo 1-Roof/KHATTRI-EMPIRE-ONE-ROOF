@@ -128,7 +128,7 @@ def _apply_auto_fix(
     failure_text = " ".join(failures)
 
     # 1. Recoverable audio loudness defect -> normalize cleanly to -14 LUFS
-    if ("audio_mean_too_quiet" in failure_text or "audio_peak_too_low" in failure_text) and ff and video_path.is_file():
+    if ("audio_mean_too_quiet" in failure_text or "audio_peak_too_low" in failure_text or "audio_lufs_off_target" in failure_text) and ff and video_path.is_file():
         fixed = video_path.with_name(f"{video_path.stem}_autofix_aud.mp4")
         proc = subprocess.run(
             [
