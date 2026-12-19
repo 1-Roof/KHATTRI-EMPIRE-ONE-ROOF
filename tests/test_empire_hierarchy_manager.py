@@ -89,14 +89,15 @@ class ArmySkillTests(unittest.TestCase):
     def setUp(self):
         self.cov = h.army_skill_coverage()
 
-    def test_seven_targets_covered_by_army_skills(self):
+    def test_eight_targets_covered_by_army_skills(self):
         self.assertEqual(self.cov["target_specialist_pods"], 9)
-        self.assertEqual(len(self.cov["army_covered"]), 7)
+        self.assertEqual(len(self.cov["army_covered"]), 8)
 
-    def test_two_genuine_gaps_are_flagged_not_hidden(self):
+    def test_genuine_gap_is_flagged_not_hidden(self):
+        # memoria 3D CGI lighting/art has no crew skill - stays an honest gap.
         self.assertEqual(
             sorted(self.cov["army_uncovered_gaps"]),
-            ["memoria_3d_cgi_lighting_and_art", "psychology_research_and_curation"],
+            ["memoria_3d_cgi_lighting_and_art"],
         )
 
     def test_every_army_skill_exists_in_crew_matrix(self):

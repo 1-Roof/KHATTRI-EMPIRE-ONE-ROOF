@@ -114,7 +114,12 @@ TARGET_TO_ARMY_SKILLS: dict[str, list[str]] = {
     "muted_autoplay_hook_optimization": ["thumbnail_title_packaging_ctr"],
     "sound_off_burned_in_typography": ["subtitles_and_kinetic_captions"],
     "shareability_copywriting": ["script_hook_and_retention_pacing"],
-    "psychology_research_and_curation": [],
+    # psychology research + curation = fact/rights verification of sourced
+    # material plus retention-aware story curation; both are real crew skills.
+    "psychology_research_and_curation": [
+        "fact_check_and_rights_ledger", "script_hook_and_retention_pacing"],
+    # 3D CGI lighting/art has NO crew micro-specialty - a genuine gap needing
+    # specialist hiring or owner direction. Never claimed covered.
     "memoria_3d_cgi_lighting_and_art": [],
 }
 

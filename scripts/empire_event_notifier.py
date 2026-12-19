@@ -80,7 +80,17 @@ def send_telegram(text: str) -> dict[str, Any]:
             body = json.loads(resp.read().decode("utf-8"))
         return {"sent": bool(body.get("ok")), "status": resp.status}
     except Exception as exc:  # noqa: BLE001
-        return {"sent": False, "reason": f"{type(exc).__name__}"}
+        detail: dict[str, Any] = {"sent": False, "reason": f"{type(exc).__name__}"}
+        code = getattr(exc, "code", None)
+        if code is not None:
+            detail["http_status"] = int(code)
+        try:
+            body = getattr(exc, "read", lambda: b"")()
+            if body:
+                detail["body"] = body.decode("utf-8", "replace")[:300]
+        except Exception:  # noqa: BLE001
+            pass
+        return detail
 
 
 def send_gmail(subject: str, body: str) -> dict[str, Any]:
