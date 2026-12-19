@@ -15,7 +15,8 @@
   "learning": {
     "reference_set": "IG nostalgia-cinematic-POV set 2026-12-18 (nostalgic_worlds_ai, dreamora_worlds_ai, 3absy_ai_studio, dreams_makers1, tuboltsev.ai, s1408tudio, soft_respawn) -- style study only, assets never copied",
     "post_publish": "runtime/self-improve/learnings.json + scripts/learning_feedback.py (analytics -> unlist quorum -> draft feedback)",
-    "music_culture": "Trend Scouts maintain a weekly trending-sounds audit (what works on IG nostalgia/cinematic niche) in this file's team T5 brief"
+    "music_culture": "Trend Scouts maintain a weekly trending-sounds audit (what works on IG nostalgia/cinematic niche) in this file's team T5 brief",
+    "ig_surfaces_learned_2026_12_19": "NO banner on Instagram (verified: deliveredsocial + dmdaddy + storiesig guides). Surfaces: square DP shown as circle (centre-safe ~320-1080px), Story Highlight covers (1080x1920, centre ~600-700px circle, 5-8 max, icon-only, label <=12 chars), reel covers, post grid."
   },
   "teams": [
     {
@@ -79,9 +80,9 @@
       "size": 4,
       "members": "ig-agent-39..ig-agent-42",
       "duties": [
-        "DP + banner + masthead (owner asked: 'kon dp lagayega' -> THIS team)",
+        "DP + highlight covers + reel covers + masthead (owner asked: 'kon dp lagayega' -> THIS team). LEARNED 2026-12-19: Instagram has NO banner (source: deliveredsocial 2026-10-27) -- surfaces = circular DP (1080x1080, centre-safe), highlight covers (1080x1920 circle-crop, 5-8, one bold icon, no text), reel covers + grid",
         "brand strings hygiene (cancelled identity can never return)",
-        "profile polish + highlight covers"
+        "profile polish: highlight labels <=12 chars, one icon style, high contrast"
       ]
     },
     {

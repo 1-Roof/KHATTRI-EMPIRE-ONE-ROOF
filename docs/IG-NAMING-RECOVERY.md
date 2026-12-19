@@ -29,5 +29,5 @@
 ## Status
 - **FINAL PICK (owner, 2026-12-19): "Memory Flix" — owner_approved=True** ✅
   (locked in scripts/instagram_quality_gate.py ACTIVE_IDENTITY via this PR).
-- Awaiting: owner's photo for DP/banner/character (last stage, owner keeps it).
-- After photo: DP + banner + character pipeline auto; publish stays off.
+- Awaiting: DP pick (from character-based options) at the end (owner keeps it).
+- After photo: DP + highlight covers + character pipeline (IG has NO banner - learned 2026-12-19) auto; publish stays off.

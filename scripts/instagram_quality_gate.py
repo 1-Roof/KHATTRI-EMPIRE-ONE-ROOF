@@ -85,7 +85,7 @@ ACTIVE_IDENTITY: dict[str, Any] = {
                     "popular songs only via Instagram's own in-app music "
                     "library at publish time",
     "brand_assets_stage": "the final name is locked (owner pick 2026-12-19, "
-                          "Memory Flix); DP + banner remain the LAST stage "
+                          "Memory Flix); DP + highlight covers remain the LAST stage "
                           "(owner instruction 2026-12-18) -- the owner provides "
                           "the photo at the end, and no brand artwork blocks "
                           "content work",
