@@ -282,6 +282,29 @@ def _publish_video_core(
             raise Ch3PublishRefused(f"channel mismatch: expected {expected_ch}, got {actual_ch}")
 
         outbox.mark_completed(outbox_root, "CH3", "ch3-youtube", digest, f"yt:{video_id}")
+        # Custom thumbnail from our own render (idea-to-final pipeline):
+        # fail-soft by design - the video is already up, a thumbnail problem
+        # must never roll it back; it reports and the daily loop can retry.
+        thumb_note = "thumbnail:skipped"
+        try:
+            from scripts.channel_thumbnail_toolkit import (
+                compose_thumbnail, pick_strong_frame, upload_thumbnail)
+            import tempfile
+            with tempfile.TemporaryDirectory() as td:
+                frame = pick_strong_frame(Path(video_path), Path(td) / "f.jpg")
+                comp = compose_thumbnail(
+                    Path(frame["frame"]), Path(td) / "thumb.jpg",
+                    focal_text=str(title), channel="CH3")
+                client_id, client_secret, refresh_token = _parse_oauth_env()
+                up = upload_thumbnail(video_id, Path(comp["thumbnail"]),
+                                      client_id=client_id,
+                                      client_secret=client_secret,
+                                      refresh_token=refresh_token)
+                thumb_note = "thumbnail:uploaded"
+                print(json.dumps({"thumbnail_upload": up}, default=str))
+        except Exception as exc:
+            thumb_note = f"thumbnail:failed:{type(exc).__name__}"
+            print(f"::warning::thumbnail step skipped: {type(exc).__name__}: {exc}")
         _send_telegram_fyi(f"📡 Deep Trace uploaded: https://youtu.be/{video_id} ({privacy})")
         return {
             "schema": "CH3_YOUTUBE_PUBLISH_RESULT_V1",
@@ -290,6 +313,7 @@ def _publish_video_core(
             "video_id": video_id,
             "privacy": privacy,
             "intent_id": intent_id,
+            "thumbnail": thumb_note,
         }
     except urllib.error.HTTPError as exc:
         try:
