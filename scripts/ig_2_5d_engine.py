@@ -286,7 +286,12 @@ def render(scene: str, src: str, out: str, seconds: float, seed: int) -> None:
     proc.wait()
     if proc.returncode != 0:
         raise SystemExit("ffmpeg failed")
-    print(f"OK {out} 2.5D multiplane | {W}x{H} {n_frames}f {seconds}s @{FPS}fps seed={seed}")
+    # self-verify: output must exist AND decode (owner rule: never claim unverified!)
+    chk = subprocess.run([ffmpeg, "-v", "error", "-i", out, "-frames:v", "1", "-f", "null", "-"],
+                         capture_output=True, text=True)
+    if chk.returncode != 0 or not os.path.exists(out) or os.path.getsize(out) < 10000:
+        raise SystemExit(f"OUTPUT UNVERIFIED (decode rc={chk.returncode}) — do not deliver")
+    print(f"OK {out} 2.5D multiplane | {W}x{H} {n_frames}f {seconds}s @{FPS}fps seed={seed} [decode-verified]")
 
 
 def main() -> None:

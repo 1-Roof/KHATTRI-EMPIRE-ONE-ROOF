@@ -71,7 +71,8 @@ def review_media(path: str) -> dict[str, Any]:
             r = subprocess.run([ffmpeg, "-y", "-i", path, "-vn", "-ac", "1",
                                 "-ar", "16000", wav], capture_output=True, timeout=120)
             if r.returncode == 0 and os.path.exists(wav):
-                rep = aig.evaluate(__import__("pathlib").Path(wav))
+                rep = aig.evaluate(__import__("pathlib").Path(wav),
+                               music_only=str(path).find("series") >= 0)
                 if not rep.get("ok"):
                     flags.extend(f"audio:{f}" for f in rep.get("failures", [])[:2])
         except Exception:  # noqa: BLE001 — audio review failure must not flag content

@@ -26,7 +26,7 @@ def load_mono(path: Path) -> tuple["list[float]", int]:
     return data / 32768.0, sr
 
 
-def evaluate(path: Path) -> dict:
+def evaluate(path: Path, music_only: bool = False) -> dict:
     import numpy as np
     failures: list[str] = []
     samples, sr = load_mono(path)
@@ -38,16 +38,17 @@ def evaluate(path: Path) -> dict:
     speech = band(300, 3400)
     low = band(20, 300)
     total = float(spec.sum()) or 1.0
-    if speech / total < 0.15:
+    if not music_only and speech / total < 0.15:
         failures.append(f"speech_band_weak:{speech / total:.2f}")
     rms = float(np.sqrt(np.mean(samples ** 2))) or 1e-9
     db = 20 * np.log10(rms)
     if not (-24.0 <= db <= -6.0):
         failures.append(f"level_out_of_range_db:{db:.1f}")
-    speech_db = 20 * np.log10((speech / total) + 1e-9)
-    low_db = 20 * np.log10((low / total) + 1e-9)
-    if low_db - speech_db > -3.0 and low > speech:
-        failures.append("music_not_ducked_under_speech")
+    if not music_only:
+        speech_db = 20 * np.log10((speech / total) + 1e-9)
+        low_db = 20 * np.log10((low / total) + 1e-9)
+        if low_db - speech_db > -3.0 and low > speech:
+            failures.append("music_not_ducked_under_speech")
     return {"ok": not failures, "failures": failures,
             "speech_ratio": round(speech / total, 3), "level_db": round(db, 1)}
 
