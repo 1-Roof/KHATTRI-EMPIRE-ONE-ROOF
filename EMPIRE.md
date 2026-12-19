@@ -10,17 +10,22 @@
 
 ## 0. EXECUTION RULES (v4 prompt, word-to-word essentials)
 
-- **NO repeat/template-swap deliveries** (owner 2026-12-19: "same repeat videos
-  = ghatiya, delete!") — every deliverable must differ in FORMAT/TECHNIQUE
-  family and pass a tiny owner-style-bar proof BEFORE any long build. CH1/CH2/
-  CH3/IG/FB each run their OWN distinctive pipeline (MEMORIA story / HardToonz
-  animation+lip-sync / Starlit sci-fi+fact-check / 2.5D+frame-by-frame / FB
-  native) — never one template reused across channels.
+- **"1 HI BANA" (owner 2026-12-19)**: ONE quality deliverable per need —
+  NEVER many similar variants / scene-swap template repeats ("ghatiya same
+  repeat" + "1 hi bana tu kya alag alag bana raha h"). Quality > count.
+- **No delivery without tiny owner-style-bar proof first** (1–2 frames); two
+  deliverables must differ in FORMAT/TECHNIQUE family, not just scene.
+  CH1/CH2/CH3/IG/FB each run their OWN distinctive pipeline (MEMORIA story /
+  HardToonz animation+lip-sync / Starlit sci-fi+fact-check / 2.5D+frame-by-
+  frame / FB native) — never one template reused across channels.
+- **Full 24-section /empire prompt = registered word-to-word** (bans, quality
+  bars, publishing gates, old-video review, multipliers, reliability, trading
+  lock, hygiene, auto-sync). Gaps self-located — never ask owner item-by-item.
 - **Overall empire duties** = map+verify EVERY manager/orchestrator/council/
   agent/team duty (evidence: hierarchy 322 roster, 46/46 leads LIVE, 200 army;
-  channel-agent chains 46/46 LIVE — `empire_hierarchy_manager` +
-  `channel_agent_manager` + dispatch lanes!). Roster ≠ operation: verify
-  scheduled execution + handoffs + results.
+  channel-agent chains 46/46 LIVE; dispatch 30-min cadence; unlist quorum
+  every 6h; CI runs green). Roster ≠ operation: verify scheduled execution +
+  handoffs + results.
 - **Green status ≠ content-quality proof.** Never stop at plan/draft/config/
   test — fix gaps, test, deploy, sync. Missing evidence = honest owner-action,
   never a fabricated pass.

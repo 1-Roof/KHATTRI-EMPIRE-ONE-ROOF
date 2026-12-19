@@ -48,6 +48,14 @@
       "root_cause": "deliverables differed only in scene swap of ONE template family = repetition; no owner-style-bar proof before delivery",
       "rule": "NO delivery without tiny owner-style-bar proof first; two deliverables must differ in FORMAT/TECHNIQUE family, not just scene; CH1/CH2/CH3 each need their OWN distinctive pipeline (MEMORIA story / HardToonz animation / Starlit sci-fi), never one template reused",
       "status": "active"
+    },
+    {
+      "id": "ledger-1797720939",
+      "ts": "2026-12-19T22:55:39Z",
+      "correction": "owner 2026-12-19: 1 hi bana — ONE quality deliverable per need, never many similar variants/scene-swaps; full 24-section prompt execute word-to-word, gaps self-located",
+      "root_cause": "delivery discipline",
+      "rule": "ONE_DELIVERABLE_NOT_VARIANTS",
+      "status": "active"
     }
   ]
 }
