@@ -272,6 +272,47 @@ def _generate_ambient_pad_wav(
             )
             piano[start : start + note_len] += 0.42 * tone * envelope
         pad = 0.16 * pad + 0.84 * piano
+    elif music_style == "desi_lofi":
+        # Original desi-flavoured 68-BPM lofi bed (owner direction 2026-12-19:
+        # 'Bollywood lofi, Pakistani lofi, famous Punjabi lofi -- ekdum maza,
+        # sab matching'). Fully synthesized: Bhairavi-flavoured arpeggio +
+        # tabla-like taps; no recording or third-party track is used.
+        progression = (
+            (130.81, 155.56, 196.00, 233.08),   # C Eb G Bb
+            (103.83, 130.81, 155.56, 196.00),   # Ab C Eb G
+            (87.31, 103.83, 130.81, 155.56),    # F Ab C Eb
+            (98.00, 116.54, 138.59, 174.61),    # G Bb Db F
+        )
+        beat_s = 60.0 / 68.0
+        piano = np.zeros(n, dtype=np.float32)
+        note_count = int(math.ceil(duration_s / beat_s))
+        for beat_index in range(note_count):
+            swing = 0.06 * beat_s if beat_index % 2 else 0.0
+            start = int((beat_index * beat_s + swing) * sample_rate)
+            if start >= n:
+                break
+            note_len = min(n - start, int(1.1 * beat_s * sample_rate))
+            note_t = np.arange(note_len, dtype=np.float32) / sample_rate
+            chord = progression[(beat_index // 4) % len(progression)]
+            frequency = chord[beat_index % len(chord)]
+            envelope = (1.0 - np.exp(-38.0 * note_t)) * np.exp(-3.1 * note_t)
+            tone = (
+                np.sin(2.0 * np.pi * frequency * note_t)
+                + 0.30 * np.sin(2.0 * np.pi * frequency * 2.0 * note_t)
+                + 0.12 * np.sin(2.0 * np.pi * frequency * 3.0 * note_t)
+            )
+            piano[start : start + note_len] += 0.42 * tone * envelope
+            tap_len = min(n - start, int(0.22 * sample_rate))
+            if tap_len > 16:
+                tt = np.arange(tap_len, dtype=np.float32) / sample_rate
+                if beat_index % 2 == 0:
+                    tap = np.sin(2.0 * np.pi * 92.0 * tt) * np.exp(-22.0 * tt)
+                    piano[start : start + tap_len] += 0.22 * tap
+                else:
+                    tap = (0.6 * np.sin(2.0 * np.pi * 420.0 * tt)
+                           + 0.4 * np.sin(2.0 * np.pi * 580.0 * tt)) * np.exp(-40.0 * tt)
+                    piano[start : start + tap_len] += 0.10 * tap
+        pad = 0.18 * pad + 0.82 * piano
     elif cut_times:
         # Subtle crystalline shimmer is reserved for the default ambient bed.
         for ct in cut_times:
@@ -289,7 +330,7 @@ def _generate_ambient_pad_wav(
     if fade > 0:
         pad[:fade] *= np.linspace(0.0, 1.0, fade, dtype=np.float32)
         pad[-fade:] *= np.linspace(1.0, 0.0, fade, dtype=np.float32)
-    music_gain = 0.15 if music_style == "soft_piano_lofi" else 0.068
+    music_gain = 0.15 if music_style in ("soft_piano_lofi", "desi_lofi") else 0.068
     pcm = np.clip(pad * music_gain * 32767.0, -32767, 32767).astype(np.int16)
     stereo = np.column_stack((pcm, pcm)).tobytes()
     with wave.open(str(out_wav), "wb") as wf:

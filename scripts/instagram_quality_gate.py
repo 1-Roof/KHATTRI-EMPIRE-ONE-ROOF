@@ -83,7 +83,18 @@ ACTIVE_IDENTITY: dict[str, Any] = {
                     "IG-style sounds curated by the Sound Crew + original "
                     "procedural piano beds (unique, zero third-party claims); "
                     "popular songs only via Instagram's own in-app music "
-                    "library at publish time",
+                    "library at publish time. DESI-LOFI tier (owner "
+                    "2026-12-19: 'Bollywood lofi, Pakistani lofi, famous "
+                    "Punjabi lofi -- ekdum maza'): the engine's desi_lofi "
+                    "style = original synthesized tabla-tap + Bhairavi-arpeggio "
+                    "beds in that viral vibe (never copies of any song).",
+    "content_mood_policy": "Owner 2026-12-19: 'hybrid ho, ekdum boring bhi na "
+                           "ho ki alag bhi na lage -- matching ho saara "
+                           "content ekdum': audio + visuals + captions must "
+                           "match one mood per reel (desi-lofi beds pair with "
+                           "desi-nostalgia scenes; soft piano pairs with quiet "
+                           "memory scenes); hybrid mix keeps variety, never "
+                           "one boring note.",
     "brand_assets_stage": "the final name is locked (owner pick 2026-12-19, "
                           "Memory Flix); DP + highlight covers remain the LAST stage "
                           "(owner instruction 2026-12-18) -- the owner provides "

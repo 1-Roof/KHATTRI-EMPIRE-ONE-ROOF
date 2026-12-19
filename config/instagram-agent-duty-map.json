@@ -8,7 +8,7 @@
     "source_of_truth": "scripts/instagram_quality_gate.py ACTIVE_IDENTITY"
   },
   "owner_directions": {
-    "music": "Owner 2026-12-19: 'songs instagram pe koi strike nahi aati bro, wahan ka alag hai' -- IG's music system differs from YouTube: in-app library sounds are licensed platform-wide, so trending/popular sounds are an IG-native growth tool. Policy: Sound Crew curates trending IG-style sounds and the pipeline composes original trending-vibe beds (unique, unlimited, zero-claim); specific popular songs are used only through Instagram's own in-app music library at publish time.",
+    "music": "Owner 2026-12-19: 'songs instagram pe koi strike nahi aati bro, wahan ka alag hai' -- IG's music system differs from YouTube: in-app library sounds are licensed platform-wide, so trending/popular sounds are an IG-native growth tool. Policy: Sound Crew curates trending IG-style sounds and the pipeline composes original trending-vibe beds (unique, unlimited, zero-claim); specific popular songs are used only through Instagram's own in-app music library at publish time. | 2026-12-19 addendum: 'Bollywood lofi, Pakistani lofi, famous Punjabi lofi bahut viral jati h -- ekdum maza, sab kuch hybrid ho, boring bhi na ho, matching ho saara content ekdum'.",
     "activation": "Owner 2026-12-19: 'kon kya handle karega learning karke tabhi 50 agents, kon dp lagayega, kon kese kya' -- agents learn first (reference reels + IG music culture), then run the duties below.",
     "learning_first": "Every team runs its Learning Week duties (Trend Scouts own the shared brief) before its first live output."
   },
@@ -37,6 +37,8 @@
       "members": "ig-agent-11..ig-agent-18",
       "duties": [
         "curate trending IG-style sounds per owner music direction (no strikes on IG-native usage)",
+        "DESI-LOFI tier (owner 2026-12-19): Bollywood/Pakistani/Punjabi lofi VIBES = engine desi_lofi style (original synthesized tabla-tap + Bhairavi beds) + famous songs only via IG in-app library at publish",
+        "MOOD-MATCH rule (owner: 'matching ho saara content ekdum'): audio + visuals + captions = one mood per reel; hybrid mix, never boring",
         "original soft_piano_lofi beds (procedural, zero third-party recordings)",
         "music_only voiceover mode, -14 LUFS exact loudness, audio QC"
       ]
