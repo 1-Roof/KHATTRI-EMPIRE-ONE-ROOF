@@ -4,9 +4,18 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
+      "signal_id": "85aa68567b22-1",
+      "topic": "NASA Takes Quantum Communications to Skies #Shorts",
+      "observed_at_utc": "2026-12-19T12:48:17+00:00",
+      "source_url": "https://www.nasa.gov/aeronautics/quantum-communications-first/",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "85aa68567b220210e88413abb4b8ec113a94b8d6dc35bd4846b40c8e277a0263",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
       "signal_id": "e496600ee40a-1",
       "topic": "Doomsday is here! 5 sci-fi movies where the world actually does end #Shorts",
-      "observed_at_utc": "2026-12-19T12:42:00+00:00",
+      "observed_at_utc": "2026-12-19T12:34:12+00:00",
       "source_url": "https://www.space.com/entertainment/space-movies-shows/doomsday-is-here-5-sci-fi-movies-where-the-world-actually-does-end",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "e496600ee40adde84504bf64eea81c43d9fa06410308883a2bbd668d14d32ca7",
