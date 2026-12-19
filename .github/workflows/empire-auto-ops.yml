@@ -102,14 +102,39 @@ jobs:
               source = "delta_public_api:v2/tickers/BTCUSDT"
           except Exception as exc:
               print(json.dumps({"feed_error": type(exc).__name__}), file=sys.stderr)
+          # Weapon signals (weapons list #3 wick guard, #8 straddle radar) on
+          # REAL 15m candles from the same public Delta feed. Fail-soft: a
+          # weapon or candles problem records an error note and never blocks
+          # the session receipt.
+          weapon_signals = {}
+          try:
+              from scripts.wick_guard import snapshot_hazard
+              from scripts.straddle_radar import dual_side_favored
+              start_ts = int(now.timestamp()) - 20 * 900
+              creq = urllib.request.Request(
+                  "https://api.delta.exchange/v2/history/candles?symbol=BTCUSDT"
+                  "&resolution=15m&start=%d&end=%d" % (start_ts, int(now.timestamp())),
+                  headers={"User-Agent": "khattri-empire"})
+              crows = json.loads(urllib.request.urlopen(creq, timeout=20).read()).get("result") or []
+              ohlc = [{"open": float(c[1]), "high": float(c[2]),
+                       "low": float(c[3]), "close": float(c[4])}
+                      for c in crows if len(c) >= 5 and all(c[i] for i in (1, 2, 3, 4))]
+              weapon_signals = {
+                  "wick_hazard": snapshot_hazard(ohlc),
+                  "dual_side": dual_side_favored(ohlc),
+              }
+          except Exception as wexc:
+              weapon_signals = {"ok": False, "error": type(wexc).__name__}
+          vote_summary = department_review(
+              snapshot=snapshot, data_source=source, mode="forward",
+              session_id="paper-" + now.strftime("%Y%m%d-%H%M"),
+              ts_utc=now.strftime("%Y-%m-%dT%H:%M:%SZ"))["vote_summary"]
+          vote_summary["weapon_signals"] = weapon_signals
           receipt = run_paper_session(
               session_id="paper-" + now.strftime("%Y%m%d-%H%M"),
               ts_utc=now.strftime("%Y-%m-%dT%H:%M:%SZ"),
               mode="forward", data_source=source, snapshot=snapshot,
-              vote_summary=department_review(
-                  snapshot=snapshot, data_source=source, mode="forward",
-                  session_id="paper-" + now.strftime("%Y%m%d-%H%M"),
-                  ts_utc=now.strftime("%Y-%m-%dT%H:%M:%SZ"))["vote_summary"])
+              vote_summary=vote_summary)
           append_session_ledger(receipt)
           print(json.dumps(receipt, default=str))
           PY
