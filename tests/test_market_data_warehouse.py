@@ -1,6 +1,7 @@
 """Tests for the market data warehouse and OOS verifier (2026-12-19)."""
 from __future__ import annotations
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -98,6 +99,59 @@ class OosVerifierTests(unittest.TestCase):
     def test_no_personal_names(self):
         p = v.oos_progress(self.wh, self.ledger)
         self.assertNotIn("Prav" + "een", str(p))
+
+
+class SyncTests(unittest.TestCase):
+    """market_warehouse_sync: fetch wiring is honest, downstream is pure."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.wh = Path(self.tmp.name) / "wh.jsonl"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_bootstrap_writes_fetched_candles_and_reports(self):
+        from scripts import market_warehouse_sync as s
+        fake = [{"symbol": "BTCUSDT", "resolution": "15m",
+                 "date": f"2026-12-19T{i:02d}:00:00Z", "open": 1.0,
+                 "high": 2.0, "low": 0.5, "close": 1.5} for i in range(5)]
+        calls = []
+
+        def fake_fetch(symbol, resolution, start_ts, end_ts, timeout=25):
+            calls.append((start_ts, end_ts))
+            return list(fake) if len(calls) == 1 else []
+
+        old = s.fetch_page
+        s.fetch_page = fake_fetch
+        try:
+            report = s.bootstrap(pages=3, warehouse_path=self.wh, pause_seconds=0)
+        finally:
+            s.fetch_page = old
+        self.assertEqual(report["pages_fetched"], 1)
+        self.assertEqual(report["candles_added"], 5)
+        self.assertEqual(report["warehouse"]["candles"], 5)
+        self.assertEqual(report["oos"]["state"], "ACCUMULATING")
+
+    def test_fetch_error_is_recorded_not_crashed(self):
+        from scripts import market_warehouse_sync as s
+
+        def boom(symbol, resolution, start_ts, end_ts, timeout=25):
+            raise OSError("no network")
+
+        old = s.fetch_page
+        s.fetch_page = boom
+        try:
+            report = s.bootstrap(pages=2, warehouse_path=self.wh, pause_seconds=0)
+        finally:
+            s.fetch_page = old
+        self.assertEqual(report["pages_fetched"], 0)
+        self.assertEqual(report["errors"], ["OSError"])
+        self.assertEqual(report["warehouse"]["candles"], 0)
+
+    def test_no_personal_names(self):
+        from scripts import market_warehouse_sync as s
+        self.assertNotIn("Prav" + "een", (s.__doc__ or "") + json.dumps(s.bootstrap.__code__.co_varnames))
 
 
 if __name__ == "__main__":

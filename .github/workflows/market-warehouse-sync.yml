@@ -1,0 +1,58 @@
+name: Market warehouse sync — real Delta candles, dedup, OOS progress
+
+on:
+  schedule:
+    - cron: '5 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: 'History pages to fetch (1000 x 15m candles each)'
+        required: false
+        default: '4'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-warehouse-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11'
+
+      - name: Fetch and warehouse candles (fail-soft)
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, sys
+          sys.path.insert(0, ".")
+          from scripts.market_warehouse_sync import bootstrap
+          report = bootstrap(pages=int("${{ inputs.pages || 4 }}"))
+          print(json.dumps(report, indent=1))
+          if report.get("errors") and not report.get("pages_fetched"):
+              print("::warning::market warehouse sync fetch failed: " + ",".join(report["errors"]))
+          PY
+
+      - name: Persist warehouse on main [skip ci]
+        if: ${{ github.ref_name == 'main' }}
+        run: |
+          set -euo pipefail
+          git config user.name "khattri-empire-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state/market-warehouse.jsonl
+          if git diff --cached --quiet; then
+            echo "nothing new to persist"
+            exit 0
+          fi
+          git commit -m "Market warehouse: dedup candle sync [skip ci]"
+          git push origin main
