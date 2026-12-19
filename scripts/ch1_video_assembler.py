@@ -603,7 +603,8 @@ def assemble_video(
         filter_complex = (
             "[0:a]loudnorm=I=-14:TP=-1.5:LRA=11[v];"
             "[1:a]volume=0.055,afade=t=in:st=0:d=0.6[pad];"
-            "[v][pad]amix=inputs=2:duration=first:dropout_transition=1[aout]"
+            "[v][pad]amix=inputs=2:duration=first:dropout_transition=1[m];"
+            "[m]loudnorm=I=-14:TP=-1.5:LRA=11[aout]"
         )
         # Generate subtle 55Hz/82.4Hz dark ambient pad via ffmpeg lavfi (zero extra deps)
         subprocess.run(
@@ -626,7 +627,8 @@ def assemble_video(
             "-filter_complex",
             "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11[v];"
             "[2:a]volume=0.045,afade=t=in:st=0:d=0.6[pad];"
-            "[v][pad]amix=inputs=2:duration=first[aout]",
+            "[v][pad]amix=inputs=2:duration=first[m];"
+            "[m]loudnorm=I=-14:TP=-1.5:LRA=11[aout]",
             "-map", "0:v", "-map", "[aout]",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
             "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "192k",
