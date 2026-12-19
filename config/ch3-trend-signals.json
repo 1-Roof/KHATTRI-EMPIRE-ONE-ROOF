@@ -4,6 +4,15 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
+      "signal_id": "110f74f15239-1",
+      "topic": "SpaceX stacks Starship megarocket ahead of Flight 16 double-catch mission #Shorts",
+      "observed_at_utc": "2026-12-19T19:08:20+00:00",
+      "source_url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-stacks-starship-megarocket-ahead-of-flight-16-double-catch-mission-photos",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "110f74f15239a3b481f92f40b40d1196d1739398e913d09d518180ff2033ea68",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
       "signal_id": "b9bc969cea4d-1",
       "topic": "SpaceX launches 24 Amazon internet satellites to orbit from Florida #Shorts",
       "observed_at_utc": "2026-12-19T16:55:07+00:00",
