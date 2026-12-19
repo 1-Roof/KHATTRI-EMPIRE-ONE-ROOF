@@ -98,9 +98,18 @@ execution + handoffs + results — roster/config alone is never proof.
 
 Trading references are FOR TRADING ONLY — never IG content. No 80/20 in trading:
 learn + build our own setup, **100% setup target**. Paper/read-only until
-separate explicit real-money GO. Starting amount/progression are VARIABLES —
-never assume allocation. Targets = goals, never guaranteed profit. Trading +
-vault stay locked (no read/write/execute of strategies/creds in repo).
+separate explicit real-money GO. **Progression ladder = 1, 2, 4, 8, 16**
+(base-unit step sizing; each step unlocks only after paper-forward risk
+checks pass). Starting amount + allocation are VARIABLES — never assume the
+whole balance is committed. Targets = goals, NEVER guaranteed profit. Risk
+guards (tested): max 25% per position, max 50% per step, stop-loss mandatory.
+Canonical policy: `config/trading-progression-policy.json`. Trading + vault
+stay locked (no read/write/execute of strategies/creds in repo).
+
+**10x/100x tracking:** goals tracked via `scripts/empire_10x_baseline_tracker.py`
+(baseline + actual + evidence refs). Improvement claims allowed ONLY with
+evidence-backed observations (`claimable_improvement` gate) — never claim
+achieved without measured evidence.
 
 ## 6. LOCKED DECISIONS & OWNER CORRECTIONS (digest)
 
