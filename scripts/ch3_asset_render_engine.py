@@ -795,8 +795,8 @@ def _ch3_synthesize_audio(
         subprocess.run(
             [
                 ffmpeg, "-y", "-i", str(voice_wav), "-i", str(pad_wav),
-                "-filter_complex", "[0:a]loudnorm=I=-14:TP=-1.5:LRA=11[v];[v][1:a]amix=inputs=2:duration=first:weights=1 0.25[m]",
-                "-map", "[m]", "-ar", "48000", "-ac", "2", str(final_wav),
+                "-filter_complex", "[0:a]loudnorm=I=-14:TP=-1.5:LRA=11[v];[v][1:a]amix=inputs=2:duration=first:weights=1 0.25[m];[m]loudnorm=I=-14:TP=-1.5:LRA=11[out]",
+                "-map", "[out]", "-ar", "48000", "-ac", "2", str(final_wav),
             ],
             check=True,
             capture_output=True,
