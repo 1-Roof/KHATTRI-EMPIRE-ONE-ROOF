@@ -101,7 +101,7 @@ SCENES = {
                    (412, 145), (468, 52)],
         "umbrella": [(0, 0), (0, 1), (1, 0), (1, 1)],
         "split_y": 470.0,
-        "fx": "none",
+        "fx": "night",
     },
     # polish-4-bike (1188x881): V1 laughing on bike, sakura road at sunset (joy)
     "bike": {
@@ -252,6 +252,32 @@ def render(scene: str, src: str, out: str, seconds: float, seed: int) -> None:
                 bd.ellipse((x - r, y - r, x + r, y + r), fill=col)
             bok = bok.filter(ImageFilter.GaussianBlur(4.5))
             fr = np.clip(fr * 0.92 + np.asarray(bok).astype(np.float32) * 0.9, 0, 255)
+        elif fx == "night":
+            # ---- 3AM mood: stars twinkle + city windows flicker + steam wisp ----
+            night = Image.new("RGB", (W, H), (0, 0, 0))
+            nd = ImageDraw.Draw(night)
+            for i in range(46):
+                sx = (rain_far.x[i] * 0.9 + camx * 0.18) % W
+                sy = (rain_far.y[i] * 0.42) % int(H * 0.42)
+                tw = 0.35 + 0.65 * abs(np.sin(t * 1.1 + i * 2.3))
+                r = 1.2 + 1.6 * tw
+                v = int(150 + 105 * tw)
+                nd.ellipse((sx - r, sy - r, sx + r, sy + r), fill=(v, v, min(255, v + 30)))
+            # window flicker (city lights!)
+            for i in range(14):
+                wx = (rain_near.x[i] * 0.8 + camx * 0.55) % W
+                wy = H * 0.52 + (rain_near.y[i] % int(H * 0.34))
+                fl = 0.45 + 0.55 * (np.sin(t * 2.7 + i * 3.1) > -0.2)
+                nd.rectangle((wx, wy, wx + 9, wy + 13), fill=(int(255 * fl), int(205 * fl), int(120 * fl)))
+            # steam wisp above cup (right-center)
+            for k in range(26):
+                p = k / 26.0
+                sy = H * 0.66 - p * H * 0.20 + 6 * np.sin(t * 1.8 + p * 7)
+                sx = W * 0.62 + 22 * np.sin(t * 1.2 + p * 5.2) + p * 12
+                r = 3 + 8 * p
+                nd.ellipse((sx - r, sy - r, sx + r, sy + r), fill=(int(120 + 70 * (1 - p)),) * 3)
+            night = night.filter(ImageFilter.GaussianBlur(1.4))
+            fr = np.clip(fr * 0.92 + np.asarray(night).astype(np.float32) * 0.85, 0, 255)
 
         fr += (rng.random((H, W, 1)).astype(np.float32) - 0.5) * 8.0
         proc.stdin.write(np.clip(fr, 0, 255).astype(np.uint8).tobytes())

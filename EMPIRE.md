@@ -135,6 +135,18 @@ achieved without measured evidence.
 
 ## 7. CURRENT STATUS + PENDING (2026-12-19)
 
+**🎯 ACTIVE: IG 2.5D SERIES (Owner §9) — PILOT FIRST!** Emotional 2.5D
+episodes 15-30s, NO dialogue, ORIGINAL V1 character (never copyrighted chars
+even stylized!), ambient sound + soft original music + optional short English
+text, actual character+environment motion (slideshow/zoom-pan banned!). 100-ep
+categories: Nostalgia-meets-reality 25 / Heartbreak 30 / Quiet-happiness 25 /
+Overthinking-3AM 20. Scenes: room/balcony, rainy train, terrace, underwater
+room. **Scale ONLY on pilot results** (animation, story, sound, rights,
+quality, render time, free compute!) — never episode-count over quality.
+Frame-by-frame expressive character animation = evaluating (see
+`docs/EVAL-blender-grease-pencil.md`); no long renders before tiny proof
+passes the style bar (mistake-ledger rule!).
+
 **Green:** notification governor v2 pushed (`7d2996d`); coverage verifier
 307/307; name-lock e71fe86; trading paper 359/1000 OOS + 2/50 fwd (passive,
 3-day quiet); 36 unlist receipts (deletes=False, report-only agent verified

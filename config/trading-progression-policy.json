@@ -3,7 +3,15 @@
   "version": 1,
   "established_utc": "2026-12-19",
   "owner_directive": "1,2,4,8,16 progression in the trading setup. Starting amount and allocation are VARIABLES — never assume the whole balance is committed. This is NOT guaranteed profit.",
-  "progression_ladder": [1, 2, 4, 8, 16],
+  "progression_ladder": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
   "ladder_meaning": "step sizing scales 1x-2x-4x-8x-16x of the BASE UNIT ONLY (base unit = a small fixed fraction of chosen starting amount; never the full balance). Each step unlocks only after the previous step passes paper-forward risk checks.",
   "variables": {
     "starting_amount": "OWNER-SET, unknown until GO — never assume or default to any number",
@@ -20,5 +28,13 @@
   "mode": "PAPER_READ_ONLY",
   "real_money": "LOCKED — separate explicit owner GO required",
   "no_guarantees": "Targets are goals. Expected value, drawdown and losing streaks are assumed possible; never present profit as guaranteed.",
-  "trading_refs_policy": "Trading references are for TRADING ONLY — never Instagram/channel content. No 80/20 in trading: own setup, 100% setup target."
+  "trading_refs_policy": "Trading references are for TRADING ONLY — never Instagram/channel content. No 80/20 in trading: own setup, 100% setup target.",
+  "owner_goals_2026_12_19": {
+    "goals_not_guarantees": true,
+    "goal_1": "₹1 -> ₹4 lakh (variable starting amount)",
+    "goal_2": "₹100 -> 100000x (explore)",
+    "goal_3": "₹1,000 -> ladder 1x 2x 4x 8x 16x 32x 64x ... (extended)",
+    "paper_zero_loss_goal": "minimize risk; losses POSSIBLE — never guaranteed",
+    "evidence_required": "actual results + costs + risks with evidence; no allocation assumptions"
+  }
 }
