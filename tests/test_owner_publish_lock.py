@@ -76,15 +76,13 @@ class ShippedLockTests(unittest.TestCase):
         for lane in sorted(lock.KNOWN_LANES):
             with self.subTest(lane=lane):
                 verdict = lock.evaluate(lane)
-                if lane in ("ch1", "ch3"):
-                    # Owner GO (in-conversation, 2026-12-14): "all go but
-                    # ghatiya na ho kuch bhi", reopened one lane per change in
-                    # reviewed PRs. CH1: both reopen conditions named in the
-                    # hold note are met -- owner-confirmed am_onyx voice and a
-                    # non-wikimedia source passing the gates -- and its
-                    # six-frame strips were inspected frame-by-frame. CH3:
-                    # synthetic-tone hold no longer applies -- exact locked
-                    # am_michael narration, gates green, strip inspected.
+                if lane in ("ch1", "ch3", "instagram"):
+                    # Owner GOs, reopened one lane per change in reviewed PRs.
+                    # CH1/CH3 (2026-12-14: "all go but ghatiya na ho kuch bhi"):
+                    # owner-confirmed voice, non-wikimedia sources, six-frame
+                    # strips inspected. Instagram (2026-12-18: "ch3 and
+                    # instagram pe publish nahi hua haha check bro khud kar"):
+                    # the explicit GO the combo-direction hold waited for.
                     # Every other lane stays closed.
                     self.assertIs(verdict["authorized"], True)
                     self.assertEqual(verdict["state"], "OWNER_AUTHORIZED")
@@ -96,16 +94,16 @@ class ShippedLockTests(unittest.TestCase):
         document = json.loads((ROOT / LOCK_REL).read_text(encoding="utf-8"))
         text = json.dumps(document).lower()
         self.assertIn("never grants publishing", document["truth"].lower())
-        # After the owner's blanket GO (2026-12-14: "all go but ghatiya na
-        # ho kuch bhi") only the reviewed lanes may be authorized in the
-        # shipped file -- ch1 and ch3, reopened one lane per change -- and
-        # only inside the named lanes map: no wildcard, no "all", nothing
-        # wider than the owner's decisions.
+        # Only the reviewed lanes may be authorized in the shipped file,
+        # reopened one lane per change on named owner GOs: ch1 and ch3
+        # (2026-12-14) and instagram (2026-12-18 explicit GO) -- and only
+        # inside the named lanes map: no wildcard, no "all", nothing wider
+        # than the owner's decisions.
         authorized = [
             lane for lane, entry in document["lanes"].items()
             if isinstance(entry, dict) and entry.get("authorized") is True
         ]
-        self.assertEqual(authorized, ["ch1", "ch3"])
+        self.assertEqual(authorized, ["ch1", "ch3", "instagram"])
 
 
 class LockSemanticsTests(unittest.TestCase):
@@ -236,8 +234,9 @@ class LiveRefusalTests(unittest.TestCase):
         # Owner GO (in-conversation, 2026-12-14: "all go but ghatiya na ho
         # kuch bhi") reopened ch1 in a reviewed PR after both named reopen
         # conditions passed and the six-frame strips were inspected. This
-        # pins the reopen: ch1 open, ch3 reopened in its own one-lane PR,
-        # and the remaining lanes shut as they were -- nothing wider.
+        # pins the reopens: ch1 open, ch3 and instagram reopened in their
+        # own one-lane PRs on named owner GOs, and the remaining lanes shut
+        # as they were -- nothing wider.
         verdict = owner_publish_lock.evaluate("ch1")
         self.assertTrue(verdict["authorized"], verdict)
         self.assertEqual(verdict["state"], "OWNER_AUTHORIZED")
@@ -246,7 +245,7 @@ class LiveRefusalTests(unittest.TestCase):
         # an upload session.
         with self.assertRaises(pub.PublishRefused) as caught:
             pub.publish(Path("/does/not/exist.mp4"), title="t", description="d", tags=[])
-        for lane in ("ch2", "facebook", "instagram"):
+        for lane in ("ch2", "facebook"):
             self.assertFalse(owner_publish_lock.evaluate(lane)["authorized"], lane)
 
     def test_ch3_publisher_still_fails_closed_past_the_shipped_lock(self):
@@ -260,12 +259,16 @@ class LiveRefusalTests(unittest.TestCase):
             pub.publish_video(Path("/no/draft.json"), Path("/no/video.mp4"))
         self.assertIn("voice-lock gate", str(caught.exception))
 
-    def test_instagram_publisher_refuses_with_the_shipped_lock(self):
+    def test_instagram_publisher_still_fails_closed_past_the_shipped_lock(self):
         from scripts import instagram_graph_publish as pub
 
+        # The owner reopened instagram (GO 2026-12-18, own one-lane PR), so
+        # the lock passes -- the upload path must still refuse at the very
+        # next fail-closed check (the missing draft) and never reach an
+        # upload session.
         with self.assertRaises(pub.InstagramPublishRefused) as caught:
             pub.publish_reel(Path("/no/draft.json"), Path("/no/video.mp4"))
-        self.assertIn("owner publish lock refuses Instagram", str(caught.exception))
+        self.assertIn("missing draft JSON", str(caught.exception))
 
     def test_facebook_publisher_refuses_with_the_shipped_lock(self):
         from scripts import facebook_graph_publish as pub
@@ -308,10 +311,13 @@ class LiveRefusalTests(unittest.TestCase):
         self.assertTrue(ig_res["dry_run"])
         self.assertFalse(ig_res["published"])
         self.assertIn(
-            ig_res["lock_state"], {"OPEN", "LOCKED_BY_OWNER", "LANE_NOT_AUTHORIZED"}
+            ig_res["lock_state"],
+            {"OPEN", "LOCKED_BY_OWNER", "LANE_NOT_AUTHORIZED", "OWNER_AUTHORIZED"},
         )
-        if ig_res["lock_state"] != "OPEN":
+        if ig_res["lock_state"] in {"LOCKED_BY_OWNER", "LANE_NOT_AUTHORIZED"}:
             self.assertFalse(ig_res["lock_authorized"])
+        if ig_res["lock_state"] == "OWNER_AUTHORIZED":
+            self.assertTrue(ig_res["lock_authorized"])
 
 
 class LoyaltyCharterGateTests(unittest.TestCase):

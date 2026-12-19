@@ -9,7 +9,7 @@
 - Full bounded unit suite: passed (1,302 tests, 3 skipped).
 - Repository-defined mission evidence score at the latest status generation: 35%; this is not uptime or completion percentage of every real-world system.
 - GitHub scheduled workflow run was blocked before execution by GitHub's billing/spending-limit notice. This cannot be repaired by code or bypassed here.
-- PR #192 contains the status ledger; it is open and mergeable, not yet merged: https://github.com/praveenkhattri51296-beep/youtube-uploader/pull/192
+- PR #192 contains the status ledger; it is open and mergeable, not yet merged: https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/pull/192
 
 ## Separate areas that must not be conflated
 

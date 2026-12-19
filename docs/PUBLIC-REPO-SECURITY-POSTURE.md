@@ -15,7 +15,7 @@ GitHub API in the audit session.
 | Brain | `kit-source-v11.23/`, `.claude/skills/`, `config/empire-322-agent-target-architecture.json` | intended architecture, no credentials |
 | Memory | `state/*.json`, `docs/CONTINUE-HERE.md`, `docs/EMPIRE-DIRECTION.md` | intended (owner said memory is visible) |
 | Plans | `config/ultimate-master-workboard.json`, `OWNER-BRIEF.md`, `dashboard/` | intended |
-| Owner/brand name | "Praveen Khattri" / KHATTRI-EMPIRE in configs, docs | brand identity, by design |
+| Owner/brand name | KHATTRI-EMPIRE brand; personal name swept 2026-12-18 (R3) -- remains only in 2 OUT-frozen files (agent-authority-matrix.json, toonbaazi chat log), acked in the allowlist | brand identity; R2 bootstrap moves them private |
 | Creative identity | "Himachali/North-Indian college comedy world" in Toonbaazi briefs | creative setting, by design |
 | Operational metadata | GitHub run IDs, commit SHAs, check-run IDs in docs | harmless |
 
@@ -30,7 +30,7 @@ GitHub API in the audit session.
      metadata, protected by provider ACLs, not credentials).
    - `toonbaazi/colab/ig_cinema_gpu_studio.ipynb` — `git config user.email`
      switched to the GitHub **noreply** identity
-     (`praveenkhattri51296-beep@users.noreply.github.com`).
+     (`1-Roof@users.noreply.github.com`).
    The public-surface allowlist acknowledgements were **removed** — the gate
    now enforces the absence of these addresses in the tree. **History note
    (honest):** the original bytes remain in git history; the exposure is
@@ -175,3 +175,74 @@ It fails closed on open CRITICAL alerts, persists
 `state/dependency-review-baseline.json` with `[skip ci]`, and the report never
 carries secret values. When the owner enables AI summaries later, they layer
 on top of this baseline — it is never removed.
+
+---
+
+## Public/Private Code Policy (2026-12-19)
+
+This policy is the single rulebook for what may exist in the public
+repository and what must stay private. It is written in plain English so
+every agent, tool, and future session can follow it without interpretation.
+
+### 1. Identity
+
+- The only owner identity that may appear anywhere is **"1-Roof owner"** (or
+  "Sovereign Owner").
+- The owner's personal name, old account handles, and personal email must
+  never appear in the public tree — not in code, docs, configs, comments,
+  tests, or detector literals. Detectors are built from byte values so the
+  strings themselves are absent.
+- The brand name of the empire is a brand, not an identity. The owner may
+  rename the brand at any time; agents do not add personal identity to it.
+
+### 2. Public surface
+
+- The public repository carries **generic scaffolding only**: plumbing,
+  gates, CI, generic recorders, and documentation that encodes no strategy.
+- Nothing public may reveal: trading strategy or parameters, position or
+  risk rules, targets or ladders, channel plans or content plans, private
+  architecture specifics, or anything from which the system could be
+  reconstructed.
+- If a file's content would help a stranger rebuild the empire's edge, it is
+  private by definition.
+
+### 3. Private stores
+
+- The full trading canon, confidential plans, personal information, and all
+  special code live ONLY in the owner's private stores (Google Drive /
+  Dropbox), access-controlled there.
+- Real-money trading can never run from the public repository: no order path
+  exists here and no credentials may ever be committed.
+
+### 4. History honesty
+
+- Removing or rewriting a file does NOT erase it from git history. Public
+  history may retain older copies of content later made private. This policy
+  prevents future exposure; it cannot promise the past is gone.
+- Nothing in this policy claims that an existing public copy "became
+  private". It did not. Only future state is controlled.
+
+### 5. Free benefits
+
+- The public repository and its GitHub Actions workflows are kept for the
+  free tier (free Actions minutes on public repos, free unlimited public
+  collaborators). Do not convert the repo to private, do not move it, and do
+  not remove workflows that the free automation depends on.
+
+### 6. Moves and backups
+
+- Before moving or removing any file from public: take a secure backup to
+  the private stores, verify the backup by restore/hash comparison, then
+  change the public tree. Ongoing work must not be disrupted.
+- If any credential is ever found exposed: stop, rotate it, and record the
+  rotation. Never leave an exposed credential in place.
+
+### 7. Enforcement
+
+- `scripts/public_surface_scan.py` scans the full tracked tree for
+  credentials, PII, and identity strings on every gate run.
+- Any new public content must pass the scan. Exceptions are allowed only as
+  documented entries in `config/public-surface-allowlist.json`, each with a
+  reason and an acknowledgment.
+- Agents must not weaken the scan, the allowlist rules, or the tests that
+  guard them.

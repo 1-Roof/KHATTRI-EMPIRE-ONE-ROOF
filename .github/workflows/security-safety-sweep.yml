@@ -90,6 +90,176 @@ jobs:
               sys.exit(1)
           PY
 
+      - name: GitHub security settings + open alerts (screenshot surfaces)
+        id: security_settings
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          repo = os.environ["GITHUB_REPOSITORY"]
+          def api(path):
+              return subprocess.run(["gh", "api", path],
+                                    capture_output=True, text=True)
+          def api_rows(path):
+              r = subprocess.run(["gh", "api", path, "--paginate", "--slurp"],
+                                 capture_output=True, text=True)
+              if r.returncode != 0:
+                  return None
+              try:
+                  pages = json.loads(r.stdout)
+              except (ValueError, TypeError):
+                  return None
+              return [item for page in pages for item in page]
+          state = {}
+          failures = []
+          # 1. Private vulnerability reporting must stay ON (owner setting).
+          r = api(f"/repos/{repo}/private-vulnerability-reporting")
+          if r.returncode == 0:
+              try:
+                  enabled = bool(json.loads(r.stdout).get("enabled"))
+              except (ValueError, TypeError):
+                  enabled = False
+              state["private_vulnerability_reporting"] = enabled
+              if not enabled:
+                  failures.append("private vulnerability reporting is OFF")
+          else:
+              state["private_vulnerability_reporting"] = "unavailable_to_workflow_token"
+          # 2/3. Open secret-scanning alerts must be zero (zero leakage), and
+          # open code-scanning alerts must equal the NAMED baseline below:
+          # every known alert carries its 2026-12-18 reviewed disposition
+          # (inspected sources, not guesses); any NEW open alert fails the
+          # sweep. Baseline alerts resolved later are reported, never lost.
+          CODE_SCANNING_BASELINE = {
+              1: ('js/xss-through-dom', 'dashboard/animatic-review-v1.html', 'dashboard innerHTML sinks wrap dynamic text in escapeHtml; remaining values are internal ids/timings from embedded JSON; no DOM/URL-derived input reaches a sink; local review tool'),
+              2: ('js/xss-through-dom', 'dashboard/animatic-review.html', 'dashboard innerHTML sinks wrap dynamic text in escapeHtml; remaining values are internal ids/timings from embedded JSON; no DOM/URL-derived input reaches a sink; local review tool'),
+              3: ('py/insecure-protocol', 'scripts/one_roof_keepalive.py', 'keepalive CLI accepts a --host probe target as-is for self-diagnostics (DEFAULT_HOST is https, GET probes carry no credentials)'),
+              4: ('py/incomplete-url-substring-sanitization', 'scripts/empire_token_lifecycle.py', 'non-security substring: test URL-shape asserts + JSON code-fence parsing; no allowlist boundary depends on these checks'),
+              5: ('py/incomplete-url-substring-sanitization', 'tests/test_ch2_video_assembler.py', 'non-security substring: test URL-shape asserts + JSON code-fence parsing; no allowlist boundary depends on these checks'),
+              6: ('py/incomplete-url-substring-sanitization', 'tests/test_ch2_video_assembler.py', 'non-security substring: test URL-shape asserts + JSON code-fence parsing; no allowlist boundary depends on these checks'),
+              7: ('py/incomplete-url-substring-sanitization', 'tests/test_ch2_video_assembler.py', 'non-security substring: test URL-shape asserts + JSON code-fence parsing; no allowlist boundary depends on these checks'),
+              8: ('py/incomplete-url-substring-sanitization', 'tests/test_ch2_video_assembler.py', 'non-security substring: test URL-shape asserts + JSON code-fence parsing; no allowlist boundary depends on these checks'),
+              9: ('py/incomplete-url-substring-sanitization', 'tests/test_ch2_video_assembler.py', 'non-security substring: test URL-shape asserts + JSON code-fence parsing; no allowlist boundary depends on these checks'),
+              10: ('py/incomplete-url-substring-sanitization', 'tests/test_ch2_video_assembler.py', 'non-security substring: test URL-shape asserts + JSON code-fence parsing; no allowlist boundary depends on these checks'),
+              11: ('py/incomplete-url-substring-sanitization', 'tests/test_cross_channel_quality_and_dedup.py', 'non-security substring: test URL-shape asserts + JSON code-fence parsing; no allowlist boundary depends on these checks'),
+              12: ('py/incomplete-url-substring-sanitization', 'tests/test_cross_channel_quality_and_dedup.py', 'non-security substring: test URL-shape asserts + JSON code-fence parsing; no allowlist boundary depends on these checks'),
+              13: ('py/incomplete-url-substring-sanitization', 'tests/test_instagram_cinema_and_resumable.py', 'non-security substring: test URL-shape asserts + JSON code-fence parsing; no allowlist boundary depends on these checks'),
+              14: ('py/clear-text-storage-sensitive-data', 'bridge/owner-pairing/bridge_pair.py', 'test-fixture-or-vault-memory: fake secrets in tests by design; vault/pairing code handles secret bytes in memory and writes secret-free receipts only'),
+              15: ('py/clear-text-storage-sensitive-data', 'scripts/pillar_owner_approval.py', 'test-fixture-or-vault-memory: fake secrets in tests by design; vault/pairing code handles secret bytes in memory and writes secret-free receipts only'),
+              16: ('py/clear-text-storage-sensitive-data', 'deployment/tests/test_ch1_ch2_worker.py', 'test-fixture-or-vault-memory: fake secrets in tests by design; vault/pairing code handles secret bytes in memory and writes secret-free receipts only'),
+              17: ('py/clear-text-storage-sensitive-data', 'tests/test_secret_vault.py', 'test-fixture-or-vault-memory: fake secrets in tests by design; vault/pairing code handles secret bytes in memory and writes secret-free receipts only'),
+              18: ('py/clear-text-storage-sensitive-data', 'tests/test_secret_vault.py', 'test-fixture-or-vault-memory: fake secrets in tests by design; vault/pairing code handles secret bytes in memory and writes secret-free receipts only'),
+              19: ('py/clear-text-storage-sensitive-data', 'tests/test_secret_vault.py', 'test-fixture-or-vault-memory: fake secrets in tests by design; vault/pairing code handles secret bytes in memory and writes secret-free receipts only'),
+              20: ('py/clear-text-storage-sensitive-data', 'tests/test_secret_vault.py', 'test-fixture-or-vault-memory: fake secrets in tests by design; vault/pairing code handles secret bytes in memory and writes secret-free receipts only'),
+              21: ('py/clear-text-storage-sensitive-data', 'tests/test_secret_vault.py', 'test-fixture-or-vault-memory: fake secrets in tests by design; vault/pairing code handles secret bytes in memory and writes secret-free receipts only'),
+              22: ('py/clear-text-storage-sensitive-data', 'tests/test_secret_vault.py', 'test-fixture-or-vault-memory: fake secrets in tests by design; vault/pairing code handles secret bytes in memory and writes secret-free receipts only'),
+              23: ('py/clear-text-logging-sensitive-data', 'scripts/ch1_secrets_dropbox_sync.py', 'sec-logging-spotchecked: files carry never-prints-secrets invariants + masked summary lines (worker secret_printed=False receipt, token_lifecycle masked fields); taint reaches no output value'),
+              24: ('py/clear-text-logging-sensitive-data', 'scripts/ch1_youtube_consent_handoff.py', 'sec-logging-spotchecked: files carry never-prints-secrets invariants + masked summary lines (worker secret_printed=False receipt, token_lifecycle masked fields); taint reaches no output value'),
+              25: ('py/clear-text-logging-sensitive-data', 'scripts/ch1_youtube_oauth_consent.py', 'sec-logging-spotchecked: files carry never-prints-secrets invariants + masked summary lines (worker secret_printed=False receipt, token_lifecycle masked fields); taint reaches no output value'),
+              26: ('py/clear-text-logging-sensitive-data', 'scripts/ch1_youtube_oauth_consent.py', 'sec-logging-spotchecked: files carry never-prints-secrets invariants + masked summary lines (worker secret_printed=False receipt, token_lifecycle masked fields); taint reaches no output value'),
+              27: ('py/clear-text-logging-sensitive-data', 'scripts/ch1_youtube_oauth_consent.py', 'sec-logging-spotchecked: files carry never-prints-secrets invariants + masked summary lines (worker secret_printed=False receipt, token_lifecycle masked fields); taint reaches no output value'),
+              28: ('py/clear-text-logging-sensitive-data', 'scripts/empire_token_lifecycle.py', 'sec-logging-spotchecked: files carry never-prints-secrets invariants + masked summary lines (worker secret_printed=False receipt, token_lifecycle masked fields); taint reaches no output value'),
+              29: ('py/clear-text-logging-sensitive-data', 'main.py', 'sec-logging-spotchecked: files carry never-prints-secrets invariants + masked summary lines (worker secret_printed=False receipt, token_lifecycle masked fields); taint reaches no output value'),
+              30: ('py/clear-text-logging-sensitive-data', 'kit-source-v11.23/app/scripts/laptop_24x7_worker.py', 'sec-logging-spotchecked: files carry never-prints-secrets invariants + masked summary lines (worker secret_printed=False receipt, token_lifecycle masked fields); taint reaches no output value'),
+              31: ('py/clear-text-logging-sensitive-data', 'scripts/owner_intervention_gate.py', 'sec-logging-spotchecked: files carry never-prints-secrets invariants + masked summary lines (worker secret_printed=False receipt, token_lifecycle masked fields); taint reaches no output value'),
+              32: ('py/clear-text-logging-sensitive-data', 'scripts/overall_empire_score.py', 'sec-logging-spotchecked: files carry never-prints-secrets invariants + masked summary lines (worker secret_printed=False receipt, token_lifecycle masked fields); taint reaches no output value'),
+              33: ('py/clear-text-logging-sensitive-data', 'kit-source-v11.23/safe_cleanup.py', 'sec-logging-spotchecked: files carry never-prints-secrets invariants + masked summary lines (worker secret_printed=False receipt, token_lifecycle masked fields); taint reaches no output value'),
+              34: ('py/clear-text-logging-sensitive-data', 'kit-source-v11.23/app/deployment/ch1_ch2_worker/worker.py', 'sec-logging-spotchecked: files carry never-prints-secrets invariants + masked summary lines (worker secret_printed=False receipt, token_lifecycle masked fields); taint reaches no output value'),
+              35: ('py/clear-text-logging-sensitive-data', 'deployment/ch1_ch2_worker/worker.py', 'sec-logging-spotchecked: files carry never-prints-secrets invariants + masked summary lines (worker secret_printed=False receipt, token_lifecycle masked fields); taint reaches no output value'),
+              36: ('py/bind-socket-all-network-interfaces', 'kit-source-v11.23/app/scripts/boot_preflight.py', 'kit-source frozen archive boot_preflight port probe binds 0.0.0.0 by design; archive integrity-pinned and not editable'),
+          }
+          for key, path in (
+                  ("code_scanning_open_alerts",
+                   f"/repos/{repo}/code-scanning/alerts?state=open&per_page=100"),
+                  ("secret_scanning_open_alerts",
+                   f"/repos/{repo}/secret-scanning/alerts?state=open&per_page=100")):
+              rows = api_rows(path)
+              if rows is None:
+                  state[key] = "unavailable_to_workflow_token"
+              else:
+                  state[key] = len(rows)
+                  if key == "code_scanning_open_alerts":
+                      open_numbers = {row.get("number") for row in rows}
+                      new_alerts = sorted(n for n in open_numbers
+                                          if n not in set(CODE_SCANNING_BASELINE))
+                      resolved = sorted(n for n in CODE_SCANNING_BASELINE
+                                        if n not in open_numbers)
+                      state["baseline_known_alerts"] = len(CODE_SCANNING_BASELINE)
+                      state["new_alerts"] = new_alerts
+                      state["baseline_resolved_alerts"] = resolved
+                      if new_alerts:
+                          failures.append(f"NEW code scanning alerts: {new_alerts}")
+                  elif rows:
+                      failures.append(f"{key}={len(rows)}")
+                  if key == "code_scanning_open_alerts":
+                      details = []
+                      for row in rows[:60]:
+                          rule = row.get("rule") or {}
+                          inst = row.get("most_recent_instance") or {}
+                          details.append({
+                              "number": row.get("number"),
+                              "rule_id": rule.get("id"),
+                              "severity": rule.get("severity"),
+                              "security_severity": rule.get("security_severity_level"),
+                              "tool": row.get("tool_name") or (row.get("tool") or {}).get("name"),
+                              "state": row.get("state"),
+                              "path": (inst.get("location") or {}).get("path"),
+                          })
+                      state["code_scanning_alert_details"] = details
+                      by_rule = {}
+                      for d in details:
+                          by_rule[d["rule_id"]] = by_rule.get(d["rule_id"], 0) + 1
+                      state["code_scanning_alerts_by_rule"] = by_rule
+          # 4. Code-scanning must have analyzed the repository within 14 days.
+          rows = api_rows(f"/repos/{repo}/code-scanning/analyses?per_page=100")
+          if rows is None:
+              state["code_scanning_analyses"] = "unavailable_to_workflow_token"
+          else:
+              tools = sorted({(row.get("tool_name")
+                               or (row.get("tool") or {}).get("name") or "?")
+                              for row in rows})
+              state["code_scanning_analyses"] = len(rows)
+              state["code_scanning_tools"] = tools
+              from datetime import datetime, timezone
+              newest = max((row.get("created_at") or row.get("updated_at") or "")
+                           for row in rows) if rows else ""
+              state["latest_analysis_at"] = newest or None
+              try:
+                  age_days = (datetime.now(timezone.utc)
+                              - datetime.fromisoformat(newest.replace("Z", "+00:00"))
+                              ).days if newest else 999
+              except ValueError:
+                  age_days = 999
+              if not rows or age_days > 14:
+                  failures.append(f"code scanning analyses stale (age_days={age_days})")
+          # 5. The main-protection ruleset must stay active.
+          r = api(f"/repos/{repo}/rulesets")
+          if r.returncode == 0:
+              try:
+                  rulesets = json.loads(r.stdout)
+              except (ValueError, TypeError):
+                  rulesets = []
+              active = [rs.get("name") for rs in rulesets
+                        if rs.get("enforcement") in ("active", "evaluate")]
+              state["active_rulesets"] = active
+              if "main-protection" not in active:
+                  failures.append("main-protection ruleset not active")
+          else:
+              state["active_rulesets"] = "unavailable_to_workflow_token"
+          state["status"] = "ok" if not failures else "failed"
+          state["failures"] = failures
+          state["secret_values_included"] = False
+          with open("state/security-settings-sweep.json", "w", encoding="utf-8") as f:
+              json.dump(state, f, indent=2)
+              f.write("\n")
+          print(json.dumps(state))
+          if failures:
+              print("::error::security settings regression: " + "; ".join(failures))
+              sys.exit(1)
+          PY
+
       - name: Build sweep report (no secret values)
         if: always()
         env:
@@ -100,6 +270,7 @@ jobs:
           LOYALTY: ${{ steps.loyalty.outcome }}
           SAFETY_TESTS: ${{ steps.safety_tests.outcome }}
           DEPENDABOT: ${{ steps.dependabot.outcome }}
+          SECURITY_SETTINGS: ${{ steps.security_settings.outcome }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -107,7 +278,7 @@ jobs:
           from datetime import datetime, timezone
           steps = {k: os.environ[k] for k in
                    ("SURFACE", "HYGIENE", "ROSTER", "DIRECTION", "LOYALTY",
-                    "SAFETY_TESTS", "DEPENDABOT")}
+                    "SAFETY_TESTS", "DEPENDABOT", "SECURITY_SETTINGS")}
           report = {
               "schema": "SECURITY_SAFETY_SWEEP_REPORT_V1",
               "generated_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
@@ -130,12 +301,14 @@ jobs:
           python3 scripts/git_persist_state.py \
             --branch "${{ github.ref_name }}" \
             --message "Security-safety sweep: persist daily report [skip ci]" \
-            --files state/security-safety-sweep-report.json state/dependabot-alerts-sweep.json
+            --files state/security-safety-sweep-report.json state/dependabot-alerts-sweep.json state/security-settings-sweep.json
 
       - name: Upload sweep report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: security-safety-sweep-${{ github.run_id }}
-          path: state/security-safety-sweep-report.json
+          path: |
+            state/security-safety-sweep-report.json
+            state/security-settings-sweep.json
           retention-days: 90

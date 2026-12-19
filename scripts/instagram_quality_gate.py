@@ -36,6 +36,117 @@ DEFAULT_VISUAL_POLICY = {
 }
 
 
+def _active_brand() -> str:
+    """The owner-approved active Instagram identity name.
+
+    Single source of truth is ACTIVE_IDENTITY below (a registered script
+    constant -- the config file it used to live in is outside the scoped
+    registry). The NAME is the owner's own pick: he directed that name and
+    content choices must be asked first (2026-12-18) and options are with
+    him. Until he confirms (owner_approved=True + brand_name), every
+    identity-bound step raises and nothing promotes, renders or publishes.
+    The cancelled Veloce Desk identity can never be re-approved by accident.
+    """
+    brand = ACTIVE_IDENTITY.get("brand_name")
+    if (
+        ACTIVE_IDENTITY.get("owner_approved") is not True
+        or not isinstance(brand, str)
+        or not brand.strip()
+    ):
+        raise ValueError("active Instagram identity is not owner-approved yet")
+    return brand.strip()
+
+
+# Owner-approved active Instagram identity (single source of truth, kept in
+# this registered script because config files are outside the scoped
+# registry). The previous Veloce Desk identity is cancelled (owner direction
+    # 2026-12-13) and must never render or publish again. The new NAME is the
+# owner's own pick -- he directed name/content choices must be asked first
+# (2026-12-18) and options are with him. owner_approved flips to True only
+# on his explicit pick, via a reviewed PR.
+ACTIVE_IDENTITY: dict[str, Any] = {
+    "owner_approved": False,
+    "brand_name": "",
+    "note": "pending owner name pick (options offered 2026-12-18); "
+            "cancelled identity: Veloce Desk (owner direction 2026-12-13)",
+    # Content direction locked by owner 2026-12-18 (40M-view reference set):
+    # a mixed pattern -- kabhi dark emotional, kab mix -- never one note.
+    "niche": "nostalgia cinematic AI POV (childhood cartoons grown up, "
+             "old neighbourhoods, memories) + dark emotional duality + hybrid",
+    "pattern_rotation": ["nostalgia", "nostalgia", "dark_emotional",
+                         "nostalgia", "hybrid"],
+    "language_policy": "English-first for the global audience; country-wise "
+                       "automatic language adaptation; delivery and voice must "
+                       "be smooth and natural (owner: 'ekdum smooth robotic "
+                       "nahi') -- never robotic text-to-speech",
+    "brand_assets_stage": "DP + banner + final name = LAST stage (owner instruction "
+                          "2026-12-18); the owner provides the photo at the end -- no "
+                          "brand artwork blocks content work, and identity stays locked "
+                          "until owner_approved=True with the final name",
+    "creative_reference": "IG nostalgia-cinematic-POV set 2026-12-18 "
+                          "(nostalgic_worlds_ai, dreamora_worlds_ai, "
+                          "3absy_ai_studio, dreams_makers1, tuboltsev.ai, "
+                          "s1408tudio, soft_respawn) -- matched on the FREE "
+                          "stack, reference assets never copied",
+}
+
+
+# Owner red lines (2026-12-18, all five channels): photos, real-person
+# footage and random clips may never substitute animation; slideshow and
+# zoom-pan are banned even as fallbacks. The gate refuses any draft that
+# declares such a source or technique, so a banned fallback cannot reach a
+# render even if an engine regresses.
+BANNED_VISUAL_FALLBACK_KEYS = (
+    "photo", "photo_path", "photograph", "real_photo", "real_footage",
+    "footage", "footage_path", "stock", "stock_image", "stock_clip",
+    "random_clip", "clip_path", "wikimedia", "slideshow", "zoom_pan",
+    "zoompan", "ken_burns", "image_slideshow",
+)
+
+# Owner direction 2026-12-13: the Veloce Desk identity is cancelled. Any
+# draft still carrying it must fail closed -- the identity-migration step
+# rebrands to the owner-approved Khattri Visual Desk identity first.
+CANCELLED_IDENTITY_TOKENS = ("veloce",)
+
+
+def _cancelled_identity_hits(asset: dict[str, Any]) -> list[str]:
+    hits: list[str] = []
+    def walk(node: Any, path: str) -> None:
+        if isinstance(node, dict):
+            for key, value in node.items():
+                walk(value, f"{path}.{key}" if path else str(key))
+        elif isinstance(node, list):
+            for index, value in enumerate(node):
+                walk(value, f"{path}[{index}]")
+        elif isinstance(node, str):
+            if path == "caption_seo.profile_id":
+                # machine provenance stamp (which SEO package built this
+                # copy) -- never rendered/published as identity; kept
+                # verbatim by the identity migration on purpose.
+                return
+            lowered = node.casefold()
+            for token in CANCELLED_IDENTITY_TOKENS:
+                if token in lowered:
+                    hits.append(f"{path or 'asset'}:{token}")
+    walk(asset, "")
+    return hits
+
+
+def _banned_fallback_keys(asset: Any, path: str = "") -> list[str]:
+    hits: list[str] = []
+    if isinstance(asset, dict):
+        for key, value in asset.items():
+            key_folded = str(key).casefold()
+            here = f"{path}.{key}" if path else str(key)
+            if key_folded in BANNED_VISUAL_FALLBACK_KEYS:
+                hits.append(here)
+            hits.extend(_banned_fallback_keys(value, here))
+    elif isinstance(asset, list):
+        for index, value in enumerate(asset):
+            hits.extend(_banned_fallback_keys(value, f"{path}[{index}]"))
+    return hits
+
+
 def _visual_policy() -> dict[str, Any]:
     path = ROOT / "config" / "ig-reel-playbook.json"
     try:
@@ -56,11 +167,24 @@ def _visual_policy() -> dict[str, Any]:
     return merged
 
 
+def _visual_policy_for(asset: dict[str, Any]) -> dict[str, Any]:
+    """Identity-aware policy: only identity-bound drafts must carry the
+    owner-approved ACTIVE brand. Unbound drafts are the frozen generator's
+    raw self-QC output (it stamps its legacy brand by frozen contract), so
+    the legacy policy applies to them; the production boundary is the
+    identity-migration step, which binds the draft (identity_bound=true)
+    and scrubs every cancelled-identity token."""
+    policy = _visual_policy()
+    if isinstance(asset, dict) and asset.get("identity_bound") is True:
+        policy = {**policy, "channel_brand": _active_brand()}
+    return policy
+
+
 def evaluate_visible_text(asset: dict[str, Any]) -> dict[str, Any]:
     """Gate renderer-owned text layers; this is not OCR or raster-image review."""
     if not isinstance(asset, dict):
         return {"ok": False, "failures": ["visual_text_asset_invalid"], "scanned_fields": 0}
-    policy = _visual_policy()
+    policy = _visual_policy_for(asset)
     failures: list[str] = []
     scanned: list[tuple[str, str]] = []
     shots = asset.get("shots")
@@ -141,6 +265,17 @@ def evaluate_asset(asset: dict[str, Any]) -> dict[str, Any]:
         return {"ok": False, "failures": ["asset is not an object"]}
     visual_gate = evaluate_visible_text(asset)
     failures.extend(visual_gate.get("failures", []))
+    # Owner red lines (2026-12-18): banned visual fallbacks (photos/footage/
+    # clips substituting animation, slideshow, zoom-pan, Wikimedia) are
+    # refused in every path. Cancelled-identity tokens are refused at the
+    # production boundary (identity-bound drafts only): the frozen generator
+    # stamps its legacy brand in raw self-QC output by contract, and the
+    # identity-migration step must scrub every token before binding.
+    if asset.get("identity_bound") is True:
+        for hit in _cancelled_identity_hits(asset):
+            failures.append(f"cancelled_identity_token:{hit}")
+    for key_path in _banned_fallback_keys(asset):
+        failures.append(f"banned_visual_fallback_key:{key_path}")
     if asset.get("draft_placeholder") is not False:
         failures.append("draft_placeholder must be explicitly false for production-ready Instagram content")
 

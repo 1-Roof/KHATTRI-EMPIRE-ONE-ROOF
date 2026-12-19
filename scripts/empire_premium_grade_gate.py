@@ -124,6 +124,28 @@ def _criteria() -> dict[str, list[dict[str, Any]]]:
     }
 
 
+# Owner creative target (2026-12-18, all channels): hit the reference bar's
+# quality AND feel at 80%, with 20% own original creativity. Execution stays
+# original -- reference assets are never copied -- and every existing bar,
+# tier and gate stays exactly as configured. This mix is stamped onto every
+# premium report so no channel can quietly drift from it.
+CREATIVE_MIX = {
+    "reference_quality_and_feel_weight": 0.8,
+    "original_creativity_weight": 0.2,
+    "reference_assets_copied": False,
+    "bars_tiers_gates_unchanged": True,
+    "trading_adaptation": {
+        "reference_quality_and_feel_weight": 0.8,
+        "original_creativity_weight": 0.2,
+        "note": "same 80/20 mix applied to trading in trading's own terms: "
+                "reference-grade quant research rigor and reporting quality "
+                "80% + original strategy/research creativity 20%; every "
+                "existing risk, paper-only and real-money lock bar unchanged",
+    },
+    "source": "owner GO 2026-12-18 (in-conversation)",
+}
+
+
 def is_ch2_premium_100(report: Any) -> bool:
     """Accept only a complete, canonical CH2 100/100 report.
 
@@ -688,6 +710,7 @@ def evaluate(channel: str, *, video_path: Path | None = None,
         "breakdown": breakdown,
         "failures": hard_failures,
         "graded_at_utc": datetime.now(timezone.utc).isoformat(),
+        "creative_mix": CREATIVE_MIX,
         "honesty_boundaries": {
             "authorizes_publish": False,
             "forges_approval": False,

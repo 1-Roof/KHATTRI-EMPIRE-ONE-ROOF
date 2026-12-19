@@ -1,18 +1,30 @@
 {
-  "schema": "CH3_CONTENT_DIRECTION_V1",
-  "channel": "CH3",
-  "niche": "CH3 Research Desk \u2014 vertical short-form (45-90s) deep-dive YouTube-trend explainer/commentary shorts, run like a 24/7 research-team operation. Standalone content identity: its own topics, its own disclosed-AI host voice and its own original visuals. Not a Toonbaazi/CH2 spin-off, no CH2 IP or voice reuse.",
-  "style": "fast-cut, on-screen text with real trend-signal citations, narrated by CH3's own disclosed AI research-host voice (config/ch3-voice-identity.json), rights-cleared against CH3's own asset ledger (config/ch3-asset-rights-ledger.json) instead of CH2's review-status.json.",
-  "persona_type": "disclosed_ai_standalone_research_desk",
-  "disclosed_as_ai": true,
-  "decided_by": "system_autonomous",
-  "decided_at": "2026-11-30T00:00:00Z",
-  "rationale": [
-    "Owner explicitly instructed (2026-11-30) that CH3 is genuine content/research work, framed as a 24/7 research-team operation, structurally separate from CH1, from CH2/Facebook (which intentionally share the same Toonbaazi IP/clips), and from Instagram's own distinct disclosed-AI brand identity.",
-    "The earlier direction (CH3 as a Toonbaazi Shorts spin-off reusing CH2's IP and locked voices) is superseded: it made CH3 structurally dependent on CH2's unresolved rights-clearance gate, which contradicted the owner's instruction that CH3 is its own operation, not a derivative of CH2.",
-    "CH3 now owns its own voice identity (config/ch3-voice-identity.json) and its own asset-rights ledger (config/ch3-asset-rights-ledger.json) for its own original narration/visuals, instead of depending on CH2's review-status.json or voice-casting-lock.json.",
-    "Disclosed-AI framing (not an undisclosed human-passing persona) avoids the same policy/takedown risk already identified for Instagram in docs/MULTI-CHANNEL-VOICE-CONTENT-ALIGNMENT.md section 3, applied here to CH3's own distinct persona_type so it is never confused with Instagram's."
-  ],
-  "honesty_caveat": "This sandbox cannot browse youtube.com directly (network allowlist) to run the 24/7 deep research pass live. scripts/ch3_trend_research.py is a real, tested ranking engine, but it ranks whatever is actually in config/ch3-trend-signals.json; the live 24/7 scanning itself must run from the owner's own always-on machine with real YouTube API/scrape access feeding that file. Nothing here fabricates trend data.",
-  "owner_involvement": "Niche/style/persona direction decided autonomously per standing instruction. The one genuinely owner-facing piece is the voice identity itself (config/ch3-voice-identity.json): a real add_voice audition was run; see that file's own note for whether the owner actively picked or the audition auto-resolved, and the owner can re-audition it at any time."
+ "schema": "CH3_CONTENT_DIRECTION_V1",
+ "channel": "CH3",
+ "niche": "Starlit Beyond Orbit — vertical short-form (45-90s) cinematic anime-style space & sci-fi storytelling shorts: real space missions, discoveries, astronomy/astrophysics and the real science behind sci-fi, told as motivational narrative (Space Between Stars reference bar, 80/20 creative mix). Owner 2026-12-18: space/sci-fi ✅, NASA ❌ — NASA is at most a rights-cleared FACT SOURCE with honest attribution, never the channel identity. Pure-English content. Standalone content identity: its own topics, its own disclosed-AI host voice and its own original visuals; no CH2 IP reuse.",
+ "style": "cinematic anime-style animation with motivational storytelling (Space Between Stars bar: quality, motion, pacing, visual storytelling, sound and feel), on-screen text with real source citations, narrated by CH3's own disclosed AI research-host voice (config/ch3-voice-identity.json), rights-cleared against CH3's own asset ledger (config/ch3-asset-rights-ledger.json). Final visuals carry no AI mention/watermark (mandatory caption/description disclosure only). No photos/footage/clips substituting animation; no Wikimedia/slideshow/zoom-pan fallbacks.",
+ "persona_type": "disclosed_ai_standalone_research_desk",
+ "disclosed_as_ai": true,
+ "decided_by": "owner_directive",
+ "decided_at": "2026-12-18T00:00:00Z",
+ "rationale": [
+  "Owner direction 2026-12-18 (in-conversation): 'CH3 naam ? /space sci-fi ✅and nasa ❌ -- Space Between Stars jaisi cinematic anime-style animation aur motivational storytelling, real space/scifi facts ke saath.' This supersedes the NASA-identity framing; topic scope is real space + sci-fi facts and the visual bar is the Space Between Stars reference at 80% with 20% original creativity (owner GO 2026-12-18).",
+  "Owner explicitly instructed (2026-11-30) that CH3 is genuine content/research work, framed as a 24/7 research-team operation, structurally separate from CH1, from CH2/Facebook (which intentionally share the same Toonbaazi IP/clips), and from Instagram's own distinct disclosed-AI brand identity.",
+  "The earlier direction (CH3 as a Toonbaazi Shorts spin-off reusing CH2's IP and locked voices) is superseded: it made CH3 structurally dependent on CH2's unresolved rights-clearance gate, which contradicted the owner's instruction that CH3 is its own operation, not a derivative of CH2.",
+  "CH3 now owns its own voice identity (config/ch3-voice-identity.json) and its own asset-rights ledger (config/ch3-asset-rights-ledger.json) for its own original narration/visuals, instead of depending on CH2's review-status.json or voice-casting-lock.json.",
+  "Disclosed-AI framing (not an undisclosed human-passing persona) avoids the same policy/takedown risk already identified for Instagram in docs/MULTI-CHANNEL-VOICE-CONTENT-ALIGNMENT.md section 3, applied here to CH3's own distinct persona_type so it is never confused with Instagram's."
+ ],
+ "honesty_caveat": "This sandbox cannot browse youtube.com directly (network allowlist) to run the 24/7 deep research pass live. scripts/ch3_trend_research.py is a real, tested ranking engine, but it ranks whatever is actually in config/ch3-trend-signals.json; the live 24/7 scanning itself must run from the owner's own always-on machine with real YouTube API/scrape access feeding that file. Nothing here fabricates trend data.",
+ "owner_involvement": "Niche/style/persona direction decided autonomously per standing instruction. The one genuinely owner-facing piece is the voice identity itself (config/ch3-voice-identity.json): a real add_voice audition was run; see that file's own note for whether the owner actively picked or the audition auto-resolved, and the owner can re-audition it at any time.",
+ "display_name": "Starlit Beyond Orbit",
+ "short_description": "Infinite space sci-fi stories",
+ "content_language": "en-pure",
+ "name_status": "decided by owner 2026-12-18 — 'Starlit Beyond Orbit' (owner combined the offered options); short description 'Infinite space sci-fi stories'; content language pure English.",
+ "name_provenance": {
+  "decided_by": "owner",
+  "decided_at": "2026-12-18",
+  "decision": "owner combined the offered options into 'Starlit Beyond Orbit' and set the short description 'infinite space scifi stories' with pure-English content",
+  "previous_name": "CH3 Research Desk (superseded; never in published text)"
+ },
+ "brand_assets_stage": "DP + banner artwork is the FINAL production stage, after the content pipeline (owner instruction 2026-12-18). No brand artwork blocks content work."
 }

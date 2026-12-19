@@ -46,7 +46,7 @@ jobs:
           stop="${stop#"${stop%%[![:space:]]*}"}"
           stop="${stop%"${stop##*[![:space:]]}"}"
           case "$stop" in 1|true|yes|stop) echo 'CONTROL PLANE STOPPED'; exit 2;; esac
-          test "$GITHUB_REPOSITORY" = 'praveenkhattri51296-beep/KHATTRI-EMPIRE-ONE-ROOF'
+          test "$GITHUB_REPOSITORY" = '1-Roof/KHATTRI-EMPIRE-ONE-ROOF'
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             test "$PR_NUMBER" = 64
             test "$PR_HEAD_REF" = 'arena/7ddb0b1d-youtube-uploader'
@@ -81,7 +81,7 @@ jobs:
           entries = head_workflow['entries']
           assert len(entries) == 1 and entries[0]['mode'] == '100644' and entries[0]['type'] == 'blob'
           assert re.fullmatch(r'[0-9a-f]{40}', entries[0]['sha'])
-          assert comment['id'] == 6879441618 and comment['author'] == 'praveenkhattri51296-beep'
+          assert comment['id'] == 6879441618 and comment['author'] == '1-Roof'
           assert comment['issue_url'] == 'https://api.github.com/repos/' + repo + '/issues/64'
           assert hashlib.sha256(comment['body'].encode()).hexdigest() == '61ba75d7a080cd7937649e7dcaf7f2e14d673bf89f3fe6436d0e7ee869db3dad'
           PY
@@ -334,7 +334,7 @@ jobs:
           from dataclasses import dataclass
           from pathlib import Path
           
-          OWNER = 'praveenkhattri51296-beep'
+          OWNER = '1-Roof'
           REPO_NAME = 'KHATTRI-EMPIRE-ONE-ROOF'
           REPOSITORY = OWNER + '/' + REPO_NAME
           MARKER = 'OWNER_SCOPED_PR_VALIDATION_V1'
@@ -2377,7 +2377,7 @@ jobs:
           # BEGIN CLEAN-RUNNER SCOPED RECHECK
           import base64, hashlib, json, os, re, sys, types, urllib.request
           from pathlib import Path
-          repo = 'praveenkhattri51296-beep/KHATTRI-EMPIRE-ONE-ROOF'
+          repo = '1-Roof/KHATTRI-EMPIRE-ONE-ROOF'
           sha = os.environ.get('GITHUB_WORKFLOW_SHA', '')
           token = os.environ.get('GH_TOKEN', '')
           if not re.fullmatch(r'[0-9a-f]{40}', sha) or not token or any(c in token for c in '\r\n'):
@@ -2464,7 +2464,7 @@ jobs:
           # BEGIN CLEAN-RUNNER SCOPED RECHECK
           import base64, hashlib, json, os, re, sys, types, urllib.request
           from pathlib import Path
-          repo = 'praveenkhattri51296-beep/KHATTRI-EMPIRE-ONE-ROOF'
+          repo = '1-Roof/KHATTRI-EMPIRE-ONE-ROOF'
           sha = os.environ.get('GITHUB_WORKFLOW_SHA', '')
           token = os.environ.get('GH_TOKEN', '')
           if not re.fullmatch(r'[0-9a-f]{40}', sha) or not token or any(c in token for c in '\r\n'):
@@ -2536,7 +2536,7 @@ jobs:
           import json, os, re, subprocess, sys
           from pathlib import Path
           SHA = re.compile(r'[0-9a-f]{40}\Z')
-          REPOSITORY = 'praveenkhattri51296-beep/KHATTRI-EMPIRE-ONE-ROOF'
+          REPOSITORY = '1-Roof/KHATTRI-EMPIRE-ONE-ROOF'
           WORKFLOW = '.github/workflows/control-plane.yml'
           MAIN_REF = 'refs/heads/main'
           SCOPED_PATHS = (

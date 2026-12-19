@@ -24,7 +24,7 @@ except ModuleNotFoundError:
 # This empire's own GitHub repository, matching the constants used by
 # empire_auto_updater.py and empire_auto_merge.py. Non-secret; used only to
 # build the fixed github.com capability-advertisement URL below.
-DEFAULT_REPOSITORY = 'praveenkhattri51296-beep/KHATTRI-EMPIRE-ONE-ROOF'
+DEFAULT_REPOSITORY = '1-Roof/KHATTRI-EMPIRE-ONE-ROOF'
 
 MAX_CAPABILITY_BYTES = 65_536
 

@@ -16,7 +16,7 @@ class TestEmpireMasterScalingAndSEO(unittest.TestCase):
 
     def test_schema_and_owner(self):
         self.assertEqual(self.data.get("schema"), "KHATTRI_EMPIRE_MASTER_SCALING_AND_SEO_V1")
-        self.assertEqual(self.data.get("owner"), "Praveen Khattri")
+        self.assertEqual(self.data.get("owner"), "Sovereign Owner")
         self.assertEqual(self.data.get("core_command"), "/empire")
 
     def test_exponential_cadence_ladder_powers_of_two(self):

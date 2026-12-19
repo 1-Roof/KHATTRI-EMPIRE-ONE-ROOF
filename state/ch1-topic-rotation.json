@@ -1,11 +1,5 @@
 {
   "used_topic_ids": [
-    "double-bind",
-    "moving-baseline",
-    "withholding-affection",
-    "constant-criticism",
-    "attention-as-currency",
-    "apology-cycle",
     "hyperviligance",
     "self-silencing",
     "moral-licensing",
@@ -82,6 +76,12 @@
     "silent-resentment",
     "guilt-farming",
     "ambiguous-threat",
-    "baiting"
+    "baiting",
+    "double-bind",
+    "moving-baseline",
+    "withholding-affection",
+    "constant-criticism",
+    "attention-as-currency",
+    "apology-cycle"
   ]
 }

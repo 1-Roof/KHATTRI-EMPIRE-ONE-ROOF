@@ -4,7 +4,7 @@
 
 | Kahan | Kya milega |
 | --- | --- |
-| [GitHub main](https://github.com/praveenkhattri51296-beep/youtube-uploader/tree/main) | Reviewed code ka source. Merge ya green check, laptop install ka proof nahi. |
+| [GitHub main](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/tree/main) | Reviewed code ka source. Merge ya green check, laptop install ka proof nahi. |
 | [Drive · V1 home](https://drive.google.com/drive/folders/1X952KgV2ZT8PTT92eJvLkiynUa_AcdW0) | `01-CORE-KIT`: sirf ek independently approved release trio. `09-VERSION-HISTORY`: purane versions, run ya update ke liye nahi. |
 | [Drive · runtime proof](https://drive.google.com/drive/folders/14rr3k4X3Ywi5iSAmMpohnIaAxC498Qs2) | Fresh laptop proof ka alag folder. Khaali ya purana proof means unverified, not offline. |
 | [Dropbox · V1 home](https://www.dropbox.com/home/OWNER-AUTO-HOME/KHATTRI%20SUPREME%20V1) | Backup/reference. Isko doosra update feed mat samjho. |

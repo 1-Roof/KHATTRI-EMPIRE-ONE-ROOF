@@ -24,7 +24,7 @@ import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
-OWNER = 'praveenkhattri51296-beep'
+OWNER = '1-Roof'
 REPO_NAME = 'KHATTRI-EMPIRE-ONE-ROOF'
 REPOSITORY = OWNER + '/' + REPO_NAME
 MARKER = 'OWNER_SCOPED_PR_VALIDATION_V1'

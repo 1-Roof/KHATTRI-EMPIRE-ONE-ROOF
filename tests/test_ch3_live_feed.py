@@ -1,7 +1,9 @@
 """CH3 live feed: cleaning must not invent text and must bound its length."""
 from __future__ import annotations
 
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -237,9 +239,10 @@ class TopicDirectionTests(unittest.TestCase):
         self.assertEqual(picked["url"], "https://s.example/4")
 
     def test_off_niche_general_item_never_ships(self):
-        # Re-pin (2026-12-15): the niche is Space/NASA ONLY -- anime-
-        # motivation no longer alternates in as a topic. A general
-        # non-AI story is still off-niche, so the pool holds honestly.
+        # Re-pin (2026-12-18): the niche is REAL SPACE + SCI-FI facts only
+        # (owner: space/sci-fi ✅, NASA ❌ as identity) -- anime-motivation
+        # never alternates in as a topic. A general non-AI story is still
+        # off-niche, so the pool holds honestly.
         import tempfile
         from pathlib import Path as _P
 
@@ -248,6 +251,19 @@ class TopicDirectionTests(unittest.TestCase):
         ]
         with tempfile.TemporaryDirectory() as td:
             self.assertIsNone(feed.pick_unseen_item(items, root=_P(td)))
+
+    def test_scifi_and_space_science_titles_are_on_theme(self):
+        # Owner direction 2026-12-18: real space/sci-fi facts are CH3's
+        # topic scope (not a NASA-identity channel).
+        for title in (
+            "How interstellar travel bends real physics",
+            "The science behind classic sci-fi warp drives",
+            "Astronomers map a habitable-zone exoplanet",
+            "Astrophysics of black holes explained",
+        ):
+            with self.subTest(title=title):
+                self.assertTrue(feed._space_theme_item(
+                    {"source_name": "Space.com", "title": title}))
 
     def test_anime_feed_is_removed_with_the_space_only_topic(self):
         # Owner direction 2026-12-15: Space/NASA is CH3's common topic and
@@ -693,3 +709,64 @@ class PageChromeAndTitleTagTests(unittest.TestCase):
             feed._split_sentences("Dr. Smith agreed with the plan."),
             ["Dr. Smith agreed with the plan."],
         )
+
+
+_SIGNAL_RSS = b"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>NASA Breaking</title>
+<item>
+  <title>Artemis II Telemetry Milestone Completed Ahead of Orbit Test</title>
+  <link>https://www.nasa.gov/missions/artemis/artemis-ii-telemetry-milestone</link>
+  <description>Engineers completed full end to end telemetry verification across deep space relay stations. Next integration step begins this month.</description>
+</item>
+</channel></rss>
+"""
+
+
+class SignalRecordingTests(unittest.TestCase):
+    """Every successful fetch records contract-compliant, hash-bound signals."""
+
+    def _prepared_root(self, tmp: str) -> Path:
+        root = Path(tmp)
+        (root / "config").mkdir()
+        (root / "state").mkdir()
+        for fname in (
+            "ch3-content-direction.json",
+            "ch3-voice-identity.json",
+            "ch3-asset-rights-ledger.json",
+            "owner-voice-theme-preferences.json",
+        ):
+            (root / "config" / fname).write_text(
+                (ROOT / "config" / fname).read_text(encoding="utf-8"),
+                encoding="utf-8",
+            )
+        return root
+
+    def test_successful_fetch_records_a_contract_compliant_signal(self):
+        items = feed.parse_rss_items(_SIGNAL_RSS, "NASA Breaking")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self._prepared_root(tmp)
+            res = feed.run_live(root=root, items=items, advance_rotation=True)
+            self.assertTrue(res["ok"], res)
+            doc = json.loads(
+                (root / "config" / "ch3-trend-signals.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(doc["schema"], "CH3_TREND_SIGNALS_V1")
+            self.assertEqual(doc["channel"], "CH3")
+            self.assertEqual(doc["feed_state"], "LIVE_SOURCE_ATTRIBUTED")
+            self.assertTrue(doc["network_fetch_performed"])
+            rows = doc["signals"]
+            self.assertGreaterEqual(len(rows), 1)
+            for field in ("signal_id", "topic", "observed_at_utc", "source_url",
+                          "snapshot_path", "snapshot_sha256", "evidence_state"):
+                self.assertIn(field, rows[0])
+            self.assertTrue(rows[0]["source_url"].startswith("https://"))
+            self.assertEqual(len(rows[0]["snapshot_sha256"]), 64)
+            self.assertEqual(rows[0]["evidence_state"], "hash_bound_snapshot")
+
+    def test_the_feed_template_state_is_always_honestly_named(self):
+        doc = json.loads((ROOT / "config" / "ch3-trend-signals.json").read_text(encoding="utf-8"))
+        self.assertIn(doc["feed_state"], ("LIVE_SOURCE_ATTRIBUTED", "EMPTY_NO_LIVE_SOURCE"))
+        self.assertEqual(doc["schema"], "CH3_TREND_SIGNALS_V1")
+        self.assertEqual(doc["channel"], "CH3")
+        self.assertIn("signals", doc)
+        self.assertNotIn("no live feed adapter", json.dumps(doc).lower())

@@ -38,16 +38,21 @@ ROTATION_STATE_REL = Path("state/ch3-topic-rotation.json")
 SIGNALS_REL = Path("config/ch3-trend-signals.json")
 VOICE_IDENTITY_REL = Path("config/ch3-voice-identity.json")
 DAILY_DRAFT_REL = Path("ch3/production/daily/CH3-DAILY-LATEST.json")
+# Mirrors config/ch3-trend-feed-contract.json (CH3_TREND_FEED_CONTRACT_V1).
+SIGNAL_FRESHNESS_HOURS_MAX = 72
+SIGNAL_ROWS_MAX = 30
 
-# Owner niche rule (re-pin 2026-12-15): Space/NASA is CH3's COMMON
-# topic -- real space missions, discoveries and human journeys as
-# engaging motivational storytelling. Unrelated anime-motivation
-# stories no longer alternate in as a second theme (the 2026-12-14
-# "abse anime" alternation is superseded); anime is a VISUAL style
-# option, never a topic. AI-topic stories stay banned outright
-# (_ai_topic_title), and pick_unseen_item() requires space-theme
-# eligibility with a fail-closed hold when nothing space-themed is
-# left.
+# Owner niche rule (re-pin 2026-12-18): REAL SPACE + SCI-FI facts are
+# CH3's topic -- space missions, discoveries, astronomy/astrophysics and
+# real science behind sci-fi, told as cinematic anime-style motivational
+# storytelling (Space Between Stars reference bar, 80/20 creative mix).
+# Owner 2026-12-18: "space/sci-fi ✅ and nasa ❌" -- NASA is at most a
+# rights-cleared FACT SOURCE with honest attribution, never the channel
+# identity or branding. The channel NAME is the owner's own pick (pending).
+# Unrelated anime-motivation stories stay excluded as a topic (anime is a
+# VISUAL style option, never a topic). AI-topic stories stay banned
+# outright (_ai_topic_title), and pick_unseen_item() requires space/sci-fi
+# theme eligibility with a fail-closed hold when nothing themed is left.
 LIVE_FEEDS: tuple[tuple[str, str], ...] = (
     ("NASA Breaking", "https://www.nasa.gov/rss/dyn/breaking_news.rss"),
     ("Space.com", "https://www.space.com/feeds/all"),
@@ -166,7 +171,7 @@ def interleave_by_source(items: list[dict[str, str]]) -> list[dict[str, str]]:
 
 def fetch_live_items(feeds: tuple[tuple[str, str], ...] = LIVE_FEEDS, timeout: int = 12) -> list[dict[str, str]]:
     collected: list[dict[str, str]] = []
-    headers = {"User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/praveenkhattri51296-beep/youtube-uploader)"}
+    headers = {"User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF)"}
     for name, feed_url in feeds:
         try:
             req = urllib.request.Request(feed_url, headers=headers)
@@ -179,7 +184,7 @@ def fetch_live_items(feeds: tuple[tuple[str, str], ...] = LIVE_FEEDS, timeout: i
 
 
 def _fetch_page_html(url: str, timeout: int = 15) -> str:
-    headers = {"User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/praveenkhattri51296-beep/youtube-uploader)"}
+    headers = {"User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF)"}
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read(400_000).decode("utf-8", "replace")
@@ -595,7 +600,10 @@ _AI_TOPIC_TITLE_RE = re.compile(
 _SPACE_THEME_TITLE_RE = re.compile(
     r"(?i)\b(?:nasa|space|orbit|orbital|lunar|moon|mars|rocket|satellite|"
     r"telescope|galaxy|nebula|astronaut|cosmos|asteroid|comet|exoplanet|"
-    r"solar system|spacex|launch pad)\b"
+    r"solar system|spacex|launch pad|sci-fi|scifi|science fiction|"
+    r"interstellar|black hole|quasar|dark matter|dark energy|supernova|"
+    r"starship|rover|probe|observatory|astronomy|astrophysics|cosmology|"
+    r"exoplanets|habitable zone|light year|light-year)\b"
 )
 # Anime / motivation title classifier (re-purposed 2026-12-15): this no
 # longer qualifies a shipping niche -- it LABELS anime-motivation
@@ -719,6 +727,84 @@ def pick_unseen_item(
     return chosen_with_ed
 
 
+def _record_signal(root: Path, draft: dict[str, Any], *, snapshot_path: str) -> None:
+    """Record this real fetch as contract-compliant, source-attributed signals.
+
+    The channel-kit lane gate refuses CH3 while the live trend feed in
+    ``config/ch3-trend-signals.json`` is empty. Every row here is copied from
+    the preserved fetch evidence in the draft (CH3_SOURCE_EVIDENCE_V1) --
+    nothing is invented: the https URL, the captured UTC time and the
+    snapshot text hash come straight from the fetch, and each row is bound to
+    the file that still holds its exact snapshot text. Rows past the
+    contract's 72-hour freshness window stay as named history and are marked
+    stale, never deleted silently.
+    """
+    evidence = draft.get("source_evidence")
+    sources = evidence.get("sources") if isinstance(evidence, dict) else None
+    if not isinstance(sources, list):
+        sources = []
+    path = root / SIGNALS_REL
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(doc, dict):
+            doc = {}
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        doc = {}
+    rows = doc.get("signals")
+    rows = [row for row in rows if isinstance(row, dict)] if isinstance(rows, list) else []
+    now = datetime.now(timezone.utc)
+    topic_id = str(draft.get("topic_id") or "signal")
+    for index, src in enumerate(sources):
+        if not isinstance(src, dict):
+            continue
+        url = str(src.get("url") or "")
+        if not url.startswith("https://"):
+            continue
+        signal_id = f"{topic_id}-{index + 1}"
+        rows = [row for row in rows if row.get("signal_id") != signal_id]
+        rows.append({
+            "signal_id": signal_id,
+            "topic": str(draft.get("title") or src.get("title") or "")[:200],
+            "observed_at_utc": str(
+                src.get("captured_at_utc") or now.isoformat().replace("+00:00", "Z")
+            ),
+            "source_url": url,
+            "snapshot_path": snapshot_path,
+            "snapshot_sha256": str(src.get("content_sha256") or ""),
+            "evidence_state": "hash_bound_snapshot",
+        })
+    kept: list[dict[str, Any]] = []
+    for row in rows[-SIGNAL_ROWS_MAX:]:
+        row = dict(row)
+        try:
+            observed = datetime.fromisoformat(
+                str(row.get("observed_at_utc")).replace("Z", "+00:00")
+            )
+            age_hours = (now - observed).total_seconds() / 3600.0
+        except ValueError:
+            age_hours = float("inf")
+        if age_hours > SIGNAL_FRESHNESS_HOURS_MAX:
+            row["evidence_state"] = "stale_freshness_window_passed"
+        kept.append(row)
+    kept.sort(key=lambda row: str(row.get("observed_at_utc")), reverse=True)
+    document = {
+        "schema": "CH3_TREND_SIGNALS_V1",
+        "channel": "CH3",
+        "feed_state": "LIVE_SOURCE_ATTRIBUTED" if kept else "EMPTY_NO_LIVE_SOURCE",
+        "signals": kept,
+        "network_fetch_performed": True,
+        "truth": (
+            "Live primary-source signals recorded by ch3_live_feed.py from "
+            "preserved fetch evidence: each row's snapshot_sha256 binds it to "
+            "the captured text at snapshot_path. Rows past the 72h freshness "
+            "window are marked stale, never deleted silently."
+        ),
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n",
+                    encoding="utf-8")
+
+
 def run_live(
     *,
     root: Path = ROOT,
@@ -779,6 +865,11 @@ def run_live(
     target = out_path or (root / DAILY_DRAFT_REL)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(draft, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    snapshot_rel = (
+        str(target.relative_to(root)) if target.is_relative_to(root) else str(target)
+    )
+    _record_signal(root, draft, snapshot_path=snapshot_rel)
 
     return {
         "ok": True,

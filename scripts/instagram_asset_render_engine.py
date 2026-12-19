@@ -23,6 +23,7 @@ import importlib.util
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -530,6 +531,98 @@ def _draw_karaoke_caption(
             cursor_x += ww
 
 
+def _quality_gate_module():
+    """Load instagram_quality_gate (package or sibling execution)."""
+    try:
+        from scripts import instagram_quality_gate as gate
+        return gate
+    except ModuleNotFoundError:
+        spec = importlib.util.spec_from_file_location(
+            "instagram_quality_gate",
+            Path(__file__).resolve().with_name("instagram_quality_gate.py"))
+        gate = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(gate)
+        return gate
+
+
+def active_brand_name() -> str:
+    """Owner-approved active Instagram identity name (single source of truth
+    lives in instagram_quality_gate.ACTIVE_IDENTITY)."""
+    return _quality_gate_module()._active_brand()
+
+
+def apply_active_identity(asset: dict) -> dict:
+    """Rebrand a generated draft to the owner-approved active Instagram identity.
+
+    The upstream generator (scripts/instagram_content_pipeline.py) is frozen
+    outside the scoped registry and still stamps the cancelled Veloce Desk
+    identity. This function is the fail-closed identity boundary: every
+    identity string is rewritten to the owner-approved Khattri Visual Desk
+    identity (combo direction sample 2026-12-12, explicit GO 2026-12-18),
+    and if any cancelled token survives anywhere in the document the
+    migration raises so the run stops before gates, render or publish.
+    """
+    if not isinstance(asset, dict):
+        raise ValueError("identity migration requires a draft object")
+    brand = active_brand_name()
+    hashtag = "#" + brand.replace(" ", "")
+
+    replacements = (
+        ("Disclosed AI visual storydesk by Veloce Desk.",
+         f"Disclosed AI visual storydesk by {brand}."),
+        ("Made with disclosed AI tools by Veloce Desk.",
+         f"Made with disclosed AI tools by {brand}."),
+        ("#VeloceDesk", hashtag),
+        ("Veloce Desk", brand),
+        ("VELOCE DESK", brand.upper()),
+        ("veloce desk", brand.casefold()),
+    )
+
+    def scrub(text: str) -> str:
+        def repl(match: "re.Match[str]") -> str:
+            token = match.group(0)
+            core = re.sub(r"[ _-]", "", token).casefold()
+            if core.endswith("desk"):
+                tight = brand.replace(" ", "")
+                return ("#" + tight) if token.startswith("#") else tight
+            return brand.split()[0]
+        return re.sub(r"#?veloce(?:[ _-]?desk)?", repl, text, flags=re.I)
+
+    def rewrite(node: Any) -> Any:
+        if isinstance(node, dict):
+            return {str(k): rewrite(v) for k, v in node.items()}
+        if isinstance(node, list):
+            return [rewrite(v) for v in node]
+        if isinstance(node, str):
+            out = scrub(node)
+            for old, new in replacements:
+                out = out.replace(old, new)
+            return out
+        return node
+
+    migrated = rewrite(asset)
+    migrated["studio_brand"] = brand.upper()
+    migrated["identity_bound"] = True
+    # caption_seo.profile_id is a machine provenance stamp (which SEO
+    # package built this copy) -- never rendered, never published as
+    # identity. Keep it verbatim so the caption/SEO validator's package
+    # identity check stays intact; every real identity string is scrubbed.
+    original_seo = asset.get("caption_seo") if isinstance(asset.get("caption_seo"), dict) else None
+    migrated_seo = migrated.get("caption_seo") if isinstance(migrated.get("caption_seo"), dict) else None
+    if original_seo is not None and migrated_seo is not None \
+            and isinstance(original_seo.get("profile_id"), str):
+        migrated_seo["profile_id"] = original_seo["profile_id"]
+    residue_doc = json.loads(json.dumps(migrated))
+    if isinstance(residue_doc.get("caption_seo"), dict):
+        residue_doc["caption_seo"]["profile_id"] = ""
+    residue = json.dumps(residue_doc, ensure_ascii=False).casefold()
+    if "veloce" in residue:
+        raise ValueError(
+            "cancelled identity token survived migration — refusing to render"
+        )
+    return migrated
+
+
 def _render_cinema_frame(
     *,
     width: int,
@@ -548,7 +641,7 @@ def _render_cinema_frame(
     blend_alpha: float = 1.0,
     caption_cues: list[dict[str, Any]] | None = None,
     current_time_s: float = 0.0,
-    brand_tag: str = "VELOCE DESK",
+    brand_tag: str | None = None,
     edition_index: int = 1,
     layout_mode: str | None = None,
     fonts: dict[str, Any] | None = None,
@@ -668,7 +761,13 @@ def _render_cinema_frame(
     # 3. Minimalist Editorial Masthead
     mast_y = max(34, int(height * 0.048))
     mast_ink = (86, 58, 60, 235) if is_nostalgia else (248, 250, 255, 235)
-    draw.text((pad_x, mast_y), brand_tag.upper(), fill=mast_ink, font=fonts["badge"])
+    try:
+        resolved_brand = brand_tag or active_brand_name()
+    except ValueError:
+        # No owner-approved identity yet: draw NO masthead rather than any
+        # unapproved or cancelled brand (owner rule 2026-12-13/18).
+        resolved_brand = brand_tag or ""
+    draw.text((pad_x, mast_y), resolved_brand.upper(), fill=mast_ink, font=fonts["badge"])
 
     # 4. Three-second design-grade HOOK/VALUE/SOLUTION/CTA glass card.
     card_box: tuple[int, int, int, int] | None = None

@@ -321,7 +321,7 @@ must not imply independent review or protected access.
 
 ```text
 OWNER_SCOPED_PR_VALIDATION_V1
-{"schema":"OWNER_SCOPED_PR_VALIDATION_V1","owner":"praveenkhattri51296-beep","repository":"praveenkhattri51296-beep/youtube-uploader","pull_request":<number>,"branch":"<head-ref>","base_sha":"<base-sha>","head_sha":"<head-sha>","checkout":"shallow-sparse-current-tree","protected_reads_authorized":false,"history_blob_reads_authorized":false,"youtube_publish_authorized":false,"independent_review_claimed":false}
+{"schema":"OWNER_SCOPED_PR_VALIDATION_V1","owner":"1-Roof","repository":"1-Roof/KHATTRI-EMPIRE-ONE-ROOF","pull_request":<number>,"branch":"<head-ref>","base_sha":"<base-sha>","head_sha":"<head-sha>","checkout":"shallow-sparse-current-tree","protected_reads_authorized":false,"history_blob_reads_authorized":false,"youtube_publish_authorized":false,"independent_review_claimed":false}
 ```
 
 ### The marker line may end in LF or CR LF

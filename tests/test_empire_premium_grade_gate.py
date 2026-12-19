@@ -42,6 +42,18 @@ class PremiumGradeGateTests(unittest.TestCase):
         self.assertFalse(r["ok"])
         self.assertEqual(r["score"], 0)
 
+    def test_creative_mix_is_stamped_80_reference_20_original(self):
+        """Owner GO 2026-12-18: reference quality+feel 80%, own originality
+        20%, reference assets never copied, all other bars/tiers/gates
+        unchanged. Every premium report carries the mix."""
+        from scripts.empire_premium_grade_gate import CREATIVE_MIX, evaluate
+        self.assertEqual(CREATIVE_MIX["reference_quality_and_feel_weight"], 0.8)
+        self.assertEqual(CREATIVE_MIX["original_creativity_weight"], 0.2)
+        self.assertFalse(CREATIVE_MIX["reference_assets_copied"])
+        self.assertTrue(CREATIVE_MIX["bars_tiers_gates_unchanged"])
+        report = evaluate("CH3", draft={"hook": "x", "caption": "y"}, extra={})
+        self.assertEqual(report["creative_mix"], CREATIVE_MIX)
+
     def test_no_evidence_scores_zero_honestly(self):
         r = pg.evaluate("CH1")
         self.assertEqual(r["score"], 0)

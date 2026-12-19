@@ -76,6 +76,39 @@ class SweepWorkflowTests(unittest.TestCase):
         self.assertIn('"LOYALTY"', self.text)
         self.assertIn("KHATTRI sole-owner lock", self.text)
 
+    def test_security_settings_surface_is_verified_daily(self):
+        self.assertIn("id: security_settings", self.text)
+        self.assertIn("SECURITY_SETTINGS: ${{ steps.security_settings.outcome }}", self.text)
+        self.assertIn('"SECURITY_SETTINGS"', self.text)
+        for needle in ("private-vulnerability-reporting",
+                       "code-scanning/alerts",
+                       "secret-scanning/alerts",
+                       "code-scanning/analyses",
+                       "main-protection",
+                       "state/security-settings-sweep.json",
+                       "unavailable_to_workflow_token"):
+            with self.subTest(needle=needle):
+                self.assertIn(needle, self.text)
+
+    def test_security_settings_failures_are_named_not_pap(self):
+        self.assertIn('"secret_values_included": False', self.text)
+        self.assertIn("security settings regression", self.text)
+        self.assertIn("private vulnerability reporting is OFF", self.text)
+        self.assertIn("main-protection ruleset not active", self.text)
+        self.assertIn("code scanning analyses stale", self.text)
+        self.assertIn("code_scanning_alert_details", self.text)
+        self.assertIn("code_scanning_alerts_by_rule", self.text)
+
+    def test_code_scanning_alerts_are_baseline_named_and_new_fails(self):
+        self.assertIn("CODE_SCANNING_BASELINE", self.text)
+        self.assertIn("NEW code scanning alerts", self.text)
+        self.assertIn("baseline_resolved_alerts", self.text)
+        self.assertIn("baseline_known_alerts", self.text)
+        entries = re.findall(r"\n\s+(\d+): \('(?:py|js)/", self.text)
+        self.assertEqual(len(entries), 36, "every known alert stays named in the baseline")
+        self.assertEqual(sorted(map(int, entries)), list(range(1, 37)))
+        self.assertIn("not editable", self.text)
+
 
 if __name__ == "__main__":
     unittest.main()

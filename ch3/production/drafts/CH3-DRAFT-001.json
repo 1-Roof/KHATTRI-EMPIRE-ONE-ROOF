@@ -1,46 +1,147 @@
 {
-  "slot_id": "CH3-DRAFT-001",
-  "generated_by": "ch3_decision_engine_v2",
-  "draft_placeholder": true,
-  "hook": "You won't believe why this topic is blowing up right now",
-  "logline": "An AI-researched, fast-cut, on-screen text with real trend-signal citations, narrated by CH3's own disclosed AI research-host voice (config/ch3-voice-identity.json), rights-cleared against CH3's own asset ledger (config/ch3-asset-rights-ledger.json) instead of CH2's review-status.json. CH3 Research Desk short breaking down a real trending topic end-to-end.",
+  "slot_id": "CH3-DAILY-LATEST",
+  "topic_id": "b5e4040e6583",
+  "edition_index": 66,
+  "title": "NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring midair deployment #Shorts",
+  "source_domain": "SPACE.COM",
+  "generated_by": "ch3_live_feed_v1",
+  "generated_at": "2026-12-19T05:43:58+00:00",
+  "draft_placeholder": false,
+  "duration_seconds": 36.0,
+  "duration_source": "estimated_from_shot_count_and_renderer_constant",
+  "duration_seconds_estimated": true,
+  "hook": "What would you verify first in NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring midair deployment. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What would you verify first in NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring?\n\nSkyFall aims to take the Ingenuity helicopter's design to soar further on Mars, with three helicopters soaring in Red Planet skies.\n\nSource: https://www.space.com/technology/aerospace/nasa-tests-skyfall-mars-helicopters-in-wind-tunnel-ahead-of-daring-midair-deployment-video\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "caption_seo": {
+    "schema": "CAPTION_SEO_PACKAGE_V1",
+    "channel_id": "CH3",
+    "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
+    "platform": "YouTube Shorts",
+    "locale": "en-IN",
+    "seo_title": "NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring midair deployment #Shorts",
+    "hook": "What would you verify first in NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring?",
+    "caption": "What would you verify first in NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring?\n\nSkyFall aims to take the Ingenuity helicopter's design to soar further on Mars, with three helicopters soaring in Red Planet skies.\n\nSource: https://www.space.com/technology/aerospace/nasa-tests-skyfall-mars-helicopters-in-wind-tunnel-ahead-of-daring-midair-deployment-video\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "SkyFall",
+    "search_terms": [
+      "SkyFall",
+      "Mars",
+      "helicopters",
+      "NASA",
+      "tests",
+      "wind",
+      "tunnel",
+      "ahead",
+      "daring",
+      "verify",
+      "first",
+      "aims"
+    ],
+    "hashtags": [
+      "#Shorts",
+      "#DeepTrace",
+      "#Science",
+      "#TechNews"
+    ],
+    "cta": "What would you check next? Share your question below.",
+    "source_channel": "CH3",
+    "source_sha256": "aa116675ec8e709edbaaf648c02d83c171994725489c33fc443e1850c394e697",
+    "source_based_terms_only": true,
+    "viral_outcome_guaranteed": false,
+    "external_trend_data_used": false,
+    "analytics_used": false,
+    "external_network_calls": 0,
+    "publish_authorized": false,
+    "review_required": true,
+    "truncation": {
+      "title": false,
+      "hook": false,
+      "caption": false
+    },
+    "truth": "Packaging suggestions only; no virality, factual accuracy, rights clearance, or publish readiness is implied."
+  },
+  "cta": "What would you check next? Share your question below.",
   "shots": [
     {
       "shot_id": 1,
-      "beat": "cold open hook"
+      "beat": "hook",
+      "on_screen": "NASA TESTS SKYFALL MARS HELICOPTERS IN WIND TUNNEL AHEAD OF DARING",
+      "caption": "What would you verify first in NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring?",
+      "narration": "What would you verify first in NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring?",
+      "image_prompt": "Dramatic documentary opening shot visualizing NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring midair deployment, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring midair deployment"
     },
     {
       "shot_id": 2,
-      "beat": "trend origin"
+      "beat": "discovery",
+      "on_screen": "SKYFALL AIMS TO TAKE",
+      "caption": "SkyFall aims to take the Ingenuity helicopter's design to soar further on Mars, with three helicopters soaring in Red Planet skies.",
+      "narration": "SkyFall aims to take the Ingenuity helicopter's design to soar further on Mars, with three helicopters soaring in Red Planet skies.",
+      "image_prompt": "Close-up visual scene depicting SkyFall aims to take the Ingenuity helicopter's design to soar further on Mars, with three helicopters soaring in Red Planet skies., crisp modern science and technology documentary photography",
+      "editorial_query": "NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring midair deployment SkyFall aims to take the Ingenuity helicopter's design to soar further on Mars, with three helicopters soaring in Red Planet skies."
     },
     {
       "shot_id": 3,
-      "beat": "data point 1"
+      "beat": "breakdown",
+      "on_screen": "RESEARCHERS AT SPACE.COM JUST",
+      "caption": "Researchers at Space.com just published the full findings.",
+      "narration": "Researchers at Space.com just published the full findings.",
+      "image_prompt": "Wide atmospheric documentary frame showing Researchers at Space.com just published the full findings., high contrast natural lighting, 8k",
+      "editorial_query": "NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring midair deployment Researchers at Space.com just published the full findings."
     },
     {
       "shot_id": 4,
-      "beat": "data point 2"
+      "beat": "impact",
+      "on_screen": "THAT DISCOVERY SHIFTS HOW",
+      "caption": "That discovery shifts how experts look at nasa tests skyfall mars helicopters in wind tunnel ahead of daring midair deployment.",
+      "narration": "That discovery shifts how experts look at nasa tests skyfall mars helicopters in wind tunnel ahead of daring midair deployment.",
+      "image_prompt": "Futuristic cinematic perspective on NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring midair deployment, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring midair deployment That discovery shifts how experts look at nasa tests skyfall mars helicopters in wind tunnel ahead of daring midair deployment."
     },
     {
       "shot_id": 5,
-      "beat": "counter-take"
+      "beat": "perspective",
+      "on_screen": "WATCH HOW SPACE.COM CONNECTS",
+      "caption": "Watch how Space.com connects the key evidence behind this.",
+      "narration": "Watch how Space.com connects the key evidence behind this.",
+      "image_prompt": "Detailed macro analytical lens on NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring midair deployment, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring midair deployment Watch how Space.com connects the key evidence behind this."
     },
     {
       "shot_id": 6,
-      "beat": "verdict"
-    },
-    {
-      "shot_id": 7,
-      "beat": "what happens next"
-    },
-    {
-      "shot_id": 8,
-      "beat": "button/CTA"
+      "beat": "takeaway",
+      "on_screen": "FOLLOW DEEP TRACE",
+      "caption": "Follow Deep Trace for source-led explainers.",
+      "narration": "Follow Deep Trace for source-led explainers.",
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring midair deployment, cinematic 9:16",
+      "editorial_query": "NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring midair deployment What would you verify first in NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring?"
     }
   ],
   "voice_roles": [
     "CH3 RESEARCH DESK"
   ],
   "rights_cleared": true,
-  "disclosed_as_ai": true
+  "disclosed_as_ai": true,
+  "source_evidence": {
+    "schema": "CH3_SOURCE_EVIDENCE_V1",
+    "sources": [
+      {
+        "source_id": "SRC-LIVE-001",
+        "title": "NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring midair deployment",
+        "url": "https://www.space.com/technology/aerospace/nasa-tests-skyfall-mars-helicopters-in-wind-tunnel-ahead-of-daring-midair-deployment-video",
+        "captured_at_utc": "2026-12-19T05:43:58+00:00",
+        "snapshot_text": "NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring midair deployment — SkyFall aims to take the Ingenuity helicopter's design to soar further on Mars, with three helicopters soaring in Red Planet skies. (Reported via Space.com: https://www.space.com/technology/aerospace/nasa-tests-skyfall-mars-helicopters-in-wind-tunnel-ahead-of-daring-midair-deployment-video)",
+        "content_sha256": "b5e4040e6583a1333a26dd4f6417cdd9584a41c565ea483f367f5664953c65d1"
+      }
+    ],
+    "claims": [
+      {
+        "claim_id": "CLAIM-LIVE-001",
+        "text": "SkyFall aims to take the Ingenuity helicopter's design to soar further on Mars, with three helicopters soaring in Red Planet skies.",
+        "source_ids": [
+          "SRC-LIVE-001"
+        ]
+      }
+    ]
+  }
 }

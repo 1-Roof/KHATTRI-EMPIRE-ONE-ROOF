@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-18T12:53:51+00:00",
+  "updated_at_utc": "2026-12-19T05:46:51+00:00",
   "ok": true,
   "repository_ok": true,
   "cloud_host": {
@@ -14,7 +14,7 @@
     "overall_pct": 96,
     "overall_level": "L4 AUTO-PRO"
   },
-  "view_only_summary": "96% L4 AUTO-PRO \u2022 327 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
+  "view_only_summary": "96% L4 AUTO-PRO \u2022 336 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
   "render_probe": {
     "ok": true,
     "skipped": false,
@@ -30,7 +30,7 @@
   "auto_test": {
     "ok": true,
     "skipped": false,
-    "tests_ran": 327,
+    "tests_ran": 336,
     "returncode": 0
   },
   "ci_contract_audit": {
@@ -46,13 +46,12 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-18T12:53:45.712362+00:00",
+    "generated_at_utc": "2026-12-19T05:46:43.777781+00:00",
     "ok": true,
     "gates_checked": 6,
     "locked_lanes": [
       "ch2",
-      "facebook",
-      "instagram"
+      "facebook"
     ],
     "findings": [],
     "honesty": {
@@ -80,37 +79,37 @@
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
     "tracked_videos": 51,
-    "total_video_views": 3929
+    "total_video_views": 3928
   },
   "live_signal_count": 7,
   "top_live_signals": [
     {
       "source": "NASA Breaking",
-      "title": "Perseverance Update: The Martian Graffiti Artist"
+      "title": "Tilt-Wing Test Rig Test 1 (TWTR1) Performance Data"
     },
     {
       "source": "Space.com",
-      "title": "December's full moon is the biggest of 2026 \u2014 but will you notice the difference?"
+      "title": "'Dune: Part Three' vs 'Dune: Messiah': The 5 biggest changes between the movie and the book"
     },
     {
       "source": "BBC Technology",
-      "title": "Meta loses legal challenge against Ofcom's Online Safety Act fines"
+      "title": "007 will return - James Bond game sequel revealed to be in the works"
     },
     {
       "source": "Hacker News",
-      "title": "IP address retention by ISPs approved in Germany"
+      "title": "Expanding our safeguards on AI research"
     },
     {
       "source": "Ars Technica",
-      "title": "One of the most critical Windows vulnerabilities ever keeps getting hammered"
+      "title": "PBS station learned \u201cimportant lessons\u201d after losing access to 50TB of data"
     },
     {
       "source": "NASA Breaking",
-      "title": "APOD: 2026 December 18 \u2013 Candidate GRB Lens Pair"
+      "title": "Space Technology Early Stage Innovations Smallsat Technology Partnerships Released"
     },
     {
       "source": "Space.com",
-      "title": "NASA targeting Jan. 19 for bounceback launch of Boeing's Starliner astronaut taxi"
+      "title": "On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a 27-year mission to stud"
     }
   ],
   "honesty_boundaries": {

@@ -1,8 +1,99 @@
 {
   "schema": "CH3_TREND_SIGNALS_V1",
   "channel": "CH3",
-  "feed_state": "EMPTY_NO_LIVE_SOURCE",
-  "signals": [],
-  "network_fetch_performed": false,
-  "truth": "Empty local feed template only. It contains no live trend research, source snapshots, or evidence."
+  "feed_state": "LIVE_SOURCE_ATTRIBUTED",
+  "signals": [
+    {
+      "signal_id": "b5e4040e6583-1",
+      "topic": "NASA tests SkyFall Mars helicopters in wind tunnel ahead of daring midair deployment #Shorts",
+      "observed_at_utc": "2026-12-19T05:43:58+00:00",
+      "source_url": "https://www.space.com/technology/aerospace/nasa-tests-skyfall-mars-helicopters-in-wind-tunnel-ahead-of-daring-midair-deployment-video",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "b5e4040e6583a1333a26dd4f6417cdd9584a41c565ea483f367f5664953c65d1",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
+      "signal_id": "fac5b99a6de3-1",
+      "topic": "Tilt-Wing Test Rig Test 1 (TWTR1) Performance Data #Shorts",
+      "observed_at_utc": "2026-12-19T05:17:21+00:00",
+      "source_url": "https://www.nasa.gov/directorates/armd/aavp/armd-aavp-rvlt/tilt-wing-test-rig-test-1-twtr1-performance-data/",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "fac5b99a6de359eb45fa3f316702e75afbb8b6906622cbbe5f1db558c0b91860",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
+      "signal_id": "837c850d99f6-1",
+      "topic": "Space Technology Early Stage Innovations Smallsat Technology Partnerships Released #Shorts",
+      "observed_at_utc": "2026-12-19T03:26:47+00:00",
+      "source_url": "https://www.nasa.gov/directorates/stmd/small-spacecraft-technology-program/early-stage-innovations-smallsat-technology-partnerships/",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "837c850d99f6129326840c13eb05637f8284731d552f3c28e9aac4aa132c56f7",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
+      "signal_id": "0921e6d53287-1",
+      "topic": "NASA-Supported Mission to Test Cryogenic Propellant Technologies #Shorts",
+      "observed_at_utc": "2026-12-18T22:26:16+00:00",
+      "source_url": "https://www.nasa.gov/directorates/rtmd/nasa-supported-mission-to-test-cryogenic-propellant-technologies/",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "0921e6d53287edd6039b9b0f94f477dcd6977b4176c8268c059450bf8bbf46a0",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
+      "signal_id": "cbfc1dd87ec7-1",
+      "topic": "On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a #Shorts",
+      "observed_at_utc": "2026-12-18T22:02:20+00:00",
+      "source_url": "https://www.space.com/space-exploration/on-this-day-in-space-december-18-2026",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "cbfc1dd87ec70cba77359302edd0467bcffea6555b5c4990d912c2768b50252f",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
+      "signal_id": "4a1df2c28291-1",
+      "topic": "The James Webb Space Telescope is finally leading astronomers to the universe's first #Shorts",
+      "observed_at_utc": "2026-12-18T20:10:31+00:00",
+      "source_url": "https://www.space.com/astronomy/james-webb-space-telescope/the-james-webb-space-telescope-is-finally-leading-astronomers-to-the-universes-first-stars",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "4a1df2c28291c58312897aa488864bbd1d61605a1b9949becb7339c7f2343b69",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
+      "signal_id": "32f1391f665d-1",
+      "topic": "EIC: Earth Science Technology Office #Shorts",
+      "observed_at_utc": "2026-12-18T17:53:21+00:00",
+      "source_url": "https://science.nasa.gov/svs/eic-earth-science-technology-office/",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "32f1391f665df2baaf2fec8707187f0b5efc082b6c856e441a4590bb9b0bb1a7",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
+      "signal_id": "3b9d03b5f707-1",
+      "topic": "Space Station Festivities #Shorts",
+      "observed_at_utc": "2026-12-18T17:44:19+00:00",
+      "source_url": "https://www.nasa.gov/image-article/space-station-festivities/",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "3b9d03b5f707e1be7269771ad8d64540bae57f82ff3259d6863f369818c80791",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
+      "signal_id": "05552f1b97e0-1",
+      "topic": "NASA Announces New Awards for 11 Innovative Aerospace Concepts #Shorts",
+      "observed_at_utc": "2026-12-18T15:57:32+00:00",
+      "source_url": "https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "05552f1b97e0febea46ecb48a99c67300b2616d01caa23b676818cfee7cc6018",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
+      "signal_id": "070c1397c6b9-1",
+      "topic": "Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form #Shorts",
+      "observed_at_utc": "2026-12-18T15:31:42+00:00",
+      "source_url": "https://science.nasa.gov/missions/webb/evidence-stacks-up-nasas-webb-details-some-of-first-stars-to-form/",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "070c1397c6b90c051dc96c76af449aac7e0617db775ec332b1337a0ed152d75e",
+      "evidence_state": "hash_bound_snapshot"
+    }
+  ],
+  "network_fetch_performed": true,
+  "truth": "Live primary-source signals recorded by ch3_live_feed.py from preserved fetch evidence: each row's snapshot_sha256 binds it to the captured text at snapshot_path. Rows past the 72h freshness window are marked stale, never deleted silently."
 }

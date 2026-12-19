@@ -189,7 +189,7 @@ class PastedCredentialTests(unittest.TestCase):
     a secret the rest of the system was already using.
     """
 
-    CLIENT = "682758480637-abc.apps.googleusercontent.com"
+    CLIENT = "000000000000-abc.apps.googleusercontent.com"
 
     def _read(self, raw: str) -> tuple[str, str]:
         with mock.patch.dict(os.environ, {"CH2_YT_CREDENTIALS": raw}, clear=False):
