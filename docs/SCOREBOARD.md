@@ -1,6 +1,6 @@
 # Scoreboard — one page, no black boxes
 
-Generated: `2026-12-19T05:28:28+00:00`
+Generated: `2026-12-19T07:03:54+00:00`
 
 ## Three numbers, three different questions
 
@@ -36,7 +36,7 @@ CH2 review: **8/15** checks pass · master videos in repo: **2**
 - container live: `True`
 - contracts valid: `True`
 - state: `ONE_ROOF_CONTRACTS_VALID_NOT_LIVE`
-- observed: `2026-12-19T05:28:27.599191Z`
+- observed: `2026-12-19T07:03:53.523925Z`
 - no-laptop checkpoints: `10/10`
 
 ## Channels
@@ -48,7 +48,7 @@ CH2 review: **8/15** checks pass · master videos in repo: **2**
 | YouTube — CH3 shorts | `BLOCKED_OPERATIONAL` | — | status=CH3_TOPIC_ROTATION_V1 |
 | Facebook | `BLOCKED_OPERATIONAL` | — | status=ARMED_24X7_FAIL_CLOSED |
 | Instagram | `BLOCKED_OPERATIONAL` | — | status=INSTAGRAM_TOPIC_ROTATION_V1 |
-| Telegram approval gate | `GATE_TOKEN_ALIVE` | — | token=BOT_ALIVE at 2026-12-18T17:50:21+00:00 |
+| Telegram approval gate | `GATE_TOKEN_ALIVE` | — | token=BOT_ALIVE at 2026-12-19T05:40:14+00:00 |
 
 ## Build checks that are failing
 
