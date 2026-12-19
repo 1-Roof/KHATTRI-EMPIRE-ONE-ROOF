@@ -1,0 +1,24 @@
+{
+ "schema": "MARKET_WAREHOUSE_SYNC_V1",
+ "symbol": "BTCUSDT",
+ "resolution": "15m",
+ "pages_fetched": 0,
+ "candles_added": 0,
+ "warehouse": {
+  "schema": "MARKET_WAREHOUSE_STATS_V1",
+  "candles": 0,
+  "symbols": {},
+  "first_date": null,
+  "last_date": null
+ },
+ "oos": {
+  "state": "ACCUMULATING",
+  "oos_closes_evaluated": 0,
+  "forward_closes": 2,
+  "progress": {
+   "oos_pct": 0.0,
+   "forward_pct": 4.0
+  }
+ },
+ "errors": []
+}
