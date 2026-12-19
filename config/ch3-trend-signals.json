@@ -6,7 +6,7 @@
     {
       "signal_id": "b9bc969cea4d-1",
       "topic": "SpaceX launches 24 Amazon internet satellites to orbit from Florida #Shorts",
-      "observed_at_utc": "2026-12-19T15:13:24+00:00",
+      "observed_at_utc": "2026-12-19T15:21:03+00:00",
       "source_url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-amazon-leo-internet-satellites-lf-4-launch",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "b9bc969cea4d8befa49d7328782d5c0d363e2831fcdad15ca5d9f50b155426e3",
