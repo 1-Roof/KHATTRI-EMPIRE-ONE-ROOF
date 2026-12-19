@@ -94,6 +94,34 @@ def fetch_page(symbol: str, resolution: str, start_ts: int, end_ts: int,
     return [], None
 
 
+def probe_api(symbol: str = "BTCUSDT", timeout: int = 25) -> dict[str, Any]:
+    """Record exactly what the candles endpoint returns - shape, keys, sample.
+
+    Live diagnosis channel: the report lands in the repo even when the CI
+    logs are unreachable, so an empty-or-odd response is visible immediately.
+    """
+    end_ts = int(time.time())
+    out: dict[str, Any] = {"probed_symbol": symbol}
+    for cand_symbol in (symbol, "BTCUSD"):
+        url = DELTA_CANDLES_URL.format(symbol=cand_symbol, resolution="15m",
+                                       start=end_ts - 20 * 900, end=end_ts)
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            body = json.loads(urllib.request.urlopen(req, timeout=timeout).read())
+            result = body.get("result")
+            out[cand_symbol] = {
+                "http": 200,
+                "body_keys": sorted(body.keys()),
+                "result_type": type(result).__name__,
+                "result_len": len(result) if hasattr(result, "__len__") else None,
+                "sample": str(result)[:300],
+            }
+        except Exception as exc:
+            out[cand_symbol] = {"http": getattr(exc, "code", None),
+                                "error": type(exc).__name__}
+    return out
+
+
 def bootstrap(symbol: str = "BTCUSDT", resolution: str = "15m",
               pages: int = 4, warehouse_path: Path | None = None,
               pause_seconds: float = 1.0) -> dict[str, Any]:
@@ -127,6 +155,7 @@ def bootstrap(symbol: str = "BTCUSDT", resolution: str = "15m",
         "symbol": symbol,
         "resolution": resolution,
         "timestamp_format": timestamp_format,
+        "probe": probe_api(symbol),
         "pages_fetched": fetched_pages,
         "candles_added": added_total,
         "warehouse": stats,

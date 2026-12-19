@@ -122,12 +122,13 @@ class SyncTests(unittest.TestCase):
             calls.append((start_ts, end_ts))
             return (list(fake), "seconds") if len(calls) == 1 else ([], None)
 
-        old = s.fetch_page
+        old, old_probe = s.fetch_page, s.probe_api
         s.fetch_page = fake_fetch
+        s.probe_api = lambda symbol="BTCUSDT": {"probe": "stub"}
         try:
             report = s.bootstrap(pages=3, warehouse_path=self.wh, pause_seconds=0)
         finally:
-            s.fetch_page = old
+            s.fetch_page, s.probe_api = old, old_probe
         self.assertEqual(report["pages_fetched"], 1)
         self.assertEqual(report["candles_added"], 5)
         self.assertEqual(report["warehouse"]["candles"], 5)
@@ -139,12 +140,13 @@ class SyncTests(unittest.TestCase):
         def boom(symbol, resolution, start_ts, end_ts, timeout=25):
             raise OSError("no network")
 
-        old = s.fetch_page
+        old, old_probe = s.fetch_page, s.probe_api
         s.fetch_page = boom
+        s.probe_api = lambda symbol="BTCUSDT": {"probe": "stub"}
         try:
             report = s.bootstrap(pages=2, warehouse_path=self.wh, pause_seconds=0)
         finally:
-            s.fetch_page = old
+            s.fetch_page, s.probe_api = old, old_probe
         self.assertEqual(report["pages_fetched"], 0)
         self.assertTrue(report["errors"] and report["errors"][0].startswith("OSError"))
         self.assertEqual(report["warehouse"]["candles"], 0)
