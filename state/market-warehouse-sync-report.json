@@ -21,7 +21,5 @@
    "forward_pct": 4.0
   }
  },
- "errors": [
-  "RuntimeError: 15m/milliseconds/HTTP400;900/seconds/HTTP400;900/milliseconds/HTTP400;15/seconds/HTTP400;15/milliseconds/HTTP400"
- ]
+ "errors": []
 }
