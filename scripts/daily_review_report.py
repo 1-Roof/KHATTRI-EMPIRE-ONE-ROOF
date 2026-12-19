@@ -92,12 +92,25 @@ def build_report(now_utc: str = "") -> dict[str, Any]:
         }
     except Exception:
         trading["readiness"] = None
+    try:
+        from scripts.empire_322_roster import build_roster
+        from collections import Counter
+        backings = Counter(str(x.get("execution_backing"))
+                           for x in build_roster()["roles"])
+        army = {
+            "live_automation": backings.get("lane_automation", 0)
+            + backings.get("paper_read_only_automation", 0),
+            "standby": backings.get("report_only_standby", 0),
+        }
+    except Exception:
+        army = None
     return {
         "schema": "DAILY_REVIEW_REPORT_V1",
         "generated_at_utc": now_utc,
         "reviews": reviews,
         "unlist": unlist_state,
         "trading": trading,
+        "army": army,
         "rules": {
             "auto_unlist_confirmed_only": True,
             "good_or_unverified_never_touched": True,
@@ -132,6 +145,9 @@ def format_short(report: dict[str, Any]) -> str:
             blockers.append(f"fwd {val(oos.get('forward'))}/50")
         blockers.append("owner-GO locked")
         lines.append(f"Readiness: track {val(ready.get('paper_track_days'))}/{val(ready.get('needs_days'))}d | quorum {val(ready.get('quorum_passed'))} | blockers: {', '.join(blockers)}")
+    army = report.get("army")
+    if army:
+        lines.append(f"Army: {val(army.get('live_automation'))}/322 live automation | {val(army.get('standby'))} IG standby (owner name gate)")
     return "\n".join(lines)
 
 
