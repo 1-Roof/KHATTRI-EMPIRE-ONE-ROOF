@@ -15,7 +15,7 @@ GitHub API in the audit session.
 | Brain | `kit-source-v11.23/`, `.claude/skills/`, `config/empire-322-agent-target-architecture.json` | intended architecture, no credentials |
 | Memory | `state/*.json`, `docs/CONTINUE-HERE.md`, `docs/EMPIRE-DIRECTION.md` | intended (owner said memory is visible) |
 | Plans | `config/ultimate-master-workboard.json`, `OWNER-BRIEF.md`, `dashboard/` | intended |
-| Owner/brand name | KHATTRI-EMPIRE brand; personal name swept 2026-12-18 (R3) -- remains only in 2 OUT-frozen files (agent-authority-matrix.json, toonbaazi chat log), acked in the allowlist | brand identity; R2 bootstrap moves them private |
+| Owner/brand name | KHATTRI-EMPIRE brand | brand identity (the repo's own name); the *personal* name was swept 2026-12-18/19 and **zero personal-name bytes remain in the tracked tree** (byte-encoded detectors verify this; the owner chat log moved to private storage 2026-12-19) |
 | Creative identity | "Himachali/North-Indian college comedy world" in Toonbaazi briefs | creative setting, by design |
 | Operational metadata | GitHub run IDs, commit SHAs, check-run IDs in docs | harmless |
 
