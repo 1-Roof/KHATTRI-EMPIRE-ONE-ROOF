@@ -1,10 +1,10 @@
 {
   "schema": "EMPIRE_ANALYTICS_SUMMARY_V1",
-  "updated_at_utc": "2026-12-19T12:20:04+00:00",
+  "updated_at_utc": "2026-12-19T12:49:14+00:00",
   "ok": true,
   "mode": "LIVE_READONLY_SYNC",
   "tracked_videos": 51,
-  "total_video_views": 3931,
+  "total_video_views": 3922,
   "total_likes": 24,
   "channels": {
     "CH1": {
@@ -28,8 +28,8 @@
       "tracked_videos": 15,
       "channel_views": 527,
       "subscribers": 0,
-      "top_video_title": "Powerful Ariane 6 rocket launching European weather satellite to orbit today: Watch it #Shorts",
-      "top_video_views": 6
+      "top_video_title": "On this day in space! Dec. 18, 1999: NASA launches Terra Earth-watching satellite on a #Shorts",
+      "top_video_views": 1
     },
     "Instagram": {
       "status": "OK",
