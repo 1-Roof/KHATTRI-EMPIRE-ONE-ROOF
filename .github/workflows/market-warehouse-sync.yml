@@ -2,7 +2,12 @@ name: Market warehouse sync — real Delta candles, dedup, OOS progress
 
 on:
   schedule:
+    # Two offset crons, not one (ch1-daily-produce lesson): GitHub silently
+    # drops/delays scheduled events (measured on this repo: */30 fired every
+    # 4-5h). The sync is idempotent (dedupe by candle time), so a duplicate
+    # tick is harmless while a missed tick stalls OOS accumulation.
     - cron: '5 */2 * * *'
+    - cron: '35 */2 * * *'
   workflow_dispatch:
     inputs:
       pages:

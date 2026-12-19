@@ -2,7 +2,10 @@ name: Daily review report — auto short report to Telegram
 
 on:
   schedule:
+    # Two offset crons (GitHub drops scheduled events): the day-guard in the
+    # send step keeps the second tick as a fallback, never a duplicate.
     - cron: '0 6 * * *'
+    - cron: '25 7 * * *'
   workflow_dispatch: {}
 
 permissions:
@@ -35,9 +38,21 @@ jobs:
           sys.path.insert(0, ".")
           from scripts.daily_review_report import build_report, format_short
           from scripts.empire_event_notifier import send_telegram
-          now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
-          report = build_report(now)
-          text = "📊 Daily Review (auto) " + now[:10] + "\n" + format_short(report)
+          now = datetime.now(timezone.utc)
+          # Day-guard: the offset-cron fallback must never double-send.
+          try:
+              with open("state/daily-review-report.json") as fh:
+                  prev = json.load(fh)
+              prev_day = str(prev.get("generated_at", ""))[:10]
+              if prev_day == now.strftime("%Y-%m-%d") and \
+                      (prev.get("telegram_send") or {}).get("sent") is True:
+                  print("skip: today's report already delivered")
+                  raise SystemExit(0)
+          except FileNotFoundError:
+              pass
+          now_iso = now.isoformat().replace("+00:00", "Z")
+          report = build_report(now_iso)
+          text = "📊 Daily Review (auto) " + now_iso[:10] + "\n" + format_short(report)
           result = send_telegram(text)
           print(text)
           print("telegram:", json.dumps(result, default=str)[:200])
