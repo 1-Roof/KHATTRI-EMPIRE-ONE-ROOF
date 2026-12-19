@@ -102,6 +102,49 @@ def pod_coverage(layers: dict[str, Any] | None = None) -> dict[str, Any]:
     }
 
 
+# Which elastic-army micro-specialties can serve each TARGET_SPECIALIST pod.
+# An empty list is a genuine gap the army cannot cover yet - reported, never
+# papered over.
+TARGET_TO_ARMY_SKILLS: dict[str, list[str]] = {
+    "viseme_timing_and_lipsync_alignment": ["lip_sync_visemes_and_musetalk"],
+    "multi_speaker_voice_and_monsoon_foley": [
+        "voice_casting_and_multi_speaker_tts", "audio_mastering_14_lufs_and_foley"],
+    "kinetic_data_cards_and_pacing": ["subtitles_and_kinetic_captions"],
+    "caption_seo_and_loop_timing": ["thumbnail_title_packaging_ctr"],
+    "muted_autoplay_hook_optimization": ["thumbnail_title_packaging_ctr"],
+    "sound_off_burned_in_typography": ["subtitles_and_kinetic_captions"],
+    "shareability_copywriting": ["script_hook_and_retention_pacing"],
+    "psychology_research_and_curation": [],
+    "memoria_3d_cgi_lighting_and_art": [],
+}
+
+
+def army_skill_coverage(layers: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Which target specialists the 200-army skills can serve, and real gaps."""
+    layers = layers or load_layers()
+    crew_skills = set(layers["crew"].get("micro_specialties_covered") or [])
+    rows = layers["crosswalk"].get("crosswalk") or []
+    covered: list[dict[str, Any]] = []
+    gaps: list[str] = []
+    for row in rows:
+        if str(row.get("status")) != "TARGET_SPECIALIST":
+            continue
+        pod = str(row.get("pod"))
+        skills = [s for s in TARGET_TO_ARMY_SKILLS.get(pod, []) if s in crew_skills]
+        if skills:
+            covered.append({"pod": pod, "army_skills": skills})
+        else:
+            gaps.append(pod)
+    return {
+        "schema": "ARMY_SKILL_COVERAGE_V1",
+        "target_specialist_pods": sum(
+            1 for r in rows if str(r.get("status")) == "TARGET_SPECIALIST"),
+        "army_covered": covered,
+        "army_uncovered_gaps": gaps,
+        "truth": "gaps need specialist hiring or owner direction - never claimed covered",
+    }
+
+
 def hierarchy_report(layers: dict[str, Any] | None = None) -> dict[str, Any]:
     layers = layers or load_layers()
     roles = layers["roster"]["roles"]

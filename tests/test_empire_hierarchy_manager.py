@@ -83,5 +83,29 @@ class PodCoverageTests(unittest.TestCase):
         self.assertNotIn(b"Prav" + b"een", blob)
 
 
+class ArmySkillTests(unittest.TestCase):
+    """The 200-army skills cover most target specialists; gaps stay honest."""
+
+    def setUp(self):
+        self.cov = h.army_skill_coverage()
+
+    def test_seven_targets_covered_by_army_skills(self):
+        self.assertEqual(self.cov["target_specialist_pods"], 9)
+        self.assertEqual(len(self.cov["army_covered"]), 7)
+
+    def test_two_genuine_gaps_are_flagged_not_hidden(self):
+        self.assertEqual(
+            sorted(self.cov["army_uncovered_gaps"]),
+            ["memoria_3d_cgi_lighting_and_art", "psychology_research_and_curation"],
+        )
+
+    def test_every_army_skill_exists_in_crew_matrix(self):
+        layers = h.load_layers()
+        skills = set(layers["crew"].get("micro_specialties_covered") or [])
+        for row in self.cov["army_covered"]:
+            for s in row["army_skills"]:
+                self.assertIn(s, skills)
+
+
 if __name__ == "__main__":
     unittest.main()

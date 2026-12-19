@@ -64,3 +64,9 @@ Total: **322** roles (target 322).
 
 - Runtime agents: **12** · Creative agents: **22** (`config/agent-registry.json`, exact-allowlist fail-closed).
 - named agents are the real code entities in config/agent-registry.json; the 322 roles are the target organizational depth around them.
+
+## Channel agent teams and pod coverage (2026-12-19)
+
+- `config/channel-agent-teams.json` — every channel (CH1, CH2, CH3, Instagram, Facebook, shared One Roof core) has one **manager** plus named workers, each mapped to real repository artifacts. `scripts/channel_agent_manager.py` resolves status from the filesystem: missing artifacts report PENDING and are never claimed live. Current: 46 named leads, all live.
+- `config/pod-lead-crosswalk.json` — all 36 roster pods map to interim named leads. Status `NAMED_LEAD` (live artifacts serve the pod) or `TARGET_SPECIALIST` (roster target; interim owner named, dedicated specialist not claimed live).
+- `scripts/empire_hierarchy_manager.py` — one report over every layer: 322 roster roles (50 per channel lane + 72 trading), named leads, and the 200-army crew allocation (36 core + 164 elastic). `pod_coverage()` flags unmapped pods; `army_skill_coverage()` shows which target specialists the army's micro-specialties can serve (7 of 9) and names the two genuine gaps (psychology research curation, MEMORIA 3D CGI lighting) honestly.
