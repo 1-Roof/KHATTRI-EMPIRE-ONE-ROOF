@@ -9,6 +9,7 @@ from __future__ import annotations
 import os
 import tempfile
 import unittest
+from datetime import datetime, timezone
 
 from scripts import trading_paper_desk as desk
 
@@ -92,6 +93,28 @@ class LedgerTests(unittest.TestCase):
 
     def test_missing_ledger_is_empty_not_crash(self):
         self.assertEqual(desk.read_session_ledger("/nonexistent/ledger.jsonl"), [])
+
+
+class SessionGuardTests(unittest.TestCase):
+    """needs_session_today: one successful session per UTC day, retries open."""
+
+    def _now(self):
+        return datetime(2026, 12, 20, 15, 0, tzinfo=timezone.utc)
+
+    def test_empty_ledger_needs_a_session(self):
+        self.assertTrue(desk.needs_session_today([], self._now()))
+
+    def test_feedless_today_does_not_block_a_retry(self):
+        rows = [{"ts_utc": "2026-12-20T05:00:00Z", "feed_ok": False}]
+        self.assertTrue(desk.needs_session_today(rows, self._now()))
+
+    def test_successful_session_today_blocks_a_second(self):
+        rows = [{"ts_utc": "2026-12-20T12:08:18Z", "feed_ok": True}]
+        self.assertFalse(desk.needs_session_today(rows, self._now()))
+
+    def test_yesterdays_session_does_not_block_today(self):
+        rows = [{"ts_utc": "2026-12-19T12:08:18Z", "feed_ok": True}]
+        self.assertTrue(desk.needs_session_today(rows, self._now()))
 
 
 if __name__ == "__main__":

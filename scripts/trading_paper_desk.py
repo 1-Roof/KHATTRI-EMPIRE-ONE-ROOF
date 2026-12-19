@@ -15,6 +15,7 @@ Public/Private policy: docs/PUBLIC-REPO-SECURITY-POSTURE.md
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from typing import Any
 
 SCHEMA = "TRADING_PAPER_SESSION_V1"
@@ -141,6 +142,27 @@ def read_session_ledger(path: str = PAPER_LEDGER_PATH) -> list[dict[str, Any]]:
     for r in receipts:
         r.setdefault("_malformed_lines_dropped", malformed)
     return receipts
+
+
+def needs_session_today(rows: list[dict[str, Any]],
+                        now: datetime | None = None) -> bool:
+    """True when today (UTC) has no SUCCESSFUL forward session yet.
+
+    Feedless receipts do not block a retry: a dead feed at one tick must not
+    cost the day its honest track record. The readiness counter only counts
+    days with real feed data, and this guard keeps retries open until one
+    lands. Deterministic and pure for tests; the auto-ops workflow calls it
+    instead of any wall-clock window (GitHub cron throttling drifts 4-5h, so
+    a fixed hour window can silently skip whole days).
+    """
+    now = now or datetime.now(timezone.utc)
+    today = now.strftime("%Y-%m-%d")
+    for r in rows:
+        if (isinstance(r, dict)
+                and str(r.get("ts_utc", ""))[:10] == today
+                and r.get("feed_ok") is True):
+            return False
+    return True
 
 
 def readiness_from_ledger(receipts: list[dict[str, Any]]) -> dict[str, Any]:

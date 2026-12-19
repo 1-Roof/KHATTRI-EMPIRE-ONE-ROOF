@@ -68,24 +68,15 @@ jobs:
           from scripts.trading_paper_desk import run_paper_session, append_session_ledger
           from scripts.council_department_roster import department_review
           now = datetime.now(timezone.utc)
-          # Window widened from hour == 12 to 12-14 UTC: GitHub cron throttling
-          # (measured 2026-12-19: the */30 schedule actually fires every 4-5h)
-          # could otherwise skip the whole 12:00 hour and stall the daily track.
-          # The write-level day guard below keeps one honest session per day.
-          if now.hour not in (12, 13, 14):
-              print(json.dumps({"skipped": "outside paper session window (UTC 12-14)"}))
-              raise SystemExit(0)
-          # One session per UTC day, enforced at write time (the readiness
-          # counter also counts distinct dates; this guard keeps the ledger
-          # itself clean of duplicate same-day rows).
-          try:
-              with open("state/trading-paper-ledger.jsonl") as lf:
-                  prior_days = {json.loads(l).get("ts_utc", "")[:10]
-                                for l in lf if l.strip()}
-          except OSError:
-              prior_days = set()
-          if now.strftime("%Y-%m-%d") in prior_days:
-              print(json.dumps({"skipped": "today already has a forward session"}))
+          # No wall-clock window: GitHub cron throttling (measured 2026-12-19:
+          # the */30 schedule actually fires every 4-5h) can skip any fixed
+          # hour window and stall the daily track. needs_session_today() is
+          # the one control: at most one SUCCESSFUL session per UTC day, with
+          # feedless retries left open so a dead feed never costs the day.
+          from scripts.trading_paper_desk import (
+              read_session_ledger, needs_session_today)
+          if not needs_session_today(read_session_ledger(), now):
+              print(json.dumps({"skipped": "today already has a successful session"}))
               raise SystemExit(0)
           snapshot, source = None, "no_feed"
           try:
