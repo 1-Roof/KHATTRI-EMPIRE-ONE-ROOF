@@ -50,18 +50,63 @@ jobs:
       - name: Auto-fix what is safe to fix
         run: python3 -B scripts/empire_auto_fix.py | tee /tmp/autofix.json
 
+      # Paper session receipt for the trading paper track (paper mode ONLY --
+      # no keys, no orders, no real money; the real-money lock lives in the
+      # trading module and is untouched here). Runs one forward session at
+      # UTC 12 (:00/:30 == prime-time IST) against the public Delta tickers
+      # and appends it to state/trading-paper-ledger.jsonl, which the persist
+      # step below commits. A dead feed writes a feedless receipt and never
+      # invents a price. Outside the session hour it skips cleanly.
+      - name: Paper session receipt (paper mode only)
+        if: ${{ github.ref_name == 'main' && inputs.dry_run != true }}
+        run: |
+          set -euo pipefail
+          python3 - > /tmp/paper-session.json <<'PY'
+          import json, sys, urllib.request
+          from datetime import datetime, timezone
+          sys.path.insert(0, ".")
+          from scripts.trading_paper_desk import run_paper_session, append_session_ledger
+          now = datetime.now(timezone.utc)
+          if now.hour != 12:
+              print(json.dumps({"skipped": "outside paper session hour (UTC 12)"}))
+              raise SystemExit(0)
+          snapshot, source = None, "no_feed"
+          try:
+              req = urllib.request.Request(
+                  "https://api.delta.exchange/v2/tickers/BTCUSDT",
+                  headers={"User-Agent": "khattri-empire"})
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  t = json.loads(resp.read().decode("utf-8")).get("result") or {}
+              snapshot = {"symbol": t.get("symbol", "BTCUSDT"),
+                          "mark_price": float(t["mark_price"]),
+                          "spot_price": float(t["spot_price"]),
+                          "mark_change_24h_pct": float(t["mark_change_24h"]),
+                          "volume": float(t["volume"])}
+              source = "delta_public_api:v2/tickers/BTCUSDT"
+          except Exception as exc:
+              print(json.dumps({"feed_error": type(exc).__name__}), file=sys.stderr)
+          receipt = run_paper_session(
+              session_id="paper-" + now.strftime("%Y%m%d-%H%M"),
+              ts_utc=now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+              mode="forward", data_source=source, snapshot=snapshot)
+          append_session_ledger(receipt)
+          print(json.dumps(receipt, default=str))
+          PY
+          cat /tmp/paper-session.json
+
       - name: Persist any repair on main
         if: ${{ github.ref_name == 'main' }}
         run: |
           set -euo pipefail
-          if git diff --quiet; then
+          git add -A
+          if git diff --cached --quiet; then
             echo "nothing to persist"
             exit 0
           fi
           git config user.name "khattri-empire-bot"
           git config user.email "bot@users.noreply.github.com"
           git add -A
-          git commit -m "Auto-fix: bytecode and invalid tracked JSON cleaned [skip ci]"
+          git commit -m "Auto-fix: bytecode, invalid tracked JSON, paper session ledger [skip ci]"
           git push origin main
 
       - name: Auto-merge every green scoped pull request
