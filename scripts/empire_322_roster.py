@@ -90,7 +90,8 @@ LANE_SPECS: dict[str, dict[str, Any]] = {
         "orchestrator": "content_pipeline_orchestrator",
         "receipt_source": "instagram/production/first-post-manifest.json",
         "extra_gates": ["owner_locked_zero_guessing", "standby_until_owner_concept"],
-        "execution_backing": "report_only_standby",
+        "execution_backing": "lane_automation",
+        "activation_evidence": "owner unlocked 2026-12-19: name=Memory Flix (owner pick) + concept locked 2026-12-18 + character v1 picked 2026-12-19; duty map=config/instagram-agent-duty-map.json (8 teams, 50 agents); publish stays off",
     },
     "facebook_video": {
         "mapping_slug": "FACEBOOK",

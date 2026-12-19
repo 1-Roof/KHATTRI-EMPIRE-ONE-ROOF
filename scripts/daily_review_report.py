@@ -147,7 +147,7 @@ def format_short(report: dict[str, Any]) -> str:
         lines.append(f"Readiness: track {val(ready.get('paper_track_days'))}/{val(ready.get('needs_days'))}d | quorum {val(ready.get('quorum_passed'))} | blockers: {', '.join(blockers)}")
     army = report.get("army")
     if army:
-        lines.append(f"Army: {val(army.get('live_automation'))}/322 live automation | {val(army.get('standby'))} IG standby (owner name gate)")
+        lines.append(f"Army: {val(army.get('live_automation'))}/322 live automation | {val(army.get('standby'))} IG standby (owner name gate: unlocked 2026-12-19, duty map live)")
     return "\n".join(lines)
 
 

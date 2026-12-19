@@ -78,6 +78,12 @@ ACTIVE_IDENTITY: dict[str, Any] = {
                        "automatic language adaptation; delivery and voice must "
                        "be smooth and natural (owner: 'ekdum smooth robotic "
                        "nahi') -- never robotic text-to-speech",
+    "music_policy": "IG-native music per owner 2026-12-19 ('songs instagram pe "
+                    "koi strike nahi aati bro, wahan ka alag hai'): trending "
+                    "IG-style sounds curated by the Sound Crew + original "
+                    "procedural piano beds (unique, zero third-party claims); "
+                    "popular songs only via Instagram's own in-app music "
+                    "library at publish time",
     "brand_assets_stage": "the final name is locked (owner pick 2026-12-19, "
                           "Memory Flix); DP + banner remain the LAST stage "
                           "(owner instruction 2026-12-18) -- the owner provides "

@@ -60,8 +60,11 @@ class LockTests(unittest.TestCase):
         for role in roster.build_roster()["roles"]:
             if role["lane"] == "instagram_reels":
                 with self.subTest(role=role["role_id"]):
+                    # The zero-guessing lock is permanent; execution flipped to
+                    # live automation on owner unlock 2026-12-19 (name + concept
+                    # + character locked; duty map in config/instagram-agent-duty-map.json).
                     self.assertIn("owner_locked_zero_guessing", role["gates"])
-                    self.assertEqual(role["execution_backing"], "report_only_standby")
+                    self.assertEqual(role["execution_backing"], "lane_automation")
 
     def test_roles_grant_no_affirmative_authority(self):
         deny = ('"publish": true', '"delete": true', '"real_money": true',

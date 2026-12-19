@@ -1,0 +1,120 @@
+{
+  "schema": "INSTAGRAM_AGENT_DUTY_MAP_V1",
+  "channel": "Memory Flix",
+  "identity": {
+    "name_locked": "2026-12-19 (owner pick: Memory Flix)",
+    "concept_locked": "2026-12-18 (owner: nostalgia cinematic AI POV + dark emotional + hybrid)",
+    "character_locked": "2026-12-19 (owner picked character v1 from reference set)",
+    "source_of_truth": "scripts/instagram_quality_gate.py ACTIVE_IDENTITY"
+  },
+  "owner_directions": {
+    "music": "Owner 2026-12-19: 'songs instagram pe koi strike nahi aati bro, wahan ka alag hai' -- IG's music system differs from YouTube: in-app library sounds are licensed platform-wide, so trending/popular sounds are an IG-native growth tool. Policy: Sound Crew curates trending IG-style sounds and the pipeline composes original trending-vibe beds (unique, unlimited, zero-claim); specific popular songs are used only through Instagram's own in-app music library at publish time.",
+    "activation": "Owner 2026-12-19: 'kon kya handle karega learning karke tabhi 50 agents, kon dp lagayega, kon kese kya' -- agents learn first (reference reels + IG music culture), then run the duties below.",
+    "learning_first": "Every team runs its Learning Week duties (Trend Scouts own the shared brief) before its first live output."
+  },
+  "learning": {
+    "reference_set": "IG nostalgia-cinematic-POV set 2026-12-18 (nostalgic_worlds_ai, dreamora_worlds_ai, 3absy_ai_studio, dreams_makers1, tuboltsev.ai, s1408tudio, soft_respawn) -- style study only, assets never copied",
+    "post_publish": "runtime/self-improve/learnings.json + scripts/learning_feedback.py (analytics -> unlist quorum -> draft feedback)",
+    "music_culture": "Trend Scouts maintain a weekly trending-sounds audit (what works on IG nostalgia/cinematic niche) in this file's team T5 brief"
+  },
+  "teams": [
+    {
+      "team_id": "T1_DREAM_TEAM_CONTENT",
+      "lead": "ig-agent-01 (Dream Lead)",
+      "size": 10,
+      "members": "ig-agent-01..ig-agent-10",
+      "duties": [
+        "scripts + hooks + storyboards for pattern rotation (nostalgia x3, dark_emotional, hybrid)",
+        "title cards (one line, caps), pacing 5.2s/shot, slow_dreamy",
+        "viral framework structure: HOOK > VALUE > SOLUTION > CTA"
+      ]
+    },
+    {
+      "team_id": "T2_SOUND_CREW",
+      "lead": "ig-agent-11 (Sound Lead)",
+      "size": 8,
+      "members": "ig-agent-11..ig-agent-18",
+      "duties": [
+        "curate trending IG-style sounds per owner music direction (no strikes on IG-native usage)",
+        "original soft_piano_lofi beds (procedural, zero third-party recordings)",
+        "music_only voiceover mode, -14 LUFS exact loudness, audio QC"
+      ]
+    },
+    {
+      "team_id": "T3_ART_AND_CHARACTER",
+      "lead": "ig-agent-19 (Art Lead)",
+      "size": 8,
+      "members": "ig-agent-19..ig-agent-26",
+      "duties": [
+        "character consistency across all reels (owner-picked v1 likeness; reference photos stay private)",
+        "nostalgia_golden_hour renders, 1080x1920 cinematic",
+        "title-card visuals + scene art; animation only (photos/real footage banned)"
+      ]
+    },
+    {
+      "team_id": "T4_CAPTION_SEO_SQUAD",
+      "lead": "ig-agent-27 (Caption Lead)",
+      "size": 6,
+      "members": "ig-agent-27..ig-agent-32",
+      "duties": [
+        "captions + hashtags (#ai #nostalgia #pov #memories base) + 20-25 search terms",
+        "English-first, country-wise smooth adaptation (never robotic)",
+        "first-line curiosity hooks; CTA = exactly one"
+      ]
+    },
+    {
+      "team_id": "T5_TREND_SCOUTS",
+      "lead": "ig-agent-33 (Scout Lead)",
+      "size": 6,
+      "members": "ig-agent-33..ig-agent-38",
+      "duties": [
+        "weekly learning on the 7 reference accounts + niche trends (style study, never copy)",
+        "trending-sounds audit (IG music culture) for Sound Crew",
+        "viral-structure research (owner's 45.4K-like framework stays the spine)"
+      ]
+    },
+    {
+      "team_id": "T6_BRAND_DESK",
+      "lead": "ig-agent-39 (Brand Lead)",
+      "size": 4,
+      "members": "ig-agent-39..ig-agent-42",
+      "duties": [
+        "DP + banner + masthead (owner asked: 'kon dp lagayega' -> THIS team)",
+        "brand strings hygiene (cancelled identity can never return)",
+        "profile polish + highlight covers"
+      ]
+    },
+    {
+      "team_id": "T7_QC_GATE",
+      "lead": "ig-agent-43 (Gate Lead)",
+      "size": 5,
+      "members": "ig-agent-43..ig-agent-47",
+      "duties": [
+        "quality gate runs (instagram_quality_gate) before every draft leaves",
+        "red lines: no photos/footage/slideshow/watermarks/copying",
+        "identity-bound check: Memory Flix binding + cancelled-token scrub"
+      ]
+    },
+    {
+      "team_id": "T8_ANALYTICS_LEARNING",
+      "lead": "ig-agent-48 (Learning Lead)",
+      "size": 3,
+      "members": "ig-agent-48..ig-agent-50",
+      "duties": [
+        "post-publish analytics -> learning_feedback loop",
+        "weekly duty-review: who delivered what (evidence-based)",
+        "report to owner: progress + blockers only"
+      ]
+    }
+  ],
+  "totals": {
+    "teams": 8,
+    "agents": 50,
+    "sum_check": "10+8+8+6+6+4+5+3 = 50"
+  },
+  "gates_unchanged": [
+    "owner_locked_zero_guessing (never guess; ask owner for final calls)",
+    "publish stays off until the owner authorizes (IG_AUTOPILOT_ENABLED/Ig_PUBLISH_AUTHORIZED by design)",
+    "owner final picks: DP choice at the end + real-money GO + anything marked OWNER-CALL"
+  ]
+}
