@@ -666,6 +666,19 @@ def produce(
     for short_script, short_meta in zip(scripts_result["shorts"], metadata["shorts"]):
         jobs.append(("short", short_script, short_meta, video_assembler_module.SHORT_SIZE))
 
+    # Performance -> content learning loop: attach recurring lessons from the
+    # analytics self-improver and unlist quorum to every script brief, so each
+    # cycle's scripts visibly carry what the measured performance taught.
+    # Advisory only (fail-soft); no gate depends on it.
+    try:
+        from scripts.learning_feedback import content_guidance as _learning_guidance
+        _guide = _learning_guidance(max_items=4)["guidance"]
+        for _kind, _script, _meta, _size in jobs:
+            if isinstance(_script, dict) and _guide:
+                _script["learnings_guidance"] = list(_guide)
+    except Exception:
+        pass
+
     dedup_state_path = ROOT / "state" / "telegram-render-dedup.json"
     # A video that reached every gate but could not be offered to the Owner is a
     # real failure, not a success: it exists nowhere the Owner can approve it.
