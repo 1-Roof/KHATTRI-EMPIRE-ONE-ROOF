@@ -1,7 +1,7 @@
 {
   "schema": "CH3_TOPIC_ROTATION_V1",
-  "edition_index": 64,
-  "last_url": "https://www.nasa.gov/directorates/stmd/small-spacecraft-technology-program/early-stage-innovations-smallsat-technology-partnerships/",
+  "edition_index": 65,
+  "last_url": "https://www.nasa.gov/directorates/armd/aavp/armd-aavp-rvlt/tilt-wing-test-rig-test-1-twtr1-performance-data/",
   "used_urls": [
     "https://science.nasa.gov/image-article/apod-2011-october-8-messengers-first-day-2/",
     "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o?at_medium=RSS&at_campaign=rss",
@@ -66,8 +66,9 @@
     "https://www.nasa.gov/image-article/space-station-festivities/",
     "https://www.space.com/space-exploration/on-this-day-in-space-december-18-2026",
     "https://www.nasa.gov/directorates/rtmd/nasa-supported-mission-to-test-cryogenic-propellant-technologies/",
-    "https://www.nasa.gov/directorates/stmd/small-spacecraft-technology-program/early-stage-innovations-smallsat-technology-partnerships/"
+    "https://www.nasa.gov/directorates/stmd/small-spacecraft-technology-program/early-stage-innovations-smallsat-technology-partnerships/",
+    "https://www.nasa.gov/directorates/armd/aavp/armd-aavp-rvlt/tilt-wing-test-rig-test-1-twtr1-performance-data/"
   ],
-  "updated_at": "2026-12-19T03:26:47+00:00",
+  "updated_at": "2026-12-19T05:17:21+00:00",
   "last_theme": "space"
 }
