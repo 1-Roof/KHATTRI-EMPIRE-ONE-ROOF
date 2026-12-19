@@ -1,5 +1,8 @@
 # Overall automation status — 2026-11-23 (UTC)
 
+> **Navigation (2026-12-19):** current authoritative direction = [`EMPIRE.md`](../EMPIRE.md).
+> This file is preserved historical status — verify claims against live evidence.
+
 ## Billing recovery continuation — 2026-11-30 (UTC)
 
 - Owner reports the GitHub billing issue is resolved. Verified independently: GitHub Actions jobs now execute (previously billing-blocked before job steps). Evidence: run `46535153885` (Creator Control Plane, workflow_dispatch on main) executed `scoped-main` and `audit` jobs to completion; "Live channel readiness notifier" run at 2026-11-30T23:14:50Z completed with success.

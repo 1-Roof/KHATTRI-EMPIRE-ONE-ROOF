@@ -127,11 +127,16 @@ vault stay locked (no read/write/execute of strategies/creds in repo).
 ## 7. CURRENT STATUS + PENDING (2026-12-19)
 
 **Green:** notification governor v2 pushed (`7d2996d`); coverage verifier
-302/302; name-lock e71fe86; trading paper 359/1000 OOS + 2/50 fwd (passive,
-3-day quiet); 36 unlist receipts; backups B3/B4; theme matrix + 37 topics +
-caption formula; desi_lofi + soft_piano_lofi beds; v4 2.5D multiplane engine
-(`rain-2.5d.mp4` delivered); reference-study: s1408tudio B-Rabbit + tuboltsev
-door-scene covered from owner screenshots.
+307/307; name-lock e71fe86; trading paper 359/1000 OOS + 2/50 fwd (passive,
+3-day quiet); 36 unlist receipts (deletes=False, report-only agent verified
+2026-12-19); backups B3/B4; theme matrix + 37 topics + caption formula;
+desi_lofi + soft_piano_lofi beds; v4 2.5D multiplane engine (`rain-2.5d.mp4`
+delivered); quality gates `ok:true` on real setB-3 + rain-2.5d manifests
+(state/qc/); agent dispatch live 6/6 (cron 30-min); reference-study:
+s1408tudio B-Rabbit + tuboltsev door-scene covered from owner screenshots.
+**Resources:** AI-scan allowance 50/50 used (FULL — no more image-model scans
+without owner news); free-tier only; no 24/7 assumption; notification
+delivery = governor-gated (30-min), genuine alerts pass instantly.
 
 **Pending / parked:**
 - ultron_o7 "Some Stories Never Heal" reel study (frames hunt — zip = CH2

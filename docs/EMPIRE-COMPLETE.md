@@ -1,5 +1,8 @@
 # 🏰 KHATTRI EMPIRE — COMPLETE INVENTORY
 
+> **Navigation (2026-12-19):** current authoritative direction = [`../EMPIRE.md`](../EMPIRE.md).
+> This inventory is preserved; verify claims against live evidence.
+
 Auto-generated from the repo. Nothing guessed. Every number is a `find`/`ls` count.
 
 ## 1. TOTALS
