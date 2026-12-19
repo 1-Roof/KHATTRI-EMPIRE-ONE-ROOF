@@ -84,7 +84,7 @@ execution + handoffs + results — roster/config alone is never proof.
 | CH1 | nostalgia storytelling | **MEMORIA** feel | locked voice; English-only |
 | CH2 | cartoon comedy | **HardToonz / Not Your Type** feel | no basic Toon-Bells style; research frames in `runtime/ig-memory-flix/ref-frames/backup-uploads/` |
 | CH3 | **Starlit Beyond Orbit** — dreamy, mysterious space sci-fi | NOT NASA | name/art locked; DP+banners auto at end |
-| Instagram | **Memory Flix** (name + character-v1 DP chosen — PRESERVE, don't re-choose) | 2.5D smooth 3D-CGI, real cartoon chars, V1 character, international | motion must be real 2.5D multiplane (see `scripts/ig_2_5d_engine.py`) |
+| Instagram | **Memory Flix** (name + character-v1 DP chosen — PRESERVE, don't re-choose) | **2.5D = 2D-FLAT ANIMATION look (cel-shaded flats + lineart — `scripts/ig_cel_style_filter.py`), NOT 3D-CGI/Pixar!** Owner correction 2026-12-19: selected refs = 2D flat at ~65%; 3D-CGI = "ghatiya" | motion = real 2.5D multiplane parallax (`scripts/ig_2_5d_engine.py`); export = 1080×1920 H.264 High, AAC 48kHz, −14 LUFS/−1dBTP, keyframe 2s |
 | Facebook | clips + crosspost of above | matches source channel | air-gapped from other channels |
 
 - **100% quality target**; **80/20 reference-feel/originality** is a creative
