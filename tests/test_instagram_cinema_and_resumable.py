@@ -481,12 +481,19 @@ class IdentityMigrationAndRedLineTests(unittest.TestCase):
             return instagram_content_pipeline.build_daily_production_draft(
                 root, advance_rotation=True).get("asset")
 
-    def test_shipped_state_fails_closed_until_the_owner_picks_the_name(self):
-        from scripts.instagram_quality_gate import ACTIVE_IDENTITY
+    def test_shipped_state_carries_the_owner_pick_and_gate_stays_fail_closed_without_it(self):
+        from unittest import mock
+        from scripts.instagram_quality_gate import ACTIVE_IDENTITY, _active_brand
         from scripts.instagram_asset_render_engine import apply_active_identity
-        self.assertIsNot(ACTIVE_IDENTITY.get("owner_approved"), True)
-        with self.assertRaises(ValueError):
-            apply_active_identity({"caption": "hello"})
+        # Shipped state now carries the owner's explicit pick (2026-12-19).
+        self.assertIs(ACTIVE_IDENTITY.get("owner_approved"), True)
+        self.assertEqual(ACTIVE_IDENTITY.get("brand_name"), "Memory Flix")
+        self.assertEqual(_active_brand(), "Memory Flix")
+        # The fail-closed machinery stays: without an approved name nothing
+        # promotes, renders or publishes.
+        with mock.patch.dict(ACTIVE_IDENTITY, {"owner_approved": False, "brand_name": ""}):
+            with self.assertRaises(ValueError):
+                apply_active_identity({"caption": "hello"})
 
     def test_migration_rebrands_and_leaves_no_cancelled_token(self):
         from scripts.instagram_asset_render_engine import apply_active_identity

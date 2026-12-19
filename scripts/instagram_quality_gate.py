@@ -60,14 +60,13 @@ def _active_brand() -> str:
 # Owner-approved active Instagram identity (single source of truth, kept in
 # this registered script because config files are outside the scoped
 # registry). The previous Veloce Desk identity is cancelled (owner direction
-    # 2026-12-13) and must never render or publish again. The new NAME is the
-# owner's own pick -- he directed name/content choices must be asked first
-# (2026-12-18) and options are with him. owner_approved flips to True only
-# on his explicit pick, via a reviewed PR.
+# 2026-12-13) and must never render or publish again. The NAME was the
+# owner's own pick from the options offered 2026-12-18 -- he confirmed it
+# explicitly on 2026-12-19 ("1 done" = Memory Flix), via this reviewed PR.
 ACTIVE_IDENTITY: dict[str, Any] = {
-    "owner_approved": False,
-    "brand_name": "",
-    "note": "pending owner name pick (options offered 2026-12-18); "
+    "owner_approved": True,
+    "brand_name": "Memory Flix",
+    "note": "owner picked Memory Flix 2026-12-19 (options offered 2026-12-18); "
             "cancelled identity: Veloce Desk (owner direction 2026-12-13)",
     # Content direction locked by owner 2026-12-18 (40M-view reference set):
     # a mixed pattern -- kabhi dark emotional, kab mix -- never one note.
@@ -79,10 +78,11 @@ ACTIVE_IDENTITY: dict[str, Any] = {
                        "automatic language adaptation; delivery and voice must "
                        "be smooth and natural (owner: 'ekdum smooth robotic "
                        "nahi') -- never robotic text-to-speech",
-    "brand_assets_stage": "DP + banner + final name = LAST stage (owner instruction "
-                          "2026-12-18); the owner provides the photo at the end -- no "
-                          "brand artwork blocks content work, and identity stays locked "
-                          "until owner_approved=True with the final name",
+    "brand_assets_stage": "the final name is locked (owner pick 2026-12-19, "
+                          "Memory Flix); DP + banner remain the LAST stage "
+                          "(owner instruction 2026-12-18) -- the owner provides "
+                          "the photo at the end, and no brand artwork blocks "
+                          "content work",
     "creative_reference": "IG nostalgia-cinematic-POV set 2026-12-18 "
                           "(nostalgic_worlds_ai, dreamora_worlds_ai, "
                           "3absy_ai_studio, dreams_makers1, tuboltsev.ai, "
@@ -105,7 +105,7 @@ BANNED_VISUAL_FALLBACK_KEYS = (
 
 # Owner direction 2026-12-13: the Veloce Desk identity is cancelled. Any
 # draft still carrying it must fail closed -- the identity-migration step
-# rebrands to the owner-approved Khattri Visual Desk identity first.
+# rebrands to the owner-approved active identity (ACTIVE_IDENTITY) first.
 CANCELLED_IDENTITY_TOKENS = ("veloce",)
 
 
