@@ -120,7 +120,7 @@ class SyncTests(unittest.TestCase):
 
         def fake_fetch(symbol, resolution, start_ts, end_ts, timeout=25):
             calls.append((start_ts, end_ts))
-            return list(fake) if len(calls) == 1 else []
+            return (list(fake), "seconds") if len(calls) == 1 else ([], None)
 
         old = s.fetch_page
         s.fetch_page = fake_fetch

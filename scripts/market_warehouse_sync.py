@@ -33,29 +33,55 @@ PAGE_SECONDS = 900 * 1000  # 1000 x 15m candles per page (900s each)
 USER_AGENT = "khattri-empire"
 
 
+def _normalize_ts(raw_ts: Any) -> int:
+    """Accept seconds or milliseconds; return seconds."""
+    ts = int(raw_ts)
+    return ts // 1000 if ts > 10 ** 11 else ts
+
+
 def fetch_page(symbol: str, resolution: str, start_ts: int, end_ts: int,
-               timeout: int = 25) -> list[dict[str, Any]]:
-    """One page of raw Delta candle rows -> normalized warehouse rows."""
-    url = DELTA_CANDLES_URL.format(symbol=symbol, resolution=resolution,
-                                   start=start_ts, end=end_ts)
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    raw = json.loads(urllib.request.urlopen(req, timeout=timeout).read()).get("result") or []
-    rows: list[dict[str, Any]] = []
-    for c in raw:
-        if not isinstance(c, list) or len(c) < 5 or not c[0]:
-            continue
+               timeout: int = 25) -> tuple[list[dict[str, Any]], str | None]:
+    """One page of Delta candles -> (normalized rows, timestamp_format_used).
+
+    Delta's history endpoint accepts unix timestamps whose unit is not
+    guaranteed across versions, and rows may be arrays or objects. Both
+    shapes and both units are tried; the format that returns data is
+    reported so the record says what actually worked - never a guess.
+    """
+    last_error: Exception | None = None
+    for scale, label in ((1, "seconds"), (1000, "milliseconds")):
+        url = DELTA_CANDLES_URL.format(symbol=symbol, resolution=resolution,
+                                       start=start_ts * scale, end=end_ts * scale)
         try:
-            rows.append({
-                "symbol": symbol,
-                "resolution": resolution,
-                "date": datetime.fromtimestamp(int(c[0]), timezone.utc)
-                        .strftime("%Y-%m-%dT%H:%M:%SZ"),
-                "open": float(c[1]), "high": float(c[2]),
-                "low": float(c[3]), "close": float(c[4]),
-            })
-        except (TypeError, ValueError):
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            raw = json.loads(urllib.request.urlopen(req, timeout=timeout).read()).get("result") or []
+        except Exception as exc:
+            last_error = exc
             continue
-    return rows
+        rows: list[dict[str, Any]] = []
+        for c in raw:
+            try:
+                if isinstance(c, dict):
+                    ts, o, h, l, cl = c.get("time") or c.get("t"), c["o"], c["h"], c["l"], c["c"]
+                elif isinstance(c, (list, tuple)) and len(c) >= 5 and c[0]:
+                    ts, o, h, l, cl = c[0], c[1], c[2], c[3], c[4]
+                else:
+                    continue
+                rows.append({
+                    "symbol": symbol,
+                    "resolution": resolution,
+                    "date": datetime.fromtimestamp(_normalize_ts(ts), timezone.utc)
+                            .strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "open": float(o), "high": float(h),
+                    "low": float(l), "close": float(cl),
+                })
+            except (TypeError, ValueError, KeyError):
+                continue
+        if rows:
+            return rows, label
+    if last_error is not None:
+        raise last_error
+    return [], None
 
 
 def bootstrap(symbol: str = "BTCUSDT", resolution: str = "15m",
@@ -66,16 +92,18 @@ def bootstrap(symbol: str = "BTCUSDT", resolution: str = "15m",
     added_total = 0
     fetched_pages = 0
     errors: list[str] = []
+    timestamp_format: str | None = None
     end_ts = int(time.time())
     for _ in range(pages):
         start_ts = end_ts - PAGE_SECONDS
         try:
-            rows = fetch_page(symbol, resolution, start_ts, end_ts)
+            rows, fmt = fetch_page(symbol, resolution, start_ts, end_ts)
         except Exception as exc:  # network honesty: record, continue
             errors.append(type(exc).__name__)
             break
         if not rows:
             break
+        timestamp_format = timestamp_format or fmt
         result = (append_candles(rows, wh_path) if wh_path
                   else append_candles(rows))
         added_total += result["added"]
@@ -88,6 +116,7 @@ def bootstrap(symbol: str = "BTCUSDT", resolution: str = "15m",
         "schema": "MARKET_WAREHOUSE_SYNC_V1",
         "symbol": symbol,
         "resolution": resolution,
+        "timestamp_format": timestamp_format,
         "pages_fetched": fetched_pages,
         "candles_added": added_total,
         "warehouse": stats,
