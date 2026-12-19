@@ -1,7 +1,124 @@
 {
-  "slot_id": "IG-DRAFT-001",
-  "generated_by": "instagram_content_pipeline_v1",
-  "draft_placeholder": true,
-  "caption": "Inside Khattri Visual Desk — an original AI-animated visual story crafted independently by our studio using disclosed AI tools. Fresh drops daily.",
-  "disclosed_as_ai": true
+  "slot_id": "IG-DAILY-LATEST",
+  "topic_id": "ig-nostalgia-anime-01",
+  "edition_index": 48,
+  "studio_brand": "MEMORY FLIX",
+  "title": "Golden Hour With The Hero We Grew Up With",
+  "visual_theme": "nostalgia_golden_hour",
+  "hook": "You spent your childhood cheering for him. He spent his saving worlds.",
+  "generated_by": "instagram_content_pipeline_v2_daily",
+  "generated_at": "2026-12-19T19:20:51+00:00",
+  "draft_placeholder": false,
+  "caption": "POV: You found your childhood hero's world after all these years… 🌅\nBut the kid who cheered for him was still waiting inside. 💙\nMaybe some heroes never leave us. 💔\nWho was YOUR hero growing up? 👀\n#ai #nostalgia #pov #memories #anime #dragonball\n\nMade with disclosed AI tools by MemoryFlix.",
+  "caption_seo": {
+    "schema": "CAPTION_SEO_PACKAGE_V1",
+    "channel_id": "Instagram",
+    "profile_id": "VELOCE_DESK_INSTAGRAM_SEO_V1",
+    "platform": "Instagram Reels",
+    "locale": "en-IN",
+    "seo_title": "Golden Hour With The Hero We Grew Up With",
+    "hook": "You spent your childhood cheering for him. He spent his saving worlds.",
+    "caption": "POV: You found your childhood hero's world after all these years… 🌅\nBut the kid who cheered for him was still waiting inside. 💙\nMaybe some heroes never leave us. 💔\nWho was YOUR hero growing up? 👀\n#ai #nostalgia #pov #memories #anime #dragonball\n\nMade with disclosed AI tools by MemoryFlix.",
+    "primary_keyword": "spent",
+    "search_terms": [
+      "spent",
+      "childhood",
+      "cheering",
+      "Hero",
+      "Grew",
+      "worlds",
+      "saved",
+      "inside",
+      "kid",
+      "still",
+      "POV",
+      "Golden",
+      "Hour",
+      "saving",
+      "while",
+      "stickers",
+      "stayed",
+      "age",
+      "Somewhere",
+      "enough",
+      "found",
+      "hero's",
+      "world",
+      "years",
+      "cheered"
+    ],
+    "hashtags": [
+      "#ai",
+      "#nostalgia",
+      "#pov",
+      "#memories",
+      "#anime"
+    ],
+    "cta": "Make the reel worth revisiting and say exactly that: save this for later.",
+    "source_channel": null,
+    "source_sha256": "2ef3e19301cee767d74772b3aa52a3a14636c5ff031358483ec624ec9ce3145c",
+    "source_based_terms_only": true,
+    "viral_outcome_guaranteed": false,
+    "external_trend_data_used": false,
+    "analytics_used": false,
+    "external_network_calls": 0,
+    "publish_authorized": false,
+    "review_required": true,
+    "truncation": {
+      "title": false,
+      "hook": false,
+      "caption": false
+    },
+    "truth": "Packaging suggestions only; no virality, factual accuracy, rights clearance, or publish readiness is implied."
+  },
+  "shots": [
+    {
+      "shot_id": "S1",
+      "beat": "hook",
+      "on_screen": "THE HERO WE GREW UP WITH",
+      "caption": "THE HERO WE GREW UP WITH",
+      "narration": "You spent your childhood cheering for him.",
+      "image_prompt": "Original cinematic animation: a spiky-haired golden-aura anime hero silhouette on a sunset cliff, warm golden-hour light, dreamy nostalgic atmosphere"
+    },
+    {
+      "shot_id": "S2",
+      "beat": "scene",
+      "on_screen": "WORLDS HE SAVED",
+      "caption": "WORLDS HE SAVED",
+      "narration": "He saved worlds while we saved his stickers.",
+      "image_prompt": "Original cinematic animation: a child's old room with faded hero posters and evening sun rays"
+    },
+    {
+      "shot_id": "S3",
+      "beat": "emotion",
+      "on_screen": "WE GREW UP TOO",
+      "caption": "WE GREW UP TOO",
+      "narration": "We grew up. He stayed the same age.",
+      "image_prompt": "Original cinematic animation: an adult sitting quietly, a glowing hero silhouette reflected in the window"
+    },
+    {
+      "shot_id": "S4",
+      "beat": "memory",
+      "on_screen": "STILL THERE",
+      "caption": "STILL THERE",
+      "narration": "Somewhere inside, the kid is still cheering.",
+      "image_prompt": "Original cinematic animation: golden dust particles, an old TV glow in a dark room"
+    },
+    {
+      "shot_id": "S5",
+      "beat": "close",
+      "on_screen": "THOSE QUIET DAYS",
+      "caption": "THOSE QUIET DAYS",
+      "narration": "And that is enough.",
+      "image_prompt": "Original cinematic animation: a warm sunset over an old rooftop, soft film grain, peaceful"
+    }
+  ],
+  "size": [
+    1080,
+    1920
+  ],
+  "reel_goal": "saves",
+  "cta_directive": "Make the reel worth revisiting and say exactly that: save this for later.",
+  "disclosed_as_ai": true,
+  "identity_bound": true
 }

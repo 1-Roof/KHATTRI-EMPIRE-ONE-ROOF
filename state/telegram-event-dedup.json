@@ -348,6 +348,12 @@
       "status": "OK",
       "ts": 1797631809.385959
     },
+    "4bae43f74fac32120da23401": {
+      "event": "Pipeline Error",
+      "lane": "INSTAGRAM (@VELOCE_DESK)",
+      "status": "ERROR",
+      "ts": 1797708211.867082
+    },
     "4f1413ea9c0959fa3d8106b0": {
       "event": "Auto-Check Green",
       "lane": "EMPIRE AUTO-UPDATE",
