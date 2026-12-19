@@ -1,7 +1,7 @@
 {
   "schema": "KHATTRI_AGENT_AUTHORITY_MATRIX_V1",
   "version": 1,
-  "owner": "Praveen Khattri",
+  "owner": "Sovereign Owner (1 Roof)",
   "headline": "Every agent is wired to the others and bounded; none of them can publish, trade, spend or read a secret.",
   "generated_from": [
     "config/agent-registry.json",

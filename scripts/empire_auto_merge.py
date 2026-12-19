@@ -20,7 +20,7 @@ import sys
 import urllib.error
 import urllib.request
 
-REPOSITORY = "praveenkhattri51296-beep/KHATTRI-EMPIRE-ONE-ROOF"
+REPOSITORY = "1-Roof/KHATTRI-EMPIRE-ONE-ROOF"
 API = "https://api.github.com"
 ALLOWED_PREFIXES = ("arena/", "auto/", "fix/")
 GREEN_STATES = {"success"}

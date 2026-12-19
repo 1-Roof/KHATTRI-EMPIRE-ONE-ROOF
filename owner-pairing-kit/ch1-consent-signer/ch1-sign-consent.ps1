@@ -76,7 +76,7 @@ foreach ($s in $chosenSlots) {
 
 $consent = [ordered]@{
     authorization_id          = $authId
-    owner_id                  = "praveen-khattri-owner"
+    owner_id                  = "the owner-khattri-owner"
     channel_id                = $ChannelId
     slot_ids                  = $chosenSlots
     not_before_utc             = $notBefore
