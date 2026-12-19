@@ -6,11 +6,11 @@ It is read only through `scripts/owner_publish_lock.py`, and the check is the
 
 | lane | entry point |
 | --- | --- |
-| `ch1` | `scripts/ch1_youtube_publish.py::publish` |
-| `ch2` | `scripts/ch2_youtube_publish.py::publish` |
-| `ch3` | `scripts/ch3_youtube_publish.py::publish_video` |
-| `facebook` | `scripts/facebook_graph_publish.py::publish_video` |
-| `instagram` | `scripts/instagram_graph_publish.py::publish_reel` |
+| `ch1` | `scripts/ch1_youtube_publish.py:: publish` |
+| `ch2` | `scripts/ch2_youtube_publish.py:: publish` |
+| `ch3` | `scripts/ch3_youtube_publish.py:: publish_video` |
+| `facebook` | `scripts/facebook_graph_publish.py:: publish_video` |
+| `instagram` | `scripts/instagram_graph_publish.py:: publish_reel` |
 
 While the lock says `LOCKED`, all five refuse with
 `owner publish lock refuses <LANE>: LOCKED_BY_OWNER`. The scheduled workflows

@@ -174,7 +174,7 @@ Telegram answers `400 Bad Request: BUTTON_DATA_INVALID` and rejects the **whole 
 **How it was proven, in order.** Each step cost a PR because the failure was invisible:
 
 1. #486 — the producer never persisted `state/ch1-publish-approvals.json`, so approval rows it created died with the runner. Real, but secondary: with the button broken there was nothing to persist.
-2. #487 / #489 — produce failures showed only "Process completed with exit code 1". The runner log endpoint fails with a blob EOF and step summaries are unreadable via the API, so an `::error::` annotation was added — then had to be fixed twice because `set -euo pipefail` plus an unmatched `grep` aborted before the echo.
+2. #487 / #489 — produce failures showed only "Process completed with exit code 1". The runner log endpoint fails with a blob EOF and step summaries are unreadable via the API, so an `:: error::` annotation was added — then had to be fixed twice because `set -euo pipefail` plus an unmatched `grep` aborted before the echo.
 3. #490 — `set +e` sat outside the retry loop while each iteration did `set -e`, so attempt 2's `OUT=$(...)` was fatal: the shell died, `RC=$?` never ran, and the annotation never printed. This also meant **rotation advanced +2 per failed cycle**.
 4. #488 — `request_approval()`'s return value was discarded, so a failed send was reported as a clean success.
 5. #491 — `_telegram_call()` collapses every failure to `None`, so the classification had to be rebuilt in `ch1_daily_autopilot.py` (ALLOWED) as a one-shot probe.
@@ -250,9 +250,9 @@ approvals ledger | **31** approved, 22 consumed → **9 auto-approvals created**
 publish quota | still `2026-12-07 / 4` — zero uploads, because every upload is refused |
 topic rotation | **30 / 30 used** |
 produce step | ✅ green |
-`ch1_control_gate` | rc=0, `readonly_control_ready:false` |
-`ch1_v10_package_gate` | rc=0, `ok:true` |
-`ch1_launch_schedule_gate` | rc=0, `ok:true` |
+`ch1_control_gate` | rc=0, `readonly_control_ready: false` |
+`ch1_v10_package_gate` | rc=0, `ok: true` |
+`ch1_launch_schedule_gate` | rc=0, `ok: true` |
 
 ### Two more real gaps found, not yet fixed (need an owner decision)
 

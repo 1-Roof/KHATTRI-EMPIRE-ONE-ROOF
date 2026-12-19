@@ -141,8 +141,8 @@ Editing one `true` does not make it work. Repository controls, policy precedence
    **blocked**; `worker.py` fails closed on any static self-claim
    (`ch1_schedule_publish_overclaim`, `legal_shield_ch1_boundary_overclaim`).
 2. **A guarded publisher implementation exists; execution is not verified.**
-   `main.py::build_legal_ch1_upload_plan` is an offline dry-run planner, while
-   `main.py::execute_ch1_upload` / `run_ch1_upload` contain a network-capable
+   `main.py:: build_legal_ch1_upload_plan` is an offline dry-run planner, while
+   `main.py:: execute_ch1_upload` / `run_ch1_upload` contain a network-capable
    resumable-upload path. The CLI path rechecks an offline gate and an interactive
    guard; this does not prove live device state or successful execution. The CH1
    consent gate checks the detached approval signature against the same previously
@@ -188,9 +188,9 @@ Editing one `true` does not make it work. Repository controls, policy precedence
    attestations and worker monitoring signatures are not publish approval.
 
    For stopped cutover/rollback review only, `scripts/ch1_dispatch_continuity_gate.py
-   --staging <offline-copy>` compares `before/{root,kit}` and `candidate/{root,kit}`.
-   Use independent copies of the exact `ch1-dispatch-*.{intent,result}.json` and
-   `ch1-stock-ledger.json` (root), and `legal-upload-*.{intent,result}.json` and
+   --staging <offline-copy>` compares `before/{root, kit}` and `candidate/{root, kit}`.
+   Use independent copies of the exact `ch1-dispatch-*.{intent, result}.json` and
+   `ch1-stock-ledger.json` (root), and `legal-upload-*.{intent, result}.json` and
    `legal-uploads-ledger.jsonl` (kit). Never pass a live vault/runtime or copy
    credentials, the binding descriptor, the lock, or the mutable summary. A
    stopped recovery review must separately account for the original sealed
@@ -263,7 +263,7 @@ Existing guarantees preserved: English-only (RULE 11), 30–35 s Shorts retentio
 OAuth **refresh token** lives only in the Owner's local encrypted vault via the
 existing `autopilot/secret_vault.py` + `scripts/vault_control.py` (OpenSSL AES-256 +
 HMAC, `0700`/`0600`, `O_NOFOLLOW`). Scopes stay exactly
-`youtube.upload` + `youtube.readonly` — `main.py::audit_youtube_oauth_scopes` already
+`youtube.upload` + `youtube.readonly` — `main.py:: audit_youtube_oauth_scopes` already
 makes Gmail/Drive/Contacts/Photos and `force-ssl` (delete-capable) *mathematically*
 unreachable. Never in Git, never in Drive text, never in a container image, never
 echoed in logs.
@@ -363,7 +363,7 @@ and the Global Crossover window stays 19:30-22:00 IST (14:00-16:30 UTC).
 
 #### Preserved Voice A recipe — selected sample, not publication approval
 
-Historical Dropbox `CH1-VOICE-A-LOCK.json` (`id:n8Xhts0JH7UAAAAAAAAEXg`,
+Historical Dropbox `CH1-VOICE-A-LOCK.json` (`id: n8Xhts0JH7UAAAAAAAAEXg`,
 revision `01660595f09f8e9000000033cc3ff71`, 2445 bytes) records the request
 for Voice A with a slightly heavier/darker treatment. It explicitly says no
 owner feedback was received on the revised sample and the lock is not release
@@ -375,7 +375,7 @@ new channel-wide voice default or authority to regenerate/publish content.
   voice tensor SHA-256 `da5d135b424164916d75a68ffb4c2abce3d7d5ccc82dd1ee6cf447ce286145e6`.
 - Voice `am_onyx`, language `en-us`, speed `0.9`, pitch ratio `0.98`,
   inter-sentence gap `0.26` seconds. Per-sentence pitch processing:
-  `per sentence: asetrate=23520,aresample=24000,atempo=1.020408163`.
+  `per sentence: asetrate=23520, aresample=24000, atempo=1.020408163`.
 - Mastering: highpass 45 Hz; 100 Hz EQ +2.8 dB; compressor 3:1;
   loudness target -14 LUFS, TP -2 dB; 44100 Hz stereo MP3.
 - Exact existing A_voice and A_video identities (bytes, SHA-256, Dropbox content
@@ -869,7 +869,7 @@ Evidence boundary, deliberately stated:
 - The title matches a `state/ch1-publish-approvals.json` record that is `approved` and
   `consumed`, so the poller's ledger did record these byte-identities as published.
 - It does **not** prove which workflow run produced the upload, and it does **not** prove
-  the audio is `kokoro_onnx:am_onyx`. Run logs and artifact downloads were not retrievable
+  the audio is `kokoro_onnx: am_onyx`. Run logs and artifact downloads were not retrievable
   from this environment (runner blob endpoint returned EOF), so no `am_onyx` audio log is claimed.
 - Therefore `am_onyx_audio_receipt` stays `NOT_PROVEN` and `publishing_workflow_attributed`
   stays `UNVERIFIED`: machine publishing is **observed**, its exact path is **not attributed**.
