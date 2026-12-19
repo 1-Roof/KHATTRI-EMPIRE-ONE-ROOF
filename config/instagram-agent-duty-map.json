@@ -107,6 +107,14 @@
       ]
     }
   ],
+  "quality_bars": {
+    "premium_score_required": "100/100 on every output before it leaves a team",
+    "audio_bar": "-14 LUFS exact; music-only beds original or IG-library at publish",
+    "visual_bar": "animation only; stddev>=12 and >=10KB renders; watermark = channel masthead only",
+    "copy_bar": "20-25 search terms, one-line title card, exactly one CTA, curiosity first line",
+    "identity_bar": "Memory Flix bound (identity_bound=true); zero cancelled tokens; owner_locked_zero_guessing everywhere",
+    "output_gate": "publish stays off (IG_AUTOPILOT_ENABLED/Ig_PUBLISH_AUTHORIZED by design) until owner GO"
+  },
   "totals": {
     "teams": 8,
     "agents": 50,
