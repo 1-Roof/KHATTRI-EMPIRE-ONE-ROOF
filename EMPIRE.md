@@ -12,10 +12,18 @@
 
 - **V1 CHARACTER CANON (owner pics = source of truth, 2026-12-19)**: face =
   owner pic (beard, brows, ear piercing); **face tattoo NO** (only face marks
-  banned); **neck honeycomb tattoo YES**; **arm/hand tattoos YES — EXACTLY as
-  owner pics** (dense dark blackwork sleeve on upper arm + black ornamental
-  tribal linework on forearm/hand); body = visibly built ("lage ki body h",
-  not skinny, not huge); **hoodie BLACK**. Any character render must match.
+  banned); **neck honeycomb tattoo YES (slightly dark)**; **arm tattoos YES —
+  EXACTLY as owner pics** (dense dark blackwork sleeve on LEFT arm, forearm
+  linework, tattoos STAY off the hands per frames but §9 23:58 update ALLOWS
+  neck+hand tattoos going forward — design must stay ORIGINAL); body = visibly
+  built ("lage ki body h", not skinny, not huge); **hoodie BLACK**. Scene =
+  rainy blue-hour dusk (outside NOT dark — city glow + lit windows), proper
+  warm desk lamp cone, neatly groomed beard. Any character render must match.
+- **IG TRIAL APPROVED DIRECTION (owner 2026-12-19 late)**: "trial ke hisaab se
+  mast laga, usi direction aur picture wale character ki feel ko aage develop
+  karo" — but **trial ≠ final quality**: every render runs full bars/tiers/
+  polish gates (animation, expressions, motion, lighting, sound, rights,
+  full video review) + auto improve/retest before any delivery.
 - **"1 HI BANA" (owner 2026-12-19)**: ONE quality deliverable per need —
   NEVER many similar variants / scene-swap template repeats ("ghatiya same
   repeat" + "1 hi bana tu kya alag alag bana raha h"). Quality > count.
