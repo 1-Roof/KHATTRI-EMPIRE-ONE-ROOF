@@ -88,6 +88,22 @@
       "root_cause": "character canon",
       "rule": "V1_ARM_TATTOO_PIC_EXACT_BODY_BUILT",
       "status": "active"
+    },
+    {
+      "id": "ledger-1797722691",
+      "ts": "2026-12-19T23:24:51Z",
+      "correction": "owner 2026-12-19: scene fixes — beard neater/nicer; OUTSIDE not dark (visible dusk sky + city glow through window, no pitch black); lamp light proper (visible warm cone, correct placement)",
+      "root_cause": "scene spec",
+      "rule": "SCENE_DUSK_LAMP_PROPER_BEARD_NEAT",
+      "status": "active"
+    },
+    {
+      "id": "ledger-1797722800",
+      "ts": "2026-12-19T23:26:40Z",
+      "correction": "owner 2026-12-19: left arm tattoo = DARK (dense blackwork sleeve); HANDS clean no tattoos (hand pe hata do); baaki as-is = scene dusp/lamp/beard APPROVED perfect",
+      "root_cause": "character canon",
+      "rule": "V1_LEFT_ARM_DARK_HANDS_CLEAN",
+      "status": "active"
     }
   ]
 }
