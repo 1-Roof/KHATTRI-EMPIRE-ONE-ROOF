@@ -82,10 +82,12 @@ def test_shipped_allowlist_keeps_public_tree_clean():
 
 def test_trading_surface_stays_owner_authorized_and_scan_clean():
     # Owner-authorized reality (PR #750 + OWNER_AUTHORIZED_NAME_FENCE_EXCEPTIONS):
-    # the read-only trading paper desk IS tracked behind exactly two name-fence
-    # exceptions. No other trading-named path may enter the tracked surface, and
-    # the tracked trading surface must stay free of secret findings (the scanner
-    # walks git ls-files).
+    # the read-only trading paper desk IS tracked behind the name-fence exception
+    # list below (growing only with owner-authorized paper-track work: the desk,
+    # its test modules, the session ledger the keeper persists, and the two
+    # topic banks). No other trading-named path may enter the tracked surface,
+    # and the tracked trading surface must stay free of secret findings (the
+    # scanner walks git ls-files).
     import re
 
     tracked = set(pss.iter_tracked_files(ROOT))
@@ -93,8 +95,10 @@ def test_trading_surface_stays_owner_authorized_and_scan_clean():
     authorized = {
         "scripts/trading_paper_desk.py",
         "tests/test_trading_paper_desk.py",
+        "tests/test_trading_paper_desk_skillbar.py",
         "state/trading-go-ping.json",
         "state/trading-paper-monitor.json",
+        "state/trading-paper-ledger.jsonl",
         "config/ch1-topic-bank.json",
         "config/instagram-topic-bank.json",
     }
