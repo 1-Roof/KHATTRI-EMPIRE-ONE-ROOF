@@ -114,29 +114,52 @@ def load_metrics(path: Path = METRICS_PATH) -> list[dict[str, Any]]:
 # ------------------------------------------------------------------ plan ----
 
 def build_plan(metrics: list[dict[str, Any]], policy: dict[str, Any]) -> dict[str, Any]:
-    """Quorum-evaluate every row; stage YouTube candidates, report the rest."""
+    """Quorum-evaluate every row; stage YouTube candidates, report the rest.
+
+    2026-12-19 owner instruction: only review-confirmed ghatiya may be
+    auto-unlisted - good or unverified videos must never be touched. So a
+    staged candidate now needs BOTH confirmations: the measured-performance
+    quorum AND the content-bar review (scripts/published_content_review.py).
+    A row whose content side is STRONG/WEAK/UNVERIFIED drops to report_only.
+    """
     batch = autonomous_unlist_quorum.run_quorum_batch(metrics)
+    content_by_id = {}
+    try:
+        from scripts import published_content_review  # noqa: WPS433 (runtime import)
+
+        content_by_id = {
+            r["video_id"]: r for r in published_content_review.review_library(metrics)["reviews"]
+        }
+    except Exception:  # content side is evidence, never a crash source
+        content_by_id = {}
+    require_content = policy.get("content_confirmation") != "quorum_only"
     staged: list[dict[str, Any]] = []
     report_only: list[dict[str, Any]] = []
     for decision in batch.get("dry_run_candidates", []):
         platform = str(decision.get("channel") or "").upper()
+        content = content_by_id.get(str(decision.get("video_id") or ""), {})
         row = {
             "video_id": decision.get("video_id"),
             "title": decision.get("title"),
             "channel": decision.get("channel"),
             "decision": decision.get("decision"),
             "checks": decision.get("checks"),
+            "content_verdict": content.get("verdict", "UNVERIFIED"),
+            "content_flags": content.get("flags", []),
         }
-        if any(platform.startswith(prefix) for prefix in ("CH1", "CH2", "CH3", "YOUTUBE")):
+        content_confirmed = bool(content.get("touch"))
+        if any(platform.startswith(prefix) for prefix in ("CH1", "CH2", "CH3", "YOUTUBE")) and (content_confirmed or not require_content):
             row["platform"] = "youtube"
             staged.append(row)
         else:
             row["platform"] = "REPORT_ONLY"
+            row["skip_reason"] = "content_not_confirmed" if require_content and not content_confirmed else "non_youtube"
             report_only.append(row)
     return {
         "schema": "GHATIYA_AUTO_UNLIST_PLAN_V1",
         "generated_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "quorum": "autonomous_unlist_quorum (all checks mandatory)",
+        "content_confirmation": "required (published_content_review)" if require_content else "quorum_only",
         "staged_youtube": staged,
         "report_only": report_only,
         "dry_run": True,

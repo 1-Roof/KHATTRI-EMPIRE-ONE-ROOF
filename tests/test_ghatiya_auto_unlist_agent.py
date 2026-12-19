@@ -68,7 +68,8 @@ class PlanTests(unittest.TestCase):
     def test_quorum_candidate_is_staged_and_weak_rows_are_kept(self):
         policy = agent.load_policy()
         metrics = [
-            quorum_metric("AAAAAAAAAA"),
+            # BOTH confirmations: performance quorum + content ghatiya (fear-bait).
+            quorum_metric("AAAAAAAAAA", title="Terrifying Scary Truth Shocking Secret"),
             quorum_metric("BBBBBBBBBB", views=10),          # immature sample
             quorum_metric("CCCCCCCCCC", ctr_pct=None),        # CTR not measured
             quorum_metric("DDDDDDDDDD", channel="FACEBOOK_PAGE"),
@@ -80,6 +81,22 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(report_ids, ["DDDDDDDDDD"])
         self.assertTrue(plan["dry_run"])
         self.assertFalse(plan["external_unlist_performed"])
+
+    def test_good_content_is_never_staged_even_when_metrics_fail(self):
+        # Owner rule (2026-12-19): achhi ya unverified videos ko na chhein.
+        policy = agent.load_policy()
+        metrics = [
+            # Quorum would flag it (mature + bad CTR/retention) but the title is
+            # strong content -> content side withholds confirmation -> NOT staged.
+            quorum_metric("GOODTITLE1", title="Why Your Memory Silently Rewrites The Truth"),
+            # No metadata at all -> unverified -> NOT staged.
+            quorum_metric("NOMETADAT", title=""),
+        ]
+        plan = agent.build_plan(metrics, policy)
+        self.assertEqual(plan["staged_youtube"], [])
+        reasons = {r["video_id"]: r.get("skip_reason") for r in plan["report_only"]}
+        self.assertEqual(reasons.get("GOODTITLE1"), "content_not_confirmed")
+        self.assertEqual(reasons.get("NOMETADAT"), "content_not_confirmed")
 
     def test_plan_is_network_free(self):
         # build_plan never touches the API layer: no client is constructed.
