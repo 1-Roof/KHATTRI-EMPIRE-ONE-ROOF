@@ -1,0 +1,114 @@
+{
+  "schema": "CHANNEL_AGENT_TEAMS_V1",
+  "generated_from": "One Roof hierarchy + verified repo artifacts (2026-12-19)",
+  "truth": "live_artifacts reference real files in this repository and are re-verified by scripts/channel_agent_manager.py. An agent whose artifacts are missing reports PENDING - never claimed live.",
+  "identity_rule": "Names never appear: '1 Roof owner' only.",
+  "global_authority_limits": {
+    "owner_only_gates": ["real_money_go", "public_publish_flip", "line_progression_receipts", "name_dp_final_selection"],
+    "unlist_only_never_delete": true,
+    "no_publish_without_quality_gates": true,
+    "paid_services_allowed": false
+  },
+  "teams": {
+    "CH1_UNFORTUNATELY_HUMAN": {
+      "channel_line": "Unfortunately Human - dark psychology, MEMORIA-style cinematic storytelling",
+      "manager": {
+        "id": "ch1_content_director",
+        "duty": "Owns the CH1 pipeline end to end: draft -> render -> QC -> publish, hands off between workers, escalates blockers to the One Roof core.",
+        "live_artifacts": ["scripts/ch1_daily_autopilot.py", ".github/workflows/ch1-daily-produce.yml"]
+      },
+      "workers": [
+        {"id": "ch1_story_smith", "duty": "Dark-psychology storytelling: hook -> evidence -> reveal -> consequence arcs with fact-checkable content.", "live_artifacts": ["scripts/ch1_script_writer.py"]},
+        {"id": "ch1_hook_smith", "duty": "Curiosity-gap titles, descriptions, SEO tags; policy-safety flags on every title.", "live_artifacts": ["scripts/ch1_metadata_builder.py"]},
+        {"id": "ch1_voice_director", "duty": "Voice direction: pronunciation, emotion pacing, emoji-safe spoken forms, quiet-batch audio.", "live_artifacts": ["scripts/ch1_voiceover.py"]},
+        {"id": "ch1_visual_assembler", "duty": "Scene assembly, transitions, motion design; mandatory 0-frame-seam policy.", "live_artifacts": ["scripts/ch1_video_assembler.py"]},
+        {"id": "ch1_ctr_doctor", "duty": "Thumbnail science: safe-zone scoring, title-top / text-bottom layouts, CTR diagnosis.", "live_artifacts": ["scripts/ch1_ctr_doctor.py"]},
+        {"id": "ch1_qc_gatekeeper", "duty": "Fail-closed control gate: every stage checked before the next, hard blocks honored.", "live_artifacts": ["scripts/ch1_control_gate.py"]},
+        {"id": "ch1_copyright_guard", "duty": "Rights safety: EXIF scrubbing, schedule-window gate, no copied reference assets.", "live_artifacts": ["scripts/ch1_exif_scrubber.py", "scripts/ch1_launch_schedule_gate.py"]},
+        {"id": "ch1_publisher", "duty": "Publishes approved videos in the morning India window; unlist-only, never deletes.", "live_artifacts": ["scripts/ch1_youtube_publish.py", "scripts/ch1_publish_quota.py"]},
+        {"id": "ch1_reviewer", "duty": "Post-publish review: performance grading + content-bar review; auto-unlist only when BOTH confirm ghatiya; good or unverified videos are never touched.", "live_artifacts": ["scripts/video_performance_self_improver.py", "scripts/published_content_review.py", "scripts/ch1_telegram_unlist_gate.py"]}
+      ]
+    },
+    "CH2_TOONBAAZI": {
+      "channel_line": "Toonbaazi - premium smooth 2.5D animation and storytelling, 7-8 minute videos",
+      "manager": {
+        "id": "ch2_content_director",
+        "duty": "Owns the CH2 pipeline: ingest -> table read -> rig/animate -> QC -> review board -> publish.",
+        "live_artifacts": ["scripts/ch2_daily_autopilot.py", ".github/workflows/ch2-daily-produce.yml"]
+      },
+      "workers": [
+        {"id": "ch2_story_smith", "duty": "7-8 minute story scripts with beats, comedic timing, and a strong cold open.", "live_artifacts": ["scripts/ch2_automated_table_read.py"]},
+        {"id": "ch2_animatic_director", "duty": "Animatic QC: pacing and shot length checked before full render.", "live_artifacts": ["scripts/ch2_automated_animatic_qc.py"]},
+        {"id": "ch2_rig_engineer", "duty": "2.5D/3D rigs, face and hair pivots, smart-animate exports for smooth joints.", "live_artifacts": ["scripts/ch2_2d_rig_engine.py", "scripts/ch2_3d_blender_rig.py"]},
+        {"id": "ch2_motion_engineer", "duty": "Character motion, lip-sync direction, body movement, expression passes.", "live_artifacts": ["scripts/ch2_neural_animate.py"]},
+        {"id": "ch2_rights_guard", "duty": "Asset provenance ledger: every input recorded, zero scraped or copyrighted assets.", "live_artifacts": ["scripts/ch2_asset_provenance_ledger.py"]},
+        {"id": "ch2_qc_gatekeeper", "duty": "Pre-voice board gate + render technical QC (length, fps, loudness, subtitles).", "live_artifacts": ["scripts/ch2_prevoice_board_gate.py", "scripts/ch2_render_technical_qc.py", "scripts/ch2_quality_gate_runner.py"]},
+        {"id": "ch2_review_board", "duty": "Independent review board: scores hooks, pacing, visuals against the reference bar before publish.", "live_artifacts": ["scripts/ch2_review_board.py"]},
+        {"id": "ch2_publisher", "duty": "Upload scheduling and publish with authority gate; unlist-only, never deletes.", "live_artifacts": ["scripts/ch2_upload_scheduler.py", "scripts/ch2_publish_authority_gate.py", "scripts/ch2_youtube_publish.py"]},
+        {"id": "ch2_reviewer", "duty": "Post-publish review; confirmed-ghatiya only auto-unlist, never good or unverified.", "live_artifacts": ["scripts/video_performance_self_improver.py", "scripts/published_content_review.py"]}
+      ]
+    },
+    "CH3_STARLIT_BEYOND_ORBIT": {
+      "channel_line": "Starlit Beyond Orbit - dreamy, mysterious space sci-fi, cinematic anime-style; sci-fi not NASA content",
+      "manager": {
+        "id": "ch3_content_director",
+        "duty": "Owns the CH3 pipeline: trend research -> decision -> asset render -> fact-check -> quality -> publish.",
+        "live_artifacts": ["scripts/ch3_decision_engine.py", ".github/workflows/ch3-daily-produce.yml"]
+      },
+      "workers": [
+        {"id": "ch3_researcher", "duty": "Trend and live-feed research for topic selection; dreamy sci-fi angles, not NASA recaps.", "live_artifacts": ["scripts/ch3_trend_research.py", "scripts/ch3_live_feed.py"]},
+        {"id": "ch3_story_smith", "duty": "Dreamy mysterious narration with a concrete takeaway; short hooks never loop.", "live_artifacts": ["scripts/ch3_asset_render_engine.py"]},
+        {"id": "ch3_fact_checker", "duty": "Fact-check gate: every claim checked, hallucination passes blocked.", "live_artifacts": ["scripts/ch3_fact_check_gate.py"]},
+        {"id": "ch3_qc_gatekeeper", "duty": "Quality + readiness gates before anything reaches the publish lane.", "live_artifacts": ["scripts/ch3_quality_gate.py", "scripts/ch3_readiness_gate.py"]},
+        {"id": "ch3_independent_reviewer", "duty": "Independent review handoff: a second opinion before release.", "live_artifacts": ["scripts/ch3_independent_review_handoff.py"]},
+        {"id": "ch3_publisher", "duty": "Publish authority gate + publish; unlist-only, never deletes.", "live_artifacts": ["scripts/ch3_publish_authority_gate.py", "scripts/ch3_youtube_publish.py"]},
+        {"id": "ch3_post_reviewer", "duty": "Post-publish review; confirmed-ghatiya only auto-unlist, never good or unverified.", "live_artifacts": ["scripts/video_performance_self_improver.py", "scripts/published_content_review.py"]}
+      ]
+    },
+    "INSTAGRAM": {
+      "channel_line": "Instagram - English audience, country-wise language routing, smooth non-robotic voice, all-3 pattern mix rotating",
+      "manager": {
+        "id": "ig_content_director",
+        "duty": "Owns the IG pipeline: research -> render -> quality gate -> publish; name and DP stay owner-selected (owner-only gate).",
+        "live_artifacts": ["scripts/instagram_content_pipeline.py"]
+      },
+      "workers": [
+        {"id": "ig_researcher", "duty": "Trend discovery across hot topics; all-3 pattern mix rotated per post.", "live_artifacts": ["scripts/empire_growth_self_repair_loop.py"]},
+        {"id": "ig_render_engineer", "duty": "Reel/visual renders in native platform style; no slideshow, no zoom-pan.", "live_artifacts": ["scripts/instagram_asset_render_engine.py"]},
+        {"id": "ig_prep_router", "duty": "IG/FB prep: country-wise voice routing and format adaptation.", "live_artifacts": ["scripts/ch1_igfb_prep.py"]},
+        {"id": "ig_publisher", "duty": "Graph publish of approved posts; unlist-only, never deletes.", "live_artifacts": ["scripts/instagram_graph_publish.py"]},
+        {"id": "ig_reviewer", "duty": "Post-publish review; confirmed-ghatiya only action, never good or unverified.", "live_artifacts": ["scripts/video_performance_self_improver.py", "scripts/published_content_review.py"]}
+      ]
+    },
+    "FACEBOOK": {
+      "channel_line": "Facebook - in-stream video clips, cross-channel intelligence, zero scraped or copyrighted assets",
+      "manager": {
+        "id": "fb_content_director",
+        "duty": "Owns the FB pipeline: content pipeline -> asset render -> quality gate -> crosspost -> publish.",
+        "live_artifacts": ["scripts/facebook_content_pipeline.py", "scripts/facebook_posting_automation.py"]
+      },
+      "workers": [
+        {"id": "fb_clip_smith", "duty": "In-stream clip construction from owned footage and renders only.", "live_artifacts": ["scripts/facebook_asset_render_engine.py"]},
+        {"id": "fb_crossposter", "duty": "Cross-channel intelligence: reuse winning patterns, never duplicate uploads.", "live_artifacts": ["scripts/facebook_crosspost_engine.py"]},
+        {"id": "fb_qc_gatekeeper", "duty": "Quality + readiness gates before anything reaches publish.", "live_artifacts": ["scripts/facebook_quality_gate.py", "scripts/facebook_readiness_gate.py"]},
+        {"id": "fb_publisher", "duty": "Graph publish of approved videos; unlist-only, never deletes.", "live_artifacts": ["scripts/facebook_graph_publish.py"]},
+        {"id": "fb_reviewer", "duty": "Post-publish review; confirmed-ghatiya only action, never good or unverified.", "live_artifacts": ["scripts/video_performance_self_improver.py", "scripts/published_content_review.py"]}
+      ]
+    },
+    "SHARED_ONE_ROOF": {
+      "channel_line": "Cross-channel core: quality council, trading desk, orchestration",
+      "manager": {
+        "id": "one_roof_core",
+        "duty": "24/7 orchestration, fail-closed gates, cross-channel sync, error detection and recovery.",
+        "live_artifacts": ["scripts/empire_24x7_watchdog.py", ".github/workflows/empire-24x7-watchdog.yml"]
+      },
+      "workers": [
+        {"id": "analytics_director", "duty": "Read-only live analytics sync feeding every channel reviewer.", "live_artifacts": ["scripts/empire_analytics_sync.py"]},
+        {"id": "music_supervisor", "duty": "Procedural zero-copyright mood cues (tense/hopeful/sad/wonder) for audio design.", "live_artifacts": ["scripts/music_vault.py"]},
+        {"id": "unlist_quorum_judge", "duty": "Quorum judge: mature samples only (1000+ views, 72h+), measured CTR/retention, never fabricated data.", "live_artifacts": ["scripts/autonomous_unlist_quorum.py", "scripts/ghatiya_auto_unlist_agent.py"]},
+        {"id": "security_gatekeeper", "duty": "Public surface scans, secret hygiene, forbidden-rights refusals.", "live_artifacts": ["scripts/public_surface_scan.py", "scripts/ci_artifact_secret_gate.py", "scripts/hygiene_gate.py"]},
+        {"id": "trading_desk_manager", "duty": "Paper desk manager: quorum council, position sizing, readiness alerts; real money stays locked until the owner's separate GO.", "live_artifacts": ["scripts/trading_paper_desk.py", "scripts/council_department_roster.py", "scripts/position_sizer.py"]}
+      ]
+    }
+  }
+}
