@@ -32,6 +32,14 @@
       "rule": "deliver links without asking for reviews; only unavoidable owner actions may be requested",
       "gate": "report template owner-action whitelist",
       "status": "active"
+    },
+    {
+      "id": "ledger-1797718743",
+      "ts": "2026-12-19T22:19:03Z",
+      "correction": "ghatiya itni der tune yeh kaam kiya chi delete kr isko (blender render output)",
+      "root_cause": "spent long time on unproven direction without small proof-first; quality bar not met despite effort",
+      "rule": "new pipeline directions = tiny proof FIRST (1-2 frames, <5 min), owner-style bar check before any long render; long runs only after proof passes",
+      "status": "active"
     }
   ]
 }
