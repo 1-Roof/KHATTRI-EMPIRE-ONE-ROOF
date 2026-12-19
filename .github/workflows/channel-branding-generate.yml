@@ -1,0 +1,70 @@
+name: Channel branding — DP + banner auto-generation
+
+on:
+  schedule:
+    - cron: '33 3 * * *'
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: 'Channel key (ch2, facebook, ch3-starlit) or all'
+        required: false
+        default: 'all'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: channel-branding
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11'
+
+      - name: Generate missing branding (free flux + PIL wordmark)
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet pillow
+          python3 - <<'PY'
+          import json, sys
+          sys.path.insert(0, ".")
+          from scripts.channel_branding_generator import (
+              CHANNEL_SPECS, generate_channel_assets, update_kit_branding,
+              verify_channel_assets)
+          wanted = "${{ inputs.channel || 'all' }}"
+          report = {}
+          for channel in CHANNEL_SPECS:
+              if wanted != "all" and channel != wanted:
+                  continue
+              if verify_channel_assets(channel)["ok"]:
+                  report[channel] = {"status": "already_present"}
+                  continue
+              result = generate_channel_assets(channel)
+              if result.get("channel-banner", {}).get("ok") and not CHANNEL_SPECS[channel].get("staged_alternate"):
+                  result["kit_branding"] = update_kit_branding(channel)
+              report[channel] = result
+          with open("state/channel-branding-report.json", "w") as fh:
+              json.dump(report, fh, indent=1)
+          print(json.dumps(report, indent=1))
+          PY
+
+      - name: Persist branding on main [skip ci]
+        if: ${{ always() && github.ref_name == 'main' }}
+        run: |
+          set -euo pipefail
+          git config user.name "khattri-empire-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing new to persist"
+            exit 0
+          fi
+          git commit -m "Branding: DP + banner auto-generation [skip ci]"
+          git push origin main
