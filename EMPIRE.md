@@ -1,0 +1,162 @@
+# 🏛️ /EMPIRE — ONE PLACE (Central Entry Point)
+
+> **Authoritative current direction lives HERE.** Dated 2026-12-19 from Owner's
+> "/empire one place" directive (OR3 may have co-drafted the text — this file is
+> the consolidated truth either way). Detail docs remain valid LINKED references;
+> where they conflict with this file, THIS file wins. Verify claims against live
+> evidence; never act on metadata alone.
+
+---
+
+## 1. DIRECTION (current)
+
+1. **Existing work first** — locate, verify, preserve. No blind restart, no
+   overwrite, no duplicate setup. Judge by actual content/results, not metadata.
+2. **One central place** — this file: direction, rules, bans, hierarchy,
+   decisions, status, pending. Details linked below. Cross-session retrieval
+   tested (§8).
+3. **Full auto** — find gaps/errors/conflicts yourself; assign to the right
+   hierarchy agent; monitor handoffs; fix + retest; continue. No zero-mistake
+   claims.
+4. **Quality before publishing** — story, hook, animation, visuals, voice,
+   lip-sync, sound, music, pacing, retention, continuity, fact-check,
+   originality, rights, thumbnail, title, platform policy — checked on ACTUAL
+   content, multiple independent checks. Scores/green workflows ≠ proof.
+   Poor/unverified content never publishes.
+5. **Owner load ≈ zero** — never ask Owner to review videos, DP or banners;
+   routine coding/manual fixes are ours. Only genuinely unavoidable owner
+   actions may be asked, clearly, once.
+
+## 2. BANS — ALL CHANNELS + FALLBACKS (authoritative v2)
+
+🚫 Wikimedia · 🚫 slideshow & zoom-pan · 🚫 photos / real-person footage /
+random clips as animation substitutes · 🚫 Basic "Toon Bells TV" cartoon style
+(CH2 uses HardToonz/Not-Your-Type feel instead) · 🚫 poor or unverified content
+publishing · 🚫 AI mention/watermark in final content (except legally/platform
+mandated disclosure) · 🚫 paid services, cards, charges · 🚫 laptop or Arena
+chat dependency for operation · 🚫 copying reference assets · 🚫 real-money
+trading without separate explicit Owner GO · 🚫 extra authorized human users.
+
+**Allowed / clarifications:** AI tools ALLOWED (ban is only on AI mention/
+watermark in finals). Openverse is NOT a blanket ban. Original or properly
+licensed assets only; fallback content meets the same quality + rights bar.
+
+## 3. HIERARCHY (preserved + operational)
+
+**Owner ("One Roof Owner" publicly — real name/identity never in public)** →
+**One Roof Core** → orchestrators → channel managers → specialists → review chain.
+
+- **Orchestrators:** Master Control · Content · Paper Trading · Engineering &
+  Security · Council.
+- **Council pillars:** Failure Investigator · Principle Thinker · Expansionist ·
+  Outsider · Executioner.
+- **Channel teams:** CH1 (director, story, hook, voice, visual, CTR, QC,
+  copyright, publishing, review) · CH2 (director, story, animatic, rig, motion,
+  rights, QC, review board, publishing, review) · CH3 (director, research,
+  story, fact-check, QC, independent review, publishing, post-review) ·
+  Instagram (director, research, render, preparation, publishing, review) ·
+  Facebook (director, clips, crosspost, QC, publishing, review).
+- **Shared duties:** One Roof Core · analytics · music · unlist quorum ·
+  security · paper-trading desk.
+- **Creative specialists (starter list, not exhaustive):** Showrunner, story
+  architect, character director, comedy room, dark-comedy editor, mystery
+  architect, cinematic director, Indian authenticity editor, costume design,
+  voice performance, retention engineer, packaging lab, originality guard,
+  policy/rights, audience calibration, animation director, sound director,
+  continuity editor, localization/accessibility editor, production coordinator,
+  red team, final editor.
+
+**Detail files (preserve, don't duplicate):**
+`config/empire-322-agent-roster.json` + `empire-322-agent-target-architecture.json`
+(full 322 roster — note its own `truth` field: roster presence ≠ operation),
+`config/empire-full-channel-crew-matrix.json`, `config/empire-army-training-registry.json`,
+`config/empire-universal-tier-bar-architecture.json`,
+`config/empire-zero-mistake-safety-architecture.json`,
+`config/empire-growth-qc-policy.json`, `config/empire-master-scaling-and-seo-architecture.json`.
+Duty map + bars/tiers/gates/guards live in `docs/` + `scripts/empire_coverage_verifier.py`
+(302/302 checks green as of 2026-12). Agents must verify ACTUAL scheduled
+execution + handoffs + results — roster/config alone is never proof.
+
+## 4. CHANNEL BRIEFS (current)
+
+| Channel | Brief | Reference feel | Notes |
+|---|---|---|---|
+| CH1 | nostalgia storytelling | **MEMORIA** feel | locked voice; English-only |
+| CH2 | cartoon comedy | **HardToonz / Not Your Type** feel | no basic Toon-Bells style; research frames in `runtime/ig-memory-flix/ref-frames/backup-uploads/` |
+| CH3 | **Starlit Beyond Orbit** — dreamy, mysterious space sci-fi | NOT NASA | name/art locked; DP+banners auto at end |
+| Instagram | **Memory Flix** (name + character-v1 DP chosen — PRESERVE, don't re-choose) | 2.5D smooth 3D-CGI, real cartoon chars, V1 character, international | motion must be real 2.5D multiplane (see `scripts/ig_2_5d_engine.py`) |
+| Facebook | clips + crosspost of above | matches source channel | air-gapped from other channels |
+
+- **100% quality target**; **80/20 reference-feel/originality** is a creative
+  guide only — NOT a copyright-safety guarantee (rights checks mandatory).
+- IG animation references: analyze actual video when accessible; NEVER assume
+  style from a name/thumbnail alone (honest limit: sandbox cannot play IG video).
+- One mood per reel; lively; varied outfits; international settings; tattoos
+  removed; "2.5D" naming (never "25d").
+
+## 5. TRADING (separate vault)
+
+Trading references are FOR TRADING ONLY — never IG content. No 80/20 in trading:
+learn + build our own setup, **100% setup target**. Paper/read-only until
+separate explicit real-money GO. Starting amount/progression are VARIABLES —
+never assume allocation. Targets = goals, never guaranteed profit. Trading +
+vault stay locked (no read/write/execute of strategies/creds in repo).
+
+## 6. LOCKED DECISIONS & OWNER CORRECTIONS (digest)
+
+- Air-gapped zero-mix: CH1/CH2/CH3/IG/FB/Trading never mix (FILE 04 rule #3).
+- Unlist-only, never delete (36 receipts, deletes=False). Old videos judged by
+  actual audio/video review, never age/views; auto-unlist only genuinely poor
+  with evidence + quorum.
+- Notification spam = fixed 2026-12-19 (`scripts/notification_governor.py`
+  v2: 30-min gap + important-only bypass + CI slot rule + actions/cache state;
+  crons slowed to 30-min two-offsets). Genuine alerts never suppressed.
+- Free tools only (PyPI/GitHub/FFmpeg) + free AI-scan allowance (50/50 used);
+  no 24/7 or free-usage assumptions; bottlenecks measured, never "10x" claims.
+- Privacy: repo public; identity = "One Roof Owner" only (byte-encoded name
+  detectors `config/security/`); confidential code/strategies/keys → Drive/
+  Dropbox; backup + restore-test before any move; exposed creds rotate.
+- OR3's ongoing work (studio, agents, voices, assets, deployments, holds) =
+  do not disturb or overwrite.
+- Never remix/regenerate approved items; minimal targeted fixes only. Approved
+  (DO NOT TOUCH): setB-3-rain-umbrella, setB-5-carnival, final-2-boardwalk,
+  polish-1-rooftop, polish-4-bike.
+- Deliver files via Dropbox/Drive share links only (owner cannot open sandbox
+  preview URLs). Telegram = plain text.
+
+## 7. CURRENT STATUS + PENDING (2026-12-19)
+
+**Green:** notification governor v2 pushed (`7d2996d`); coverage verifier
+302/302; name-lock e71fe86; trading paper 359/1000 OOS + 2/50 fwd (passive,
+3-day quiet); 36 unlist receipts; backups B3/B4; theme matrix + 37 topics +
+caption formula; desi_lofi + soft_piano_lofi beds; v4 2.5D multiplane engine
+(`rain-2.5d.mp4` delivered); reference-study: s1408tudio B-Rabbit + tuboltsev
+door-scene covered from owner screenshots.
+
+**Pending / parked:**
+- ultron_o7 "Some Stories Never Heal" reel study (frames hunt — zip = CH2
+  research instead; continue from `BACKUP_uploads_reference_pngs.zip` review).
+- Remaining 2.5D scenes (rooftop/bike/carnival) + audio + text overlay.
+- IG publish GO (owner) — gates OFF till then; DP + highlight covers at end.
+- CH2 voice takes + Professor audition; CH3 art pick (DeepTrace vs Starlit).
+- memoria 3D hire decision (owner); owner-call 4 dirs (restate once).
+- Trading: 1000 OOS + 50 fwd continues passive; real-money LOCKED.
+
+**Owner actions (unavoidable only):** IG publish GO · real-money GO · memoria
+hire · ultron reel screenshots if zip hunt fails · CH3 art pick.
+
+## 8. RETRIEVAL TEST (cross-session)
+
+`grep -i "EMPIRE one place\|Starlit Beyond Orbit\|HardToonz\|bans.*v2" EMPIRE.md`
+→ hits (verified 2026-12-19). Entry chain: `EMPIRE.md` (this) → `START-HERE.md`
+(owner command contract) → `docs/CONTINUE-HERE.md` (historical handoff) →
+detail configs/docs listed above. Hub Doc v15 (Google Doc) remains the
+cloud mirror for non-repo readers.
+
+## 9. NON-NEGOTIABLES (recap)
+
+Owner supreme · delete/wipe OFF · trading+vault LOCKED · air-gapped zero-mix ·
+no real identity public · publish gates owner-GO only · free tools · claims
+require live proof · unlist-only · 1x2x4x8 progression · no zero-mistake/zero-leak
+guarantees · existing gates/holds/locks preserved · tests + diff + secret checks
+before every merge · only verified-unnecessary items get cleaned.

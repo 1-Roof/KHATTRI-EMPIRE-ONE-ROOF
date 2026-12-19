@@ -1,5 +1,10 @@
 # START HERE — Owner command text
 
+> **Current consolidated direction → [`EMPIRE.md`](EMPIRE.md)** (Owner's
+> "/empire one place" directive, 2026-12-19: rules, bans v2, hierarchy,
+> channel briefs, status, pending). This file keeps the pinned V1 command
+> contract below.
+
 For V1 target rules, use only the [V1 Master](https://docs.google.com/document/d/1ikVzqwWN40Dly8a2-kh258lvqWYHwHfHS6BgKqsOAnY/edit) and match its exact non-trashed Drive object, parent and raw `text/plain` export pin in `config/operator-command-contract.json`. Missing or changed pin defers dependent work only; no title or archive fallback. The commands below are not required Owner work or a Windows activation path.
 
 **Cloud navigation drift:** the observed Drive `1-TAP-START-HERE.md` still links the historical FILE-04 document as active; that linked object is trashed. Its wording is not a fallback or a reason to restore it. Use the exact pinned Master above, not a title, old link or provider version alone. The pinned current Master's raw export still matches the reviewed size/SHA-256; this observation does not update live readiness or authorize a cloud rewrite.

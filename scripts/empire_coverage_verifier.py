@@ -31,7 +31,7 @@ COVERAGE_MAP: tuple[tuple[str, str], ...] = (
     ("owner_security_vault", r"owner[-_]"),
     ("voice_audio_pipeline", r"voice|audio|lufs|prevoice|voiceover|kokoro|cosyvoice|viseme|head_control"),
     ("reddit_audience", r"reddit"),
-    ("telegram_alerts", r"telegram|alert|event_notifier"),
+    ("telegram_alerts", r"telegram|alert|event_notifier|notification|governor"),
     ("cloud_storage", r"google_drive|dropbox|backup|snapshot|storage|archive"),
     ("branding_system", r"branding|channel[-_]?kits|kit[-_]|channel1-dark|proposed|banner|thumbnail|image[-_]search|studio_assets"),
     ("analytics_insights", r"analytics|insight|retention|views|performance|self[_-]improv|unlist|quorum|youtube"),
