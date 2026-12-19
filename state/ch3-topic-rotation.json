@@ -1,7 +1,7 @@
 {
   "schema": "CH3_TOPIC_ROTATION_V1",
-  "edition_index": 68,
-  "last_url": "https://www.space.com/entertainment/space-movies-shows/doomsday-is-here-5-sci-fi-movies-where-the-world-actually-does-end",
+  "edition_index": 69,
+  "last_url": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-19-2026-starship-launch-double-landing-attempt",
   "used_urls": [
     "https://science.nasa.gov/image-article/apod-2011-october-8-messengers-first-day-2/",
     "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o?at_medium=RSS&at_campaign=rss",
@@ -70,8 +70,9 @@
     "https://www.nasa.gov/directorates/armd/aavp/armd-aavp-rvlt/tilt-wing-test-rig-test-1-twtr1-performance-data/",
     "https://www.space.com/technology/aerospace/nasa-tests-skyfall-mars-helicopters-in-wind-tunnel-ahead-of-daring-midair-deployment-video",
     "https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/",
-    "https://www.space.com/entertainment/space-movies-shows/doomsday-is-here-5-sci-fi-movies-where-the-world-actually-does-end"
+    "https://www.space.com/entertainment/space-movies-shows/doomsday-is-here-5-sci-fi-movies-where-the-world-actually-does-end",
+    "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-19-2026-starship-launch-double-landing-attempt"
   ],
-  "updated_at": "2026-12-19T12:34:12+00:00",
+  "updated_at": "2026-12-19T15:57:11+00:00",
   "last_theme": "space"
 }

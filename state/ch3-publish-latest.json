@@ -1,7 +1,6 @@
 {
   "schema": "CH3_PUBLISH_VERDICT_V1",
-  "ok": false,
   "published": false,
-  "refused_reason": "YouTube API HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"\n      }\n    ]\n  }\n}\n",
-  "recorded_at_utc": "2026-12-19T15:55:54.377820Z"
+  "reason": "publish_step_did_not_run_this_cycle",
+  "recorded_at_utc": "2026-12-19T16:01:30.715429Z"
 }
