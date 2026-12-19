@@ -13,7 +13,16 @@ ROOT = Path(__file__).resolve().parents[1]
 class AdhuraAuditTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.report = json.loads((ROOT / "reports" / "adhura-audit.json").read_text("utf-8"))
+        # Self-healing precondition: the report is a generated artifact (it is
+        # gitignored like every reports/*.json). On a fresh checkout generate
+        # it with the real auditor before asserting over it -- the tests keep
+        # verifying genuine generator output, never a fixture.
+        report_path = ROOT / "reports" / "adhura-audit.json"
+        if not report_path.exists():
+            subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / "adhura_audit.py")],
+                check=True, cwd=str(ROOT), capture_output=True)
+        cls.report = json.loads(report_path.read_text("utf-8"))
 
     def test_schema_and_question(self):
         self.assertEqual(self.report["schema"], "KHATTRI_ADHURA_AUDIT_V1")
