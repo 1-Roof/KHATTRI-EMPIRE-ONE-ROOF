@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-18T22:28:46+00:00",
+  "updated_at_utc": "2026-12-19T05:21:04+00:00",
   "ok": true,
   "repository_ok": true,
   "cloud_host": {
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-18T22:28:41.872170+00:00",
+    "generated_at_utc": "2026-12-19T05:20:58.673863+00:00",
     "ok": true,
     "gates_checked": 6,
     "locked_lanes": [
@@ -79,13 +79,13 @@
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
     "tracked_videos": 51,
-    "total_video_views": 3928
+    "total_video_views": 3929
   },
   "live_signal_count": 7,
   "top_live_signals": [
     {
       "source": "NASA Breaking",
-      "title": "NASA-Supported Mission to Test Cryogenic Propellant Technologies"
+      "title": "Tilt-Wing Test Rig Test 1 (TWTR1) Performance Data"
     },
     {
       "source": "Space.com",
@@ -97,15 +97,15 @@
     },
     {
       "source": "Hacker News",
-      "title": "British tax agency was hacked and never told 8.5M people their data was stolen"
+      "title": "Expanding our safeguards on AI research"
     },
     {
       "source": "Ars Technica",
-      "title": "A new era of meaner, stealthier payment card skimming attacks is dawning"
+      "title": "PBS station learned \u201cimportant lessons\u201d after losing access to 50TB of data"
     },
     {
       "source": "NASA Breaking",
-      "title": "NASA Takes Quantum Communications to Skies"
+      "title": "Space Technology Early Stage Innovations Smallsat Technology Partnerships Released"
     },
     {
       "source": "Space.com",
