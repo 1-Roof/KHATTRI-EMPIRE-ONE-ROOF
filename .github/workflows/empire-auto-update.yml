@@ -244,6 +244,9 @@ jobs:
       # separate. Reporting only -- nothing here unlocks real money.
       - name: Trading GO-readiness one-shot alert (report only)
         if: ${{ github.ref_name == 'main' && inputs.dry_run != true }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 scripts/go_readiness_alert.py --send
 
       - name: Persist secret-free auto-update & Telegram dedup snapshot
