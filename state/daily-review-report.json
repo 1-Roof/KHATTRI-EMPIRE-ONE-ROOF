@@ -1,0 +1,39 @@
+{
+ "schema": "DAILY_REVIEW_REPORT_V1",
+ "generated_at_utc": "2026-12-19T15:29:01.185543Z",
+ "reviews": {
+  "evaluated": 51,
+  "masterpieces": 0,
+  "underperformer_candidates": 7,
+  "measured_for_quorum": 0,
+  "quorum_unlist_candidates": 0,
+  "auto_unlisted": 0,
+  "updated_at": "2026-12-19T12:49:14+00:00",
+  "mode": "LIVE_READONLY_SYNC"
+ },
+ "unlist": {
+  "run_id": "gha-50487961885",
+  "generated_at": "2026-12-19T12:34:37.888592Z",
+  "executed": 0,
+  "skipped": 0,
+  "deletes_performed": false,
+  "receipts_on_disk": 36
+ },
+ "trading": {
+  "ledger_rows": 2,
+  "last_session": "paper-20261219-1208",
+  "quorum_ok": true,
+  "oos": {
+   "evaluated": 359,
+   "target": 1000,
+   "forward": 2,
+   "state": "ACCUMULATING"
+  }
+ },
+ "rules": {
+  "auto_unlist_confirmed_only": true,
+  "good_or_unverified_never_touched": true,
+  "unlist_only_never_delete": true,
+  "no_daily_owner_permission_needed": true
+ }
+}
