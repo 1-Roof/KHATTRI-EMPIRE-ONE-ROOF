@@ -1,6 +1,6 @@
 {
  "schema": "DAILY_REVIEW_REPORT_V1",
- "generated_at_utc": "2026-12-19T15:29:01.185543Z",
+ "generated_at_utc": "2026-12-19T15:30:50.716846Z",
  "reviews": {
   "evaluated": 51,
   "masterpieces": 0,
@@ -35,5 +35,9 @@
   "good_or_unverified_never_touched": true,
   "unlist_only_never_delete": true,
   "no_daily_owner_permission_needed": true
+ },
+ "telegram_send": {
+  "sent": false,
+  "reason": "HTTPError"
  }
 }
