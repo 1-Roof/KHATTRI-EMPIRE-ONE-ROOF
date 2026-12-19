@@ -1,0 +1,52 @@
+{
+  "schema": "POD_LEAD_CROSSWALK_V1",
+  "generated_from": "322-roster pods x channel-agent-teams named leads (2026-12-19)",
+  "truth": "Every one of the 36 roster pods maps to an interim named lead. status NAMED_LEAD = the lead's live artifacts already serve the pod. status TARGET_SPECIALIST = the pod needs a specialist the roster targets but no dedicated live lead exists yet; the interim named lead owns it until then - never claimed fully live.",
+  "status_legend": {
+    "NAMED_LEAD": "covered by an existing named lead's live artifacts",
+    "TARGET_SPECIALIST": "interim owner named; dedicated specialist still a target role"
+  },
+  "crosswalk": [
+    {"lane": "ch1_unfortunately_human", "pod": "curiosity_hooks_and_packaging", "interim_lead": "ch1_hook_smith", "status": "NAMED_LEAD", "note": "title policy + CTR packaging live in metadata builder and ctr doctor"},
+    {"lane": "ch1_unfortunately_human", "pod": "tension_pacing_and_script_architecture", "interim_lead": "ch1_story_smith", "status": "NAMED_LEAD", "note": "story arcs and pacing live in the script writer"},
+    {"lane": "ch1_unfortunately_human", "pod": "psychology_research_and_curation", "interim_lead": "ch1_story_smith", "status": "TARGET_SPECIALIST", "note": "a dedicated psychology researcher is a roster target; interim research duties with the story smith"},
+    {"lane": "ch1_unfortunately_human", "pod": "memoria_3d_cgi_lighting_and_art", "interim_lead": "ch1_visual_assembler", "status": "TARGET_SPECIALIST", "note": "3D CGI lighting specialist is a roster target; visual assembly is live"},
+    {"lane": "ch1_unfortunately_human", "pod": "deep_voice_and_binaural_audio_mastering", "interim_lead": "ch1_voice_director", "status": "NAMED_LEAD", "note": "voice direction and quiet-batch audio live in the voiceover chain"},
+    {"lane": "ch1_unfortunately_human", "pod": "fact_check_and_rights_governance", "interim_lead": "ch1_copyright_guard", "status": "NAMED_LEAD", "note": "EXIF scrubbing and schedule gates live; fact-check enforced by policy gates"},
+
+    {"lane": "ch2_toonbaazi", "pod": "comedy_room_and_longform_screenwriting", "interim_lead": "ch2_story_smith", "status": "NAMED_LEAD", "note": "table reads and long-form scripts live"},
+    {"lane": "ch2_toonbaazi", "pod": "character_acting_and_2_5d_visual_art", "interim_lead": "ch2_rig_engineer", "status": "NAMED_LEAD", "note": "2.5D rigs and neural animate live"},
+    {"lane": "ch2_toonbaazi", "pod": "viseme_timing_and_lipsync_alignment", "interim_lead": "ch2_motion_engineer", "status": "TARGET_SPECIALIST", "note": "viseme-level lip-sync specialist is a roster target; motion engineering is live"},
+    {"lane": "ch2_toonbaazi", "pod": "multi_speaker_voice_and_monsoon_foley", "interim_lead": "ch2_content_director", "status": "TARGET_SPECIALIST", "note": "multi-speaker TTS and foley specialist is a roster target; director holds interim"},
+    {"lane": "ch2_toonbaazi", "pod": "packaging_and_mobile_readability", "interim_lead": "ch2_review_board", "status": "NAMED_LEAD", "note": "review board scores packaging and readability before publish"},
+    {"lane": "ch2_toonbaazi", "pod": "continuity_and_self_repair_audit", "interim_lead": "ch2_review_board", "status": "NAMED_LEAD", "note": "review board continuity checks plus the growth self-repair loop"},
+
+    {"lane": "ch3_deeptrace", "pod": "space_between_stars_anime_visuals", "interim_lead": "ch3_story_smith", "status": "NAMED_LEAD", "note": "anime-style scene renders live in the asset render engine"},
+    {"lane": "ch3_deeptrace", "pod": "kinetic_data_cards_and_pacing", "interim_lead": "ch3_story_smith", "status": "TARGET_SPECIALIST", "note": "kinetic typography specialist is a roster target; render engine covers pacing"},
+    {"lane": "ch3_deeptrace", "pod": "hash_bound_citation_fact_preflight", "interim_lead": "ch3_fact_checker", "status": "NAMED_LEAD", "note": "fact-check gate with citation checks live"},
+    {"lane": "ch3_deeptrace", "pod": "disclosed_ai_narration_and_audio", "interim_lead": "ch3_story_smith", "status": "NAMED_LEAD", "note": "narration direction live; disclosure policy enforced at gates"},
+    {"lane": "ch3_deeptrace", "pod": "media_qc_and_rights_ledger", "interim_lead": "ch3_qc_gatekeeper", "status": "NAMED_LEAD", "note": "quality and readiness gates live before publish"},
+    {"lane": "ch3_deeptrace", "pod": "primary_source_nasa_radar", "interim_lead": "ch3_researcher", "status": "NAMED_LEAD", "note": "research grounding for believable sci-fi; channel output stays dreamy sci-fi, never NASA content"},
+
+    {"lane": "instagram_reels", "pod": "audience_research_and_retention", "interim_lead": "ig_researcher", "status": "NAMED_LEAD", "note": "trend discovery and retention loops live"},
+    {"lane": "instagram_reels", "pod": "caption_seo_and_loop_timing", "interim_lead": "ig_content_director", "status": "TARGET_SPECIALIST", "note": "caption SEO specialist is a roster target; pipeline covers captions"},
+    {"lane": "instagram_reels", "pod": "visual_hook_and_text_card_design", "interim_lead": "ig_render_engineer", "status": "NAMED_LEAD", "note": "native-style renders live"},
+    {"lane": "instagram_reels", "pod": "vertical_reframe_and_safe_zones", "interim_lead": "ig_render_engineer", "status": "NAMED_LEAD", "note": "vertical renders with safe zones live"},
+    {"lane": "instagram_reels", "pod": "snappy_voiceover_and_beat_audio", "interim_lead": "ig_prep_router", "status": "NAMED_LEAD", "note": "country-wise voice routing live in the IG/FB prep chain"},
+    {"lane": "instagram_reels", "pod": "airgap_isolation_and_quality_gate", "interim_lead": "ig_content_director", "status": "NAMED_LEAD", "note": "quality gate in the IG pipeline plus shared security gatekeeper"},
+
+    {"lane": "facebook_video", "pod": "feed_audience_pacing_research", "interim_lead": "fb_crossposter", "status": "NAMED_LEAD", "note": "cross-channel intelligence finds winning pacing patterns"},
+    {"lane": "facebook_video", "pod": "muted_autoplay_hook_optimization", "interim_lead": "fb_clip_smith", "status": "TARGET_SPECIALIST", "note": "muted-UX specialist is a roster target; clip construction is live"},
+    {"lane": "facebook_video", "pod": "sound_off_burned_in_typography", "interim_lead": "fb_clip_smith", "status": "TARGET_SPECIALIST", "note": "burned-in typography specialist is a roster target; clip construction is live"},
+    {"lane": "facebook_video", "pod": "native_cut_reframe_and_branding", "interim_lead": "fb_clip_smith", "status": "NAMED_LEAD", "note": "asset render engine builds native cuts"},
+    {"lane": "facebook_video", "pod": "shareability_copywriting", "interim_lead": "fb_content_director", "status": "TARGET_SPECIALIST", "note": "copywriting specialist is a roster target; director holds interim"},
+    {"lane": "facebook_video", "pod": "meta_rights_and_payout_guard", "interim_lead": "fb_qc_gatekeeper", "status": "NAMED_LEAD", "note": "quality and readiness gates guard rights before publish"},
+
+    {"lane": "trading_desk", "pod": "market_data_ingestion", "interim_lead": "trading_desk_manager", "status": "NAMED_LEAD", "note": "Delta ticker and candle ingestion live in the paper session"},
+    {"lane": "trading_desk", "pod": "quantitative_strategy_research", "interim_lead": "trading_desk_manager", "status": "NAMED_LEAD", "note": "8-dept council and offline backtest research live"},
+    {"lane": "trading_desk", "pod": "paper_execution_and_journaling", "interim_lead": "trading_desk_manager", "status": "NAMED_LEAD", "note": "paper desk sessions and ledger receipts live"},
+    {"lane": "trading_desk", "pod": "performance_and_pnl_simulation", "interim_lead": "trading_desk_manager", "status": "NAMED_LEAD", "note": "doubling ladder and milestone simulation live in the desk math"},
+    {"lane": "trading_desk", "pod": "risk_and_circuit_breaker_auditing", "interim_lead": "trading_desk_manager", "status": "NAMED_LEAD", "note": "position sizer stop-outs and 2-loss-24h day halt live"},
+    {"lane": "trading_desk", "pod": "compliance_and_canon_lock_guard", "interim_lead": "one_roof_core", "status": "NAMED_LEAD", "note": "canon lock and frozen-registry guards live in the control plane"}
+  ]
+}

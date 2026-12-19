@@ -53,5 +53,35 @@ class LayerTests(unittest.TestCase):
         self.assertNotIn(b"Prav" + b"een", blob)
 
 
+class PodCoverageTests(unittest.TestCase):
+    """Every one of the 36 roster pods maps to a known interim lead."""
+
+    def setUp(self):
+        self.coverage = h.pod_coverage()
+
+    def test_all_36_pods_mapped_no_phantoms(self):
+        self.assertEqual(self.coverage["roster_pods"], 36)
+        self.assertEqual(self.coverage["mapped_pods"], 36)
+        self.assertEqual(self.coverage["unmapped_pods"], [])
+        self.assertEqual(self.coverage["phantom_rows"], [])
+        self.assertTrue(self.coverage["complete"])
+
+    def test_every_interim_lead_is_a_known_agent(self):
+        self.assertEqual(self.coverage["unknown_leads"], [])
+
+    def test_statuses_are_only_named_lead_or_target_specialist(self):
+        self.assertEqual(
+            set(self.coverage["status_counts"]),
+            {"NAMED_LEAD", "TARGET_SPECIALIST"},
+        )
+        self.assertEqual(
+            sum(self.coverage["status_counts"].values()), 36,
+        )
+
+    def test_no_personal_names_in_crosswalk(self):
+        blob = json.dumps(h._load(h.CROSSWALK_PATH)).encode("utf-8")
+        self.assertNotIn(b"Prav" + b"een", blob)
+
+
 if __name__ == "__main__":
     unittest.main()

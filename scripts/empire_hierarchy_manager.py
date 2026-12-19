@@ -30,6 +30,7 @@ from scripts import channel_agent_manager  # noqa: E402
 ROSTER_PATH = ROOT / "config" / "empire-322-agent-roster.json"
 CREW_PATH = ROOT / "config" / "empire-full-channel-crew-matrix.json"
 HIRING_PATH = ROOT / "config" / "agent-hiring-policy.json"
+CROSSWALK_PATH = ROOT / "config" / "pod-lead-crosswalk.json"
 
 # Roster lane -> channel-agent-teams key.
 LANE_TO_TEAM = {
@@ -58,9 +59,47 @@ def load_layers() -> dict[str, Any]:
     crew = _load(CREW_PATH)
     hiring = _load(HIRING_PATH)
     teams = channel_agent_manager.load_teams()
+    crosswalk = _load(CROSSWALK_PATH)
     if len(roster.get("roles") or []) != 322:
         raise HierarchyError("roster no longer holds 322 roles")
-    return {"roster": roster, "crew": crew, "hiring": hiring, "teams": teams}
+    return {"roster": roster, "crew": crew, "hiring": hiring,
+            "teams": teams, "crosswalk": crosswalk}
+
+
+def pod_coverage(layers: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Join roster pods with the crosswalk: every pod needs an interim lead."""
+    layers = layers or load_layers()
+    roster_pods = {(str(r.get("lane")), str(r.get("pod"))) for r in layers["roster"]["roles"]}
+    known_leads: set[str] = set()
+    for team in layers["teams"]["teams"].values():
+        known_leads.add(str(team["manager"].get("id")))
+        known_leads.update(str(w.get("id")) for w in team.get("workers") or [])
+
+    rows = layers["crosswalk"].get("crosswalk") or []
+    mapped: set[tuple[str, str]] = set()
+    unknown_leads: list[str] = []
+    status_counts: dict[str, int] = {}
+    for row in rows:
+        key = (str(row.get("lane")), str(row.get("pod")))
+        mapped.add(key)
+        lead = str(row.get("interim_lead") or "")
+        if lead not in known_leads:
+            unknown_leads.append(lead)
+        st = str(row.get("status") or "")
+        status_counts[st] = status_counts.get(st, 0) + 1
+
+    unmapped = sorted(roster_pods - mapped)
+    phantom = sorted(mapped - roster_pods)
+    return {
+        "schema": "POD_COVERAGE_REPORT_V1",
+        "roster_pods": len(roster_pods),
+        "mapped_pods": len(mapped),
+        "unmapped_pods": [{"lane": l, "pod": p} for l, p in unmapped],
+        "phantom_rows": [{"lane": l, "pod": p} for l, p in phantom],
+        "unknown_leads": unknown_leads,
+        "status_counts": status_counts,
+        "complete": not unmapped and not phantom and not unknown_leads,
+    }
 
 
 def hierarchy_report(layers: dict[str, Any] | None = None) -> dict[str, Any]:
