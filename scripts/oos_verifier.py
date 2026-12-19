@@ -12,11 +12,16 @@ candles = "ACCUMULATING" with the exact counts, never a guessed score.
 """
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 from typing import Any
 
-from scripts import market_data_warehouse
-from scripts.offline_backtest_engine import backtest, load_bars
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts import market_data_warehouse  # noqa: E402
+from scripts.offline_backtest_engine import backtest, load_bars  # noqa: E402
 
 TARGET_OOS_CLOSES = 1000
 TARGET_FORWARD_CLOSES = 50
