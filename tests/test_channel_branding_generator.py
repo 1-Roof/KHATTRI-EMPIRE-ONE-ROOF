@@ -28,7 +28,7 @@ class SpecTests(unittest.TestCase):
     def test_all_specs_have_wordmark_prompts_and_seeds(self):
         for name, spec in g.CHANNEL_SPECS.items():
             for key in ("wordmark", "tagline", "dp_prompt", "banner_prompt",
-                        "seed_dp", "seed_banner"):
+                        "seed_dp", "seed_banner", "palette"):
                 self.assertTrue(spec.get(key), f"{name}.{key}")
 
     def test_prompts_carry_no_brand_text_or_ai_marks(self):
@@ -84,6 +84,14 @@ class GenerateTests(unittest.TestCase):
         kit = json.loads((kit_dir / "kit.json").read_text(encoding="utf-8"))
         self.assertEqual(kit["branding"]["dimensions"], [1024, 1024])
         self.assertIn("circular-crop-safe", kit["branding"]["crop_safe"])
+
+    def test_procedural_fallback_when_flux_down(self):
+        report = g.generate_channel_assets(
+            "facebook", fetcher=lambda *a, **k: None, root=self.root)
+        self.assertTrue(report["profile-picture"]["ok"])
+        self.assertEqual(report["profile-picture"]["source"], "procedural")
+        self.assertTrue(report["channel-banner"]["ok"])
+        self.assertTrue(g.verify_channel_assets("facebook", root=self.root)["ok"])
 
     def test_no_personal_names_in_specs(self):
         self.assertNotIn("Prav" + "een", json.dumps(g.CHANNEL_SPECS))

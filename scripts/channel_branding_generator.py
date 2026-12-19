@@ -55,6 +55,8 @@ CHANNEL_SPECS: dict[str, dict[str, Any]] = {
         ),
         "seed_dp": 22110,
         "seed_banner": 22111,
+        "palette": {"bg_top": (32, 24, 58), "bg_bottom": (14, 10, 32),
+                    "accent": (238, 118, 82), "accent2": (232, 184, 106)},
     },
     "facebook": {
         "wordmark": "One Roof Studio",
@@ -73,6 +75,8 @@ CHANNEL_SPECS: dict[str, dict[str, Any]] = {
         ),
         "seed_dp": 22120,
         "seed_banner": 22121,
+        "palette": {"bg_top": (34, 32, 36), "bg_bottom": (12, 11, 13),
+                    "accent": (212, 176, 112), "accent2": (176, 176, 184)},
     },
     "ch3-starlit": {
         "wordmark": "Starlit Beyond Orbit",
@@ -91,6 +95,8 @@ CHANNEL_SPECS: dict[str, dict[str, Any]] = {
         ),
         "seed_dp": 22130,
         "seed_banner": 22131,
+        "palette": {"bg_top": (30, 22, 64), "bg_bottom": (10, 8, 28),
+                    "accent": (150, 110, 220), "accent2": (222, 178, 128)},
         "staged_alternate": True,
     },
 }
@@ -153,6 +159,85 @@ def compose_wordmark(art_path: Path, out_path: Path, wordmark: str,
     return out_path.is_file()
 
 
+def procedural_brand_art(spec: dict[str, Any], size: tuple[int, int], *,
+                         seed: int, banner: bool) -> bytes:
+    """Premium no-network fallback art: layered gradients, motifs, glow marks.
+
+    Same spirit as the studio's procedural backdrops: composition, not flat
+    fills. Deterministic per seed. Used when the flux provider is down so the
+    branding pipeline never blocks.
+    """
+    from PIL import Image, ImageDraw, ImageFilter
+    w, h = size
+    palette = spec["palette"]
+    top, bottom = palette["bg_top"], palette["bg_bottom"]
+    accent, accent2 = palette["accent"], palette["accent2"]
+    img = Image.new("RGB", (w, h), top)
+    draw = ImageDraw.Draw(img, "RGBA")
+    steps = min(h, 96)
+    for step in range(steps):
+        t = step / max(steps - 1, 1)
+        col = tuple(int(top[c] + (bottom[c] - top[c]) * t) for c in range(3))
+        draw.rectangle((0, int(step * h / steps), w, int((step + 1) * h / steps) + 1), fill=col)
+
+    import math as _m
+    rng_a = (seed % 977) / 977.0
+    # Soft nebula / cloud blobs (blurred later) give the field depth.
+    blobs = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    bdraw = ImageDraw.Draw(blobs)
+    for i in range(7):
+        bx = int(w * ((i * 0.31 + rng_a * 0.2) % 1.0))
+        by = int(h * ((i * 0.47 + rng_a * 0.3) % 1.0))
+        rad = int(min(w, h) * (0.16 + 0.07 * (i % 3)))
+        col = accent if i % 2 == 0 else accent2
+        bdraw.ellipse((bx - rad, by - rad, bx + rad, by + rad),
+                      fill=(col[0], col[1], col[2], 26 + 10 * (i % 3)))
+    blobs = blobs.filter(ImageFilter.GaussianBlur(int(min(w, h) * 0.06)))
+    img.paste(blobs, (0, 0), blobs)
+
+    cx, cy = w // 2, int(h * (0.42 if banner else 0.44))
+    # Motif: converging rings / petal swirl around a glowing core.
+    for ring in range(7, 0, -1):
+        rad = int(min(w, h) * (0.075 * ring))
+        draw.ellipse((cx - rad, cy - rad, cx + rad, cy + rad),
+                     outline=(240, 232, 214, max(8, 40 - ring * 4)),
+                     width=max(1, 4 - ring // 2))
+    for petal in range(6):
+        ang = petal * _m.pi / 3 + rng_a * 2
+        px = cx + int(min(w, h) * 0.13 * _m.cos(ang))
+        py = cy + int(min(w, h) * 0.13 * _m.sin(ang))
+        rad = int(min(w, h) * 0.115)
+        col = accent if petal % 2 == 0 else accent2
+        draw.ellipse((px - rad, py - rad, px + rad, py + rad),
+                     fill=(col[0], col[1], col[2], 74))
+    core = int(min(w, h) * 0.085)
+    draw.ellipse((cx - core, cy - core, cx + core, cy + core),
+                 fill=(250, 244, 228, 235))
+    glow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse((cx - core * 2, cy - core * 2, cx + core * 2, cy + core * 2),
+                                 fill=(255, 246, 220, 70))
+    glow = glow.filter(ImageFilter.GaussianBlur(int(core * 0.8)))
+    img.paste(glow, (0, 0), glow)
+
+    # Starfield sparkle (deterministic positions).
+    for i in range(40):
+        sx = int(w * (((i * 7919 % 1000) / 1000.0) * 0.98))
+        sy = int(h * (((i * 6871 % 1000) / 1000.0) * 0.98))
+        r = 1 + (i % 3 == 0)
+        draw.ellipse((sx - r, sy - r, sx + r, sy + r), fill=(255, 250, 236, 120 + 40 * (i % 2)))
+    # Vignette edges for cinematic framing.
+    vig = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(vig).rectangle([0, 0, w, h], fill=0)
+    ImageDraw.Draw(vig).ellipse((-int(w * 0.25), -int(h * 0.35), int(w * 1.25), int(h * 1.35)), fill=255)
+    vig = vig.filter(ImageFilter.GaussianBlur(int(min(w, h) * 0.09)))
+    dark = Image.new("RGB", (w, h), (6, 6, 12))
+    img = Image.composite(img, dark, vig)
+
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    return buf.getvalue()
+
+
 def generate_channel_assets(
     channel: str,
     fetcher: Callable[..., bytes | None] | None = None,
@@ -170,6 +255,11 @@ def generate_channel_assets(
         ("channel-banner", BANNER_SIZE, spec["banner_prompt"], spec["seed_banner"]),
     ):
         raw = fetch(prompt, size[0], size[1], seed)
+        source = "flux"
+        if raw is None:
+            raw = procedural_brand_art(spec, size, seed=seed,
+                                       banner=(kind == "channel-banner"))
+            source = "procedural"
         if raw is None:
             report[kind] = {"ok": False, "reason": "no_image"}
             continue
@@ -183,7 +273,8 @@ def generate_channel_assets(
         else:
             ok = compose_wordmark(tmp, out, spec["wordmark"], spec["tagline"], banner=False)
         tmp.unlink(missing_ok=True)
-        report[kind] = {"ok": ok, "path": str(out.relative_to(root)) if ok else None}
+        report[kind] = {"ok": ok, "source": source,
+                        "path": str(out.relative_to(root)) if ok else None}
     return report
 
 

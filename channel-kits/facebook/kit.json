@@ -1,59 +1,111 @@
 {
-  "schema": "CHANNEL_PRODUCTION_KIT_V1",
-  "version": 1,
-  "channel_id": "Facebook",
-  "display_name": "Facebook",
-  "platform": "Meta Pages",
-  "identity": {
-    "contract": "config/facebook-content-strategy.json",
-    "key": "channel",
-    "value": "Facebook",
-    "identity_scope": "Facebook has its own separate kit, tools and production team. Its Facebook-native output may use only separately released CH2 source assets; no CH3 or Instagram sourcing, shared credentials or shared queue."
-  },
-  "source_policy": {
-    "allowed_channels": ["CH2"],
-    "rights_gate": "scripts/rights_clearance_gate.py",
-    "release_contract": "config/facebook-source-release-contract.json",
-    "require_ch2_review_checks_all_pass": true,
-    "require_source_release_hashes": true,
-    "unknown_origin_assets_allowed": false
-  },
-  "production_team": [
-    {"role": "CH2_source_rights_auditor", "entrypoint": "scripts/facebook_crosspost_engine.py", "responsibility": "Verify CH2's actual rights and release evidence; never trust a Facebook draft's self-claim."},
-    {"role": "native_reframe_and_caption_editor", "entrypoint": "scripts/facebook_asset_render_engine.py", "responsibility": "Create a visibly distinct Facebook-native cut with a new frame, readable captions and Facebook branding; never byte-copy the CH2 source."},
-    {"role": "page_copy_and_accessibility_editor", "entrypoint": "scripts/facebook_content_pipeline.py", "responsibility": "Prepare Facebook-specific post copy and sound-off metadata; keep channel-bound SEO recommendations separate from CH2 release copy."},
-    {"role": "quality_and_policy_guardian", "entrypoint": "scripts/facebook_quality_gate.py", "responsibility": "Reject missing source clearance, missing captions, unchanged copies and incomplete native-presentation proof."},
-    {"role": "local_queue_guardian", "entrypoint": "scripts/facebook_posting_automation.py", "responsibility": "Create local-only queue records after validating the exact source release and native variant; make no platform calls."},
-    {"role": "publish_authority_guardian", "entrypoint": "scripts/facebook_graph_publish.py", "responsibility": "Require an exact hash-verified variant and bound SEO recommendation, preserve CH2 page_post_text, and refuse unless explicit publisher authorization and Page credentials are configured."}
+ "branding": {
+  "banner": "channel-kits/facebook/branding/channel-banner.png",
+  "banner_dimensions": [
+   2048,
+   1152
   ],
-  "security_gates": [
-    "scripts/facebook_crosspost_engine.py",
-    "scripts/rights_clearance_gate.py",
-    "config/facebook-source-release-contract.json",
-    "scripts/facebook_quality_gate.py",
-    "scripts/facebook_posting_automation.py",
-    "scripts/facebook_graph_publish.py"
+  "crop_safe": "Centered mark; all key detail inside a 72% circular-crop-safe area.",
+  "dimensions": [
+   1024,
+   1024
   ],
-  "scheduler": {
-    "workflow": ".github/workflows/non-ch1-channel-kit-operations.yml",
-    "cron": "0 */6 * * *",
-    "opt_in_variable": "none; scheduled job is read-only preflight, not production or publishing",
-    "workflow_scope": "periodic operations-readiness report only"
+  "format": "PNG",
+  "generator": "channel_branding_generator (free flux, nologo) + PIL wordmark",
+  "profile_picture": "channel-kits/facebook/branding/profile-picture.png"
+ },
+ "caption_seo": {
+  "framework": "scripts/viral_caption_seo_framework.py",
+  "output_field": "caption_seo",
+  "policy": "config/viral-caption-seo-policy.json",
+  "profile": "config/facebook-caption-seo-profile.json",
+  "publishing_enabled": false,
+  "viral_outcome_guaranteed": false
+ },
+ "channel_id": "Facebook",
+ "display_name": "Facebook",
+ "identity": {
+  "contract": "config/facebook-content-strategy.json",
+  "identity_scope": "Facebook has its own separate kit, tools and production team. Its Facebook-native output may use only separately released CH2 source assets; no CH3 or Instagram sourcing, shared credentials or shared queue.",
+  "key": "channel",
+  "value": "Facebook"
+ },
+ "platform": "Meta Pages",
+ "production_team": [
+  {
+   "entrypoint": "scripts/facebook_crosspost_engine.py",
+   "responsibility": "Verify CH2's actual rights and release evidence; never trust a Facebook draft's self-claim.",
+   "role": "CH2_source_rights_auditor"
   },
-  "publishing": {
-    "publisher": "scripts/facebook_graph_publish.py",
-    "default_enabled": false,
-    "owner_authorization_contract": "FB_PUBLISH_AUTHORIZED must be true; a Page binding still requires separate owner approval",
-    "owner_approved_page_binding": false,
-    "required_environment_names": ["FB_PUBLISH_AUTHORIZED", "FB_PAGE_ACCESS_TOKEN", "FB_PAGE_ID"],
-    "privacy_default": "fail-closed; no post without explicit authorization, exact release and variant verification, and channel-scoped credentials"
+  {
+   "entrypoint": "scripts/facebook_asset_render_engine.py",
+   "responsibility": "Create a visibly distinct Facebook-native cut with a new frame, readable captions and Facebook branding; never byte-copy the CH2 source.",
+   "role": "native_reframe_and_caption_editor"
   },
-  "runtime_requirements": [
-    "CH2 review-status must have every release check exactly pass and the exact-asset rights gate must return VERIFIED.",
-    "A CH2 source-release receipt must bind the final video, caption file, review status and hashes.",
-    "A real Facebook-native rendered variant must pass QC; a JSON placeholder or unchanged source is not a publishable post.",
-    "The fail-closed Meta Graph adapter is implemented; an owner-approved Page binding and channel-scoped credentials must still be provisioned before any external post.",
-    "Owner-controlled always-on runtime and fresh heartbeat evidence are not present in this repository."
+  {
+   "entrypoint": "scripts/facebook_content_pipeline.py",
+   "responsibility": "Prepare Facebook-specific post copy and sound-off metadata; keep channel-bound SEO recommendations separate from CH2 release copy.",
+   "role": "page_copy_and_accessibility_editor"
+  },
+  {
+   "entrypoint": "scripts/facebook_quality_gate.py",
+   "responsibility": "Reject missing source clearance, missing captions, unchanged copies and incomplete native-presentation proof.",
+   "role": "quality_and_policy_guardian"
+  },
+  {
+   "entrypoint": "scripts/facebook_posting_automation.py",
+   "responsibility": "Create local-only queue records after validating the exact source release and native variant; make no platform calls.",
+   "role": "local_queue_guardian"
+  },
+  {
+   "entrypoint": "scripts/facebook_graph_publish.py",
+   "responsibility": "Require an exact hash-verified variant and bound SEO recommendation, preserve CH2 page_post_text, and refuse unless explicit publisher authorization and Page credentials are configured.",
+   "role": "publish_authority_guardian"
+  }
+ ],
+ "publishing": {
+  "default_enabled": false,
+  "owner_approved_page_binding": false,
+  "owner_authorization_contract": "FB_PUBLISH_AUTHORIZED must be true; a Page binding still requires separate owner approval",
+  "privacy_default": "fail-closed; no post without explicit authorization, exact release and variant verification, and channel-scoped credentials",
+  "publisher": "scripts/facebook_graph_publish.py",
+  "required_environment_names": [
+   "FB_PUBLISH_AUTHORIZED",
+   "FB_PAGE_ACCESS_TOKEN",
+   "FB_PAGE_ID"
+  ]
+ },
+ "runtime_requirements": [
+  "CH2 review-status must have every release check exactly pass and the exact-asset rights gate must return VERIFIED.",
+  "A CH2 source-release receipt must bind the final video, caption file, review status and hashes.",
+  "A real Facebook-native rendered variant must pass QC; a JSON placeholder or unchanged source is not a publishable post.",
+  "The fail-closed Meta Graph adapter is implemented; an owner-approved Page binding and channel-scoped credentials must still be provisioned before any external post.",
+  "Owner-controlled always-on runtime and fresh heartbeat evidence are not present in this repository."
+ ],
+ "scheduler": {
+  "cron": "0 */6 * * *",
+  "opt_in_variable": "none; scheduled job is read-only preflight, not production or publishing",
+  "workflow": ".github/workflows/non-ch1-channel-kit-operations.yml",
+  "workflow_scope": "periodic operations-readiness report only"
+ },
+ "schema": "CHANNEL_PRODUCTION_KIT_V1",
+ "security_gates": [
+  "scripts/facebook_crosspost_engine.py",
+  "scripts/rights_clearance_gate.py",
+  "config/facebook-source-release-contract.json",
+  "scripts/facebook_quality_gate.py",
+  "scripts/facebook_posting_automation.py",
+  "scripts/facebook_graph_publish.py"
+ ],
+ "source_policy": {
+  "allowed_channels": [
+   "CH2"
   ],
-  "caption_seo": {"framework": "scripts/viral_caption_seo_framework.py", "policy": "config/viral-caption-seo-policy.json", "profile": "config/facebook-caption-seo-profile.json", "output_field": "caption_seo", "viral_outcome_guaranteed": false, "publishing_enabled": false}
+  "release_contract": "config/facebook-source-release-contract.json",
+  "require_ch2_review_checks_all_pass": true,
+  "require_source_release_hashes": true,
+  "rights_gate": "scripts/rights_clearance_gate.py",
+  "unknown_origin_assets_allowed": false
+ },
+ "version": 1
 }
