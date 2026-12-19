@@ -116,6 +116,20 @@ jobs:
                   "&resolution=15m&start=%d&end=%d" % (start_ts, int(now.timestamp())),
                   headers={"User-Agent": "khattri-empire"})
               crows = json.loads(urllib.request.urlopen(creq, timeout=20).read()).get("result") or []
+              # Durable warehouse: keep every fetched candle exactly once so
+              # the 1000-OOS / 50-forward verification target accumulates real
+              # data instead of staying aspirational. Fail-soft like weapons.
+              warehouse_stats = {}
+              try:
+                  from scripts.market_data_warehouse import append_candles
+                  wh_rows = [{"symbol": "BTCUSDT", "resolution": "15m",
+                              "date": datetime.fromtimestamp(int(c[0]), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                              "open": float(c[1]), "high": float(c[2]),
+                              "low": float(c[3]), "close": float(c[4])}
+                             for c in crows if len(c) >= 5 and c[0]]
+                  warehouse_stats = append_candles(wh_rows)
+              except Exception as whexc:
+                  warehouse_stats = {"ok": False, "error": type(whexc).__name__}
               ohlc = [{"open": float(c[1]), "high": float(c[2]),
                        "low": float(c[3]), "close": float(c[4])}
                       for c in crows if len(c) >= 5 and all(c[i] for i in (1, 2, 3, 4))]
@@ -143,6 +157,14 @@ jobs:
               }
           except Exception as rexc:
               vote_summary["paper_risk_math"] = {"ok": False, "error": type(rexc).__name__}
+          # Warehouse + OOS verification progress (targets: 1000 OOS closes
+          # and 50 forward closes). Fail-soft, recorded every session.
+          vote_summary["market_data"] = {"warehouse": warehouse_stats}
+          try:
+              from scripts.oos_verifier import oos_progress
+              vote_summary["oos_verification"] = oos_progress()
+          except Exception as oexc:
+              vote_summary["oos_verification"] = {"ok": False, "error": type(oexc).__name__}
           receipt = run_paper_session(
               session_id="paper-" + now.strftime("%Y%m%d-%H%M"),
               ts_utc=now.strftime("%Y-%m-%dT%H:%M:%SZ"),
