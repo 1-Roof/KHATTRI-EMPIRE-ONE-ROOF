@@ -171,7 +171,7 @@ def interleave_by_source(items: list[dict[str, str]]) -> list[dict[str, str]]:
 
 def fetch_live_items(feeds: tuple[tuple[str, str], ...] = LIVE_FEEDS, timeout: int = 12) -> list[dict[str, str]]:
     collected: list[dict[str, str]] = []
-    headers = {"User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/praveenkhattri51296-beep/youtube-uploader)"}
+    headers = {"User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF)"}
     for name, feed_url in feeds:
         try:
             req = urllib.request.Request(feed_url, headers=headers)
@@ -184,7 +184,7 @@ def fetch_live_items(feeds: tuple[tuple[str, str], ...] = LIVE_FEEDS, timeout: i
 
 
 def _fetch_page_html(url: str, timeout: int = 15) -> str:
-    headers = {"User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/praveenkhattri51296-beep/youtube-uploader)"}
+    headers = {"User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF)"}
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read(400_000).decode("utf-8", "replace")

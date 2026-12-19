@@ -617,7 +617,7 @@ those tests are not counted as passing.
 future agent session reads the same rules instead of being told again. It is
 binding. It supersedes any earlier chat instruction that contradicts it.**
 
-Recorded 2026-12-10. Owner: `praveenkhattri51296-beep`.
+Recorded 2026-12-10. Owner: `1-Roof`.
 
 ## 1. The goal
 

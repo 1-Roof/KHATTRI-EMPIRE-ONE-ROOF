@@ -20,7 +20,7 @@ DRIVE_IDS = {
     "runtime_mirror": None,
 }
 HISTORICAL_RUNTIME_FOLDER_ID = "1uHhr6rudqBtoHv7LlWy46UWLcED37s1F"
-GITHUB_REPOSITORY = "https://github.com/praveenkhattri51296-beep/youtube-uploader"
+GITHUB_REPOSITORY = "https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF"
 
 
 MAX_REPORT_BYTES = 256 * 1024

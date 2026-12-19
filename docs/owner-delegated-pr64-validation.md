@@ -3,7 +3,7 @@
 The repository owner authorized checkout, protected-material reads/extraction,
 scanner and history checks, and subsequent PR #64 heads until validation is
 complete. The agent recorded the owner's trusted-reviewer attestation and this
-scope in [the owner-account comment](https://github.com/praveenkhattri51296-beep/youtube-uploader/pull/64#issuecomment-6879441618).
+scope in [the owner-account comment](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/pull/64#issuecomment-6879441618).
 This is **not** an independent third-party review or evidence that any check
 passed. It does not authorize publication of private contents.
 

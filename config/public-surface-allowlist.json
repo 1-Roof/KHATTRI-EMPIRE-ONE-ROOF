@@ -124,31 +124,10 @@
     },
     {
       "path": "scripts/public_surface_scan.py",
-      "type": "owner_personal_name",
-      "sha256": "a95a2ca6166bcb55a969401a63e960ada7295a27183500b321ac3f7c4cc6e681",
-      "reason": "Detector pattern table literal for the R1 owner-identifier gate; not owner data.",
-      "acknowledged_by": "2026-12-18 R1 public-surface gate extension"
-    },
-    {
-      "path": "scripts/public_surface_scan.py",
       "type": "gcp_project_number",
       "sha256": "7c37670d1e04cd94d883c5bdcecffcd00798248fb669accbd5304e804b861404",
       "reason": "Detector pattern table literal for the R1 project-number gate; not secret material (identifiers only).",
       "acknowledged_by": "2026-12-18 R1 public-surface gate extension"
-    },
-    {
-      "path": "config/agent-authority-matrix.json",
-      "type": "owner_personal_name",
-      "sha256": "a95a2ca6166bcb55a969401a63e960ada7295a27183500b321ac3f7c4cc6e681",
-      "reason": "OUT-frozen registry file (owner-bootstrap path only). Personal name swept from every changeable file (R3, 2026-12-18); this file plus the toonbaazi chat log are the only remaining copies and are documented here honestly. R2 bootstrap moves them to private storage.",
-      "acknowledged_by": "2026-12-18 R3 owner-name sweep"
-    },
-    {
-      "path": "toonbaazi/UNIFIED-CH1-CH2-MASTER/OWNER-CHAT-LOG.md",
-      "type": "owner_personal_name",
-      "sha256": "a95a2ca6166bcb55a969401a63e960ada7295a27183500b321ac3f7c4cc6e681",
-      "reason": "OUT-frozen channel-kit log (registry freeze). Same R3 sweep status as agent-authority-matrix.json; R2 bootstrap relocates it privately.",
-      "acknowledged_by": "2026-12-18 R3 owner-name sweep"
     },
     {
       "path": "toonbaazi/colab/ch2_iphone_oauth_token.ipynb",

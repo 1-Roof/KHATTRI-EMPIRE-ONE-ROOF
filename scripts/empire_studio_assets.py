@@ -1454,7 +1454,7 @@ def _fetch_direct_image(url: str, timeout: float = 15.0) -> bytes | None:
     try:
         req = urllib.request.Request(
             url,
-            headers={"User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/praveenkhattri51296-beep/youtube-uploader)"},
+            headers={"User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF)"},
         )
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             data = resp.read(20_000_000)
@@ -1502,7 +1502,7 @@ def fetch_video_broll(
     try:
         req = urllib.request.Request(
             search,
-            headers={"User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/praveenkhattri51296-beep/youtube-uploader)"},
+            headers={"User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF)"},
         )
         with urllib.request.urlopen(req, timeout=20) as resp:
             docs = (json.loads(resp.read(1_000_000).decode("utf-8", "replace")).get("response") or {}).get("docs") or []
@@ -1519,7 +1519,7 @@ def fetch_video_broll(
         try:
             mreq = urllib.request.Request(
                 f"https://archive.org/metadata/{ident}",
-                headers={"User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/praveenkhattri51296-beep/youtube-uploader)"},
+                headers={"User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF)"},
             )
             with urllib.request.urlopen(mreq, timeout=20) as resp:
                 meta = json.loads(resp.read(2_000_000).decode("utf-8", "replace"))
@@ -1565,7 +1565,7 @@ def fetch_video_broll(
             try:
                 dreq = urllib.request.Request(
                     url,
-                    headers={"User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/praveenkhattri51296-beep/youtube-uploader)"},
+                    headers={"User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF)"},
                 )
                 with urllib.request.urlopen(dreq, timeout=timeout) as resp:
                     data = resp.read(max_bytes + 1)

@@ -42,7 +42,7 @@ import urllib.request
 from typing import Any, Callable
 
 TIMEOUT_SECONDS = 20.0
-USER_AGENT = "KhattriEmpireBrain/1.0 (+https://github.com/praveenkhattri51296-beep/KHATTRI-EMPIRE-ONE-ROOF)"
+USER_AGENT = "KhattriEmpireBrain/1.0 (+https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF)"
 MAX_TOKENS = 700
 
 # Ordered fallback chain. `env` is the credential each hop needs; the first

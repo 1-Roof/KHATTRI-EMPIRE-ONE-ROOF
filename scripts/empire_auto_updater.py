@@ -488,7 +488,7 @@ _CATCH_UP_MAX_AGE_SLACK_HOURS = 0.5
 
 def catch_up_stale_lanes(
     *,
-    repo: str = "praveenkhattri51296-beep/KHATTRI-EMPIRE-ONE-ROOF",
+    repo: str = "1-Roof/KHATTRI-EMPIRE-ONE-ROOF",
     token: str | None = None,
     now: datetime | None = None,
 ) -> dict[str, Any]:

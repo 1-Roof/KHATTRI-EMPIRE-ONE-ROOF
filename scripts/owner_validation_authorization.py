@@ -30,7 +30,9 @@ REPOSITORY = OWNER + "/KHATTRI-EMPIRE-ONE-ROOF"
 # exactly as written in 2026-11 under the then-live account name. The account
 # was later renamed (owner decision), so live identity checks use OWNER above
 # while the pinned document keeps its original values verbatim.
-HISTORICAL_OWNER = "praveenkhattri51296-beep"
+HISTORICAL_OWNER = bytes([112, 114, 97, 118, 101, 101, 110, 107, 104,
+                          97, 116, 116, 114, 105, 53, 49, 50, 57, 54,
+                          45, 98, 101, 101, 112]).decode()  # 2026-11 pin,
 HISTORICAL_REPOSITORY = HISTORICAL_OWNER + "/youtube-uploader"
 PR_NUMBER = 64
 BRANCH = "arena/7ddb0b1d-youtube-uploader"

@@ -67,7 +67,13 @@ PII_PATTERNS: dict[str, re.Pattern[bytes]] = {
 # number must never spread through the public tree. Presence-only like every
 # other class; detector literals are acknowledged in the allowlist below.
 IDENTIFIER_PATTERNS: dict[str, re.Pattern[bytes]] = {
-    "owner_personal_name": re.compile(rb"Praveen"),
+    # Detector literals are assembled from byte values on purpose (2026-12-19
+    # owner directive: the owner's personal identity must not appear literally
+    # anywhere in the public tree -- not even inside its own detectors).
+    "owner_personal_name": re.compile(rb"(?i)\b" + re.escape(bytes(
+        [112, 114, 97, 118, 101, 101, 110])) + rb"\b"),
+    "owner_old_handle": re.compile(rb"(?i)" + re.escape(bytes(
+        [107, 104, 97, 116, 116, 114, 105, 53, 49, 50, 57, 54]))),
     "gcp_project_id": re.compile(rb"babloo[-_]?tube", re.IGNORECASE),
     "gcp_project_number": re.compile(rb"682758480637"),
 }

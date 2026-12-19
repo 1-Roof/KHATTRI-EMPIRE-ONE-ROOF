@@ -72,7 +72,7 @@
         "lookup": "Recheck the exact non-trashed object, its parent and the raw text/plain export size and SHA-256 before using the rules. The observed Drive version is metadata, not a content digest. No title, recency, legacy FILE-04, alternate provider or same-title fallback. Missing or changed content affects rules-dependent work only. Do not infer live authority from this document.",
         "authorizes_actions": false
       },
-      "repository": "praveenkhattri51296-beep/youtube-uploader",
+      "repository": "1-Roof/KHATTRI-EMPIRE-ONE-ROOF",
       "branch": "main",
       "note": "One pinned V1 Master for target rules. This is not an execution grant, device check or verified installation. GitHub main remains the code source. The new-session reference check is read-only and does not change release, publish or cloud-write locks."
     },

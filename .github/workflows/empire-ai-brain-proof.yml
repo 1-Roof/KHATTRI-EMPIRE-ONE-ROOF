@@ -103,7 +103,7 @@ jobs:
 
           def get(url, timeout=20, limit=2_000_000, extra_headers=None):
               headers = {
-                  "User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/praveenkhattri51296-beep/youtube-uploader)",
+                  "User-Agent": "DeepTraceResearchDesk/1.0 (+https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF)",
               }
               if extra_headers:
                   headers.update(extra_headers)
