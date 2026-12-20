@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-20T12:27:12+00:00",
+  "updated_at_utc": "2026-12-20T12:54:37+00:00",
   "ok": false,
   "repository_ok": false,
   "cloud_host": {
@@ -48,7 +48,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-20T12:27:09.622816+00:00",
+    "generated_at_utc": "2026-12-20T12:54:31.837153+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -81,10 +81,14 @@
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
     "tracked_videos": 51,
-    "total_video_views": 2970
+    "total_video_views": 2963
   },
   "live_signal_count": 7,
   "top_live_signals": [
+    {
+      "source": "NASA Breaking",
+      "title": "APOD: 2026 December 20 \u2013 Solstice: A Year of California Sunsets"
+    },
     {
       "source": "Space.com",
       "title": "Don't miss the Ursid meteor shower peak overnight on Dec. 21-22! Here's what to expect"
@@ -102,16 +106,12 @@
       "title": "PBS station learned \u201cimportant lessons\u201d after losing access to 50TB of data"
     },
     {
+      "source": "NASA Breaking",
+      "title": "APOD: 2026 December 19 \u2013 Pinhole Panorama Solargraph"
+    },
+    {
       "source": "Space.com",
       "title": "SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch (photos)"
-    },
-    {
-      "source": "BBC Technology",
-      "title": "His stunning exam results sparked suspicions of AI cheating - then he was found dead"
-    },
-    {
-      "source": "Hacker News",
-      "title": "Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash \u2013 812 token/s"
     }
   ],
   "honesty_boundaries": {
