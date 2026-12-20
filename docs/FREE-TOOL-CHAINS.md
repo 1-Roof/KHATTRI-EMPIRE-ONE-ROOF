@@ -80,3 +80,19 @@ direction continuity. Maps 1:1 onto our stage gates A–J and the V5B review
 protocol. Conclusion: GUI tools = free owner-side craft stage; the automated
 polished-hand-drawn-look production stays our procedural rig with a new rough→
 polish two-pass technique (test on copies; no method claims until output proves it).
+
+## Free-GPU discovery (2026-12-21, Master Direction Section 22 — executed)
+
+| Check | Result |
+|---|---|
+| nvidia-smi / /dev/nvidia* / /dev/dri | **ABSENT** — no GPU device in this environment |
+| lspci display devices | none visible |
+| torch / numba CUDA | not installed (CPU-only image) |
+| CPU/RAM baseline | 2x Xeon @2.60GHz, 3 GB RAM — the real compute floor |
+| render benchmark (CPU) | ~9.6–13 s/frame painterly 1080x1920 (measured across v5b run) |
+| external free GPU envs (Colab/Kaggle/etc.) | login/browser-session based — **no supported headless integration from this sandbox**; cannot be driven without owner-side session = NOT claimed, NOT faked (22.5: configured != used) |
+
+Decision (22.5/22.7): **CPU fallback = the verified production route** (checkpoint-
+resume protects long renders; contention managed via nice levels). Re-probe
+automatically when the environment changes; never claim GPU use without runtime
+evidence. No paid services (21.2) and no quota circumvention were attempted.
