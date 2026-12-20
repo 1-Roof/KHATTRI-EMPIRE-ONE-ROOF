@@ -42,3 +42,10 @@ v5b painterly engine, no loop-fill, 24fps planning (22s=528 frames), full review
   beat readable at frame level, phone-glow spill, painterly finish). Probe only;
   polish before real render: thumb/phone geometry, screen perspective, text-line
   tilt follows phone tilt.
+
+## Ref-3 (petrenko_fm) craft deltas — 2026-12-21
+- ep002: photo-staged memory beats + gate-touch CU (hands carry emotion) +
+  ride-away wide ending (warm accents in cool rain) + cut on smile-state change.
+- ep003: eyes-open state-change beat + hand/thumb CU emphasis at delete beat.
+- Both: warm/cool color-script discipline (lamp vs window), painterly brushwork
+  visibility, desaturated + warm-accent palette. Reference = feel/craft ONLY.

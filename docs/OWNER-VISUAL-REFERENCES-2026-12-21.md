@@ -142,3 +142,68 @@ story, frames, or exact designs in any Empire output.
 - Verify character/music/asset/intended-use rights before use.
 - If later access becomes possible, STUDY the complete video+audio; until then
   all findings based on owner descriptions = marked UNVERIFIED.
+
+---
+
+# REF-3 — petrenko_fm "Иногда так хочется…" (received 2026-12-21, 14 screenshots IMG_9202–9215)
+
+Source: Instagram reel by @petrenko_fm (account bio labels "AI content";
+caption Russian: "Sometimes you just want to…"). Engagement seen: 25.6K
+shares, 52.2K saves. **Third-party work — FEEL/CRAFT STUDY ONLY.** Their
+character, story, shots and designs are theirs; ours (canon v3: BLACK hoodie,
+FULL beard, earring, forearm tattoos) stay UNCHANGED. Frames studied from
+in-chat images (local copy BLOCKED: attachment storage limit) → local archive
+= NOT available; motion/timing/sound = UNVERIFIED (static frames only, per
+standing rule). Screenshots do not establish the creator's production method.
+
+## Story read (from frame sequence)
+Present: young man alone in a room at night — armchair, earbuds, phone in lap,
+warm ceiling lamp, cool blue window with moon. Eyes closed → listening state.
+FLASHBACK (2 shots + 2 "photo" shots): five friends on a playground/street by
+Soviet-era apartment blocks at dusk — a greeting/handshake beat, group
+interactions, then two group "photo" poses. RETURN: present — him alone,
+walk-away wide on wet night pavement (warm lit windows, lamppost), then back
+in the room with eyes OPEN (state changed: comfort → longing → quiet sadness).
+Emotional loop = nostalgia for lost friendships. Very high shares+saves =
+relatable emotional hook (signal only — NOT a guarantee for us, §28.2).
+
+## Concrete craft lessons (per §11.3) — study notes, not quotas
+1. COLOR SCRIPT: warm interior lamp (comfort) vs cool blue window (outside/
+   loneliness); memories = muted dusty warm-grey (faded-photo feel); night
+   walk = cool blue field with warm window/lamp ACCENTS (hope spots). Warm
+   rim-light on hands/face is the signature unifier.
+2. CAMERA & CUTS: emotional beats get CU where HANDS/face carry feeling (hand
+   on thighs, handshake CU, hand to earbud, eyes-closed CU); context/isolation
+   gets wides (empty room, tiny figure on wet street). Cut on emotional STATE
+   CHANGE (eyes closed → open) = micro-acting with big effect.
+3. HANDS = second face: handshake CU is the emotional peak of the memory;
+   slumped hands-on-thighs = present loneliness. (Directly relevant to our
+   ep002 gate-touch CU and ep003 phone/thumb beats.)
+4. MULTI-CHARACTER IDENTITY VIA COSTUME+BUILD: 5 friends readable at a
+   glance (green jacket leaner, red-hoodie stocky, black-puffer protagonist,
+   beige hoodie, olive jacket) — consistency held across interaction AND
+   photo-poses without relying on face detail.
+5. PHOTO-POSE MEMORY STAGING: memories staged "as photos being taken" =
+   story-appropriate natural repetition (§14.3-compliant), gives montage
+   rhythm without fake looping.
+6. ENVIRONMENT = EMOTION ANCHOR: specific place (playground, blocks, bare
+   tree, lamppost, puddles with reflections; wallpaper + armchair + TV room)
+   carries the nostalgia; lived-in detail over generic BG.
+7. DESIGN ECONOMY: buzz-cut + stubble + 2-3 garment shapes = consistent
+   character across 14 frames; semi-realistic proportions; painterly visible
+   brushwork; desaturated palette with warm accents.
+8. 15–30s STRUCTURE TEMPLATE: present-state → 2–4 memory beats → return with
+   changed expression → walk-away/space wide ending. (Maps onto our 100-ep
+   mix: Nostalgia/Heartbreak/Quiet-happiness/Overthinking.)
+
+## Application deltas (evidence: applied to planning docs same day)
+- ep002 "Bicycle POV" (Nostalgia): add photo-staged memory beats; gate-touch
+  CU = our handshake-equivalent (hands carry emotion); ending walk/ride-away
+  wide with warm-accents-in-cool-rain palette; cut on smile-state change.
+- ep003 "Unsent Messages" (Heartbreak): probe already uses warm door-light vs
+  cool window (validated direction); add eyes-open state-change beat + thumb/
+  hand CU emphasis at the delete beat.
+- CH1 MEMORIA planning: Ref-3's memory-loop structure = closest fit to CH1
+  identity; keep as CH1 craft reference (separate from Ref-1/Ref-Group-2).
+- DISTINCTNESS: Ref-3 never merged with Ref-1 "TEEN SECOND" or Ref-Group-2;
+  per-channel suitability only. No Doraemon/protected elements involved here.
