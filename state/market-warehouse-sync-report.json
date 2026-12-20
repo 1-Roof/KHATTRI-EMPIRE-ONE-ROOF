@@ -13,7 +13,7 @@
    ],
    "result_type": "list",
    "result_len": 20,
-   "sample": "[{'close': 46396.5, 'high': 46396.5, 'low': 46396.5, 'open': 46396.5, 'time': 1797741000, 'volume': 30}, {'close': 46434, 'high': 46434, 'low': 46417.5, 'open': 46417.5, 'time': 1797740100, 'volume': 130}, {'close': 46430, 'high': 46430, 'low': 46430, 'open': 46430, 'time': 1797739200, 'volume': 0},"
+   "sample": "[{'close': 46329.5, 'high': 46329.5, 'low': 46329.5, 'open': 46329.5, 'time': 1797744600, 'volume': 0}, {'close': 46329.5, 'high': 46343.5, 'low': 46267, 'open': 46343.5, 'time': 1797743700, 'volume': 3013}, {'close': 46412.5, 'high': 46412.5, 'low': 46346, 'open': 46346, 'time': 1797742800, 'volume"
   },
   "BTCUSD": {
    "http": 200,
@@ -27,22 +27,22 @@
   }
  },
  "pages_fetched": 4,
- "candles_added": 84,
+ "candles_added": 16,
  "warehouse": {
   "schema": "MARKET_WAREHOUSE_STATS_V1",
-  "candles": 1427,
+  "candles": 1443,
   "symbols": {
-   "BTCUSDT": 1427
+   "BTCUSDT": 1443
   },
   "first_date": "2026-11-15T05:45:00Z",
-  "last_date": "2026-12-20T04:30:00Z"
+  "last_date": "2026-12-20T05:30:00Z"
  },
  "oos": {
   "state": "ACCUMULATING",
-  "oos_closes_evaluated": 428,
+  "oos_closes_evaluated": 432,
   "forward_closes": 2,
   "progress": {
-   "oos_pct": 42.8,
+   "oos_pct": 43.2,
    "forward_pct": 4.0
   }
  },
