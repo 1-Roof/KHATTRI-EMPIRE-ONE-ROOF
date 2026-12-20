@@ -8,8 +8,10 @@ Supports two modes while keeping all fail-closed QC contracts intact:
 2. `render_cinema_reel(draft, out_path, ...)` / `--cinema` — renders a
    high-end 1080x1920 24fps vertical Reel with:
      - Per-shot neural voiceover or a locally synthesized, original soft-piano bed
-     - Optional topic-specific keyframes with Ken Burns motion, plus warm
-       golden-hour procedural styling for the nostalgia POV profile
+     - Procedural warm golden-hour styling for the nostalgia POV profile
+       (keyframe stills with Ken Burns/zoom-pan motion are banned and
+       fail-closed; genuine hand-drawn frame-by-frame animation lives in
+       `ig_framebyframe_engine.py`)
      - Optional word-timed captions, restrained motion, and `-movflags +faststart`
 
 Procedural music generation is not a third-party recording; this renderer does
@@ -718,37 +720,18 @@ def _render_cinema_frame(
             "numeral": _load_font(max(44, int(height * 0.14))),
         }
 
-    # 1. Background layer: Real AI / GPU Keyframe w/ Lanczos Ken Burns + cross-dissolve, OR Luxury Softbox Gradient
-    if keyframe_img is not None and studio is not None:
-        base_rgba = studio.render_ken_burns_frame(
-            keyframe_img,
-            width=width,
-            height=height,
-            progress=shot_progress,
-            shot_index=shot_index,
-            darken_top=0.16 if is_nostalgia else 0.45,
-            darken_bottom=0.30 if is_nostalgia else 0.68,
-        )
-        if prev_keyframe_img is not None and blend_alpha < 1.0:
-            prev_rgba = studio.render_ken_burns_frame(
-                prev_keyframe_img,
-                width=width,
-                height=height,
-                progress=1.0,
-                shot_index=max(0, shot_index - 1),
-                darken_top=0.16 if is_nostalgia else 0.45,
-                darken_bottom=0.30 if is_nostalgia else 0.68,
-            )
-            base_rgba = Image.blend(prev_rgba, base_rgba, max(0.0, min(1.0, blend_alpha)))
-        img = base_rgba
-        draw = ImageDraw.Draw(img, "RGBA")
-    elif keyframe_img is not None:
-        # Owner rule (2026-12-16): raw zoom-pan over a still keyframe is a
-        # banned fallback. The studio camera path above is the only keyframe
-        # treatment allowed; without the studio module the render must stop.
+    # 1. Background layer: Luxury Softbox Gradient (procedural). Keyframe
+    #    stills with ANY camera motion (Ken Burns / eased zoom-pan) are a
+    #    banned animation substitute across all channels (owner 2026-12-20):
+    #    keyframes are allowed only inside genuine hand-drawn / frame-by-frame /
+    #    rigged / hybrid animation (ig_framebyframe_engine), never as a
+    #    zoom-panned still. Both the studio camera path and the raw fallback
+    #    are fail-closed here.
+    if keyframe_img is not None:
         raise RuntimeError(
-            "zoom-pan keyframe fallback banned (owner rule 2026-12-16): "
-            "studio module unavailable for keyframe render"
+            "zoom-pan keyframe fallback banned (owner rule 2026-12-16/2026-12-20): "
+            "keyframe stills with Ken Burns/zoom-pan motion are refused in every "
+            "path; use the genuine frame-by-frame engine for animated content"
         )
     else:
         img = Image.new("RGBA", (width, height), (*bg_top, 255))
@@ -1290,6 +1273,25 @@ def produce_first_post(
         draft = json.loads(draft_path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         return {"ok": False, "reason": f"unreadable_draft:{type(exc).__name__}"}
+
+    # Fail-closed (owner direction): an editorial scaffold — shots whose
+    # visuals exist only as image prompts, not produced media — is not a
+    # finished Reel and must never pass as production output.
+    scaffold_shots = [
+        index
+        for index, shot in enumerate(draft.get("shots") or [])
+        if isinstance(shot, dict) and shot.get("image_prompt")
+    ]
+    if scaffold_shots:
+        return {
+            "ok": False,
+            "reason": "qc_failed",
+            "qc_failures": [
+                f"editorial_scaffold_unproduced_visuals:shots[{index}]"
+                for index in scaffold_shots
+            ],
+            "manifest_written": False,
+        }
 
     quality_gate = _load_sibling("instagram_quality_gate.py")
     qc = quality_gate.evaluate_asset(draft)

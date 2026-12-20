@@ -36,3 +36,23 @@ Dreamy desert gas-station sunset, VW van, glowing canopy.
 | Handwritten Q text + object-as-memory | tuboltsev | CH3 / Flix |
 | Question caption ("Where is this") | dreams_makers1 | captions lane |
 | ✅ always: original characters + original audio + our V1 canon | — | ALL |
+
+## Owner directive (2026-12-20) — how refs are used
+- **Learn from ALL reference images**: clothing sense, scene/background ideas, color matching, composition — "aur bhi bahut kuch" (deep learn, not copy).
+- **Trial standard**: the pilot/trial reel owner called **"perfect"** = the quality bar for every batch reel (trial-style vibe, calm-nostalgic, dhoop + petals + rain).
+- **Copyrighted chars in refs** (Doraemon/Oggy/Tom&Jerry) = style-learn ONLY, never render.
+- **Character canon**: beard FULL forever (never trim), neck honeycomb net (PIL-drawn, deterministic), natural lips + gentle smile, black hoodie, crop-face.
+
+## FINAL DIRECTIVE (2026-12-20, character v5 APPROVED — "han")
+- **Character = DONE (5th approved). NO more image approvals/previews — "koi image nhi dekhni".** Finals to Dropbox only.
+- **FULL AUTONOMY on content**: "jo images refrences the unse dekh k mere content khud banana" — build all reels myself from the reference learnings (clothing, backgrounds, composition).
+- **Quality bar**: the hand-drawn trial in `series/` folder = "mast" = the standard. More hand-drawn frames = more premium.
+- **Pink hoodie** = owner liked ("pink wali hoodie jayda achi lagi, dono achi h") = use pink-hoodie clothing vibe in content where it fits.
+- Free tools + skills only. 5 reels batch: 4 trial-style + 1 front-view character, 25s, 100-150 hand-drawn frames/reel.
+
+## /EMPIRE UPDATE (2026-12-20, owner word-to-word)
+- **"100/150 frames sirf example the"** = NOT a fixed target/limit. Display frames ≠ unique drawings. Frame count, keyframe count, FPS, interpolation, runtime = NEVER quality proof. Judge = actual motion + finished video review.
+- **KEYFRAMES ALLOWED**: keyframes = legitimate tools in hand-drawn / frame-by-frame / rigged / hybrid animation. Only banned = static image + zoom-pan AS animation substitute. Keyframe count ≠ quality proof.
+- **FIVE additional independent review rounds** on every final video AFTER production/QC, before publish. Fix issues + rerun affected checks. Never publish with required rounds incomplete.
+- Technique (hand-drawn/frame-by-frame/2D/2.5D/3D/hybrid) = per-channel feel + actual quality choice. Time zyada lage toh bhi quality compromise nahi.
+- Reviews = full start-to-end actual video/audio (shorts/reels included), not sampled frames.

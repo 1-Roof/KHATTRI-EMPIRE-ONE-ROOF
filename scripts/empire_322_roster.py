@@ -122,6 +122,7 @@ ORCHESTRATOR_BINDINGS: dict[str, dict[str, Any]] = {
             ".github/workflows/facebook-daily-produce.yml",
             "scripts/empire_analytics_sync.py",
             "scripts/ghatiya_auto_unlist_agent.py",
+            "scripts/library_media_fetch.py",
         ],
         "state": "LIVE",
     },
