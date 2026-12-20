@@ -1,0 +1,20 @@
+{
+ "account": {
+  "biography": null,
+  "followers_count": 0,
+  "id": "17841459916692434",
+  "media_count": 0,
+  "name": null,
+  "username": "memory__flix_"
+ },
+ "collected_at_utc": "2026-12-20T20:35:22.969066Z",
+ "fix_for": "instagram.com/<handle>/ HTTP 404 login-wall on logged-out fetches",
+ "limitations": [
+  "read-only: no publish/delete/edit exposed by this module",
+  "fields visible per token permissions; missing fields stay null"
+ ],
+ "media": [],
+ "media_count_listed": 0,
+ "schema": "IG_GRAPH_INVENTORY_V1",
+ "source": "meta_graph_api_readonly"
+}
