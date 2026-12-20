@@ -188,3 +188,4 @@ Dreamy desert gas-station sunset, VW van, glowing canopy.
 
 ## 🎨 CH1 MEMORIA IDENTITY (2026-12-20, batch 2): banner (golden-hour window + hazy rooftops + dust motes, cinematic nostalgia) + DP (glowing pocket watch, warm bokeh). All 3 channels' identity assets NOW DONE. /em</think><tool_call><function=bash><parameter=command>cat >> docs/STYLE-REF-LEARNINGS.md << 'EOF'
 pire cross-session retrieval = TESTED WORKING (file intact 187 lines; grep-miss = case/wording, not data loss).
+- 📺 IG SERIES BIBLE (100 eps: 25 nostalgia/30 heartbreak/25 quiet-happiness/20 overthinking) = `runtime/ig-memory-flix/SERIES-BIBLE.md` (env rotation + story standard + quality floor v2-painterly + loop-ban + 5-round review rule).
