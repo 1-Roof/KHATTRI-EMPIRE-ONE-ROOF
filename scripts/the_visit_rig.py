@@ -174,8 +174,8 @@ def grade(img, lift=(0, 0, 0), gain=(1, 1, 1), gamma=1.0):
 # ============================================================ scene (2x space)
 def draw_scene(f, dawn):
     w, h = W * SS, H * SS
-    top = mix((17, 26, 42), (196, 162, 142), dawn * 0.72)
-    bot = mix((32, 48, 74), (214, 182, 160), dawn * 0.72)
+    top = mix((17, 26, 42), (186, 148, 126), dawn * 0.62)
+    bot = mix((32, 48, 74), (206, 170, 146), dawn * 0.62)
     base = lin_grad(w, h, top, bot, angle=78)
     img = Image.fromarray(base.astype(np.uint8))
     dr = ImageDraw.Draw(img, "RGBA")
@@ -207,9 +207,12 @@ def draw_scene(f, dawn):
     rng2 = np.random.default_rng(1000 + f)
     for i in range(90):
         x = int(rng2.uniform(wx0, wx1))
-        y = int((rng2.uniform(wy0, wy1) + f * 32 * SS) % (wy1 - wy0)) + wy0
-        ln = int(rng2.uniform(26, 130) * SS)
-        dr.line([x, y, x + int(ln * 0.14), y + ln], fill=(206, 224, 255, 70), width=max(1, 2 * SS))
+        y = int((rng2.uniform(wy0, wy1) + f * (26 + (i % 5) * 9) * SS) % (wy1 - wy0)) + wy0
+        ln = int(rng2.uniform(18, 150) * SS)
+        drift = rng2.uniform(0.08, 0.30)
+        alpha = int(rng2.uniform(38, 92))
+        wdt = 1 * SS if i % 3 else 2 * SS
+        dr.line([x, y, x + int(ln * drift), y + ln], fill=(206, 224, 255, alpha), width=max(1, wdt))
     fw = 7 * SS
     frame_c = mix((66, 74, 92), (168, 148, 138), dawn)
     dr.rectangle([wx0 - fw, wy0 - fw, wx1 + fw, wy1 + fw], outline=frame_c, width=fw)
@@ -263,6 +266,16 @@ def draw_him(f, p):
                 fill=(58, 62, 78, 255), width=max(2, int(6 * s)))
         dr.ellipse([x + side * 58 * s - 7 * s, y - 32 * s,
                     x + side * 58 * s + 7 * s, y - 16 * s], fill=(58, 62, 78, 255))
+    # hoodie folds v4 (soft creases + shoulder rim light)
+    for cx0, cy0, cx1, cy1, wdt, al in (
+            (x - 190 * s, y + 20 * s, x - 130 * s, y + 320 * s, 16, 60),
+            (x + 175 * s, y + 40 * s, x + 120 * s, y + 330 * s, 14, 55),
+            (x - 60 * s, y + 60 * s, x - 30 * s, y + 200 * s, 12, 45),
+            (x + 70 * s, y + 70 * s, x + 45 * s, y + 210 * s, 12, 45)):
+        dr.arc([min(cx0, cx1) - 30 * s, min(cy0, cy1), max(cx0, cx1) + 30 * s, max(cy0, cy1)],
+               start=250, end=290, fill=(12, 13, 19, al), width=max(2, int(wdt * s)))
+    dr.line([x - 240 * s, y - 105 * s, x - 130 * s, y - 195 * s], fill=(72, 78, 98, 90), width=max(2, int(7 * s)))
+    dr.line([x + 240 * s, y - 105 * s, x + 130 * s, y - 195 * s], fill=(72, 78, 98, 70), width=max(2, int(7 * s)))
 
     # ---- arms
     ra1 = (x + (285 - 120 * p.get("arm_phone", 1.0)) * s,
@@ -286,32 +299,60 @@ def draw_him(f, p):
                        outline=(24, 18, 14, 255), width=max(1, int(4 * s)))
         dr.line([ax - 28 * s, ay - 10 * s, ax + 28 * s, ay + 10 * s],
                 fill=(24, 18, 14, 255), width=max(1, int(5 * s)))
-    # hands (CLEAN) — v2.2: palm shape + finger seams + knuckle shading
+    # hands v4: palm mitten + finger capsules OVER phone edge (reads as hands)
     for hx, hy in (ra2, la2):
-        dr.ellipse([hx - 38 * s, hy - 26 * s, hx + 38 * s, hy + 30 * s], fill=skin + (255,))
-        th = 12 if hx > x else -12
-        dr.ellipse([hx + th * s - 15 * s, hy - 12 * s,
-                    hx + th * s + 15 * s, hy + 18 * s], fill=skin + (255,))
-        dr.ellipse([hx + th * s - 11 * s, hy - 8 * s,
-                    hx + th * s + 11 * s, hy + 14 * s], fill=skin_sh + (120,))
-        for k in range(3):
-            fx = hx + (k - 1) * 13 * s
-            dr.line([fx, hy + 4 * s, fx + (1 if hx > x else -1) * 3 * s, hy + 26 * s],
-                    fill=skin_sh + (255,), width=max(1, int(2.2 * s)))
-        dr.ellipse([hx - 22 * s, hy + 10 * s, hx + 22 * s, hy + 28 * s], fill=skin_sh + (70,))
-    # phone + glow
-    phx, phy = ra2[0] - 12 * s, ra2[1] - 70 * s
-    dr.rounded_rectangle([phx - 40 * s, phy - 72 * s, phx + 40 * s, phy + 72 * s],
-                         radius=int(12 * s), fill=(226, 228, 236, 255))
-    dr.rounded_rectangle([phx - 32 * s, phy - 63 * s, phx + 32 * s, phy + 63 * s],
-                         radius=int(8 * s), fill=(255, 186, 208, 255))
-    dr.rounded_rectangle([phx - 24 * s, phy - 40 * s, phx + 24 * s, phy + 22 * s],
-                         radius=int(5 * s), fill=(255, 214, 168, 255))
-    dr.ellipse([phx - 15 * s, phy - 18 * s, phx - 3 * s, phy - 6 * s], fill=(120, 84, 60, 255))
-    dr.ellipse([phx + 3 * s, phy - 16 * s, phx + 15 * s, phy - 4 * s], fill=(140, 96, 68, 255))
-    dr.ellipse([phx - 17 * s, phy - 4 * s, phx - 1 * s, phy + 18 * s], fill=(120, 84, 60, 255))
-    dr.ellipse([phx + 1 * s, phy - 2 * s, phx + 17 * s, phy + 18 * s], fill=(140, 96, 68, 255))
-
+        outward = 1 if hx > x else -1
+        dr.ellipse([hx - 34 * s, hy - 22 * s, hx + 34 * s, hy + 30 * s], fill=skin_sh + (255,))
+        dr.ellipse([hx - 28 * s, hy - 18 * s, hx + 28 * s, hy + 24 * s], fill=skin + (255,))
+        dr.ellipse([hx + outward * 16 * s - 13 * s, hy - 16 * s,
+                    hx + outward * 16 * s + 13 * s, hy + 14 * s], fill=skin + (255,))
+        # knuckle shading
+        dr.ellipse([hx - 18 * s, hy + 8 * s, hx + 18 * s, hy + 24 * s], fill=skin_sh + (90,))
+    # phone + glow v4: bezel + chat screen (bubbles = readable chat)
+    phx, phy = (ra2[0] + la2[0]) / 2 - 12 * s, ra2[1] - 78 * s
+    dr.rounded_rectangle([phx - 42 * s, phy - 78 * s, phx + 42 * s, phy + 78 * s],
+                         radius=int(14 * s), fill=(24, 22, 28, 255))
+    dr.rounded_rectangle([phx - 35 * s, phy - 70 * s, phx + 35 * s, phy + 70 * s],
+                         radius=int(10 * s), fill=(252, 236, 224, 255))
+    # chat header
+    dr.rounded_rectangle([phx - 35 * s, phy - 70 * s, phx + 35 * s, phy - 52 * s],
+                         radius=int(8 * s), fill=(238, 214, 198, 255))
+    dr.ellipse([phx - 30 * s, phy - 66 * s, phx - 18 * s, phy - 54 * s], fill=(196, 148, 116, 255))
+    dr.rounded_rectangle([phx - 14 * s, phy - 64 * s, phx + 16 * s, phy - 56 * s],
+                         radius=int(3 * s), fill=(170, 130, 110, 255))
+    # message bubbles (left warm / right cool)
+    dr.rounded_rectangle([phx - 30 * s, phy - 42 * s, phx + 4 * s, phy - 16 * s],
+                         radius=int(7 * s), fill=(255, 196, 176, 255))
+    dr.rounded_rectangle([phx - 26 * s, phy - 37 * s, phx - 2 * s, phy - 31 * s],
+                         radius=int(2 * s), fill=(222, 158, 138, 255))
+    dr.rounded_rectangle([phx - 26 * s, phy - 28 * s, phx - 8 * s, phy - 22 * s],
+                         radius=int(2 * s), fill=(222, 158, 138, 255))
+    dr.rounded_rectangle([phx - 8 * s, phy - 4 * s, phx + 30 * s, phy + 22 * s],
+                         radius=int(7 * s), fill=(210, 226, 255, 255))
+    dr.rounded_rectangle([phx - 4 * s, phy + 1 * s, phx + 26 * s, phy + 7 * s],
+                         radius=int(2 * s), fill=(168, 190, 228, 255))
+    dr.rounded_rectangle([phx - 4 * s, phy + 10 * s, phx + 14 * s, phy + 16 * s],
+                         radius=int(2 * s), fill=(168, 190, 228, 255))
+    # input bar
+    dr.rounded_rectangle([phx - 30 * s, phy + 38 * s, phx + 18 * s, phy + 52 * s],
+                         radius=int(7 * s), fill=(232, 210, 196, 255))
+    dr.ellipse([phx + 22 * s, phy + 38 * s, phx + 32 * s, phy + 52 * s], fill=(255, 170, 150, 255))
+    # fingers v4: capsules curling over phone's near corners (drawn after phone = over edge)
+    for hx, hy in (ra2, la2):
+        outward = 1 if hx > x else -1
+        for k in range(4):
+            fx = phx + outward * (32 - k * 10) * s
+            fy = phy + 74 * s + (k % 2) * 4 * s
+            fl = (26 - k * 3) * s
+            dr.rounded_rectangle([fx - 8 * s, fy - fl, fx + 8 * s, fy + 12 * s],
+                                 radius=int(8 * s), fill=skin + (255,))
+            dr.rounded_rectangle([fx - 8 * s, fy - fl, fx + 8 * s, fy + 12 * s],
+                                 radius=int(8 * s), outline=skin_sh + (160,),
+                                 width=max(1, int(1.6 * s)))
+        # thumb over near-side edge
+        dr.rounded_rectangle([phx + outward * 42 * s - 9 * s, phy + 30 * s,
+                              phx + outward * 42 * s + 9 * s, phy + 72 * s],
+                             radius=int(9 * s), fill=skin + (255,))
     # ---- neck + head
     hx, hy = x + turn * 52 * s, y - 305 * s
     dr.polygon([(x - 58 * s, y - 195 * s), (x + 58 * s, y - 195 * s),
@@ -346,12 +387,23 @@ def draw_him(f, p):
     dr.ellipse([hx - fw - 9 * s, hy + 26 * s, hx - fw + 9 * s, hy + 52 * s],
                outline=(232, 202, 142, 255), width=max(1, int(5 * s)))
 
-    # beard (full dark, layered)
+    # beard v4 (full dark, layered texture streaks)
     dr.polygon(smooth([(hx - fw * 0.94, hy - 8 * s), (hx - fw * 0.62, hy + fh * 0.64),
                        (hx, hy + fh * 1.04), (hx + fw * 0.62, hy + fh * 0.64),
                        (hx + fw * 0.94, hy - 8 * s), (hx + fw * 0.8, hy + fh * 0.14),
                        (hx, hy + fh * 0.44), (hx - fw * 0.8, hy + fh * 0.14)]),
                fill=(34, 25, 20, 255))
+    for k in range(9):
+        bx0 = hx - fw * 0.82 + k * fw * 0.205
+        dark = (22, 16, 12, 90) if k % 2 else (58, 42, 32, 70)
+        dr.polygon(smooth([(bx0, hy + fh * 0.10 + (k % 3) * 8 * s),
+                           (bx0 + 14 * s, hy + fh * 0.12),
+                           (bx0 + 10 * s, hy + fh * (0.62 + (k % 2) * 0.14)),
+                           (bx0 - 4 * s, hy + fh * (0.58 + (k % 2) * 0.14))]), fill=dark)
+    dr.polygon(smooth([(hx - fw * 0.9, hy - 6 * s), (hx, hy + fh * 0.32),
+                       (hx + fw * 0.9, hy - 6 * s), (hx + fw * 0.86, hy + fh * 0.1),
+                       (hx, hy + fh * 0.42), (hx - fw * 0.86, hy + fh * 0.1)]),
+               fill=(46, 33, 25, 60))
     # mustache + mouth
     dr.polygon(smooth([(hx - 52 * s, hy + 32 * s), (hx, hy + 21 * s),
                        (hx + 52 * s, hy + 32 * s), (hx, hy + 50 * s)]),
@@ -361,7 +413,7 @@ def draw_him(f, p):
            start=22 + int(smile * 16), end=158 - int(smile * 16),
            fill=(122, 66, 62, 255), width=max(2, int(7 * s)))
     dr.arc([hx - 30 * s, hy + 32 * s - mc * 0.5, hx + 38 * s, hy + 58 * s + mc * 0.5],
-           start=30, end=132, fill=(238, 230, 224, 235), width=max(1, int(4 * s)))
+           start=34, end=128, fill=(236, 224, 216, 130), width=max(1, int(3 * s)))
     dr.ellipse([hx - 52 * s, hy + 42 * s, hx - 38 * s, hy + 54 * s], fill=(112, 58, 48, 120))
     dr.ellipse([hx + 44 * s, hy + 38 * s, hx + 56 * s, hy + 50 * s], fill=(100, 52, 44, 120))
     dr.arc([hx - 12 * s, hy + 24 * s - mc * 0.3, hx + 12 * s, hy + 40 * s],
@@ -372,32 +424,38 @@ def draw_him(f, p):
     dr.ellipse([hx + turn * 18 * s - 8 * s, hy + 18 * s,
                 hx + turn * 18 * s + 8 * s, hy + 32 * s], fill=mix(skin, (255, 230, 210), 0.5) + (140,))
 
-    # eyes (proper construction)
+    # eyes v4: smaller painted almonds (uncanny-mask fix) — warm iris, soft lids
     for side in (-1, 1):
-        ex = hx + side * 52 * s + turn * 18 * s
-        ey = hy - 36 * s
+        ex = hx + side * 50 * s + turn * 18 * s
+        ey = hy - 34 * s
         eo = eyes
-        dr.ellipse([ex - 36 * s, ey - 21 * s * eo, ex + 36 * s, ey + 21 * s * eo],
-                   fill=(250, 246, 242, 255))
-        px = ex + look * 12 * s + turn * 11 * s
-        dr.ellipse([px - 13 * s, ey - 13 * s * eo, px + 13 * s, ey + 13 * s * eo],
-                   fill=(58, 42, 34, 255))
-        dr.ellipse([px - 6 * s, ey - 13 * s * eo, px + 2 * s, ey - 4 * s * eo],
-                   fill=(250, 250, 252, 255))
-        dr.ellipse([px + 5 * s, ey + 4 * s * eo, px + 10 * s, ey + 9 * s * eo],
-                   fill=(210, 200, 200, 160))
-        dr.arc([ex - 37 * s, ey - 23 * s * eo, ex + 37 * s, ey + 14 * s * eo],
-               start=183, end=357, fill=(30, 22, 18, 255), width=max(2, int(6 * s)))
-        dr.arc([ex - 30 * s, ey - 12 * s * eo, ex + 30 * s, ey + 20 * s * eo],
-               start=10, end=170, fill=(120, 90, 78, 110), width=max(1, int(3 * s)))
-        # brow (tapered)
-        b0 = ey - 40 * s - brow * 13 * s
-        dr.line([ex - 34 * s, b0 + side * 5 * s + brow * 4 * s,
-                 ex + 31 * s, b0 - side * 9 * s - brow * 7 * s],
-                fill=(30, 22, 18, 255), width=max(2, int(8 * s)))
-        dr.line([ex - 34 * s, b0 + side * 5 * s + brow * 4 * s,
-                 ex - 14 * s, b0 + side * 2 * s + brow * 3 * s],
-                fill=(30, 22, 18, 255), width=max(2, int(10 * s)))
+        ew, eh = 27 * s, 15 * s * eo
+        # socket shadow (soft)
+        dr.ellipse([ex - ew - 6 * s, ey - eh - 8 * s, ex + ew + 6 * s, ey + eh + 8 * s],
+                   fill=skin_sh + (70,))
+        # eye white (warm, slightly narrow)
+        dr.ellipse([ex - ew, ey - eh, ex + ew, ey + eh], fill=(238, 230, 224, 255))
+        # iris (warm brown, bigger relative to white)
+        px = ex + look * 10 * s + turn * 10 * s
+        ir = eh * 0.92
+        dr.ellipse([px - ir, ey - ir, px + ir, ey + ir], fill=(96, 66, 44, 255))
+        dr.ellipse([px - ir * 0.55, ey - ir * 0.55, px + ir * 0.55, ey + ir * 0.55],
+                   fill=(66, 44, 30, 255))
+        # pupil + catchlight (single soft)
+        dr.ellipse([px - ir * 0.34, ey - ir * 0.34, px + ir * 0.34, ey + ir * 0.34],
+                   fill=(22, 16, 12, 255))
+        dr.ellipse([px - ir * 0.30, ey - ir * 0.36, px - ir * 0.02, ey - ir * 0.10],
+                   fill=(252, 248, 244, 235))
+        # upper lid (soft shadow line + lash weight) + lower lid light
+        dr.arc([ex - ew - 2 * s, ey - eh - 4 * s, ex + ew + 2 * s, ey + eh * 0.5],
+               start=190, end=350, fill=(46, 32, 24, 220), width=max(2, int(5 * s)))
+        dr.arc([ex - ew * 0.8, ey - eh * 0.2, ex + ew * 0.8, ey + eh * 1.5],
+               start=15, end=165, fill=skin_sh + (120,), width=max(1, int(2.4 * s)))
+        # brow (soft tapered, lower + friendlier)
+        b0 = ey - 33 * s - brow * 11 * s
+        dr.line([ex - 32 * s, b0 + side * 4 * s + brow * 3 * s,
+                 ex + 28 * s, b0 - side * 7 * s - brow * 6 * s],
+                fill=(32, 24, 18, 235), width=max(2, int(7 * s)))
 
     # hair (swept volume + highlight)
     dr.polygon(smooth([(hx - fw * 1.04, hy - 34 * s), (hx - fw * 0.74, hy - fh * 0.94),
@@ -639,7 +697,7 @@ def run(test: bool) -> int:
     if test:
         return 0
 
-    out = OUT_DIR / "RAAT-KE-MEHMAN-v2.mp4"
+    out = OUT_DIR / "RAAT-KE-MEHMAN-v4.mp4"
     subprocess.run([exe, "-y", "-framerate", str(FPS), "-start_number", "0",
                     "-i", str(frames_dir / "f%04d.png"), "-c:v", "libx264",
                     "-pix_fmt", "yuv420p", "-crf", "17",
