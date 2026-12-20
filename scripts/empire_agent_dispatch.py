@@ -112,7 +112,12 @@ def channel_teams(fast: bool) -> dict[str, Any]:
 
 def hygiene_sync(fast: bool) -> dict[str, Any]:
     """Auto-update-sync + hygiene everywhere (Owner: no bypass, no skip, no guess)."""
-    import yaml
+    try:
+        import yaml
+    except ImportError:  # CI images may lack PyYAML; install attempt, else honest fail
+        subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "pyyaml"],
+                       capture_output=True, timeout=120)
+        import yaml
     bad = []
     for p in sorted((ROOT / "config").glob("*.json")):
         try:
@@ -126,9 +131,11 @@ def hygiene_sync(fast: bool) -> dict[str, Any]:
             bad.append(f"yaml:{p.name}:{type(exc).__name__}")
     reg = json.load(open(ROOT / "config/empire-army-training-registry.json"))
     untrained = [k for k, v in reg["departments"].items() if v.get("trained") is not True]
+    # column 0 = STAGED status (" M" = unstaged-only change, must NOT trip this gate;
+    # CI cache-restored state files land as unstaged modifications -> pre-fix misfire)
     staged_state = [l for l in subprocess.run(["git", "status", "--porcelain"],
                                               capture_output=True, text=True).stdout.splitlines()
-                    if "state/" in l and l[:2].strip() in ("A", "M")]
+                    if "state/" in l and l[:1] in ("A", "M")]
     checks = {"configs_ok": not any(b.startswith("json:") for b in bad),
               "workflows_ok": not any(b.startswith("yaml:") for b in bad),
               "registry_trained": not untrained,
