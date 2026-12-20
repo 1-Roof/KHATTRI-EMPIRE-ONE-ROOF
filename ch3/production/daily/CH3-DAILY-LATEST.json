@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "220779e2622a",
-  "edition_index": 74,
-  "title": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live #Shorts",
-  "source_domain": "SPACE.COM",
+  "topic_id": "4721cd564581",
+  "edition_index": 75,
+  "title": "APOD: 2026 December 20 – Solstice: A Year of California Sunsets #Shorts",
+  "source_domain": "SCIENCE.NASA.GOV",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-20T05:38:50+00:00",
+  "generated_at": "2026-12-20T11:16:39+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What should you look for in SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What should you look for in SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch?\n\nSpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live.\n\nSource: https://www.space.com/space-exploration/launches-spacecraft/spacex-launching-starship-megarockets-flight-16-on-dec-20-watch-it-live\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What would you verify first in APOD: 2026 December 20 – Solstice: A Year of California Sunsets?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: APOD: 2026 December 20 – Solstice: A Year of California Sunsets. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What would you verify first in APOD: 2026 December 20 – Solstice: A Year of California Sunsets?\n\nEach day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer.\n\nSource: https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live #Shorts",
-    "hook": "What should you look for in SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch?",
-    "caption": "What should you look for in SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch?\n\nSpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live.\n\nSource: https://www.space.com/space-exploration/launches-spacecraft/spacex-launching-starship-megarockets-flight-16-on-dec-20-watch-it-live\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "SpaceX",
+    "seo_title": "APOD: 2026 December 20 – Solstice: A Year of California Sunsets #Shorts",
+    "hook": "What would you verify first in APOD: 2026 December 20 – Solstice: A Year of California Sunsets?",
+    "caption": "What would you verify first in APOD: 2026 December 20 – Solstice: A Year of California Sunsets?\n\nEach day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer.\n\nSource: https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "APOD",
     "search_terms": [
-      "SpaceX",
-      "Starship",
-      "Flight",
-      "Dec",
-      "Watch",
-      "launching",
-      "megarocket's",
-      "live",
-      "look",
-      "plans",
-      "launch",
-      "test"
+      "APOD",
+      "December",
+      "Solstice",
+      "Year",
+      "California",
+      "Sunsets",
+      "verify",
+      "first",
+      "day",
+      "different",
+      "image",
+      "photograph"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "5e0a3927088ad134771fe4112e6b51a1f928c95dc216045c2fd6f8957c0b9734",
+    "source_sha256": "4f868d332c9f4c189fca81031e6f6f19a0ac3c52cab41359eba188d61ef80b0f",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,47 +65,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "SPACEX LAUNCHING STARSHIP MEGAROCKET'S FLIGHT 16 ON DEC. 20: WATCH",
-      "caption": "What should you look for in SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch?",
-      "narration": "What should you look for in SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch?",
-      "image_prompt": "Dramatic documentary opening shot visualizing SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live"
+      "on_screen": "APOD: 2026 DECEMBER 20 – SOLSTICE: A YEAR OF CALIFORNIA SUNSETS",
+      "caption": "What would you verify first in APOD: 2026 December 20 – Solstice: A Year of California Sunsets?",
+      "narration": "What would you verify first in APOD: 2026 December 20 – Solstice: A Year of California Sunsets?",
+      "image_prompt": "Dramatic documentary opening shot visualizing APOD: 2026 December 20 – Solstice: A Year of California Sunsets, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "APOD: 2026 December 20 – Solstice: A Year of California Sunsets"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "SPACEX PLANS TO LAUNCH",
-      "caption": "SpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live.",
-      "narration": "SpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live.",
-      "image_prompt": "Close-up visual scene depicting SpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live., crisp modern science and technology documentary photography",
-      "editorial_query": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live SpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live."
+      "on_screen": "EACH DAY A DIFFERENT",
+      "caption": "Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional",
+      "narration": "Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional",
+      "image_prompt": "Close-up visual scene depicting Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional, crisp modern science and technology documentary photography",
+      "editorial_query": "APOD: 2026 December 20 – Solstice: A Year of California Sunsets Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional"
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "RESEARCHERS AT SPACE.COM JUST",
-      "caption": "Researchers at Space.com just published the full findings.",
-      "narration": "Researchers at Space.com just published the full findings.",
-      "image_prompt": "Wide atmospheric documentary frame showing Researchers at Space.com just published the full findings., high contrast natural lighting, 8k",
-      "editorial_query": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live Researchers at Space.com just published the full findings."
+      "on_screen": "RESEARCHERS AT NASA BREAKING",
+      "caption": "Researchers at NASA Breaking just published the full findings.",
+      "narration": "Researchers at NASA Breaking just published the full findings.",
+      "image_prompt": "Wide atmospheric documentary frame showing Researchers at NASA Breaking just published the full findings., high contrast natural lighting, 8k",
+      "editorial_query": "APOD: 2026 December 20 – Solstice: A Year of California Sunsets Researchers at NASA Breaking just published the full findings."
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at spacex launching starship megarocket's flight 16 on dec. 20: watch it live.",
-      "narration": "That discovery shifts how experts look at spacex launching starship megarocket's flight 16 on dec. 20: watch it live.",
-      "image_prompt": "Futuristic cinematic perspective on SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live That discovery shifts how experts look at spacex launching starship megarocket's flight 16 on dec. 20: watch it live."
+      "caption": "That discovery shifts how experts look at apod: 2026 december 20 – solstice: a year of california sunsets.",
+      "narration": "That discovery shifts how experts look at apod: 2026 december 20 – solstice: a year of california sunsets.",
+      "image_prompt": "Futuristic cinematic perspective on APOD: 2026 December 20 – Solstice: A Year of California Sunsets, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "APOD: 2026 December 20 – Solstice: A Year of California Sunsets That discovery shifts how experts look at apod: 2026 december 20 – solstice: a year of california sunsets."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "WATCH HOW SPACE.COM CONNECTS",
-      "caption": "Watch how Space.com connects the key evidence behind this.",
-      "narration": "Watch how Space.com connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live Watch how Space.com connects the key evidence behind this."
+      "on_screen": "WATCH HOW NASA BREAKING",
+      "caption": "Watch how NASA Breaking connects the key evidence behind this.",
+      "narration": "Watch how NASA Breaking connects the key evidence behind this.",
+      "image_prompt": "Detailed macro analytical lens on APOD: 2026 December 20 – Solstice: A Year of California Sunsets, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "APOD: 2026 December 20 – Solstice: A Year of California Sunsets Watch how NASA Breaking connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live, cinematic 9:16",
-      "editorial_query": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live What should you look for in SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing APOD: 2026 December 20 – Solstice: A Year of California Sunsets, cinematic 9:16",
+      "editorial_query": "APOD: 2026 December 20 – Solstice: A Year of California Sunsets What would you verify first in APOD: 2026 December 20 – Solstice: A Year of California Sunsets?"
     }
   ],
   "voice_roles": [
@@ -127,21 +127,22 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live",
-        "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-launching-starship-megarockets-flight-16-on-dec-20-watch-it-live",
-        "captured_at_utc": "2026-12-20T05:38:50+00:00",
-        "snapshot_text": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live — SpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live. (Reported via Space.com: https://www.space.com/space-exploration/launches-spacecraft/spacex-launching-starship-megarockets-flight-16-on-dec-20-watch-it-live)",
-        "content_sha256": "220779e2622a321fda87fc77811f5cff5c5c98b2ac42d86ff7784939808451e3"
+        "title": "APOD: 2026 December 20 – Solstice: A Year of California Sunsets",
+        "url": "https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/",
+        "captured_at_utc": "2026-12-20T11:16:39+00:00",
+        "snapshot_text": "APOD: 2026 December 20 – Solstice: A Year of California Sunsets — Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. (Reported via NASA Breaking: https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/)",
+        "content_sha256": "4721cd56458103a6f1f7ca0ea6d572c455a385fa7a4d31229f05e2631eb6be33"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "SpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live.",
+        "text": "Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer.",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
-  }
+  },
+  "lead_image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/SunsetsCal_Wilhelm_2211.jpg?w=566&h=1024&fit=clip"
 }

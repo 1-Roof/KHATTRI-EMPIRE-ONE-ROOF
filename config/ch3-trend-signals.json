@@ -4,6 +4,15 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
+      "signal_id": "4721cd564581-1",
+      "topic": "APOD: 2026 December 20 – Solstice: A Year of California Sunsets #Shorts",
+      "observed_at_utc": "2026-12-20T11:16:39+00:00",
+      "source_url": "https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "4721cd56458103a6f1f7ca0ea6d572c455a385fa7a4d31229f05e2631eb6be33",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
       "signal_id": "220779e2622a-1",
       "topic": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live #Shorts",
       "observed_at_utc": "2026-12-20T05:38:50+00:00",
