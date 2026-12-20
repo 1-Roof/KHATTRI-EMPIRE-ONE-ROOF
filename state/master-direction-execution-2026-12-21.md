@@ -199,3 +199,13 @@ owner order — never merge without order):
 5. ch3 thumbnail "ffmpeg unavailable" -> imageio-ffmpeg fallback already on branch (deploy
    gap only). Fixed missing `import time` in IG render engine (runtime check caught it).
 Tests: 219 studio/ch3/thumbnail subset passed; hygiene 29 passed. Agents dispatch 7/7 (rcpt 14).
+
+## Receipt 16 — repeat #16 (2026-12-21): Lane A inventory executed (first priority)
+- 5-channel run-check done (dispatch 7/7 standing). CH3+CH1 public inventories COMPLETE via
+  platform fetch (state/lane-a-candidates-2026-12-21.md): ~60 CH3 shorts (3 duplicate groups
+  5x/4x/2x, off-topic manga/gaming/AI drift, raw-headline titles, garble class) + 8 CH1
+  videos (1 duplicate-title pair). NO unlist actions taken — full-AV capability BLOCKED,
+  youtube connector absent — all content left unchanged per §3.6.
+- IG surface 404 (login-walled) = recorded limitation. FB enumeration queued.
+- Production root causes logged: topic-feed scope too wide for CH3; raw titles; dedup fixes
+  awaiting owner PR merge order.
