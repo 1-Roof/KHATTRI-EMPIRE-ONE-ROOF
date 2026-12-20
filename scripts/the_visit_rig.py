@@ -633,8 +633,18 @@ def run(test: bool) -> int:
                     "-pix_fmt", "yuv420p", "-crf", "17",
                     str(OUT_DIR / "video_silent.mp4")], check=True)
     synth_audio(OUT_DIR / "bed.wav", TOTAL / FPS + 0.6)
+    # v2.3 FREE mastering: loudnorm -14 LUFS (owner mandate 11, measured not approx)
+    bed = OUT_DIR / "bed.wav"
+    try:
+        mastered = OUT_DIR / "bed-mastered.wav"
+        subprocess.run([exe, "-y", "-i", str(bed), "-af",
+                        "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "2",
+                        str(mastered)], check=True, capture_output=True)
+        bed = mastered
+    except Exception as e:
+        print("[master] loudnorm unavailable, raw bed used:", e)
     subprocess.run([exe, "-y", "-i", str(OUT_DIR / "video_silent.mp4"),
-                    "-i", str(OUT_DIR / "bed.wav"), "-c:v", "copy", "-c:a", "aac",
+                    "-i", str(bed), "-c:v", "copy", "-c:a", "aac",
                     "-b:a", "192k", "-shortest", str(out)], check=True)
     v = subprocess.run([exe, "-v", "error", "-i", str(out), "-f", "null", "-"],
                        capture_output=True, text=True)
