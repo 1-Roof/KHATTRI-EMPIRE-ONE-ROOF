@@ -96,3 +96,4 @@ Dreamy desert gas-station sunset, VW van, glowing canopy.
 - **Clothes = "ekdum attractive"** — stylish, appealing outfits every time (plain/boring NEVER).
 - **Body = "sleeper build"** — strong, broad, athletic (looks powerful in hoodie too).
 - **Hand tattoos = EXACTLY the ones from the DARK pilot trial** ("dark wale trail m mast vale") = same design as `pilot-frames/` hand tattoos — reference them from those frames, never invent new.
+- **DETAILING = 101% of reference quality** (owner: "unko sikh k unse 100% nahi 101%"): reference images ki DETAILING deeply check karo — lighting, textures, cloth folds, glow, atmosphere, micro-details — aur uska LEVEL match/exceed karo. Quality STANDARD copy karna = learning; apna kaam khud banana = original (woh copy NAHI). Actual assets/scenes copy karna phir bhi banned. "Unko detailing check kr" = har ref me fine details consciously study karo, generic dekhna nahi.
