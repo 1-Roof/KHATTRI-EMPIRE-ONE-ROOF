@@ -83,6 +83,28 @@ prove visible composition/lighting/staging/craft ONLY — motion, timing, sound 
 production method remain UNVERIFIED. The simplified 3D-looking frame is visible
 evidence of a possible layout stage, not proof of pipeline.
 
+## C4 — PARALLEL PRIORITY LANES (2026-12-21 update, section 1A — NEW)
+
+The owner's updated /empire prompt adds **Section 1A: parallel priority lanes**
+(full text preserved in `docs/OWNER-COMPLETE-DIRECTION-2026-12-21.md`). Standing
+operational meaning:
+
+- Safe auto-unlist = first priority BUT does NOT stall the Empire — "first
+  priority" means capacity reserved first, not everyone waits.
+- Lanes run IN PARALLEL where independent/authorized/resourced:
+  **A** old-content review+auto-unlist · **B** security/privacy/exposure ·
+  **C** agent capability/Master Brain/coordination · **D** IG quality+regression ·
+  **E** CH1/CH2/CH3/Facebook · **F** full AV review/rights/quality ·
+  **G** research/learning/free alternatives · **H** reliability/rendering/
+  recovery · **I** backups/sync/reporting · **J** trading research/paper.
+- 14 parallel execution rules stand (state-first assignment, real dependencies,
+  blocked-lane = record blocker + recovery + continue others, no fake agents,
+  contention/stuck-work detection, no overwrite/undo/duplicate-publish, protect
+  independent reviews + locks, evidence over green labels, no "all lanes active"
+  claims without evidence, urgent-safety priority, no repeat-work excuses).
+- Owner report must state which lanes ACTUALLY progressed (vs merely assigned/
+  scheduled), which failed/blocked, what remains unverified.
+
 ## Standing items unchanged (pointer only — full text elsewhere)
 
 - Auto-unlist first priority; unlist ≠ delete; full AV per candidate
