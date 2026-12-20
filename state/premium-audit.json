@@ -6,7 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "UNVERIFIED_AUTO_SCORE",
-<<<<<<< Updated upstream
    "graded_at_utc": "2026-12-18T04:50:54.772549+00:00",
    "subject": "silent-resentment-long-0",
    "failed_criteria": [],
@@ -203,8 +202,6 @@
    "ok": true,
    "score": 100,
    "verdict": "UNVERIFIED_AUTO_SCORE",
-=======
->>>>>>> Stashed changes
    "graded_at_utc": "2026-12-18T10:08:48.679648+00:00",
    "subject": "ambiguous-threat-short-2",
    "failed_criteria": [],
@@ -2607,18 +2604,6 @@
    "human_verified": false
   },
   {
-<<<<<<< Updated upstream
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T16:57:19.001442+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  }
- ],
- "updated_at_utc": "2026-12-20T16:57:19.002035+00:00"
-=======
    "channel": "Facebook",
    "ok": false,
    "score": 10,
@@ -2822,5 +2807,4 @@
  ],
  "updated_at_utc": "2026-12-20T16:49:19.245162+00:00",
  "warning": "AUTO-SCORES ONLY — NOT HUMAN-VERIFIED. Misleading-green pattern flagged 2026-12-20 (200/200 x score=100). Do not treat as quality proof; full AV review required before any publish/unlist decision."
->>>>>>> Stashed changes
 }
