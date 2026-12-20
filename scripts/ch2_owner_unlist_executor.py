@@ -40,11 +40,11 @@ from youtube_unlist_executor import (  # noqa: E402  (reused generic plumbing)
     CHANNEL_ID_RE,
     READBACK_ATTEMPTS,
     READBACK_DELAY_SECONDS,
+    TOKEN_ENDPOINT,
     UnlistRefused,
     VideoSnapshot,
     YouTubeDataApi,
     _open_json,  # noqa: PLC2701 — deliberate reuse of the audited request path
-    _refresh_access_token,
     _request_digest,
 )
 
@@ -85,6 +85,66 @@ def _require_env(name: str) -> str:
     if not isinstance(value, str) or not value.strip():
         raise UnlistRefused(f"missing_env_{name.lower()}")
     return value
+
+
+def _refresh_access_token_ch2(raw_credentials: str, raw_tokens: str) -> str:
+    """CH2-format-tolerant OAuth exchange (mirrors scripts/ch2_youtube_publish.py).
+
+    Accepts credentials as a JSON object optionally wrapped in "installed"/"web",
+    and tokens as the bare refresh-token string or a JSON {"refresh_token": ...}.
+    """
+    import urllib.error
+    import urllib.parse
+    import urllib.request
+
+    try:
+        creds = json.loads(raw_credentials)
+    except json.JSONDecodeError as exc:
+        raise UnlistRefused("ch2_credentials_not_valid_json") from exc
+    if not isinstance(creds, dict):
+        raise UnlistRefused("ch2_credentials_not_json_object")
+    if isinstance(creds.get("installed"), dict):
+        creds = creds["installed"]
+    elif isinstance(creds.get("web"), dict):
+        creds = creds["web"]
+    client_id = str(creds.get("client_id") or "").strip()
+    client_secret = str(creds.get("client_secret") or "").strip()
+
+    raw_tokens = (raw_tokens or "").strip()
+    refresh_token = ""
+    if raw_tokens.startswith("{"):
+        try:
+            tokens = json.loads(raw_tokens)
+        except json.JSONDecodeError as exc:
+            raise UnlistRefused("ch2_tokens_not_valid_json") from exc
+        if isinstance(tokens, dict):
+            refresh_token = str(tokens.get("refresh_token") or "")
+    else:
+        refresh_token = raw_tokens
+
+    if not client_id or not client_secret or not refresh_token:
+        raise UnlistRefused("ch2_credentials_missing_parts")
+
+    body = urllib.parse.urlencode({
+        "grant_type": "refresh_token",
+        "refresh_token": refresh_token,
+        "client_id": client_id,
+        "client_secret": client_secret,
+    }).encode("ascii")
+    request = urllib.request.Request(
+        TOKEN_ENDPOINT, data=body, method="POST",
+        headers={"Content-Type": "application/x-www-form-urlencoded",
+                 "Accept": "application/json"})
+    try:
+        response = _open_json(request)
+    except urllib.error.HTTPError as exc:
+        raise UnlistRefused("ch2_token_refresh_http_%d" % exc.code) from exc
+    except (urllib.error.URLError, OSError) as exc:
+        raise UnlistRefused("ch2_token_refresh_network") from exc
+    access_token = response.get("access_token")
+    if not isinstance(access_token, str) or not access_token:
+        raise UnlistRefused("ch2_access_token_missing")
+    return access_token
 
 
 def _resolve_ch2_channel(api: YouTubeDataApi) -> str:
@@ -179,7 +239,7 @@ def apply(run_id: str, confirm_phrase: str) -> dict[str, Any]:
     expected_channel_id = _require_env("CH2_EXPECTED_CHANNEL_ID")
     if not CHANNEL_ID_RE.fullmatch(expected_channel_id):
         raise UnlistRefused("expected_channel_id_invalid")
-    api = YouTubeDataApi(_refresh_access_token(
+    api = YouTubeDataApi(_refresh_access_token_ch2(
         _require_env("CH2_YT_CREDENTIALS"), _require_env("CH2_YT_TOKENS_MAIN")))
     channel_id = _resolve_ch2_channel(api)
     if channel_id != expected_channel_id:
