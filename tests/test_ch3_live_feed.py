@@ -770,3 +770,34 @@ class SignalRecordingTests(unittest.TestCase):
         self.assertEqual(doc["channel"], "CH3")
         self.assertIn("signals", doc)
         self.assertNotIn("no live feed adapter", json.dumps(doc).lower())
+
+
+class PolishTitleTests(unittest.TestCase):
+    """Owner 2026-12-21 §38: deterministic, meaning-preserving title shaping."""
+
+    def test_wire_prefix_is_stripped(self):
+        self.assertEqual(feed._polish_title("Breaking: New dwarf galaxy found"),
+                         "New dwarf galaxy found")
+
+    def test_pipe_source_suffix_is_stripped(self):
+        self.assertEqual(feed._polish_title("Starship clears the tower | Space.com"),
+                         "Starship clears the tower")
+
+    def test_trailing_ellipsis_is_removed(self):
+        self.assertEqual(feed._polish_title("A quiet aurora over the pole..."),
+                         "A quiet aurora over the pole")
+
+    def test_length_is_capped_on_a_word_boundary_without_ellipsis(self):
+        long_title = "The observatory captured a detailed view of the distant "
+        long_title += "cluster as it drifted through the survey field tonight"
+        out = feed._polish_title(long_title)
+        self.assertLessEqual(len(out), 80)
+        self.assertFalse(out.endswith("."))
+        self.assertTrue(long_title.startswith(out))
+
+    def test_plain_title_is_untouched(self):
+        self.assertEqual(feed._polish_title("A quiet aurora over the pole"),
+                         "A quiet aurora over the pole")
+
+    def test_empty_input_returns_empty_for_the_fallback(self):
+        self.assertEqual(feed._polish_title("   "), "")
