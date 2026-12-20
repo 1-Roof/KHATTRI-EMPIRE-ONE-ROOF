@@ -36,3 +36,11 @@ FINAL VERDICT v2.3: R1 PASS · R2 PASS (all findings closed+retested) · R3 PASS
 Final: RAAT-KE-MEHMAN-v3-delivery.mp4 (40.6MB, CRF23 delivery-encode from 262MB master, decode-verified, warm+mastered audio) → Dropbox /Empire-Finals/ (content_hash aa1a488e0f3e80021d4b58771036028405695878603743c4c3caa43e39a24b96).
 Owner link: https://www.dropbox.com/scl/fi/pfzs604ndngio8qi88q4j/RAAT-KE-MEHMAN-v3-delivery.mp4?rlkey=v0zqw63u6mq4z1eudxwcgssiw&dl=0
 Master (262MB) + bed-final.wav retained in runtime (gitignored) for archive.
+
+═════════ 5 ROUNDS on v4 (2026-12-20, title "Chhoti Si Roshni") — evidence /tmp/v4-full-0.jpg + /tmp/v4-full-1.jpg (dense 28-frame sweep @324px) + spectral + harness ═════════
+R1 STORY/EMOTION [0-28s]: hook(wide rain)→alone→glow-friend enters→warm exchange→friend fades at chest→dawn peace = arc lands ✓ pacing varied ✓. PASS.
+R2 VISUAL: hands finger-curls READ ✓ eyes warm/soft (uncanny FIXED) ✓ beard texture ✓ phone chat-UI ✓ rain varied ✓ subtle lights ✓ dawn contrast ✓. REMAINING (honest): style = premium-leaning flat-vector (procedural stylization LABEL — not luxury painterly; v5 painterly-engine queued for batch). Beard streaks slight drip-read (minor). PASS-with-style-label.
+R3 AUDIO: warm sub-drone (spectral low 0.12-0.24) ✓ loudnorm -14 LUFS ✓ envelope 30/30 ✓ rights sha256 ✓; human-listen UNVERIFIED. PASS-with-labels.
+R4 CONTINUITY: identity markers consistent all shots ✓ zero-drift ✓ canon-conflict flag stands (neck: S3 order kept). PASS-with-flags.
+R5 BANS/RIGHTS: fill-ratio genuine ✓ no slideshow/zoompan/loop-fill ✓ no AI-mention ✓ NEW BAN check: not-Toon-Bells-basic (improvements verified) ✓. PASS.
+FINAL v4 VERDICT: R1/R4/R5 PASS · R2 PASS-with-style-label · R3 PASS-with-labels. Independence=UNVERIFIED (single-agent). Weaknesses disclosed, not hidden.
