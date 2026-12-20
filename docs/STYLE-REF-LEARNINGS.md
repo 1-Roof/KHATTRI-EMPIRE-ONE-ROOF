@@ -97,3 +97,16 @@ Dreamy desert gas-station sunset, VW van, glowing canopy.
 - **Body = "sleeper build"** — strong, broad, athletic (looks powerful in hoodie too).
 - **Hand tattoos = EXACTLY the ones from the DARK pilot trial** ("dark wale trail m mast vale") = same design as `pilot-frames/` hand tattoos — reference them from those frames, never invent new.
 - **DETAILING = 101% of reference quality** (owner: "unko sikh k unse 100% nahi 101%"): reference images ki DETAILING deeply check karo — lighting, textures, cloth folds, glow, atmosphere, micro-details — aur uska LEVEL match/exceed karo. Quality STANDARD copy karna = learning; apna kaam khud banana = original (woh copy NAHI). Actual assets/scenes copy karna phir bhi banned. "Unko detailing check kr" = har ref me fine details consciously study karo, generic dekhna nahi.
+
+## 🎨 COLOR GRADING = MATCHING MANDATORY (2026-12-20, owner: "contrast brightness colour saturation etc etc matching samjha — yeh nahi ki match hi na kare kuch bhi")
+- Har video/frame ka **contrast, brightness, color, saturation = deliberate matched grading** — random/ungraded colors NEVER. Refs ki grading study karke SAME level of color craft lagao.
+- Per-scene grading locked (from 16 refs batch2): QUIET NIGHTS = deep teal-green darks + warm orange practicals (subway/store/crossing/rooftop); fire scene = orange core vs navy dark; doorway = warm orange backlight + soft skin; desert sunset = pink-orange sky + purple mountains; rainy street = cool blue-grey + neon reflections on wet asphalt.
+- **Detailing checklist per frame**: light falloff + glow bloom, wet-road reflections, cloth folds, atmospheric haze layers, silhouette depth planes, practical light sources visible in frame, film-like grain/sharpness.
+
+## 📸 REFS BATCH2 STUDY (IMG_9106-9141 — viewed in chat; pixelgic, s1408tudio, tuboltsev.ai, dreams_makers1, nostalgic_worlds_ai)
+- **pixelgic QUIET NIGHTS** (subway/store/crossing/rooftop/street): loneliness = empty spaces + warm-cool contrast; glass reflections; neon haze; lone figures small; hand+smoke rooftop POV (cigarette optional).
+- **s1408tudio B-Rabbit** (notebook/trailer blue night; burning house silhouette; bus window headphones): character-acting beats, fire-dark contrast, blue-night monotone + warm rim lights.
+- **tuboltsev.ai doorway** ("Are you okay?"): emotional close-up = warm doorway backlight, foreground silhouette depth, soft painted faces, minimal text.
+- **dreams_makers1 desert** ("Where is this..."): wide pink-orange sunset + purple mountain layers + neon gas station = location-mystery vibe.
+- **nostalgic_worlds_ai** (car POV house string lights + cartoon gathering; bicycle POV rainy street w/ Nobita/Doraemon): POV nostalgia = viewer passing through childhood world. ⚠️ Oggy/Tom/Doraemon/Nobita = COPYRIGHTED — composition/vibe learn ONLY, never use actual characters.
+- Story angles: "They Stayed the Same, We Grew Up" / "An Evening with Familiar Faces" = nostalgic-what-changed = strong emotional hook.
