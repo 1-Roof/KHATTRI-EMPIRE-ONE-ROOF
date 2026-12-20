@@ -1,8 +1,5 @@
 {
   "used_topic_ids": [
-    "debt-of-favour",
-    "weaponised-competence",
-    "physical-safety-loop",
     "shame-as-control",
     "broken-promise-economy",
     "identity-threat",
@@ -82,6 +79,9 @@
     "third-party-proxy",
     "secrecy-architecture",
     "rage-addiction",
-    "compartmentalising"
+    "compartmentalising",
+    "debt-of-favour",
+    "weaponised-competence",
+    "physical-safety-loop"
   ]
 }

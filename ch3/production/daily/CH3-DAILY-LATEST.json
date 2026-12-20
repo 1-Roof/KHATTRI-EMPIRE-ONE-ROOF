@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "72dac262f8a6",
+  "topic_id": "32d963c86717",
   "edition_index": 76,
-  "title": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element #Shorts",
-  "source_domain": "SCIENCE.NASA.GOV",
+  "title": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe #Shorts",
+  "source_domain": "SPACE.COM",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-20T12:52:04+00:00",
+  "generated_at": "2026-12-20T19:34:54+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What can you infer from NASA Breaking's report on NASA’s Dragonfly Gears Up to Probe Titan, Element by Element?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: NASA’s Dragonfly Gears Up to Probe Titan, Element by Element. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What can you infer from NASA Breaking's report on NASA’s Dragonfly Gears Up to Probe Titan, Element by Element?\n\nScience instruments for NASA’s Dragonfly continue to arrive at the Johns Hopkins Applied Physics Laboratory (APL), where the rotorcraft is being assembled for its trip to Saturn’s haze-covered moon, Titan. The latest instrument, the Dragonfly Gamma-ray and Neutron Spectrometer (DraGNS), was integrated with the spacecraft in late November.\n\nSource: https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What can you infer from Space.com's report on On this day in space! Dec. 20, 1904: Mount Wilson Observatory is?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What can you infer from Space.com's report on On this day in space! Dec. 20, 1904: Mount Wilson Observatory is?\n\nOn Dec. 20, 1904, the Mount Wilson Observatory was founded in the mountains of Southern California.\n\nSource: https://www.space.com/space-exploration/on-this-day-in-space-december-20-2026\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element #Shorts",
-    "hook": "What can you infer from NASA Breaking's report on NASA’s Dragonfly Gears Up to Probe Titan, Element by Element?",
-    "caption": "What can you infer from NASA Breaking's report on NASA’s Dragonfly Gears Up to Probe Titan, Element by Element?\n\nScience instruments for NASA’s Dragonfly continue to arrive at the Johns Hopkins Applied Physics Laboratory (APL), where the rotorcraft is being assembled for its trip to Saturn’s haze-covered moon, Titan. The latest instrument, the Dragonfly Gamma-ray and Neutron Spectrometer (DraGNS), was integrated with the spacecraft in late November.\n\nSource: https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "Dragonfly",
+    "seo_title": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe #Shorts",
+    "hook": "What can you infer from Space.com's report on On this day in space! Dec. 20, 1904: Mount Wilson Observatory is?",
+    "caption": "What can you infer from Space.com's report on On this day in space! Dec. 20, 1904: Mount Wilson Observatory is?\n\nOn Dec. 20, 1904, the Mount Wilson Observatory was founded in the mountains of Southern California.\n\nSource: https://www.space.com/space-exploration/on-this-day-in-space-december-20-2026\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "space",
     "search_terms": [
-      "Dragonfly",
-      "Element",
-      "NASA’s",
-      "Titan",
-      "Science",
-      "Gears",
-      "Probe",
-      "NASA",
+      "space",
+      "Dec",
+      "Mount",
+      "Wilson",
+      "Observatory",
+      "day",
+      "founded",
       "infer",
-      "Breaking's",
+      "com's",
       "report",
-      "instruments"
+      "mountains",
+      "Southern"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "94775be7ffa1c83eba487614c81f34a9ded5f58069caa4fb2ad0bfec9ce1b500",
+    "source_sha256": "ef1fd025d31dfb69187f8e604270cf0656132ac69ae57f235d1c70e9257f1ba5",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,47 +65,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "NASA’S DRAGONFLY GEARS UP TO PROBE TITAN, ELEMENT BY ELEMENT",
-      "caption": "What can you infer from NASA Breaking's report on NASA’s Dragonfly Gears Up to Probe Titan, Element by Element?",
-      "narration": "What can you infer from NASA Breaking's report on NASA’s Dragonfly Gears Up to Probe Titan, Element by Element?",
-      "image_prompt": "Dramatic documentary opening shot visualizing NASA’s Dragonfly Gears Up to Probe Titan, Element by Element, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element"
+      "on_screen": "ON THIS DAY IN SPACE! DEC. 20, 1904: MOUNT WILSON OBSERVATORY IS",
+      "caption": "What can you infer from Space.com's report on On this day in space! Dec. 20, 1904: Mount Wilson Observatory is?",
+      "narration": "What can you infer from Space.com's report on On this day in space! Dec. 20, 1904: Mount Wilson Observatory is?",
+      "image_prompt": "Dramatic documentary opening shot visualizing On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "SCIENCE INSTRUMENTS FOR NASA’S",
-      "caption": "Science instruments for NASA’s Dragonfly continue to arrive at the Johns Hopkins Applied Physics Laboratory (APL), where the rotorcraft is",
-      "narration": "Science instruments for NASA’s Dragonfly continue to arrive at the Johns Hopkins Applied Physics Laboratory (APL), where the rotorcraft is",
-      "image_prompt": "Close-up visual scene depicting Science instruments for NASA’s Dragonfly continue to arrive at the Johns Hopkins Applied Physics Laboratory (APL), where the rotorcraft is, crisp modern science and technology documentary photography",
-      "editorial_query": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element Science instruments for NASA’s Dragonfly continue to arrive at the Johns Hopkins Applied Physics Laboratory (APL), where the rotorcraft is"
+      "on_screen": "ON DEC 20 1904",
+      "caption": "On Dec. 20, 1904, the Mount Wilson Observatory was founded in the mountains of Southern California.",
+      "narration": "On Dec. 20, 1904, the Mount Wilson Observatory was founded in the mountains of Southern California.",
+      "image_prompt": "Close-up visual scene depicting On Dec. 20, 1904, the Mount Wilson Observatory was founded in the mountains of Southern California., crisp modern science and technology documentary photography",
+      "editorial_query": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s On Dec. 20, 1904, the Mount Wilson Observatory was founded in the mountains of Southern California."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "THE LATEST INSTRUMENT THE",
-      "caption": "The latest instrument, the Dragonfly Gamma-ray and Neutron Spectrometer (DraGNS), was integrated with the spacecraft in late November.",
-      "narration": "The latest instrument, the Dragonfly Gamma-ray and Neutron Spectrometer (DraGNS), was integrated with the spacecraft in late November.",
-      "image_prompt": "Wide atmospheric documentary frame showing The latest instrument, the Dragonfly Gamma-ray and Neutron Spectrometer (DraGNS), was integrated with the spacecraft in late November., high contrast natural lighting, 8k",
-      "editorial_query": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element The latest instrument, the Dragonfly Gamma-ray and Neutron Spectrometer (DraGNS), was integrated with the spacecraft in late November."
+      "on_screen": "RESEARCHERS AT SPACE.COM JUST",
+      "caption": "Researchers at Space.com just published the full findings.",
+      "narration": "Researchers at Space.com just published the full findings.",
+      "image_prompt": "Wide atmospheric documentary frame showing Researchers at Space.com just published the full findings., high contrast natural lighting, 8k",
+      "editorial_query": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s Researchers at Space.com just published the full findings."
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at nasa’s dragonfly gears up to probe titan, element by element.",
-      "narration": "That discovery shifts how experts look at nasa’s dragonfly gears up to probe titan, element by element.",
-      "image_prompt": "Futuristic cinematic perspective on NASA’s Dragonfly Gears Up to Probe Titan, Element by Element, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element That discovery shifts how experts look at nasa’s dragonfly gears up to probe titan, element by element."
+      "caption": "That discovery shifts how experts look at on this day in space! dec. 20, 1904: mount wilson observatory is founded in to observe the s.",
+      "narration": "That discovery shifts how experts look at on this day in space! dec. 20, 1904: mount wilson observatory is founded in to observe the s.",
+      "image_prompt": "Futuristic cinematic perspective on On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s That discovery shifts how experts look at on this day in space! dec. 20, 1904: mount wilson observatory is founded in to observe the s."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "WATCH HOW NASA BREAKING",
-      "caption": "Watch how NASA Breaking connects the key evidence behind this.",
-      "narration": "Watch how NASA Breaking connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on NASA’s Dragonfly Gears Up to Probe Titan, Element by Element, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element Watch how NASA Breaking connects the key evidence behind this."
+      "on_screen": "WATCH HOW SPACE.COM CONNECTS",
+      "caption": "Watch how Space.com connects the key evidence behind this.",
+      "narration": "Watch how Space.com connects the key evidence behind this.",
+      "image_prompt": "Detailed macro analytical lens on On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s Watch how Space.com connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing NASA’s Dragonfly Gears Up to Probe Titan, Element by Element, cinematic 9:16",
-      "editorial_query": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element What can you infer from NASA Breaking's report on NASA’s Dragonfly Gears Up to Probe Titan, Element by Element?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s, cinematic 9:16",
+      "editorial_query": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s What can you infer from Space.com's report on On this day in space! Dec. 20, 1904: Mount Wilson Observatory is?"
     }
   ],
   "voice_roles": [
@@ -127,22 +127,21 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element",
-        "url": "https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/",
-        "captured_at_utc": "2026-12-20T12:52:04+00:00",
-        "snapshot_text": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element — Science instruments for NASA’s Dragonfly continue to arrive at the Johns Hopkins Applied Physics Laboratory (APL), where the rotorcraft is being assembled for its trip to Saturn’s haze-covered moon, Titan. The latest instrument, the Dragonfly Gamma-ray and Neutron Spectrometer (DraGNS), was integrated with the spacecraft in late November. (Reported via NASA Breaking: https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/)",
-        "content_sha256": "72dac262f8a6b3ef9e953a51fd3dbbf2bb32714e2e2741f6e7dd739a1e773278"
+        "title": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s",
+        "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-20-2026",
+        "captured_at_utc": "2026-12-20T19:34:54+00:00",
+        "snapshot_text": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s — On Dec. 20, 1904, the Mount Wilson Observatory was founded in the mountains of Southern California. (Reported via Space.com: https://www.space.com/space-exploration/on-this-day-in-space-december-20-2026)",
+        "content_sha256": "32d963c8671731534408c764f5d06445a975cbf3f0c53415f176aeae98927a2f"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "Science instruments for NASA’s Dragonfly continue to arrive at the Johns Hopkins Applied Physics Laboratory (APL), where the rotorcraft is being assembled for its trip to Saturn’s haze-covered moon, Titan. The latest instrument, the Dragonfly Gamma-ray and Neutron Spectrometer (DraGNS), was integrated with the spacecraft in late November.",
+        "text": "On Dec. 20, 1904, the Mount Wilson Observatory was founded in the mountains of Southern California.",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
-  },
-  "lead_image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/dragonfly/DraGNS_Install.jpg?w=1024&h=682&fit=clip"
+  }
 }
