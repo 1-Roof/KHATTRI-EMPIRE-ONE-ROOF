@@ -64,6 +64,32 @@
    "tier": "T1->T2"
   }
  },
+ "authority_ladder": {
+  "lane_agents": [
+   "assigned duty only; publish/unlist/trading behind gates+locks (master brain cannot bypass)"
+  ],
+  "master_brain": [
+   "fixes",
+   "learning",
+   "research",
+   "authorized renders",
+   "quorum+AV auto-unlist",
+   "reports",
+   "dispatch",
+   "recovery",
+   "security containment",
+   "tested deploys"
+  ],
+  "owner_only": [
+   "GO orders",
+   "unlist orders",
+   "identity/name changes",
+   "real-money GO",
+   "PR-merge order",
+   "rights disputes"
+  ],
+  "proof": "receipt or it did not happen"
+ },
  "auto_unlist": {
   "never_delete": true,
   "routes": [
@@ -72,6 +98,107 @@
   ],
   "schedule": "ghatiya-auto-unlist.yml cron 25 */6 (CH1/CH2/CH3)",
   "view_preservation": "mandatory"
+ },
+ "auto_upgrade_loop": "owner teaches -> receipt (source/date/scope) -> rule/code/config fix -> tests green -> deploy -> applied automatically thereafter",
+ "blockers_assignment": {
+  "ch2_voice_provenance": "voice_provenance agent (trail part 2 continued)",
+  "drive_space_full": "cloud_sync agent (cleanup notice + retry uploads)",
+  "gh_cron_gap_6min": "coordination agent (watchdog covers; queue monitoring)",
+  "praveenkhattri05_confirmation": "routine_support agent (remind + Graph compare)",
+  "rule": "blocker = assigned agent + progress in receipts; no orphan blockers",
+  "v5b_GO_and_title": "creative_direction agent (3 options refined, remind)",
+  "watch_later_write_denied": "rights_and_api agent (research alternative + cache fallback)"
+ },
+ "channel_gate_chains": {
+  "CH1_Unfortunatly_Human": {
+   "bans": [
+    "photos/footage substitute",
+    "AI mentions/watermarks",
+    "Basic Toon Bells style"
+   ],
+   "gates": [
+    "originality_gate",
+    "character_visual_canon",
+    "music_rights_gate (SONGS_100_OWN)",
+    "video_gate_youtube (fps/res/freeze)",
+    "title_gate (level-1 rules)",
+    "thumbnail_gate",
+    "output_of_output_gates",
+    "premium_tier_gates",
+    "final_tier_ladder T1-T4"
+   ],
+   "language": "Pure English"
+  },
+  "CH2_Toonbaazi": {
+   "bans": [
+    "sam-same-language line",
+    "ghatiya renders (frozen/zoompan)"
+   ],
+   "gates": [
+    "human_originality (independent HUMAN)",
+    "character_visual_canon",
+    "music_rights_gate",
+    "video_gate_youtube",
+    "title_gate",
+    "name_gates (Toonbaazi nahi BADLO)",
+    "language_reason_gate (hinglish reason)",
+    "output_of_output_gates",
+    "premium_tier_gates",
+    "final_tier_ladder"
+   ],
+   "language": "Hinglish"
+  },
+  "CH3_Starlit_Beyond_Star": {
+   "bans": [
+    "title words STAR/FATE/FOREVER",
+    "duplicated titles"
+   ],
+   "gates": [
+    "output_of_output_gates (STAR beats)",
+    "title_window (52-61)",
+    "language_reason_gate",
+    "video_gate_youtube",
+    "character_visual_canon",
+    "premium_tier_gates",
+    "final_tier_ladder"
+   ],
+   "language": "Pure English"
+  },
+  "FACEBOOK_Toonbazi": {
+   "bans": [
+    "account merge/rename",
+    "photos-as-content"
+   ],
+   "gates": [
+    "fb_page_video_gate (1080x1350 feed)",
+    "language_reason_gate",
+    "character_visual_canon",
+    "name_gates (Toonbazi page)",
+    "music_rights_gate",
+    "output_of_output_gates",
+    "premium_tier_gates"
+   ],
+   "language": "Hinglish"
+  },
+  "INSTAGRAM_Memory_Flix": {
+   "bans": [
+    "reused draft art",
+    "AI watermark",
+    "cover crop",
+    "reel_without_story_label"
+   ],
+   "gates": [
+    "instagram_post_gate (1080x1920, <60s, hooks)",
+    "language_reason_gate (story_language match)",
+    "ig_carousel_unit_gate (5-8 distinct frames)",
+    "character_visual_canon",
+    "name_gates (memory__flix_)",
+    "thumbnail_gate",
+    "output_of_output_gates",
+    "premium_tier_gates"
+   ],
+   "language": "per-story declared"
+  }
  },
  "channels": {
   "CH1_Unfortunatly_Human": {
@@ -198,14 +325,144 @@
   "rule": "har stage ka OUTPUT khud gated artifact hai (S1..S7 ke har output par upar wale gates lagte hain) + FINAL: poore package par T1->T4 complete re-run lock se pehle",
   "skip_policy": "fail-closed (koi bhi gate skip = publish nahi)"
  },
+ "owner_routine_lane": {
+  "agents": [
+   "routine_support_agent"
+  ],
+  "duties": [
+   "daily /empire digest auto-prepared",
+   "owner-owed reminders (praveenkhattri05 confirm, v5b GO, CH2 voice)",
+   "approvals checklist",
+   "drive-space cleanup notice"
+  ],
+  "rule": "owner routine = agent ka kaam; owner sirf decide kare"
+ },
  "owner_spec": "har choti cheez ke liye gate, real numbers (100/100), sequential, per-channel, tiered (ultimate = proof-everywhere)",
+ "perceiver_agents": {
+  "auto_all_auto": "auto-production -> auto-gates -> auto-perceivers (AV) -> auto-unlist (quorum AV-route) -> auto-reports; owner holds GO/identity/rights/real-money only",
+  "class": "DEKH-SUN agents (human-like perception) \u2014 distinct from analyst agents",
+  "members": [
+   "av_full_video_review_gate",
+   "av_review (>=324px playback + SOX audio)",
+   "composition_poll (reviewer votes)",
+   "playback_realism_gate",
+   "character_visual_canon_gate",
+   "audio_voice_prosody_gate"
+  ],
+  "perception_authority": {
+   "final_authority": "perceiver panel = final word on every delivery (output_of_output_gates)",
+   "pass_requires": "evidence (frames + scores + reviewer words) else UNVERIFIED",
+   "quorum": "5 independent perceivers >=3 clear = tier; 2-2 = REVIEW_AGAIN; user/lane labels independent (PROBE_PASSED)",
+   "verdict_power": "perceiver FAIL = hard veto; no stat/label/claim can override"
+  },
+  "routing_rule": "plan->build->analyst_gates->PERCEIVER_panel->deliver; no perceiver verdict = delivery does not count",
+  "self_improvement": "every perceiver rejection -> root-cause -> rule update -> auto-applied next run (auto-upgrade loop)"
+ },
+ "perceiver_routing": [
+  "planning",
+  "generation",
+  "analyst_gates",
+  "perceiver_panel",
+  "delivery_or_reject"
+ ],
+ "platform_gates": {
+  "facebook": {
+   "bars": [
+    "1080x1350 feed aspect",
+    "page identity separate",
+    "app-permission confirmed"
+   ],
+   "notes": "never merge pages"
+  },
+  "instagram": {
+   "bars": [
+    "1080x1920, <60s",
+    "story_language declaration",
+    "carousel unit 5-8 frames"
+   ],
+   "notes": "Graph API only; profile fetch 404 = login wall"
+  },
+  "youtube": {
+   "bars": [
+    "h264+aac, fps exact, freeze<6s",
+    "publish policy (owner-authority)",
+    "title window 52-61 chars",
+    "thumbnail set before publish"
+   ],
+   "notes": "unlist = update status; never delete"
+  }
+ },
+ "premium_tier_gates": {
+  "banned_shortcuts": [
+   "title/label/tab claims as proof",
+   "procedural-regex pass as tier proof",
+   "same reviewer for all rounds"
+  ],
+  "enforcement": "delivery QUALITY_GATE_PASSED requires tier bars recorded with scores; unmet = fail-closed",
+  "method": "comparative AV review against benchmark refs (premium tier = professional broadcast/OTT standard; ultimate tier = best-in-class viral standard) at >=324px, 5 independent rounds, numeric scores recorded",
+  "premium_tier_bars": [
+   "AV score >= 8/10 vs premium benchmark ref",
+   "no banned patterns (loop-fill/slideshow/zoompan/photos)",
+   "audio LUFS -14+/-1",
+   "story clarity (reviewer re-tells plot)",
+   "character consistency in ALL reviewed frames"
+  ],
+  "ultimate_tier_bars": [
+   "AV score >= 9/10 vs ultimate benchmark ref",
+   "hook score >= 8/10 in first 3 seconds",
+   "dopamine curve score >= 8/10",
+   "rewatch-value score >= 8/10",
+   "screenshot-beautiful at any random frame"
+  ]
+ },
  "principles": [
   "gate = pass/fail checkpoint; bar = its minimum level; tier = its ladder; number = real measurement",
   "sequential: S1->S7, skip = fail-closed",
   "no fake-green: regex != feel, flag != detection, count != review, sample != full, field != license",
   "every score carries an evidence pointer (file/second/frame/row)"
  ],
- "schema": "GATE_REGISTRY_V3",
+ "scaling_policy": "1x->2x->...->128x = evidence-based capability doubling at measured bottlenecks; agent counts are not scaling",
+ "schema": "GATE_REGISTRY_V6",
+ "shared_memory_protocol": {
+  "limit_khatam_rule": "checkpoint in repo -> next agent continues from OWNER-BRIEF + state; no rework, no lost work",
+  "one_master_memory": [
+   "state/",
+   "receipts",
+   "OWNER-BRIEF.md (first read)",
+   "dispatch handoffs",
+   "session memory"
+  ]
+ },
+ "skill_agents": {
+  "image_gen_skill": {
+   "bars": [
+    "character-canon match",
+    "resolution >= 1080x1920",
+    "no AI watermark",
+    "rights-clear"
+   ],
+   "free_first": true,
+   "learn_from_paid_reference_only": true
+  },
+  "movie_maker_skill": {
+   "bars": [
+    "animation bans (no loop-fill/slideshow/zoompan)",
+    "fps 24",
+    "rights + 5 rounds"
+   ],
+   "free_first": true
+  },
+  "rule": "skill = test+audit ke baad hi registry me; paid = sirf seekhne ka reference; card/charge kabhi nahi",
+  "short_drama_skill": {
+   "bars": [
+    "story beats",
+    "language_reason_gate",
+    "duration window",
+    "full AV review"
+   ],
+   "free_first": true
+  }
+ },
  "stages": [
   "S1_SOURCE_RIGHTS",
   "S2_SCRIPT_LANGUAGE",

@@ -62,3 +62,11 @@ From this receipt onward EVERY /empire run includes this check. Format: identity
 - Auto-unlist rule 2026-12-21 applied: views/CTR/retention NEVER exempt AV-confirmed poor (2-route quorum,
   72 tests green). Scheduled lane ghatiya-auto-unlist.yml = every 6h on CH1/CH2/CH3 (FB/IG REPORT_ONLY).
 - Agents dispatched: 7 lanes (state/agent-dispatch-20261220-2035.json).
+
+## Run 4 (2026-12-21, army/authority/skills architecture round)
+- CH1 Unfortunatly Human · CH2 Toonbaazi (@ToonBaaziofficial51296 confirmed by owner) · CH3 Starlit
+  Beyond Star · IG Memory Flix (Graph-verified memory__flix_) · FB Toonbazi (separate). All 5 named.
+- PR #783 MERGED (deploy gap CLOSED — schedules now run new code; CI queued on main).
+- NEW: docs/EMPIRE-ARMY-AUTHORITY-2026-12-21.md (army/authority/memory/skills/scaling/autoupgrade
+  architecture) + gate-registry V4 (skill agents: image/short-drama/movie with gates, free-first
+  policy, authority ladder, shared-memory protocol, scaling policy).
