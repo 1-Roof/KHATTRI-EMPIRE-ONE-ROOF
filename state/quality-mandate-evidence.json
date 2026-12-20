@@ -1,5 +1,5 @@
 {
- "when": "2026-12-20T10:41:08.900202",
+ "when": "2026-12-20T10:55:52.801094",
  "harness_version": 2,
  "DISCLAIMER": "Mechanical/structural spot-checks ONLY. NOT proof of Empire-wide enforcement or creative quality. SUBJECTIVE and CAPABILITY-GAP items remain UNVERIFIED even on PASS.",
  "tests": [
@@ -24,7 +24,7 @@
    "name": "fake-duration-loop",
    "result": "PASS",
    "capability": "MECHANICAL",
-   "evidence": "loop-fill: uniq=8 ratio=0.17->REJECT(ok) | natural-holds: uniq=36 ratio=0.75->PASS(ok) | repeated-action+progression: uniq=48 ratio=1.00->PASS(ok) | on-twos-legit: uniq=24 ratio=0.50->PASS(ok) | REAL reel: 672 frames unique=550 ratio=0.818->PASS",
+   "evidence": "loop-fill: uniq=8 ratio=0.17->REJECT(ok) | natural-holds: uniq=36 ratio=0.75->PASS(ok) | repeated-action+progression: uniq=48 ratio=1.00->PASS(ok) | on-twos-legit: uniq=24 ratio=0.50->PASS(ok) | REAL reel: 672 frames unique=554 ratio=0.824->PASS",
    "cannot_prove": "story-appropriateness of holds/repeats = subjective (R4 scope); detector proves fill-ratio class only"
   },
   {
