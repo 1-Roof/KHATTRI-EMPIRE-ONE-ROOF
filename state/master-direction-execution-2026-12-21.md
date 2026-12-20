@@ -127,3 +127,16 @@ sound stilted. PICK = owner (R5 packaging BLOCKED-on-owner).
 Overall % = UNVERIFIED (no defensible Empire-wide denominator; several
 deliverables await human listen/review/GO). EXECUTABLE agent work for this
 prompt = performed; human-gated items listed above with exact unblock steps.
+
+## Receipt 12 — repeat #12 (2026-12-21): IDENTITY CORRECTION applied
+- Owner: CH3 = STARLIT BEYOND STAR (channel NAME; pure English). Memoria/Hard Toonz/
+  Not Your Type/Space Between Stars = references, NOT account names.
+- Authoritative record: docs/CHANNEL-IDENTITY-CORRECTION-2026-12-21.md
+- Verified mapping: CH1 = @unfortunatelyhuman_ (publish receipts + video ledger);
+  IG = praveenkhattri05. CH2/CH3/FB handles = UNVERIFIED (no guess).
+- Language (§16.2): CH1/CH3 pure English; CH2/FB Hinglish; IG per-story.
+- Applied: ch3 EP001 plan (name+language pass, working title SITARA→OLD LIGHT),
+  ch1 EP001 plan (label+language pass, PANKHA→THE FAN), config/ch3-content-direction
+  .json (display_name → Starlit Beyond Star; 2026-12-18 preserved as history).
+- No platform account renamed; no approved asset touched; owner transcripts unedited
+  (correction doc supersedes their labels per owner instruction).

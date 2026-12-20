@@ -1,8 +1,11 @@
-# CH1 — MEMORIA — BATCH-1 PLAN (EP001)
+# CH1 (@unfortunatelyhuman_) — BATCH-1 PLAN (EP001)
+(Identity correction 2026-12-21: MEMORIA = craft reference, NOT the account name — see docs/CHANNEL-IDENTITY-CORRECTION-2026-12-21.md.)
 Date: 2026-12-21 · Status: PREP (renders gated on owner GO + full gate chain)
 
 ## Channel identity
-- Name: MEMORIA — nostalgia / memory stories (emotion-first, sensory detail)
+- Account: **@unfortunatelyhuman_** (platform-verified; see correction doc). MEMORIA = visual-craft/lighting REFERENCE only.
+- Lane: nostalgia / memory stories (emotion-first, sensory detail)
+- Content language: **PURE ENGLISH** (§16.2) — titles, text-cards, all public wording
 - Format: 30–60s shorts first (720–1,440 display frames @24fps; 5–10min long-form later per §15)
 - Feel: warm, lived-in, specific sensory memories (sound/light/objects carry feeling)
 - Ref-3 (petrenko_fm) = best-fit structure for CH1 (memory-loop: present → memories →
@@ -10,7 +13,7 @@ Date: 2026-12-21 · Status: PREP (renders gated on owner GO + full gate chain)
 - Bans inherited: Wikimedia, slideshow/zoom-pan, photo substitutes, small-set loop-fill,
   basic Toon Bells quality, downloaded music, AI watermarks, fake duration.
 
-## EP001 — "PANKHA" (working title; final title = owner pick at review)
+## EP001 — "THE FAN" (working title — pure-English pass of "PANKHA"; final title = owner pick at review)
 Story (45s target, 1,080 display frames @24fps; §15 numbers = planning not quotas):
 1. PRESENT (0-6s): modern flat, grown man (30s) pauses — a ceiling fan hums overhead.
    Eyes close (state-change cut, Ref-3 #2).
@@ -22,8 +25,7 @@ Story (45s target, 1,080 display frames @24fps; §15 numbers = planning not quot
    fan-blade shadows sweep across the page he's writing on (genuine motion in render).
 4. RETURN (38-45s): back to present — eyes open; he looks up at the fan and half-smiles
    (canon raised-lip smile is IG char; THIS is CH1's own original character — unchanged
-   identity within CH1 across episodes). Text-card: "kuch pal kabhi nahi jaate" /
-   "some moments never leave".
+   identity within CH1 across episodes). Text-card (Pure English): "some moments never leave".
 
 ## Craft mapping (Ref-3 — feel only)
 - warm/cool color script: this episode DOMINANTLY warm amber (distinct from CH3's cool
