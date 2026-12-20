@@ -20,19 +20,38 @@ direction and audience. All existing character/identity/rights/locks rules stand
 - Use: study the described FEEL (expressive faces + cinematic light + shot
   variety) as a quality direction for IG emotional reels. Never copy shots.
 
-## Reference Group 2 — separate examples (NOT one scene)
-- (a) Doraemon characters in a rainy, nostalgic street setting.
-- (b) Quiet-night scenes, detailed urban environments, lighting and reflections.
-- (c) Sunset/desert scene.
-- (d) Cartoon character inside a realistic-looking environment.
-- **Access status**: owner-described only (same sandbox limit). Feel targets:
-  (a) rain nostalgia + emotional warmth, (b) night-city detail + reflections +
-  quiet mood, (c) warm wide-sunset palette, (d) stylized-character-in-realistic-
-  environment contrast.
-- **Rights**: Doraemon = famous character (Fujiko Pro / TV Asahi / ShoPro
-  ecosystem, active enforcement). The reference is NOT permission. Exact-use
-  appearance rights required before any Doraemon-like visit; otherwise strong
-  original route (per standing direction §9). Character stays owner's original.
+## Reference Group 2 — separate examples (NOT one scene) — FRAMES STUDIED 2026-12-21
+Owner shared the actual screenshots in chat → genuinely reviewed at frame level
+(movement/timing/sound still UNVERIFIED — screenshots only, per owner's own caveat).
+
+**(a) Doraemon rainy nostalgic street** (source: @nostalggic_worlds_ai, labeled AI):
+grey rainy suburban Japanese street, wet-road reflections, kids + Doraemon walking
+away with school bags, POV over bicycle handlebars = "we grew up" nostalgia.
+CRAFT: rain mood + reflections + POV framing + muted grey palette.
+RIGHTS: Doraemon = Fujiko Pro/TV Asahi/ShoPro IP (exact-use licence needed — never
+recreate); source music "RADWIMPS · Suzume" = copyrighted (our permanent music ban).
+
+**(b) Quiet-night urban scenes** (source: @pixelgic "QUIET NIGHTS"): green-neon
+night street (Metro Cigar/Diner's Corner), rainy neon Tokyo crosswalk with green
+wet reflections, green-fluorescent convenience-store liminal interior, subway-stairs
+teal-vs-warm-orange glow, rooftop night skyline. CRAFT: monochromatic color scripts
+(one dominant hue per scene), wet reflective ground planes, lonely small figures in
+big environments, practical light sources visible (neon/fluorescent), cinematic wides.
+
+**(c) Sunset/desert scene** (source: @dreams_makers1): pastel pink-lilac sunset sky
+over desert mountains, retro VW van at neon gas station. CRAFT: soft dreamy palette,
+epic wide with tiny subject, nostalgic props.
+
+**(d) Cartoon-character-in-realistic-environment + dramatic beats** (sources:
+@s1408tudio "B-Rabbit", @tuboltsev.ai): comic-style rim-lit hoodie character in
+realistic factory/night-house settings; burning-house dramatic orange-vs-blue;
+painterly warm-light anime (boy on bed w/ Rubik's cube; "Are you okay?" door beat;
+tired-face extreme close-up with eye light-refs). CRAFT: stylized character against
+painted realistic environments; rim/edge lighting on hoodies; emotional text beats;
+close-up emotion shots = directly relevant to IG emotional series (heartbreak/
+overthinking moods).
+RIGHTS: B-Rabbit = Eminem/8 Mile likeness (personality rights — NEVER recreate);
+source music (twenty one pilots "Stressed Out") = copyrighted (music ban).
 
 ## Series reference (established) — DgzaHXSITD- — metadata re-verified 2026-12-21
 - By V (@vivek_dobarlya) with @twivolabs, 2026-12-11 · 117,211 plays · 2,547 likes.
@@ -49,10 +68,11 @@ direction and audience. All existing character/identity/rights/locks rules stand
   all "Photo 12-19-26 / 12-20-26" screen-captures (7:56–7:59 PM batch = the TEEN
   SECOND frames shown in chat; 12:05 AM + 11:04–11:05 PM batch = Reference Group 2
   captures incl. the 4MB landscape shot). Preserved untouched (owner's material).
-- **Access matrix (honest)**: the 19 TEEN SECOND frames = genuinely STUDIED (owner
-  displayed them in chat, 2026-12-21). Group-2 PNGs in Dropbox = machine-viewing
-  BLOCKED in sandbox (SSL-blocked download + fetch route HTTP 500) → Group-2
-  content remains owner-DESCRIBED only = UNVERIFIED beyond the description.
+- **Access matrix (honest)**: the 19 TEEN SECOND frames = genuinely STUDIED (chat,
+  2026-12-21). Group-2 frames = ALSO STUDIED 2026-12-21 (owner shared them in chat;
+  the Dropbox copies themselves remain un-downloadable in sandbox = fine, chat
+  display was sufficient). Movement/timing/sound of ALL references = still
+  UNVERIFIED (screenshots only).
 - Copyright: reference frames stay on owner's Dropbox / chat only — never committed
   to the public repo, never reused in output. Study = feel/light/composition notes only.
 
