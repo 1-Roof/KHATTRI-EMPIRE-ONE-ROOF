@@ -6,219 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "UNVERIFIED_AUTO_SCORE",
-   "graded_at_utc": "2026-12-18T04:50:54.772549+00:00",
-   "subject": "silent-resentment-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/silent-resentment-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   },
-   "human_verified": false
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "UNVERIFIED_AUTO_SCORE",
-   "graded_at_utc": "2026-12-18T04:53:04.886975+00:00",
-   "subject": "silent-resentment-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/silent-resentment-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   },
-   "human_verified": false
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "UNVERIFIED_AUTO_SCORE",
-   "graded_at_utc": "2026-12-18T04:55:40.758347+00:00",
-   "subject": "silent-resentment-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/silent-resentment-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   },
-   "human_verified": false
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "UNVERIFIED_AUTO_SCORE",
-   "graded_at_utc": "2026-12-18T05:42:28.587022+00:00",
-   "subject": "draft",
-   "failed_criteria": [],
-   "human_verified": false
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "UNVERIFIED_AUTO_SCORE",
-   "graded_at_utc": "2026-12-18T05:57:36.340335+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": [],
-   "human_verified": false
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "UNVERIFIED_AUTO_SCORE",
-   "graded_at_utc": "2026-12-18T06:02:55.423239+00:00",
-   "subject": "guilt-farming-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/guilt-farming-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   },
-   "human_verified": false
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "UNVERIFIED_AUTO_SCORE",
-   "graded_at_utc": "2026-12-18T06:05:45.478717+00:00",
-   "subject": "guilt-farming-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/guilt-farming-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   },
-   "human_verified": false
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "UNVERIFIED_AUTO_SCORE",
-   "graded_at_utc": "2026-12-18T06:08:54.945991+00:00",
-   "subject": "guilt-farming-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/guilt-farming-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   },
-   "human_verified": false
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "UNVERIFIED_AUTO_SCORE",
-   "graded_at_utc": "2026-12-18T09:14:26.341230+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": [],
-   "human_verified": false
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "UNVERIFIED_AUTO_SCORE",
-   "graded_at_utc": "2026-12-18T09:24:50.392384+00:00",
-   "subject": "draft",
-   "failed_criteria": [],
-   "human_verified": false
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "UNVERIFIED_AUTO_SCORE",
-   "graded_at_utc": "2026-12-18T09:41:25.513800+00:00",
-   "subject": "draft",
-   "failed_criteria": [],
-   "human_verified": false
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "UNVERIFIED_AUTO_SCORE",
-   "graded_at_utc": "2026-12-18T10:02:44.101936+00:00",
-   "subject": "draft",
-   "failed_criteria": [],
-   "human_verified": false
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "UNVERIFIED_AUTO_SCORE",
-   "graded_at_utc": "2026-12-18T10:03:29.898103+00:00",
-   "subject": "ambiguous-threat-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/ambiguous-threat-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   },
-   "human_verified": false
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "UNVERIFIED_AUTO_SCORE",
-   "graded_at_utc": "2026-12-18T10:05:52.212323+00:00",
-   "subject": "ambiguous-threat-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/ambiguous-threat-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   },
-   "human_verified": false
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "UNVERIFIED_AUTO_SCORE",
-   "graded_at_utc": "2026-12-18T10:08:48.679648+00:00",
-   "subject": "ambiguous-threat-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/ambiguous-threat-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   },
-   "human_verified": false
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "UNVERIFIED_AUTO_SCORE",
    "graded_at_utc": "2026-12-18T12:25:27.918856+00:00",
    "subject": "baiting-long-0",
    "failed_criteria": [],
@@ -2803,8 +2590,16 @@
    "failed_criteria": [
     "base_quality_gate_pass"
    ]
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-20T17:09:55.182987+00:00",
+   "subject": "draft",
+   "failed_criteria": []
   }
  ],
- "updated_at_utc": "2026-12-20T16:49:19.245162+00:00",
- "warning": "AUTO-SCORES ONLY — NOT HUMAN-VERIFIED. Misleading-green pattern flagged 2026-12-20 (200/200 x score=100). Do not treat as quality proof; full AV review required before any publish/unlist decision."
+ "updated_at_utc": "2026-12-20T17:09:55.183268+00:00"
 }
