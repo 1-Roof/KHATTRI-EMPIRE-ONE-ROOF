@@ -4,21 +4,21 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
+      "signal_id": "220779e2622a-1",
+      "topic": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live #Shorts",
+      "observed_at_utc": "2026-12-20T05:38:50+00:00",
+      "source_url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-launching-starship-megarockets-flight-16-on-dec-20-watch-it-live",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "220779e2622a321fda87fc77811f5cff5c5c98b2ac42d86ff7784939808451e3",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
       "signal_id": "7943a707b368-1",
       "topic": "SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch #Shorts",
       "observed_at_utc": "2026-12-20T05:07:34+00:00",
       "source_url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-super-heavy-fueling-test-first-florida-launch",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "7943a707b368726bfbe26c6422b562bedf0d4a9482027aeb72ce9088895a37ef",
-      "evidence_state": "hash_bound_snapshot"
-    },
-    {
-      "signal_id": "220779e2622a-1",
-      "topic": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live #Shorts",
-      "observed_at_utc": "2026-12-20T04:44:11+00:00",
-      "source_url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-launching-starship-megarockets-flight-16-on-dec-20-watch-it-live",
-      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "220779e2622a321fda87fc77811f5cff5c5c98b2ac42d86ff7784939808451e3",
       "evidence_state": "hash_bound_snapshot"
     },
     {
