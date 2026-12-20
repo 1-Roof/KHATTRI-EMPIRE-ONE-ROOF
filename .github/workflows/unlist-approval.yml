@@ -206,12 +206,13 @@ jobs:
           if-no-files-found: ignore
 
       - name: Commit CH2 unlist receipts
-        if: success()
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           shopt -s nullglob
-          for f in state/youtube-unlist-receipts/*-ch2owner-"${UNLIST_RUN_ID}".json; do
+          for f in state/youtube-unlist-receipts/*-ch2owner-"${UNLIST_RUN_ID}".json state/youtube-unlist-receipts/CH2-LANE-"${UNLIST_RUN_ID}".json; do
+            [ -e "$f" ] || continue
             python3 scripts/git_persist_state.py --branch main --message "Record CH2 owner-order unlist receipt [skip ci]" --files "$f"
           done
