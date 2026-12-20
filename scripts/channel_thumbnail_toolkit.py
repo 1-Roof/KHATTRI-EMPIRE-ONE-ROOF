@@ -57,6 +57,15 @@ def _ffmpeg_bin() -> str:
             return c
         except Exception:
             continue
+    # environments without system ffmpeg (CI sandboxes) fall back to the
+    # imageio-ffmpeg bundled binary — same route as the render rig (2026-12-21).
+    try:
+        import imageio_ffmpeg
+        exe = imageio_ffmpeg.get_ffmpeg_exe()
+        subprocess.run([exe, "-version"], capture_output=True, timeout=20, check=True)
+        return exe
+    except Exception:
+        pass
     raise RuntimeError("ffmpeg unavailable")
 
 
