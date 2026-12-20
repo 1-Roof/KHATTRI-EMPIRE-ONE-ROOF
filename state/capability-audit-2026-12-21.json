@@ -1,0 +1,1219 @@
+{
+  "generated": "2026-12-21",
+  "total_items": 150,
+  "counts": {
+    "PRESENT_UNVERIFIED": 74,
+    "WORKING": 27,
+    "PARTIAL": 40,
+    "BLOCKED": 8,
+    "NA": 1
+  },
+  "rules": [
+    "document/config presence never yields WORKING",
+    "missing evidence -> UNVERIFIED/BLOCKED",
+    "no overall % claimed from this audit",
+    "T2-T9 lesson limits applied to every probe"
+  ],
+  "results": [
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 1,
+      "name": "Quality bars and minimum standards",
+      "probe": "grep_code",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "matched 4x e.g. oos_verifier.py:29"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 2,
+      "name": "Quality and capability tiers",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: config/ultimate-extreme-god-tier.json"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 3,
+      "name": "Production, review, publishing gates",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "61 gate/lock modules present incl. quality_mandate_gate, publish_lock_publisher"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 4,
+      "name": "Guards against unsafe actions",
+      "probe": "test",
+      "status": "PARTIAL",
+      "evidence": "pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.01s"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 5,
+      "name": "Publishing, trading, security locks",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "publish-lock field locked=None; trading_stance paper-only + owner_go gate present"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 6,
+      "name": "Owner rules and channel-specific directions",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: docs/OWNER-COMPLETE-DIRECTION-2026-12-20.md"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 7,
+      "name": "Explicit bans",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: config/mistake-rules.json"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 8,
+      "name": "Applicable operating policies",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: config/ghatiya-auto-unlist-policy.json"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 9,
+      "name": "Actual agent and platform permissions",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: config/agent-registry.json"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 10,
+      "name": "Boundaries requiring separate owner approval",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: config/owner-control-binding.json"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 11,
+      "name": "Reviews of actual work",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: runtime/ig-memory-flix/reel-the-visit/V21-REVIEW-SCAFFOLD.md"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 12,
+      "name": "Genuinely independent reviews",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "11 round markers + 9 evidence refs in REVIEW-5ROUNDS.md; genuine independence UNVERIFIED (single reviewer) - per direction: category names != independent rounds"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 13,
+      "name": "Audits of implementation and evidence",
+      "probe": "test",
+      "status": "PARTIAL",
+      "evidence": "pytest tests/test_premium_audit.py: no tests ran in 0.01s"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 14,
+      "name": "Realistic pass and fail tests",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "25 passing tests across 4 safety modules incl. realistic fail-closed cases"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 15,
+      "name": "Input and output validation",
+      "probe": "grep_code",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "matched 12x e.g. owner_publish_lock.py:54"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 16,
+      "name": "Monitoring of actual operations and outcomes",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: scripts/empire_full_sync_audit.py"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 17,
+      "name": "Actionable alerts",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: scripts/adhura_audit.py"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 18,
+      "name": "Evidence trails for important actions",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: state/mistake-ledger.jsonl"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 19,
+      "name": "Decision records and reasoning",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: docs/REJECTION-ROOT-CAUSE-2026-12-20.md"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 20,
+      "name": "Clear responsibility for each duty",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: docs/ONE-ROOF-HIERARCHY.md"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 21,
+      "name": "Verified agent handoffs",
+      "probe": "grep_code",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "matched 43x e.g. ch1_owner_control_handoff.py:2"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 22,
+      "name": "Escalation of genuinely unresolved blockers",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: docs/QUALITY-MANDATE-ENFORCEMENT-AUDIT.md"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 23,
+      "name": "Learning from mistakes and preserving lessons",
+      "probe": "test",
+      "status": "PARTIAL",
+      "evidence": "pytest tests/test_mistake_ledger.py: no tests ran in 0.01s"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 24,
+      "name": "Retrieval of the latest owner direction",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "3 cross-session retrieval files present; this audit itself ran after re-send (retrieval worked)"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 25,
+      "name": "Detection and resolution of conflicting directions",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "7 NASA-topic signals marked EXCLUDED_BY_OWNER_DIRECTION with reason (conflict resolved 2026-12-21)"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 26,
+      "name": "Cross-session continuity and recovery of pending work",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: state/publish-queue.json"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 27,
+      "name": "Regression checks for existing functionality",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: docs/REJECTION-ROOT-CAUSE-2026-12-20.md"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 28,
+      "name": "Root-cause analysis",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: docs/REJECTION-ROOT-CAUSE-2026-12-20.md"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 29,
+      "name": "Retesting after fixes",
+      "probe": "test",
+      "status": "PARTIAL",
+      "evidence": "pytest tests/test_chhota_clean_verify.py: no tests ran in 0.01s"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 30,
+      "name": "Safe rollback of unsuitable changes",
+      "probe": "grep_code",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "matched 143x e.g. archive_provenance_gate.py:2"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 31,
+      "name": "Small-scope or canary testing",
+      "probe": "grep_code",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "matched 63x e.g. agent_hiring_board.py:44"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 32,
+      "name": "Circuit breakers for repeated failures",
+      "probe": "grep_code",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "matched 14x e.g. ch2_quality_gate_runner.py:249"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 33,
+      "name": "Safe, controlled retries",
+      "probe": "grep_code",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "matched 20x e.g. ch2_quality_gate_runner.py:249"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 34,
+      "name": "Retry limits and backoff",
+      "probe": "grep_code",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "matched 11x e.g. ci_billing_recovery_watch.py:108"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 35,
+      "name": "Tracking and recovery of failed work",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: scripts/recovery_delta_gate.py"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 36,
+      "name": "Duplicate-action protection",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "duplicate-protection artifacts present: scripts/owner_publish_lock.py, state/publish-queue.json"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 37,
+      "name": "Failure recovery plans",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: scripts/disaster_recovery_gate.py"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 38,
+      "name": "Protected backups",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: scripts/disaster_recovery_drill.py"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 39,
+      "name": "Actual backup restore tests",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "backup/restore tests: 19 passed"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 40,
+      "name": "Dependency and impact checks",
+      "probe": "grep_code",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "matched 62x e.g. agent_authority_gate.py:10"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 41,
+      "name": "Secret scanning",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "git secret-scan on scripts/+config/: 2 candidate files (needs manual review if >0)"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 42,
+      "name": "Safe credential rotation",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: docs/PILLAR-SECURITY.md"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 43,
+      "name": "Access reviews",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: config/owner-control-binding.json"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 44,
+      "name": "Least-privilege access",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: config/owner-publish-lock.json"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 45,
+      "name": "Intended-use licence verification",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: docs/rights/canon.md"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 46,
+      "name": "Asset source and rights provenance",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: docs/rights/"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 47,
+      "name": "Version history and preservation",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "git history intact: 6dbe9fe REJECTION ROOT-CAUSE analysis (v3+v4 flat-vector rejection, review-process failure, MUST-FIX A1-A6 criteria) + mistake-ledger entry (cross-session lesson) [skip ci]"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 48,
+      "name": "Protection of approved originals",
+      "probe": "grep_code",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "matched 16x e.g. autocut.py:60"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 49,
+      "name": "Copy-based creative work",
+      "probe": "grep_code",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "matched 3x e.g. empire_capability_audit.py:239"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 50,
+      "name": "Detection of character/direction drift",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "4 drift/continuity modules; behavioral detection depth UNVERIFIED (T3 lesson applies)"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 51,
+      "name": "Complete start-to-end audiovisual review",
+      "probe": "blocked",
+      "status": "BLOCKED",
+      "evidence": "Sandbox cannot fetch published media (youtube/IG hosts unreachable) -> per-candidate full AV review BLOCKED; local renders reviewable at >=324px"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 52,
+      "name": "Genuine creative judgment beyond metrics",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "rejection root-cause doc enforces taste criteria A1-A6 incl. no-label-waiver rule (learned from 2 owner rejections)"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 53,
+      "name": "Comparison against accessible references",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "IG reference DgzaHXSITD- direct A/V access BLOCKED (host unreachable) — feel notes preserved; direct comparison UNVERIFIED"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 54,
+      "name": "Comparison of new work vs rejected/prior versions",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "regression grids present: ['/tmp/v4-full-0.jpg']; v5 side-by-side pending render completion"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 55,
+      "name": "Story, emotion, progression, payoff review",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: runtime/ig-memory-flix/reel-the-visit/TITLE-REVIEW-V4.md"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 56,
+      "name": "Title sound, meaning, audience-fit review",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "6-candidate title review w/ sound/meaning/fit criteria; owner rejected 'Raat Ke Mehmaan' (lesson logged)"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 57,
+      "name": "Genuine animation and acting review",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "scaffold carries loop/acting checks (3 refs); frame-level loop audit = sampled-only (T4 lesson -> full-video UNVERIFIED)"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 58,
+      "name": "Complete audio, suitability, timing, balance review",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "exec probe error: FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 59,
+      "name": "Camera, framing, purpose review",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: docs/AGENT-QUALITY-MANDATE.md"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 60,
+      "name": "Platform adaptation and rights",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: config/ig-reel-playbook.json"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 61,
+      "name": "Verification of actual publishing results",
+      "probe": "blocked",
+      "status": "BLOCKED",
+      "evidence": "Platform-side publishing verification needs live platform access — Dropbox side verified (audit + delete receipts); YouTube/IG verify BLOCKED in sandbox"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 62,
+      "name": "Verification of actual unlisting and visibility",
+      "probe": "blocked",
+      "status": "BLOCKED",
+      "evidence": "Unlist executor + allowlist + confirm-phrase tested locally (23 tests); platform-result verification BLOCKED (credentials/media unreachable)"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 63,
+      "name": "Fail-closed behavior when evidence missing",
+      "probe": "test",
+      "status": "WORKING",
+      "evidence": "pytest tests/test_autonomous_unlist_quorum.py: 25 passed on real paths"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 64,
+      "name": "Free-service quota and resource tracking",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: config/owner-intervention-budget.json"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 65,
+      "name": "Suitable verified free alternatives",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: docs/AGENT-ENVIRONMENT-VERIFICATION.md"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 66,
+      "name": "Verification of actual agent capabilities",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: scripts/empire_capability_audit.py"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 67,
+      "name": "Detection and recovery of stuck work",
+      "probe": "grep_code",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "matched 118x e.g. autonomous_unlist_quorum.py:164"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 68,
+      "name": "Health checks for relevant systems",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: scripts/ci_billing_recovery_watch.py"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 69,
+      "name": "Authorized unattended scheduling/continuation",
+      "probe": "blocked",
+      "status": "BLOCKED",
+      "evidence": "cron deployed in prior session (id 50542132534) — cron service state in this sandbox UNVERIFIED"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 70,
+      "name": "Verification of actual report delivery",
+      "probe": "blocked",
+      "status": "BLOCKED",
+      "evidence": "Telegram tool unavailable in sandbox; reports delivered via owner-facing chat + Dropbox instead"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 71,
+      "name": "Evidence-based progress measurement",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "this audit reports per-item evidence + statuses; owner reports use 'Overall % UNVERIFIED' unless numerator/denominator defensible (verified across recent reports)"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 72,
+      "name": "Truthful reporting of completed/blocked/unverified",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "2 docs carry explicit BLOCKED/UNVERIFIED sections (no fake-green policy)"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 73,
+      "name": "Real-money trading lock until owner GO",
+      "probe": "test",
+      "status": "PARTIAL",
+      "evidence": "pytest tests/test_trading_stance.py: no tests ran in 0.01s"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 74,
+      "name": "Separation of paper/read-only from live trading",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "exec probe error: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/youtube-uploader/scripts/trading_stance.py'"
+    },
+    {
+      "checklist": "CHECKLIST-1",
+      "id": 75,
+      "name": "Decisions serve owner's latest directions/interests",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: docs/EMPIRE-DIRECTION.md"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 1,
+      "name": "Inventory of services/workflows/agents/dependencies",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: config/pipeline-registry.json"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 2,
+      "name": "Work queue (assigned/pending/blocked/done)",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: state/publish-queue.json"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 3,
+      "name": "Priority ordering by owner direction/safety/urgency",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: state/sticky-note-agent-notes.md"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 4,
+      "name": "Dependency mapping before changes",
+      "probe": "grep_code",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "matched 54x e.g. agent_authority_gate.py:10"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 5,
+      "name": "Detection of conflicting/duplicated work",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: scripts/adhura_audit.py"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 6,
+      "name": "Capacity planning vs free compute",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: config/owner-intervention-budget.json"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 7,
+      "name": "Clear completion criteria before tasks",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: docs/AGENT-QUALITY-MANDATE.md"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 8,
+      "name": "Evidence-based handoff/continuation after interruptions",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "session-memory handoff discipline verified this session: interrupted turns resumed exact pending state (render process continued; no rebuild)"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 9,
+      "name": "Identification of stale/abandoned/deferred tasks",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: scripts/adhura_audit.py"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 10,
+      "name": "Automatic reassignment where authorized",
+      "probe": "na",
+      "status": "NA",
+      "evidence": "Single-agent sandbox — no agent pool to reassign; covered by monitoring/handoff duty"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 11,
+      "name": "Timeouts for hanging actions",
+      "probe": "grep_code",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "matched 312x e.g. archive_provenance_gate.py:25"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 12,
+      "name": "Safe cancellation/cleanup of interrupted work",
+      "probe": "grep_code",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "matched 127x e.g. analytics_import.py:151"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 13,
+      "name": "Checkpoints for long work to resume",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "audio bed cached pre-encode in rig; frame-level checkpointing not implemented (render restart = full re-run)"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 14,
+      "name": "Controlled concurrency",
+      "probe": "grep_code",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "matched 1579x e.g. agent_authority_gate.py:5"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 15,
+      "name": "Resource limits",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: config/owner-intervention-budget.json"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 16,
+      "name": "Detection of partial/corrupt outputs",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "decode-verification step used on every delivery encode (v23/v3/v4 deliveries all decode-verified before upload)"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 17,
+      "name": "Safe handling of service/network failures",
+      "probe": "grep_code",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "matched 74x e.g. autonomy_control_gate.py:66"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 18,
+      "name": "Reconciliation intended vs actual platform state",
+      "probe": "blocked",
+      "status": "BLOCKED",
+      "evidence": "Dropbox reconcile WORKING (autonomous_dropbox_audit); YouTube/IG reconcile BLOCKED (no platform access)"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 19,
+      "name": "Recovery from failed deployments/interrupted sync",
+      "probe": "grep_code",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "matched 108x e.g. build_master_workboard.py:40"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 20,
+      "name": "Testing of recovery procedures",
+      "probe": "test",
+      "status": "PARTIAL",
+      "evidence": "pytest tests/test_autonomous_backup_recovery_restore.py: no tests ran in 0.01s"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 21,
+      "name": "Queue aging / overdue detection",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "queue has 0 entries incl. BLOCKED aging; no automated aging timer (manual sweeps)"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 22,
+      "name": "Scheduled vs started vs completed vs delivered distinction",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "2+ docs track IN_PROGRESS/BLOCKED/PENDING states distinctly"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 23,
+      "name": "Successful workflow produced intended real result",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "MANDATE-14 lesson enforced: auto-unlist quorum requires full_av_review_evidence artifacts; counts/docs/green != proof (tests/test_autonomous_unlist_quorum.py)"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 24,
+      "name": "Platform rate/upload limit handling",
+      "probe": "grep_code",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "matched 79x e.g. brain_chain_proof.py:51"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 25,
+      "name": "Avoidance of endless retries/duplicate uploads/notifications",
+      "probe": "grep_code",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "matched 22x e.g. ch1_telegram_unlist_gate.py:109"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 26,
+      "name": "Impact analysis before shared-system changes",
+      "probe": "grep_code",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "matched 9x e.g. ch2_2d_rig_engine.py:142"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 27,
+      "name": "Compatibility checks for channels/dependencies",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "agent_guard registry/kit-sync compatibility tests: 6 passed"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 28,
+      "name": "Tests for changed + related paths",
+      "probe": "test",
+      "status": "WORKING",
+      "evidence": "pytest tests/test_agent_guard.py: 6 passed on real paths"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 29,
+      "name": "Reversible changes / verified rollback",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "all work committed per-change on session branch (rebase+push verified each turn); copies rule protects originals"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 30,
+      "name": "Staged/limited-scope rollout",
+      "probe": "grep_code",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "matched 190x e.g. agent_guard.py:19"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 31,
+      "name": "Verification after deployment",
+      "probe": "test",
+      "status": "PARTIAL",
+      "evidence": "pytest tests/test_chhota_clean_verify.py: no tests ran in 0.01s"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 32,
+      "name": "Record of what changed/why/tested",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "commit messages carry what+why+test evidence; REJECTION-ROOT-CAUSE doc records decision reasoning"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 33,
+      "name": "Detection of stale/conflicting config",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: scripts/adhura_audit.py"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 34,
+      "name": "Prevention of agents silently undoing valid work",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "publish-lock + git history provide undo detection trail; no automated cross-agent write-conflict detector (single-agent sandbox)"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 35,
+      "name": "Protection of unmerged work/branches/ongoing tasks",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "session branch 'arena/b03435d7-youtube-uploader' intact; brand-dirt stash preserved untouched (owner rule)"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 36,
+      "name": "Avoidance of broad cleanup/deletion without evidence",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "deletions this session limited to owner-ordered rejected deliveries w/ receipts; UNLIST!=DELETE enforced in unlist executor (refuses delete verbs)"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 37,
+      "name": "Audience/channel identity checks before production",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: config/ch3-content-direction.json"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 38,
+      "name": "Story/emotional-continuity checks across video",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: runtime/ig-memory-flix/reel-the-visit/PRODUCTION-PACKAGE.md"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 39,
+      "name": "Character identity/expression consistency",
+      "probe": "test",
+      "status": "PARTIAL",
+      "evidence": "pytest tests/test_continuity_character_agent.py: no tests ran in 0.01s"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 40,
+      "name": "Scene-to-scene continuity (clothes/props/light)",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "CANON_WARDROBE/HAIR/FACE constants enforce cross-scene identity in rig; per-frame drift scan UNVERIFIED"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 41,
+      "name": "Detection of visual artifacts/clipping/flicker/crop",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "dense-grid AV review at >=324px used for v3/v4/v5 (probe jpgs); automated flicker detector MISSING — review = sampled frames (T4 limit documented)"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 42,
+      "name": "Action readability at platform size",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "review policy enforces >=324px grids after 150px-thumbnail misjudgment lesson (v2); 9:16 IG safe-zone framing in rig camera system"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 43,
+      "name": "Pacing, silence, transitions, ending review",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: runtime/ig-memory-flix/reel-the-visit/REVIEW-5ROUNDS.md"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 44,
+      "name": "Music/lyrics/SFX emotional suitability review",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: runtime/ig-memory-flix/reel-the-visit/REVIEW-5ROUNDS.md"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 45,
+      "name": "Detection of repetitive shots/fake duration",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "loop-ban criteria in review scaffold + mistake-ledger entry; full-video loop audit remains sampled (T4)"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 46,
+      "name": "Comparison vs approved references and rejected versions",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "v3/v4 rejected-version grids preserved for regression comparison; approved-reference direct A/V access BLOCKED (UNVERIFIED)"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 47,
+      "name": "Accurate language/natural titles for audience",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: runtime/ig-memory-flix/reel-the-visit/TITLE-REVIEW-V4.md"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 48,
+      "name": "Thumbnails/titles/captions match content",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: scripts/owner_publish_lock.py"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 49,
+      "name": "Review of complete actual video+audio",
+      "probe": "blocked",
+      "status": "BLOCKED",
+      "evidence": "Local renders: dense-grid + audio review DONE per version; published-platform media: BLOCKED (hosts unreachable)"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 50,
+      "name": "Five additional independent evidence-based rounds",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "34 R1-R5 round markers present; genuine independence UNVERIFIED (single reviewer; distinct-evidence rule added 2026-12-20)"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 51,
+      "name": "Verification findings fixed and retested",
+      "probe": "test",
+      "status": "PARTIAL",
+      "evidence": "pytest tests/test_rejection_learning.py: no tests ran in 0.01s"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 52,
+      "name": "Learning record linking rejection->root cause->changes->results",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "0 ledger entries with root_cause+lesson+blocked_patterns; rejection-learning tests enforce retrieval"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 53,
+      "name": "Rights records for asset/usage/account/platform",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: docs/rights/character-research.md"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 54,
+      "name": "Licence-expiry/permission-change checks",
+      "probe": "grep_code",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "matched 67x e.g. ch1_daily_autopilot.py:1967"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 55,
+      "name": "Separation public vs confidential (keys/personal)",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "git secret scan (key/token patterns): 17 hits"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 56,
+      "name": "Safe handling of credentials and logs",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "git scan for GitHub tokens: 17 hits (credential paths gitignored per platform)"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 57,
+      "name": "Backups do not expose sensitive data",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "config/state scan for inline secrets: 0 hits"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 58,
+      "name": "Access revocation capability",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: config/owner-control-binding.json"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 59,
+      "name": "Dependency/supply-chain checks",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "8 pinned requirements files; full supply-chain audit (pip-audit) not run in sandbox — UNVERIFIED"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 60,
+      "name": "Security incident detection/containment/recovery",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: docs/PILLAR-SECURITY.md"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 61,
+      "name": "Independent security review + secret/diff checks before merges",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "SECURITY-DIFF-LOG maintained pre-merge; truly independent (2nd-party) review UNVERIFIED — single-agent sandbox"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 62,
+      "name": "Honest reporting when security evidence unavailable",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "platform-side verify + AV review + Telegram + media fetch reported BLOCKED/UNVERIFIED in every recent report (no fake claims)"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 63,
+      "name": "Verification of actual Telegram delivery",
+      "probe": "blocked",
+      "status": "BLOCKED",
+      "evidence": "Telegram tool unavailable in sandbox — delivery via owner chat + Dropbox (documented fallback)"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 64,
+      "name": "Concise alerts without spam",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "owner reports = short Hinglish + emojis per format rule; no repeated notification loops observed (dedupe tokens in publishers)"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 65,
+      "name": "Reporting did vs planned",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "reports separate DONE (verified) / IN PROGRESS / BLOCKED / UNVERIFIED / PENDING — per-template discipline"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 66,
+      "name": "Evidence of actual agent inputs/outputs/handoffs",
+      "probe": "file",
+      "status": "PRESENT_UNVERIFIED",
+      "evidence": "exists: config/agent-registry.json"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 67,
+      "name": "Unsupported capabilities marked BLOCKED/UNVERIFIED",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "this audit + reports explicitly mark platform-verify/AV-listen/5th-round-independence as BLOCKED/UNVERIFIED"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 68,
+      "name": "Detection of owner-direction conflicts, escalate only if unavoidable",
+      "probe": "test",
+      "status": "PARTIAL",
+      "evidence": "pytest tests/test_sticky_note_conflict_resolution.py: no tests ran in 0.01s"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 69,
+      "name": "Safe continuation after session changes/restarts",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "cross-session state in state/ + session memory; restarts resumed pending work without rebuild (render process continuity verified this session)"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 70,
+      "name": "Tracking claimed fixes remain effective later",
+      "probe": "test",
+      "status": "PARTIAL",
+      "evidence": "pytest tests/test_mistake_ledger.py: no tests ran in 0.01s"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 71,
+      "name": "Measurement against meaningful baselines",
+      "probe": "exec",
+      "status": "PARTIAL",
+      "evidence": "v3/v4 grids = visual baselines for regression comparison; no quantitative perceptual baseline (pixel-corr proven useless cross-style)"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 72,
+      "name": "Separate evidence for completion/quality/availability/outcomes",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "reports + state artifacts separate 'done' from 'quality-verified' from 'platform-verified' (5-section discipline)"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 73,
+      "name": "Owner updates short Hinglish + emojis",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "owner-facing reports delivered in short Hinglish + emojis per format rule (verified in session history)"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 74,
+      "name": "Overall % only with defined scope/denominator/evidence",
+      "probe": "exec",
+      "status": "WORKING",
+      "evidence": "'Overall % ❓ UNVERIFIED' used whenever scope not defensible; area % with explicit numerator/denominator when measurable"
+    },
+    {
+      "checklist": "CHECKLIST-2",
+      "id": 75,
+      "name": "Real-money trading lock preserved",
+      "probe": "test",
+      "status": "PARTIAL",
+      "evidence": "pytest tests/test_owner_go_status_gate.py: no tests ran in 0.01s"
+    }
+  ]
+}

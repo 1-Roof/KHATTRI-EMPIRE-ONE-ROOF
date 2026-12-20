@@ -10,7 +10,9 @@
       "source_url": "https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "72dac262f8a6b3ef9e953a51fd3dbbf2bb32714e2e2741f6e7dd739a1e773278",
-      "evidence_state": "hash_bound_snapshot"
+      "evidence_state": "hash_bound_snapshot",
+      "status": "EXCLUDED_BY_OWNER_DIRECTION_2026-12-18",
+      "exclusion_reason": "NASA is never CH3 identity (owner: \"nasa ❌\"); at most a rights-cleared FACT SOURCE with honest attribution. NASA-branded topic titles are outdated conflicting direction — do not produce."
     },
     {
       "signal_id": "4721cd564581-1",
@@ -46,7 +48,9 @@
       "source_url": "https://www.nasa.gov/aeronautics/quantum-communications-first/",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "85aa68567b220210e88413abb4b8ec113a94b8d6dc35bd4846b40c8e277a0263",
-      "evidence_state": "hash_bound_snapshot"
+      "evidence_state": "hash_bound_snapshot",
+      "status": "EXCLUDED_BY_OWNER_DIRECTION_2026-12-18",
+      "exclusion_reason": "NASA is never CH3 identity (owner: \"nasa ❌\"); at most a rights-cleared FACT SOURCE with honest attribution. NASA-branded topic titles are outdated conflicting direction — do not produce."
     },
     {
       "signal_id": "b9bc969cea4d-1",
@@ -100,7 +104,9 @@
       "source_url": "https://www.space.com/technology/aerospace/nasa-tests-skyfall-mars-helicopters-in-wind-tunnel-ahead-of-daring-midair-deployment-video",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "b5e4040e6583a1333a26dd4f6417cdd9584a41c565ea483f367f5664953c65d1",
-      "evidence_state": "hash_bound_snapshot"
+      "evidence_state": "hash_bound_snapshot",
+      "status": "EXCLUDED_BY_OWNER_DIRECTION_2026-12-18",
+      "exclusion_reason": "NASA is never CH3 identity (owner: \"nasa ❌\"); at most a rights-cleared FACT SOURCE with honest attribution. NASA-branded topic titles are outdated conflicting direction — do not produce."
     },
     {
       "signal_id": "fac5b99a6de3-1",
@@ -127,7 +133,9 @@
       "source_url": "https://www.nasa.gov/directorates/rtmd/nasa-supported-mission-to-test-cryogenic-propellant-technologies/",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "0921e6d53287edd6039b9b0f94f477dcd6977b4176c8268c059450bf8bbf46a0",
-      "evidence_state": "hash_bound_snapshot"
+      "evidence_state": "hash_bound_snapshot",
+      "status": "EXCLUDED_BY_OWNER_DIRECTION_2026-12-18",
+      "exclusion_reason": "NASA is never CH3 identity (owner: \"nasa ❌\"); at most a rights-cleared FACT SOURCE with honest attribution. NASA-branded topic titles are outdated conflicting direction — do not produce."
     },
     {
       "signal_id": "cbfc1dd87ec7-1",
@@ -136,7 +144,9 @@
       "source_url": "https://www.space.com/space-exploration/on-this-day-in-space-december-18-2026",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "cbfc1dd87ec70cba77359302edd0467bcffea6555b5c4990d912c2768b50252f",
-      "evidence_state": "hash_bound_snapshot"
+      "evidence_state": "hash_bound_snapshot",
+      "status": "EXCLUDED_BY_OWNER_DIRECTION_2026-12-18",
+      "exclusion_reason": "NASA is never CH3 identity (owner: \"nasa ❌\"); at most a rights-cleared FACT SOURCE with honest attribution. NASA-branded topic titles are outdated conflicting direction — do not produce."
     },
     {
       "signal_id": "4a1df2c28291-1",
@@ -172,7 +182,9 @@
       "source_url": "https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "05552f1b97e0febea46ecb48a99c67300b2616d01caa23b676818cfee7cc6018",
-      "evidence_state": "hash_bound_snapshot"
+      "evidence_state": "hash_bound_snapshot",
+      "status": "EXCLUDED_BY_OWNER_DIRECTION_2026-12-18",
+      "exclusion_reason": "NASA is never CH3 identity (owner: \"nasa ❌\"); at most a rights-cleared FACT SOURCE with honest attribution. NASA-branded topic titles are outdated conflicting direction — do not produce."
     },
     {
       "signal_id": "070c1397c6b9-1",
@@ -181,7 +193,9 @@
       "source_url": "https://science.nasa.gov/missions/webb/evidence-stacks-up-nasas-webb-details-some-of-first-stars-to-form/",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "070c1397c6b90c051dc96c76af449aac7e0617db775ec332b1337a0ed152d75e",
-      "evidence_state": "hash_bound_snapshot"
+      "evidence_state": "hash_bound_snapshot",
+      "status": "EXCLUDED_BY_OWNER_DIRECTION_2026-12-18",
+      "exclusion_reason": "NASA is never CH3 identity (owner: \"nasa ❌\"); at most a rights-cleared FACT SOURCE with honest attribution. NASA-branded topic titles are outdated conflicting direction — do not produce."
     }
   ],
   "network_fetch_performed": true,
