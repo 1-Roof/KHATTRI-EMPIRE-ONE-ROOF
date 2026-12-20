@@ -1,41 +1,41 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "220779e2622a",
+  "topic_id": "7943a707b368",
   "edition_index": 73,
-  "title": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live #Shorts",
+  "title": "SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch #Shorts",
   "source_domain": "SPACE.COM",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-20T04:44:11+00:00",
+  "generated_at": "2026-12-20T05:07:34+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What can you infer from Space.com's report on SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What can you infer from Space.com's report on SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch?\n\nSpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live.\n\nSource: https://www.space.com/space-exploration/launches-spacecraft/spacex-launching-starship-megarockets-flight-16-on-dec-20-watch-it-live\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What can you infer from Space.com's report on SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What can you infer from Space.com's report on SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever?\n\nSpaceX fueled up a Super Heavy booster at NASA's Kennedy Space Center on Friday (Dec. 18), part of the prep work for the first-ever Starship launch from Florida.\n\nSource: https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-super-heavy-fueling-test-first-florida-launch\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live #Shorts",
-    "hook": "What can you infer from Space.com's report on SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch?",
-    "caption": "What can you infer from Space.com's report on SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch?\n\nSpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live.\n\nSource: https://www.space.com/space-exploration/launches-spacecraft/spacex-launching-starship-megarockets-flight-16-on-dec-20-watch-it-live\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "seo_title": "SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch #Shorts",
+    "hook": "What can you infer from Space.com's report on SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever?",
+    "caption": "What can you infer from Space.com's report on SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever?\n\nSpaceX fueled up a Super Heavy booster at NASA's Kennedy Space Center on Friday (Dec. 18), part of the prep work for the first-ever Starship launch from Florida.\n\nSource: https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-super-heavy-fueling-test-first-florida-launch\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
     "primary_keyword": "SpaceX",
     "search_terms": [
       "SpaceX",
       "Starship",
-      "Flight",
-      "Dec",
-      "Watch",
-      "launching",
-      "megarocket's",
-      "live",
+      "Super",
+      "Heavy",
+      "booster",
       "Space",
+      "fuels",
+      "ahead",
+      "Florida",
+      "launch",
       "infer",
-      "com's",
-      "report"
+      "com's"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +45,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "8bb434117672ed36a30c0bfcfe2f3f937028c2ef1ef5d838ef923658f46f35a7",
+    "source_sha256": "753eb96e5fdab548048cc263cf4086fa7d412d4ceaa5ff5e5e097883ce9e3788",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,20 +65,20 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "SPACEX LAUNCHING STARSHIP MEGAROCKET'S FLIGHT 16 ON DEC. 20: WATCH",
-      "caption": "What can you infer from Space.com's report on SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch?",
-      "narration": "What can you infer from Space.com's report on SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch?",
-      "image_prompt": "Dramatic documentary opening shot visualizing SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live"
+      "on_screen": "SPACEX FUELS UP STARSHIP SUPER HEAVY BOOSTER AHEAD OF 1ST-EVER",
+      "caption": "What can you infer from Space.com's report on SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever?",
+      "narration": "What can you infer from Space.com's report on SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever?",
+      "image_prompt": "Dramatic documentary opening shot visualizing SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "SPACEX PLANS TO LAUNCH",
-      "caption": "SpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live.",
-      "narration": "SpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live.",
-      "image_prompt": "Close-up visual scene depicting SpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live., crisp modern science and technology documentary photography",
-      "editorial_query": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live SpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live."
+      "on_screen": "SPACEX FUELED UP A",
+      "caption": "SpaceX fueled up a Super Heavy booster at NASA's Kennedy Space Center on Friday (Dec. 18), part of the prep work for the first-ever",
+      "narration": "SpaceX fueled up a Super Heavy booster at NASA's Kennedy Space Center on Friday (Dec. 18), part of the prep work for the first-ever",
+      "image_prompt": "Close-up visual scene depicting SpaceX fueled up a Super Heavy booster at NASA's Kennedy Space Center on Friday (Dec. 18), part of the prep work for the first-ever, crisp modern science and technology documentary photography",
+      "editorial_query": "SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch SpaceX fueled up a Super Heavy booster at NASA's Kennedy Space Center on Friday (Dec. 18), part of the prep work for the first-ever"
     },
     {
       "shot_id": 3,
@@ -87,16 +87,16 @@
       "caption": "Researchers at Space.com just published the full findings.",
       "narration": "Researchers at Space.com just published the full findings.",
       "image_prompt": "Wide atmospheric documentary frame showing Researchers at Space.com just published the full findings., high contrast natural lighting, 8k",
-      "editorial_query": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live Researchers at Space.com just published the full findings."
+      "editorial_query": "SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch Researchers at Space.com just published the full findings."
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at spacex launching starship megarocket's flight 16 on dec. 20: watch it live.",
-      "narration": "That discovery shifts how experts look at spacex launching starship megarocket's flight 16 on dec. 20: watch it live.",
-      "image_prompt": "Futuristic cinematic perspective on SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live That discovery shifts how experts look at spacex launching starship megarocket's flight 16 on dec. 20: watch it live."
+      "caption": "That discovery shifts how experts look at spacex fuels up starship super heavy booster ahead of 1st-ever florida launch.",
+      "narration": "That discovery shifts how experts look at spacex fuels up starship super heavy booster ahead of 1st-ever florida launch.",
+      "image_prompt": "Futuristic cinematic perspective on SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch That discovery shifts how experts look at spacex fuels up starship super heavy booster ahead of 1st-ever florida launch."
     },
     {
       "shot_id": 5,
@@ -104,8 +104,8 @@
       "on_screen": "WATCH HOW SPACE.COM CONNECTS",
       "caption": "Watch how Space.com connects the key evidence behind this.",
       "narration": "Watch how Space.com connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live Watch how Space.com connects the key evidence behind this."
+      "image_prompt": "Detailed macro analytical lens on SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch Watch how Space.com connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +113,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live, cinematic 9:16",
-      "editorial_query": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live What can you infer from Space.com's report on SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch, cinematic 9:16",
+      "editorial_query": "SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch What can you infer from Space.com's report on SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever?"
     }
   ],
   "voice_roles": [
@@ -127,17 +127,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live",
-        "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-launching-starship-megarockets-flight-16-on-dec-20-watch-it-live",
-        "captured_at_utc": "2026-12-20T04:44:11+00:00",
-        "snapshot_text": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live — SpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live. (Reported via Space.com: https://www.space.com/space-exploration/launches-spacecraft/spacex-launching-starship-megarockets-flight-16-on-dec-20-watch-it-live)",
-        "content_sha256": "220779e2622a321fda87fc77811f5cff5c5c98b2ac42d86ff7784939808451e3"
+        "title": "SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch",
+        "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-super-heavy-fueling-test-first-florida-launch",
+        "captured_at_utc": "2026-12-20T05:07:34+00:00",
+        "snapshot_text": "SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch — SpaceX fueled up a Super Heavy booster at NASA's Kennedy Space Center on Friday (Dec. 18), part of the prep work for the first-ever Starship launch from Florida. (Reported via Space.com: https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-super-heavy-fueling-test-first-florida-launch)",
+        "content_sha256": "7943a707b368726bfbe26c6422b562bedf0d4a9482027aeb72ce9088895a37ef"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "SpaceX plans to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), and you can watch the action live.",
+        "text": "SpaceX fueled up a Super Heavy booster at NASA's Kennedy Space Center on Friday (Dec. 18), part of the prep work for the first-ever Starship launch from Florida.",
         "source_ids": [
           "SRC-LIVE-001"
         ]
