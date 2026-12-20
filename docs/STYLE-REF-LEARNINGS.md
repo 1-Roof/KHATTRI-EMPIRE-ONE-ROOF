@@ -92,3 +92,4 @@ Dreamy desert gas-station sunset, VW van, glowing canopy.
 - **FULL beard + hairstyle + honeycomb neck tattoo + earring** = never change. BEARD_NEVER_CUT.
 - **Identity method**: har generation me pilot frame = master ref + self-audit (face/beard/tattoo/hand/body) BEFORE delivery; drift = reject + regen.
 - Owner is selecting ONE MORE item; after that = **auto agents must work "mere bina galti k"** (without owner, zero mistakes) = full autonomous batch production with this locked canon.
+- **BODY = STRONG/BUILT always ("ekdum active/mast")** — weak/thin/slouchy NEVER. Even sad scenes: strong body + strong posture; emotion sirf EK powerful EXPRESSION se ("ek expression bahut hota h") — weak body language se emotion NAHI dikhana. Owner: "sikho sikho" = this is a repeated mistake to learn from.
