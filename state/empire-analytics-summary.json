@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_ANALYTICS_SUMMARY_V1",
-  "updated_at_utc": "2026-12-20T05:10:30+00:00",
+  "updated_at_utc": "2026-12-20T05:42:27+00:00",
   "ok": true,
   "mode": "LIVE_READONLY_SYNC",
   "tracked_videos": 51,
@@ -29,7 +29,7 @@
       "channel_views": 529,
       "subscribers": 0,
       "top_video_title": "Doomsday is here! 5 sci-fi movies where the world actually does end #Shorts",
-      "top_video_views": 44
+      "top_video_views": 42
     },
     "Instagram": {
       "status": "OK",
