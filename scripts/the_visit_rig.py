@@ -192,12 +192,17 @@ def draw_scene(f, dawn):
                      fill=mix((26, 40, 66), (146, 124, 122), dawn * 0.85))
         bx += bw + int(rng.integers(5, 20) * SS)
     rngb = np.random.default_rng(21)
-    for i in range(60):
+    # v2.3: subtle window lights (warm/cool families, soft double-disc — not candy dots)
+    light_cols = [(255, 196, 132), (170, 202, 255), (255, 172, 108)]
+    for i in range(48):
         cx = int(rngb.uniform(wx0 + 12 * SS, wx1 - 12 * SS))
         cy = int(rngb.uniform(wy1 - 190 * SS, wy1 - 8 * SS))
-        r = int(rngb.uniform(5, 20) * SS)
-        c = [(255, 176, 116), (136, 188, 255), (255, 148, 168), (255, 218, 148)][i % 4]
-        dr.ellipse([cx - r, cy - r, cx + r, cy + r], fill=mix(sky, c, 0.9 * (1 - dawn * 0.8)))
+        r = int(rngb.uniform(4, 12) * SS)
+        c = light_cols[i % 3]
+        body = mix(sky, c, 0.55 * (1 - dawn * 0.85))
+        core = mix(sky, c, 0.92 * (1 - dawn * 0.85))
+        dr.ellipse([cx - r, cy - r, cx + r, cy + r], fill=body + (200,))
+        dr.ellipse([cx - r * 0.55, cy - r * 0.55, cx + r * 0.55, cy + r * 0.55], fill=core + (255,))
     # rain on glass (per-frame)
     rng2 = np.random.default_rng(1000 + f)
     for i in range(90):
