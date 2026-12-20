@@ -1,19 +1,19 @@
 {
  "schema": "DAILY_REVIEW_REPORT_V1",
- "generated_at_utc": "2026-12-19T16:16:51.728357Z",
+ "generated_at_utc": "2026-12-20T11:56:05.939510Z",
  "reviews": {
   "evaluated": 51,
   "masterpieces": 0,
-  "underperformer_candidates": 7,
+  "underperformer_candidates": 0,
   "measured_for_quorum": 0,
   "quorum_unlist_candidates": 0,
   "auto_unlisted": 0,
-  "updated_at": "2026-12-19T12:49:14+00:00",
+  "updated_at": "2026-12-20T05:42:27+00:00",
   "mode": "LIVE_READONLY_SYNC"
  },
  "unlist": {
-  "run_id": "gha-50487961885",
-  "generated_at": "2026-12-19T12:34:37.888592Z",
+  "run_id": "gha-50585493820",
+  "generated_at": "2026-12-20T05:21:49.810573Z",
   "executed": 0,
   "skipped": 0,
   "deletes_performed": false,
@@ -24,7 +24,7 @@
   "last_session": "paper-20261219-1208",
   "quorum_ok": true,
   "oos": {
-   "evaluated": 359,
+   "evaluated": 432,
    "target": 1000,
    "forward": 2,
    "state": "ACCUMULATING"
@@ -35,6 +35,10 @@
    "track_ready": false,
    "quorum_passed": 1
   }
+ },
+ "army": {
+  "live_automation": 322,
+  "standby": 0
  },
  "rules": {
   "auto_unlist_confirmed_only": true,
