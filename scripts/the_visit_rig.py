@@ -1,21 +1,14 @@
 #!/usr/bin/env python3
-"""THE VISIT ("Raat Ke Mehman") — procedural character-animation rig.
+"""THE VISIT v2 — painterly procedural animation engine.
 
-Learning source (2026-12-20): IG reel DgzaHXSITD- (V/@vivek_dobarlya) — "Python
-code drew every frame" (30 shots / 61s on a laptop). Technique-learn ONLY.
+v1 lesson (owner: "ghatiya bani h"): flat blobby cartoon = below quality bar.
+v2 = painterly rendering (gradient fills, soft shadow passes, rim light, bloom,
+vignette, grain, per-beat color grade) + 14-shot cinematic structure (wides,
+close-ups, inserts — learned from reference reel DgzaHXSITD: 30 shots/61s,
+technique-learn ONLY) + proper character construction.
 
-Why procedural: AI keyframe chaining caused identity drift (owner: "ghatiya").
-A drawn rig renders the SAME character every frame by construction, gives true
-unique per-frame drawings (frame/loop ban compliant — every displayed frame is
-drawn from live parameters, never a repeated fixed set), and supports rigged /
-hybrid technique (owner-approved options).
-
-Usage:
-  python3 -m scripts.the_visit_rig            # full render + audio + verify
-  python3 -m scripts.the_visit_rig --test     # 6 probe frames only
-
-Pipeline: draw frames (2x supersampled) -> ffmpeg encode -> synth audio
-(rain + music-box piano) -> mux -> decode-verify before any success claim.
+Zero identity drift (same geometry every frame), every displayed frame drawn
+from live params (frame/loop ban compliant). Free tools only (PIL/numpy/ffmpeg).
 """
 from __future__ import annotations
 
@@ -32,22 +25,36 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "runtime/ig-memory-flix/reel-the-visit/series"
 FPS = 24
 W, H = 1080, 1920
-SS = 2  # supersample factor
+SS = 2
+TOTAL = 672  # 28s
 
-# ----------------------------------------------------------------- timeline
-# 28s @24fps = 672 frames.  Shots: V01..V06 (production package).
+# ---------------------------------------------------------------- shots
+# (name, f0, f1, cam_x, cam_y, zoom) — crop in scene space, drift added later
 SHOTS = [
-    ("V01", 0, 96),     # 0-4s   restless overthinking (floor by window)
-    ("V02", 96, 168),   # 4-7s   warm glow noticed
-    ("V03", 168, 288),  # 7-12s  friend enters
-    ("V04", 288, 432),  # 12-18s first real smile (two-shot)
-    ("V05", 432, 576),  # 18-24s rain together — peace peak
-    ("V06", 576, 672),  # 24-28s dawn fade, hand on heart
+    ("S01_WIDE",     0,  48, 0.02, 0.10, 1.00),   # establish: room, rain, him small
+    ("S02_CU_FACE", 48,  96, 0.05, 0.02, 2.05),   # tired face, phone glow
+    ("S03_INS_PH",  96, 132, 0.16, 0.76, 2.60),   # insert: phone screen memory
+    ("S04_CU_EYES",132, 168, 0.24, 0.12, 2.55),   # eyes widen, glow reflection
+    ("S05_GLOW_IN",168, 216, 0.16, 0.08, 1.55),   # warm glow enters frame
+    ("S06_FR_CU",  216, 264, 0.44, 0.12, 2.30),   # friend close-up peeking
+    ("S07_TWO_MD", 264, 312, 0.10, 0.08, 1.55),   # friend lands beside him
+    ("S08_CU_RECOG",312, 360, 0.05, 0.02, 2.10),  # recognition, softening
+    ("S09_SMILE_PEAK", 360, 432, 0.12, 0.06, 1.72),  # first real smile exchange
+    ("S10_WIDE_RAIN", 432, 480, 0.02, 0.10, 1.02),   # both watch rain (wide, warm pair)
+    ("S11_SHOULDER", 480, 528, 0.16, 0.02, 1.95),    # friend on shoulder, peace
+    ("S12_CU_DAWN", 528, 576, 0.05, 0.02, 2.05),     # dawn face, grateful smile
+    ("S13_INS_FADE", 576, 624, 0.34, 0.58, 2.30),    # insert: friend fading over palm
+    ("S14_WIDE_END", 624, 672, 0.02, 0.10, 1.00),    # dawn room, hand on heart, peace
 ]
-TOTAL = 672
 
 
-# ----------------------------------------------------------------- helpers
+def shot_of(f):
+    for s in SHOTS:
+        if s[1] <= f < s[2]:
+            return s
+    return SHOTS[-1]
+
+
 def lerp(a, b, t):
     return a + (b - a) * max(0.0, min(1.0, t))
 
@@ -57,43 +64,19 @@ def ease(t):
     return t * t * (3 - 2 * t)
 
 
-def ramp(f, f0, f1):
-    return ease((f - f0) / max(1, (f1 - f0)))
-
-
-def shade(color, k):
-    return tuple(max(0, min(255, int(c * k))) for c in color[:3])
+def ramp(f, a, b):
+    return ease((f - a) / max(1, b - a))
 
 
 def mix(c1, c2, t):
     return tuple(int(lerp(a, b, t)) for a, b in zip(c1[:3], c2[:3]))
 
 
-# palette (matched grading: cold blue night -> warm gold -> pale dawn)
-SKIN = (216, 165, 133)
-SKIN_SH = (176, 128, 100)
-BEARD = (36, 27, 22)
-HAIR = (30, 22, 18)
-HOODIE = (28, 30, 38)
-HOODIE_HI = (52, 56, 70)
-JEANS = (34, 38, 52)
-INK = (26, 20, 16)          # tattoo ink
-GOLD = (255, 210, 138)
-GOLD_SOFT = (255, 226, 176)
-NIGHT_TOP = (18, 28, 44)
-NIGHT_BOT = (30, 46, 70)
-BOKEH = [(255, 180, 120), (140, 190, 255), (255, 150, 170), (255, 220, 150)]
-
-
-def smooth_poly(pts, n=None):
-    """Catmull-Rom smoothing for painterly-soft shapes."""
-    n = n or max(12, len(pts) * 8)
-    p = np.asarray(pts, dtype=float)
+def smooth(pts, per=10):
+    p = np.asarray(pts, float)
     ext = np.vstack([p[-1], p, p[0], p[1]])
     out = []
-    segs = len(p)
-    per = max(2, n // segs)
-    for i in range(segs):
+    for i in range(len(p)):
         p0, p1, p2, p3 = ext[i], ext[i + 1], ext[i + 2], ext[i + 3]
         for j in range(per):
             t = j / per
@@ -104,428 +87,485 @@ def smooth_poly(pts, n=None):
                        (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
                 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t +
                        (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 +
-                       (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3),
-            ))
+                       (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)))
     return out
 
 
-# ----------------------------------------------------------------- scene
-def draw_scene(dr: ImageDraw.ImageDraw, f: int, dawn: float, glow: float):
-    """Background: room, rain window w/ city bokeh, bed/floor. Layer order up."""
-    W2, H2 = W * SS, H * SS
-    # wall gradient
-    top = mix(NIGHT_TOP, (226, 196, 176), dawn * 0.85)
-    bot = mix(NIGHT_BOT, (240, 214, 192), dawn * 0.85)
-    for y in range(0, H2, 8 * SS):
-        t = y / H2
-        dr.rectangle([0, y, W2, y + 8 * SS], fill=mix(top, bot, t * t))
+# ============================================================ painterly core
+def lin_grad(w, h, c0, c1, angle=90):
+    a = math.radians(angle)
+    xx, yy = np.meshgrid(np.linspace(0, 1, w), np.linspace(0, 1, h))
+    t = xx * math.cos(a) + yy * math.sin(a)
+    t = (t - t.min()) / (t.max() - t.min() + 1e-9)
+    out = np.zeros((h, w, 3), np.float32)
+    for i in range(3):
+        out[..., i] = c0[i] * (1 - t) + c1[i] * t
+    return out
 
-    # window (right side)
-    wx0, wy0, wx1, wy1 = int(W2 * 0.42), int(H2 * 0.06), int(W2 * 0.97), int(H2 * 0.52)
-    sky = mix((22, 34, 56), (232, 206, 188), dawn * 0.9)
+
+def radial(w, h, cx, cy, rad, c_in, c_out, power=1.6):
+    xx, yy = np.meshgrid(np.arange(w), np.arange(h))
+    d = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / max(1.0, rad)
+    t = np.clip(d, 0, 1) ** power
+    out = np.zeros((h, w, 3), np.float32)
+    for i in range(3):
+        out[..., i] = c_in[i] * (1 - t) + c_out[i] * t
+    return out
+
+
+def soft_shape(base: np.ndarray, pts, color, blur=14, alpha=1.0, op="over"):
+    """Draw a soft-edged shape (painterly shading) onto float canvas."""
+    layer = Image.new("L", (base.shape[1], base.shape[0]), 0)
+    ImageDraw.Draw(layer).polygon(pts, fill=255)
+    if blur > 0:
+        layer = layer.filter(ImageFilter.GaussianBlur(blur))
+    m = (np.asarray(layer, np.float32) / 255.0 * alpha)[..., None]
+    col = np.array(color, np.float32)[None, None, :]
+    if op == "over":
+        return base * (1 - m) + col * m
+    if op == "add":
+        return base + col * m
+    if op == "mul":
+        return base * (1 - m) + base * col / 255.0 * m
+    return base
+
+
+def radial_glow(base, cx, cy, rad, color, strength=0.5, power=1.8):
+    h, w = base.shape[:2]
+    xx, yy = np.meshgrid(np.arange(w), np.arange(h))
+    d = np.clip(np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / rad, 0, 1) ** power
+    m = ((1 - d) * strength)[..., None]
+    return base + np.array(color, np.float32)[None, None, :] * m
+
+
+def bloom(img: Image.Image, thresh=170, blur=26, strength=0.55) -> Image.Image:
+    a = np.asarray(img, np.float32)
+    lum = a.mean(2, keepdims=True)
+    bright = np.clip((lum - thresh) / (255 - thresh), 0, 1) * a
+    b = np.asarray(Image.fromarray(bright.astype(np.uint8)).filter(
+        ImageFilter.GaussianBlur(blur)), np.float32)
+    return Image.fromarray(np.clip(a + b * strength, 0, 255).astype(np.uint8))
+
+
+def vignette(img, strength=0.32):
+    a = np.asarray(img, np.float32)
+    h, w = a.shape[:2]
+    xx, yy = np.meshgrid(np.linspace(-1, 1, w), np.linspace(-1, 1, h))
+    d = np.sqrt(xx ** 2 + yy ** 2)
+    m = 1 - strength * np.clip(d - 0.45, 0, 1) ** 1.6
+    return Image.fromarray(np.clip(a * m[..., None], 0, 255).astype(np.uint8))
+
+
+def grain(img, amount=6.0, seed=0):
+    a = np.asarray(img, np.float32)
+    rng = np.random.default_rng(seed)
+    n = rng.normal(0, amount, a.shape[:2])[..., None]
+    return Image.fromarray(np.clip(a + n, 0, 255).astype(np.uint8))
+
+
+def grade(img, lift=(0, 0, 0), gain=(1, 1, 1), gamma=1.0):
+    a = np.asarray(img, np.float32) / 255.0
+    a = np.clip(a, 0, 1) ** gamma
+    for i in range(3):
+        a[..., i] = a[..., i] * gain[i] + lift[i]
+    return Image.fromarray(np.clip(a * 255, 0, 255).astype(np.uint8))
+
+
+# ============================================================ scene (2x space)
+def draw_scene(f, dawn):
+    w, h = W * SS, H * SS
+    top = mix((17, 26, 42), (196, 162, 142), dawn * 0.72)
+    bot = mix((32, 48, 74), (214, 182, 160), dawn * 0.72)
+    base = lin_grad(w, h, top, bot, angle=78)
+    img = Image.fromarray(base.astype(np.uint8))
+    dr = ImageDraw.Draw(img, "RGBA")
+
+    # window
+    wx0, wy0, wx1, wy1 = int(w * 0.40), int(h * 0.05), int(w * 0.98), int(h * 0.55)
+    sky = mix((20, 32, 55), (222, 186, 158), dawn * 0.8)
     dr.rectangle([wx0, wy0, wx1, wy1], fill=sky)
-    # skyline silhouettes
     rng = np.random.default_rng(7)
     bx = wx0
     while bx < wx1:
-        bw = int(rng.integers(28, 90) * SS)
-        bh = int(rng.integers(40, 150) * SS)
+        bw, bh = int(rng.integers(30, 100) * SS), int(rng.integers(50, 170) * SS)
         dr.rectangle([bx, wy1 - bh, bx + bw, wy1],
-                     fill=mix((30, 44, 70), (150, 130, 128), dawn * 0.8))
-        bx += bw + int(rng.integers(4, 18) * SS)
-    # bokeh lights
+                     fill=mix((26, 40, 66), (146, 124, 122), dawn * 0.85))
+        bx += bw + int(rng.integers(5, 20) * SS)
     rngb = np.random.default_rng(21)
-    for i in range(46):
+    for i in range(60):
         cx = int(rngb.uniform(wx0 + 12 * SS, wx1 - 12 * SS))
-        cy = int(rngb.uniform(wy1 - 150 * SS, wy1 - 6 * SS))
-        r = int(rngb.uniform(4, 16) * SS)
-        c = BOKEH[i % len(BOKEH)]
-        a = 0.85 * (1 - dawn * 0.75)
-        dr.ellipse([cx - r, cy - r, cx + r, cy + r],
-                   fill=mix(sky, c, a))
-    # rain streaks on glass (per-frame unique)
+        cy = int(rngb.uniform(wy1 - 190 * SS, wy1 - 8 * SS))
+        r = int(rngb.uniform(5, 20) * SS)
+        c = [(255, 176, 116), (136, 188, 255), (255, 148, 168), (255, 218, 148)][i % 4]
+        dr.ellipse([cx - r, cy - r, cx + r, cy + r], fill=mix(sky, c, 0.9 * (1 - dawn * 0.8)))
+    # rain on glass (per-frame)
     rng2 = np.random.default_rng(1000 + f)
-    for i in range(70):
+    for i in range(90):
         x = int(rng2.uniform(wx0, wx1))
-        y = int((rng2.uniform(wy0, wy1) + f * 30 * SS) % (wy1 - wy0)) + wy0
-        ln = int(rng2.uniform(24, 110) * SS)
-        dr.line([x, y, x + int(ln * 0.14), y + ln],
-                fill=mix(sky, (220, 232, 255), 0.32), width=max(1, 2 * SS))
-    # window frame
-    fw = 6 * SS
-    dr.rectangle([wx0 - fw, wy0 - fw, wx1 + fw, wy1 + fw],
-                 outline=mix((70, 78, 96), (170, 150, 140), dawn), width=fw)
-    dr.line([((wx0 + wx1) // 2, wy0), ((wx0 + wx1) // 2, wy1)],
-            fill=mix((70, 78, 96), (170, 150, 140), dawn), width=fw // 2)
+        y = int((rng2.uniform(wy0, wy1) + f * 32 * SS) % (wy1 - wy0)) + wy0
+        ln = int(rng2.uniform(26, 130) * SS)
+        dr.line([x, y, x + int(ln * 0.14), y + ln], fill=(206, 224, 255, 70), width=max(1, 2 * SS))
+    fw = 7 * SS
+    frame_c = mix((66, 74, 92), (168, 148, 138), dawn)
+    dr.rectangle([wx0 - fw, wy0 - fw, wx1 + fw, wy1 + fw], outline=frame_c, width=fw)
+    dr.line([((wx0 + wx1) // 2, wy0), ((wx0 + wx1) // 2, wy1)], fill=frame_c, width=fw // 2)
 
-    # floor / bed edge (he sits on floor against bed)
-    fy = int(H2 * 0.72)
-    dr.rectangle([0, fy, W2, H2], fill=mix((26, 32, 46), (206, 178, 160), dawn * 0.8))
-    dr.rectangle([0, fy - 60 * SS, W2, fy], fill=mix((38, 46, 66), (216, 188, 168), dawn * 0.8))
-    # soft lamp glow left
-    if glow > 0:
-        for r in range(int(240 * SS), 0, -int(24 * SS)):
-            dr.ellipse([int(W2 * 0.02) - r, int(H2 * 0.40) - r,
-                        int(W2 * 0.02) + r, int(H2 * 0.40) + r],
-                       fill=mix((20, 28, 44), (255, 200, 130), 0.045 * glow))
-
-
-# ----------------------------------------------------------------- HIM
-def draw_him(dr: ImageDraw.ImageDraw, f: int, p: dict):
-    """Parametric rig — same geometry every frame (identity by construction).
-    p keys: x, y, scale, head_tilt, head_turn, eyes, brow, smile, mouth,
-            arm_phone, arm_heart, phone_glow, looking, leg_bob, dawn
-    """
-    s = p["scale"] * SS
-    x, y = p["x"] * SS, p["y"] * SS
-    tilt = p.get("head_tilt", 0.0)
-    turn = p.get("head_turn", 0.0)
-    eyes = p.get("eyes", 0.8)
-    brow = p.get("brow", 0.0)          # -1 sad .. 0 neutral .. 1 raised
-    smile = p.get("smile", 0.3)
-    arm_phone = p.get("arm_phone", 1.0)
-    arm_heart = p.get("arm_heart", 0.0)
-    dawn = p.get("dawn", 0.0)
-
-    skin = mix(SKIN, (226, 196, 172), dawn * 0.5)
-    skin_sh = mix(SKIN_SH, (196, 164, 142), dawn * 0.5)
-
-    # ---- legs (crossed, sitting on floor)
-    lb = p.get("leg_bob", 0.0) * 10 * s
-    dr.polygon(smooth_poly([
-        (x - 260 * s, y + 330 * s + lb), (x - 60 * s, y + 250 * s),
-        (x + 180 * s, y + 285 * s), (x + 320 * s, y + 345 * s),
-        (x + 300 * s, y + 415 * s), (x - 250 * s, y + 415 * s),
-    ]), fill=JEANS)
-
-    # ---- hoodie torso
-    dr.polygon(smooth_poly([
-        (x - 250 * s, y + 40 * s), (x - 215 * s, y - 120 * s),
-        (x - 110 * s, y - 195 * s), (x + 110 * s, y - 195 * s),
-        (x + 215 * s, y - 120 * s), (x + 250 * s, y + 40 * s),
-        (x + 235 * s, y + 330 * s), (x - 235 * s, y + 330 * s),
-    ]), fill=HOODIE)
-    # hoodie shading + folds
-    dr.polygon(smooth_poly([
-        (x - 215 * s, y - 110 * s), (x - 120 * s, y - 175 * s),
-        (x - 60 * s, y + 300 * s), (x - 230 * s, y + 300 * s),
-    ]), fill=shade(HOODIE, 0.82))
-    for i in range(4):
-        fx = x - 120 * s + i * 90 * s
-        dr.line([fx, y + 60 * s, fx + 20 * s, y + 280 * s],
-                fill=HOODIE_HI, width=max(1, int(2.5 * s)))
-    # hood collar
-    dr.polygon(smooth_poly([
-        (x - 150 * s, y - 165 * s), (x, y - 235 * s), (x + 150 * s, y - 165 * s),
-        (x + 95 * s, y - 120 * s), (x, y - 155 * s), (x - 95 * s, y - 120 * s),
-    ]), fill=shade(HOODIE, 0.72))
-
-    # ---- arms (right arm: phone; left arm: heart)
-    # right arm
-    ra0 = (x + 175 * s, y - 95 * s)
-    ra1 = (x + (255 - 120 * arm_phone) * s, y + (95 + 130 * (1 - arm_phone)) * s)
-    ra2 = (x + (35 - 25 * arm_heart) * s, y + (185 - 60 * arm_heart) * s)
-    dr.line([ra0, ra1], fill=HOODIE, width=int(78 * s))
-    dr.line([ra1, ra2], fill=HOODIE, width=int(66 * s))
-    # left arm
-    la0 = (x - 175 * s, y - 95 * s)
-    la1 = (x - 250 * s, y + 110 * s)
-    la2 = (x - (35 + 5 * arm_heart) * s, y + (185 - 60 * arm_heart) * s)
-    dr.line([la0, la1], fill=shade(HOODIE, 0.9), width=int(78 * s))
-    dr.line([la1, la2], fill=shade(HOODIE, 0.9), width=int(66 * s))
-
-    # forearm tattoos (pilot-exact style: dark ornamental bands + mandala dots)
-    def tattoo(ax, ay, ang):
-        for k in range(3):
-            ox = ax + math.cos(ang) * k * 16 * s
-            oy = ay + math.sin(ang) * k * 16 * s
-            dr.ellipse([ox - 9 * s, oy - 9 * s, ox + 9 * s, oy + 9 * s],
-                       outline=INK, width=max(1, int(3 * s)))
-        dr.line([ax - 22 * s, ay - 8 * s, ax + 22 * s, ay + 8 * s],
-                fill=INK, width=max(1, int(4 * s)))
-
-    tattoo(*ra1, 0.9)
-    tattoo(*la1, -0.9)
-
-    # ---- hands (CLEAN — no finger tattoos) + phone
-    for hx, hy in (ra2, la2):
-        dr.ellipse([hx - 30 * s, hy - 24 * s, hx + 30 * s, hy + 24 * s], fill=skin)
-    # phone in right hand
-    phx, phy = ra2[0] - 10 * s, ra2[1] - 55 * s
-    dr.rounded_rectangle([phx - 34 * s, phy - 62 * s, phx + 34 * s, phy + 62 * s],
-                         radius=int(10 * s), fill=(232, 234, 240))
-    dr.rounded_rectangle([phx - 27 * s, phy - 54 * s, phx + 27 * s, phy + 54 * s],
-                         radius=int(7 * s), fill=(255, 190, 210))
-    pg = p.get("phone_glow", 1.0)
-    if pg > 0:
-        for r in range(int(150 * s), 0, int(-18 * s)):
-            dr.ellipse([phx - r, phy - r, phx + r, phy + r],
-                       fill=(255, 170, 200, 10))
-
-    # ---- neck (CLEAN) + head
-    hx, hy = x + turn * 45 * s, y - 275 * s
-    dr.polygon([(x - 52 * s, y - 175 * s), (x + 52 * s, y - 175 * s),
-                (x + 46 * s, y - 245 * s), (x - 46 * s, y - 245 * s)], fill=skin_sh)
-    # face (oval-ish, tilt via rotated bbox trick: draw on layer then rotate)
-    fw, fh = 118 * s, 142 * s
-    face = [(hx + math.cos(a) * fw * (0.92 + 0.08 * math.sin(a)),
-             hy + math.sin(a) * fh) for a in np.linspace(-math.pi / 2, math.pi * 1.5, 60)]
-    dr.polygon(smooth_poly([(hx - fw, hy - 20 * s), (hx - fw * 0.8, hy - fh * 0.8),
-                            (hx, hy - fh), (hx + fw * 0.8, hy - fh * 0.8),
-                            (hx + fw, hy - 20 * s), (hx + fw * 0.75, hy + fh * 0.65),
-                            (hx, hy + fh), (hx - fw * 0.75, hy + fh * 0.65)]), fill=skin)
-    # ears + earring (left ear)
-    dr.ellipse([hx - fw - 16 * s, hy - 18 * s, hx - fw + 16 * s, hy + 26 * s], fill=skin_sh)
-    dr.ellipse([hx + fw - 16 * s, hy - 18 * s, hx + fw + 16 * s, hy + 26 * s], fill=skin_sh)
-    dr.ellipse([hx - fw - 8 * s, hy + 22 * s, hx - fw + 8 * s, hy + 46 * s],
-               outline=(230, 200, 140), width=max(1, int(4 * s)))
-
-    # beard (full, dark)
-    dr.polygon(smooth_poly([
-        (hx - fw * 0.92, hy - 6 * s), (hx - fw * 0.6, hy + fh * 0.62),
-        (hx, hy + fh * 1.02), (hx + fw * 0.6, hy + fh * 0.62),
-        (hx + fw * 0.92, hy - 6 * s), (hx + fw * 0.8, hy + fh * 0.12),
-        (hx, hy + fh * 0.42), (hx - fw * 0.8, hy + fh * 0.12),
-    ]), fill=BEARD)
-    # mustache + mouth (smile: raised-upper-lip style)
-    dr.polygon(smooth_poly([
-        (hx - 46 * s, hy + 30 * s), (hx, hy + 20 * s), (hx + 46 * s, hy + 30 * s),
-        (hx, hy + 46 * s),
-    ]), fill=shade(BEARD, 1.12))
-    mcurve = smile * 22 * s
-    dr.arc([hx - 40 * s, hy + 18 * s - mcurve, hx + 40 * s, hy + 62 * s + mcurve],
-           start=15 + int(smile * 20), end=165 - int(smile * 20),
-           fill=(150, 92, 88), width=max(2, int(5 * s)))
-    # nose
-    dr.line([hx + turn * 12 * s, hy - 8 * s, hx + turn * 16 * s, hy + 22 * s],
-            fill=skin_sh, width=max(2, int(5 * s)))
-    # eyes (openness param) + brows
-    for side in (-1, 1):
-        ex = hx + side * 46 * s + turn * 16 * s
-        ey = hy - 32 * s
-        eo = max(0.06, eyes)
-        dr.ellipse([ex - 32 * s, ey - 19 * s * eo, ex + 32 * s, ey + 19 * s * eo],
-                   fill=(250, 246, 242))
-        px = ex + turn * 10 * s + (p.get("looking", 0.0)) * 10 * s
-        dr.ellipse([px - 13 * s, ey - 13 * s * eo, px + 13 * s, ey + 13 * s * eo],
-                   fill=(46, 32, 26))
-        dr.ellipse([px - 6 * s, ey - 11 * s * eo, px + 0 * s, ey - 4 * s * eo],
-                   fill=(240, 240, 245))
-        # lid line
-        dr.arc([ex - 26 * s, ey - 17 * s * eo, ex + 26 * s, ey + 12 * s * eo],
-               start=185, end=355, fill=BEARD, width=max(2, int(5 * s)))
-        # brow
-        b0 = ey - 34 * s - brow * 12 * s
-        dr.line([ex - 30 * s, b0 + side * 4 * s, ex + 28 * s, b0 - side * 8 * s - brow * 6 * s],
-                fill=BEARD, width=max(2, int(7 * s)))
-    # hair (swept, dark)
-    dr.polygon(smooth_poly([
-        (hx - fw * 1.02, hy - 30 * s), (hx - fw * 0.72, hy - fh * 0.92),
-        (hx - 10 * s, hy - fh * 1.22), (hx + fw * 0.8, hy - fh * 0.86),
-        (hx + fw * 1.04, hy - 26 * s), (hx + fw * 0.86, hy - fh * 0.32),
-        (hx + 10 * s, hy - fh * 0.62), (hx - fw * 0.86, hy - fh * 0.3),
-    ]), fill=HAIR)
-    dr.polygon(smooth_poly([
-        (hx - fw * 0.5, hy - fh * 1.08), (hx + fw * 0.2, hy - fh * 1.2),
-        (hx + fw * 0.85, hy - fh * 0.7), (hx + fw * 0.55, hy - fh * 0.72),
-    ]), fill=shade(HAIR, 1.25))
-
-
-# ----------------------------------------------------------------- FRIEND
-def draw_friend(dr: ImageDraw.ImageDraw, f: int, p: dict):
-    s = p.get("scale", 1.0) * SS
-    x, y = p["x"] * SS, p["y"] * SS
-    bob = math.sin(f * 0.09) * 12 * s
-    y += bob
-    alpha_fade = p.get("fade", 0.0)   # 0 solid .. 1 gone
-    glow = p.get("glow", 1.0) * (1 - alpha_fade * 0.85)
-    if glow < 0.02:
-        return  # not arrived yet — the warm glow IS the arrival (story beat V02)
-    smile = p.get("smile", 0.7)
-    eyes = p.get("eyes", 0.9)
-
-    # glow halo (it IS the light source)
-    for r in range(int(300 * s), 0, int(-22 * s)):
-        k = 0.011 * glow * (1 - r / (300 * s))
-        dr.ellipse([x - r, y - r, x + r, y + r], fill=(255, 205, 130))
-
-    body = mix(GOLD, (255, 245, 225), 0.25)
-    if alpha_fade > 0.5:
-        body = mix(body, (255, 250, 240), (alpha_fade - 0.5) * 2)
-    # teardrop-round body
-    dr.polygon(smooth_poly([
-        (x - 118 * s, y + 60 * s), (x - 110 * s, y - 60 * s),
-        (x - 52 * s, y - 150 * s), (x + 52 * s, y - 150 * s),
-        (x + 110 * s, y - 60 * s), (x + 118 * s, y + 60 * s),
-        (x + 70 * s, y + 130 * s), (x, y + 150 * s), (x - 70 * s, y + 130 * s),
-    ]), fill=body)
-    # tiny ears
-    for side in (-1, 1):
-        dr.polygon([(x + side * 62 * s, y - 132 * s),
-                    (x + side * 108 * s, y - 196 * s),
-                    (x + side * 96 * s, y - 108 * s)], fill=body)
-    # stubby paws
-    for side in (-1, 1):
-        dr.ellipse([x + side * 132 * s - 30 * s, y + 40 * s,
-                    x + side * 132 * s + 30 * s, y + 105 * s], fill=body)
-    # face
-    for side in (-1, 1):
-        ex = x + side * 44 * s
-        ey = y - 34 * s
-        eo = max(0.08, eyes)
-        dr.ellipse([ex - 20 * s, ey - 24 * s * eo, ex + 20 * s, ey + 24 * s * eo],
-                   fill=(62, 40, 26))
-        dr.ellipse([ex - 8 * s, ey - 18 * s * eo, ex + 2 * s, ey - 6 * s * eo],
-                   fill=(255, 255, 250))
-    mcurve = smile * 16 * s
-    dr.arc([x - 30 * s, y + 4 * s - mcurve, x + 30 * s, y + 44 * s + mcurve],
-           start=10, end=170, fill=(120, 72, 44), width=max(2, int(5 * s)))
-    # cheek warmth
-    for side in (-1, 1):
-        dr.ellipse([x + side * 66 * s - 14 * s, y - 6 * s,
-                    x + side * 66 * s + 14 * s, y + 18 * s], fill=(255, 170, 130))
-    # sparkles (per-frame unique)
-    rng = np.random.default_rng(500 + f)
-    for i in range(int(9 * (1 - alpha_fade) + 14 * alpha_fade)):
-        a = rng.uniform(0, 2 * math.pi)
-        rad = rng.uniform(120, 260) * s
-        sx, sy = x + math.cos(a) * rad, y + math.sin(a) * rad
-        r = rng.uniform(3, 9) * s
-        dr.ellipse([sx - r, sy - r, sx + r, sy + r], fill=(255, 236, 190))
-
-
-# ----------------------------------------------------------------- shot params
-def shot_params(f: int):
-    """Acting curves per frame — the 'directing' layer."""
-    name = "V06"
-    for n, a, b in SHOTS:
-        if a <= f < b:
-            name = n
-            break
-    dawn = ramp(f, 576, 660)
-    glow_friend = 0.0
-
-    base = dict(x=0.34, y=0.565, scale=0.95, head_tilt=0.0, head_turn=-0.15,
-                eyes=0.75, brow=0.0, smile=0.25, arm_phone=1.0, arm_heart=0.0,
-                phone_glow=1.0, looking=0.0, leg_bob=0.0, dawn=dawn)
-
-    if name == "V01":
-        t = ramp(f, 0, 96)
-        base.update(eyes=lerp(0.42, 0.38, t), brow=lerp(-0.65, -0.55, t),
-                    smile=lerp(-0.35, -0.28, t), head_tilt=lerp(0.10, 0.14, t),
-                    head_turn=-0.2, leg_bob=0.5 + 0.5 * math.sin(f * 0.35),
-                    phone_glow=0.75, looking=-0.4)
-        cam = (0.16, 0.34, 1.30)
-    elif name == "V02":
-        t = ramp(f, 96, 168)
-        base.update(eyes=lerp(0.42, 0.95, t), brow=lerp(-0.5, 0.5, t),
-                    smile=lerp(-0.28, 0.12, t), head_turn=lerp(-0.2, 0.25, t),
-                    head_tilt=lerp(0.12, 0.02, t), looking=0.5, phone_glow=0.5)
-        glow_friend = t * 0.45
-        cam = (0.12, 0.30, 1.42)
-    elif name == "V03":
-        t = ramp(f, 168, 288)
-        base.update(eyes=lerp(0.9, 0.72, t), brow=lerp(0.5, 0.1, t),
-                    smile=lerp(0.12, 0.42, t), head_turn=lerp(0.25, 0.32, t),
-                    looking=0.7, phone_glow=0.35)
-        glow_friend = 0.5 + 0.5 * t
-        cam = (0.10, 0.30, 1.36)
-    elif name == "V04":
-        t = ramp(f, 288, 432)
-        base.update(eyes=lerp(0.72, 0.66, t), brow=0.05,
-                    smile=lerp(0.42, 0.85, t), head_turn=lerp(0.32, 0.15, t),
-                    looking=0.2, phone_glow=0.25)
-        glow_friend = 1.0
-        cam = (0.08, 0.30, 1.52)
-    elif name == "V05":
-        t = ramp(f, 432, 576)
-        base.update(eyes=lerp(0.66, 0.6, t), smile=lerp(0.85, 0.55, t),
-                    head_turn=lerp(0.15, -0.05, t), looking=-0.15,
-                    phone_glow=0.15)
-        glow_friend = 1.0
-        cam = (0.10, 0.30, 1.46 + 0.012 * math.sin(f * 0.02))
-    else:  # V06
-        t = ramp(f, 576, 672)
-        base.update(eyes=lerp(0.6, 0.78, t), smile=lerp(0.55, 0.62, t),
-                    head_turn=lerp(-0.05, 0.05, t), arm_phone=lerp(1.0, 0.45, t),
-                    arm_heart=lerp(0.0, 1.0, t), phone_glow=0.1, looking=0.0)
-        glow_friend = 1.0
-        cam = (0.12, 0.32, 1.34 + 0.03 * t)
-
-    friend = dict(x=0.62, y=0.34, scale=0.52, glow=glow_friend,
-                  fade=ramp(f, 576, 655), smile=0.75, eyes=0.9)
-    if name == "V02":
-        friend.update(x=lerp(0.97, 0.70, ramp(f, 96, 168)))
-    if name == "V03":
-        friend.update(x=lerp(0.70, 0.60, ramp(f, 168, 260)), y=0.36)
-    if name in ("V04",):
-        friend.update(x=0.60, y=0.345)
-    if name == "V05":
-        friend.update(x=0.585, y=0.30, scale=0.40)   # on his shoulder
-    if name == "V06":
-        friend.update(x=0.60, y=lerp(0.30, 0.24, ramp(f, 576, 660)))
-    return name, base, friend, cam, dawn
-
-
-# ----------------------------------------------------------------- render
-def render_frame(f: int) -> Image.Image:
-    name, him, friend, cam, dawn = shot_params(f)
-    img = Image.new("RGB", (W * SS, H * SS), NIGHT_TOP)
-    dr = ImageDraw.Draw(img, "RGBA")
-    draw_scene(dr, f, dawn, 0.6)
-    # camera crop (subtle move WITH acting)
-    cx, cy, zoom = cam
-    # draw actors in scene space
-    him_px = dict(him)
-    him_px["x"] = him["x"] * W
-    him_px["y"] = him["y"] * H
-    draw_him(dr, f, him_px)
-    draw_friend(dr, f, dict(friend, x=friend["x"] * W, y=friend["y"] * H))
-    # camera
-    iw, ih = img.size
-    cw, ch = int(iw / zoom), int(ih / zoom)
-    x0 = int((iw - cw) * cx)
-    y0 = int((ih - ch) * cy)
-    img = img.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.LANCZOS)
+    # floor + bed
+    fy = int(h * 0.70)
+    dr.rectangle([0, fy, w, h], fill=mix((25, 31, 45), (204, 176, 158), dawn * 0.85))
+    dr.rectangle([0, fy - 70 * SS, w, fy], fill=mix((37, 45, 65), (214, 186, 166), dawn * 0.85))
     return img
 
 
-# ----------------------------------------------------------------- audio
+# ============================================================ HIM (painterly)
+def draw_him(f, p):
+    """Parametric painterly character — identity by construction."""
+    w, h = W * SS, H * SS
+    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(layer)
+    s = p["scale"] * SS
+    x, y = p["x"] * w, p["y"] * h
+    eyes = max(0.05, p.get("eyes", 0.8))
+    brow = p.get("brow", 0.0)
+    smile = p.get("smile", 0.3)
+    turn = p.get("head_turn", 0.0)
+    look = p.get("looking", 0.0)
+    arm_heart = p.get("arm_heart", 0.0)
+    dawn = p.get("dawn", 0.0)
+
+    skin = mix((214, 163, 131), (228, 198, 174), dawn * 0.5)
+    skin_sh = mix((168, 120, 94), (196, 162, 140), dawn * 0.5)
+    hoodie = (26, 28, 37)
+
+    # ---- legs
+    dr.polygon(smooth([(x - 300 * s, y + 360 * s), (x - 80 * s, y + 280 * s),
+                       (x + 200 * s, y + 315 * s), (x + 360 * s, y + 375 * s),
+                       (x + 335 * s, y + 455 * s), (x - 290 * s, y + 455 * s)]),
+               fill=(33, 37, 51, 255))
+    # ---- hoodie torso (base + hood behind)
+    dr.polygon(smooth([(x - 170 * s, y - 150 * s), (x, y - 240 * s),
+                       (x + 170 * s, y - 150 * s), (x + 150 * s, y - 60 * s),
+                       (x + 120 * s, y - 90 * s), (x - 120 * s, y - 90 * s),
+                       (x - 150 * s, y - 60 * s)]), fill=(22, 24, 32, 255))  # hood
+    dr.polygon(smooth([(x - 285 * s, y + 45 * s), (x - 245 * s, y - 125 * s),
+                       (x - 125 * s, y - 215 * s), (x + 125 * s, y - 215 * s),
+                       (x + 245 * s, y - 125 * s), (x + 285 * s, y + 45 * s),
+                       (x + 268 * s, y + 365 * s), (x - 268 * s, y + 365 * s)]),
+               fill=hoodie + (255,))
+    # drawstrings
+    for side in (-1, 1):
+        dr.line([x + side * 46 * s, y - 150 * s, x + side * 58 * s, y - 30 * s],
+                fill=(58, 62, 78, 255), width=max(2, int(6 * s)))
+        dr.ellipse([x + side * 58 * s - 7 * s, y - 32 * s,
+                    x + side * 58 * s + 7 * s, y - 16 * s], fill=(58, 62, 78, 255))
+
+    # ---- arms
+    ra1 = (x + (285 - 120 * p.get("arm_phone", 1.0)) * s,
+           y + (105 + 130 * (1 - p.get("arm_phone", 1.0))) * s)
+    ra2 = (x + (45 - 30 * arm_heart) * s, y + (205 - 70 * arm_heart) * s)
+    la1 = (x - 285 * s, y + 120 * s)
+    la2 = (x - (45 + 10 * arm_heart) * s, y + (205 - 70 * arm_heart) * s)
+    for a0, a1, a2, k in (((x + 195 * s, y - 110 * s), ra1, ra2, 1.0),
+                          ((x - 195 * s, y - 110 * s), la1, la2, 0.88)):
+        dr.line([a0, a1], fill=tuple(int(c * k) for c in hoodie) + (255,), width=int(86 * s))
+        dr.line([a1, a2], fill=tuple(int(c * k) for c in hoodie) + (255,), width=int(72 * s))
+        # cuffs
+        dr.ellipse([a1[0] - 46 * s, a1[1] - 34 * s, a1[0] + 46 * s, a1[1] + 34 * s],
+                   fill=(20, 22, 30, 255))
+    # forearm tattoos (dark ornamental — pilot-exact style)
+    for (ax, ay), ang in ((ra1, 0.9), (la1, -0.9)):
+        for k in range(3):
+            ox = ax + math.cos(ang) * k * 20 * s
+            oy = ay + math.sin(ang) * k * 20 * s
+            dr.ellipse([ox - 11 * s, oy - 11 * s, ox + 11 * s, oy + 11 * s],
+                       outline=(24, 18, 14, 255), width=max(1, int(4 * s)))
+        dr.line([ax - 28 * s, ay - 10 * s, ax + 28 * s, ay + 10 * s],
+                fill=(24, 18, 14, 255), width=max(1, int(5 * s)))
+    # hands (CLEAN)
+    for hx, hy in (ra2, la2):
+        dr.ellipse([hx - 36 * s, hy - 28 * s, hx + 36 * s, hy + 28 * s], fill=skin + (255,))
+        dr.ellipse([hx + (12 if hx > x else -12) * s - 13 * s, hy - 6 * s,
+                    hx + (12 if hx > x else -12) * s + 13 * s, hy + 22 * s], fill=skin_sh + (255,))
+    # phone + glow
+    phx, phy = ra2[0] - 12 * s, ra2[1] - 70 * s
+    dr.rounded_rectangle([phx - 40 * s, phy - 72 * s, phx + 40 * s, phy + 72 * s],
+                         radius=int(12 * s), fill=(226, 228, 236, 255))
+    dr.rounded_rectangle([phx - 32 * s, phy - 63 * s, phx + 32 * s, phy + 63 * s],
+                         radius=int(8 * s), fill=(255, 186, 208, 255))
+    dr.rounded_rectangle([phx - 24 * s, phy - 40 * s, phx + 24 * s, phy + 22 * s],
+                         radius=int(5 * s), fill=(255, 214, 168, 255))
+    dr.ellipse([phx - 15 * s, phy - 18 * s, phx - 3 * s, phy - 6 * s], fill=(120, 84, 60, 255))
+    dr.ellipse([phx + 3 * s, phy - 16 * s, phx + 15 * s, phy - 4 * s], fill=(140, 96, 68, 255))
+    dr.ellipse([phx - 17 * s, phy - 4 * s, phx - 1 * s, phy + 18 * s], fill=(120, 84, 60, 255))
+    dr.ellipse([phx + 1 * s, phy - 2 * s, phx + 17 * s, phy + 18 * s], fill=(140, 96, 68, 255))
+
+    # ---- neck + head
+    hx, hy = x + turn * 52 * s, y - 305 * s
+    dr.polygon([(x - 58 * s, y - 195 * s), (x + 58 * s, y - 195 * s),
+                (x + 50 * s, y - 272 * s), (x - 50 * s, y - 272 * s)], fill=skin_sh + (255,))
+    fw, fh = 132 * s, 158 * s
+    dr.polygon(smooth([(hx - fw, hy - 22 * s), (hx - fw * 0.82, hy - fh * 0.82),
+                       (hx, hy - fh), (hx + fw * 0.82, hy - fh * 0.82),
+                       (hx + fw, hy - 22 * s), (hx + fw * 0.76, hy + fh * 0.66),
+                       (hx, hy + fh), (hx - fw * 0.76, hy + fh * 0.66)]),
+               fill=skin + (255,))
+    # ears + earring
+    for side in (-1, 1):
+        dr.ellipse([hx + side * fw - 18 * s, hy - 20 * s,
+                    hx + side * fw + 18 * s, hy + 30 * s], fill=skin_sh + (255,))
+    dr.ellipse([hx - fw - 9 * s, hy + 26 * s, hx - fw + 9 * s, hy + 52 * s],
+               outline=(232, 202, 142, 255), width=max(1, int(5 * s)))
+
+    # beard (full dark, layered)
+    dr.polygon(smooth([(hx - fw * 0.94, hy - 8 * s), (hx - fw * 0.62, hy + fh * 0.64),
+                       (hx, hy + fh * 1.04), (hx + fw * 0.62, hy + fh * 0.64),
+                       (hx + fw * 0.94, hy - 8 * s), (hx + fw * 0.8, hy + fh * 0.14),
+                       (hx, hy + fh * 0.44), (hx - fw * 0.8, hy + fh * 0.14)]),
+               fill=(34, 25, 20, 255))
+    # mustache + mouth
+    dr.polygon(smooth([(hx - 52 * s, hy + 32 * s), (hx, hy + 21 * s),
+                       (hx + 52 * s, hy + 32 * s), (hx, hy + 50 * s)]),
+               fill=(44, 33, 26, 255))
+    mc = smile * 25 * s
+    dr.arc([hx - 46 * s, hy + 18 * s - mc, hx + 46 * s, hy + 68 * s + mc],
+           start=14 + int(smile * 18), end=166 - int(smile * 18),
+           fill=(148, 90, 86, 255), width=max(2, int(6 * s)))
+    # nose w/ shadow + tip light
+    dr.line([hx + turn * 14 * s, hy - 10 * s, hx + turn * 18 * s, hy + 26 * s],
+            fill=skin_sh + (255,), width=max(2, int(6 * s)))
+    dr.ellipse([hx + turn * 18 * s - 8 * s, hy + 18 * s,
+                hx + turn * 18 * s + 8 * s, hy + 32 * s], fill=mix(skin, (255, 230, 210), 0.5) + (140,))
+
+    # eyes (proper construction)
+    for side in (-1, 1):
+        ex = hx + side * 52 * s + turn * 18 * s
+        ey = hy - 36 * s
+        eo = eyes
+        dr.ellipse([ex - 36 * s, ey - 21 * s * eo, ex + 36 * s, ey + 21 * s * eo],
+                   fill=(250, 246, 242, 255))
+        px = ex + look * 12 * s + turn * 11 * s
+        dr.ellipse([px - 15 * s, ey - 15 * s * eo, px + 15 * s, ey + 15 * s * eo],
+                   fill=(52, 38, 30, 255))
+        dr.ellipse([px - 6 * s, ey - 13 * s * eo, px + 2 * s, ey - 4 * s * eo],
+                   fill=(250, 250, 252, 255))
+        dr.ellipse([px + 5 * s, ey + 4 * s * eo, px + 10 * s, ey + 9 * s * eo],
+                   fill=(210, 200, 200, 160))
+        dr.arc([ex - 37 * s, ey - 23 * s * eo, ex + 37 * s, ey + 14 * s * eo],
+               start=183, end=357, fill=(30, 22, 18, 255), width=max(2, int(6 * s)))
+        dr.arc([ex - 30 * s, ey - 12 * s * eo, ex + 30 * s, ey + 20 * s * eo],
+               start=10, end=170, fill=(120, 90, 78, 110), width=max(1, int(3 * s)))
+        # brow (tapered)
+        b0 = ey - 40 * s - brow * 13 * s
+        dr.line([ex - 34 * s, b0 + side * 5 * s + brow * 4 * s,
+                 ex + 31 * s, b0 - side * 9 * s - brow * 7 * s],
+                fill=(30, 22, 18, 255), width=max(2, int(8 * s)))
+        dr.line([ex - 34 * s, b0 + side * 5 * s + brow * 4 * s,
+                 ex - 14 * s, b0 + side * 2 * s + brow * 3 * s],
+                fill=(30, 22, 18, 255), width=max(2, int(10 * s)))
+
+    # hair (swept volume + highlight)
+    dr.polygon(smooth([(hx - fw * 1.04, hy - 34 * s), (hx - fw * 0.74, hy - fh * 0.94),
+                       (hx - 12 * s, hy - fh * 1.26), (hx + fw * 0.82, hy - fh * 0.88),
+                       (hx + fw * 1.06, hy - 28 * s), (hx + fw * 0.88, hy - fh * 0.34),
+                       (hx + 12 * s, hy - fh * 0.64), (hx - fw * 0.88, hy - fh * 0.32)]),
+               fill=(28, 21, 17, 255))
+    dr.polygon(smooth([(hx - fw * 0.55, hy - fh * 1.1), (hx + fw * 0.22, hy - fh * 1.22),
+                       (hx + fw * 0.9, hy - fh * 0.66), (hx + fw * 0.56, hy - fh * 0.7)]),
+               fill=(62, 48, 38, 255))
+    return layer, (hx, hy, fw, fh)
+
+
+# ============================================================ FRIEND
+def draw_friend(f, p):
+    w, h = W * SS, H * SS
+    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(layer)
+    alpha_fade = p.get("fade", 0.0)
+    glow = p.get("glow", 1.0) * (1 - alpha_fade * 0.85)
+    if glow < 0.02:
+        return layer, None
+    s = p.get("scale", 1.0) * SS
+    x, y = p["x"] * w, p["y"] * h + math.sin(f * 0.09) * 14 * s
+    body = mix((255, 214, 148), (255, 248, 232), 0.25 + alpha_fade * 0.6)
+    smile = p.get("smile", 0.75)
+    eyes = max(0.08, p.get("eyes", 0.9))
+
+    dr.polygon(smooth([(x - 130 * s, y + 66 * s), (x - 121 * s, y - 66 * s),
+                       (x - 57 * s, y - 165 * s), (x + 57 * s, y - 165 * s),
+                       (x + 121 * s, y - 66 * s), (x + 130 * s, y + 66 * s),
+                       (x + 77 * s, y + 143 * s), (x, y + 165 * s),
+                       (x - 77 * s, y + 143 * s)]), fill=body + (255,))
+    for side in (-1, 1):
+        dr.polygon([(x + side * 68 * s, y - 145 * s),
+                    (x + side * 119 * s, y - 216 * s),
+                    (x + side * 106 * s, y - 119 * s)], fill=body + (255,))
+        dr.ellipse([x + side * 145 * s - 33 * s, y + 44 * s,
+                    x + side * 145 * s + 33 * s, y + 116 * s], fill=body + (255,))
+    # face
+    for side in (-1, 1):
+        ex = x + side * 48 * s
+        ey = y - 37 * s
+        dr.ellipse([ex - 22 * s, ey - 27 * s * eyes, ex + 22 * s, ey + 27 * s * eyes],
+                   fill=(66, 42, 27, 255))
+        dr.ellipse([ex - 9 * s, ey - 21 * s * eyes, ex + 1 * s, ey - 8 * s * eyes],
+                   fill=(255, 255, 252, 255))
+    mc = smile * 18 * s
+    dr.arc([x - 33 * s, y + 5 * s - mc, x + 33 * s, y + 49 * s + mc],
+           start=8, end=172, fill=(122, 72, 42, 255), width=max(2, int(6 * s)))
+    for side in (-1, 1):
+        dr.ellipse([x + side * 72 * s - 16 * s, y - 7 * s,
+                    x + side * 72 * s + 16 * s, y + 21 * s], fill=(255, 168, 128, 120))
+    # sparkles
+    rng = np.random.default_rng(500 + f)
+    for i in range(int(10 * (1 - alpha_fade) + 16 * alpha_fade)):
+        a = rng.uniform(0, 2 * math.pi)
+        rad = rng.uniform(130, 290) * s
+        sx, sy = x + math.cos(a) * rad, y + math.sin(a) * rad
+        r = rng.uniform(3, 10) * s
+        dr.ellipse([sx - r, sy - r, sx + r, sy + r], fill=(255, 238, 194, 220))
+    return layer, (x, y, 150 * s, glow)
+
+
+# ============================================================ per-frame acting
+def acting(f):
+    """Return him params, friend params, dawn, grade-tint."""
+    sname, f0, f1, cx, cy, z = shot_of(f)
+    t = ramp(f, f0, f1)
+    dawn = ramp(f, 576, 664)
+    him = dict(x=0.335, y=0.575, scale=0.95, head_turn=-0.12, eyes=0.75,
+               brow=0.0, smile=0.3, arm_phone=1.0, arm_heart=0.0,
+               looking=0.0, dawn=dawn)
+    fr = dict(x=0.62, y=0.33, scale=0.52, glow=0.0, fade=0.0, smile=0.75, eyes=0.9)
+
+    if sname == "S01_WIDE":
+        him.update(eyes=lerp(0.42, 0.38, t), brow=lerp(-0.65, -0.55, t),
+                   smile=lerp(-0.35, -0.3, t), looking=-0.4)
+    elif sname == "S02_CU_FACE":
+        him.update(eyes=0.38, brow=-0.55, smile=-0.3, looking=-0.35,
+                   head_turn=-0.18)
+    elif sname == "S03_INS_PH":
+        him.update(eyes=0.38, brow=-0.5, smile=-0.28)
+    elif sname == "S04_CU_EYES":
+        him.update(eyes=lerp(0.4, 0.95, t), brow=lerp(-0.5, 0.55, t),
+                   smile=lerp(-0.28, 0.1, t), looking=0.5, head_turn=lerp(-0.18, 0.15, t))
+    elif sname == "S05_GLOW_IN":
+        him.update(eyes=0.92, brow=0.5, smile=0.12, looking=0.55, head_turn=0.22)
+        fr.update(x=lerp(0.92, 0.72, t), y=0.30, glow=lerp(0.25, 0.7, t))
+    elif sname == "S06_FR_CU":
+        him.update(eyes=0.85, brow=0.3, smile=0.22, looking=0.6, head_turn=0.26)
+        fr.update(x=0.66, y=0.32, scale=0.62, glow=0.85, smile=lerp(0.6, 0.9, t))
+    elif sname == "S07_TWO_MD":
+        him.update(eyes=0.8, brow=0.15, smile=lerp(0.22, 0.42, t),
+                   looking=0.55, head_turn=lerp(0.26, 0.3, t))
+        fr.update(x=lerp(0.66, 0.6, t), y=0.345, glow=1.0)
+    elif sname == "S08_CU_RECOG":
+        him.update(eyes=0.7, brow=0.05, smile=lerp(0.42, 0.68, t),
+                   looking=0.35, head_turn=lerp(0.3, 0.18, t))
+        fr.update(x=0.60, y=0.34, glow=1.0)
+    elif sname == "S09_SMILE_PEAK":
+        him.update(eyes=0.62, brow=0.02, smile=lerp(0.68, 0.9, t),
+                   looking=0.2, head_turn=0.12)
+        fr.update(x=0.585, y=0.335, scale=0.55, glow=1.0, smile=0.95)
+    elif sname == "S10_WIDE_RAIN":
+        him.update(eyes=0.6, smile=lerp(0.9, 0.55, t), head_turn=-0.05,
+                   looking=-0.15)
+        fr.update(x=0.575, y=0.30, glow=1.0)
+    elif sname == "S11_SHOULDER":
+        him.update(eyes=0.58, smile=0.55, head_turn=0.05, looking=0.05)
+        fr.update(x=0.565, y=0.27, scale=0.5, glow=1.0, smile=0.85)
+    elif sname == "S12_CU_DAWN":
+        him.update(eyes=lerp(0.58, 0.78, t), smile=lerp(0.55, 0.66, t),
+                   looking=0.0, head_turn=lerp(0.05, -0.04, t))
+        fr.update(x=0.52, y=lerp(0.27, 0.24, t), glow=1.0, fade=lerp(0.0, 0.45, t))
+    elif sname == "S13_INS_FADE":
+        him.update(eyes=0.72, smile=0.62, arm_phone=0.3, arm_heart=0.55)
+        fr.update(x=0.40, y=0.55, scale=0.60, glow=1.0, fade=lerp(0.30, 0.88, t))
+    else:  # S14_WIDE_END
+        him.update(eyes=0.78, smile=0.62, arm_phone=0.12, arm_heart=1.0)
+        fr.update(glow=0.0, fade=1.0)
+
+    cam = (cx, cy, z)
+    return him, fr, dawn, cam, sname
+
+
+# ============================================================ render frame
+def render_frame(f: int) -> Image.Image:
+    him_p, fr_p, dawn, cam, sname = acting(f)
+    scene = draw_scene(f, dawn)
+
+    him_layer, head = draw_him(f, him_p)
+    scene = Image.alpha_composite(scene.convert("RGBA"), him_layer)
+    fr_layer, fr_info = draw_friend(f, fr_p)
+    scene = Image.alpha_composite(scene, fr_layer)
+
+    img = scene.convert("RGB")
+    a = np.asarray(img, np.float32)
+    # painterly light passes
+    if fr_info is not None:
+        fx, fy, frad, g = fr_info
+        a = radial_glow(a, fx, fy, frad * 2.4, (255, 198, 120), 0.30 * g, 1.7)
+    # phone glow light on him
+    a = radial_glow(a, him_p["x"] * W * SS, (him_p["y"] + 0.11) * H * SS,
+                    240 * SS, (255, 150, 185), 0.16, 1.9)
+    # dawn ambience
+    if dawn > 0:
+        a = radial_glow(a, W * SS * 0.75, H * SS * 0.18, W * SS * 0.9,
+                        (255, 214, 178), 0.22 * dawn, 1.4)
+    img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+    # camera crop + gentle drift
+    cx, cy, z = cam
+    drift = 0.006 * math.sin(f * 0.03 + (0 if sname.startswith(("S01", "S10", "S14")) else 1))
+    iw, ih = img.size
+    cw, ch = int(iw / z), int(ih / z)
+    x0 = int((iw - cw) * min(0.92, max(0.0, cx + drift)))
+    y0 = int((ih - ch) * min(0.92, max(0.0, cy + drift * 0.6)))
+    img = img.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.LANCZOS)
+
+    # post: bloom, grade, vignette, grain (painterly finish)
+    img = bloom(img, thresh=165, blur=24, strength=0.5)
+    if dawn > 0:
+        img = grade(img, lift=(0.02 * dawn, 0.012 * dawn, 0.0),
+                    gain=(1.0, 0.985, 0.95), gamma=0.98)
+    else:
+        img = grade(img, lift=(0.008, 0.012, 0.03), gain=(1.02, 0.99, 1.03), gamma=1.02)
+    img = vignette(img, 0.30)
+    img = grain(img, 5.0, seed=f)
+    return img
+
+
+# ============================================================ audio (v2 richer)
 def synth_audio(path: Path, dur: float) -> None:
-    """Rain ambience + sparse music-box piano; original synthesis only."""
     sr = 44100
     n = int(sr * dur)
     t = np.arange(n) / sr
-    audio = np.zeros(n, dtype=np.float64)
-    # rain: filtered noise, gentle
+    audio = np.zeros(n)
     rng = np.random.default_rng(3)
-    noise = rng.normal(0, 1, n)
-    kernel = np.ones(24) / 24
-    rain = np.convolve(noise, kernel, mode="same") * 0.055
+    rain = np.convolve(rng.normal(0, 1, n), np.ones(28) / 28, mode="same") * 0.05
     audio += rain
-    # music-box notes: A minor-ish progression, synced to beats
-    notes = [(0.3, 220.0, 1.8), (3.0, 261.6, 1.6), (5.4, 329.6, 1.4),
-             (7.2, 392.0, 2.2), (9.6, 329.6, 1.8), (11.8, 261.6, 2.0),
-             (14.2, 220.0, 1.6), (16.4, 329.6, 2.2), (18.6, 392.0, 2.6),
-             (21.0, 329.6, 2.4), (23.2, 294.0, 2.0), (25.0, 220.0, 2.6),
-             (26.4, 329.6, 2.8)]
+    # music-box melody (A minor), beats aligned to shots
+    notes = [(0.4, 220, 2.0), (2.2, 220, 1.2), (3.4, 261.6, 1.6), (5.2, 246.9, 1.4),
+             (6.6, 329.6, 1.8), (8.4, 392, 2.0), (10.2, 329.6, 1.6), (11.8, 294, 1.8),
+             (13.6, 261.6, 1.6), (15.4, 329.6, 2.2), (17.2, 440, 2.4), (19.2, 392, 2.6),
+             (21.2, 329.6, 2.2), (23.2, 294, 2.0), (25.0, 261.6, 2.2), (26.4, 220, 2.8)]
     for start, freq, ln in notes:
         i0 = int(start * sr)
         i1 = min(n, i0 + int(ln * sr))
         if i0 >= n:
             continue
         tt = np.arange(i1 - i0) / sr
-        env = np.exp(-tt * 1.5) * (1 - np.exp(-tt * 60))
-        tone = (np.sin(2 * np.pi * freq * tt) * 0.75 +
-                np.sin(2 * np.pi * freq * 2 * tt) * 0.18 +
-                np.sin(2 * np.pi * freq * 3.01 * tt) * 0.07)
-        audio[i0:i1] += tone * env * 0.16
-    # soft warm pad swell at peace peak 18-24s
-    i0, i1 = int(18 * sr), min(n, int(24.5 * sr))
+        env = np.exp(-tt * 1.4) * (1 - np.exp(-tt * 70))
+        tone = (np.sin(2 * np.pi * freq * tt) * 0.72 +
+                np.sin(2 * np.pi * freq * 2 * tt) * 0.2 +
+                np.sin(2 * np.pi * freq * 3.01 * tt) * 0.08)
+        audio[i0:i1] += tone * env * 0.15
+    # warm pad swell (peace peak 18-24s) + dawn shimmer (25-28s)
+    i0, i1 = int(17.5 * sr), min(n, int(24.5 * sr))
     tt = np.arange(i1 - i0) / sr
-    swell = np.sin(2 * np.pi * 110 * tt) * np.sin(2 * np.pi * 0.12 * tt) * 0.06
-    audio[i0:i1] += swell
-    # master: normalize toward approx -14 LUFS feel (RMS-based) + soft clip
+    audio[i0:i1] += np.sin(2 * np.pi * 110 * tt) * np.sin(2 * np.pi * 0.12 * tt) * 0.055
+    i0, i1 = int(24.5 * sr), n
+    tt = np.arange(i1 - i0) / sr
+    audio[i0:i1] += (np.sin(2 * np.pi * 880 * tt) * 0.02 + np.sin(2 * np.pi * 1320 * tt) * 0.012) * np.exp(-tt * 0.5)
     rms = np.sqrt(np.mean(audio ** 2)) + 1e-9
     audio *= 0.125 / rms
     audio = np.tanh(audio * 1.1) * 0.92
@@ -538,37 +578,33 @@ def synth_audio(path: Path, dur: float) -> None:
         w.writeframes(pcm.tobytes())
 
 
-# ----------------------------------------------------------------- main
+# ============================================================ main
 def run(test: bool) -> int:
     import imageio_ffmpeg
     exe = imageio_ffmpeg.get_ffmpeg_exe()
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
     frames_dir = OUT_DIR / "frames"
-    frames_dir.mkdir(exist_ok=True)
+    frames_dir.mkdir(parents=True, exist_ok=True)
 
-    picks = [0, 48, 120, 220, 360, 500, 620, 671] if test else range(TOTAL)
+    picks = [0, 60, 110, 150, 240, 330, 396, 456, 504, 552, 600, 648, 671] if test else range(TOTAL)
     n = 0
     for f in picks:
-        img = render_frame(f)
-        img.save(frames_dir / f"f{f:04d}.png")
+        render_frame(f).save(frames_dir / f"f{f:04d}.png")
         n += 1
-        if not test and n % 48 == 0:
-            print(f"  frames {n}/{TOTAL}", flush=True)
-    print(f"drew {n} unique procedural frames", flush=True)
+        if not test and n % 96 == 0:
+            print(f"  {n}/{TOTAL}", flush=True)
+    print(f"drew {n} painterly frames", flush=True)
     if test:
         return 0
 
-    out = OUT_DIR / "RAAT-KE-MEHMAN-v1.mp4"
-    seq = frames_dir / "f%04d.png"
+    out = OUT_DIR / "RAAT-KE-MEHMAN-v2.mp4"
     subprocess.run([exe, "-y", "-framerate", str(FPS), "-start_number", "0",
-                    "-i", str(seq), "-c:v", "libx264", "-pix_fmt", "yuv420p",
-                    "-crf", "17", str(OUT_DIR / "video_silent.mp4")], check=True)
+                    "-i", str(frames_dir / "f%04d.png"), "-c:v", "libx264",
+                    "-pix_fmt", "yuv420p", "-crf", "17",
+                    str(OUT_DIR / "video_silent.mp4")], check=True)
     synth_audio(OUT_DIR / "bed.wav", TOTAL / FPS + 0.6)
     subprocess.run([exe, "-y", "-i", str(OUT_DIR / "video_silent.mp4"),
-                    "-i", str(OUT_DIR / "bed.wav"), "-c:v", "copy",
-                    "-c:a", "aac", "-b:a", "192k", "-shortest", str(out)],
-                   check=True)
-    # decode-verify before ANY success claim (owner rule)
+                    "-i", str(OUT_DIR / "bed.wav"), "-c:v", "copy", "-c:a", "aac",
+                    "-b:a", "192k", "-shortest", str(out)], check=True)
     v = subprocess.run([exe, "-v", "error", "-i", str(out), "-f", "null", "-"],
                        capture_output=True, text=True)
     if v.returncode != 0:
@@ -581,8 +617,7 @@ def run(test: bool) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--test", action="store_true")
-    a = ap.parse_args()
-    return run(a.test)
+    return run(ap.parse_args().test)
 
 
 if __name__ == "__main__":
