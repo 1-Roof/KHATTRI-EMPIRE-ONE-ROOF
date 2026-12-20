@@ -1,6 +1,5 @@
 {
   "used_topic_ids": [
-    "secrecy-architecture",
     "rage-addiction",
     "compartmentalising",
     "debt-of-favour",
@@ -82,6 +81,7 @@
     "manufactured-urgency",
     "relationship-audit",
     "grey-rocking",
-    "third-party-proxy"
+    "third-party-proxy",
+    "secrecy-architecture"
   ]
 }
