@@ -16,19 +16,25 @@ class TestInstagramReadinessGate(unittest.TestCase):
         # cross-posted from CH2, so it has no CH2 rights-clearance dependency
         # like CH3/Facebook do) rendered and promoted a real first post via
         # scripts/instagram_asset_render_engine.py.
+        # UPDATE 2026-12-21 (owner order "ghatiya delete jo publish nahi hui"):
+        # the rejected first-post render + draft — the files declared by
+        # instagram/production/first-post-manifest.json — were deleted as
+        # unpublished ghatiya deliveries, so first_post_ready is honestly NOT
+        # met until an accepted real first post exists. 80/100 IN_PROGRESS is
+        # the true current state; the gate must never score deleted artifacts.
         report = gate.evaluate(gate.ROOT)
         self.assertEqual(report["channel"], "Instagram")
-        self.assertTrue(report["ok"])
+        self.assertFalse(report["ok"])
         self.assertEqual(report["possible"], 100)
-        self.assertEqual(report["earned"], 100)
-        self.assertEqual(report["state"], "GOD_TIER_100")
+        self.assertEqual(report["earned"], 80)
+        self.assertEqual(report["state"], "IN_PROGRESS")
         self.assertEqual(len(report["score_lines"]), 5)
         passed = {line["name"]: line["earned"] for line in report["score_lines"]}
         self.assertEqual(passed["Instagram persona_strategy_decided"], 20)
         self.assertEqual(passed["Instagram content_pipeline_engine"], 20)
         self.assertEqual(passed["Instagram posting_automation_engine"], 20)
         self.assertEqual(passed["Instagram quality_gate"], 20)
-        self.assertEqual(passed["Instagram first_post_ready"], 20)
+        self.assertEqual(passed["Instagram first_post_ready"], 0)
 
     def test_score_rises_only_when_real_evidence_files_appear(self):
         with tempfile.TemporaryDirectory() as tmp:

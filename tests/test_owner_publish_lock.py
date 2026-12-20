@@ -263,12 +263,16 @@ class LiveRefusalTests(unittest.TestCase):
         from scripts import instagram_graph_publish as pub
 
         # The owner reopened instagram (GO 2026-12-18, own one-lane PR), so
-        # the lock passes -- the upload path must still refuse at the very
-        # next fail-closed check (the missing draft) and never reach an
-        # upload session.
+        # the lock passes -- the upload path must still refuse at a
+        # fail-closed check (the readiness gate while first_post_ready is
+        # honestly unmet, or the missing draft) and never reach an upload
+        # session. The exact first-refusing stage depends on real repo state;
+        # the invariant is fail-closed before any upload session.
         with self.assertRaises(pub.InstagramPublishRefused) as caught:
             pub.publish_reel(Path("/no/draft.json"), Path("/no/video.mp4"))
-        self.assertIn("missing draft JSON", str(caught.exception))
+        reason = str(caught.exception)
+        self.assertTrue("readiness_gate failed" in reason or "readiness gate failed" in reason
+                        or "missing draft" in reason, reason)
 
     def test_facebook_publisher_refuses_with_the_shipped_lock(self):
         from scripts import facebook_graph_publish as pub

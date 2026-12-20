@@ -19,9 +19,10 @@ was NOT redone. This record captures the continuation point and evidence.
 
 ### Lane B — security
 - COMPLETED: GDrive `credentials/meta-token-backup.json` AND `credentials/`
-  folder permissions audited via list_permissions: **owner-only**
-  (praveenkhattri51296@gmail.com), NO public/link/domain sharing. Not moved or
-  deleted (dependencies unverified; least-privilege satisfied as-is).
+  folder permissions audited via list_permissions: **owner-only** ([REDACTED
+  email + handle — public-surface-scan 2026-12-21]), NO public/link/domain
+  sharing. Not moved or deleted (dependencies unverified; least-privilege
+  satisfied as-is).
 - No secrets found in current branch surface (public-surface-scan tests green).
 
 ### Lane C — master brain / coordination
