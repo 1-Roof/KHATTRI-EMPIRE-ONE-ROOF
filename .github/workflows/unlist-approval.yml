@@ -10,8 +10,8 @@ on:
   workflow_dispatch:
     inputs:
       video_id:
-        description: Exact authorized video to move from public to unlisted
-        required: true
+        description: Exact authorized video to move from public to unlisted (ch1 lane only)
+        required: false
         type: choice
         options:
           - UwPbacH_t4g
@@ -55,6 +55,19 @@ on:
         description: Type exactly UNLIST-CONFIRM-<videoId> to approve this one change
         required: true
         type: string
+      scope:
+        description: Lane selector (ch1_video = original per-video lane)
+        required: false
+        type: choice
+        default: ch1_video
+        options:
+          - ch1_video
+          - ch2_owner_old_set
+      apply:
+        description: true = execute the CH2 owner-order phrase-confirmed unlist set
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -65,7 +78,7 @@ concurrency:
 
 jobs:
   unlist:
-    if: ${{ github.ref == 'refs/heads/main' }}
+    if: ${{ github.ref == 'refs/heads/main' && (inputs.scope == 'ch1_video' || inputs.scope == '') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -155,3 +168,50 @@ jobs:
           --branch main
           --message "Record YouTube unlist receipt [skip ci]"
           --files "state/youtube-unlist-receipts/${UNLIST_VIDEO_ID}-${UNLIST_RUN_ID}.json"
+
+  ch2_owner_unlist:
+    if: ${{ inputs.scope == 'ch2_owner_old_set' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      CH2_YT_CREDENTIALS: ${{ secrets.CH2_YT_CREDENTIALS }}
+      CH2_YT_TOKENS_MAIN: ${{ secrets.CH2_YT_TOKENS_MAIN }}
+      CH2_EXPECTED_CHANNEL_ID: ${{ secrets.CH2_EXPECTED_CHANNEL_ID }}
+      UNLIST_RUN_ID: ${{ github.run_id }}
+      UNLIST_CONFIRM_PHRASE: ${{ inputs.confirm_phrase }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+
+      - name: CH2 owner-order plan (network-free)
+        run: python3 scripts/ch2_owner_unlist_executor.py --plan
+
+      - name: Apply owner-ordered CH2 legacy unlist (phrase-confirmed, read-back verified)
+        if: ${{ inputs.apply }}
+        run: python3 scripts/ch2_owner_unlist_executor.py --apply --confirm-phrase "$UNLIST_CONFIRM_PHRASE" --run-id "$UNLIST_RUN_ID"
+
+      - name: Upload CH2 unlist receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ch2-owner-unlist-${{ github.run_id }}
+          path: state/youtube-unlist-receipts/*-ch2owner-${{ github.run_id }}.json
+          retention-days: 90
+          if-no-files-found: ignore
+
+      - name: Commit CH2 unlist receipts
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for f in state/youtube-unlist-receipts/*-ch2owner-"${UNLIST_RUN_ID}".json; do
+            python3 scripts/git_persist_state.py --branch main --message "Record CH2 owner-order unlist receipt [skip ci]" --files "$f"
+          done

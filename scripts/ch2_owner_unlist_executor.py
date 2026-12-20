@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""Owner-ordered CH2 (Toon Baazi) legacy-content unlist executor — fail-closed, never-delete.
+
+Owner order 2026-12-21: "ch2 ka bhi purana data sara unlist" — unlist the complete
+legacy "Detective Mehul" riddle set on CH2 — Toon Baazi (@toonbaazi): the 19 videos
+enumerated from the public channel page on 2026-12-21 (state/lane-a-candidates doc).
+Owner authority is the classification; this executor only enforces the mechanics:
+
+  * allowlist = exactly these 19 IDs (anything else is unreachable code-wise);
+  * the ONLY write is videos.update -> status.privacyStatus=unlisted (no delete,
+    no upload, no metadata edit) — unlist is reversible at owner request;
+  * channel pin: authenticated channel == CH2_EXPECTED_CHANNEL_ID and it must be
+    the channel behind the handle @toonbaazi (wrong-account protection);
+  * ETag-stable update + independent read-back (privacy AND view count) per video;
+  * views must never decrease (owner condition "bs views na gayab hon") — a
+    decrease HALTS the lane with an anomaly receipt;
+  * every attempted video writes a receipt to state/youtube-unlist-receipts/
+    (committed to the repo by the workflow — run logs are not retrievable here).
+
+Default invocation (--plan) is network-free. Credentials come only from the
+existing CH2_YT_CREDENTIALS / CH2_YT_TOKENS_MAIN / CH2_EXPECTED_CHANNEL_ID
+environment variables; none are logged or persisted.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from youtube_unlist_executor import (  # noqa: E402  (reused generic plumbing)
+    CHANNEL_ID_RE,
+    READBACK_ATTEMPTS,
+    READBACK_DELAY_SECONDS,
+    UnlistRefused,
+    VideoSnapshot,
+    YouTubeDataApi,
+    _open_json,  # noqa: PLC2701 — deliberate reuse of the audited request path
+    _refresh_access_token,
+    _request_digest,
+)
+
+CH2_CHANNEL_HANDLE = "@toonbaazi"
+OWNER_ORDER_PHRASE = "UNLIST-CONFIRM-CH2-ALL-19"
+OWNER_ORDER_TEXT = "ch2 ka bhi purana data sara unlist (owner, 2026-12-21)"
+VIDEO_ID_RE = re.compile(r"[A-Za-z0-9_-]{11}")
+
+# The complete legacy set, enumerated from https://www.youtube.com/@toonbaazi/videos
+# on 2026-12-21 (Episodes 1-19, "Detective Mehul" Hindi riddle series).
+CH2_OWNER_SET = frozenset({
+    "GBEGBPDBSYk",  # Episode 19 - Chor returns
+    "DLfAxlFkfnM",  # Episode 18 - Chor Gang
+    "Ap3YqgHlPYY",  # Episode 17 - Revenge
+    "_giiej7WcrQ",  # Episode 16 - Hacker vs Detective
+    "dFpEhDSDbZE",  # Episode 15 - The Confusing Murder
+    "zIlrrnrgXFc",  # Episode 14 - Magic with Pen
+    "7PvHJZqj3Zk",  # Episode 13 - Scientist ka Murder
+    "7EWdVhm7oUY",  # Episode 12 - The Chor
+    "oSmadAeHda0",  # Episode 11 - Murder
+    "KEzHzVgfo8Q",  # Episode 10 - kidnapper
+    "7FBEkFJ49W0",  # Episode 9 - Robbery
+    "wLNjiTPxxR8",  # Episode 8 - Choti Chor
+    "RAJN6VrazOk",  # Episode 7 - Aliens chura rahe plastic waste
+    "LtCtg17M1R0",  # Episode 6 - Robot vs Mehul
+    "SBeOHbTtQkU",  # Episode 5 - Nakli vs Asli
+    "_8dz-wnS1t8",  # Episode 4 - Robots vs Mehul
+    "aWyiz5-H7IU",  # Episode 3 - Fake Medicines and Pandemic
+    "k630Q2idyCk",  # Episode 2 - Mehul vs Zombies
+    "HbROL23BQYc",  # Episode 1 - Attack on school and Bank
+})
+
+assert len(CH2_OWNER_SET) == 19 and all(VIDEO_ID_RE.fullmatch(v) for v in CH2_OWNER_SET)
+
+
+def _require_env(name: str) -> str:
+    value = os.environ.get(name, "")
+    if not isinstance(value, str) or not value.strip():
+        raise UnlistRefused(f"missing_env_{name.lower()}")
+    return value
+
+
+def _resolve_ch2_channel(api: YouTubeDataApi) -> str:
+    handle = CH2_CHANNEL_HANDLE.removeprefix("@").strip()
+    response = api._call("GET", "channels", {"part": "id", "forHandle": handle})
+    items = response.get("items")
+    if type(items) is not list or len(items) != 1 or type(items[0]) is not dict:
+        raise UnlistRefused("ch2_handle_not_resolved")
+    channel_id = items[0].get("id")
+    if not isinstance(channel_id, str) or not CHANNEL_ID_RE.fullmatch(channel_id):
+        raise UnlistRefused("ch2_channel_id_invalid")
+    mine = api._call("GET", "channels", {"part": "id", "mine": "true", "maxResults": "50"})
+    authorized = mine.get("items")
+    if type(authorized) is not list or any(type(row) is not dict for row in authorized):
+        raise UnlistRefused("authenticated_channel_unavailable")
+    if not any(row.get("id") == channel_id for row in authorized):
+        raise UnlistRefused("authenticated_channel_mismatch")
+    return channel_id
+
+
+def _snapshot(api: YouTubeDataApi, video_id: str) -> tuple[VideoSnapshot, int]:
+    if video_id not in CH2_OWNER_SET or VIDEO_ID_RE.fullmatch(video_id) is None:
+        raise UnlistRefused("video_not_allowlisted")
+    response = api._call(
+        "GET", "videos", {"part": "snippet,status,statistics", "id": video_id})
+    items = response.get("items")
+    if type(items) is not list or len(items) != 1 or type(items[0]) is not dict:
+        raise UnlistRefused("video_not_found_or_ambiguous")
+    item = items[0]
+    snippet, status = item.get("snippet"), item.get("status")
+    statistics = item.get("statistics") or {}
+    views_raw = statistics.get("viewCount")
+    views = int(views_raw) if isinstance(views_raw, str) and views_raw.isdigit() else 0
+    if (item.get("id") != video_id or type(snippet) is not dict or type(status) is not dict
+            or not isinstance(snippet.get("channelId"), str)
+            or not isinstance(snippet.get("title"), str)
+            or status.get("privacyStatus") not in {"public", "unlisted", "private"}
+            or not isinstance(item.get("etag"), str) or not item["etag"]):
+        raise UnlistRefused("video_metadata_invalid")
+    return (VideoSnapshot(video_id, snippet["channelId"], snippet["title"],
+                          status["privacyStatus"], item["etag"], dict(status)),
+            views)
+
+
+def _update_unlisted(api: YouTubeDataApi, snap: VideoSnapshot) -> None:
+    if snap.video_id not in CH2_OWNER_SET or snap.privacy_status != "public":
+        raise UnlistRefused("video_state_not_public")
+    status = dict(snap.status)
+    status["privacyStatus"] = "unlisted"
+    api._call("PUT", "videos", {"part": "status"},
+              {"id": snap.video_id, "status": status}, etag=snap.etag)
+
+
+def _write_receipt(video_id: str, run_id: str, result: dict[str, Any]) -> Path:
+    if video_id not in CH2_OWNER_SET or not re.fullmatch(r"[0-9]{1,20}", str(run_id)):
+        raise UnlistRefused("receipt_identity_invalid")
+    path = ROOT / "state" / "youtube-unlist-receipts" / f"{video_id}-ch2owner-{run_id}.json"
+    receipt = {
+        "schema": "YOUTUBE_UNLIST_RECEIPT_V1",
+        "lane": "CH2_OWNER_ORDER_2026_12_21",
+        "owner_order": OWNER_ORDER_TEXT,
+        "run_id": str(run_id),
+        "executed_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+        **result,
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(receipt, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+    return path
+
+
+def plan() -> dict[str, Any]:
+    return {
+        "schema": "CH2_OWNER_UNLIST_PLAN_V1",
+        "mode": "PLAN_NETWORK_FREE",
+        "channel_handle": CH2_CHANNEL_HANDLE,
+        "owner_order": OWNER_ORDER_TEXT,
+        "target_count": len(CH2_OWNER_SET),
+        "target_video_ids": sorted(CH2_OWNER_SET),
+        "transition": "public -> unlisted (never delete)",
+        "confirmation_phrase_required": OWNER_ORDER_PHRASE,
+        "view_preservation": "views_after < views_before => HALT + anomaly receipt",
+        "network_calls": 0,
+        "writes": False,
+    }
+
+
+def apply(run_id: str, confirm_phrase: str) -> dict[str, Any]:
+    if not isinstance(confirm_phrase, str) or confirm_phrase != OWNER_ORDER_PHRASE:
+        raise UnlistRefused("confirmation_phrase_mismatch")
+    expected_channel_id = _require_env("CH2_EXPECTED_CHANNEL_ID")
+    if not CHANNEL_ID_RE.fullmatch(expected_channel_id):
+        raise UnlistRefused("expected_channel_id_invalid")
+    api = YouTubeDataApi(_refresh_access_token(
+        _require_env("CH2_YT_CREDENTIALS"), _require_env("CH2_YT_TOKENS_MAIN")))
+    channel_id = _resolve_ch2_channel(api)
+    if channel_id != expected_channel_id:
+        raise UnlistRefused("authenticated_channel_mismatch")
+
+    results: list[dict[str, Any]] = []
+    halt_anomaly = False
+    for video_id in sorted(CH2_OWNER_SET):
+        entry: dict[str, Any] = {"video_id": video_id}
+        try:
+            snap, views_before = _snapshot(api, video_id)
+            if snap.channel_id != expected_channel_id:
+                raise UnlistRefused("video_owned_by_different_channel")
+            entry["views_before"] = views_before
+            if snap.privacy_status == "unlisted":
+                entry.update({"ok": True, "status": "already_unlisted",
+                              "privacy_before": "unlisted", "privacy_after": "unlisted",
+                              "writes": 0})
+            else:
+                digest = _request_digest(video_id, expected_channel_id, snap.title, snap.etag)
+                if snap.privacy_status != "public":
+                    raise UnlistRefused("video_not_public")
+                _update_unlisted(api, snap)
+                verified = False
+                for attempt in range(READBACK_ATTEMPTS):
+                    if attempt:
+                        time.sleep(READBACK_DELAY_SECONDS)
+                    after, views_after = _snapshot(api, video_id)
+                    if after.privacy_status == "unlisted":
+                        verified = True
+                        entry["views_after"] = views_after
+                        if views_after < views_before:
+                            entry.update({"ok": False, "status": "VIEW_LOSS_ANOMALY",
+                                          "views_before": views_before,
+                                          "views_after": views_after})
+                            halt_anomaly = True
+                        else:
+                            entry.update({"ok": True, "status": "unlisted",
+                                          "privacy_before": "public",
+                                          "privacy_after": "unlisted",
+                                          "request_sha256": digest, "writes": 1})
+                        break
+                if not verified:
+                    raise UnlistRefused("unlist_readback_failed")
+        except UnlistRefused as exc:
+            entry.update({"ok": False, "status": "refused", "reason": str(exc)})
+        _write_receipt(video_id, run_id, entry)
+        results.append(entry)
+        if halt_anomaly:
+            break
+
+    summary = {
+        "ok": all(r.get("ok") for r in results) and len(results) == len(CH2_OWNER_SET),
+        "lane": "CH2_OWNER_ORDER_2026_12_21",
+        "attempted": len(results),
+        "target_count": len(CH2_OWNER_SET),
+        "view_loss_halt": halt_anomaly,
+        "results": results,
+    }
+    print(json.dumps(summary, indent=2, sort_keys=True))
+    return summary
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="CH2 owner-ordered legacy unlist (never-delete)")
+    parser.add_argument("--plan", action="store_true", help="network-free plan (default)")
+    parser.add_argument("--apply", action="store_true", help="phrase-confirmed execution")
+    parser.add_argument("--confirm-phrase", default="")
+    parser.add_argument("--run-id", default="", help="numeric workflow run ID for receipts")
+    args = parser.parse_args(argv)
+    if not args.apply:
+        print(json.dumps(plan(), indent=2, sort_keys=True))
+        return 0
+    if not re.fullmatch(r"[0-9]{1,20}", args.run_id or ""):
+        print(json.dumps({"ok": False, "reason": "run_id_invalid"}))
+        return 2
+    summary = apply(args.run_id, args.confirm_phrase)
+    return 0 if summary.get("ok") else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
