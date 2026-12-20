@@ -1,29 +1,45 @@
 {
-  "schema": "GHATIYA_AUTO_UNLIST_POLICY_V1",
-  "authorized_by": "Owner directive 2026-12-18: 'ghtiya videos sabhi channels ki auto unlist k liye agent and bs views na gayab hon baaki ghatiya videos' (auto-unlist ghatiya videos across channels; the only condition is that views must never vanish).",
-  "authorized_at_utc": "2026-12-18T00:00:00Z",
-  "auto_unlist_enabled": true,
-  "never_delete": true,
-  "view_preservation_required": true,
-  "view_loss_policy": "HALT_LANE_AND_ALERT",
-  "platforms": {
-    "youtube": "APPLY",
-    "facebook": "REPORT_ONLY",
-    "instagram": "REPORT_ONLY"
+ "authorized_at_utc": "2026-12-18T00:00:00Z",
+ "authorized_by": "Owner directive 2026-12-18: 'ghtiya videos sabhi channels ki auto unlist k liye agent and bs views na gayab hon baaki ghatiya videos' (auto-unlist ghatiya videos across channels; the only condition is that views must never vanish).",
+ "auto_unlist_enabled": true,
+ "boundaries": {
+  "changes_visibility_without_quorum": false,
+  "deletes_anything": false,
+  "touches_campaign_or_sponsor_locked_videos": false,
+  "touches_non_youtube_platforms": false,
+  "uploads_anything": false
+ },
+ "channel_env": {
+  "CH1": {
+   "credentials_env": "YT_CREDENTIALS",
+   "tokens_env": "YT_TOKENS_MAIN"
   },
-  "quorum": "scripts/autonomous_unlist_quorum.py -- every check mandatory: mature sample (1000+ views, 72h+ age), measured CTR < 2.5%, measured retention < 22%, no campaign/sponsor lock",
-  "channel_env": {
-    "CH1": {"credentials_env": "YT_CREDENTIALS", "tokens_env": "YT_TOKENS_MAIN"},
-    "CH2": {"credentials_env": "CH2_YT_CREDENTIALS", "tokens_env": "CH2_YT_TOKENS_MAIN"},
-    "CH3": {"credentials_env": "CH3_YT_CREDENTIALS", "tokens_env": "CH3_YT_TOKENS_MAIN"}
+  "CH2": {
+   "credentials_env": "CH2_YT_CREDENTIALS",
+   "tokens_env": "CH2_YT_TOKENS_MAIN"
   },
-  "reversal": "Any auto-unlisted video can be re-listed public by the owner at any time (owner instruction or the phrase-gated owner-confirmed unlist lane in reverse); every action is receipted in state/youtube-unlist-receipts/.",
-  "boundaries": {
-    "deletes_anything": false,
-    "uploads_anything": false,
-    "changes_visibility_without_quorum": false,
-    "touches_campaign_or_sponsor_locked_videos": false,
-    "touches_non_youtube_platforms": false
-  },
-  "truth": "Unlisting on YouTube preserves view counts; this policy makes that preservation an enforced check anyway (views_after must be >= views_before or the lane halts). The agent exposes no delete operation at all. Facebook/Instagram rows are report-only because no safe reversible unlist equivalent exists in the free toolchain."
+  "CH3": {
+   "credentials_env": "CH3_YT_CREDENTIALS",
+   "tokens_env": "CH3_YT_TOKENS_MAIN"
+  }
+ },
+ "daily_attention": "scheduled ghatiya-auto-unlist.yml (cron 25 */6) covers CH1/CH2/CH3 on YouTube; FB/IG remain REPORT_ONLY (no safe reversible unlist API on the free toolchain)",
+ "never_delete": true,
+ "owner_directive_2026_12_21": "ghatiya pe views aa gaye toh voh bhi unlist hogi + har din sabhi channels par purana/ghatiya ka dhyan (auto routine) \u2014 view count, CTR, retention NEVER exempt AV-confirmed poor content; unlist remains reversible (never delete) and view-preservation stays mandatory.",
+ "platforms": {
+  "facebook": "REPORT_ONLY",
+  "instagram": "REPORT_ONLY",
+  "youtube": "APPLY"
+ },
+ "quorum": "scripts/autonomous_unlist_quorum.py -- every check mandatory: mature sample (1000+ views, 72h+ age), measured CTR < 2.5%, measured retention < 22%, no campaign/sponsor lock",
+ "reversal": "Any auto-unlisted video can be re-listed public by the owner at any time (owner instruction or the phrase-gated owner-confirmed unlist lane in reverse); every action is receipted in state/youtube-unlist-receipts/.",
+ "schema": "GHATIYA_AUTO_UNLIST_POLICY_V1",
+ "truth": "Unlisting on YouTube preserves view counts; this policy makes that preservation an enforced check anyway (views_after must be >= views_before or the lane halts). The agent exposes no delete operation at all. Facebook/Instagram rows are report-only because no safe reversible unlist equivalent exists in the free toolchain.",
+ "unlist_routes": [
+  "av_review_confirmed_poor (full AV review verdict is sufficient)",
+  "metrics_quorum (mature sample + low CTR + low retention)"
+ ],
+ "view_count_exempts": false,
+ "view_loss_policy": "HALT_LANE_AND_ALERT",
+ "view_preservation_required": true
 }

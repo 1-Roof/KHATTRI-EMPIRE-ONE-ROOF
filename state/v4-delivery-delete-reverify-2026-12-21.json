@@ -1,0 +1,18 @@
+{
+  "record": "v4-delivery-delete-reverify",
+  "date": "2026-12-21",
+  "reason": "Owner standing direction 2.9: a delete receipt does not independently establish current platform state; re-verify rejected v4 delivery is actually gone from Dropbox",
+  "original_receipt": "delete:dbjid:AAAbVep-... (session record; rejected v4 delivery deleted per GHATIYA-REWRITE rule: rejected delivery -> full AV review -> fix -> DELETE that delivery, copies only)",
+  "reverification_method": [
+    "dropbox search_files query=RAAT-KE-MEHMAN-v4 -> 0 matches (all folders)",
+    "dropbox list_folder /TRILL-IMMORTAL-ECOSYSTEM-BRAIN (has_more=false) -> only RAAT-KE-MEHMAN-v1.mp4, RAAT-KE-MEHMAN-v5-delivery.mp4, V5B-REVIEW-RECORD-2026-12-21.md + org folders"
+  ],
+  "verdict": "CONFIRMED DELETED (platform-side, 2026-12-21)",
+  "preserved": {
+    "RAAT-KE-MEHMAN-v1.mp4": "id:n8Xhts0JH7UAAAAAAAAFEg (reference copy, kept)",
+    "RAAT-KE-MEHMAN-v5-delivery.mp4": "id:n8Xhts0JH7UAAAAAAAAFWw hash dc273ed5...4dfcb75f (current delivery, LOCKED)",
+    "note": "v5b master + v3/v4 rejected local refs remain in runtime/ per evidence rules; only the v4 DELIVERY copy was deleted"
+  },
+  "deletions_total": 1,
+  "status": "COMPLETED"
+}

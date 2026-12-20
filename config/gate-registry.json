@@ -1,0 +1,252 @@
+{
+ "artifact_gates": {
+  "description_caption": {
+   "bars": [
+    "language_reason_gate",
+    "source links present (fact channels)",
+    "no banned claims",
+    "natural wording (\u00a738)"
+   ],
+   "tier": "T1->T3"
+  },
+  "music": {
+   "bars": [
+    "own-composed OR IG-library ONLY",
+    "no downloaded music",
+    "rights-ledger row"
+   ],
+   "tier": "T1->T3"
+  },
+  "on_screen_text": {
+   "bars": [
+    "language_reason_gate",
+    "safe-zone (mobile_ui_safe_zone)",
+    "no banned mentions"
+   ],
+   "tier": "T1->T2"
+  },
+  "thumbnail": {
+   "bars": [
+    ">= 1280x720",
+    "text readable at 324px",
+    "character-canon match",
+    "no AI watermark"
+   ],
+   "tier": "T1->T2"
+  },
+  "title": {
+   "bars": [
+    "language_reason_gate",
+    "_polish_title shaping",
+    "<= 100 chars",
+    "no awkward/clickbait (\u00a738 review)",
+    "source-headline evidence"
+   ],
+   "tier": "T1->T3"
+  },
+  "video": {
+   "bars": [
+    "resolution >= 1080x1920",
+    "fps=24 display",
+    "duration window per channel",
+    "frame-integrity full pass",
+    "no loop-fill/slideshow/zoompan"
+   ],
+   "tier": "T1->T2"
+  },
+  "voice_audio": {
+   "bars": [
+    "LUFS -14 +/- 1",
+    "intelligibility pass",
+    "voice-id hash match (CH2=763d1310)",
+    "no clip/overflow"
+   ],
+   "tier": "T1->T2"
+  }
+ },
+ "auto_unlist": {
+  "never_delete": true,
+  "routes": [
+   "av_review_confirmed_poor (views never exempt)",
+   "metrics_quorum"
+  ],
+  "schedule": "ghatiya-auto-unlist.yml cron 25 */6 (CH1/CH2/CH3)",
+  "view_preservation": "mandatory"
+ },
+ "channels": {
+  "CH1_Unfortunatly_Human": {
+   "duration_bars_s": {
+    "long": [
+     300,
+     600
+    ],
+    "short": [
+     30,
+     60
+    ]
+   },
+   "language": "en (pure English) >= 95% measured",
+   "platform_verify": "videos.list read-back",
+   "publish_lock": "ch1_owner_receipt_gate",
+   "subject": "dark psychology, human nature",
+   "voice": "approved EN voice (registry)"
+  },
+  "CH2_Toonbaazi": {
+   "duration_bars_s": {
+    "episode": [
+     420,
+     480
+    ],
+    "short": [
+     30,
+     60
+    ]
+   },
+   "language": "hinglish (per-story measured)",
+   "platform_verify": "videos.list read-back",
+   "publish_lock": "gated release workflow (ch2-master-release)",
+   "subject": "comedy/family",
+   "voice": "hash-bound takes 763d1310 (rights PENDING owner provenance)"
+  },
+  "CH3_Starlit_Beyond_Star": {
+   "duration_bars_s": {
+    "short": [
+     45,
+     90
+    ]
+   },
+   "language": "en (pure English) >= 95% measured",
+   "platform_verify": "videos.list read-back",
+   "publish_lock": "CH3_PUBLISH_AUTHORIZED + owner_lock",
+   "subject": "space + sci-fi facts (NASA = fact source only, never identity)",
+   "title_bar": "_polish_title shaping + source-headline evidence",
+   "voice": "CH3 host identity (config/ch3-voice-identity.json)"
+  },
+  "FB_Toonbazi_SEPARATE_FROM_CH2": {
+   "duration_bars_s": {
+    "long": [
+     300,
+     600
+    ],
+    "short": [
+     30,
+     60
+    ]
+   },
+   "language": "hinglish",
+   "publish_lock": "FB policy + lock",
+   "subject": "CH2-related direction, own platform identity (never auto-duplicate CH2)",
+   "unlist_mode": "REPORT_ONLY"
+  },
+  "IG_Memory_Flix": {
+   "duration_bars_s": {
+    "reel": [
+     15,
+     30
+    ]
+   },
+   "language": "per-story en/hi/hinglish",
+   "platform_verify": "Graph API media read (ig_graph_inventory)",
+   "publish_lock": "IG_PUBLISH_AUTHORIZED (vars) + owner lock",
+   "subject": "emotional one-off stories (character canon preserved)",
+   "unlist_mode": "REPORT_ONLY",
+   "voice": "per-story voice"
+  }
+ },
+ "language_reason_gate": {
+  "measurements": [
+   "devanagari_pct",
+   "hinglish_marker_pct",
+   "english_pct"
+  ],
+  "rule": "har text artifact (title/description/hook/narration/on-screen/caption) ka MEASURED language check \u2014 \"hindi me hai toh kyun hai, kaisa hai\" ka jawab numbers se; IG per-story = story_language declaration mandatory (mismatch = FAIL)",
+  "script": "scripts/language_reason_gate.py"
+ },
+ "learnings_gate": {
+  "qa": "learned-pattern-match is evidence-based (list of learned rules + which rule each design choice maps to), not a label",
+  "rule": "har output par check: kya seekha lagu hua hai? kyun hai aisa? ghatiya toh nahi? \u2014 output jo documented learnings (REJECTION-ROOT-CAUSE A1-A6, state/learnings) follow karta hai wahi pass; jo ghatiya pattern repeat kare = FAIL + root-cause fix"
+ },
+ "learnings_source": {
+  "refs": [
+   "docs/REJECTION-ROOT-CAUSE-2026-12-20.md (A1-A6)",
+   "state/learnings/*",
+   "owner visual refs (feel/craft only)"
+  ],
+  "rule": "bars NA seekhe hue ghatiya patterns se bante hain \u2014 documented learnings se: kya seekha, kya SACH me acha hai"
+ },
+ "master_brain": {
+  "rule": "ONE master brain (existing control plane) \u2014 duplicate hierarchy nahi; sabhi agents ka alag-alag kaam (channel_agent_teams.json rosters + dispatch handoffs); independent security/rights/creative/publishing controls preserved"
+ },
+ "name_gates": {
+  "bars": [
+   "language_reason_gate",
+   "sound/taste review (\u00a738: awkward-sounding = REJECT, e.g. \"Raat Ke Mehmaan\")",
+   "meaning + emotion + audience fit",
+   "account names NEVER renamed under name pretext",
+   "candidate options + owner pick for identity-level names"
+  ],
+  "scope": "episode names, series names, season names, channel display spellings, reel names \u2014 sab",
+  "tier": "T1 -> T3 (taste judgment documented with reasons)"
+ },
+ "output_of_output_gates": {
+  "final_tier_order": [
+   "T1_TECHNICAL",
+   "T2_QUALITY",
+   "T3_PREMIUM",
+   "T4_ULTIMATE"
+  ],
+  "rule": "har stage ka OUTPUT khud gated artifact hai (S1..S7 ke har output par upar wale gates lagte hain) + FINAL: poore package par T1->T4 complete re-run lock se pehle",
+  "skip_policy": "fail-closed (koi bhi gate skip = publish nahi)"
+ },
+ "owner_spec": "har choti cheez ke liye gate, real numbers (100/100), sequential, per-channel, tiered (ultimate = proof-everywhere)",
+ "principles": [
+  "gate = pass/fail checkpoint; bar = its minimum level; tier = its ladder; number = real measurement",
+  "sequential: S1->S7, skip = fail-closed",
+  "no fake-green: regex != feel, flag != detection, count != review, sample != full, field != license",
+  "every score carries an evidence pointer (file/second/frame/row)"
+ ],
+ "schema": "GATE_REGISTRY_V3",
+ "stages": [
+  "S1_SOURCE_RIGHTS",
+  "S2_SCRIPT_LANGUAGE",
+  "S3_AUDIO",
+  "S4_VISUAL",
+  "S5_CREATIVE_REVIEW",
+  "S6_PUBLISH_LOCK",
+  "S7_PLATFORM_VERIFY"
+ ],
+ "tiers": {
+  "T1_TECHNICAL": [
+   "S1",
+   "S2",
+   "S3",
+   "S4"
+  ],
+  "T2_QUALITY": [
+   "no_ban_violations",
+   "story_beats_present",
+   "pacing_window"
+  ],
+  "T3_PREMIUM": [
+   "scorecard_subscores_with_evidence"
+  ],
+  "T4_ULTIMATE": [
+   "T1+T2+T3",
+   "initial_full_av_review",
+   "five_independent_evidence_rounds",
+   "platform_read_back",
+   "receipts_complete"
+  ]
+ },
+ "universal_number_bars": {
+  "audio_lufs": "-14 +/- 1",
+  "evidence_pointer_required_per_score": true,
+  "fps_display": 24,
+  "frame_integrity": "no corrupt/blank frame in full pass",
+  "loop_fill_ban": "true (small-fixed-set recycling = auto fail)",
+  "resolution_min_vertical": "1080x1920",
+  "rights_ledger_row": "required before S6",
+  "slideshow_zoompan_wikimedia_photos_toonbells_ban": "true"
+ },
+ "updated": "2026-12-21"
+}

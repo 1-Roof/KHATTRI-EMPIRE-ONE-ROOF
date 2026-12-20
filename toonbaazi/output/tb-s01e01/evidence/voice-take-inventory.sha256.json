@@ -1,0 +1,144 @@
+{
+ "schema": "CH2_VOICE_TAKE_HASH_INVENTORY_V1",
+ "date": "2026-12-21",
+ "episode": "tb-s01e01",
+ "purpose": "hash-bound inventory (rights-receipt evidence half) per unblock sequence in state/master-direction-execution-2026-12-21.md \u2014 objective hashes ONLY, NOT rights clearance",
+ "rights_status": "PENDING \u2014 owner voice-model/performer provenance + per-take consent still required; exact_take_id all PENDING; final 47 cue takes recording_not_started (active-dialogue-cues.json)",
+ "local_evidence_files": {
+  "voice-references/GOLU-voice22-locked.mp3": {
+   "sha256": "615c3453ac8a95e27bb1dcc433cb7d030c861dda6c26a9a3260ddaf87de82273",
+   "bytes": 300346,
+   "group": "locked_identity_refs"
+  },
+  "voice-references/KHATTRI-voice25-locked.mp3": {
+   "sha256": "6e690f11b895d0ed0c8cb79ecad0a1f044aaede75d924a7df5dd1fbb1cdec64b",
+   "bytes": 302227,
+   "group": "locked_identity_refs"
+  },
+  "voice-references/PROFESSOR-voice08-locked.mp3": {
+   "sha256": "c2a0539ae5e0a2aefc2e7dd0f50d93ef2530dd54fc9813970fd45b2dc51e7c09",
+   "bytes": 49581,
+   "group": "locked_identity_refs"
+  },
+  "voice-references/ROCKY-voice55-locked.mp3": {
+   "sha256": "c57c6de1e244fbe96d2029235e4d001edc4ca807b26494641ba40bcac226c469",
+   "bytes": 647043,
+   "group": "locked_identity_refs"
+  },
+  "voice-auditions/PROFESSOR-voice02-audition.mp3": {
+   "sha256": "7772caa7f3f7f1ed673e42e85deaabfafcce401ddf888d28332d9409c78045b7",
+   "bytes": 152364,
+   "group": "professor_auditions"
+  },
+  "voice-auditions/PROFESSOR-voice03-audition.mp3": {
+   "sha256": "85cecf159b2620540e7e5b8b2d4c435eb3083c798284ef97f5a0f30ad886f1a3",
+   "bytes": 57069,
+   "group": "professor_auditions"
+  },
+  "voice-auditions/PROFESSOR-voice04-audition.mp3": {
+   "sha256": "b643f48334ddac5afa445e152072ad995e93df26b89b3ca2ebfc989662becf7c",
+   "bytes": 95103,
+   "group": "professor_auditions"
+  },
+  "voice-auditions/PROFESSOR-voice05-audition.mp3": {
+   "sha256": "4272d4798199bbd1b89465de81f753180311aed376f1b5faa3d6ee6af93f8815",
+   "bytes": 120599,
+   "group": "professor_auditions"
+  },
+  "voice-auditions/PROFESSOR-voice08-audition.mp3": {
+   "sha256": "c2a0539ae5e0a2aefc2e7dd0f50d93ef2530dd54fc9813970fd45b2dc51e7c09",
+   "bytes": 49581,
+   "group": "professor_auditions"
+  },
+  "table-read-samples/S01-001.mp3": {
+   "sha256": "4d4bb8d8745c37d5fb54e139f65fd52c76ed1dc62cb4cd03ddb767681387edd3",
+   "bytes": 19149,
+   "group": "table_read_samples"
+  },
+  "table-read-samples/S02-003.mp3": {
+   "sha256": "aaf6ab44be8711762aa5babd4994db14d8b7f54e5d59ca485319aaeddf5b14a6",
+   "bytes": 3021,
+   "group": "table_read_samples"
+  },
+  "table-read-samples/S02-004.mp3": {
+   "sha256": "d9dfa2f0de0dec45885234a3ece41586ab76827440e16c11e1c901a3847255e1",
+   "bytes": 3405,
+   "group": "table_read_samples"
+  },
+  "table-read-samples/S03-001.mp3": {
+   "sha256": "c68dd0cbdfc90439494bc254a42ec0927ceccb95b738e2e9bc117de1219da6cd",
+   "bytes": 2637,
+   "group": "table_read_samples"
+  },
+  "table-read-samples/S03-005.mp3": {
+   "sha256": "61ac0c54e14f163a47a081c50e0c00ec23138a739f19f5670f260ef8fc341b7a",
+   "bytes": 9261,
+   "group": "table_read_samples"
+  },
+  "table-read-samples/S08-001.mp3": {
+   "sha256": "ce67a51108028c74fb6b66ef9b2c0469d90b5883058c47788dcf72b5e0b25618",
+   "bytes": 13869,
+   "group": "table_read_samples"
+  },
+  "table-read-samples/S11-001.mp3": {
+   "sha256": "2ba32907982ba7eb327b4efae3971bd84bfcabab6f2380a7416c1374d1739bf6",
+   "bytes": 27981,
+   "group": "table_read_samples"
+  },
+  "table-read-samples/S11-003.mp3": {
+   "sha256": "e3a5c5d4b308afadbd04fb4090e91e686cf7ce5df7d8b7320841f531224fc1b7",
+   "bytes": 30861,
+   "group": "table_read_samples"
+  }
+ },
+ "local_vs_provenance_ledger": "ALL 8 table-read hashes MATCH automated-asset-provenance-ledger.json",
+ "identity_pick_consistency": "PROFESSOR-voice08-audition.mp3 == PROFESSOR-voice08-locked.mp3 (identical sha256 c2a0539a...) = locked ref IS the owner-picked audition",
+ "drive_side_files": {
+  "PROFESSOR-AI-AUDITION-OPTION-1-voice02.mp3": {
+   "sha256": "7772caa7f3f7f1ed673e42e85deaabfafcce401ddf888d28332d9409c78045b7",
+   "bytes": 152364,
+   "local_counterpart": "voice-auditions/PROFESSOR-voice02-audition.mp3",
+   "byte_identical_to_local": true
+  },
+  "PROFESSOR-AI-AUDITION-OPTION-2-voice03.mp3": {
+   "sha256": "85cecf159b2620540e7e5b8b2d4c435eb3083c798284ef97f5a0f30ad886f1a3",
+   "bytes": 57069,
+   "local_counterpart": "voice-auditions/PROFESSOR-voice03-audition.mp3",
+   "byte_identical_to_local": true
+  },
+  "PROFESSOR-AI-AUDITION-OPTION-3-voice04-young-nerdy.mp3": {
+   "sha256": "b643f48334ddac5afa445e152072ad995e93df26b89b3ca2ebfc989662becf7c",
+   "bytes": 95103,
+   "local_counterpart": "voice-auditions/PROFESSOR-voice04-audition.mp3",
+   "byte_identical_to_local": true
+  },
+  "PROFESSOR-AI-AUDITION-OPTION-4-voice05-funny-quirky.mp3": {
+   "sha256": "4272d4798199bbd1b89465de81f753180311aed376f1b5faa3d6ee6af93f8815",
+   "bytes": 120599,
+   "local_counterpart": "voice-auditions/PROFESSOR-voice05-audition.mp3",
+   "byte_identical_to_local": true
+  },
+  "PROFESSOR-AI-AUDITION-OPTION-5-voice08-USER-PICKED-hiIN.mp3": {
+   "sha256": "c2a0539ae5e0a2aefc2e7dd0f50d93ef2530dd54fc9813970fd45b2dc51e7c09",
+   "bytes": 49581,
+   "local_counterpart": "voice-auditions/PROFESSOR-voice08-audition.mp3",
+   "byte_identical_to_local": true
+  },
+  "STAFF-CLIP-09_06-CHECK-IF-PROFESSOR.mp3": {
+   "sha256": "f63155e35d9bf023a9228fd3f2489b24c980aae3a804af4e057530e1f608ea97",
+   "bytes": 97801,
+   "local_counterpart": null,
+   "byte_identical_to_local": null
+  },
+  "STAFF-CLIP-11_01-CHECK-IF-PROFESSOR.mp3": {
+   "sha256": "52f974d9706cee372696285a12a3495db89f8a4afe45d4ee212aa4d9bf64b1ad",
+   "bytes": 185572,
+   "local_counterpart": null,
+   "byte_identical_to_local": null
+  }
+ },
+ "drive_vs_local": "5/5 professor audition mp3s byte-identical Drive<->local; 2 STAFF-CLIP check-files hashed (no local counterpart; preserved as-is)",
+ "old_pipeline_drive_wavs": "S01-S14 cue WAVs on Drive enumerated (names+sizes in state/drive-dropbox-inventory-2026-12-21.json) but content-hashes DEFERRED \u2014 they predate the 47-cue plan (recording_not_started) and are NOT candidate final takes; hash on request/when a take is proposed for use",
+ "privacy": "no take CONTENT (audio/text) reproduced here; hashes + filenames only",
+ "status": "COMPLETED (inventory) / rights receipt stays PENDING"
+}

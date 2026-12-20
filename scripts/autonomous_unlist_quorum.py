@@ -89,22 +89,38 @@ def evaluate_unlist_quorum(
             av_review_state = "VERIFIED" if av_review_ok else "INSUFFICIENT"
         except Exception:
             av_review_state = "UNREADABLE"
-    checks = {
+    # OWNER 2026-12-21 ("agr ghatiya pe bhi views aa gye toh voh bhi unlist hogi"):
+    # a complete AV review verdict of genuinely poor is SUFFICIENT on its own —
+    # view count, CTR, or retention NEVER exempt AV-confirmed bad content.
+    # The metrics quorum (mature sample + low CTR + low retention) survives as an
+    # additional route for content whose review has not yet produced a verdict;
+    # both routes keep the age, campaign-lock, and full-AV safeguards.
+    shared_checks = {
         "full_av_review_evidence": av_review_ok,
-        "mature_sample_views_1000": views >= 1000,
         "mature_age_72h": age_hours >= 72.0,
+        "no_campaign_or_sponsor_lock": campaign_unlocked_verified,
+    }
+    if channel_filter is not None:
+        shared_checks["channel_matches_filter"] = channel.casefold() == channel_filter.casefold()
+    if fallback_only:
+        shared_checks["fallback_candidate"] = is_fallback
+    review_route = dict(shared_checks)
+    metrics_route = {
+        **shared_checks,
+        "mature_sample_views_1000": views >= 1000,
         "ctr_measurement_present": ctr_measured,
         "low_ctr_below_2_5": ctr_measured and ctr_pct < 2.5,
         "retention_measurement_present": retention_measured,
         "low_retention_below_22": retention_measured and retention_pct < 22.0,
-        "no_campaign_or_sponsor_lock": campaign_unlocked_verified,
     }
-    if channel_filter is not None:
-        checks["channel_matches_filter"] = channel.casefold() == channel_filter.casefold()
-    if fallback_only:
-        checks["fallback_candidate"] = is_fallback
-
-    quorum_candidate = all(checks.values())
+    review_pass = all(review_route.values())
+    metrics_pass = all(metrics_route.values())
+    quorum_candidate = review_pass or metrics_pass
+    route = ("av_review_confirmed_poor" if review_pass
+             else "metrics_quorum" if metrics_pass else "none")
+    checks = dict(metrics_route)
+    checks["review_route_pass"] = review_pass
+    checks["metrics_route_pass"] = metrics_pass
     return {
         "video_id": vid,
         "title": title,
@@ -112,6 +128,8 @@ def evaluate_unlist_quorum(
         "candidate_type": candidate_type or "UNSPECIFIED",
         "evidence_source": evidence_source or "UNSPECIFIED",
         "decision": "WOULD_UNLIST_DRY_RUN" if quorum_candidate else "KEEP_PUBLIC",
+        "route": route,
+        "view_count_exempts": False,
         "checks": checks,
         "av_review_state": av_review_state,
         "dry_run": True,

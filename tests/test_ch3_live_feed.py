@@ -770,3 +770,74 @@ class SignalRecordingTests(unittest.TestCase):
         self.assertEqual(doc["channel"], "CH3")
         self.assertIn("signals", doc)
         self.assertNotIn("no live feed adapter", json.dumps(doc).lower())
+
+
+class PolishTitleTests(unittest.TestCase):
+    """Owner 2026-12-21 §38: deterministic, meaning-preserving title shaping."""
+
+    def test_wire_prefix_is_stripped(self):
+        self.assertEqual(feed._polish_title("Breaking: New dwarf galaxy found"),
+                         "New dwarf galaxy found")
+
+    def test_pipe_source_suffix_is_stripped(self):
+        self.assertEqual(feed._polish_title("Starship clears the tower | Space.com"),
+                         "Starship clears the tower")
+
+    def test_trailing_ellipsis_is_removed(self):
+        self.assertEqual(feed._polish_title("A quiet aurora over the pole..."),
+                         "A quiet aurora over the pole")
+
+    def test_length_is_capped_on_a_word_boundary_without_ellipsis(self):
+        long_title = "The observatory captured a detailed view of the distant "
+        long_title += "cluster as it drifted through the survey field tonight"
+        out = feed._polish_title(long_title)
+        self.assertLessEqual(len(out), 80)
+        self.assertFalse(out.endswith("."))
+        self.assertTrue(long_title.startswith(out))
+
+    def test_plain_title_is_untouched(self):
+        self.assertEqual(feed._polish_title("A quiet aurora over the pole"),
+                         "A quiet aurora over the pole")
+
+    def test_empty_input_returns_empty_for_the_fallback(self):
+        self.assertEqual(feed._polish_title("   "), "")
+
+
+class LanguageReasonGateTests(unittest.TestCase):
+    """Owner 2026-12-21: every text artifact gets a REAL measured language check."""
+
+    def _g(self):
+        import importlib
+        return importlib.import_module("scripts.language_reason_gate")
+
+    def test_ch3_hindi_title_fails_with_measured_numbers(self):
+        g = self._g()
+        out = g.evaluate_field("CH3", "title", "Chaand kitna door hai aaj")
+        self.assertEqual(out["decision"], "FAIL")
+        self.assertIn("pure English", out["reason"])
+        self.assertIsNotNone(out["measurements"])
+
+    def test_ch3_english_title_passes(self):
+        g = self._g()
+        out = g.evaluate_field("CH3", "title", "How far is the Moon tonight")
+        self.assertEqual(out["decision"], "PASS")
+
+    def test_ch2_hinglish_passes(self):
+        g = self._g()
+        out = g.evaluate_field("CH2", "title", "Mummy ka belan ready ho gaya")
+        self.assertEqual(out["decision"], "PASS")
+
+    def test_ig_declaration_mismatch_fails_kyun_hai(self):
+        g = self._g()
+        out = g.evaluate_field("IG", "title", "Roshni aayi ghar mein", story_language="en")
+        self.assertEqual(out["decision"], "FAIL")
+        self.assertIn("mismatch", out["reason"])
+
+    def test_ig_declaration_match_passes(self):
+        g = self._g()
+        out = g.evaluate_field("IG", "title", "Roshni aayi ghar mein", story_language="hi")
+        self.assertEqual(out["decision"], "PASS")
+
+    def test_empty_text_fails_closed(self):
+        g = self._g()
+        self.assertEqual(g.evaluate_field("CH1", "title", "   ")["decision"], "FAIL")

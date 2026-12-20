@@ -1,0 +1,18 @@
+{
+  "record": "payload-restore-test-full",
+  "date": "2026-12-21",
+  "closes": "state/restore-test-2026-12-21.json honest_limits item '237MB backup-parts payload restore test DEFERRED' -> now COMPLETED",
+  "method": "real downloads from google_drive (each part <100MB tool cap) -> sha256 vs a-priori recorded hashes (sources: state/free-lifetime-cloud-backup-receipts.json + ARCHIVE-MANIFEST-SHA256.json + PUBLIC-PRIVATE-SPLIT-LEDGER-2026-12-18.txt + PRIVATE-DELTA-MANIFEST-2026-12-19) -> functional archive-read test",
+  "results": [
+    {"item": "Owner-Safe-Archive-v1.zip (41,635 B)", "checks": "outer sha256 = 1bdfcf8e... MATCH; unzip -> 4/4 inner files MATCH manifest (Owner-Guardian-v4.zip 55ee459f, Owner-Secure-Vault-v2.zip 8f51ac4e, README.md 2cd1c089, UnfortunatelyHuman-Portable-ReadOnly-Verifier-v10.zip 27de0bf9); inner manifest copy = 2e245cb5 MATCH", "status": "VERIFIED"},
+    {"item": "PRIVATE-DELTA-2026-12-19.tar.gz (4,561,981 B)", "checks": "sha256 = 786166c494ecb6ab5663fc43eb943d85b04b62d26fbe71af32a559ea58dda986 MATCH + gzip -t integrity OK", "status": "VERIFIED"},
+    {"item": "empire-private-backup-20261218.tar.gz parts aa-ae (238,182,140 B total)", "checks": "per-part sizes exact (4x50,331,648 + 36,855,548); concatenated full-tar sha256 = c812aa78719e7dca43cd1a4cc31e6d3257ec22c0b69daca2483f551a80d9c9a9 EXACT MATCH vs ledger; tar -tzf end-to-end listing = 1,531 files readable", "status": "VERIFIED"}
+  ],
+  "verdict": "RESTORE FULLY VERIFIED AT PAYLOAD LEVEL — all three backup sets byte-identical to a-priori recorded hashes AND functionally readable (not just uploaded copies)",
+  "workspace_hygiene": "parts staged in /tmp (outside workspace snapshot root) and deleted after hashing; workspace transient downloads removed",
+  "honest_limits": [
+    "verified = retrievability + byte-integrity + archive readability from Google Drive; a full unpack-to-target + app-boot restore drill of the 1,531-file tree was NOT executed (would materialize private tree in sandbox; scheduled if owner wants it)",
+    "Dropbox-side copies of Owner-Safe-Archive verified earlier via receipts metadata (sha256 match at upload) plus the 801B manifest round-trip; the 238MB parts live only on Drive (single-cloud for the big tar — noted gap, delta exists separately)"
+  ],
+  "status": "COMPLETED"
+}

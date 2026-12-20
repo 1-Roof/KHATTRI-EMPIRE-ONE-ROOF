@@ -124,11 +124,45 @@ def load_bold_font(size: int):
         return ImageFont.load_default()
 
 
+_MONTHS_SPEECH = {m: full for m, full in [
+    ("Jan", "January"), ("Feb", "February"), ("Mar", "March"), ("Apr", "April"),
+    ("Jun", "June"), ("Jul", "July"), ("Aug", "August"), ("Sep", "September"),
+    ("Sept", "September"), ("Oct", "October"), ("Nov", "November"), ("Dec", "December")]}
+_DATE_RE = re.compile(
+    r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b")
+_DATE_DMY_RE = re.compile(
+    r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(January|February|March|April|May|June|July|August|September|October|November|December),?\s+(\d{4})\b")
+
+
+def _year_to_words(y: int) -> str:
+    if 1000 <= y <= 1999:
+        head, tail = divmod(y, 100)
+        return f"{head} {tail:02d}".replace(" 0", " oh ") if tail < 10 else f"{head} {tail}"
+    if 2000 <= y <= 2009:
+        return f"two thousand {y - 2000}" if y > 2000 else "two thousand"
+    head, tail = divmod(y, 100)
+    return f"{head} {tail:02d}".replace(" 0", " oh ") if tail < 10 else f"{head} {tail}"
+
+
+def _expand_dates_for_speech(txt: str) -> str:
+    """Speak dates and web domains naturally (fixes TTS garbles like '19004', 'deck 20, 194')."""
+    def _mdy(m: re.Match) -> str:
+        month = _MONTHS_SPEECH.get(m.group(1).title(), m.group(1))
+        return f"{month} {int(m.group(2))}, {_year_to_words(int(m.group(3)))}"
+    def _dmy(m: re.Match) -> str:
+        return f"{m.group(2)} {int(m.group(1))}, {_year_to_words(int(m.group(3)))}"
+    txt = _DATE_RE.sub(_mdy, txt)
+    txt = _DATE_DMY_RE.sub(_dmy, txt)
+    txt = re.sub(r"\b([A-Za-z0-9-]+)\.(com|org|net|io|gov|edu)\b", r"\1 dot \2", txt)
+    return txt
+
+
 def clean_spoken_text(text: str) -> str:
     """Turn markdown/draft strings into clean, natural spoken prose."""
     txt = _BULLET_LINE_RE.sub("", text or "")
     txt = txt.replace("--", ", ").replace("—", ", ").replace("**", "").replace("__", "")
     txt = txt.replace("`", "")
+    txt = _expand_dates_for_speech(txt)
     txt = _WS_RE.sub(" ", txt).strip()
     return txt
 

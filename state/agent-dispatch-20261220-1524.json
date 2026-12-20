@@ -1,0 +1,81 @@
+{
+  "schema": "EMPIRE_AGENT_DISPATCH_V1",
+  "ts": "2026-12-20T15:24:29Z",
+  "fast": false,
+  "lanes_ok": 6,
+  "lanes_total": 7,
+  "results": {
+    "master_control": {
+      "checks": {
+        "coverage": null,
+        "coverage_ok": null,
+        "worktree_clean": true
+      },
+      "ok": false,
+      "detail": " \"departments\": 23,\n  \"components_scanned\": 325,\n  \"covered\": 324\n}\nFAIL: uncovered component: quality_mandate_check.py\n",
+      "seconds": 0.07
+    },
+    "content": {
+      "checks": {
+        "content_stack": true,
+        "topics": 37
+      },
+      "ok": true,
+      "detail": "4 path(s) found",
+      "seconds": 0.0
+    },
+    "paper_trading": {
+      "checks": {
+        "desk_status": true
+      },
+      "ok": true,
+      "detail": "",
+      "seconds": 0.02
+    },
+    "engineering_security": {
+      "checks": {
+        "tests_passed": 19,
+        "compile": true
+      },
+      "ok": true,
+      "detail": "...................                                                    [100%]\n19 passed, 2 subtests passed in 0.13s\n",
+      "seconds": 0.38
+    },
+    "council": {
+      "checks": {
+        "principle_thinker": true,
+        "expansionist": true,
+        "outsider": true,
+        "failure_investigator": true,
+        "executioner": true
+      },
+      "ok": true,
+      "detail": "pillar checks",
+      "seconds": 0.0
+    },
+    "channel_teams": {
+      "checks": {
+        "team_resolution": true,
+        "ch1_stack": true,
+        "ch2_stack": true,
+        "ch3_stack": true,
+        "instagram_stack": true,
+        "facebook_stack": true
+      },
+      "ok": true,
+      "detail": "{}",
+      "seconds": 0.03
+    },
+    "hygiene_sync": {
+      "checks": {
+        "configs_ok": true,
+        "workflows_ok": true,
+        "registry_trained": true,
+        "state_not_staged": true
+      },
+      "ok": true,
+      "detail": [],
+      "seconds": 0.34
+    }
+  }
+}

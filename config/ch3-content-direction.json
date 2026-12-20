@@ -16,15 +16,19 @@
  ],
  "honesty_caveat": "This sandbox cannot browse youtube.com directly (network allowlist) to run the 24/7 deep research pass live. scripts/ch3_trend_research.py is a real, tested ranking engine, but it ranks whatever is actually in config/ch3-trend-signals.json; the live 24/7 scanning itself must run from the owner's own always-on machine with real YouTube API/scrape access feeding that file. Nothing here fabricates trend data.",
  "owner_involvement": "Niche/style/persona direction decided autonomously per standing instruction. The one genuinely owner-facing piece is the voice identity itself (config/ch3-voice-identity.json): a real add_voice audition was run; see that file's own note for whether the owner actively picked or the audition auto-resolved, and the owner can re-audition it at any time.",
- "display_name": "Starlit Beyond Orbit",
+ "display_name": "Starlit Beyond Star",
  "short_description": "Infinite space sci-fi stories",
  "content_language": "en-pure",
- "name_status": "decided by owner 2026-12-18 — 'Starlit Beyond Orbit' (owner combined the offered options); short description 'Infinite space sci-fi stories'; content language pure English.",
+ "name_status": "updated by owner 2026-12-21 master direction: channel name = STARLIT BEYOND STAR (a channel name, not a reference). Supersedes 2026-12-18 'Starlit Beyond Orbit' (kept below as history). Content language = PURE ENGLISH.",
  "name_provenance": {
   "decided_by": "owner",
   "decided_at": "2026-12-18",
   "decision": "owner combined the offered options into 'Starlit Beyond Orbit' and set the short description 'infinite space scifi stories' with pure-English content",
   "previous_name": "CH3 Research Desk (superseded; never in published text)"
  },
- "brand_assets_stage": "DP + banner artwork is the FINAL production stage, after the content pipeline (owner instruction 2026-12-18). No brand artwork blocks content work."
+ "brand_assets_stage": "DP + banner artwork is the FINAL production stage, after the content pipeline (owner instruction 2026-12-18). No brand artwork blocks content work.",
+ "decision_history": [
+  "2026-12-18: owner combined offered options into 'Starlit Beyond Orbit', short description 'infinite space...'",
+  "2026-12-21: owner master direction — official channel name STARLIT BEYOND STAR; 'Space Between Stars' = reference only; content language Pure English (docs/CHANNEL-IDENTITY-CORRECTION-2026-12-21.md)."
+ ]
 }

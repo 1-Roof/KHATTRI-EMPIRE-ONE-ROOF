@@ -65,6 +65,34 @@ LIVE_FEEDS: tuple[tuple[str, str], ...] = (
 TAG_RE = re.compile(r"<[^>]+>")
 WS_RE = re.compile(r"\s+")
 
+# Owner 2026-12-21 (§38 public wording + lane-a "raw headline titles" root
+# cause): deterministic, meaning-preserving public-title shaping. Wire chrome
+# goes; the claim itself is never rewritten.
+_WIRE_PREFIX_RE = re.compile(
+    r"(?i)^\s*(?:breaking|update|live|developing|just in|exclusive|watch|new)\s*:\s+")
+_SOURCE_SUFFIX_RE = re.compile(r"\s*(?:\||\s[–—]\s)\s*[A-Za-z0-9 .&'’]{2,28}$")
+_TRAILING_ELLIPSIS_RE = re.compile(r"\s*(?:…|\.{3})\s*$")
+
+
+def _polish_title(title: str) -> str:
+    """Shape a wire headline into a natural channel title without touching meaning.
+
+    Removes wire prefixes ("Breaking:"), pipe/en-dash source suffixes
+    (" | Space.com"), trailing ellipses and stray punctuation, collapses
+    whitespace, and caps length at 80 chars on a word boundary (no "...").
+    Returns "" only when the input carries no usable words (caller falls back
+    to the source headline).
+    """
+    t = (title or "").strip()
+    t = _WIRE_PREFIX_RE.sub("", t).strip()
+    t = _SOURCE_SUFFIX_RE.sub("", t).strip()
+    t = _TRAILING_ELLIPSIS_RE.sub("", t).strip()
+    t = WS_RE.sub(" ", t).strip(" ,;:-")
+    if len(t) > 80:
+        cut = t[:80].rsplit(" ", 1)[0].rstrip(" ,;:-")
+        t = cut or t[:80].strip()
+    return t
+
 # Page furniture, not story copy. RSS <description> on CMS sites (observed
 # 2026-12-17, science.nasa.gov via the NASA Breaking feed) opens with the
 # site menu -- "APOD Archive Submissions Index Search Calendar RSS Education
@@ -325,8 +353,13 @@ def build_ch3_draft_from_item(
         summary = WS_RE.sub(" ", " ".join(_speakable)).strip()
     domain = (urlparse(url).hostname or source_name).replace("www.", "").upper()
 
-    snapshot_text = f"{title} — {summary} (Reported via {source_name}: {url})"
+    source_headline = title
+    snapshot_text = f"{source_headline} — {summary} (Reported via {source_name}: {url})"
     content_sha256 = hashlib.sha256(snapshot_text.encode("utf-8")).hexdigest()
+    # Owner 2026-12-21 §38: public title is shaped (wire prefixes/suffixes,
+    # ellipsis, length) — meaning never changes; the exact source headline
+    # stays in snapshot_text/content_sha256 above and on the draft.
+    title = _polish_title(title) or source_headline
 
     def _smart_cut(txt: str, limit: int) -> str:
         t = (txt or "").strip()
@@ -513,6 +546,7 @@ def build_ch3_draft_from_item(
         "topic_id": content_sha256[:12],
         "edition_index": edition_index,
         "title": short_title,
+        "source_headline": source_headline,
         "source_domain": domain,
         "generated_by": "ch3_live_feed_v1",
         "generated_at": now_dt.isoformat(),

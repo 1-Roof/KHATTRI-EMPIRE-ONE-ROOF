@@ -301,7 +301,7 @@ def _publish_video_core(
                                       client_secret=client_secret,
                                       refresh_token=refresh_token)
                 thumb_note = "thumbnail:uploaded"
-                print(json.dumps({"thumbnail_upload": up}, default=str))
+                print(json.dumps({"thumbnail_upload": up}, default=str), file=sys.stderr)
         except Exception as exc:
             thumb_note = f"thumbnail:failed:{type(exc).__name__}"
             print(f"::warning::thumbnail step skipped: {type(exc).__name__}: {exc}")

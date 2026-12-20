@@ -1,0 +1,80 @@
+{
+  "schema": "EMPIRE_AGENT_DISPATCH_V1",
+  "ts": "2026-12-20T15:35:05Z",
+  "fast": true,
+  "lanes_ok": 7,
+  "lanes_total": 7,
+  "results": {
+    "master_control": {
+      "checks": {
+        "coverage": 325,
+        "coverage_ok": true,
+        "worktree_clean": true
+      },
+      "ok": true,
+      "detail": "{\n  \"ok\": true,\n  \"departments\": 23,\n  \"components_scanned\": 325,\n  \"covered\": 325\n}\n",
+      "seconds": 0.07
+    },
+    "content": {
+      "checks": {
+        "content_stack": true,
+        "topics": 37
+      },
+      "ok": true,
+      "detail": "4 path(s) found",
+      "seconds": 0.0
+    },
+    "paper_trading": {
+      "checks": {
+        "desk_status": true
+      },
+      "ok": true,
+      "detail": "fast-skip",
+      "seconds": 0.0
+    },
+    "engineering_security": {
+      "checks": {
+        "fast": true
+      },
+      "ok": true,
+      "detail": "fast-skip",
+      "seconds": 0.0
+    },
+    "council": {
+      "checks": {
+        "principle_thinker": true,
+        "expansionist": true,
+        "outsider": true,
+        "failure_investigator": true,
+        "executioner": true
+      },
+      "ok": true,
+      "detail": "pillar checks",
+      "seconds": 0.0
+    },
+    "channel_teams": {
+      "checks": {
+        "team_resolution": true,
+        "ch1_stack": true,
+        "ch2_stack": true,
+        "ch3_stack": true,
+        "instagram_stack": true,
+        "facebook_stack": true
+      },
+      "ok": true,
+      "detail": "{}",
+      "seconds": 0.03
+    },
+    "hygiene_sync": {
+      "checks": {
+        "configs_ok": true,
+        "workflows_ok": true,
+        "registry_trained": true,
+        "state_not_staged": true
+      },
+      "ok": true,
+      "detail": [],
+      "seconds": 0.34
+    }
+  }
+}

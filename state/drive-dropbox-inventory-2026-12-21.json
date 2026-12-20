@@ -1,0 +1,62 @@
+{
+ "record": "gdrive-dropbox-inventory-and-sensitive-sweep",
+ "date": "2026-12-21",
+ "addendum": "OWNER-MASTER-DIRECTION GDrive+Dropbox sections 1-7",
+ "gdrive": {
+  "enumeration": "3 pages x 100 files listed via list_files (modifiedTime desc); page-4+ token active (legacy Nov-30 tail: repo/kit dumps + session notes); full file-by-file deep enumeration of tail = continues as background task, categories stable",
+  "categories": {
+   "voice_cast_wav": "S01-S14 takes (~60 WAVs) + voice-cues folder",
+   "ch2_toonbaazi_video": "tb-s01e01 preview 36MB + shorts 01-03 + full-60fps 627MB + 10x-60fps-sample 90MB + S01-S14 MP4 cue clips",
+   "backups": "empire-private-backup parts aa-ae (~237MB) + PRIVATE-DELTA-2026-12-19.tar.gz 4.5MB + manifests + ARCHIVE-MANIFEST-SHA256.json",
+   "pairing_kits": "OWNER-PAIRING-KIT V2-V5 + V5.zip + older sets; bridge_pair.py x4 duplicates (stale copies noted)",
+   "trading_paper": "money-trading-bot-paper x3 zips + folders + TRADING-MISSION-HUB doc + canon scripts (paper-only)",
+   "docs_misc": "KHATTRI-SUPREME drafts, sites, session notes, notebooks (free-gpu-studio x3)"
+  },
+  "duplicates_detected": [
+   "bridge_pair.py x4",
+   "OWNER-PAIRING sets x4",
+   "secret_firewall/secret_vault/laptop_secret_candidates.py many copies (legacy kit trees)"
+  ],
+  "quota": "NOT EXPOSED by connector (limitation)",
+  "delta_check_2026_12_21": {
+   "method": "fresh list_files page-1 (modifiedTime desc, 60 items, q=null)",
+   "new_since_main_capture": [
+    "sticky-note-agent-notes.md (2026-12-20, 1230B) — sharing RE-CHECKED: owner-only",
+    "TRADING-MISSION-HUB (2026-12-19 doc) — sharing RE-CHECKED: owner-only",
+    "TRADING-CANON-SHA256SUMS-2026-12-19 + TRADING-CANON-trading_paper_desk-2026-12-19.py — sharing RE-CHECKED: owner-only"
+   ],
+   "unexpected_public_or_shared": "NONE (3/3 new items owner-only)",
+   "identity_evidence_note": "Google Site 'Unfortunately Human' (2026-12-09) exists on Drive — consistent w/ CH1 @unfortunatelyhuman_ mapping",
+   "honesty_correction": "earlier note said tail enumeration 'continues as background task' — NO unattended runner exists for connector calls (§8.5); tail deep-enumeration is queued in-conversation work, not a running background job",
+   "list_files_pagination_note": "list_files tool = FLAT args (fields not mask, no input wrapper) in this connector version; total_count=60 on this corpus query vs 300 earlier all-drives catalog — scopes differ; earlier catalog remains authoritative for pages 1-3",
+   "status": "COMPLETED (delta check + new-item sharing sweep)"
+  }
+ },
+ "sensitive_surface_sweep": {
+  "method": "targeted name-pattern search (secret/token/priv/credential/password/PAT + .pem/.env/api-key/wallet) over full corpus + list_permissions per hit",
+  "items_audited": 12,
+  "all_owner_only": true,
+  "detail": [
+   "AGENT-GITHUB-PAT-YAHAN.txt = owner-only (1 perm)",
+   "client_secret_...apps.googleusercontent.com.json = owner-only",
+   "SECRETS-DROPBOX folder + its client_secret = owner-only",
+   "CH1-SECRETS-DROPBOX folder = owner-only",
+   "device-priv.pem x2 = owner-only",
+   "owner-priv.pem x4 = owner-only",
+   "bridge-private-key.pem = owner-only",
+   "credentials folder + meta-token-backup.json = owner-only (audited earlier)"
+  ],
+  "public_or_link_sharing_found": 0,
+  "containment_needed": false,
+  "note": "PAT/keys remain in owner's own Drive (owner's storage choice); never copied anywhere by agents; benign hits = secret_firewall.py/secret_vault.py detector-code duplicates"
+ },
+ "dropbox": {
+  "storage": "used 309,492,239 B of 2 GiB allocation (~14%) — healthy headroom",
+  "restore_test_copy": "/TRILL-IMMORTAL-ECOSYSTEM-BRAIN/03-checkpoints/restore-test-ARCHIVE-MANIFEST-SHA256.json (id n8Xhts0JH7UAAAAAAAAFXA)",
+  "finals": "/Empire-Finals EMPTY (intentional)",
+  "delivery": "v5-delivery id n8Xhts0JH7UAAAAAAAAFWw + review record id n8Xhts0JH7UAAAAAAAAFWg (no re-upload)"
+ },
+ "restore_chain": "see state/restore-test-2026-12-21.json (byte-level round trip verified for manifest item; 237MB payload restore DEFERRED)",
+ "workspace_state_protection": "premium-audit.json cache-clobber (284 audit lines) REVERTED to HEAD per section 4/25.3; benign regenerations (OWNER-BRIEF + 2 timestamp files) committed as-is",
+ "status": "COMPLETED (with honest limits above)"
+}

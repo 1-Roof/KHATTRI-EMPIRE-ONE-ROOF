@@ -2,7 +2,7 @@
 
 Generated from the repository by `scripts/full_inventory.py`. Read-only: no publishing, no network, no secrets.
 
-**292 modules** · **182 LIVE** · **94 BUILT-IDLE** · **16 DESIGNED** · **43 workflows**
+**299 modules** · **184 LIVE** · **95 BUILT-IDLE** · **20 DESIGNED** · **43 workflows**
 
 | Status | Meaning |
 |---|---|
@@ -10,7 +10,7 @@ Generated from the repository by `scripts/full_inventory.py`. Read-only: no publ
 | **BUILT-IDLE** | real code plus a unit test, nothing calls it in production |
 | **DESIGNED** | file exists, no workflow, no test |
 
-## CH1 · Unfortunately Human (YouTube) — 35 modules (25 live / 10 idle / 0 designed)
+## CH1 · Unfortunately Human (YouTube) — 36 modules (25 live / 10 idle / 1 designed)
 
 | # | Module | What it does | Status | Proof |
 |---|---|---|---|---|
@@ -22,35 +22,36 @@ Generated from the repository by `scripts/full_inventory.py`. Read-only: no publ
 | 6 | `ch1_ctr_doctor.py` | 3-Hour CTR Auto-Rescue Doctor for CH1 (YouTube) — Stage 1 prep, report-only. | **LIVE** | imported and called by `ch1_stage1_autorun.py` |
 | 7 | `ch1_daily_autopilot.py` | CH1 daily autopilot -- the only thing that chains script -> voice -> | **LIVE** | workflow runs it: `ch1-daily-produce.yml`, `ch1-produce-diag.yml` |
 | 8 | `ch1_dispatch_continuity_gate.py` | Compare staged copies of both CH1 journals without discovering live paths. | **BUILT-IDLE** | unit-tested in `test_ch1_dispatch_continuity_gate.py`, nothing executes it |
-| 9 | `ch1_exif_scrubber.py` | EXIF / Owner-leak scrubber + False-Strike SHA-256 counter-proof — Stage 1. | **LIVE** | imported and called by `ch1_stage1_autorun.py` |
-| 10 | `ch1_igfb_prep.py` | IG / FB God-Tier Pre-GO Prep — Stage 1 prep, report-only. | **LIVE** | imported and called by `ch1_stage1_autorun.py` |
-| 11 | `ch1_launch_schedule_gate.py` | Fail-closed validator for CH1 live YouTube setup, unlist & schedule config. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 12 | `ch1_materialize_owner_state.py` | Materialize the CH1 owner-control state files from GitHub Actions secrets. | **LIVE** | workflow runs it: `ch1-daily-produce.yml`, `ch1-publish-approved.yml` |
-| 13 | `ch1_metadata_builder.py` | CH1 metadata builder -- topic + script -> YouTube title/description/tags. | **LIVE** | imported and called by `ch1_daily_autopilot.py` |
-| 14 | `ch1_owner_control_handoff.py` | Phone handoff for the one-time CH1 owner-control proof. | **BUILT-IDLE** | unit-tested in `test_ch1_owner_control_handoff.py`, nothing executes it |
-| 15 | `ch1_owner_receipt_gate.py` | Validate privacy-minimal CH1 read-only owner-control evidence without OAuth access. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 16 | `ch1_pillar_package.py` | 3-Word Idea -> 10x Pillar Package generator — Stage 1 prep, report-only. | **LIVE** | imported and called by `ch1_stage1_autorun.py` |
-| 17 | `ch1_policy_result.py` | Strictly ingest or verify privacy-minimal CH1 Policy Diagnostic V1 output. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 18 | `ch1_provider_observations.py` | Compare caller-supplied CH1 provider metadata with the local selection pins. | **BUILT-IDLE** | unit-tested in `test_ch1_provider_observations.py`, nothing executes it |
-| 19 | `ch1_publish_quota.py` | CH1 YouTube Data API daily-quota guard. | **LIVE** | imported and called by `ch1_daily_autopilot.py` |
-| 20 | `ch1_script_writer.py` | CH1 script writer -- turns one topic-bank entry into real narration text. | **LIVE** | imported and called by `ch1_daily_autopilot.py` |
-| 21 | `ch1_secrets_dropbox_sync.py` | Push CH1 secret files from a local folder into GitHub Actions secrets. | **BUILT-IDLE** | unit-tested in `test_ch1_secrets_dropbox_sync.py`, nothing executes it |
-| 22 | `ch1_session_observer.py` | Session-only observer for the existing read-only CH1 local watcher. | **BUILT-IDLE** | unit-tested in `test_ch1_observer_context.py`, nothing executes it |
-| 23 | `ch1_stage1_autorun.py` | CH1 Stage-1 autorun -- runs every --produce cycle automatically, zero gate. | **LIVE** | imported and called by `ch1_daily_autopilot.py` |
-| 24 | `ch1_telegram_publish_gate.py` | Per-video Telegram approval gate for CH1 publishing. | **LIVE** | imported and called by `ch1_daily_autopilot.py`, `ch1_youtube_publish.py` |
-| 25 | `ch1_telegram_unlist_gate.py` | Telegram 1-Tap Unlist Approval Gate for Underperforming Videos. | **LIVE** | imported and called by `autonomous_unlist_quorum.py` |
-| 26 | `ch1_v10_package_gate.py` | Verify portable CH1 V10 package safety and deterministic preflight. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 27 | `ch1_video_assembler.py` | CH1 video assembler -- studio voice audio + dark-psychology script -> cinematic MP4. | **LIVE** | imported and called by `ch1_daily_autopilot.py`, `empire_premium_grade_gate.py` |
-| 28 | `ch1_voiceover.py` | CH1 voiceover synthesis -- narration_text -> studio-mastered mp3. | **LIVE** | imported and called by `ch1_daily_autopilot.py`, `ch1_youtube_publish.py` |
-| 29 | `ch1_workflow_status.py` | Read allowlisted CH1 GitHub Actions run metadata without touching CH1 data. | **BUILT-IDLE** | unit-tested in `test_ch1_workflow_status.py`, nothing executes it |
-| 30 | `ch1_youtube_consent_handoff.py` | Phone handoff for the one-time CH1 YouTube consent. | **BUILT-IDLE** | unit-tested in `test_ch1_consent_handoff.py`, nothing executes it |
-| 31 | `ch1_youtube_oauth_consent.py` | One-time, owner-run helper to get a YouTube upload refresh token -- | **BUILT-IDLE** | unit-tested in `test_ch1_consent_handoff.py`, nothing executes it |
-| 32 | `ch1_youtube_publish.py` | The ONLY script in this repository that may call YouTube's upload endpoint. | **LIVE** | imported and called by `ch1_daily_autopilot.py` |
-| 33 | `ep01_active_preflight.py` | Fail-closed validation for the active EP01 selected-Version-B package. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 34 | `ep01_stage3_preflight.py` | Deterministic internal originality and policy preflight for active EP01. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 35 | `ep01_stage_score.py` | Verify EP01 exact-candidate page scores and fail-closed stage state. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 9 | `ch1_ep001_probe.py` | ch1 MEMORIA ep001 "PANKHA" composition probe — Section 13.8 test on copies. | **DESIGNED** | no workflow, no test |
+| 10 | `ch1_exif_scrubber.py` | EXIF / Owner-leak scrubber + False-Strike SHA-256 counter-proof — Stage 1. | **LIVE** | imported and called by `ch1_stage1_autorun.py` |
+| 11 | `ch1_igfb_prep.py` | IG / FB God-Tier Pre-GO Prep — Stage 1 prep, report-only. | **LIVE** | imported and called by `ch1_stage1_autorun.py` |
+| 12 | `ch1_launch_schedule_gate.py` | Fail-closed validator for CH1 live YouTube setup, unlist & schedule config. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 13 | `ch1_materialize_owner_state.py` | Materialize the CH1 owner-control state files from GitHub Actions secrets. | **LIVE** | workflow runs it: `ch1-daily-produce.yml`, `ch1-publish-approved.yml` |
+| 14 | `ch1_metadata_builder.py` | CH1 metadata builder -- topic + script -> YouTube title/description/tags. | **LIVE** | imported and called by `ch1_daily_autopilot.py` |
+| 15 | `ch1_owner_control_handoff.py` | Phone handoff for the one-time CH1 owner-control proof. | **BUILT-IDLE** | unit-tested in `test_ch1_owner_control_handoff.py`, nothing executes it |
+| 16 | `ch1_owner_receipt_gate.py` | Validate privacy-minimal CH1 read-only owner-control evidence without OAuth access. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 17 | `ch1_pillar_package.py` | 3-Word Idea -> 10x Pillar Package generator — Stage 1 prep, report-only. | **LIVE** | imported and called by `ch1_stage1_autorun.py` |
+| 18 | `ch1_policy_result.py` | Strictly ingest or verify privacy-minimal CH1 Policy Diagnostic V1 output. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 19 | `ch1_provider_observations.py` | Compare caller-supplied CH1 provider metadata with the local selection pins. | **BUILT-IDLE** | unit-tested in `test_ch1_provider_observations.py`, nothing executes it |
+| 20 | `ch1_publish_quota.py` | CH1 YouTube Data API daily-quota guard. | **LIVE** | imported and called by `ch1_daily_autopilot.py` |
+| 21 | `ch1_script_writer.py` | CH1 script writer -- turns one topic-bank entry into real narration text. | **LIVE** | imported and called by `ch1_daily_autopilot.py` |
+| 22 | `ch1_secrets_dropbox_sync.py` | Push CH1 secret files from a local folder into GitHub Actions secrets. | **BUILT-IDLE** | unit-tested in `test_ch1_secrets_dropbox_sync.py`, nothing executes it |
+| 23 | `ch1_session_observer.py` | Session-only observer for the existing read-only CH1 local watcher. | **BUILT-IDLE** | unit-tested in `test_ch1_observer_context.py`, nothing executes it |
+| 24 | `ch1_stage1_autorun.py` | CH1 Stage-1 autorun -- runs every --produce cycle automatically, zero gate. | **LIVE** | imported and called by `ch1_daily_autopilot.py` |
+| 25 | `ch1_telegram_publish_gate.py` | Per-video Telegram approval gate for CH1 publishing. | **LIVE** | imported and called by `ch1_daily_autopilot.py`, `ch1_youtube_publish.py` |
+| 26 | `ch1_telegram_unlist_gate.py` | Telegram 1-Tap Unlist Approval Gate for Underperforming Videos. | **LIVE** | imported and called by `autonomous_unlist_quorum.py` |
+| 27 | `ch1_v10_package_gate.py` | Verify portable CH1 V10 package safety and deterministic preflight. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 28 | `ch1_video_assembler.py` | CH1 video assembler -- studio voice audio + dark-psychology script -> cinematic MP4. | **LIVE** | imported and called by `ch1_daily_autopilot.py`, `empire_premium_grade_gate.py` |
+| 29 | `ch1_voiceover.py` | CH1 voiceover synthesis -- narration_text -> studio-mastered mp3. | **LIVE** | imported and called by `ch1_daily_autopilot.py`, `ch1_youtube_publish.py` |
+| 30 | `ch1_workflow_status.py` | Read allowlisted CH1 GitHub Actions run metadata without touching CH1 data. | **BUILT-IDLE** | unit-tested in `test_ch1_workflow_status.py`, nothing executes it |
+| 31 | `ch1_youtube_consent_handoff.py` | Phone handoff for the one-time CH1 YouTube consent. | **BUILT-IDLE** | unit-tested in `test_ch1_consent_handoff.py`, nothing executes it |
+| 32 | `ch1_youtube_oauth_consent.py` | One-time, owner-run helper to get a YouTube upload refresh token -- | **BUILT-IDLE** | unit-tested in `test_ch1_consent_handoff.py`, nothing executes it |
+| 33 | `ch1_youtube_publish.py` | The ONLY script in this repository that may call YouTube's upload endpoint. | **LIVE** | imported and called by `ch1_daily_autopilot.py` |
+| 34 | `ep01_active_preflight.py` | Fail-closed validation for the active EP01 selected-Version-B package. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 35 | `ep01_stage3_preflight.py` | Deterministic internal originality and policy preflight for active EP01. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 36 | `ep01_stage_score.py` | Verify EP01 exact-candidate page scores and fail-closed stage state. | **LIVE** | workflow runs it: `control-plane.yml` |
 
-## CH2 · Toonbaazi (YouTube) — 35 modules (27 live / 8 idle / 0 designed)
+## CH2 · Toonbaazi (YouTube) — 36 modules (28 live / 8 idle / 0 designed)
 
 | # | Module | What it does | Status | Proof |
 |---|---|---|---|---|
@@ -65,45 +66,47 @@ Generated from the repository by `scripts/full_inventory.py`. Read-only: no publ
 | 9 | `ch2_master_ingest.py` | Bring the owner's finished CH2 master into the pipeline — the one missing link. | **LIVE** | workflow runs it: `ch2-master-release.yml` |
 | 10 | `ch2_metadata_builder.py` | CH2 (Toonbaazi) metadata builder -- episode package -> title/description/tags | **LIVE** | imported and called by `ch2_daily_autopilot.py` |
 | 11 | `ch2_neural_animate.py` | CH2 Toonbaazi Neural Face / Lip-Sync Animation Engine (LivePortrait + MuseTalk + RIFE). | **LIVE** | imported and called by `ch2_quality_gate_runner.py` |
-| 12 | `ch2_prevoice_board_gate.py` | Verify the line-wise CH2 blueprint-to-voice board without score inflation. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 13 | `ch2_publish_authority_gate.py` | Fail-closed CH2 publishing authority check for this local gate only. | **BUILT-IDLE** | unit-tested in `test_ch2_publish_authority_gate.py`, nothing executes it |
-| 14 | `ch2_quality_gate_runner.py` | Self-healing CH2 fresh-episode renderer + strict pre-Telegram quality gate. | **LIVE** | workflow runs it: `ch2-daily-produce.yml` |
-| 15 | `ch2_render_technical_qc.py` | Deterministic CH2 render technical QC. | **LIVE** | workflow runs it: `ch1-daily-produce.yml`, `ch3-daily-produce.yml` |
-| 16 | `ch2_review_board.py` | Read-only CH2 review board: counts and pending checks from the episode review file. | **BUILT-IDLE** | unit-tested in `test_ch2_review_board.py`, nothing executes it |
-| 17 | `ch2_shorts_extractor.py` | CH2 Toonbaazi Vertical 9:16 Shorts Extractor & Canon Lock Validator. | **BUILT-IDLE** | unit-tested in `test_ch2_shorts_extractor.py`, nothing executes it |
-| 18 | `ch2_telegram_clip_gate.py` | One-time CH2 sample-clip Telegram approval gate -> permanent autonomy switch. | **LIVE** | imported and called by `ch2_control_gate.py`, `ch2_daily_autopilot.py` |
-| 19 | `ch2_telegram_publish_gate.py` | CH2 per-episode publish-approval record, for episodes AFTER the one-time | **LIVE** | imported and called by `ch2_daily_autopilot.py`, `ch2_youtube_publish.py` |
-| 20 | `ch2_upload_scheduler.py` | Deterministic best-time-to-upload scheduler for CH2 (Toonbaazi). | **LIVE** | imported and called by `ch2_daily_autopilot.py` |
-| 21 | `ch2_video_assembler.py` | CH2 Toonbaazi cinema motion-comic & animatic MP4 assembler (V5). | **LIVE** | imported and called by `ch2_3d_blender_rig.py`, `ch2_neural_animate.py` |
-| 22 | `ch2_youtube_publish.py` | The ONLY script in this repository that may call YouTube's upload endpoint | **LIVE** | imported and called by `ch2_daily_autopilot.py` |
-| 23 | `season1_upgrade_lock.py` | Verify Season 1 remains active, EP01-first and honest about unknowable performance. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 24 | `season2_treatment_lock.py` | Verify the non-canon Season 2 treatment lab stays original, balanced and fail-closed. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 25 | `season_evolution_lock.py` | Verify EP01 registry truth and fail-closed future-season evolution rules. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 26 | `series_blueprint_score.py` | Verify the scoped Toonbaazi blueprint ambition score. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 27 | `toonbaazi_backtest.py` | — | **BUILT-IDLE** | unit-tested in `test_toonbaazi_backtest.py`, nothing executes it |
-| 28 | `toonbaazi_battle.py` | Run an evidence-honest 100-200 option structural battle for one episode. | **BUILT-IDLE** | unit-tested in `test_toonbaazi_battle.py`, nothing executes it |
-| 29 | `toonbaazi_channel_lock.py` | Verify the Toonbaazi identity and protected-cloud-folder lock. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 30 | `toonbaazi_sources.py` | Offline, immutable import/verification for owner-exported Drive canon files. | **BUILT-IDLE** | unit-tested in `test_toonbaazi.py`, nothing executes it |
-| 31 | `toonbaazi_truth.py` | Fast, read-only verifier for Toonbaazi's single repository truth index. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 32 | `toonbaazi_validate.py` | Validate versioned Toonbaazi canon and production inventory without network access. | **BUILT-IDLE** | unit-tested in `test_toonbaazi_validate.py`, nothing executes it |
-| 33 | `viseme_timing_engine.py` | Audio -> mouth-shape (viseme) timing engine. A CPU-only, no-API-key, | **LIVE** | imported and called by `ch2_neural_animate.py`, `ch2_video_assembler.py` |
-| 34 | `voice_audition_registry_gate.py` | Verify owner-gated voice audition preservation and rejected-ID boundaries. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 35 | `voice_system_gate.py` | Verify Toonbaazi voice research and reproducible casting boundaries. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 12 | `ch2_owner_unlist_executor.py` | Owner-ordered CH2 (Toon Baazi) legacy-content unlist executor — fail-closed, never-delete. | **LIVE** | workflow runs it: `unlist-approval.yml` |
+| 13 | `ch2_prevoice_board_gate.py` | Verify the line-wise CH2 blueprint-to-voice board without score inflation. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 14 | `ch2_publish_authority_gate.py` | Fail-closed CH2 publishing authority check for this local gate only. | **BUILT-IDLE** | unit-tested in `test_ch2_publish_authority_gate.py`, nothing executes it |
+| 15 | `ch2_quality_gate_runner.py` | Self-healing CH2 fresh-episode renderer + strict pre-Telegram quality gate. | **LIVE** | workflow runs it: `ch2-daily-produce.yml` |
+| 16 | `ch2_render_technical_qc.py` | Deterministic CH2 render technical QC. | **LIVE** | workflow runs it: `ch1-daily-produce.yml`, `ch3-daily-produce.yml` |
+| 17 | `ch2_review_board.py` | Read-only CH2 review board: counts and pending checks from the episode review file. | **BUILT-IDLE** | unit-tested in `test_ch2_review_board.py`, nothing executes it |
+| 18 | `ch2_shorts_extractor.py` | CH2 Toonbaazi Vertical 9:16 Shorts Extractor & Canon Lock Validator. | **BUILT-IDLE** | unit-tested in `test_ch2_shorts_extractor.py`, nothing executes it |
+| 19 | `ch2_telegram_clip_gate.py` | One-time CH2 sample-clip Telegram approval gate -> permanent autonomy switch. | **LIVE** | imported and called by `ch2_control_gate.py`, `ch2_daily_autopilot.py` |
+| 20 | `ch2_telegram_publish_gate.py` | CH2 per-episode publish-approval record, for episodes AFTER the one-time | **LIVE** | imported and called by `ch2_daily_autopilot.py`, `ch2_youtube_publish.py` |
+| 21 | `ch2_upload_scheduler.py` | Deterministic best-time-to-upload scheduler for CH2 (Toonbaazi). | **LIVE** | imported and called by `ch2_daily_autopilot.py` |
+| 22 | `ch2_video_assembler.py` | CH2 Toonbaazi cinema motion-comic & animatic MP4 assembler (V5). | **LIVE** | imported and called by `ch2_3d_blender_rig.py`, `ch2_neural_animate.py` |
+| 23 | `ch2_youtube_publish.py` | The ONLY script in this repository that may call YouTube's upload endpoint | **LIVE** | imported and called by `ch2_daily_autopilot.py` |
+| 24 | `season1_upgrade_lock.py` | Verify Season 1 remains active, EP01-first and honest about unknowable performance. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 25 | `season2_treatment_lock.py` | Verify the non-canon Season 2 treatment lab stays original, balanced and fail-closed. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 26 | `season_evolution_lock.py` | Verify EP01 registry truth and fail-closed future-season evolution rules. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 27 | `series_blueprint_score.py` | Verify the scoped Toonbaazi blueprint ambition score. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 28 | `toonbaazi_backtest.py` | — | **BUILT-IDLE** | unit-tested in `test_toonbaazi_backtest.py`, nothing executes it |
+| 29 | `toonbaazi_battle.py` | Run an evidence-honest 100-200 option structural battle for one episode. | **BUILT-IDLE** | unit-tested in `test_toonbaazi_battle.py`, nothing executes it |
+| 30 | `toonbaazi_channel_lock.py` | Verify the Toonbaazi identity and protected-cloud-folder lock. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 31 | `toonbaazi_sources.py` | Offline, immutable import/verification for owner-exported Drive canon files. | **BUILT-IDLE** | unit-tested in `test_toonbaazi.py`, nothing executes it |
+| 32 | `toonbaazi_truth.py` | Fast, read-only verifier for Toonbaazi's single repository truth index. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 33 | `toonbaazi_validate.py` | Validate versioned Toonbaazi canon and production inventory without network access. | **BUILT-IDLE** | unit-tested in `test_toonbaazi_validate.py`, nothing executes it |
+| 34 | `viseme_timing_engine.py` | Audio -> mouth-shape (viseme) timing engine. A CPU-only, no-API-key, | **LIVE** | imported and called by `ch2_neural_animate.py`, `ch2_video_assembler.py` |
+| 35 | `voice_audition_registry_gate.py` | Verify owner-gated voice audition preservation and rejected-ID boundaries. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 36 | `voice_system_gate.py` | Verify Toonbaazi voice research and reproducible casting boundaries. | **LIVE** | workflow runs it: `control-plane.yml` |
 
-## CH3 · DeepTrace / Research Desk — 10 modules (7 live / 3 idle / 0 designed)
+## CH3 · DeepTrace / Research Desk — 11 modules (7 live / 3 idle / 1 designed)
 
 | # | Module | What it does | Status | Proof |
 |---|---|---|---|---|
 | 1 | `ch3_asset_render_engine.py` | CH3's real, end-to-end asset render engine: script draft -> playable MP4. | **LIVE** | workflow runs it: `ch3-daily-produce.yml` |
 | 2 | `ch3_decision_engine.py` | CH3 decision engine — turns the already-decided content direction into a | **BUILT-IDLE** | unit-tested in `test_ch3_asset_render_integration.py`, nothing executes it |
-| 3 | `ch3_fact_check_gate.py` | CH3 source-evidence and citation-coverage gate (not a truth oracle). | **LIVE** | imported and called by `ch3_live_feed.py`, `ch3_youtube_publish.py` |
-| 4 | `ch3_independent_review_handoff.py` | Prepare a claim-to-source packet for an independent CH3 fact reviewer. | **BUILT-IDLE** | unit-tested in `test_ch3_independent_review_handoff.py`, nothing executes it |
-| 5 | `ch3_live_feed.py` | CH3 (DeepTrace) live primary-source RSS/API fetcher & daily Short draft builder. | **LIVE** | workflow runs it: `ch3-daily-produce.yml` |
-| 6 | `ch3_publish_authority_gate.py` | Read-only guard that keeps CH3 publishing disabled until real setup exists. | **LIVE** | workflow runs it: `ch3-daily-produce.yml` |
-| 7 | `ch3_quality_gate.py` | CH3 automated quality gate — rejects low-quality/desi-cheap drafts before | **LIVE** | imported and called by `ch3_live_feed.py`, `ch3_youtube_publish.py` |
-| 8 | `ch3_readiness_gate.py` | CH3 readiness gate — independent, evidence-only score out of 100. | **LIVE** | workflow runs it: `ch3-daily-produce.yml` |
-| 9 | `ch3_trend_research.py` | CH3 trend-research engine — ranks whatever real trend signal exists. | **BUILT-IDLE** | unit-tested in `test_ch3_live_feed_and_publish.py`, nothing executes it |
-| 10 | `ch3_youtube_publish.py` | Fail-closed YouTube Shorts publisher for CH3 (Research Desk). | **LIVE** | workflow runs it: `ch3-daily-produce.yml` |
+| 3 | `ch3_ep001_probe.py` | ch3 ep001 "SITARA" composition probe — Section 13.8 test on copies. | **DESIGNED** | no workflow, no test |
+| 4 | `ch3_fact_check_gate.py` | CH3 source-evidence and citation-coverage gate (not a truth oracle). | **LIVE** | imported and called by `ch3_live_feed.py`, `ch3_youtube_publish.py` |
+| 5 | `ch3_independent_review_handoff.py` | Prepare a claim-to-source packet for an independent CH3 fact reviewer. | **BUILT-IDLE** | unit-tested in `test_ch3_independent_review_handoff.py`, nothing executes it |
+| 6 | `ch3_live_feed.py` | CH3 (DeepTrace) live primary-source RSS/API fetcher & daily Short draft builder. | **LIVE** | workflow runs it: `ch3-daily-produce.yml` |
+| 7 | `ch3_publish_authority_gate.py` | Read-only guard that keeps CH3 publishing disabled until real setup exists. | **LIVE** | workflow runs it: `ch3-daily-produce.yml` |
+| 8 | `ch3_quality_gate.py` | CH3 automated quality gate — rejects low-quality/desi-cheap drafts before | **LIVE** | imported and called by `ch3_live_feed.py`, `ch3_youtube_publish.py` |
+| 9 | `ch3_readiness_gate.py` | CH3 readiness gate — independent, evidence-only score out of 100. | **LIVE** | workflow runs it: `ch3-daily-produce.yml` |
+| 10 | `ch3_trend_research.py` | CH3 trend-research engine — ranks whatever real trend signal exists. | **BUILT-IDLE** | unit-tested in `test_ch3_live_feed_and_publish.py`, nothing executes it |
+| 11 | `ch3_youtube_publish.py` | Fail-closed YouTube Shorts publisher for CH3 (Research Desk). | **LIVE** | workflow runs it: `ch3-daily-produce.yml` |
 
 ## Instagram + Facebook (Meta) — 13 modules (12 live / 1 idle / 0 designed)
 
@@ -184,7 +187,7 @@ Generated from the repository by `scripts/full_inventory.py`. Read-only: no publ
 | 3 | `vertical_text_video.py` | Render a local, silent, text-only 9:16 preview from supplied scene copy. | **BUILT-IDLE** | unit-tested in `test_vertical_text_video.py`, nothing executes it |
 | 4 | `video_performance_self_improver.py` | Video Performance Self-Improvement Grader & Underperformer Unlist-Staging Gate. | **LIVE** | workflow runs it: `brain-chain-proof.yml` |
 
-## Backend · safety, owner control, gates, evidence — 148 modules (76 live / 60 idle / 12 designed)
+## Backend · safety, owner control, gates, evidence — 152 modules (77 live / 61 idle / 14 designed)
 
 | # | Module | What it does | Status | Proof |
 |---|---|---|---|---|
@@ -231,111 +234,115 @@ Generated from the repository by `scripts/full_inventory.py`. Read-only: no publ
 | 41 | `design_brief_preflight.py` | Validate EP01 P0 design briefs against the derived production board. | **LIVE** | workflow runs it: `control-plane.yml` |
 | 42 | `disaster_recovery_drill.py` | Owner-gated Disaster-Recovery (DR) plan validator and isolated synthetic drill. | **LIVE** | workflow runs it: `control-plane.yml` |
 | 43 | `disaster_recovery_gate.py` | Validate the owner-gated isolated disaster-recovery rehearsal plan. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 44 | `evidence_readiness.py` | Validate active EP01 evidence packets without turning preparation into approval. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 45 | `exact_head_control_review.py` | Fail-closed consistency review of candidate source and control metadata. | **BUILT-IDLE** | unit-tested in `test_exact_head_control_review.py`, nothing executes it |
-| 46 | `final_output_checklist.py` | The 8-point final output checklist -- every final video, every platform. | **LIVE** | imported and called by `ch2_youtube_publish.py` |
-| 47 | `free_lifetime_stack.py` | Free-lifetime stack truth — the owner's zero-cost, zero-laptop guarantee. | **BUILT-IDLE** | unit-tested in `test_free_lifetime_stack.py`, nothing executes it |
-| 48 | `free_llm_adapter.py` | Free LLM adapters — the door, not the receipt. | **LIVE** | imported and called by `brain_chain_proof.py`, `ch1_script_writer.py` |
-| 49 | `free_local_preflight.py` | Run curated offline-safe tests and one local, publish-locked worker cycle. | **BUILT-IDLE** | unit-tested in `test_free_local_preflight.py`, nothing executes it |
-| 50 | `free_tool_fallback_chains.py` | Free-tool fallback chains — declared, probed, proven. No invention. | **LIVE** | workflow runs it: `one-roof-live-snapshot.yml` |
-| 51 | `full_inventory.py` | Full inventory: every module, every workflow, and an honest status per row. | **LIVE** | workflow runs it: `one-roof-live-snapshot.yml` |
-| 52 | `ghatiya_auto_unlist_agent.py` | Ghatiya auto-unlist agent — quorum-gated, view-preserving, never-delete. | **LIVE** | workflow runs it: `ghatiya-auto-unlist.yml` |
-| 53 | `git_persist_state.py` | Conflict-safe cross-run state persistence with JSON union merging. | **LIVE** | workflow runs it: `ch1-daily-produce.yml`, `ch1-produce-diag.yml` |
-| 54 | `git_transport_preflight.py` | Bounded protocol-v2 capability preflight; never fetch Git objects. | **BUILT-IDLE** | unit-tested in `test_git_transport_preflight.py`, nothing executes it |
-| 55 | `go_readiness_alert.py` | One-shot GO-readiness alert for the paper track (2026-12-19). | **LIVE** | workflow runs it: `empire-auto-update.yml` |
-| 56 | `heartbeat_watchdog.py` | Legacy read-only heartbeat observation; not V1 KeepAlive authority. | **BUILT-IDLE** | unit-tested in `test_heartbeat_watchdog.py`, nothing executes it |
-| 57 | `hf_storage_adapter.py` | Hugging Face Hub storage adapter — the free lifetime storage hop. | **BUILT-IDLE** | unit-tested in `test_hf_storage_adapter.py`, nothing executes it |
-| 58 | `hygiene_gate.py` | Fail-closed repository retention gate. | **LIVE** | workflow runs it: `control-plane.yml`, `security-safety-sweep.yml` |
-| 59 | `ig_2_5d_engine.py` | IG-Memory-Flix — REAL 2.5D MULTIPLANE ENGINE (free tools only: PIL/numpy/FFmpeg). | **DESIGNED** | no workflow, no test |
-| 60 | `ig_cel_style_filter.py` | ig_cel_style_filter — Owner correction 2026-12-19: "jo select kiya tha vo 2.5D | **DESIGNED** | no workflow, no test |
-| 61 | `ig_frame25d_v2.py` | IG-Memory-Flix 2.5D FRAME-BY-FRAME engine v2 -- free tools only (PIL + numpy + FFmpeg). | **DESIGNED** | no workflow, no test |
-| 62 | `ig_frame25d_v3.py` | IG-Memory-Flix 2.5D FRAME-BY-FRAME v3 -- REAL element animation. FILE 04 + new-rule compliant. | **DESIGNED** | no workflow, no test |
-| 63 | `ig_framebyframe_engine.py` | IG frame-by-frame engine — hand-drawn keyframe animation + living environment. | **DESIGNED** | no workflow, no test |
-| 64 | `ig_parallax_25d.py` | IG-Memory-Flix 2.5D parallax clip maker -- free tools only (PIL + numpy + ffmpeg). | **DESIGNED** | no workflow, no test |
-| 65 | `ig_reel_finisher.py` | ig_reel_finisher — pending pipeline step (Owner 2026-12-19: audio + text overlay). | **DESIGNED** | no workflow, no test |
-| 66 | `laptop_bridge_contract_gate.py` | Fail closed on laptop-bridge backdoor, secret, persistence, and deletion drift. | **BUILT-IDLE** | unit-tested in `test_guardian_fixture_runner.py`, nothing executes it |
-| 67 | `laptop_secret_candidates.py` | HELD prototype for owner-local filename inventory; not a laptop connection. | **BUILT-IDLE** | unit-tested in `test_agent_guard.py`, nothing executes it |
-| 68 | `laptop_wipe_readiness_gate.py` | Evaluate wipe prerequisites without implementing any wipe operation. | **BUILT-IDLE** | unit-tested in `test_guardian_fixture_runner.py`, nothing executes it |
-| 69 | `learning_feedback.py` | Learning feedback (2026-12-19) - close the loop from performance to content. | **BUILT-IDLE** | unit-tested in `test_learning_feedback.py`, nothing executes it |
-| 70 | `legacy_package_verifier.py` | Bounded reconstruction for synthetic legacy-package fixtures. | **BUILT-IDLE** | unit-tested in `test_ch1_policy_diagnostic.py`, nothing executes it |
-| 71 | `library_media_fetch.py` | Fetch the ACTUAL published video file for a library row. | **LIVE** | imported and called by `ghatiya_auto_unlist_agent.py` |
-| 72 | `locked_work_ledger.py` | Verify permanent locked-work recall and pending-chain integrity. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 73 | `market_data_warehouse.py` | Market data warehouse (2026-12-19) - durable candle accumulation. | **BUILT-IDLE** | unit-tested in `test_market_data_warehouse.py`, nothing executes it |
-| 74 | `market_warehouse_sync.py` | Market warehouse sync (2026-12-19) - fetch real candles into the warehouse. | **BUILT-IDLE** | unit-tested in `test_market_data_warehouse.py`, nothing executes it |
-| 75 | `master_control_panel_gate.py` | Read-only integrity gate for the KHATTRI SUPREME V1 One Roof panel. | **BUILT-IDLE** | unit-tested in `test_ch3_decision_engine.py`, nothing executes it |
-| 76 | `mobile_ui_safe_zone_gate.py` | mobile_ui_safe_zone_gate — tier bar: mobile UI safe zones (Owner 2026-12-19 audit). | **BUILT-IDLE** | unit-tested in `test_tier_bar_gaps.py`, nothing executes it |
-| 77 | `music_vault.py` | Music vault (2026-12-19) - procedural, zero-copyright music cues. | **BUILT-IDLE** | unit-tested in `test_music_vault.py`, nothing executes it |
-| 78 | `nonarchive_verification.py` | Bounded, verification-only support for selected historical non-archive builders. | **BUILT-IDLE** | unit-tested in `test_nonarchive_verification.py`, nothing executes it |
-| 79 | `notification_governor.py` | Notification Governor — OWNER RULE (2026-12-19): no notification spam! | **BUILT-IDLE** | unit-tested in `test_notification_governor.py`, nothing executes it |
-| 80 | `offline_backtest_engine.py` | Deterministic, offline trading signal engine and backtester. | **BUILT-IDLE** | unit-tested in `test_offline_backtest_engine.py`, nothing executes it |
-| 81 | `oos_verifier.py` | OOS verification progress (2026-12-19) - the 1000-OOS / 50-forward target. | **BUILT-IDLE** | unit-tested in `test_market_data_warehouse.py`, nothing executes it |
-| 82 | `originality_review_gate.py` | Validate independent exact-candidate originality evidence without self-review. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 83 | `overall_ceiling.py` | What is the highest overall score reachable WITHOUT owner action? | **BUILT-IDLE** | unit-tested in `test_overall_ceiling.py`, nothing executes it |
-| 84 | `overall_empire_score.py` | ONE overall number for the empire, with every cell of the grid visible. | **LIVE** | workflow runs it: `ch1-daily-produce.yml` |
-| 85 | `owner_control_center.py` | Read-only owner-facing view of existing gates; never performs external actions. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 86 | `owner_doctor.py` | Read-only watchdog and auto-doctor for the owner control plane. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 87 | `owner_intervention_gate.py` | Enforce the no-manual-routine-work, approval-only owner boundary. | **BUILT-IDLE** | unit-tested in `test_owner_intervention_gate.py`, nothing executes it |
-| 88 | `owner_memory_lock.py` | Verify the persistent owner operating-memory and dangerous-action lock. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 89 | `owner_priority_loyalty_gate.py` | Fail-Closed Owner KHATTRI Priority & Loyalty Enforcement Gate. | **LIVE** | workflow runs it: `security-safety-sweep.yml` |
-| 90 | `owner_publish_lock.py` | The one owner-controlled switch that gates every public publish. | **LIVE** | workflow runs it: `ch1-daily-produce.yml`, `ch1-publish-approved.yml` |
-| 91 | `owner_status.py` | Build one privacy-minimal, read-only owner status report. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 92 | `owner_validation_authorization.py` | Verify the owner's detached PR authorization and bind it to a checkout. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 93 | `owner_voice_theme_heal.py` | Owner-approval-gated voice-lock verification and bounded repair primitive. | **LIVE** | imported and called by `ch1_daily_autopilot.py`, `ch1_voiceover.py` |
-| 94 | `packaging_preflight.py` | Validate the EP01 title/thumbnail page tournament without inventing audience results. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 95 | `pillar_approval_nonce_store.py` | Small local, fail-closed replay store for non-CH1 owner approvals. | **BUILT-IDLE** | unit-tested in `test_pillar_approval_nonce_store.py`, nothing executes it |
-| 96 | `pillar_control_plane_report.py` | Build a sanitized, read-only six-pillar GitHub Actions run report. | **LIVE** | workflow runs it: `non-ch1-channel-kit-operations.yml` |
-| 97 | `pillar_owner_approval.py` | Fail-closed Ed25519 verifier for one-artifact, non-CH1 owner approvals. | **BUILT-IDLE** | unit-tested in `test_master_control_panel_gate.py`, nothing executes it |
-| 98 | `pillar_owner_approval_cli.py` | Prepare, assemble, or verify one offline Ed25519 non-CH1 approval. | **BUILT-IDLE** | unit-tested in `test_pillar_owner_approval.py`, nothing executes it |
-| 99 | `pillar_security_contract_gate.py` | Read-only validation of non-CH1 security provisioning boundaries. | **LIVE** | workflow runs it: `non-ch1-channel-kit-operations.yml` |
-| 100 | `platform_policy_review_gate.py` | Validate dated official platform-policy evidence for the exact EP01 candidate. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 101 | `position_sizer.py` | Position sizer (2026-12-19) - the capital-to-position risk math, paper-safe. | **BUILT-IDLE** | unit-tested in `test_position_sizer.py`, nothing executes it |
-| 102 | `pr_change_metadata.py` | Verify exact-PR changed-path metadata without reading repository history. | **BUILT-IDLE** | unit-tested in `test_ci_checkout_scope.py`, nothing executes it |
-| 103 | `pre_ch2_line_gate.py` | Verify every safe pre-CH2 process is complete without inflating readiness evidence. | **BUILT-IDLE** | unit-tested in `test_pre_ch2_line_gate.py`, nothing executes it |
-| 104 | `pre_voice_readiness.py` | Verify exact-candidate preparation before any scratch voice test. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 105 | `presentation_confusion_scan.py` | Fail closed on active-surface naming, lock-screen and presentation drift. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 106 | `production_gate.py` | Validate privacy-minimal EP01 production receipts without manufacturing evidence. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 107 | `protected_checkout_scope.py` | Current-tree metadata preflight; this does not authorize a checkout. | **BUILT-IDLE** | unit-tested in `test_ci_checkout_scope.py`, nothing executes it |
-| 108 | `public_surface_scan.py` | Public-repo surface scanner: block NEW credential/PII leaks in the public tree. | **LIVE** | workflow runs it: `public-surface-gate.yml`, `security-safety-sweep.yml` |
-| 109 | `publish_exposure_audit.py` | List exactly what this repository has published, from evidence it already keeps. | **BUILT-IDLE** | unit-tested in `test_publish_exposure_audit.py`, nothing executes it |
-| 110 | `publish_gate_drift_audit.py` | Find gates that are declared but not enforced. | **BUILT-IDLE** | unit-tested in `test_publish_gate_drift_audit.py`, nothing executes it |
-| 111 | `published_content_review.py` | Published content review (2026-12-19) - content-bar judgment on the library. | **LIVE** | imported and called by `ghatiya_auto_unlist_agent.py` |
-| 112 | `quality_mandate_check.py` | Quality Mandate enforcement harness v2 (2026-12-20, owner-corrected). | **DESIGNED** | no workflow, no test |
-| 113 | `qwen_local_brain.py` | Verify the 4th brain's weights exist before anyone claims they do. | **LIVE** | workflow runs it: `brain-chain-proof.yml` |
-| 114 | `recovery_delta_gate.py` | Measure the committed backup-to-HEAD delta without disclosing its contents. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 115 | `release_gate.py` | Fail-closed legacy release gate. It never uploads anything. | **BUILT-IDLE** | unit-tested in `test_ch2_master_ingest.py`, nothing executes it |
-| 116 | `render_owner_voice_theme_preview.py` | Render deterministic, offline side-by-side owner-review frames. | **BUILT-IDLE** | unit-tested in `test_owner_voice_theme_preference_proposal.py`, nothing executes it |
-| 117 | `resume_brief.py` | One page the owner and every new agent reads first. | **LIVE** | workflow runs it: `one-roof-live-snapshot.yml` |
-| 118 | `resume_ledger_gate.py` | Validate a bounded non-secret, append-only historical checkpoint ledger. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 119 | `reviewed_checkout.py` | Verify only reviewed, exact-HEAD source in a sparse disposable checkout. | **BUILT-IDLE** | unit-tested in `test_git_transport_preflight.py`, nothing executes it |
-| 120 | `rights_clearance_gate.py` | Fail-closed exact-asset rights clearance gate for active EP01. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 121 | `rights_intake_board_gate.py` | Verify rights-intake routing while preserving all missing-evidence nulls. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 122 | `run_bounded_tests.py` | Run the reviewed unit suite with a bounded external log and deadline. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 123 | `safe_improvement_runner.py` | Run the bounded allowlisted safe improvement queue sequentially. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 124 | `scoped_pr_validation.py` | Revalidate the owner-authorized, non-protected PR test checkout. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 125 | `secret_review_context.py` | Add narrow, non-suppressing context to a secret-scanner candidate. | **BUILT-IDLE** | unit-tested in `test_secret_review_context.py`, nothing executes it |
-| 126 | `secret_review_scope.py` | Fail-closed path authorization primitives for *explicitly scoped* secret review. | **BUILT-IDLE** | unit-tested in `test_secret_review_scope.py`, nothing executes it |
-| 127 | `side_by_side_compare.py` | Side-by-side regression comparison sheet (review criterion A4). | **DESIGNED** | no workflow, no test |
-| 128 | `snapshot_budget_gate.py` | Estimate cumulative workspace patch size without reading contents or deleting files. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 129 | `status_proof_manifest.py` | Build a deterministic SHA-256 manifest for bounded CI status inputs. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 130 | `storage_hygiene_gate.py` | Detect exact reproducible cache residue without deleting protected data. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 131 | `straddle_radar.py` | Straddle radar (2026-12-19) - compression/dual-side detection, paper-safe. | **BUILT-IDLE** | unit-tested in `test_wick_guard_and_straddle_radar.py`, nothing executes it |
-| 132 | `table_read_review_gate.py` | Validate consented, recorded and human-listened exact-candidate table-read evidence. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 133 | `telegram_render_dedup.py` | Fail-closed Telegram render deduplication & base-asset reuse guard. | **LIVE** | workflow runs it: `ch3-daily-produce.yml`, `instagram-daily-produce.yml` |
-| 134 | `test_guardian_fixtures.py` | Run a fixed safety regression selection in a disposable source fixture. | **BUILT-IDLE** | unit-tested in `test_fixture_runners.py`, nothing executes it |
-| 135 | `test_personal_vault_fixtures.py` | Run selected personal-vault tests on explicit disposable synthetic inputs. | **BUILT-IDLE** | unit-tested in `test_fixture_runners.py`, nothing executes it |
-| 136 | `the_visit_rig.py` | THE VISIT v2 — painterly procedural animation engine. | **DESIGNED** | no workflow, no test |
-| 137 | `trading_paper_desk.py` | Market session recorder (generic public surface). | **BUILT-IDLE** | unit-tested in `test_public_surface_scan.py`, nothing executes it |
-| 138 | `unattended_safety_gate.py` | Fail closed if scheduled automation gains unattended mutation capability. | **LIVE** | workflow runs it: `control-plane.yml` |
-| 139 | `v1_delete_audit.py` | V1 Master §17: classify supplied metadata; never open, move or delete an item. | **BUILT-IDLE** | unit-tested in `test_scoped_pr_validation.py`, nothing executes it |
-| 140 | `v1_release_evidence.py` | Eight release-evidence checkpoints; not a publisher, runner or health probe. | **BUILT-IDLE** | unit-tested in `test_dashboard_ch1_quickstart.py`, nothing executes it |
-| 141 | `v1_vision_prep.py` | Read-only bounded V1 vision projection, never a runtime or approval gate. | **BUILT-IDLE** | unit-tested in `test_v1_release_evidence.py`, nothing executes it |
-| 142 | `validate_project.py` | Bounded validation definitions with a fail-closed checkout guard. | **BUILT-IDLE** | unit-tested in `test_ci_checkout_scope.py`, nothing executes it |
-| 143 | `vault_control.py` | Owner-only local secret-vault control. Secret values are never printed. | **BUILT-IDLE** | unit-tested in `test_secret_vault.py`, nothing executes it |
-| 144 | `viral_caption_seo_framework.py` | Deterministic, channel-bound caption and SEO packaging. | **LIVE** | imported and called by `ch3_live_feed.py`, `facebook_asset_render_engine.py` |
-| 145 | `visible_text_ai_ban.py` | Canonical banned-AI-text patterns for rendered/visible video text. | **BUILT-IDLE** | unit-tested in `test_final_output_checklist.py`, nothing executes it |
-| 146 | `wick_guard.py` | Wick guard (2026-12-19) - scam-wick detection mechanism, paper-safe. | **BUILT-IDLE** | unit-tested in `test_wick_guard_and_straddle_radar.py`, nothing executes it |
-| 147 | `workflow_heartbeat.py` | How much of the empire really runs without the owner, measured honestly. | **LIVE** | workflow runs it: `one-roof-live-snapshot.yml` |
-| 148 | `youtube_unlist_executor.py` | Fail-closed, single-video YouTube unlisting for the two authorized IDs. | **LIVE** | workflow runs it: `unlist-approval.yml` |
+| 44 | `ep002_bicycle_probe.py` | ep002 "Bicycle POV" (Nostalgia) composition probe — Section 13.8 test on copies. | **DESIGNED** | no workflow, no test |
+| 45 | `ep003_unsent_probe.py` | ep003 "Unsent Messages" (Heartbreak) composition probe — Section 13.8 test on copies. | **DESIGNED** | no workflow, no test |
+| 46 | `evidence_readiness.py` | Validate active EP01 evidence packets without turning preparation into approval. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 47 | `exact_head_control_review.py` | Fail-closed consistency review of candidate source and control metadata. | **BUILT-IDLE** | unit-tested in `test_exact_head_control_review.py`, nothing executes it |
+| 48 | `final_output_checklist.py` | The 8-point final output checklist -- every final video, every platform. | **LIVE** | imported and called by `ch2_youtube_publish.py` |
+| 49 | `free_lifetime_stack.py` | Free-lifetime stack truth — the owner's zero-cost, zero-laptop guarantee. | **BUILT-IDLE** | unit-tested in `test_free_lifetime_stack.py`, nothing executes it |
+| 50 | `free_llm_adapter.py` | Free LLM adapters — the door, not the receipt. | **LIVE** | imported and called by `brain_chain_proof.py`, `ch1_script_writer.py` |
+| 51 | `free_local_preflight.py` | Run curated offline-safe tests and one local, publish-locked worker cycle. | **BUILT-IDLE** | unit-tested in `test_free_local_preflight.py`, nothing executes it |
+| 52 | `free_tool_fallback_chains.py` | Free-tool fallback chains — declared, probed, proven. No invention. | **LIVE** | workflow runs it: `one-roof-live-snapshot.yml` |
+| 53 | `full_inventory.py` | Full inventory: every module, every workflow, and an honest status per row. | **LIVE** | workflow runs it: `one-roof-live-snapshot.yml` |
+| 54 | `ghatiya_auto_unlist_agent.py` | Ghatiya auto-unlist agent — quorum-gated, view-preserving, never-delete. | **LIVE** | workflow runs it: `ghatiya-auto-unlist.yml` |
+| 55 | `git_persist_state.py` | Conflict-safe cross-run state persistence with JSON union merging. | **LIVE** | workflow runs it: `ch1-daily-produce.yml`, `ch1-produce-diag.yml` |
+| 56 | `git_transport_preflight.py` | Bounded protocol-v2 capability preflight; never fetch Git objects. | **BUILT-IDLE** | unit-tested in `test_git_transport_preflight.py`, nothing executes it |
+| 57 | `go_readiness_alert.py` | One-shot GO-readiness alert for the paper track (2026-12-19). | **LIVE** | workflow runs it: `empire-auto-update.yml` |
+| 58 | `heartbeat_watchdog.py` | Legacy read-only heartbeat observation; not V1 KeepAlive authority. | **BUILT-IDLE** | unit-tested in `test_heartbeat_watchdog.py`, nothing executes it |
+| 59 | `hf_storage_adapter.py` | Hugging Face Hub storage adapter — the free lifetime storage hop. | **BUILT-IDLE** | unit-tested in `test_hf_storage_adapter.py`, nothing executes it |
+| 60 | `hygiene_gate.py` | Fail-closed repository retention gate. | **LIVE** | workflow runs it: `control-plane.yml`, `security-safety-sweep.yml` |
+| 61 | `ig_2_5d_engine.py` | IG-Memory-Flix — REAL 2.5D MULTIPLANE ENGINE (free tools only: PIL/numpy/FFmpeg). | **DESIGNED** | no workflow, no test |
+| 62 | `ig_cel_style_filter.py` | ig_cel_style_filter — Owner correction 2026-12-19: "jo select kiya tha vo 2.5D | **DESIGNED** | no workflow, no test |
+| 63 | `ig_frame25d_v2.py` | IG-Memory-Flix 2.5D FRAME-BY-FRAME engine v2 -- free tools only (PIL + numpy + FFmpeg). | **DESIGNED** | no workflow, no test |
+| 64 | `ig_frame25d_v3.py` | IG-Memory-Flix 2.5D FRAME-BY-FRAME v3 -- REAL element animation. FILE 04 + new-rule compliant. | **DESIGNED** | no workflow, no test |
+| 65 | `ig_framebyframe_engine.py` | IG frame-by-frame engine — hand-drawn keyframe animation + living environment. | **DESIGNED** | no workflow, no test |
+| 66 | `ig_graph_inventory.py` | Read-only Instagram media inventory via the Meta Graph API — the safe 404 fix. | **LIVE** | workflow runs it: `instagram-daily-produce.yml` |
+| 67 | `ig_parallax_25d.py` | IG-Memory-Flix 2.5D parallax clip maker -- free tools only (PIL + numpy + ffmpeg). | **DESIGNED** | no workflow, no test |
+| 68 | `ig_reel_finisher.py` | ig_reel_finisher — pending pipeline step (Owner 2026-12-19: audio + text overlay). | **DESIGNED** | no workflow, no test |
+| 69 | `language_reason_gate.py` | Language-Reason gate — real measured language checks per channel (owner 2026-12-21). | **BUILT-IDLE** | unit-tested in `test_ch3_live_feed.py`, nothing executes it |
+| 70 | `laptop_bridge_contract_gate.py` | Fail closed on laptop-bridge backdoor, secret, persistence, and deletion drift. | **BUILT-IDLE** | unit-tested in `test_guardian_fixture_runner.py`, nothing executes it |
+| 71 | `laptop_secret_candidates.py` | HELD prototype for owner-local filename inventory; not a laptop connection. | **BUILT-IDLE** | unit-tested in `test_agent_guard.py`, nothing executes it |
+| 72 | `laptop_wipe_readiness_gate.py` | Evaluate wipe prerequisites without implementing any wipe operation. | **BUILT-IDLE** | unit-tested in `test_guardian_fixture_runner.py`, nothing executes it |
+| 73 | `learning_feedback.py` | Learning feedback (2026-12-19) - close the loop from performance to content. | **BUILT-IDLE** | unit-tested in `test_learning_feedback.py`, nothing executes it |
+| 74 | `legacy_package_verifier.py` | Bounded reconstruction for synthetic legacy-package fixtures. | **BUILT-IDLE** | unit-tested in `test_ch1_policy_diagnostic.py`, nothing executes it |
+| 75 | `library_media_fetch.py` | Fetch the ACTUAL published video file for a library row. | **LIVE** | imported and called by `ghatiya_auto_unlist_agent.py` |
+| 76 | `locked_work_ledger.py` | Verify permanent locked-work recall and pending-chain integrity. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 77 | `market_data_warehouse.py` | Market data warehouse (2026-12-19) - durable candle accumulation. | **BUILT-IDLE** | unit-tested in `test_market_data_warehouse.py`, nothing executes it |
+| 78 | `market_warehouse_sync.py` | Market warehouse sync (2026-12-19) - fetch real candles into the warehouse. | **BUILT-IDLE** | unit-tested in `test_market_data_warehouse.py`, nothing executes it |
+| 79 | `master_control_panel_gate.py` | Read-only integrity gate for the KHATTRI SUPREME V1 One Roof panel. | **BUILT-IDLE** | unit-tested in `test_ch3_decision_engine.py`, nothing executes it |
+| 80 | `mobile_ui_safe_zone_gate.py` | mobile_ui_safe_zone_gate — tier bar: mobile UI safe zones (Owner 2026-12-19 audit). | **BUILT-IDLE** | unit-tested in `test_tier_bar_gaps.py`, nothing executes it |
+| 81 | `music_vault.py` | Music vault (2026-12-19) - procedural, zero-copyright music cues. | **BUILT-IDLE** | unit-tested in `test_music_vault.py`, nothing executes it |
+| 82 | `nonarchive_verification.py` | Bounded, verification-only support for selected historical non-archive builders. | **BUILT-IDLE** | unit-tested in `test_nonarchive_verification.py`, nothing executes it |
+| 83 | `notification_governor.py` | Notification Governor — OWNER RULE (2026-12-19): no notification spam! | **BUILT-IDLE** | unit-tested in `test_ch1_telegram_publish_gate.py`, nothing executes it |
+| 84 | `offline_backtest_engine.py` | Deterministic, offline trading signal engine and backtester. | **BUILT-IDLE** | unit-tested in `test_offline_backtest_engine.py`, nothing executes it |
+| 85 | `oos_verifier.py` | OOS verification progress (2026-12-19) - the 1000-OOS / 50-forward target. | **BUILT-IDLE** | unit-tested in `test_market_data_warehouse.py`, nothing executes it |
+| 86 | `originality_review_gate.py` | Validate independent exact-candidate originality evidence without self-review. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 87 | `overall_ceiling.py` | What is the highest overall score reachable WITHOUT owner action? | **BUILT-IDLE** | unit-tested in `test_overall_ceiling.py`, nothing executes it |
+| 88 | `overall_empire_score.py` | ONE overall number for the empire, with every cell of the grid visible. | **LIVE** | workflow runs it: `ch1-daily-produce.yml` |
+| 89 | `owner_control_center.py` | Read-only owner-facing view of existing gates; never performs external actions. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 90 | `owner_doctor.py` | Read-only watchdog and auto-doctor for the owner control plane. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 91 | `owner_intervention_gate.py` | Enforce the no-manual-routine-work, approval-only owner boundary. | **BUILT-IDLE** | unit-tested in `test_owner_intervention_gate.py`, nothing executes it |
+| 92 | `owner_memory_lock.py` | Verify the persistent owner operating-memory and dangerous-action lock. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 93 | `owner_priority_loyalty_gate.py` | Fail-Closed Owner KHATTRI Priority & Loyalty Enforcement Gate. | **LIVE** | workflow runs it: `security-safety-sweep.yml` |
+| 94 | `owner_publish_lock.py` | The one owner-controlled switch that gates every public publish. | **LIVE** | workflow runs it: `ch1-daily-produce.yml`, `ch1-publish-approved.yml` |
+| 95 | `owner_status.py` | Build one privacy-minimal, read-only owner status report. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 96 | `owner_validation_authorization.py` | Verify the owner's detached PR authorization and bind it to a checkout. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 97 | `owner_voice_theme_heal.py` | Owner-approval-gated voice-lock verification and bounded repair primitive. | **LIVE** | imported and called by `ch1_daily_autopilot.py`, `ch1_voiceover.py` |
+| 98 | `packaging_preflight.py` | Validate the EP01 title/thumbnail page tournament without inventing audience results. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 99 | `pillar_approval_nonce_store.py` | Small local, fail-closed replay store for non-CH1 owner approvals. | **BUILT-IDLE** | unit-tested in `test_pillar_approval_nonce_store.py`, nothing executes it |
+| 100 | `pillar_control_plane_report.py` | Build a sanitized, read-only six-pillar GitHub Actions run report. | **LIVE** | workflow runs it: `non-ch1-channel-kit-operations.yml` |
+| 101 | `pillar_owner_approval.py` | Fail-closed Ed25519 verifier for one-artifact, non-CH1 owner approvals. | **BUILT-IDLE** | unit-tested in `test_master_control_panel_gate.py`, nothing executes it |
+| 102 | `pillar_owner_approval_cli.py` | Prepare, assemble, or verify one offline Ed25519 non-CH1 approval. | **BUILT-IDLE** | unit-tested in `test_pillar_owner_approval.py`, nothing executes it |
+| 103 | `pillar_security_contract_gate.py` | Read-only validation of non-CH1 security provisioning boundaries. | **LIVE** | workflow runs it: `non-ch1-channel-kit-operations.yml` |
+| 104 | `platform_policy_review_gate.py` | Validate dated official platform-policy evidence for the exact EP01 candidate. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 105 | `position_sizer.py` | Position sizer (2026-12-19) - the capital-to-position risk math, paper-safe. | **BUILT-IDLE** | unit-tested in `test_position_sizer.py`, nothing executes it |
+| 106 | `pr_change_metadata.py` | Verify exact-PR changed-path metadata without reading repository history. | **BUILT-IDLE** | unit-tested in `test_ci_checkout_scope.py`, nothing executes it |
+| 107 | `pre_ch2_line_gate.py` | Verify every safe pre-CH2 process is complete without inflating readiness evidence. | **BUILT-IDLE** | unit-tested in `test_pre_ch2_line_gate.py`, nothing executes it |
+| 108 | `pre_voice_readiness.py` | Verify exact-candidate preparation before any scratch voice test. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 109 | `presentation_confusion_scan.py` | Fail closed on active-surface naming, lock-screen and presentation drift. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 110 | `production_gate.py` | Validate privacy-minimal EP01 production receipts without manufacturing evidence. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 111 | `protected_checkout_scope.py` | Current-tree metadata preflight; this does not authorize a checkout. | **BUILT-IDLE** | unit-tested in `test_ci_checkout_scope.py`, nothing executes it |
+| 112 | `public_surface_scan.py` | Public-repo surface scanner: block NEW credential/PII leaks in the public tree. | **LIVE** | workflow runs it: `public-surface-gate.yml`, `security-safety-sweep.yml` |
+| 113 | `publish_exposure_audit.py` | List exactly what this repository has published, from evidence it already keeps. | **BUILT-IDLE** | unit-tested in `test_publish_exposure_audit.py`, nothing executes it |
+| 114 | `publish_gate_drift_audit.py` | Find gates that are declared but not enforced. | **BUILT-IDLE** | unit-tested in `test_publish_gate_drift_audit.py`, nothing executes it |
+| 115 | `published_content_review.py` | Published content review (2026-12-19) - content-bar judgment on the library. | **LIVE** | imported and called by `ghatiya_auto_unlist_agent.py` |
+| 116 | `quality_mandate_check.py` | Quality Mandate enforcement harness v2 (2026-12-20, owner-corrected). | **DESIGNED** | no workflow, no test |
+| 117 | `qwen_local_brain.py` | Verify the 4th brain's weights exist before anyone claims they do. | **LIVE** | workflow runs it: `brain-chain-proof.yml` |
+| 118 | `recovery_delta_gate.py` | Measure the committed backup-to-HEAD delta without disclosing its contents. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 119 | `release_gate.py` | Fail-closed legacy release gate. It never uploads anything. | **BUILT-IDLE** | unit-tested in `test_ch2_master_ingest.py`, nothing executes it |
+| 120 | `render_owner_voice_theme_preview.py` | Render deterministic, offline side-by-side owner-review frames. | **BUILT-IDLE** | unit-tested in `test_owner_voice_theme_preference_proposal.py`, nothing executes it |
+| 121 | `resume_brief.py` | One page the owner and every new agent reads first. | **LIVE** | workflow runs it: `one-roof-live-snapshot.yml` |
+| 122 | `resume_ledger_gate.py` | Validate a bounded non-secret, append-only historical checkpoint ledger. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 123 | `reviewed_checkout.py` | Verify only reviewed, exact-HEAD source in a sparse disposable checkout. | **BUILT-IDLE** | unit-tested in `test_git_transport_preflight.py`, nothing executes it |
+| 124 | `rights_clearance_gate.py` | Fail-closed exact-asset rights clearance gate for active EP01. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 125 | `rights_intake_board_gate.py` | Verify rights-intake routing while preserving all missing-evidence nulls. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 126 | `run_bounded_tests.py` | Run the reviewed unit suite with a bounded external log and deadline. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 127 | `safe_improvement_runner.py` | Run the bounded allowlisted safe improvement queue sequentially. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 128 | `scoped_pr_validation.py` | Revalidate the owner-authorized, non-protected PR test checkout. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 129 | `secret_review_context.py` | Add narrow, non-suppressing context to a secret-scanner candidate. | **BUILT-IDLE** | unit-tested in `test_secret_review_context.py`, nothing executes it |
+| 130 | `secret_review_scope.py` | Fail-closed path authorization primitives for *explicitly scoped* secret review. | **BUILT-IDLE** | unit-tested in `test_secret_review_scope.py`, nothing executes it |
+| 131 | `side_by_side_compare.py` | Side-by-side regression comparison sheet (review criterion A4). | **DESIGNED** | no workflow, no test |
+| 132 | `snapshot_budget_gate.py` | Estimate cumulative workspace patch size without reading contents or deleting files. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 133 | `status_proof_manifest.py` | Build a deterministic SHA-256 manifest for bounded CI status inputs. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 134 | `storage_hygiene_gate.py` | Detect exact reproducible cache residue without deleting protected data. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 135 | `straddle_radar.py` | Straddle radar (2026-12-19) - compression/dual-side detection, paper-safe. | **BUILT-IDLE** | unit-tested in `test_wick_guard_and_straddle_radar.py`, nothing executes it |
+| 136 | `table_read_review_gate.py` | Validate consented, recorded and human-listened exact-candidate table-read evidence. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 137 | `telegram_render_dedup.py` | Fail-closed Telegram render deduplication & base-asset reuse guard. | **LIVE** | workflow runs it: `ch3-daily-produce.yml`, `instagram-daily-produce.yml` |
+| 138 | `test_guardian_fixtures.py` | Run a fixed safety regression selection in a disposable source fixture. | **BUILT-IDLE** | unit-tested in `test_fixture_runners.py`, nothing executes it |
+| 139 | `test_personal_vault_fixtures.py` | Run selected personal-vault tests on explicit disposable synthetic inputs. | **BUILT-IDLE** | unit-tested in `test_fixture_runners.py`, nothing executes it |
+| 140 | `the_visit_rig.py` | THE VISIT v2 — painterly procedural animation engine. | **DESIGNED** | no workflow, no test |
+| 141 | `trading_paper_desk.py` | Market session recorder (generic public surface). | **BUILT-IDLE** | unit-tested in `test_public_surface_scan.py`, nothing executes it |
+| 142 | `unattended_safety_gate.py` | Fail closed if scheduled automation gains unattended mutation capability. | **LIVE** | workflow runs it: `control-plane.yml` |
+| 143 | `v1_delete_audit.py` | V1 Master §17: classify supplied metadata; never open, move or delete an item. | **BUILT-IDLE** | unit-tested in `test_scoped_pr_validation.py`, nothing executes it |
+| 144 | `v1_release_evidence.py` | Eight release-evidence checkpoints; not a publisher, runner or health probe. | **BUILT-IDLE** | unit-tested in `test_dashboard_ch1_quickstart.py`, nothing executes it |
+| 145 | `v1_vision_prep.py` | Read-only bounded V1 vision projection, never a runtime or approval gate. | **BUILT-IDLE** | unit-tested in `test_v1_release_evidence.py`, nothing executes it |
+| 146 | `validate_project.py` | Bounded validation definitions with a fail-closed checkout guard. | **BUILT-IDLE** | unit-tested in `test_ci_checkout_scope.py`, nothing executes it |
+| 147 | `vault_control.py` | Owner-only local secret-vault control. Secret values are never printed. | **BUILT-IDLE** | unit-tested in `test_secret_vault.py`, nothing executes it |
+| 148 | `viral_caption_seo_framework.py` | Deterministic, channel-bound caption and SEO packaging. | **LIVE** | imported and called by `ch3_live_feed.py`, `facebook_asset_render_engine.py` |
+| 149 | `visible_text_ai_ban.py` | Canonical banned-AI-text patterns for rendered/visible video text. | **BUILT-IDLE** | unit-tested in `test_final_output_checklist.py`, nothing executes it |
+| 150 | `wick_guard.py` | Wick guard (2026-12-19) - scam-wick detection mechanism, paper-safe. | **BUILT-IDLE** | unit-tested in `test_wick_guard_and_straddle_radar.py`, nothing executes it |
+| 151 | `workflow_heartbeat.py` | How much of the empire really runs without the owner, measured honestly. | **LIVE** | workflow runs it: `one-roof-live-snapshot.yml` |
+| 152 | `youtube_unlist_executor.py` | Fail-closed, single-video YouTube unlisting for the two authorized IDs. | **LIVE** | workflow runs it: `unlist-approval.yml` |
 
 ## Workflows — 23 files, all wired to real code
 
@@ -371,7 +378,7 @@ Generated from the repository by `scripts/full_inventory.py`. Read-only: no publ
 | `envcheck.yml` | owner click only | no python module (pure shell/gate) |
 | `facebook-daily-produce.yml` | `50 */6 * * *` | `empire_event_notifier.py`, `facebook_asset_render_engine.py`, `facebook_crosspost_engine.py`, `facebook_graph_publish.py` +4 more |
 | `ghatiya-auto-unlist.yml` | owner click only | `empire_analytics_sync.py`, `ghatiya_auto_unlist_agent.py`, `git_persist_state.py` |
-| `instagram-daily-produce.yml` | `45 */3 * * *` | `ch2_render_technical_qc.py`, `empire_event_notifier.py`, `empire_free_gpu_bridge.py`, `git_persist_state.py` +7 more |
+| `instagram-daily-produce.yml` | `45 */3 * * *` | `ch2_render_technical_qc.py`, `empire_event_notifier.py`, `empire_free_gpu_bridge.py`, `git_persist_state.py` +8 more |
 | `market-warehouse-sync.yml` | owner click only | no python module (pure shell/gate) |
 | `non-ch1-channel-kit-operations.yml` | `0 */6 * * *` | `one_roof_github_summary.py`, `one_roof_lane_status.py`, `pillar_control_plane_report.py`, `pillar_security_contract_gate.py` +1 more |
 | `one-roof-cloud-keepalive.yml` | `*/10 * * * *` | `git_persist_state.py`, `one_roof_keepalive.py` |
@@ -380,7 +387,7 @@ Generated from the repository by `scripts/full_inventory.py`. Read-only: no publ
 | `one-roof-live-snapshot.yml` | `*/10 * * * *` | `agent_hiring_board.py`, `free_tool_fallback_chains.py`, `full_inventory.py`, `git_persist_state.py` +4 more |
 | `public-surface-gate.yml` | event only | `public_surface_scan.py` |
 | `security-safety-sweep.yml` | owner click only | `empire_322_roster.py`, `empire_direction_validator.py`, `git_persist_state.py`, `hygiene_gate.py` +2 more |
-| `unlist-approval.yml` | owner click only | `git_persist_state.py`, `youtube_unlist_executor.py` |
+| `unlist-approval.yml` | owner click only | `ch2_owner_unlist_executor.py`, `git_persist_state.py`, `youtube_unlist_executor.py` |
 | `unlist-lane-doctor.yml` | owner click only | no python module (pure shell/gate) |
 | `upload.yml` | owner click only | no python module (pure shell/gate) |
 | `v1-proof-precheck.yml` | owner click only | no python module (pure shell/gate) |
