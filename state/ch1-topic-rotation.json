@@ -1,7 +1,5 @@
 {
   "used_topic_ids": [
-    "manufactured-urgency",
-    "relationship-audit",
     "grey-rocking",
     "third-party-proxy",
     "secrecy-architecture",
@@ -82,6 +80,8 @@
     "moral-licensing",
     "clock-shifting",
     "neediness-shame",
-    "hope-dealing"
+    "hope-dealing",
+    "manufactured-urgency",
+    "relationship-audit"
   ]
 }
