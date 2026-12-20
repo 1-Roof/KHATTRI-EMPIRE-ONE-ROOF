@@ -8,3 +8,5 @@
 - IG pipeline LIVE: memory-flix daily 17:30 IST + cron 25 */6. Paper trading only (real-money locked).
 - Telegram tool REMOVED from google_drive connector this session — reporting in chat until restored.
 - Next: finish batch reels (pink-heart, suitcase, rain-stairs, char), 5 review rounds on finals, CH2/CH3 DP+banners end-of-cycle, IG publish GO owner-blocked.
+
+[2026-12-20] OWNER COMPLETE DIRECTION received (standing): docs/OWNER-COMPLETE-DIRECTION-2026-12-20.md = deltas+extract. CRITICAL: "Raat Ke Mehmaan" title REJECTED (new titles needed) · trading target 100% not 80/20 + goals=aspirations · CH1=Memoria/CH2=HardToonz/CH3=SpaceBetweenStars+NASA-exclusion · IG mix 25/30/25/20 · Toon-Bells-quality banned.
