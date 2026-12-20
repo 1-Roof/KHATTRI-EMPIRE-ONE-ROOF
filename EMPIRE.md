@@ -62,6 +62,10 @@
 5. **Owner load ≈ zero** — never ask Owner to review videos, DP or banners;
    routine coding/manual fixes are ours. Only genuinely unavoidable owner
    actions may be asked, clearly, once.
+6. **Ref-learnings registered** — `docs/STYLE-REF-LEARNINGS.md` (owner's
+   2026-12-20 IG refs: TECHNIQUES only, never copy frames/characters/audio;
+   refs me copyrighted chars (Tom & Jerry, Doraemon) + copyrighted songs =
+   FORBIDDEN for us even stylized).
 
 ## 2. BANS — ALL CHANNELS + FALLBACKS (authoritative v2)
 
