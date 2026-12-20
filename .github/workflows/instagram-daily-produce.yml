@@ -104,6 +104,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/.cache/khattri-studio/kokoro
+          key: kokoro-khattri-studio-v1
+
       - name: Install render and TTS dependencies
         run: python3 -m pip install --quiet -r requirements-render.txt
 

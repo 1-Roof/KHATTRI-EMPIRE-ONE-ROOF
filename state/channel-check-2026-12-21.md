@@ -41,3 +41,14 @@ From this receipt onward EVERY /empire run includes this check. Format: identity
 - Root-cause FIXED (coverage pattern bicycle|unsent -> instagram dept) + 3 identity-label fixes
   (branding wordmark, roster channel_line). Run-2: **7/7 OK, 327/327 components covered**.
 - Trading desk: paper_only=True LOCKED (real-money = separate owner GO only).
+
+## Run-2 (receipt 15, 2026-12-21) — owner-provided names applied
+- CH1 "Unfortunatly Human" (owner spelling) · CH2 Toonbaazi · CH3 Starlit Beyond Star ·
+  Instagram **Memory Flix** (= praveenkhattri05 handle) · Facebook **Toonbazi** = SEPARATE
+  page from CH2 (never merge/auto-duplicate).
+- CH3 platform handle now VERIFIED: **@starlit-beyond-orbit** (display "Starlit Beyond
+  Orbit" — account NOT renamed per owner rule).
+- Lane A candidate logged: CH3 public short gfmekPvfbD8 (garbled-date transcript) —
+  full-AV review BLOCKED (watch capability), content left unchanged (§3.6).
+- Unattended: GH Actions schedulers VERIFIED running; IG/CH3 daily reds root-caused
+  (5 fixes on branch; main deploy pending owner merge order).

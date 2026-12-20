@@ -167,3 +167,35 @@ Owner-gated: v5 listen+GO+title pick; CH2 voice provenance; human originality.
 - Agent dispatch EXECUTED (empire_agent_dispatch): 6/7 -> root-cause fix -> **7/7 lanes,
   46/46 channel agents LIVE (artifacts verified), 327/327 coverage**. Legacy CH3 display
   name corrected in roster channel_line + branding wordmark (machine keys kept, tests 23/23 green).
+
+## Receipt 15 — repeat #15 (2026-12-21): owner-provided identities + unattended-continuity VERIFY + CI root causes FIXED
+IDENTITIES (owner-provided, mapping verified where evidence existed):
+- CH1 Unfortunatly Human (owner spelling) / platform @unfortunatelyhuman_ (records show
+  "Unfortunately Human" display — spelling diff noted, NOTHING renamed).
+- CH2 Toonbaazi · CH3 Starlit Beyond Star · Instagram Memory Flix (handle praveenkhattri05).
+- Facebook Toonbazi = SEPARATE FB page from CH2 (own identity/planning/state; Hinglish,
+  follows CH2 direction but content NOT auto-duplicated). Recorded in channel-check doc.
+- CH3 platform mapping VERIFIED via public fetch: youtube.com/@starlit-beyond-orbit
+  (display "Starlit Beyond Orbit"). Per owner rule: verify but DO NOT rename account.
+UNATTENDED CONTINUITY (§9) = VERIFIED ACTIVE: GitHub Actions schedulers run without chat
+(24x7 Auto-Update & Self-Sync, CH1/CH2/CH3/IG/FB daily produce, empire-agent-dispatch).
+Limits: runner logs/artifact blobs unreachable from sandbox (host allowlist); receipts
+persisted to main used instead. No 24/7 guarantee claimed (free runners, quotas).
+SAFETY VERIFICATION (§2.9): IG publish verdict on main = published:false. CH3 failed run
+50670329878 annotation showed an actual upload -> fetched watch page: video gfmekPvfbD8 =
+PUBLIC 43s short (Starlit Beyond Orbit, 2026-12-20). CH3 daily publishing IS owner-authorized
+(vars.CH3_PUBLISH_AUTHORIZED + owner-lock gate + authority gate all PASS) — locks PRESERVED
+not touched. Transcript shows garbled dates ("19004", "deck 20, 194") = candidate for Lane A
+full-AV old-content review (capability BLOCKED for actual watching; left unchanged per §3.6).
+CI ROOT CAUSES FOUND + FIXED on branch (main runs old code; deployment = PR merge pending
+owner order — never merge without order):
+1. Date/TLD garble in TTS narration -> clean_spoken_text now expands "Dec. 20, 1904" ->
+   "December 20, 19 oh 4", "Space.com" -> "Space dot com" (5/5 behavior tests).
+2. IG workflow missing kokoro model cache (CH3 had it; IG re-downloaded ~90MB every run =
+   rate-limit risk) -> actions/cache added to instagram-daily-produce.yml.
+3. Silent TTS except swallowed provider errors -> CI breadcrumb state/ig-tts-last-error.json
+   (same idiom as CH3 exact-voice breadcrumb).
+4. thumbnail upload print polluted publish-result.json stdout -> stderr.
+5. ch3 thumbnail "ffmpeg unavailable" -> imageio-ffmpeg fallback already on branch (deploy
+   gap only). Fixed missing `import time` in IG render engine (runtime check caught it).
+Tests: 219 studio/ch3/thumbnail subset passed; hygiene 29 passed. Agents dispatch 7/7 (rcpt 14).

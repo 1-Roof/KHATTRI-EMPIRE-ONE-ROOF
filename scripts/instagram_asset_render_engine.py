@@ -27,6 +27,7 @@ import math
 import os
 import re
 import subprocess
+import time
 import sys
 import tempfile
 import textwrap
@@ -431,9 +432,24 @@ def _synthesize_reel_audio(
             shot_wavs = candidate_wavs
             used_tts = True
             tts_provider = last_provider
-        except Exception:
+        except Exception as tts_exc:  # noqa: BLE001 — diagnostics never break render verdict
             shot_wavs = []
             used_tts = False
+            # CI breadcrumb: the collapse below hid the real provider error on
+            # run 50670638094 ("tts_required_but_unavailable"). Persist the
+            # actual cause so it survives even when runner logs are unreachable.
+            if os.environ.get("GITHUB_ACTIONS") == "true":
+                try:
+                    err_path = Path.cwd() / "state" / "ig-tts-last-error.json"
+                    err_path.parent.mkdir(parents=True, exist_ok=True)
+                    err_path.write_text(json.dumps({
+                        "schema": "IG_TTS_LAST_ERROR_V1",
+                        "reason": "studio_tts_failed",
+                        "detail": f"{type(tts_exc).__name__}: {tts_exc}"[:400],
+                        "at_unix": time.time(),
+                    }, indent=2), encoding="utf-8")
+                except Exception:
+                    pass
 
     if used_tts and shot_wavs:
         cursor = 0.0
