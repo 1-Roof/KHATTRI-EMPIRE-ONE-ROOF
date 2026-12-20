@@ -117,3 +117,11 @@ Dreamy desert gas-station sunset, VW van, glowing canopy.
 - **LEARN-ONLY list (refs se sirf YEH lete hain)**: color grading palettes/contrast/saturation craft; detailing standards (glow, reflections, folds, haze, grain); clothes/styling IDEAS; composition & emotional beat structure. **NAHIN lete**: koi asset, character, scene-copy, background, logo, watermark, text.
 - **Refs ko "hata"**: third-party images = sirf study folders me (gitignored), production inputs se hata diye; auto-judge `ai-image`/`copyright-refs` bans = enforce.
 - **Dropbox checked** (connected account): `TRILL-IMMORTAL-ECOSYSTEM-BRAIN` = ecosystem brain (01-master-order + Drive warehouse doc IDs, 02-receipts, 03-checkpoints, 04-channel-firewalls CH1/CH2/CH3, 00-token-vault, 05-multi-project, 06-auto-judge-quarantine, 07-legit-autopilot-income-lab). Deliverables wahan bhi ja sakte hain.
+
+## 🎵 SONGS/AUDIO LEGAL AUDIT (2026-12-20, owner: "songs ka bhi check kr kyunki agents ne hi sambhalna h account")
+- **VERDICT = ZERO STRIKE RISK** (verified in workspace):
+  1. **Music** = 100% our own `make_bed` pure synthesis (numpy math — NO samples, NO external audio loading) = original, copyright-free.
+  2. **NO downloaded songs anywhere** — koi youtube-dl/spotify/song-download nahi. (Flagged files checked: `library_media_fetch.py` + `ghatiya_auto_unlist_agent.py` = yt-dlp sirf APNE published videos review ke liye, songs kabhi nahi.)
+  3. **Voice/dialogue** = TTS synthesis (Edge-TTS licensed voices) = usable.
+  4. **Workspace audio** = sirf ToonBaaZi TTS voice samples/auditions (ours) — koi third-party music file nahi.
+- **AGENT-MANAGED ACCOUNT POLICY (permanent)**: har upload ka audio = 100% original synthesis (beds + SFX + voice). IG trending/copyrighted songs = FORBIDDEN (API uploads = strike risk, license nahi). Koi exception nahi bina owner GO ke.
