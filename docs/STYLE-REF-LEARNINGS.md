@@ -74,3 +74,13 @@ Dreamy desert gas-station sunset, VW van, glowing canopy.
 - **Rights**: IG par song dikhe = rights proof NAHI. Intended account/platform/use ke liye permission verify; unclear = original/properly licensed alternative (our procedural `make_bed` beds = rights-clean default). Paid = NEVER. Guess = NEVER.
 - Owner scene ideas (examples not templates): room + familiar-character visit; car/bicycle POV nostalgic world; open maidan/grass/hawa; rainy street; lift + earbuds (silent people talking = fine, audible dialogue NO); rooftop; quiet city. Dialogue-free series direction PRESERVED.
 - Duty assigned: IG manager + music/story/animation agents (music supervisor = `ig_reel_finisher.make_bed` rights-clean beds + beat-sync planning in `ig_framebyframe_engine` timing).
+
+## ⛔ FRAME/LOOP BAN & 24FPS DURATION PLANNING (2026-12-20, owner — ALL CHANNELS)
+- **BANNED**: kisi bhi chhoti fixed drawings set (13 hi nahi, KOI bhi quantity) ko loop-bounce/repeat/stretch karke poori video ka duration bharna — CH1/CH2/CH3/IG/FB, saare formats + fallbacks.
+- Rain/steam/breathing/pixel-diffs/camera movement = genuine character animation ka proof NAHI.
+- Keyframes ALLOWED; story ke natural short holds + suitable repeated actions allowed — PAR ye poori video ki acting/story-progression/genuine-movement ka substitute NAHI.
+- **24FPS planning** (examples, universal minimum NAHI): display frames = seconds × 24. On-twos = ~12 unique drawings/sec/ANIMATED LAYER. IG 15-30s = 360-720 display frames ≈ **180-360 drawings per animated layer**. CH1/CH2/FB short 30-60s ≈ 360-720/layer; CH2 7-8min ≈ 5040-5760/layer; CH3 45-90s ≈ 540-1080/layer. Detailed action me aur chahiye; quiet shots/rigged/hybrid me count alag; layers separately plan; 24FPS force nahi.
+- **Start-to-end matching**: face, body, hands, hair, clothes, identity, background, lighting, perspective, action, music, continuity shot-to-shot consistent. Flicker/broken anatomy/sudden changes/unnatural motion = fix + retest.
+- Video jitni der ki ho, utni duration ke liye suitable drawings plan — chhoti animation stretch karke long video NEVER.
+- **Review rounds rigor**: 5 categories ≠ 5 rounds. HAR round = alag reviewer, scope, evidence, result recorded. Issue → fix → affected reviews rerun.
+- **SUPERSEDED**: `PILOT-premium-smooth-final.mp4` (13-drawings loop-bounce) = pipeline proof ONLY — banned pattern ke under batch deliverable NAHI. Batch reels = real drawings per story (see plans).
