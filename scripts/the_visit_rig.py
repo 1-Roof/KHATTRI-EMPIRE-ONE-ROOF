@@ -714,26 +714,33 @@ def draw_him_v5(f, p):
         ex = hx + side * 50 * s + turn * 18 * s
         ey = hy - 34 * s
         eo = eyes
-        ew, eh = 25 * s, 13 * s * eo
+        ew, eh = 24 * s, 13.5 * s * eo
         paint(lambda d, ex=ex, ey=ey, ew=ew, eh=eh: d.ellipse([ex - ew, ey - eh, ex + ew, ey + eh], fill=255),
-              (226, 214, 204), (242, 234, 226), (168, 150, 142), phx, phy - 130 * s, 330 * s, blur=1.1, power=1.0)
-        px = ex + look * 10 * s + turn * 10 * s
-        ir = eh * 1.02
+              (228, 216, 206), (244, 236, 228), (162, 144, 136), phx, phy - 130 * s, 330 * s, blur=1.0, power=1.0)
+        px = ex + (look + turn * 0.7) * 7 * s
+        ir = eh * 0.80  # anatomy fix: iris fits INSIDE sclera (v5 hollow-eye root cause)
 
         def iris_fn(d, px=px, ir=ir):
-            d.ellipse([px - ir, ey - ir, px + ir, ey + ir], fill=255)
-            d.ellipse([px - ir * 0.55, ey - ir * 0.55, px + ir * 0.55, ey + ir * 0.55], fill=255)
-            d.ellipse([px - ir * 0.32, ey - ir * 0.32, px + ir * 0.32, ey + ir * 0.32], fill=255)
+            d.ellipse([px - ir, ey - ir, px + ir, ey + ir], fill=255)          # iris
+            d.ellipse([px - ir * 0.42, ey - ir * 0.42, px + ir * 0.42, ey + ir * 0.42], fill=255)  # pupil
 
-        paint(iris_fn, (108, 74, 48), (148, 104, 66), (52, 34, 24), px, ey - ir * 0.4, ir * 2.6,
-              blur=1.0, power=1.0)
+        paint(iris_fn, (116, 80, 52), (162, 116, 74), (58, 38, 26), px, ey - ir * 0.45, ir * 2.2,
+              blur=0.8, power=1.0)
+        # iris bottom light (wet look) + big upper-left catchlight
         paint(lambda d, px=px, ir=ir: d.ellipse(
-            [px - ir * 0.30, ey - ir * 0.36, px - ir * 0.02, ey - ir * 0.10], fill=255),
-            (250, 246, 240), (255, 255, 255), (220, 212, 202), px, ey, ir * 3, blur=1.0)
+            [px - ir * 0.55, ey + ir * 0.05, px + ir * 0.55, ey + ir * 0.75], fill=255),
+            (196, 150, 104), (224, 182, 132), (150, 108, 72), px, ey, ir * 3, blur=1.4)
+        paint(lambda d, px=px, ir=ir: d.ellipse(
+            [px - ir * 0.62, ey - ir * 0.68, px - ir * 0.10, ey - ir * 0.16], fill=255),
+            (252, 249, 244), (255, 255, 255), (226, 218, 208), px, ey, ir * 3, blur=0.7)
+        # upper lash line (top edge only) + soft lid shadow inside top of sclera
         paint(lambda d, ex=ex, ey=ey, ew=ew, eh=eh: d.arc(
-            [ex - ew - 3 * s, ey - eh - 5 * s, ex + ew + 3 * s, ey + eh * 0.6],
-            start=188, end=352, fill=255, width=max(2, int(6 * s))),
-            (86, 60, 48), (120, 84, 66), (48, 32, 26), phx, phy - 130 * s, 330 * s, blur=2.0)
+            [ex - ew - 2 * s, ey - eh - 4 * s, ex + ew + 2 * s, ey + eh * 0.9],
+            start=196, end=344, fill=255, width=max(2, int(5 * s))),
+            (74, 52, 42), (108, 76, 60), (40, 28, 22), phx, phy - 130 * s, 330 * s, blur=1.6)
+        paint(lambda d, ex=ex, ey=ey, ew=ew, eh=eh: d.ellipse(
+            [ex - ew * 0.92, ey - eh * 1.05, ex + ew * 0.92, ey - eh * 0.12], fill=255),
+            (150, 122, 108), (182, 152, 134), (112, 90, 80), phx, phy - 130 * s, 330 * s, blur=3.0)
         b0 = ey - 32 * s - brow * 11 * s
         paint(lambda d, ex=ex, b0=b0, side=side: d.line(
             [ex - 31 * s, b0 + side * 4 * s + brow * 3 * s, ex + 27 * s, b0 - side * 7 * s - brow * 6 * s],
