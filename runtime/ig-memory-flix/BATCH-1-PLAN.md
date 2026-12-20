@@ -21,3 +21,17 @@ Gate: ep001 v5b must PASS V5B-REVIEW-PROTOCOL (A1-A6 + 5 rounds) before batch-1 
 
 BOTH: canon v3 identity (BLACK hoodie, FULL beard, earring, forearm tattoos, NO neck tattoo),
 v5b painterly engine, no loop-fill, 24fps planning (22s=528 frames), full review before delivery.
+
+## Probe evidence (2026-12-21, Section 13.8 test-on-copies)
+
+- ep002 "Bicycle POV" composition probe: `scripts/ep002_bicycle_probe.py` →
+  `runtime/ig-memory-flix/reel-ep002-probe/bicycle-pov-probe.png` (1080x1920).
+- VERDICT: composition approach VALIDATED (handlebar POV, wet-road reflections,
+  warm lamps, dusk sky, back-view umbrella figure = no face-identity exposure,
+  rain + grain painterly finish). Probe only — NOT a render/delivery; polish
+  items before real render: grip geometry, lamp-pole variety, reflection
+  variance, figure grounding.
+- PATH CORRECTION: probe evidence first appended by mistake to
+  `reel-the-visit/BATCH-1-PLAN.md` (wrong path, stub self-created same session);
+  stub removed here, canonical plan = THIS file (1fa4cf4).
+- RENDERS remain gated on owner GO on ep001 v5b (per plan gate). Copies rule kept.
