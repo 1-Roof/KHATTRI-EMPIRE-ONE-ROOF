@@ -1,7 +1,6 @@
 {
   "schema": "INSTAGRAM_PUBLISH_VERDICT_V1",
-  "ok": false,
   "published": false,
-  "refused_reason": "strict_media_qc_failed:['single_picture_video:4 distinct picture(s) across 58 samples<6']",
-  "recorded_at_utc": "2026-12-20T00:07:18.092309Z"
+  "reason": "publish_step_did_not_run_this_cycle",
+  "recorded_at_utc": "2026-12-20T03:57:42.918891Z"
 }
