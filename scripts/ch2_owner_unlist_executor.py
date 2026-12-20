@@ -158,12 +158,19 @@ def _resolve_ch2_channel(api: YouTubeDataApi) -> str:
     channel_id = items[0].get("id")
     if not isinstance(channel_id, str) or not CHANNEL_ID_RE.fullmatch(channel_id):
         raise UnlistRefused("ch2_channel_id_invalid")
-    mine = api._call("GET", "channels", {"part": "id", "mine": "true", "maxResults": "50"})
-    authorized = mine.get("items")
-    if type(authorized) is not list or any(type(row) is not dict for row in authorized):
-        raise UnlistRefused("authenticated_channel_unavailable")
-    if not any(row.get("id") == channel_id for row in authorized):
-        raise UnlistRefused("authenticated_channel_mismatch")
+    # Ownership proof: accept direct ownership (mine=true) OR management
+    # (managedByMe=true) — a brand channel like Toonbaazi does not appear under
+    # mine=true for the owning account, and the API refuses updates from tokens
+    # that cannot manage the channel anyway.
+    owned: set[str] = set()
+    for flag in ("mine", "managedByMe"):
+        response = api._call("GET", "channels",
+                             {"part": "id", flag: "true", "maxResults": "50"})
+        items = response.get("items")
+        if type(items) is list and all(type(row) is dict for row in items):
+            owned.update(str(row.get("id")) for row in items)
+    if channel_id not in owned:
+        raise UnlistRefused("token_cannot_manage_ch2_channel")
     return channel_id
 
 
@@ -245,7 +252,7 @@ def apply(run_id: str, confirm_phrase: str) -> dict[str, Any]:
         _require_env("CH2_YT_CREDENTIALS"), _require_env("CH2_YT_TOKENS_MAIN")))
     channel_id = _resolve_ch2_channel(api)
     if channel_id != expected_channel_id:
-        raise UnlistRefused("authenticated_channel_mismatch")
+        raise UnlistRefused("handle_expected_channel_mismatch")
 
     results: list[dict[str, Any]] = []
     halt_anomaly = False
