@@ -160,3 +160,10 @@ APPLY: Drive delta-check executed + inventory receipt written + FB packaging spe
 HONEST BIG-5 STATUS: Lane A full-AV old-content review = BLOCKED on watch/listen
 capability (2 CH1 public candidates recorded in VIDEO-LEDGER, untouched per §2.6).
 Owner-gated: v5 listen+GO+title pick; CH2 voice provenance; human originality.
+
+## Receipt 14 — repeat #14 (2026-12-21): owner adds standing rule + channel names + agent dispatch
+- NEW STANDING RULE: every /empire run = per-run 5-channel check (state/channel-check-2026-12-21.md
+  format). Applied this run and permanent going forward.
+- Agent dispatch EXECUTED (empire_agent_dispatch): 6/7 -> root-cause fix -> **7/7 lanes,
+  46/46 channel agents LIVE (artifacts verified), 327/327 coverage**. Legacy CH3 display
+  name corrected in roster channel_line + branding wordmark (machine keys kept, tests 23/23 green).

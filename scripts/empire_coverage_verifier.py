@@ -25,7 +25,7 @@ COVERAGE_MAP: tuple[tuple[str, str], ...] = (
     ("ch2_toonbaazi", r"ch2|toon"),
     ("ch3_deeptrace_starlit", r"ch3|deeptrace|starlit"),
     ("facebook_one_roof_studio", r"facebook|fb_|meta|one_roof"),
-    ("instagram_memory_flix", r"instagram|ig[-_]|viral_caption|the_visit|visit_rig"),
+    ("instagram_memory_flix", r"instagram|ig[-_]|viral_caption|the_visit|visit_rig|bicycle|unsent"),
     ("trading_desk", r"trading|warehouse|candle|paper|oos|delta|market|fno|option|algo|long_short|position|straddle|backtest|treasury|sizer|radar"),
     ("security_and_data_guards", r"security|guard|hygiene|secret|public_surface|creds|wick|provenance|vault|disaster|recovery|wipe|legacy|nonarchive|attest|token_lifecycle|exposure|safety|content_safety"),
     ("owner_security_vault", r"owner[-_]"),

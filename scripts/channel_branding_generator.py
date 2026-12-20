@@ -9,7 +9,7 @@ watermarks), then a crisp PIL wordmark pass.
 
 Design rules honored: no AI mention or watermark in the final art, no copied
 reference assets (every prompt is original), deterministic seeds, and the
-CH3 "Starlit Beyond Orbit" identity is staged as an ALTERNATE set only -
+CH3 "Starlit Beyond Star" identity (owner 2026-12-21; supersedes staged "Starlit Beyond Orbit" alt set) -
 the existing DeepTrace artwork is never overwritten (owner views branding
 last and picks).
 
@@ -79,7 +79,7 @@ CHANNEL_SPECS: dict[str, dict[str, Any]] = {
                     "accent": (212, 176, 112), "accent2": (176, 176, 184)},
     },
     "ch3-starlit": {
-        "wordmark": "Starlit Beyond Orbit",
+        "wordmark": "Starlit Beyond Star",
         "tagline": "DREAMY SPACE STORYTELLING",
         "dp_prompt": (
             "premium app icon logo mark, luminous spiral galaxy cradling a "
