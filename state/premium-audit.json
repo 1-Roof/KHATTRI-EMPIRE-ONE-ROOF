@@ -6,23 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "UNVERIFIED_AUTO_SCORE",
-   "graded_at_utc": "2026-12-18T13:34:46.845870+00:00",
-   "subject": "double-bind-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/double-bind-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   },
-   "human_verified": false
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "UNVERIFIED_AUTO_SCORE",
    "graded_at_utc": "2026-12-18T13:37:51.698117+00:00",
    "subject": "double-bind-short-2",
    "failed_criteria": [],
@@ -2576,6 +2559,15 @@
    "score": 100,
    "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-20T19:21:55.127144+00:00",
+   "subject": "draft",
+   "failed_criteria": []
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-20T19:34:54.283063+00:00",
    "subject": "draft",
    "failed_criteria": []
   },
