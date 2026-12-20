@@ -56,3 +56,21 @@ Dreamy desert gas-station sunset, VW van, glowing canopy.
 - **FIVE additional independent review rounds** on every final video AFTER production/QC, before publish. Fix issues + rerun affected checks. Never publish with required rounds incomplete.
 - Technique (hand-drawn/frame-by-frame/2D/2.5D/3D/hybrid) = per-channel feel + actual quality choice. Time zyada lage toh bhi quality compromise nahi.
 - Reviews = full start-to-end actual video/audio (shorts/reels included), not sampled frames.
+- **"Video jitni seconds ki ho, us duration ke liye suitable animation plan karo"** — chhoti animation stretch karke long video NEVER; scene need ke hisaab se unique drawings.
+
+## OWNER REFERENCE LESSONS (2026-12-20, 16 screenshots A-F — ek-ek dekha)
+- **A. Nostalgic cartoon world CAR POV**: car window/side-mirror viewpoint; grassy field + ghar + warm string lights vs cool blue-purple evening; familiar cartoon gathering + guitar feel = "childhood world ke paas se guzarna".
+- **B. Rainy street BICYCLE POV**: handlebars+hands in foreground (first-person); wet street, reflections, flying leaves; scale+distance+POV believable = viewer khud us world me. (Doraemon/Nobita visible in ref = COPYRIGHTED — style-learn ONLY, never use actual characters without license.)
+- **C. Quiet nights / pixel city**: stair/subway warm-orange vs cool-dark; convenience store green; rainy neon crossing w/ reflections + umbrella figure; rooftop hand+smoke+skyline; lone character + lit shops = loneliness/quiet-night mood. Cigarette NOT mandatory.
+- **D. Character-led story**: hoodie/beanie/headphones character expressive face; bus window blue-light pensiveness; notebook writing (clothing folds, pose); watching burning building (fire-dark contrast) = acting + composition + story progression.
+- **E. Emotional close-up / warm interior**: doorway + concerned face + orange backlight + depth layering; emotion via face/eyes/gesture; short English text ONLY when genuinely useful.
+- **F. Open scenery / sunset**: pink-orange sky + mountains + open landscape; isolated roadside + parked vehicle = quiet cinematic; wide color harmony. Owner idea: grass, hawa, open maidan + suitable song = original scenes.
+- **Learn checklist**: mood, palette, lighting, composition, depth, POV, storytelling; clothes/expressions/hands/poses + environment interaction; warm-cool contrast, rain reflections, sky/grass/leaves/smoke; music-scene emotional match + flashbacks + meaningful transitions.
+
+## MUSIC-DRIVEN STORYTELLING DUTY (2026-12-20, owner §9+§11)
+- **Story + music plan TOGETHER** — music end-me random nahi; storyboard/animation/edit ke saath.
+- Song ke beat/mood/lyrics par expressions, actions, scene-changes, flashbacks, emotional payoff sync ho.
+- Music ke saath actual character+env movement (slideshow/zoom-pan NEVER); music ambience ko daba na de; timing/entry/transition/ending thoughtfully edited.
+- **Rights**: IG par song dikhe = rights proof NAHI. Intended account/platform/use ke liye permission verify; unclear = original/properly licensed alternative (our procedural `make_bed` beds = rights-clean default). Paid = NEVER. Guess = NEVER.
+- Owner scene ideas (examples not templates): room + familiar-character visit; car/bicycle POV nostalgic world; open maidan/grass/hawa; rainy street; lift + earbuds (silent people talking = fine, audible dialogue NO); rooftop; quiet city. Dialogue-free series direction PRESERVED.
+- Duty assigned: IG manager + music/story/animation agents (music supervisor = `ig_reel_finisher.make_bed` rights-clean beds + beat-sync planning in `ig_framebyframe_engine` timing).
