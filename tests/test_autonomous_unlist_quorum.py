@@ -52,6 +52,28 @@ class PercentageTests(unittest.TestCase):
 
 
 class QuorumTests(unittest.TestCase):
+
+    _AV_VIDS = {'a', 'v1', 'b'}
+
+    def setUp(self):
+        import json as _json
+        self._av_dir = Path(__file__).resolve().parents[1] / "state" / "av-reviews"
+        self._av_dir.mkdir(parents=True, exist_ok=True)
+        self._av_written = []
+        for _v in self._AV_VIDS:
+            _p = self._av_dir / (str(_v) + ".json")
+            _p.write_text(_json.dumps({
+                "full_start_to_end": True,
+                "verdict": "poor",
+                "evidence": {"reviewed_frames": 672, "reviewed_audio_full": True,
+                             "reviewer": "test-fixture (mandate-14 gate)"},
+            }), encoding="utf-8")
+            self._av_written.append(_p)
+
+    def tearDown(self):
+        for _p in self._av_written:
+            _p.unlink(missing_ok=True)
+
     def test_a_fully_bad_video_hits_the_quorum(self):
         out = q.evaluate_unlist_quorum(bad_metric())
         self.assertEqual(out["decision"], "WOULD_UNLIST_DRY_RUN")

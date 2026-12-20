@@ -65,6 +65,28 @@ class PolicyTests(unittest.TestCase):
 
 
 class PlanTests(unittest.TestCase):
+
+    _AV_VIDS = {'AAAAAAAAAA', 'DDDDDDDDDD', 'GOODTITLE1', 'NOMETADAT'}
+
+    def setUp(self):
+        import json as _json
+        self._av_dir = Path(__file__).resolve().parents[1] / "state" / "av-reviews"
+        self._av_dir.mkdir(parents=True, exist_ok=True)
+        self._av_written = []
+        for _v in self._AV_VIDS:
+            _p = self._av_dir / (str(_v) + ".json")
+            _p.write_text(_json.dumps({
+                "full_start_to_end": True,
+                "verdict": "poor",
+                "evidence": {"reviewed_frames": 672, "reviewed_audio_full": True,
+                             "reviewer": "test-fixture (mandate-14 gate)"},
+            }), encoding="utf-8")
+            self._av_written.append(_p)
+
+    def tearDown(self):
+        for _p in self._av_written:
+            _p.unlink(missing_ok=True)
+
     def test_quorum_candidate_is_staged_and_weak_rows_are_kept(self):
         policy = agent.load_policy()
         metrics = [

@@ -82,9 +82,21 @@
    "external_publish": false,
    "destructive_actions": false
   },
+  "channel-branding-generate.yml": {
+   "purpose": "auto-generate channel DP + banner assets; commits generated assets to repo (no external publish)",
+   "schedule": "33 3 * * *",
+   "external_publish": false,
+   "destructive_actions": false
+  },
   "channel-readiness-notify.yml": {
    "purpose": "read-only 5-channel (CH1/CH2/CH3/Instagram/Facebook) score report sent to the owner's own Telegram chat via channel_readiness_notifier.py; no repo writes, no publish-capable secret, owner-opt-in gated via the CHANNEL_READINESS_NOTIFY_ENABLED repo variable (schedule trigger is a no-op until the owner sets it; manual workflow_dispatch is always allowed as its own explicit owner action)",
    "schedule": "*/15 * * * *",
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "codeql.yml": {
+   "purpose": "CodeQL advanced setup — weekly + push/PR code scanning (python, javascript); pinned node24 codeql-action; results feed the High-or-higher check-run threshold",
+   "schedule": "26 6 * * 1",
    "external_publish": false,
    "destructive_actions": false
   },
@@ -94,9 +106,27 @@
    "external_publish": false,
    "destructive_actions": false
   },
+  "daily-review-report.yml": {
+   "purpose": "daily short review report notification to owner Telegram (notify only, no publish)",
+   "schedule": "two offset crons (day-guard + evening)",
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "dependency-review-baseline.yml": {
+   "purpose": "weekly rule-based dependency-review baseline (manifest diff, Dependabot alerts posture with honest unavailable_to_token fallback, rule verdicts); the honest fallback while AI dependency summaries stay off by owner choice; fails on open critical alerts and persists a secret-free report",
+   "schedule": "41 5 * * 1",
+   "external_publish": false,
+   "destructive_actions": false
+  },
   "empire-24x7-watchdog.yml": {
    "purpose": "24/7 Watchdog monitoring 10 workflows, Free GPU bridge, 170-layer vault, and Sovereign HUD notifications",
    "schedule": "*/15 * * * *",
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "empire-agent-dispatch.yml": {
+   "purpose": "30-min cadence agent dispatch --fast (governor-safe); uploads run artifacts only",
+   "schedule": "two-offset 30-min cadence, governor-safe",
    "external_publish": false,
    "destructive_actions": false
   },
@@ -160,9 +190,21 @@
    "external_publish": false,
    "destructive_actions": false
   },
+  "ghatiya-auto-unlist.yml": {
+   "purpose": "quorum-gated auto-unlist of ghatiya underperformer videos across YouTube channels (view-preserving, never-delete, receipted) per the owner's 2026-12-18 directive; Facebook/Instagram report-only",
+   "schedule": "25 */6 * * *",
+   "external_publish": false,
+   "destructive_actions": false
+  },
   "instagram-daily-produce.yml": {
    "purpose": "Instagram Veloce Desk Reels fail-closed autopilot gated by IG_AUTOPILOT_ENABLED and IG_PUBLISH_AUTHORIZED",
    "schedule": "45 */3 * * *",
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "market-warehouse-sync.yml": {
+   "purpose": "trading market-warehouse data sync (public candles, dedup, OOS progress); commits data only, paper-safe",
+   "schedule": "two offset crons",
    "external_publish": false,
    "destructive_actions": false
   },
@@ -214,6 +256,12 @@
    "external_publish": false,
    "destructive_actions": false
   },
+  "security-safety-sweep.yml": {
+   "purpose": "daily scheduled security-safety sweep (public surface scan, hygiene gate, 322-roster verify, direction validator, safety regressions); fails closed and persists a secret-free report",
+   "schedule": "17 4 * * *",
+   "external_publish": false,
+   "destructive_actions": false
+  },
   "unlist-approval.yml": {
    "purpose": "manual owner-phrase-confirmed YouTube unlist for two pre-authorized CH1 videos (public->unlisted only; no upload/delete, no schedule)",
    "schedule": null,
@@ -237,30 +285,6 @@
    "purpose": "manual report-only public readiness contract validation; no checkout, credentials, merge or deployment",
    "schedule": null,
    "dry_run_only": true,
-   "external_publish": false,
-   "destructive_actions": false
-  },
-  "ghatiya-auto-unlist.yml": {
-   "purpose": "quorum-gated auto-unlist of ghatiya underperformer videos across YouTube channels (view-preserving, never-delete, receipted) per the owner's 2026-12-18 directive; Facebook/Instagram report-only",
-   "schedule": "25 */6 * * *",
-   "external_publish": false,
-   "destructive_actions": false
-  },
-  "security-safety-sweep.yml": {
-   "purpose": "daily scheduled security-safety sweep (public surface scan, hygiene gate, 322-roster verify, direction validator, safety regressions); fails closed and persists a secret-free report",
-   "schedule": "17 4 * * *",
-   "external_publish": false,
-   "destructive_actions": false
-  },
-  "codeql.yml": {
-   "purpose": "CodeQL advanced setup — weekly + push/PR code scanning (python, javascript); pinned node24 codeql-action; results feed the High-or-higher check-run threshold",
-   "schedule": "26 6 * * 1",
-   "external_publish": false,
-   "destructive_actions": false
-  },
-  "dependency-review-baseline.yml": {
-   "purpose": "weekly rule-based dependency-review baseline (manifest diff, Dependabot alerts posture with honest unavailable_to_token fallback, rule verdicts); the honest fallback while AI dependency summaries stay off by owner choice; fails on open critical alerts and persists a secret-free report",
-   "schedule": "41 5 * * 1",
    "external_publish": false,
    "destructive_actions": false
   }

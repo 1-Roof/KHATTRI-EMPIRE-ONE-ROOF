@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unittest
+from pathlib import Path
 
 from scripts import agent_hiring_board, autonomous_unlist_quorum, ch1_telegram_unlist_gate, empire_10x_quality_audit, empire_24x7_watchdog, empire_auto_advance_engine, empire_full_sync_audit, empire_supermax_gpu_team, owner_priority_loyalty_gate, sovereign_empire_vault_audit
 from scripts import sovereign_treasury_ledger as treasury
@@ -8,6 +9,28 @@ from scripts import video_performance_self_improver as improver
 
 
 class TreasuryAndSelfImproverTests(unittest.TestCase):
+
+    _AV_VIDS = {'FAKE-FB-FALLBACK-02', 'FAKE-FB-FALLBACK-01', 'v_flop', 'v2', 'v1'}
+
+    def setUp(self):
+        import json as _json
+        self._av_dir = Path(__file__).resolve().parents[1] / "state" / "av-reviews"
+        self._av_dir.mkdir(parents=True, exist_ok=True)
+        self._av_written = []
+        for _v in self._AV_VIDS:
+            _p = self._av_dir / (str(_v) + ".json")
+            _p.write_text(_json.dumps({
+                "full_start_to_end": True,
+                "verdict": "poor",
+                "evidence": {"reviewed_frames": 672, "reviewed_audio_full": True,
+                             "reviewer": "test-fixture (mandate-14 gate)"},
+            }), encoding="utf-8")
+            self._av_written.append(_p)
+
+    def tearDown(self):
+        for _p in self._av_written:
+            _p.unlink(missing_ok=True)
+
     def test_treasury_has_exact_100_unique_layers_and_zero_money_movement(self) -> None:
         audit = treasury.audit_vault_layers()
         self.assertTrue(audit["ok"])

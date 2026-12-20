@@ -73,7 +73,24 @@ def evaluate_unlist_quorum(
         or candidate_type.casefold() == "fallback"
     )
 
+    # MANDATE-14 (2026-12-20): old videos never poor/unlist WITHOUT full start-to-end
+    # AV review evidence. Metrics alone NEVER authorize an unlist — fail-closed.
+    av_review_ok = False
+    av_review_state = "MISSING"
+    av_path = Path(__file__).resolve().parents[1] / "state" / "av-reviews" / f"{vid}.json"
+    if vid and av_path.is_file():
+        try:
+            avr = json.loads(av_path.read_text(encoding="utf-8"))
+            av_review_ok = (
+                avr.get("full_start_to_end") is True
+                and str(avr.get("verdict", "")).casefold() in ("poor", "ghatiya", "unlist-recommended")
+                and bool(avr.get("evidence"))
+            )
+            av_review_state = "VERIFIED" if av_review_ok else "INSUFFICIENT"
+        except Exception:
+            av_review_state = "UNREADABLE"
     checks = {
+        "full_av_review_evidence": av_review_ok,
         "mature_sample_views_1000": views >= 1000,
         "mature_age_72h": age_hours >= 72.0,
         "ctr_measurement_present": ctr_measured,
@@ -96,6 +113,7 @@ def evaluate_unlist_quorum(
         "evidence_source": evidence_source or "UNSPECIFIED",
         "decision": "WOULD_UNLIST_DRY_RUN" if quorum_candidate else "KEEP_PUBLIC",
         "checks": checks,
+        "av_review_state": av_review_state,
         "dry_run": True,
         "external_unlist_performed": False,
         "learning_write_performed": False,
