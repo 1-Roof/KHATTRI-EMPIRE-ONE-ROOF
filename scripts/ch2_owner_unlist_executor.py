@@ -177,7 +177,9 @@ def _resolve_ch2_channel(api: YouTubeDataApi) -> str:
     if channel_id in owned:
         return channel_id
     if owned:
-        raise UnlistRefused("token_cannot_manage_ch2_channel")
+        raise UnlistRefused(
+            f"token_cannot_manage_ch2_channel_target={channel_id}"
+            f"_owned={','.join(sorted(owned))[:160]}")
     raise UnlistRefused(("channel_queries_unusable_" + "_".join(query_failures))[:180])
 
 
