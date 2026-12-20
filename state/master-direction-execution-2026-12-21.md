@@ -233,3 +233,23 @@ step in instagram-daily-produce.yml).
 **CH2 identity flag for owner**: CH2 ka YouTube channel @ToonBaaziofficial51296 hai —
 @toonbaazi naam ka EK AUR channel (Detective Mehul paheliyan) exist karta hai. Agar woh
 bhi aapka hai toh bataiye (alag access lagega); warna hum usse chhedenge nahi.
+
+---
+
+## Receipt 18 — IG 404 safe fix VERIFIED + auto-unlist views-rule (2026-12-21, turn ~327)
+
+1. **IG 404 SAFE FIX (owner: "404 error safely sahi karo") = DONE+VERIFIED**: `scripts/ig_graph_inventory.py`
+   (read-only Meta Graph API, existing IG secrets, no publish/delete exposed) + `ig_graph_inventory` job in
+   instagram-daily-produce.yml (+`inventory_only` input). Dispatch run 50676671647 SUCCESS — account
+   `memory__flix_` read via official API (media_count 0). The 404 root cause = Instagram login-walls
+   logged-out profile fetches; scraping is NOT the fix — the official API is. `praveenkhattri05` handle
+   link UNVERIFIED.
+2. **AUTO-UNLIST RULE (owner: "ghatiya pe views aa gaye toh bhi unlist") = APPLIED**: quorum now 2 routes —
+   `av_review_confirmed_poor` (full AV verdict sufficient; views/CTR/retention never exempt) +
+   `metrics_quorum` (existing). Age≥72h + campaign-lock + full-AV safeguards PRESERVED (MANDATE-14).
+   Tests 72 green (route semantics updated to the owner directive). Policy json records
+   `view_count_exempts: false` + daily attention. Scheduled lane: ghatiya-auto-unlist.yml cron `25 */6`
+   covers CH1/CH2/CH3 (FB/IG = REPORT_ONLY — free toolchain has no safe reversible unlist there).
+   NOTE: quorum/policy changes live on BRANCH — scheduled runs use main's code until owner orders PR merge.
+3. **NO-FIXATION / NO-REUSE rule recorded**: routines must be capability-driven; no single-video obsession loops.
+4. **Learning mandate recorded**: references + their related/relative channels + adapt into Empire (Google fine).

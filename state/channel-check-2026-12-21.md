@@ -52,3 +52,13 @@ From this receipt onward EVERY /empire run includes this check. Format: identity
   full-AV review BLOCKED (watch capability), content left unchanged (§3.6).
 - Unattended: GH Actions schedulers VERIFIED running; IG/CH3 daily reds root-caused
   (5 fixes on branch; main deploy pending owner merge order).
+
+## Run 3 (2026-12-21, owner order round: IG-404-fix + auto-unlist rule)
+- CH1 Unfortunatly Human · CH2 Toonbaazi (ToonBaaZi UCG_wqLMLmfEoukuYVWfIGgg = @ToonBaaziofficial51296;
+  9/9 legacy shorts unlisted earlier today) · CH3 Starlit Beyond Star · IG Memory Flix (**Graph API
+  verified: username `memory__flix_`, 0 media** — nothing published yet, correct) · FB Toonbazi (separate).
+- IG 404 = login wall; SAFE fix deployed+verified: `scripts/ig_graph_inventory.py` read-only Graph
+  inventory (run 50676671647 SUCCESS). praveenkhattri05 ↔ memory__flix_ link UNVERIFIED (flagged to owner).
+- Auto-unlist rule 2026-12-21 applied: views/CTR/retention NEVER exempt AV-confirmed poor (2-route quorum,
+  72 tests green). Scheduled lane ghatiya-auto-unlist.yml = every 6h on CH1/CH2/CH3 (FB/IG REPORT_ONLY).
+- Agents dispatched: 7 lanes (state/agent-dispatch-20261220-2035.json).
