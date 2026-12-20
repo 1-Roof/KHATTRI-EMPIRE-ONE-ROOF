@@ -48,36 +48,31 @@ from youtube_unlist_executor import (  # noqa: E402  (reused generic plumbing)
     _request_digest,
 )
 
-CH2_CHANNEL_HANDLE = "@toonbaazi"
-OWNER_ORDER_PHRASE = "UNLIST-CONFIRM-CH2-ALL-19"
+CH2_CHANNEL_HANDLE = "@toonbaazi"  # NOTE: NOT ours — see CH2_OWNER_SET note below.
+OWNER_ORDER_PHRASE = "UNLIST-CONFIRM-CH2-ALL-9"
 OWNER_ORDER_TEXT = "ch2 ka bhi purana data sara unlist (owner, 2026-12-21)"
 VIDEO_ID_RE = re.compile(r"[A-Za-z0-9_-]{11}")
 
-# The complete legacy set, enumerated from https://www.youtube.com/@toonbaazi/videos
-# on 2026-12-21 (Episodes 1-19, "Detective Mehul" Hindi riddle series).
+# Owner-order target: the complete PUBLIC legacy set on CH2 — ToonBaaZi
+# (channel UCG_wqLMLmfEoukuYVWfIGgg, "Mummy Ka Belan Ready" comedy shorts),
+# enumerated from the channel page on 2026-12-21 (9 public shorts; the earlier
+# 24-video test set is already unlisted). Identity note: the @toonbaazi HANDLE
+# resolves to a DIFFERENT channel (UC5FM9Yf4ABjizKfYhofeV4A, "Toon Baazi"
+# Detective-Mehul riddle series) which this token cannot manage and which is
+# NOT verified as ours — it is deliberately NOT in this set (reported to owner).
 CH2_OWNER_SET = frozenset({
-    "GBEGBPDBSYk",  # Episode 19 - Chor returns
-    "DLfAxlFkfnM",  # Episode 18 - Chor Gang
-    "Ap3YqgHlPYY",  # Episode 17 - Revenge
-    "_giiej7WcrQ",  # Episode 16 - Hacker vs Detective
-    "dFpEhDSDbZE",  # Episode 15 - The Confusing Murder
-    "zIlrrnrgXFc",  # Episode 14 - Magic with Pen
-    "7PvHJZqj3Zk",  # Episode 13 - Scientist ka Murder
-    "7EWdVhm7oUY",  # Episode 12 - The Chor
-    "oSmadAeHda0",  # Episode 11 - Murder
-    "KEzHzVgfo8Q",  # Episode 10 - kidnapper
-    "7FBEkFJ49W0",  # Episode 9 - Robbery
-    "wLNjiTPxxR8",  # Episode 8 - Choti Chor
-    "RAJN6VrazOk",  # Episode 7 - Aliens chura rahe plastic waste
-    "LtCtg17M1R0",  # Episode 6 - Robot vs Mehul
-    "SBeOHbTtQkU",  # Episode 5 - Nakli vs Asli
-    "_8dz-wnS1t8",  # Episode 4 - Robots vs Mehul
-    "aWyiz5-H7IU",  # Episode 3 - Fake Medicines and Pandemic
-    "k630Q2idyCk",  # Episode 2 - Mehul vs Zombies
-    "HbROL23BQYc",  # Episode 1 - Attack on school and Bank
+    "Mdg6O0xaF5g",  # Ep54 Exam Me Top Kaise Kare
+    "ZFimCNsG1ME",  # Ep76 Itch-promo-saanp
+    "qeTfTScrEB0",  # Ep34 Plate Ka Size
+    "pW2IZprwGhA",  # Ep51 Recharge Maangna
+    "0Os4uZ4OL4U",  # Ep55 Udhaar Wapas
+    "Vqil7MrLrq8",  # Topper Banna
+    "61CacUIQcys",  # Mummy Ka Audit
+    "dMKF3-AarOM",  # 80 Rupaye Me Hero Cutting?
+    "fCORdhJhB7c",  # Every Diwali Ever
 })
 
-assert len(CH2_OWNER_SET) == 19 and all(VIDEO_ID_RE.fullmatch(v) for v in CH2_OWNER_SET)
+assert len(CH2_OWNER_SET) == 9 and all(VIDEO_ID_RE.fullmatch(v) for v in CH2_OWNER_SET)
 
 
 def _require_env(name: str) -> str:
@@ -149,36 +144,37 @@ def _refresh_access_token_ch2(raw_credentials: str, raw_tokens: str) -> str:
     return access_token
 
 
-def _resolve_ch2_channel(api: YouTubeDataApi) -> str:
-    handle = CH2_CHANNEL_HANDLE.removeprefix("@").strip()
-    response = api._call("GET", "channels", {"part": "id", "forHandle": handle})
+def _resolve_ch2_channel(api: YouTubeDataApi, expected_channel_id: str) -> str:
+    """Pin the channel by the owner's CH2_EXPECTED_CHANNEL_ID secret.
+
+    CH2's channel has no stable public handle we can verify (@toonbaazi belongs
+    to a different, unverified channel), so the pin is: the expected channel ID
+    exists AND the authenticated token manages it (mine or managedByMe).
+    """
+    response = api._call("GET", "channels",
+                         {"part": "id,snippet", "id": expected_channel_id})
     items = response.get("items")
     if type(items) is not list or len(items) != 1 or type(items[0]) is not dict:
-        raise UnlistRefused("ch2_handle_not_resolved")
-    channel_id = items[0].get("id")
-    if not isinstance(channel_id, str) or not CHANNEL_ID_RE.fullmatch(channel_id):
-        raise UnlistRefused("ch2_channel_id_invalid")
-    # Ownership proof: accept direct ownership (mine=true) OR management
-    # (managedByMe=true) — a brand channel like Toonbaazi does not appear under
-    # mine=true for the owning account, and the API refuses updates from tokens
-    # that cannot manage the channel anyway.
+        raise UnlistRefused("ch2_expected_channel_not_found")
+    if items[0].get("id") != expected_channel_id:
+        raise UnlistRefused("ch2_expected_channel_not_found")
     owned: set[str] = set()
     query_failures: list[str] = []
     for flag in ("mine", "managedByMe"):
         try:
-            response = api._call("GET", "channels",
-                                 {"part": "id", flag: "true", "maxResults": "50"})
+            listed = api._call("GET", "channels",
+                               {"part": "id", flag: "true", "maxResults": "50"})
         except UnlistRefused as exc:
             query_failures.append(f"{flag}={exc}")
             continue
-        items = response.get("items")
-        if type(items) is list and all(type(row) is dict for row in items):
-            owned.update(str(row.get("id")) for row in items)
-    if channel_id in owned:
-        return channel_id
+        listed_items = listed.get("items")
+        if type(listed_items) is list and all(type(row) is dict for row in listed_items):
+            owned.update(str(row.get("id")) for row in listed_items)
+    if expected_channel_id in owned:
+        return expected_channel_id
     if owned:
         raise UnlistRefused(
-            f"token_cannot_manage_ch2_channel_target={channel_id}"
+            f"token_cannot_manage_ch2_channel_target={expected_channel_id}"
             f"_owned={','.join(sorted(owned))[:160]}")
     raise UnlistRefused(("channel_queries_unusable_" + "_".join(query_failures))[:180])
 
@@ -239,13 +235,14 @@ def plan() -> dict[str, Any]:
     return {
         "schema": "CH2_OWNER_UNLIST_PLAN_V1",
         "mode": "PLAN_NETWORK_FREE",
-        "channel_handle": CH2_CHANNEL_HANDLE,
+        "channel_note": "CH2 — ToonBaaZi (UCG_wqLMLmfEoukuYVWfIGgg), pinned via CH2_EXPECTED_CHANNEL_ID",
         "owner_order": OWNER_ORDER_TEXT,
         "target_count": len(CH2_OWNER_SET),
         "target_video_ids": sorted(CH2_OWNER_SET),
         "transition": "public -> unlisted (never delete)",
         "confirmation_phrase_required": OWNER_ORDER_PHRASE,
         "view_preservation": "views_after < views_before => HALT + anomaly receipt",
+        "excluded": "@toonbaazi Detective-Mehul set (UC5FM9Yf4ABjizKfYhofeV4A) = unverified identity, different channel",
         "network_calls": 0,
         "writes": False,
     }
@@ -259,7 +256,7 @@ def apply(run_id: str, confirm_phrase: str) -> dict[str, Any]:
         raise UnlistRefused("expected_channel_id_invalid")
     api = YouTubeDataApi(_refresh_access_token_ch2(
         _require_env("CH2_YT_CREDENTIALS"), _require_env("CH2_YT_TOKENS_MAIN")))
-    channel_id = _resolve_ch2_channel(api)
+    channel_id = _resolve_ch2_channel(api, expected_channel_id)
     if channel_id != expected_channel_id:
         raise UnlistRefused("handle_expected_channel_mismatch")
 
