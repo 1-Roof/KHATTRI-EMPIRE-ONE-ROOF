@@ -189,3 +189,9 @@ Dreamy desert gas-station sunset, VW van, glowing canopy.
 ## 🎨 CH1 MEMORIA IDENTITY (2026-12-20, batch 2): banner (golden-hour window + hazy rooftops + dust motes, cinematic nostalgia) + DP (glowing pocket watch, warm bokeh). All 3 channels' identity assets NOW DONE. /em</think><tool_call><function=bash><parameter=command>cat >> docs/STYLE-REF-LEARNINGS.md << 'EOF'
 pire cross-session retrieval = TESTED WORKING (file intact 187 lines; grep-miss = case/wording, not data loss).
 - 📺 IG SERIES BIBLE (100 eps: 25 nostalgia/30 heartbreak/25 quiet-happiness/20 overthinking) = `runtime/ig-memory-flix/SERIES-BIBLE.md` (env rotation + story standard + quality floor v2-painterly + loop-ban + 5-round review rule).
+
+## 🔒 PERMANENT LOCKS & SCALING (cross-session retrieval — 2026-12-20 full-scan fix)
+- **TRADING LOCK**: paper/read-only ONLY until separate explicit real-money GO. Goals (variable, not guarantees): ₹1→₹4 lakh; ₹100→100000x; ₹1,000→1x→2x→4x→8x→16x→32x→64x. Zero-loss goal = target, loss possible. 8 trading links = EXCLUDED now. Extra human users = never.
+- **SCALING**: 1–2–4–8–16 cadence (quality se pehle verify); 10x craft / 100x speed / 1000x reach = ambitions, evidence se hi claim. Fixed upload numbers < quality.
+- **PUBLISHING LOCK**: no auto-publish without owner GO; five additional independent review rounds + full AV evidence + rights per asset/platform/use. Delete = never (unlist only, reversible, receipts).
+- **REPORT FORMAT**: ✅ Verified / ❓ Unverified / ⚠️ Held / 🔧 Fix+retest.
