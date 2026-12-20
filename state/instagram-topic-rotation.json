@@ -1,7 +1,7 @@
 {
   "schema": "INSTAGRAM_TOPIC_ROTATION_V1",
-  "edition_index": 50,
-  "last_topic_id": "ig-emotion-dosti-01",
+  "edition_index": 51,
+  "last_topic_id": "ig-emotion-relation-01",
   "used_topic_ids": [
     "ig-ai-workflow-01",
     "ig-ai-workflow-02",
@@ -36,7 +36,8 @@
     "ig-nostalgia-pov-01",
     "ig-nostalgia-anime-01",
     "ig-nostalgia-cartoon-01",
-    "ig-emotion-dosti-01"
+    "ig-emotion-dosti-01",
+    "ig-emotion-relation-01"
   ],
-  "updated_at": "2026-12-19T23:45:06+00:00"
+  "updated_at": "2026-12-20T00:05:18+00:00"
 }
