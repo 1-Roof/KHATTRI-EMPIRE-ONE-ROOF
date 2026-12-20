@@ -140,3 +140,23 @@ prompt = performed; human-gated items listed above with exact unblock steps.
   .json (display_name → Starlit Beyond Star; 2026-12-18 preserved as history).
 - No platform account renamed; no approved asset touched; owner transcripts unedited
   (correction doc supersedes their labels per owner instruction).
+
+## Receipt 13 — repeat #13 "check kr then apply" (2026-12-21)
+CHECK (actual state vs master direction):
+- Identity correction (receipt 12) APPLIED: CH3=STARLIT BEYOND STAR, refs demoted,
+  CH1=@unfortunatelyhuman_ verified, language passes done. COMPLETED.
+- Locks intact: publication LOCKED (no OWNER-FINAL-GO flags), trading paper_only=true.
+- Tests: hygiene+checklist 48/48 green this turn; full suite 5085 last run 0 fails.
+- Sensitive surface: new Drive files since inventory (sticky-note, TRADING-MISSION-HUB,
+  TRADING-CANON x2) sharing RE-VERIFIED 4/4 owner-only. Sweep stays 100% clean.
+- §25.4 GDrive rejection investigation: NO error details accessible in authorized
+  records (only IG v4 creative-rejection docs exist) — precise blocker: no rejection
+  error text/screenshot/ID in any connected surface; UNVERIFIED, cannot fix blind.
+- §8 unattended: no unattended runner exists for connector calls — honest limit
+  (corrects earlier 'background task' note); workspace-internal batch jobs can
+  checkpoint-resume; cross-session continuation = per-receipt §0.3.
+APPLY: Drive delta-check executed + inventory receipt written + FB packaging spec
+(toonbaazi/production/fb-packaging-spec.md) recorded.
+HONEST BIG-5 STATUS: Lane A full-AV old-content review = BLOCKED on watch/listen
+capability (2 CH1 public candidates recorded in VIDEO-LEDGER, untouched per §2.6).
+Owner-gated: v5 listen+GO+title pick; CH2 voice provenance; human originality.
