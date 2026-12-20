@@ -35,3 +35,10 @@ v5b painterly engine, no loop-fill, 24fps planning (22s=528 frames), full review
   `reel-the-visit/BATCH-1-PLAN.md` (wrong path, stub self-created same session);
   stub removed here, canonical plan = THIS file (1fa4cf4).
 - RENDERS remain gated on owner GO on ep001 v5b (per plan gate). Copies rule kept.
+- ep003 "Unsent Messages" composition probe: `scripts/ep003_unsent_probe.py` →
+  `runtime/ig-memory-flix/reel-ep003-probe/unsent-phone-cu-probe.png` (1080x1920).
+- VERDICT: composition approach VALIDATED (teal night interior, warm door-light vs
+  cool window-light, hand+phone CU, typed paragraph + ghost-deleted line + "ok"
+  beat readable at frame level, phone-glow spill, painterly finish). Probe only;
+  polish before real render: thumb/phone geometry, screen perspective, text-line
+  tilt follows phone tilt.
