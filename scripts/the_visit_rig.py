@@ -43,7 +43,7 @@ SHOTS = [
     ("S10_WIDE_RAIN", 432, 480, 0.02, 0.10, 1.02),   # both watch rain (wide, warm pair)
     ("S11_SHOULDER", 480, 528, 0.367, 0.447, 1.95),    # friend on shoulder, peace
     ("S12_CU_DAWN", 528, 576, 0.178, 0.352, 2.05),     # dawn face, grateful smile
-    ("S13_INS_FADE", 576, 624, 0.173, 0.031, 2.30),    # insert: friend fading over palm
+    ("S13_INS_FADE", 576, 624, 0.230, 0.430, 1.80),    # two-shot close: friend fading at chest, face soft
     ("S14_WIDE_END", 624, 672, 0.02, 0.10, 1.00),    # dawn room, hand on heart, peace
 ]
 
@@ -281,11 +281,19 @@ def draw_him(f, p):
                        outline=(24, 18, 14, 255), width=max(1, int(4 * s)))
         dr.line([ax - 28 * s, ay - 10 * s, ax + 28 * s, ay + 10 * s],
                 fill=(24, 18, 14, 255), width=max(1, int(5 * s)))
-    # hands (CLEAN)
+    # hands (CLEAN) — v2.2: palm shape + finger seams + knuckle shading
     for hx, hy in (ra2, la2):
-        dr.ellipse([hx - 36 * s, hy - 28 * s, hx + 36 * s, hy + 28 * s], fill=skin + (255,))
-        dr.ellipse([hx + (12 if hx > x else -12) * s - 13 * s, hy - 6 * s,
-                    hx + (12 if hx > x else -12) * s + 13 * s, hy + 22 * s], fill=skin_sh + (255,))
+        dr.ellipse([hx - 38 * s, hy - 26 * s, hx + 38 * s, hy + 30 * s], fill=skin + (255,))
+        th = 12 if hx > x else -12
+        dr.ellipse([hx + th * s - 15 * s, hy - 12 * s,
+                    hx + th * s + 15 * s, hy + 18 * s], fill=skin + (255,))
+        dr.ellipse([hx + th * s - 11 * s, hy - 8 * s,
+                    hx + th * s + 11 * s, hy + 14 * s], fill=skin_sh + (120,))
+        for k in range(3):
+            fx = hx + (k - 1) * 13 * s
+            dr.line([fx, hy + 4 * s, fx + (1 if hx > x else -1) * 3 * s, hy + 26 * s],
+                    fill=skin_sh + (255,), width=max(1, int(2.2 * s)))
+        dr.ellipse([hx - 22 * s, hy + 10 * s, hx + 22 * s, hy + 28 * s], fill=skin_sh + (70,))
     # phone + glow
     phx, phy = ra2[0] - 12 * s, ra2[1] - 70 * s
     dr.rounded_rectangle([phx - 40 * s, phy - 72 * s, phx + 40 * s, phy + 72 * s],
@@ -484,7 +492,7 @@ def acting(f):
     elif sname == "S08_CU_RECOG":
         him.update(eyes=0.7, brow=0.05, smile=lerp(0.42, 0.68, t),
                    looking=0.35, head_turn=lerp(0.3, 0.18, t))
-        fr.update(x=0.60, y=0.34, glow=1.0)
+        fr.update(x=0.555, y=0.335, glow=1.0)
     elif sname == "S09_SMILE_PEAK":
         him.update(eyes=0.62, brow=0.02, smile=lerp(0.68, 0.9, t),
                    looking=0.2, head_turn=0.12)
