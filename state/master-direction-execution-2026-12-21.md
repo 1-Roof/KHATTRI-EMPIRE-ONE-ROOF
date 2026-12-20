@@ -209,3 +209,27 @@ Tests: 219 studio/ch3/thumbnail subset passed; hygiene 29 passed. Agents dispatc
 - IG surface 404 (login-walled) = recorded limitation. FB enumeration queued.
 - Production root causes logged: topic-feed scope too wide for CH3; raw titles; dedup fixes
   awaiting owner PR merge order.
+
+---
+
+## Receipt 17 — CH2 owner-order unlist EXECUTED + IG 404 answer (2026-12-21, turn ~326)
+
+**OWNER ORDER "ch2 ka purana data sara unlist" = COMPLETED**: 9/9 legacy public shorts on
+CH2 — ToonBaaZi (UCG_wqLMLmfEoukuYVWfIGgg / @ToonBaaziofficial51296) moved public->unlisted
+via run 50675662767 (phrase UNLIST-CONFIRM-CH2-ALL-9). Views preservation verified per item
+(zero loss, e.g. 797->797); per-video receipts on main; unlist NEVER delete; reversible.
+Full table: `state/ch2-unlist-execution-2026-12-21.md`. Lane root-cause chain: phone-pasted
+creds parse -> token channel ownership -> the @toonbaazi handle is a DIFFERENT, unverified
+channel (UC5FM9Yf4ABjizKfYhofeV4A, Detective-Mehul 19 episodes) — NOT touched, owner asked
+to confirm identity.
+
+**IG 404 answer**: instagram.com/praveenkhattri05/ returns 404 to logged-out fetches because
+Instagram login-walls profile pages (anti-scraping). The fix is NOT scraping: read via the
+Meta Graph API with the existing IG Graph secrets (IG_GRAPH_ACCESS_TOKEN + IG_BUSINESS_ACCOUNT_ID,
+already used by instagram_graph_publish.py) — e.g. GET /{ig-user-id}/media for an inventory +
+per-media insights. Implementation queued next turn (scripts/ig_graph_inventory.py + a read
+step in instagram-daily-produce.yml).
+
+**CH2 identity flag for owner**: CH2 ka YouTube channel @ToonBaaziofficial51296 hai —
+@toonbaazi naam ka EK AUR channel (Detective Mehul paheliyan) exist karta hai. Agar woh
+bhi aapka hai toh bataiye (alag access lagega); warna hum usse chhedenge nahi.
