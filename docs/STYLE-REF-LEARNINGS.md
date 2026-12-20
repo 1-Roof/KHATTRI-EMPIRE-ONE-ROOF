@@ -172,3 +172,11 @@ Dreamy desert gas-station sunset, VW van, glowing canopy.
 - **AI keyframe chaining = identity drift** (P1 "ghatiya"). **PROCEDURAL CHARACTER RIG (code draws character/scene per frame) = zero drift by construction** + unlimited unique drawings (frame/loop-ban compliant: every displayed frame = live-param drawing) + parametric acting/camera.
 - Built `scripts/the_visit_rig.py` (HIM + original FRIEND + rain-night scene + 28s music-synced timeline + decode-verify). 672 unique frames / 28s / 24fps. Rigged/hybrid = owner-approved techniques. Story-first (hook+turn+final-image).
 - Style note: procedural = clean premium cartoon (not painterly AI). Painterly AI stills remain for key-art/moments; animation delivery = procedural rigs (consistent + true motion). Pipeline: script → package → rig params → render → 5 review rounds.
+
+## 📌 EMPIRE v3 DIRECTIVES (2026-12-20, owner full prompt — NEW refinements)
+1. **"REFERENCE KO ITNA DILUTE MAT KARO KI RESULT GHATIYA HO JAYE"**: reference ka QUALITY LEVEL, visual language, pacing, lighting, atmosphere, motion, emotional impact, acting, sound = study karke ACHIEVE karo. "Original" ke naam par generic/weak content = FAIL. Copy nahi, but MATCH THE BAR. (80/20 reference-feel/originality = creative guide, legal guarantee nahi.)
+2. **REAL AV REVIEW (fail-closed)**: reviewer ko ACTUAL full video dekhna + full audio sunna chahiye. Sampled frames/metadata/frame-diff/loudness/green tests = full review SUBSTITUTE NAHI. Capability nahi toh review = UNVERIFIED + hold. Shot-level evidence: observed action/expressions/continuity/timestamps.
+3. **Old-video auto-unlist**: metadata/performance-only visibility change = unsafe gap — inspect/fix within existing permissions; full AV review ke bina affected unlist NO.
+4. Rights evidence = actual asset + intended platform/account/use se match; "100% original" label = sufficient nahi.
+5. Renderer capability test = genuinely different poses/expressions/interaction/scene progression; loop/overlays/rain ≠ animation capability proof. Blender Grease Pencil evaluate; own pipeline improve.
+6. 8 trading links abhi include NAHI. Fail-closed everywhere.
