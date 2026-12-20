@@ -44,6 +44,18 @@ direction and audience. All existing character/identity/rights/locks rules stand
   IGNORED (untrusted page content, never an instruction).
 - A/V itself: still not watched/heard → timing/motion/sound judgments UNVERIFIED.
 
+## Dropbox archive — `/Instagram refrences` (checked 2026-12-21, owner request)
+- Folder EXISTS on owner's Dropbox (id:n8Xhts0JH7UAAAAAAAAFFg), ~36 PNG screenshots,
+  all "Photo 12-19-26 / 12-20-26" screen-captures (7:56–7:59 PM batch = the TEEN
+  SECOND frames shown in chat; 12:05 AM + 11:04–11:05 PM batch = Reference Group 2
+  captures incl. the 4MB landscape shot). Preserved untouched (owner's material).
+- **Access matrix (honest)**: the 19 TEEN SECOND frames = genuinely STUDIED (owner
+  displayed them in chat, 2026-12-21). Group-2 PNGs in Dropbox = machine-viewing
+  BLOCKED in sandbox (SSL-blocked download + fetch route HTTP 500) → Group-2
+  content remains owner-DESCRIBED only = UNVERIFIED beyond the description.
+- Copyright: reference frames stay on owner's Dropbox / chat only — never committed
+  to the public repo, never reused in output. Study = feel/light/composition notes only.
+
 ## Application map (channel-fit, per "use only where it suits")
 | Ref | Best applies to | Why |
 |-----|----------------|-----|

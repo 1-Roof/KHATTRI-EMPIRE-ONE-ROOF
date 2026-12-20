@@ -1,2430 +1,2626 @@
 {
- "version": 1,
- "entries": [
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T01:07:19.751311+00:00",
-   "subject": "ego-depletion-illusion-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/ego-depletion-illusion-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T04:50:54.772549+00:00",
-   "subject": "silent-resentment-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/silent-resentment-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T04:53:04.886975+00:00",
-   "subject": "silent-resentment-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/silent-resentment-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T04:55:40.758347+00:00",
-   "subject": "silent-resentment-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/silent-resentment-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T05:42:28.587022+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T05:57:36.340335+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T06:02:55.423239+00:00",
-   "subject": "guilt-farming-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/guilt-farming-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T06:05:45.478717+00:00",
-   "subject": "guilt-farming-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/guilt-farming-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T06:08:54.945991+00:00",
-   "subject": "guilt-farming-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/guilt-farming-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T09:14:26.341230+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T09:24:50.392384+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T09:41:25.513800+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T10:02:44.101936+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T10:03:29.898103+00:00",
-   "subject": "ambiguous-threat-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/ambiguous-threat-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T10:05:52.212323+00:00",
-   "subject": "ambiguous-threat-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/ambiguous-threat-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T10:08:48.679648+00:00",
-   "subject": "ambiguous-threat-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/ambiguous-threat-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T12:25:27.918856+00:00",
-   "subject": "baiting-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/baiting-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T12:28:44.867765+00:00",
-   "subject": "baiting-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/baiting-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T12:32:16.596170+00:00",
-   "subject": "baiting-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/baiting-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T13:26:20.637554+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T13:31:53.801016+00:00",
-   "subject": "double-bind-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/double-bind-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T13:34:46.845870+00:00",
-   "subject": "double-bind-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/double-bind-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T13:37:51.698117+00:00",
-   "subject": "double-bind-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/double-bind-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T15:31:42.890214+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T15:33:36.971348+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T15:57:23.351494+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T15:57:32.930104+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T17:28:24.040168+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T17:44:19.530070+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T17:53:21.402560+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T18:46:09.737099+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T18:54:14.819902+00:00",
-   "subject": "moving-baseline-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/moving-baseline-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T18:57:13.903557+00:00",
-   "subject": "moving-baseline-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/moving-baseline-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T18:59:53.845179+00:00",
-   "subject": "moving-baseline-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/moving-baseline-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T20:05:10.152376+00:00",
-   "subject": "withholding-affection-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/withholding-affection-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T20:08:11.784311+00:00",
-   "subject": "withholding-affection-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/withholding-affection-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T20:10:31.746703+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T20:11:57.497976+00:00",
-   "subject": "withholding-affection-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/withholding-affection-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T20:19:28.179923+00:00",
-   "subject": "withholding-affection-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/withholding-affection-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T20:21:40.041029+00:00",
-   "subject": "withholding-affection-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/withholding-affection-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T20:24:24.672524+00:00",
-   "subject": "withholding-affection-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/withholding-affection-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T21:40:11.785881+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T21:50:30.139550+00:00",
-   "subject": "constant-criticism-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/constant-criticism-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T21:52:52.023525+00:00",
-   "subject": "constant-criticism-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/constant-criticism-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T21:55:42.947161+00:00",
-   "subject": "constant-criticism-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/constant-criticism-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T22:02:20.650089+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T22:26:16.813063+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T00:55:03.965677+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T00:56:19.101604+00:00",
-   "subject": "attention-as-currency-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/attention-as-currency-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T00:58:46.312481+00:00",
-   "subject": "attention-as-currency-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/attention-as-currency-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T01:02:00.271050+00:00",
-   "subject": "attention-as-currency-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/attention-as-currency-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T01:08:46.540960+00:00",
-   "subject": "attention-as-currency-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/attention-as-currency-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T01:10:49.330432+00:00",
-   "subject": "attention-as-currency-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/attention-as-currency-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T01:13:40.721845+00:00",
-   "subject": "attention-as-currency-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/attention-as-currency-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T03:26:47.491432+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T04:13:14.956678+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T04:43:44.949841+00:00",
-   "subject": "apology-cycle-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/apology-cycle-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T04:46:40.968958+00:00",
-   "subject": "apology-cycle-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/apology-cycle-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T04:49:45.845919+00:00",
-   "subject": "apology-cycle-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/apology-cycle-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T05:17:21.464494+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T05:43:58.814830+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T09:39:00.301548+00:00",
-   "subject": "hyperviligance-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/hyperviligance-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T09:40:28.893667+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T09:41:19.526322+00:00",
-   "subject": "hyperviligance-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/hyperviligance-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T09:44:03.117892+00:00",
-   "subject": "hyperviligance-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/hyperviligance-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T09:50:21.581181+00:00",
-   "subject": "hyperviligance-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/hyperviligance-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T09:52:50.842256+00:00",
-   "subject": "hyperviligance-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/hyperviligance-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T09:55:59.336334+00:00",
-   "subject": "hyperviligance-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/hyperviligance-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T11:07:20.550549+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T11:36:40.295967+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T11:49:14.035234+00:00",
-   "subject": "self-silencing-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/self-silencing-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T11:51:12.088976+00:00",
-   "subject": "self-silencing-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/self-silencing-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T11:53:27.261469+00:00",
-   "subject": "self-silencing-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/self-silencing-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T12:16:31.858479+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T12:22:47.748353+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T12:28:33.686427+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T12:34:12.335288+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T12:42:00.662833+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T12:48:17.378007+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T12:56:01.361517+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T13:04:36.315639+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T13:12:26.963330+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T13:20:46.407308+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T13:28:41.140641+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T13:35:05.231269+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T13:42:52.492286+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T13:51:29.525403+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T14:00:13.900011+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T14:09:19.136425+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T14:16:56.271653+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T14:25:36.306653+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T14:34:44.166454+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T14:41:20.115026+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T14:50:20.904647+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T14:59:18.298749+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T15:05:57.972399+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T15:13:04.169161+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T15:13:24.819283+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T15:18:29.391951+00:00",
-   "subject": "moral-licensing-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/moral-licensing-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T15:20:47.260071+00:00",
-   "subject": "moral-licensing-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/moral-licensing-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T15:21:03.930453+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T15:22:55.631904+00:00",
-   "subject": "moral-licensing-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/moral-licensing-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T15:30:49.397774+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T15:37:21.209024+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T15:43:53.375463+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T15:51:32.674292+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T15:57:11.971650+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T16:38:16.123320+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T16:54:19.549452+00:00",
-   "subject": "clock-shifting-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/clock-shifting-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T16:55:07.966581+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T16:57:13.862295+00:00",
-   "subject": "clock-shifting-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/clock-shifting-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T17:00:29.056661+00:00",
-   "subject": "clock-shifting-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/clock-shifting-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:08:21.039027+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:16:16.637374+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:20:51.776389+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:21:42.966288+00:00",
-   "subject": "neediness-shame-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/neediness-shame-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:22:09.640287+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:24:24.682039+00:00",
-   "subject": "neediness-shame-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/neediness-shame-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:24:51.195452+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:26:59.862473+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:27:47.829202+00:00",
-   "subject": "neediness-shame-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/neediness-shame-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:29:22.462142+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:29:57.072566+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:31:48.457599+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:34:08.368497+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:36:06.011133+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:36:40.674151+00:00",
-   "subject": "neediness-shame-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/neediness-shame-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:37:12.385585+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:38:52.021766+00:00",
-   "subject": "neediness-shame-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/neediness-shame-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:39:34.183076+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:41:32.041210+00:00",
-   "subject": "neediness-shame-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/neediness-shame-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:41:44.301182+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:43:37.570696+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:44:18.654752+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:45:42.431826+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:47:52.180884+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:50:09.787843+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:51:36.529009+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:51:55.098922+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:54:02.167803+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:56:13.062542+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T19:58:28.577275+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T20:00:27.152869+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T20:00:47.615095+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T20:03:27.601310+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T20:05:24.430413+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T20:06:48.251415+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T20:07:50.173200+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T20:10:17.902945+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T20:57:07.498266+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T21:08:07.498363+00:00",
-   "subject": "hope-dealing-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/hope-dealing-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T21:10:50.471516+00:00",
-   "subject": "hope-dealing-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/hope-dealing-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T21:13:29.072362+00:00",
-   "subject": "hope-dealing-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/hope-dealing-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "Facebook",
-   "ok": false,
-   "score": 10,
-   "verdict": "NOT_PREMIUM_10",
-   "graded_at_utc": "2026-12-19T23:00:33.622821+00:00",
-   "subject": "FB-DRAFT-001",
-   "failed_criteria": [
-    "base_quality_gate_pass",
-    "muted_autoplay_hook_text",
-    "source_rights_cleared",
-    "ai_disclosure_present"
-   ]
-  },
-  {
-   "channel": "Facebook",
-   "ok": false,
-   "score": 10,
-   "verdict": "NOT_PREMIUM_10",
-   "graded_at_utc": "2026-12-19T23:00:33.626455+00:00",
-   "subject": "FB-DRAFT-001",
-   "failed_criteria": [
-    "base_quality_gate_pass",
-    "muted_autoplay_hook_text",
-    "source_rights_cleared",
-    "ai_disclosure_present"
-   ]
-  },
-  {
-   "channel": "Facebook",
-   "ok": false,
-   "score": 10,
-   "verdict": "NOT_PREMIUM_10",
-   "graded_at_utc": "2026-12-19T23:00:33.631988+00:00",
-   "subject": "FB-DRAFT-001",
-   "failed_criteria": [
-    "base_quality_gate_pass",
-    "muted_autoplay_hook_text",
-    "source_rights_cleared",
-    "ai_disclosure_present"
-   ]
-  },
-  {
-   "channel": "Facebook",
-   "ok": false,
-   "score": 10,
-   "verdict": "NOT_PREMIUM_10",
-   "graded_at_utc": "2026-12-19T23:00:33.636653+00:00",
-   "subject": "FB-DRAFT-001",
-   "failed_criteria": [
-    "base_quality_gate_pass",
-    "muted_autoplay_hook_text",
-    "source_rights_cleared",
-    "ai_disclosure_present"
-   ]
-  },
-  {
-   "channel": "Facebook",
-   "ok": false,
-   "score": 70,
-   "verdict": "NOT_PREMIUM_70",
-   "graded_at_utc": "2026-12-19T23:00:33.641774+00:00",
-   "subject": "FB-DRAFT-001",
-   "failed_criteria": [
-    "base_quality_gate_pass"
-   ]
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T23:45:07.178002+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-19T23:54:01.106297+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T00:00:23.517833+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T00:02:55.212700+00:00",
-   "subject": "manufactured-urgency-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/manufactured-urgency-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T00:05:08.700055+00:00",
-   "subject": "manufactured-urgency-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/manufactured-urgency-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T00:05:19.193004+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T00:12:16.796217+00:00",
-   "subject": "relationship-audit-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/relationship-audit-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T00:14:46.668414+00:00",
-   "subject": "relationship-audit-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/relationship-audit-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T00:17:43.366774+00:00",
-   "subject": "relationship-audit-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/relationship-audit-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T00:24:46.638920+00:00",
-   "subject": "manufactured-urgency-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/manufactured-urgency-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T00:27:19.368863+00:00",
-   "subject": "manufactured-urgency-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/manufactured-urgency-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T00:35:08.523594+00:00",
-   "subject": "relationship-audit-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/relationship-audit-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T00:37:55.287002+00:00",
-   "subject": "relationship-audit-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/relationship-audit-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T00:40:58.649330+00:00",
-   "subject": "relationship-audit-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/relationship-audit-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T03:56:41.298142+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T04:32:19.527650+00:00",
-   "subject": "grey-rocking-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/grey-rocking-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T04:35:25.021949+00:00",
-   "subject": "grey-rocking-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/grey-rocking-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T04:38:30.278737+00:00",
-   "subject": "grey-rocking-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/grey-rocking-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T04:44:11.400255+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T05:07:34.284072+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T05:38:50.369115+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T05:42:21.380691+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T05:45:21.997223+00:00",
-   "subject": "third-party-proxy-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/third-party-proxy-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T05:47:28.361537+00:00",
-   "subject": "third-party-proxy-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/third-party-proxy-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T05:49:47.314479+00:00",
-   "subject": "third-party-proxy-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/third-party-proxy-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T09:46:26.023256+00:00",
-   "subject": "secrecy-architecture-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/secrecy-architecture-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T09:48:41.933922+00:00",
-   "subject": "secrecy-architecture-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/secrecy-architecture-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T09:51:15.520739+00:00",
-   "subject": "secrecy-architecture-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/secrecy-architecture-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T11:16:40.215754+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T11:16:40.373715+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T11:26:34.164905+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T11:26:39.385905+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T11:44:28.688228+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T11:57:07.466695+00:00",
-   "subject": "rage-addiction-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/rage-addiction-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T11:59:57.885917+00:00",
-   "subject": "rage-addiction-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/rage-addiction-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T12:02:43.103254+00:00",
-   "subject": "rage-addiction-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/rage-addiction-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T12:24:49.517084+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T12:52:04.807694+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T12:54:53.049879+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T13:00:39.076676+00:00",
-   "subject": "compartmentalising-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/compartmentalising-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T13:03:41.531374+00:00",
-   "subject": "compartmentalising-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/compartmentalising-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-20T13:07:09.306230+00:00",
-   "subject": "compartmentalising-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/compartmentalising-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  }
- ],
- "updated_at_utc": "2026-12-20T13:07:09.306786+00:00"
+  "version": 1,
+  "entries": [
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T01:07:19.751311+00:00",
+      "subject": "ego-depletion-illusion-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/ego-depletion-illusion-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T04:50:54.772549+00:00",
+      "subject": "silent-resentment-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/silent-resentment-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T04:53:04.886975+00:00",
+      "subject": "silent-resentment-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/silent-resentment-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T04:55:40.758347+00:00",
+      "subject": "silent-resentment-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/silent-resentment-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T05:42:28.587022+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T05:57:36.340335+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T06:02:55.423239+00:00",
+      "subject": "guilt-farming-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/guilt-farming-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T06:05:45.478717+00:00",
+      "subject": "guilt-farming-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/guilt-farming-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T06:08:54.945991+00:00",
+      "subject": "guilt-farming-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/guilt-farming-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T09:14:26.341230+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T09:24:50.392384+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T09:41:25.513800+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T10:02:44.101936+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T10:03:29.898103+00:00",
+      "subject": "ambiguous-threat-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/ambiguous-threat-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T10:05:52.212323+00:00",
+      "subject": "ambiguous-threat-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/ambiguous-threat-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T10:08:48.679648+00:00",
+      "subject": "ambiguous-threat-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/ambiguous-threat-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T12:25:27.918856+00:00",
+      "subject": "baiting-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/baiting-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T12:28:44.867765+00:00",
+      "subject": "baiting-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/baiting-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T12:32:16.596170+00:00",
+      "subject": "baiting-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/baiting-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T13:26:20.637554+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T13:31:53.801016+00:00",
+      "subject": "double-bind-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/double-bind-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T13:34:46.845870+00:00",
+      "subject": "double-bind-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/double-bind-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T13:37:51.698117+00:00",
+      "subject": "double-bind-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/double-bind-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T15:31:42.890214+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T15:33:36.971348+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T15:57:23.351494+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T15:57:32.930104+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T17:28:24.040168+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T17:44:19.530070+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T17:53:21.402560+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T18:46:09.737099+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T18:54:14.819902+00:00",
+      "subject": "moving-baseline-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/moving-baseline-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T18:57:13.903557+00:00",
+      "subject": "moving-baseline-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/moving-baseline-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T18:59:53.845179+00:00",
+      "subject": "moving-baseline-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/moving-baseline-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T20:05:10.152376+00:00",
+      "subject": "withholding-affection-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/withholding-affection-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T20:08:11.784311+00:00",
+      "subject": "withholding-affection-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/withholding-affection-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T20:10:31.746703+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T20:11:57.497976+00:00",
+      "subject": "withholding-affection-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/withholding-affection-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T20:19:28.179923+00:00",
+      "subject": "withholding-affection-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/withholding-affection-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T20:21:40.041029+00:00",
+      "subject": "withholding-affection-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/withholding-affection-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T20:24:24.672524+00:00",
+      "subject": "withholding-affection-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/withholding-affection-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T21:40:11.785881+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T21:50:30.139550+00:00",
+      "subject": "constant-criticism-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/constant-criticism-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T21:52:52.023525+00:00",
+      "subject": "constant-criticism-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/constant-criticism-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T21:55:42.947161+00:00",
+      "subject": "constant-criticism-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/constant-criticism-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T22:02:20.650089+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-18T22:26:16.813063+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T00:55:03.965677+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T00:56:19.101604+00:00",
+      "subject": "attention-as-currency-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/attention-as-currency-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T00:58:46.312481+00:00",
+      "subject": "attention-as-currency-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/attention-as-currency-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T01:02:00.271050+00:00",
+      "subject": "attention-as-currency-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/attention-as-currency-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T01:08:46.540960+00:00",
+      "subject": "attention-as-currency-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/attention-as-currency-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T01:10:49.330432+00:00",
+      "subject": "attention-as-currency-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/attention-as-currency-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T01:13:40.721845+00:00",
+      "subject": "attention-as-currency-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/attention-as-currency-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T03:26:47.491432+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T04:13:14.956678+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T04:43:44.949841+00:00",
+      "subject": "apology-cycle-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/apology-cycle-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T04:46:40.968958+00:00",
+      "subject": "apology-cycle-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/apology-cycle-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T04:49:45.845919+00:00",
+      "subject": "apology-cycle-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/apology-cycle-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T05:17:21.464494+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T05:43:58.814830+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T09:39:00.301548+00:00",
+      "subject": "hyperviligance-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/hyperviligance-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T09:40:28.893667+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T09:41:19.526322+00:00",
+      "subject": "hyperviligance-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/hyperviligance-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T09:44:03.117892+00:00",
+      "subject": "hyperviligance-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/hyperviligance-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T09:50:21.581181+00:00",
+      "subject": "hyperviligance-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/hyperviligance-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T09:52:50.842256+00:00",
+      "subject": "hyperviligance-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/hyperviligance-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T09:55:59.336334+00:00",
+      "subject": "hyperviligance-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/hyperviligance-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T11:07:20.550549+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T11:36:40.295967+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T11:49:14.035234+00:00",
+      "subject": "self-silencing-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/self-silencing-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T11:51:12.088976+00:00",
+      "subject": "self-silencing-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/self-silencing-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T11:53:27.261469+00:00",
+      "subject": "self-silencing-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/self-silencing-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T12:16:31.858479+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T12:22:47.748353+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T12:28:33.686427+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T12:34:12.335288+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T12:42:00.662833+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T12:48:17.378007+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T12:56:01.361517+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T13:04:36.315639+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T13:12:26.963330+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T13:20:46.407308+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T13:28:41.140641+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T13:35:05.231269+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T13:42:52.492286+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T13:51:29.525403+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T14:00:13.900011+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T14:09:19.136425+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T14:16:56.271653+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T14:25:36.306653+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T14:34:44.166454+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T14:41:20.115026+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T14:50:20.904647+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T14:59:18.298749+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T15:05:57.972399+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T15:13:04.169161+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T15:13:24.819283+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T15:18:29.391951+00:00",
+      "subject": "moral-licensing-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/moral-licensing-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T15:20:47.260071+00:00",
+      "subject": "moral-licensing-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/moral-licensing-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T15:21:03.930453+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T15:22:55.631904+00:00",
+      "subject": "moral-licensing-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/moral-licensing-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T15:30:49.397774+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T15:37:21.209024+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T15:43:53.375463+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T15:51:32.674292+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T15:57:11.971650+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T16:38:16.123320+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T16:54:19.549452+00:00",
+      "subject": "clock-shifting-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/clock-shifting-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T16:55:07.966581+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T16:57:13.862295+00:00",
+      "subject": "clock-shifting-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/clock-shifting-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T17:00:29.056661+00:00",
+      "subject": "clock-shifting-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/clock-shifting-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:08:21.039027+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:16:16.637374+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:20:51.776389+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:21:42.966288+00:00",
+      "subject": "neediness-shame-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/neediness-shame-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:22:09.640287+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:24:24.682039+00:00",
+      "subject": "neediness-shame-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/neediness-shame-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:24:51.195452+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:26:59.862473+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:27:47.829202+00:00",
+      "subject": "neediness-shame-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/neediness-shame-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:29:22.462142+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:29:57.072566+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:31:48.457599+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:34:08.368497+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:36:06.011133+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:36:40.674151+00:00",
+      "subject": "neediness-shame-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/neediness-shame-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:37:12.385585+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:38:52.021766+00:00",
+      "subject": "neediness-shame-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/neediness-shame-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:39:34.183076+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:41:32.041210+00:00",
+      "subject": "neediness-shame-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/neediness-shame-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:41:44.301182+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:43:37.570696+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:44:18.654752+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:45:42.431826+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:47:52.180884+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:50:09.787843+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:51:36.529009+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:51:55.098922+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:54:02.167803+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:56:13.062542+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T19:58:28.577275+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T20:00:27.152869+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T20:00:47.615095+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T20:03:27.601310+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T20:05:24.430413+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T20:06:48.251415+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T20:07:50.173200+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T20:10:17.902945+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T20:57:07.498266+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T21:08:07.498363+00:00",
+      "subject": "hope-dealing-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/hope-dealing-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T21:10:50.471516+00:00",
+      "subject": "hope-dealing-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/hope-dealing-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T21:13:29.072362+00:00",
+      "subject": "hope-dealing-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/hope-dealing-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "Facebook",
+      "ok": false,
+      "score": 10,
+      "verdict": "NOT_PREMIUM_10",
+      "graded_at_utc": "2026-12-19T23:00:33.622821+00:00",
+      "subject": "FB-DRAFT-001",
+      "failed_criteria": [
+        "base_quality_gate_pass",
+        "muted_autoplay_hook_text",
+        "source_rights_cleared",
+        "ai_disclosure_present"
+      ]
+    },
+    {
+      "channel": "Facebook",
+      "ok": false,
+      "score": 10,
+      "verdict": "NOT_PREMIUM_10",
+      "graded_at_utc": "2026-12-19T23:00:33.626455+00:00",
+      "subject": "FB-DRAFT-001",
+      "failed_criteria": [
+        "base_quality_gate_pass",
+        "muted_autoplay_hook_text",
+        "source_rights_cleared",
+        "ai_disclosure_present"
+      ]
+    },
+    {
+      "channel": "Facebook",
+      "ok": false,
+      "score": 10,
+      "verdict": "NOT_PREMIUM_10",
+      "graded_at_utc": "2026-12-19T23:00:33.631988+00:00",
+      "subject": "FB-DRAFT-001",
+      "failed_criteria": [
+        "base_quality_gate_pass",
+        "muted_autoplay_hook_text",
+        "source_rights_cleared",
+        "ai_disclosure_present"
+      ]
+    },
+    {
+      "channel": "Facebook",
+      "ok": false,
+      "score": 10,
+      "verdict": "NOT_PREMIUM_10",
+      "graded_at_utc": "2026-12-19T23:00:33.636653+00:00",
+      "subject": "FB-DRAFT-001",
+      "failed_criteria": [
+        "base_quality_gate_pass",
+        "muted_autoplay_hook_text",
+        "source_rights_cleared",
+        "ai_disclosure_present"
+      ]
+    },
+    {
+      "channel": "Facebook",
+      "ok": false,
+      "score": 70,
+      "verdict": "NOT_PREMIUM_70",
+      "graded_at_utc": "2026-12-19T23:00:33.641774+00:00",
+      "subject": "FB-DRAFT-001",
+      "failed_criteria": [
+        "base_quality_gate_pass"
+      ]
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T23:45:07.178002+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-19T23:54:01.106297+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T00:00:23.517833+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T00:02:55.212700+00:00",
+      "subject": "manufactured-urgency-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/manufactured-urgency-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T00:05:08.700055+00:00",
+      "subject": "manufactured-urgency-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/manufactured-urgency-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T00:05:19.193004+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T00:12:16.796217+00:00",
+      "subject": "relationship-audit-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/relationship-audit-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T00:14:46.668414+00:00",
+      "subject": "relationship-audit-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/relationship-audit-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T00:17:43.366774+00:00",
+      "subject": "relationship-audit-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/relationship-audit-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T00:24:46.638920+00:00",
+      "subject": "manufactured-urgency-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/manufactured-urgency-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T00:27:19.368863+00:00",
+      "subject": "manufactured-urgency-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/manufactured-urgency-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T00:35:08.523594+00:00",
+      "subject": "relationship-audit-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/relationship-audit-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T00:37:55.287002+00:00",
+      "subject": "relationship-audit-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/relationship-audit-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T00:40:58.649330+00:00",
+      "subject": "relationship-audit-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/relationship-audit-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T03:56:41.298142+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T04:32:19.527650+00:00",
+      "subject": "grey-rocking-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/grey-rocking-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T04:35:25.021949+00:00",
+      "subject": "grey-rocking-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/grey-rocking-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T04:38:30.278737+00:00",
+      "subject": "grey-rocking-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/grey-rocking-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T04:44:11.400255+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T05:07:34.284072+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T05:38:50.369115+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T05:42:21.380691+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T05:45:21.997223+00:00",
+      "subject": "third-party-proxy-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/third-party-proxy-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T05:47:28.361537+00:00",
+      "subject": "third-party-proxy-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/third-party-proxy-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T05:49:47.314479+00:00",
+      "subject": "third-party-proxy-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/third-party-proxy-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T09:46:26.023256+00:00",
+      "subject": "secrecy-architecture-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/secrecy-architecture-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T09:48:41.933922+00:00",
+      "subject": "secrecy-architecture-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/secrecy-architecture-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T09:51:15.520739+00:00",
+      "subject": "secrecy-architecture-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/secrecy-architecture-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T11:16:40.215754+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T11:16:40.373715+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T11:26:34.164905+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T11:26:39.385905+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T11:44:28.688228+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T11:57:07.466695+00:00",
+      "subject": "rage-addiction-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/rage-addiction-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T11:59:57.885917+00:00",
+      "subject": "rage-addiction-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/rage-addiction-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T12:02:43.103254+00:00",
+      "subject": "rage-addiction-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/rage-addiction-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T12:24:49.517084+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH3",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T12:52:04.807694+00:00",
+      "subject": "draft",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "Instagram",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T12:54:53.049879+00:00",
+      "subject": "IG-DAILY-LATEST",
+      "failed_criteria": [],
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T13:00:39.076676+00:00",
+      "subject": "compartmentalising-long-0",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/compartmentalising-long-0.mp4",
+        "shots": 8,
+        "distinct_source_images": 8,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T13:03:41.531374+00:00",
+      "subject": "compartmentalising-short-1",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/compartmentalising-short-1.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    },
+    {
+      "channel": "CH1",
+      "ok": true,
+      "score": 100,
+      "verdict": "UNVERIFIED_AUTO_SCORE",
+      "graded_at_utc": "2026-12-20T13:07:09.306230+00:00",
+      "subject": "compartmentalising-short-2",
+      "failed_criteria": [],
+      "slideshow": {
+        "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/compartmentalising-short-2.mp4",
+        "shots": 5,
+        "distinct_source_images": 5,
+        "images_per_shot": 1.0,
+        "reuse_suspected": false
+      },
+      "human_verified": false
+    }
+  ],
+  "updated_at_utc": "2026-12-20T13:07:09.306786+00:00",
+  "warning": "AUTO-SCORES ONLY — NOT HUMAN-VERIFIED. Misleading-green pattern flagged 2026-12-20 (200/200 x score=100). Do not treat as quality proof; full AV review required before any publish/unlist decision."
 }
