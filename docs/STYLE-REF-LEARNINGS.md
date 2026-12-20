@@ -160,3 +160,8 @@ Dreamy desert gas-station sunset, VW van, glowing canopy.
 - **BODY SCALE corrected twice**: weak ❌ → bulky-too-strong ❌ ("body jayda hi ho gyi strong thoda kaam") → **NATURAL ATHLETIC (lean-strong, phsyc lage ekdum)** ✅.
 - **Owner workflow**: "mujhe ab dekhna nhi" = NO image approvals to owner; agent self-audits (tick-mark checklist) + auto-regen on any miss.
 - PRODUCTION = full discipline: direction→storyboard→shot list→costume/location/lighting/color bibles→music plan→then frames (`reel-pink-heart/PRODUCTION-PACKAGE.md` = template).
+
+## ✅ KEY CHAIN APPROVED + REFERENCE BASE (2026-12-20, owner: "mast h ab baaki ka saaaaaraaa kaam karo choti se choti cheej mujhe na dikha khud isko bhi refrence maan")
+- **Pink Heart keys k01-k05 = APPROVED "mast" + REFERENCE BASE** for all in-betweens/continuation (story arc: calm→memory-smile→wistful peak→heartfelt→peaceful; rain-night city, phone glow, black hoodie).
+- **FINAL CANON (locked)**: pilot face + FULL beard + swept hair + earring + **neck CLEAN** + **forearm tattoos (pilot-exact, dark)** + **hands/fingers CLEAN (no tattoos)** + natural athletic body + black hoodie + natural posture + premium cinematic quality (painterly, volumetric light, glowing bokeh, film grade).
+- **Workflow**: FULL AUTO — "choti se choti cheej mujhe na dikha" = NO owner image checks; self-audit tick-marks + auto-regen. Production package discipline (`reel-pink-heart/PRODUCTION-PACKAGE.md`).
