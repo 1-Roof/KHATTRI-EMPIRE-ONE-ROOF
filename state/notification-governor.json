@@ -5,7 +5,9 @@
       "last_sent_ts": 102300.0
     },
     "telegram": {
-      "buffer": [],
+      "buffer": [
+        "Published: Ep 1"
+      ],
       "last_sent_ts": 1797767765.954129
     }
   }
