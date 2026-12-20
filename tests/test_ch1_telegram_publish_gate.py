@@ -221,7 +221,12 @@ class Ch1TelegramPublishGateTests(unittest.TestCase):
             self.assertFalse(gate.auto_approve_enabled())
 
     def test_notify_sends_a_plain_message_with_no_buttons(self):
-        with mock.patch.object(gate, "_telegram_call", return_value=_send_message_result()) as sent:
+        # The notification governor's 30-min buffer (state/notification-governor.json)
+        # is time/order dependent and has its own tests — isolate it here so this
+        # test always proves the sendMessage shape, never the governor timing.
+        with mock.patch.object(gate, "_telegram_call", return_value=_send_message_result()) as sent, \
+                mock.patch("scripts.notification_governor.gate",
+                           return_value={"action": "send"}):
             gate.notify(TOKEN, OWNER_CHAT_ID, "Published: Ep 1")
         call = sent.call_args
         self.assertEqual(call.args[1], "sendMessage")
