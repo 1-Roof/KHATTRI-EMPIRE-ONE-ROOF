@@ -1,0 +1,20 @@
+{
+  "record": "cross-storage-restore-test",
+  "date": "2026-12-21",
+  "scope": "small-file restore/sync chain (addendum GDrive+Dropbox section 4: upload/second copy alone != usable backup -> ACTUAL re-read test)",
+  "item": "ARCHIVE-MANIFEST-SHA256.json (801 bytes, Owner Safe Archive V1 manifest, contains_secrets=false)",
+  "expected_sha256": "2e245cb562add90fd5959497d900918703fb8e675e00476435f26b75eb350652 (from state/free-lifetime-cloud-backup-receipts.json)",
+  "chain": [
+    {"leg": 1, "action": "google_drive download_file (id 1dzvvACeTYuUOSYh0a3zHJo-FBd0wgkaT) -> workspace", "result": "sha256 MATCH", "status": "COMPLETED"},
+    {"leg": 2, "action": "dropbox upload_file -> /TRILL-IMMORTAL-ECOSYSTEM-BRAIN/03-checkpoints/restore-test-ARCHIVE-MANIFEST-SHA256.json", "result": "id n8Xhts0JH7UAAAAAAAAFXA rev 01663151669d9f7000000033cc3ff71 size 801", "status": "COMPLETED"},
+    {"leg": 3, "action": "dropbox get_file_content re-download -> workspace", "result": "sha256 MATCH + diff BYTE-IDENTICAL vs original", "status": "COMPLETED"}
+  ],
+  "verdict": "RESTORE CHAIN VERIFIED (byte-level round trip Drive->workspace->Dropbox->re-read, all three hashes equal to recorded receipt)",
+  "honest_limits": [
+    "scoped to a small (801 B) metadata file; full 237MB backup-parts payload restore test still DEFERRED (heavy; scheduled future safe step)",
+    "dropbox content_hash field (53fee3c2...) is Dropbox block-hash algorithm, NOT sha256 - not a mismatch",
+    "this proves download+integrity+cross-storage sync for this item; it does not prove the 4 inner archive files restore (they live inside Owner-Safe-Archive-v1.zip)"
+  ],
+  "cleanup": "workspace transient copies removed after hashing; /tmp copy + Dropbox copy retained as evidence",
+  "status": "COMPLETED"
+}
