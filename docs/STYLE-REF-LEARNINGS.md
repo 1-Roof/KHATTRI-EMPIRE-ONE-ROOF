@@ -84,3 +84,11 @@ Dreamy desert gas-station sunset, VW van, glowing canopy.
 - Video jitni der ki ho, utni duration ke liye suitable drawings plan — chhoti animation stretch karke long video NEVER.
 - **Review rounds rigor**: 5 categories ≠ 5 rounds. HAR round = alag reviewer, scope, evidence, result recorded. Issue → fix → affected reviews rerun.
 - **SUPERSEDED**: `PILOT-premium-smooth-final.mp4` (13-drawings loop-bounce) = pipeline proof ONLY — banned pattern ke under batch deliverable NAHI. Batch reels = real drawings per story (see plans).
+
+## ✅ CHARACTER CANON LOCK (2026-12-20, owner "han" on vibe-test + additions)
+- **STYLE FORMULA (permanent)**: master ref = APPROVED PILOT frames (`pilot-frames/k1a-rest.png` etc.) = character + painterly style BASE for EVERY reel. Scene/outfit vary (pink-peach hoodie variant APPROVED = `reel-pink-heart/vibe-test.png`). Refs like tay_then_art = composition ideas ONLY.
+- **HAND TATTOO = required** ("hamesha yaad rakhna") — visible on hand, original design.
+- **BODY SHAPE = locked** (built/stocky) — never drift.
+- **FULL beard + hairstyle + honeycomb neck tattoo + earring** = never change. BEARD_NEVER_CUT.
+- **Identity method**: har generation me pilot frame = master ref + self-audit (face/beard/tattoo/hand/body) BEFORE delivery; drift = reject + regen.
+- Owner is selecting ONE MORE item; after that = **auto agents must work "mere bina galti k"** (without owner, zero mistakes) = full autonomous batch production with this locked canon.
