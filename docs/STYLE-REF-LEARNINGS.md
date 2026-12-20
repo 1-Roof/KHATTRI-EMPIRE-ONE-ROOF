@@ -133,3 +133,21 @@ Dreamy desert gas-station sunset, VW van, glowing canopy.
 - **ILLEGAL (yehi asli line hai)**: bahar se song download karke video file me embed karna. Koi duration-safe-harbor nahi (10s/30s rule nahi hai). "Personal use" = non-commercial; sponsored/paid content me IG-library songs nahi (independent license ya Sound Collection).
 - **Cross-platform note**: IG library license = sirf IG/FB; YouTube/TikTok repost me woh music nahi (wahan apna bed ya YouTube Audio Library).
 - **Agent-account final policy**: Har reel = apna original bed as base audio (zero-risk, cross-platform safe) + OPTIONAL IG Audio API licensed track attach (legal trending songs, blue-tick style). Downloaded songs = permanent ban.
+
+## 📐 24FPS DRAWING-COUNT PLANNING TABLE (owner exact text, 2026-12-20 — EXAMPLES, universal minimum/quality guarantee NAHI)
+- Display frames = seconds × 24. On-twos example: 1 drawing holds 2 display frames = 12 unique drawings/sec/ANIMATED LAYER (counts PER LAYER, total production drawings nahi; layers separately plan).
+| Channel/Format | Display frames | Drawings/layer (on-twos ex.) |
+|---|---|---|
+| CH1 short 30-60s | 720-1,440 | 360-720 |
+| CH1 long 5-10min | 7,200-14,400 | 3,600-7,200 |
+| CH2 short 30-60s | 720-1,440 | 360-720 |
+| CH2 episode 7-8min | 10,080-11,520 | 5,040-5,760 |
+| CH3 short 45-90s | 1,080-2,160 | 540-1,080 |
+| CH3 long 5-10min (IF established) | 7,200-14,400 | 3,600-7,200 |
+| IG reel 15-30s | 360-720 | 180-360 |
+| IG longer 1-3min (IF applicable) | 1,440-4,320 | 720-2,160 |
+| FB short 30-60s | 720-1,440 | 360-720 |
+| FB long 5-10min | 7,200-14,400 | 3,600-7,200 |
+- 100/150 frames sirf EXAMPLE the (fixed target/limit nahi). 24FPS har channel par zabardasti nahi — suitable FPS khud decide; detailed action me aur drawings; quiet/rigged/hybrid me count alag; multi-character/layers = alag plan. Frame/keyframe count/FPS/interpolation/runtime = quality proof NAHI — actual motion + finished video review.
+- Start-to-end matching: face/body/hands/hair/clothes/identity/background/lighting/perspective/action/music/continuity shot-to-shot; flicker/broken anatomy/sudden changes/unatural motion fix+retest. Long video ka sirf start/end/sample = review NAHI; shorts/reels bhi start-to-end.
+- Time zyada lage toh bhi quality compromise NAHI. Technique (hand-drawn/frame-by-frame/2D/2.5D/3D/hybrid) = channel feel + actual quality ke hisaab se.
