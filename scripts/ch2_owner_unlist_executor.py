@@ -256,7 +256,26 @@ def main(argv: list[str] | None = None) -> int:
     if not re.fullmatch(r"[0-9]{1,20}", args.run_id or ""):
         print(json.dumps({"ok": False, "reason": "run_id_invalid"}))
         return 2
-    summary = apply(args.run_id, args.confirm_phrase)
+    try:
+        summary = apply(args.run_id, args.confirm_phrase)
+    except Exception as exc:  # noqa: BLE001 — fail-closed visibility (run logs are not retrievable)
+        reason = " ".join(str(exc).split())[:300] or exc.__class__.__name__
+        print(json.dumps({"ok": False, "reason": reason}))
+        print(f"::error title=ch2_owner_unlist_apply::{reason}")
+        try:
+            lane_path = (ROOT / "state" / "youtube-unlist-receipts"
+                         / f"CH2-LANE-{args.run_id}.json")
+            lane_path.parent.mkdir(parents=True, exist_ok=True)
+            lane_path.write_text(json.dumps({
+                "schema": "YOUTUBE_UNLIST_RECEIPT_V1",
+                "lane": "CH2_OWNER_ORDER_2026_12_21",
+                "ok": False, "status": "lane_failure", "reason": reason,
+                "run_id": args.run_id,
+                "executed_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+            }, sort_keys=True) + "\n", encoding="utf-8")
+        except Exception:  # noqa: BLE001
+            pass
+        return 1
     return 0 if summary.get("ok") else 1
 
 
