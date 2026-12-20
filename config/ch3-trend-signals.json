@@ -4,6 +4,15 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
+      "signal_id": "85aa68567b22-1",
+      "topic": "NASA Takes Quantum Communications to Skies #Shorts",
+      "observed_at_utc": "2026-12-20T00:00:23+00:00",
+      "source_url": "https://www.nasa.gov/aeronautics/quantum-communications-first/",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "85aa68567b220210e88413abb4b8ec113a94b8d6dc35bd4846b40c8e277a0263",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
       "signal_id": "b9bc969cea4d-1",
       "topic": "SpaceX launches 24 Amazon internet satellites to orbit from Florida #Shorts",
       "observed_at_utc": "2026-12-19T23:54:00+00:00",
