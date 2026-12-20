@@ -39,10 +39,30 @@ class MainScopedAuditTests(unittest.TestCase):
         ok_payload = json.dumps({'ref': 'refs/heads/main', 'object': {'type': 'commit', 'sha': sha}}).encode()
         main_audit.verify_live_main_ref(sha, 'token', fetcher=lambda url, tok: ok_payload)
 
+        # Ancestor-accept (2026-12-21 root-cause fix): main moved ahead but the
+        # audited commit is a genuine ancestor on main history -> PASS.
+        tip = 'e' * 40
+        moved = json.dumps({'ref': 'refs/heads/main', 'object': {'type': 'commit', 'sha': tip}}).encode()
+        ahead = json.dumps({'status': 'ahead', 'ahead_by': 2}).encode()
+
+        def ancestor_fetcher(url, tok, m=moved, a=ahead):
+            return m if url.endswith('/git/ref/heads/main') else a
+
+        main_audit.verify_live_main_ref(sha, 'token', fetcher=ancestor_fetcher)
+
+        # Fail-closed cases: wrong ref, tag object, malformed, and drift where
+        # the audited commit is NOT on main history (diverged/unknown status).
+        diverged = json.dumps({'status': 'diverged'}).encode()
+
+        def diverged_fetcher(url, tok, m=moved, d=diverged):
+            return m if url.endswith('/git/ref/heads/main') else d
+
+        with self.assertRaises(scoped.ScopeError):
+            main_audit.verify_live_main_ref(sha, 'token', fetcher=diverged_fetcher)
+
         for bad in (
             {'ref': 'refs/heads/other', 'object': {'type': 'commit', 'sha': sha}},
             {'ref': 'refs/heads/main', 'object': {'type': 'tag', 'sha': sha}},
-            {'ref': 'refs/heads/main', 'object': {'type': 'commit', 'sha': 'd' * 40}},
             {},
         ):
             raw = json.dumps(bad).encode()

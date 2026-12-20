@@ -95,6 +95,18 @@ def test_unknown_channel_fail_closed(tmp_path):
     assert out['pass'] is False
 
 
+def test_every_platform_has_both_dp_and_banner_specs():
+    # Owner correction 2026-12-21: "jab bolu saare toh check kar liya kro" —
+    # Instagram ki DP hoti hai, Facebook ki bhi. ALL platforms must carry BOTH
+    # dp and banner specs with real bars (checked, not assumed).
+    for channel in ('youtube', 'instagram', 'facebook'):
+        for kind in ('dp', 'banner'):
+            spec = dbg.DP_BANNER_SPECS[channel][kind]
+            assert spec['min'][0] > 0 and spec['min'][1] > 0
+            assert spec['max'][0] >= spec['min'][0]
+            assert spec['formats']
+
+
 def test_file_missing_fail_closed(tmp_path):
     out = dbg.validate_dp_banner(str(tmp_path / 'nope.png'), 'youtube', 'dp', declared=DECL_OK)
     assert out['pass'] is False

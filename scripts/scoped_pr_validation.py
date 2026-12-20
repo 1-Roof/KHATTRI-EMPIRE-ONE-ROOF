@@ -958,6 +958,45 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     # review-board test and the measured QC evidence artifact.
     'tests/test_ch2_review_board.py',
     'toonbaazi/output/tb-s01e01/evidence/render-technical-qc-measurement.json',
+    # Registered by the 2026-12-21 workflow-health bootstrap #13: the root-cause
+    # batch — gate registry V1-V7 + its consumers, the perceiver/army/learnings
+    # docs, DP/banner gate, strict workflow-YAML gate, the fixed live-ref
+    # ancestor audit, and today's recurring generated state. These paths lived
+    # outside the allowlist, so every PR touching them turned the scoped lane
+    # red. Paths are registered, no check is relaxed, and the deny-by-default
+    # allowlist keeps every other path closed.
+    'config/gate-registry.json',
+    'docs/GATE-SYSTEM-EXPLAINED-2026-12-21.md',
+    'docs/EMPIRE-CLOUD-ORCHESTRATION-2026-12-21.md',
+    'docs/EMPIRE-ARMY-AUTHORITY-2026-12-21.md',
+    'docs/PERCEIVER-AGENTS-2026-12-21.md',
+    'docs/LEARNINGS-LEDGER-2026-12-21.md',
+    'docs/CH2-VOICE-PROVENANCE-TRAIL-2026-12-21.md',
+    'docs/CH2-OWNER-UNLIST-EXECUTION-2026-12-21.md',
+    'docs/CH3-STAR-REWRITE-2026-12-21.md',
+    'docs/PHASE-GATE-2026-12-21.md',
+    'docs/REJECTION-ROOT-CAUSE-2026-12-20.md',
+    'docs/OWNER-DIRECTION-2026-12-21.md',
+    'docs/OWNER-DIRECTION-ADDENDA-2026-12-21.md',
+    'docs/OWNER-COMPLETE-DIRECTION-2026-12-21.md',
+    'docs/OWNER-MASTER-DIRECTION.md',
+    'docs/CHANNEL-CHECKLIST.md',
+    'docs/OWNER-MISSION-DIRECTORY.md',
+    'docs/TELEGRAM-CHANNEL-NAMES.md',
+    'scripts/language_reason_gate.py',
+    'scripts/dp_banner_gate.py',
+    'scripts/empire_coverage_verifier.py',
+    'scripts/daily_review_report.py',
+    'scripts/ig_graph_inventory.py',
+    'scripts/unified_secret_rotator.py',
+    'scripts/daily_learning_digest.py',
+    'tests/test_dp_banner_gate.py',
+    'tests/test_workflow_yaml_strict.py',
+    'state/master-direction-execution-2026-12-21.md',
+    'state/ghatiya-delete-manifest-2026-12-21.md',
+    'state/channel-check-2026-12-21.md',
+    'state/premium-audit.json',
+    'state/notification-governor.json',
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.
