@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-19T21:43:59+00:00",
+  "updated_at_utc": "2026-12-20T05:11:18+00:00",
   "ok": false,
   "repository_ok": false,
   "cloud_host": {
@@ -18,9 +18,9 @@
   "render_probe": {
     "ok": true,
     "skipped": false,
-    "cloud_percent": 100.0,
-    "source": null,
-    "evidence_age_hours": null
+    "cloud_percent": null,
+    "source": "keepalive_commit_evidence",
+    "evidence_age_hours": 0.37
   },
   "auto_clean": {
     "ok": true,
@@ -48,7 +48,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-19T21:43:53.171544+00:00",
+    "generated_at_utc": "2026-12-20T05:10:30.780262+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -81,7 +81,7 @@
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
     "tracked_videos": 51,
-    "total_video_views": 2931
+    "total_video_views": 2940
   },
   "live_signal_count": 7,
   "top_live_signals": [
@@ -91,15 +91,15 @@
     },
     {
       "source": "Space.com",
-      "title": "SpaceX stacks Starship megarocket ahead of Flight 16 double-catch mission (photos)"
+      "title": "SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch (photos)"
     },
     {
       "source": "BBC Technology",
-      "title": "007 will return - James Bond game sequel revealed to be in the works"
+      "title": "I asked an AI bot to make my phone calls. Here's what happened"
     },
     {
       "source": "Hacker News",
-      "title": "Tell HN: LinkedIn is resorting to fraud to sell premium"
+      "title": "Claudnt: A chatbot that refuses every request"
     },
     {
       "source": "Ars Technica",
@@ -111,7 +111,7 @@
     },
     {
       "source": "Space.com",
-      "title": "SpaceX Starship Flight 16 live updates: Starship prepares for Sunday launch, double-landing try"
+      "title": "SpaceX stacks Starship megarocket ahead of Flight 16 double-catch mission (photos)"
     }
   ],
   "honesty_boundaries": {
