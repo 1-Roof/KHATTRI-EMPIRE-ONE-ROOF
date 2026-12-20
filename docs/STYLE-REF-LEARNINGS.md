@@ -167,3 +167,8 @@ Dreamy desert gas-station sunset, VW van, glowing canopy.
 - **Workflow**: FULL AUTO — "choti se choti cheej mujhe na dikha" = NO owner image checks; self-audit tick-marks + auto-regen. Production package discipline (`reel-pink-heart/PRODUCTION-PACKAGE.md`).
 
 ## 🎬 SCRIPT STANDARD (2026-12-20, owner: "chi ghatiya script" + "mistake ghatiya" — P1): HOOK + dramatic event/visual metaphor + emotional TURN + memorable FINAL IMAGE. Owner picked "Raat Ke Mehman (The Visit)" (reel-the-visit/PRODUCTION-PACKAGE.md) — original friend character. Ghatiya in-between batch (identity drift) + weak script = registered in mistake-ledger; fix = bracket-keys method + story-first.
+
+## 🤖 PROCEDURAL RIG PIPELINE (2026-12-20 — biggest learning; source: IG reel DgzaHXSITD "Python code drew every frame", technique-learn ONLY)
+- **AI keyframe chaining = identity drift** (P1 "ghatiya"). **PROCEDURAL CHARACTER RIG (code draws character/scene per frame) = zero drift by construction** + unlimited unique drawings (frame/loop-ban compliant: every displayed frame = live-param drawing) + parametric acting/camera.
+- Built `scripts/the_visit_rig.py` (HIM + original FRIEND + rain-night scene + 28s music-synced timeline + decode-verify). 672 unique frames / 28s / 24fps. Rigged/hybrid = owner-approved techniques. Story-first (hook+turn+final-image).
+- Style note: procedural = clean premium cartoon (not painterly AI). Painterly AI stills remain for key-art/moments; animation delivery = procedural rigs (consistent + true motion). Pipeline: script → package → rig params → render → 5 review rounds.
