@@ -942,6 +942,12 @@
       "status": "ERROR",
       "ts": 1797016747.856605
     },
+    "d22998e5abb23efdef39426b": {
+      "event": "Pipeline Error",
+      "lane": "CH3 (DEEPTRACE)",
+      "status": "ERROR",
+      "ts": 1797769822.103637
+    },
     "d32efcfd643078a23bdbd33c": {
       "event": "Pipeline Error",
       "lane": "CH1 (UNFORTUNATELY HUMAN)",

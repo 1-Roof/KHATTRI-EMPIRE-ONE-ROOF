@@ -4,6 +4,15 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
+      "signal_id": "72dac262f8a6-1",
+      "topic": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element #Shorts",
+      "observed_at_utc": "2026-12-20T12:24:49+00:00",
+      "source_url": "https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "72dac262f8a6b3ef9e953a51fd3dbbf2bb32714e2e2741f6e7dd739a1e773278",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
       "signal_id": "4721cd564581-1",
       "topic": "APOD: 2026 December 20 – Solstice: A Year of California Sunsets #Shorts",
       "observed_at_utc": "2026-12-20T11:26:39+00:00",
