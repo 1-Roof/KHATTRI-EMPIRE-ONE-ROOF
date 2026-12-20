@@ -163,15 +163,22 @@ def _resolve_ch2_channel(api: YouTubeDataApi) -> str:
     # mine=true for the owning account, and the API refuses updates from tokens
     # that cannot manage the channel anyway.
     owned: set[str] = set()
+    query_failures: list[str] = []
     for flag in ("mine", "managedByMe"):
-        response = api._call("GET", "channels",
-                             {"part": "id", flag: "true", "maxResults": "50"})
+        try:
+            response = api._call("GET", "channels",
+                                 {"part": "id", flag: "true", "maxResults": "50"})
+        except UnlistRefused as exc:
+            query_failures.append(f"{flag}={exc}")
+            continue
         items = response.get("items")
         if type(items) is list and all(type(row) is dict for row in items):
             owned.update(str(row.get("id")) for row in items)
-    if channel_id not in owned:
+    if channel_id in owned:
+        return channel_id
+    if owned:
         raise UnlistRefused("token_cannot_manage_ch2_channel")
-    return channel_id
+    raise UnlistRefused(("channel_queries_unusable_" + "_".join(query_failures))[:180])
 
 
 def _snapshot(api: YouTubeDataApi, video_id: str) -> tuple[VideoSnapshot, int]:
