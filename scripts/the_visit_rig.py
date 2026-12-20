@@ -984,13 +984,34 @@ def run(test: bool) -> int:
     frames_dir = OUT_DIR / "frames"
     frames_dir.mkdir(parents=True, exist_ok=True)
 
+    # checkpoint-resume (2026-12-21): frames are the checkpoint — skip ones already
+    # on disk IF the stamp matches this render code version (stale frames = wiped,
+    # never mixed). Bump STAMP whenever draw code changes.
+    STAMP = "v5b-eye-e7ea67f"
+    stamp_file = frames_dir / ".stamp"
+    resume = stamp_file.exists() and stamp_file.read_text().strip() == STAMP
+    if not resume:
+        for old in frames_dir.glob("f*.png"):
+            old.unlink()
+        stamp_file.write_text(STAMP)
+        print("checkpoint: fresh frames dir (stamp reset)", flush=True)
+    else:
+        kept = len(list(frames_dir.glob("f*.png")))
+        print(f"checkpoint: resuming, {kept} frames kept", flush=True)
+
     picks = [0, 60, 110, 150, 240, 330, 396, 456, 504, 552, 600, 648, 671] if test else range(TOTAL)
     n = 0
+    skipped = 0
     for f in picks:
-        render_frame(f).save(frames_dir / f"f{f:04d}.png")
+        fp = frames_dir / f"f{f:04d}.png"
+        if resume and fp.exists() and fp.stat().st_size > 2000:
+            skipped += 1
+        else:
+            render_frame(f).save(fp)
         n += 1
         if not test and n % 96 == 0:
-            print(f"  {n}/{TOTAL}", flush=True)
+            print(f"  {n}/{TOTAL} (skipped {skipped})", flush=True)
+    print(f"drew {n - skipped} painterly frames ({skipped} resumed from checkpoint)", flush=True)
     print(f"drew {n} painterly frames", flush=True)
     if test:
         return 0
