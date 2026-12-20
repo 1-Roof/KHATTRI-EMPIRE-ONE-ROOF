@@ -17,3 +17,21 @@ A6. Language appropriate per audience (no forced Hinglish).
 
 ## CROSS-SESSION LESSON-CARRYING (real test, not docs)
 mistake-ledger entry (flat-construction-rejection) + sticky-note pointer + review template now requires citing these criteria IDs + regression grid. Test: review records without criteria-citations = harness T6 fail (added).
+
+## 2026-12-21 — v3/v4 SIDE-BY-SIDE ROOT-CAUSE SHEET (regression item 1 evidence)
+
+Tool: `scripts/side_by_side_compare.py` → `/tmp/rejected-vs-rejected.jpg` (5 same-beat samples
+each @324px rows). Shared root causes CONFIRMED visually across BOTH rejected versions:
+
+1. **Flat single-value forms** — hoodie = one dark shape; face = flat warm shape with painted-on
+   features ("sticker on background" separation).
+2. **Dark-mask face at night** — v3 especially: blue wash over skin in night beats (A2 ban);
+   v4 marginally warmer but still flat.
+3. **Painted-on white-oval eyes** — tiny pupils, staring/cross-eyed read at delivery size; the
+   exact defect v5b's eye-anatomy fix addresses (`e7ea67f`).
+4. **Identity drift between versions** — v3 side-beard thin/patchy vs canon FULL beard; v4 fuller.
+5. Spirit friend + phone glow = the strongest elements in both (preserve).
+
+v5b design targets map 1:1 to defects 1-3 (painted volume, skin-light face, anatomy eyes +
+catchlight). A4 review will re-run this sheet with v5b first: `side_by_side_compare.py
+RAAT-KE-MEHMAN-v5.mp4 RAAT-KE-MEHMAN-v4.mp4 RAAT-KE-MEHMAN-v3.mp4`.
