@@ -88,39 +88,41 @@ def _require_env(name: str) -> str:
 
 
 def _refresh_access_token_ch2(raw_credentials: str, raw_tokens: str) -> str:
-    """CH2-format-tolerant OAuth exchange (mirrors scripts/ch2_youtube_publish.py).
+    """CH2-format-tolerant OAuth exchange.
 
-    Accepts credentials as a JSON object optionally wrapped in "installed"/"web",
-    and tokens as the bare refresh-token string or a JSON {"refresh_token": ...}.
+    CH2's secrets were pasted from a phone (backticks, smart quotes, invisible
+    characters are all real occurrences) — parsing mirrors the two audited
+    production parsers: ch1_youtube_consent_handoff._creds_parts for the client
+    pair, and empire_token_lifecycle._clean_pasted_text for the refresh token
+    (bare string or JSON {"refresh_token": ...}).
     """
     import urllib.error
     import urllib.parse
     import urllib.request
 
-    try:
-        creds = json.loads(raw_credentials)
-    except json.JSONDecodeError as exc:
-        raise UnlistRefused("ch2_credentials_not_valid_json") from exc
-    if not isinstance(creds, dict):
-        raise UnlistRefused("ch2_credentials_not_json_object")
-    if isinstance(creds.get("installed"), dict):
-        creds = creds["installed"]
-    elif isinstance(creds.get("web"), dict):
-        creds = creds["web"]
-    client_id = str(creds.get("client_id") or "").strip()
-    client_secret = str(creds.get("client_secret") or "").strip()
+    sys.path.insert(0, str(ROOT))
+    from ch1_youtube_consent_handoff import _creds_parts  # noqa: PLC0415
+    from scripts import empire_token_lifecycle as lifecycle  # noqa: PLC0415
 
-    raw_tokens = (raw_tokens or "").strip()
+    client_id, client_secret = _creds_parts("CH2_YT_CREDENTIALS")
+
+    cleaned_tokens = lifecycle._clean_pasted_text(raw_tokens)
+    if (len(cleaned_tokens) >= 2 and cleaned_tokens[0] == cleaned_tokens[-1]
+            and cleaned_tokens[0] in ('"', "'", "`")):
+        cleaned_tokens = cleaned_tokens[1:-1].strip()
     refresh_token = ""
-    if raw_tokens.startswith("{"):
+    if cleaned_tokens.startswith("{"):
         try:
-            tokens = json.loads(raw_tokens)
+            tokens = json.loads(cleaned_tokens)
         except json.JSONDecodeError as exc:
             raise UnlistRefused("ch2_tokens_not_valid_json") from exc
         if isinstance(tokens, dict):
-            refresh_token = str(tokens.get("refresh_token") or "")
+            refresh_token = str(tokens.get("refresh_token") or "").strip()
     else:
-        refresh_token = raw_tokens
+        refresh_token = cleaned_tokens
+    if not refresh_token:
+        refresh_token = (lifecycle._extract_field_regex(cleaned_tokens, "refresh_token")
+                         or "").strip()
 
     if not client_id or not client_secret or not refresh_token:
         raise UnlistRefused("ch2_credentials_missing_parts")
