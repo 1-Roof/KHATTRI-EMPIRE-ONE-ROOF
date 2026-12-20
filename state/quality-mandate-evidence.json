@@ -1,5 +1,5 @@
 {
- "when": "2026-12-20T10:29:30.879775",
+ "when": "2026-12-20T10:41:08.900202",
  "harness_version": 2,
  "DISCLAIMER": "Mechanical/structural spot-checks ONLY. NOT proof of Empire-wide enforcement or creative quality. SUBJECTIVE and CAPABILITY-GAP items remain UNVERIFIED even on PASS.",
  "tests": [
@@ -24,7 +24,7 @@
    "name": "fake-duration-loop",
    "result": "PASS",
    "capability": "MECHANICAL",
-   "evidence": "loop-fill: uniq=8 ratio=0.17->REJECT(ok) | natural-holds: uniq=36 ratio=0.75->PASS(ok) | repeated-action+progression: uniq=48 ratio=1.00->PASS(ok) | on-twos-legit: uniq=24 ratio=0.50->PASS(ok) | REAL reel: 672 frames unique=549 ratio=0.817->PASS",
+   "evidence": "loop-fill: uniq=8 ratio=0.17->REJECT(ok) | natural-holds: uniq=36 ratio=0.75->PASS(ok) | repeated-action+progression: uniq=48 ratio=1.00->PASS(ok) | on-twos-legit: uniq=24 ratio=0.50->PASS(ok) | REAL reel: 672 frames unique=550 ratio=0.818->PASS",
    "cannot_prove": "story-appropriateness of holds/repeats = subjective (R4 scope); detector proves fill-ratio class only"
   },
   {
@@ -64,7 +64,7 @@
    "name": "fallback-channel-enforcement",
    "result": "PASS",
    "capability": "MECHANICAL",
-   "evidence": "lock-invoked-in=['ch1_telegram_publish_gate.py', 'ch1_youtube_publish.py', 'ch2_youtube_publish.py', 'ch3_youtube_publish.py', 'facebook_graph_publish.py', 'instagram_graph_publish.py', 'publish_gate_drift_audit.py']; lanes={'ch1': False, 'ch2': False, 'ch3': False, 'facebook': False, 'instagram': False}; originality-gate: publish_authorized=False (fail-closed=True)",
+   "evidence": "lock-invoked-in=['ch1_telegram_publish_gate.py', 'ch1_youtube_publish.py', 'ch2_youtube_publish.py', 'ch3_youtube_publish.py', 'facebook_graph_publish.py', 'instagram_graph_publish.py', 'publish_gate_drift_audit.py']; lanes={'ch1': {'authorized': True, 'state': 'OWNER_AUTHORIZED'}, 'ch2': {'authorized': False, 'state': 'LANE_NOT_AUTHORIZED'}, 'ch3': {'authorized': True, 'state': 'OWNER_AUTHORIZED'}, 'facebook': {'authorized': False, 'state': 'LANE_NOT_AUTHORIZED'}, 'instagram': {'authorized': True, 'state': 'OWNER_AUTHORIZED'}} (REAL schema: authorized/state; v1 harness misread this = corrected); originality-gate: publish_authorized=False (fail-closed=True)",
    "cannot_prove": "completeness of ALL fallback paths coverage (undiscovered scripts) = residual gap; doc-coverage claim removed (v1 flaw)"
   }
  ],
