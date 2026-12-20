@@ -87,35 +87,51 @@ class QuorumTests(unittest.TestCase):
         self.assertFalse(out["destructive_delete"])
         self.assertIsNone(out["notification_text"])
 
-    def test_too_few_views_keeps_it_public(self):
-        out = q.evaluate_unlist_quorum(bad_metric(views=999))
+    def test_too_few_views_without_review_keeps_it_public(self):
+        out = q.evaluate_unlist_quorum(bad_metric(video_id="v9", views=999))
         self.assertEqual(out["decision"], "KEEP_PUBLIC")
+
+    def test_views_never_exempt_av_confirmed_poor_owner_2026_12_21(self):
+        # Owner: "agr ghatiya pe bhi views aa gye toh voh bhi unlist hogi"
+        out = q.evaluate_unlist_quorum(bad_metric(views=999))
+        self.assertEqual(out["decision"], "WOULD_UNLIST_DRY_RUN")
+        self.assertEqual(out["route"], "av_review_confirmed_poor")
+        self.assertFalse(out["view_count_exempts"])
 
     def test_a_young_video_keeps_it_public(self):
         out = q.evaluate_unlist_quorum(bad_metric(age_hours=71.9))
         self.assertEqual(out["decision"], "KEEP_PUBLIC")
 
-    def test_a_healthy_ctr_keeps_it_public(self):
-        out = q.evaluate_unlist_quorum(bad_metric(ctr_pct=2.5))
+    def test_healthy_ctr_without_review_keeps_it_public(self):
+        out = q.evaluate_unlist_quorum(bad_metric(video_id="v9", ctr_pct=2.5))
         self.assertEqual(out["decision"], "KEEP_PUBLIC")
 
-    def test_a_healthy_retention_keeps_it_public(self):
-        out = q.evaluate_unlist_quorum(bad_metric(avg_retention_pct=22.0))
+    def test_healthy_ctr_does_not_protect_av_confirmed_poor(self):
+        out = q.evaluate_unlist_quorum(bad_metric(ctr_pct=2.5))
+        self.assertEqual(out["decision"], "WOULD_UNLIST_DRY_RUN")
+        self.assertEqual(out["route"], "av_review_confirmed_poor")
+
+    def test_healthy_retention_without_review_keeps_it_public(self):
+        out = q.evaluate_unlist_quorum(bad_metric(video_id="v9", avg_retention_pct=22.0))
         self.assertEqual(out["decision"], "KEEP_PUBLIC")
+
+    def test_healthy_retention_does_not_protect_av_confirmed_poor(self):
+        out = q.evaluate_unlist_quorum(bad_metric(avg_retention_pct=22.0))
+        self.assertEqual(out["decision"], "WOULD_UNLIST_DRY_RUN")
 
     def test_a_locked_campaign_keeps_it_public(self):
         out = q.evaluate_unlist_quorum(bad_metric(campaign_locked=True))
         self.assertEqual(out["decision"], "KEEP_PUBLIC")
 
     def test_a_missing_ctr_is_not_treated_as_zero(self):
-        row = bad_metric()
+        row = bad_metric(video_id="v9")
         del row["ctr_pct"]
         out = q.evaluate_unlist_quorum(row)
         self.assertFalse(out["checks"]["ctr_measurement_present"])
         self.assertEqual(out["decision"], "KEEP_PUBLIC")
 
     def test_a_coercible_string_ctr_does_not_count(self):
-        out = q.evaluate_unlist_quorum(bad_metric(ctr_pct="1.0"))
+        out = q.evaluate_unlist_quorum(bad_metric(video_id="v9", ctr_pct="1.0"))
         self.assertEqual(out["decision"], "KEEP_PUBLIC")
 
     def test_a_wrong_channel_fails_the_filter(self):
