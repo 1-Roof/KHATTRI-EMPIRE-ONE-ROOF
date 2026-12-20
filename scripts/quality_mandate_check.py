@@ -254,8 +254,10 @@ def t9_fallback():
         import owner_publish_lock as opl
         for lane in ("ch1", "ch2", "ch3", "facebook", "instagram"):
             res = opl.evaluate(lane)
-            lanes[lane] = bool(res.get("publish_allowed", res.get("allowed", res.get("locked"))))
-        findings.append(f"lanes={lanes}")
+            # REAL schema: OWNER_PUBLISH_VERDICT_V1 with 'authorized' + 'state'
+            lanes[lane] = {"authorized": res.get("authorized"), "state": res.get("state")}
+        findings.append(f"lanes={lanes} (REAL schema: authorized/state; v1 harness misread this = corrected)")
+        # honest note: authorization != quality; gates/quota/fail-closed checks still apply
     except Exception as e:  # noqa: BLE001
         ok = False
         findings.append(f"lock-run-failed={e}")

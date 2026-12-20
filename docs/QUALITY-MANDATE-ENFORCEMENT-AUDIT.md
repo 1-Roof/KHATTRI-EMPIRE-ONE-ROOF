@@ -41,3 +41,6 @@ Evidence: `state/quality-mandate-evidence.json` (capability + cannot_prove field
 - 🔶 LEGAL: third-party similarity review of "owner-original" claims = human/legal needed.
 - 🔶 COVERAGE: undiscovered fallback scripts possible; audit = best-effort scan (7 invokers found).
 - 🔶 SYNC (0.23 onset-shot correlation) = low-measured; emotional-sync judgment = subjective R3.
+
+## 6. CORRECTION (2026-12-20, same-day) — T9 v2 evidence THA MISLEADING
+v2 T9 ne `.get("publish_allowed", .get("allowed", .get("locked")))` fallback se galat padha (None→False→"ALL REFUSE" claim). **REAL schema = `authorized`+`state`.** Actual lane states: **ch1=OWNER_AUTHORIZED, ch3=OWNER_AUTHORIZED, instagram=OWNER_AUTHORIZED** (owner blanket GO 2026-12-14 "all go but ghatiya na ho kuch bhi" + IG explicit GO 2026-12-18), ch2=LANE_NOT_AUTHORIZED (no publisher wired), facebook=LANE_NOT_AUTHORIZED (no Page binding). Lock file `config/owner-publish-lock.json` truth: "This file is a lock, not an authorization... failing check re-holds the lane." **Authorized lane ≠ quality exempt**: gates/quota/fail-closed checks + mandate quality bar ("ghatiya na ho") still govern EVERY publish. T9 v3 (real schema) deployed. Lesson: evidence-generating code ki apni reading bhi verify karo (dogfooding fail).
