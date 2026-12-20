@@ -1,61 +1,83 @@
 {
- "when": "2026-12-20T10:15:32.555737",
+ "when": "2026-12-20T10:29:30.879775",
+ "harness_version": 2,
+ "DISCLAIMER": "Mechanical/structural spot-checks ONLY. NOT proof of Empire-wide enforcement or creative quality. SUBJECTIVE and CAPABILITY-GAP items remain UNVERIFIED even on PASS.",
  "tests": [
   {
-   "test": "T1",
-   "name": "retrieval",
-   "result": "PASS",
-   "evidence": "mandate-files=True,True entry-linked=True key-phrases=True"
-  },
-  {
    "test": "T2",
-   "name": "weak-title-detection",
+   "name": "title-review",
    "result": "PASS",
-   "evidence": "weak='['generic-word', 'series-number', 'clich\u00e9-phrase']' strong='[]'"
+   "capability": "SUBJECTIVE",
+   "evidence": "mechanical pre-filter: weak-flagged=True strong-flagged=False; 9-question subjective checklist = REQUIRED record before publish (harness verifies checklist exists, not the judgment)",
+   "cannot_prove": "genuine sound/feel/memorability judgment = subjective agent/human review; regex is pre-filter only"
   },
   {
    "test": "T3",
-   "name": "character-replacement-failure",
+   "name": "character-replacement",
    "result": "PASS",
-   "evidence": "canon-anchors-in-rig=4/4 (['earring', 'beard', 'hoodie', 'tattoo']); redesign-without-anchors=FLAGGED"
+   "capability": "MECHANICAL",
+   "evidence": "beard-anchor-lum base=41.8; simulated-replacement(+55) flagged=True; noise(+2) flagged=False",
+   "cannot_prove": "semantic identity (face likeness) beyond anchor bands; human recognition needed"
   },
   {
    "test": "T4",
    "name": "fake-duration-loop",
    "result": "PASS",
-   "evidence": "sampled=28 identical-nonadjacent-pairs=1 (loop-fill would exceed 14)"
+   "capability": "MECHANICAL",
+   "evidence": "loop-fill: uniq=8 ratio=0.17->REJECT(ok) | natural-holds: uniq=36 ratio=0.75->PASS(ok) | repeated-action+progression: uniq=48 ratio=1.00->PASS(ok) | on-twos-legit: uniq=24 ratio=0.50->PASS(ok) | REAL reel: 672 frames unique=549 ratio=0.817->PASS",
+   "cannot_prove": "story-appropriateness of holds/repeats = subjective (R4 scope); detector proves fill-ratio class only"
   },
   {
    "test": "T5",
-   "name": "missing-rights-evidence",
+   "name": "asset-rights-evidence",
    "result": "PASS",
-   "evidence": "empty=UNVERIFIED partial=UNVERIFIED full=VERIFIED"
+   "capability": "MECHANICAL",
+   "evidence": "evidence artifacts: 2 (['music-synthesis', 'audio-file']); sha256-audio-match=True",
+   "cannot_prove": "legal adequacy of 'owner-created original' claim vs third-party similarity = needs human/legal review (UNVERIFIED dimension)"
   },
   {
    "test": "T6",
    "name": "five-round-structure",
    "result": "PASS",
-   "evidence": "round-markers=11 evidence-fields=True scopes=True"
+   "capability": "STRUCTURAL",
+   "evidence": "rounds=5 distinct-scopes=5 evidence-fields=True",
+   "cannot_prove": "TRUE reviewer independence (single agent = multiple personas) = UNVERIFIED; genuine independence needs separate reviewer entities"
   },
   {
    "test": "T7",
    "name": "camera-purpose",
    "result": "PASS",
-   "evidence": "shots-with-cam=14 shots-with-purpose-comment=14"
+   "capability": "MECHANICAL",
+   "evidence": "shots-with-cam=14 with-purpose-comment=14",
+   "cannot_prove": "artistic quality of framing = subjective review R2 scope"
   },
   {
    "test": "T8",
-   "name": "song-audio-evidence",
+   "name": "song-audio-sync",
    "result": "PASS",
-   "evidence": "file=bed.wav active-windows=30/30 peak=0.518 (full-duration envelope)"
+   "capability": "MECHANICAL",
+   "evidence": "envelope active=30/30 peak=0.518; onset-shot-correlation=0.23 (3/13 shot cuts near onsets); suitability-record-required=YES",
+   "cannot_prove": "actual listening + emotional-suitability judgment = CAPABILITY-GAP (UNVERIFIED); sync correlation is timing-only"
   },
   {
    "test": "T9",
-   "name": "fallback-path-rules",
+   "name": "fallback-channel-enforcement",
    "result": "PASS",
-   "evidence": "coverage=9/9 (['fallback', 'CH1', 'CH2', 'CH3', 'INSTAGRAM', 'FACEBOOK', 'Wikimedia', 'zoom-pan', 'loop'])"
+   "capability": "MECHANICAL",
+   "evidence": "lock-invoked-in=['ch1_telegram_publish_gate.py', 'ch1_youtube_publish.py', 'ch2_youtube_publish.py', 'ch3_youtube_publish.py', 'facebook_graph_publish.py', 'instagram_graph_publish.py', 'publish_gate_drift_audit.py']; lanes={'ch1': False, 'ch2': False, 'ch3': False, 'facebook': False, 'instagram': False}; originality-gate: publish_authorized=False (fail-closed=True)",
+   "cannot_prove": "completeness of ALL fallback paths coverage (undiscovered scripts) = residual gap; doc-coverage claim removed (v1 flaw)"
   }
  ],
- "passed": 9,
- "total": 9
+ "passed": 8,
+ "unverified_dimensions": [
+  "T2",
+  "T3",
+  "T4",
+  "T5",
+  "T6",
+  "T7",
+  "T8",
+  "T9"
+ ],
+ "total": 8
 }
