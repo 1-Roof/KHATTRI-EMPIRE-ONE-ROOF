@@ -1,6 +1,5 @@
 {
   "used_topic_ids": [
-    "physical-safety-loop",
     "shame-as-control",
     "broken-promise-economy",
     "identity-threat",
@@ -82,6 +81,7 @@
     "rage-addiction",
     "compartmentalising",
     "debt-of-favour",
-    "weaponised-competence"
+    "weaponised-competence",
+    "physical-safety-loop"
   ]
 }
