@@ -280,6 +280,20 @@
    "voice": "per-story voice"
   }
  },
+ "dp_banner_gates": {
+  "audit": "monthly sweep: koi DP/banner bina gate-ke change nahi (identity-verification gate cross-check)",
+  "bans": [
+   "no AI watermark",
+   "no stretched aspect",
+   "brand name exact",
+   "text readable small",
+   "character canon match"
+  ],
+  "output_of_output": "dp/banner change -> gate verdict -> identity/name_gates confirm -> only then apply; change NEVER without owner order",
+  "script": "scripts/dp_banner_gate.py",
+  "specs": "DP_BANNER_SPECS per youtube/instagram/facebook (min/max bars, aspect, safe-area, formats)",
+  "tiers": "T1 spec pass -> T2 +legibility -> T3 +brand/canon evidence -> T4 tier-proof everywhere"
+ },
  "language_reason_gate": {
   "measurements": [
    "devanagari_pct",
@@ -314,6 +328,16 @@
   ],
   "scope": "episode names, series names, season names, channel display spellings, reel names \u2014 sab",
   "tier": "T1 -> T3 (taste judgment documented with reasons)"
+ },
+ "no_bypass_no_skip": {
+  "enforcement": "public-surface + truthful-completion + coverage-verifier detect violations; violator action = quarantine + root-cause",
+  "rules": [
+   "no bypass of gates/locks/quorum by ANY agent incl master brain",
+   "no silent skip of a failed stage",
+   "no fake completion labels",
+   "bounded retries -> BLOCKED/FAILED + different recovery",
+   "fallback obeys ALL bans"
+  ]
  },
  "output_of_output_gates": {
   "final_tier_order": [
@@ -421,8 +445,9 @@
   "no fake-green: regex != feel, flag != detection, count != review, sample != full, field != license",
   "every score carries an evidence pointer (file/second/frame/row)"
  ],
+ "scaling_continuation": "ladder 1->2->4->...->128->256 measured; owner numbers (322/200 etc) = scaling steps reminder; agent counts are not scaling (output+quality measured)",
  "scaling_policy": "1x->2x->...->128x = evidence-based capability doubling at measured bottlenecks; agent counts are not scaling",
- "schema": "GATE_REGISTRY_V6",
+ "schema": "GATE_REGISTRY_V7",
  "shared_memory_protocol": {
   "limit_khatam_rule": "checkpoint in repo -> next agent continues from OWNER-BRIEF + state; no rework, no lost work",
   "one_master_memory": [
@@ -472,6 +497,48 @@
   "S6_PUBLISH_LOCK",
   "S7_PLATFORM_VERIFY"
  ],
+ "task_cards": {
+  "cloud_sync_agent": {
+   "deliverable": "sync receipts",
+   "kaam": "GDrive + Dropbox sync maintenance",
+   "kaise": "har cycle docs upload dono cloud me + space monitor + restore-verify quarterly"
+  },
+  "creative_direction_agent": {
+   "deliverable": "title receipt",
+   "kaam": "v5b title pick + polish",
+   "kaise": "3 refined options ready, owner GO ke baad feature"
+  },
+  "dp_banner_manager_agent": {
+   "deliverable": "dp_banner verdicts",
+   "kaam": "DP + banner ALL channels",
+   "kaise": "dp_banner_gate.py per artifact + declarations + tier record; changes ONLY on owner order (identity rule)"
+  },
+  "gate_army_agent": {
+   "deliverable": "registry updates",
+   "kaam": "gates continuous add + audit",
+   "kaise": "har rejection -> root-cause -> naya gate; monthly gate-audit (labels vs numbers sweep)"
+  },
+  "rights_and_api_agent": {
+   "deliverable": "state/agent-dispatch-board.json task progress",
+   "kaam": "watch-later write scope research",
+   "kaise": "docs/known-issues watch-later entry + cache fallback monitor + scope proposal receipt; Google Workspace me scope add = owner action (reminder ready)"
+  },
+  "routine_support_agent": {
+   "deliverable": "daily digest",
+   "kaam": "owner ki routine work ZERO manual",
+   "kaise": "daily /empire digest auto + owner-owed reminders (praveenkhattri05 confirm, v5b GO, CH2 voice) + approvals checklist"
+  },
+  "trading_agent": {
+   "deliverable": "run sessions",
+   "kaam": "paper trading non-stop + skills learning",
+   "kaise": "forward research + fallback-chains learning (free->paid reference only)"
+  },
+  "voice_provenance_agent": {
+   "deliverable": "trail receipt",
+   "kaam": "CH2 voice provenance trail",
+   "kaise": "docs/CH2-VOICE-PROVENANCE-TRAIL-2026-12-21.md part 2 (from_11labs: false verification chain)"
+  }
+ },
  "tiers": {
   "T1_TECHNICAL": [
    "S1",
