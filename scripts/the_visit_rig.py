@@ -32,18 +32,18 @@ TOTAL = 672  # 28s
 # (name, f0, f1, cam_x, cam_y, zoom) — crop in scene space, drift added later
 SHOTS = [
     ("S01_WIDE",     0,  48, 0.02, 0.10, 1.00),   # establish: room, rain, him small
-    ("S02_CU_FACE", 48,  96, 0.05, 0.02, 2.05),   # tired face, phone glow
-    ("S03_INS_PH",  96, 132, 0.16, 0.76, 2.60),   # insert: phone screen memory
-    ("S04_CU_EYES",132, 168, 0.24, 0.12, 2.55),   # eyes widen, glow reflection
-    ("S05_GLOW_IN",168, 216, 0.16, 0.08, 1.55),   # warm glow enters frame
-    ("S06_FR_CU",  216, 264, 0.44, 0.12, 2.30),   # friend close-up peeking
-    ("S07_TWO_MD", 264, 312, 0.10, 0.08, 1.55),   # friend lands beside him
-    ("S08_CU_RECOG",312, 360, 0.05, 0.02, 2.10),  # recognition, softening
-    ("S09_SMILE_PEAK", 360, 432, 0.12, 0.06, 1.72),  # first real smile exchange
+    ("S02_CU_FACE", 48,  96, 0.178, 0.352, 2.05),   # tired face, phone glow
+    ("S03_INS_PH",  96, 132, 0.232, 0.801, 2.60),   # insert: phone screen memory
+    ("S04_CU_EYES",132, 168, 0.229, 0.342, 2.55),   # eyes widen, glow reflection
+    ("S05_GLOW_IN",168, 216, 0.035, 0.286, 1.55),   # warm glow enters frame
+    ("S06_FR_CU",  216, 264, 0.783, 0.182, 2.30),   # friend close-up peeking
+    ("S07_TWO_MD", 264, 312, 0.035, 0.286, 1.55),   # friend lands beside him
+    ("S08_CU_RECOG",312, 360, 0.185, 0.355, 2.10),  # recognition, softening
+    ("S09_SMILE_PEAK", 360, 432, 0.106, 0.319, 1.72),  # first real smile exchange
     ("S10_WIDE_RAIN", 432, 480, 0.02, 0.10, 1.02),   # both watch rain (wide, warm pair)
-    ("S11_SHOULDER", 480, 528, 0.16, 0.02, 1.95),    # friend on shoulder, peace
-    ("S12_CU_DAWN", 528, 576, 0.05, 0.02, 2.05),     # dawn face, grateful smile
-    ("S13_INS_FADE", 576, 624, 0.34, 0.58, 2.30),    # insert: friend fading over palm
+    ("S11_SHOULDER", 480, 528, 0.367, 0.447, 1.95),    # friend on shoulder, peace
+    ("S12_CU_DAWN", 528, 576, 0.178, 0.352, 2.05),     # dawn face, grateful smile
+    ("S13_INS_FADE", 576, 624, 0.173, 0.031, 2.30),    # insert: friend fading over palm
     ("S14_WIDE_END", 624, 672, 0.02, 0.10, 1.00),    # dawn room, hand on heart, peace
 ]
 
@@ -309,6 +309,23 @@ def draw_him(f, p):
                        (hx + fw, hy - 22 * s), (hx + fw * 0.76, hy + fh * 0.66),
                        (hx, hy + fh), (hx - fw * 0.76, hy + fh * 0.66)]),
                fill=skin + (255,))
+    # --- v2.1 painterly face shading (concentric alpha rings = soft gradients) ---
+    def shade(ell, col, rings=5):
+        x0, y0, x1, y1 = ell
+        for i in range(rings):
+            k = 1.0 + i * 0.22
+            ccx, ccy = (x0 + x1) / 2, (y0 + y1) / 2
+            rx, ry = (x1 - x0) / 2 * k, (y1 - y0) / 2 * k
+            dr.ellipse([ccx - rx, ccy - ry, ccx + rx, ccy + ry], fill=col + (int(26 / (i + 1)),))
+    shade([hx - fw * 1.02, hy - fh * 0.28, hx - fw * 0.18, hy + fh * 0.72], (214, 158, 122))
+    shade([hx + fw * 0.16, hy - fh * 0.22, hx + fw * 1.02, hy + fh * 0.78], (122, 86, 70))
+    shade([hx - fw * 0.72, hy + fh * 0.12, hx - fw * 0.14, hy + fh * 0.5], (232, 146, 126))
+    shade([hx + fw * 0.14, hy + fh * 0.12, hx + fw * 0.72, hy + fh * 0.5], (216, 134, 116))
+    shade([hx - fw * 0.5, hy - fh * 0.92, hx + fw * 0.5, hy - fh * 0.42], (238, 196, 162))
+    shade([hx - fw * 0.14, hy - fh * 0.3, hx + fw * 0.14, hy + fh * 0.12], (230, 182, 146))
+    shade([hx - fw * 0.22, hy + fh * 0.28, hx + fw * 0.22, hy + fh * 0.46], (132, 88, 72))
+    shade([hx - fw * 0.8, hy + fh * 0.72, hx + fw * 0.8, hy + fh * 1.02], (104, 70, 58))
+    shade([hx - fw * 0.8, hy - fh * 1.02, hx + fw * 0.8, hy - fh * 0.72], (110, 76, 62))
     # ears + earring
     for side in (-1, 1):
         dr.ellipse([hx + side * fw - 18 * s, hy - 20 * s,
@@ -327,9 +344,15 @@ def draw_him(f, p):
                        (hx + 52 * s, hy + 32 * s), (hx, hy + 50 * s)]),
                fill=(44, 33, 26, 255))
     mc = smile * 25 * s
-    dr.arc([hx - 46 * s, hy + 18 * s - mc, hx + 46 * s, hy + 68 * s + mc],
-           start=14 + int(smile * 18), end=166 - int(smile * 18),
-           fill=(148, 90, 86, 255), width=max(2, int(6 * s)))
+    dr.arc([hx - 42 * s, hy + 22 * s - mc, hx + 50 * s, hy + 66 * s + mc],
+           start=22 + int(smile * 16), end=158 - int(smile * 16),
+           fill=(122, 66, 62, 255), width=max(2, int(7 * s)))
+    dr.arc([hx - 30 * s, hy + 32 * s - mc * 0.5, hx + 38 * s, hy + 58 * s + mc * 0.5],
+           start=30, end=132, fill=(238, 230, 224, 235), width=max(1, int(4 * s)))
+    dr.ellipse([hx - 52 * s, hy + 42 * s, hx - 38 * s, hy + 54 * s], fill=(112, 58, 48, 120))
+    dr.ellipse([hx + 44 * s, hy + 38 * s, hx + 56 * s, hy + 50 * s], fill=(100, 52, 44, 120))
+    dr.arc([hx - 12 * s, hy + 24 * s - mc * 0.3, hx + 12 * s, hy + 40 * s],
+           start=200, end=340, fill=(188, 122, 104, 200), width=max(1, int(3 * s)))
     # nose w/ shadow + tip light
     dr.line([hx + turn * 14 * s, hy - 10 * s, hx + turn * 18 * s, hy + 26 * s],
             fill=skin_sh + (255,), width=max(2, int(6 * s)))
@@ -344,8 +367,8 @@ def draw_him(f, p):
         dr.ellipse([ex - 36 * s, ey - 21 * s * eo, ex + 36 * s, ey + 21 * s * eo],
                    fill=(250, 246, 242, 255))
         px = ex + look * 12 * s + turn * 11 * s
-        dr.ellipse([px - 15 * s, ey - 15 * s * eo, px + 15 * s, ey + 15 * s * eo],
-                   fill=(52, 38, 30, 255))
+        dr.ellipse([px - 13 * s, ey - 13 * s * eo, px + 13 * s, ey + 13 * s * eo],
+                   fill=(58, 42, 34, 255))
         dr.ellipse([px - 6 * s, ey - 13 * s * eo, px + 2 * s, ey - 4 * s * eo],
                    fill=(250, 250, 252, 255))
         dr.ellipse([px + 5 * s, ey + 4 * s * eo, px + 10 * s, ey + 9 * s * eo],
