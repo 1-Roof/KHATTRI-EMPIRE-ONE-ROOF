@@ -595,10 +595,17 @@ def synth_audio(path: Path, dur: float) -> None:
                 np.sin(2 * np.pi * freq * 2 * tt) * 0.2 +
                 np.sin(2 * np.pi * freq * 3.01 * tt) * 0.08)
         audio[i0:i1] += tone * env * 0.15
+    # v2.3 audio warmth: continuous soft sub-drone (whole piece) — fixes thin low-end (was 0.06)
+    tt_all = np.arange(n) / sr
+    sub = (np.sin(2 * np.pi * 55 * tt_all) * 0.030 +
+           np.sin(2 * np.pi * 110 * tt_all + 0.7) * 0.022 +
+           np.sin(2 * np.pi * 82.4 * tt_all + 1.3) * 0.016)
+    sub_env = 0.55 + 0.45 * np.sin(2 * np.pi * 0.06 * tt_all - 1.2)  # slow breathing swell
+    audio += sub * sub_env
     # warm pad swell (peace peak 18-24s) + dawn shimmer (25-28s)
     i0, i1 = int(17.5 * sr), min(n, int(24.5 * sr))
     tt = np.arange(i1 - i0) / sr
-    audio[i0:i1] += np.sin(2 * np.pi * 110 * tt) * np.sin(2 * np.pi * 0.12 * tt) * 0.055
+    audio[i0:i1] += np.sin(2 * np.pi * 110 * tt) * np.sin(2 * np.pi * 0.12 * tt) * 0.075
     i0, i1 = int(24.5 * sr), n
     tt = np.arange(i1 - i0) / sr
     audio[i0:i1] += (np.sin(2 * np.pi * 880 * tt) * 0.02 + np.sin(2 * np.pi * 1320 * tt) * 0.012) * np.exp(-tt * 0.5)
