@@ -85,6 +85,57 @@ source music (twenty one pilots "Stressed Out") = copyrighted (music ban).
 | 2c sunset/desert | CH3 space/sci-fi establishing palettes + CH1 | warm epic light |
 | 2d character-in-real-env | IG + FB environment craft | stylized-char/real-bg contrast |
 
+## Ref-1 FRAME STUDY (2026-12-21, /empire re-share set, 20 screenshots)
+Owner re-shared 20 "TEEN SECOND" reel screenshots (IMG_9180–IMG_9200) with the
+standing /empire direction — this is the set the direction describes ("anime-style
+characters, expressions, multiple character views and poses, detailed corridor
+backgrounds... One screenshot shows a simplified 3D-looking scene"). Studied from
+visible chat content. **Local copies NOT persistable** (attachment storage limit;
+the frames remain preserved in owner's Dropbox `/Instagram refrences`). Movement,
+timing and sound remain UNVERIFIED (screenshots only). Production method NOT
+established by screenshots (per owner's own caveat).
+
+Visible evidence (feel/craft only):
+- **Style**: 2D anime-influenced — clean line art, cel shading + soft gradients,
+  warm rim light on hair; expressive faces (blush lines, pupil dilations, open/
+  close mouth acting). Not flat-vector.
+- **Character** ("Rohan" per caption — third-party character, study-only): spiky
+  black hair, white wired earphones (signature), navy track jacket + cream hood/
+  sleeves, navy track pants w/ light-blue stripe, white sneakers, black backpack.
+- **Environments**: night corridor with Gothic arches + warm globe lamps + wet
+  reflective diamond-checker floor (deep one-point perspective, painted depth);
+  one rain/daylight balcony over a green field with soccer goal; a dice/money
+  table close-up. Strong warm-lamp vs cool-night contrast.
+- **Story devices**: red rim-lit translucent "spirit" double of the boy (memory/
+  inner-voice device); marigold-flower motif with braided girls; serial title
+  cards ("PART 2 — WHO WHISTLED?", "PART 3 — BERTH 31") with red sub-head +
+  CTA line + brand lockup; audio waveform overlay beat (dialogue/voice emphasis);
+  light-gray "impact" flash close-up with dilated pupils = realization beat.
+- **Discipline artifacts**: character turnaround sheet (side + back + 3/4 face)
+  on neutral gray = model-sheet consistency work; simplified 3D blockout room
+  (cylinder figure, sphere light, door) = a possible layout/camera-planning stage
+  OR a stylized sequence — exact pipeline NOT proven by the frame.
+- **Acting**: hand gestures carry beats (counting fingers, raised index, hand
+  shading eyes) — directly relevant for our dialogue-free emotional reels.
+
+Learnable craft map (never copy character/story/frames):
+1. Expression + gesture study sheets alongside our k1a-rest master → consistency.
+2. Warm practical lamps vs cool night ambient + wet reflective floors = lighting
+   recipe for our painterly v5b+ look (feel only).
+3. Impact beat craft (extreme close-up + pupil change + bg flash) for emotional
+   peaks in IG Nostalgia/Heartbreak reels.
+4. Serial PART-card packaging + one-line question hooks = retention structure
+   study for our own titles (owner picks titles; "Raat Ke Mehmaan" rejected,
+   "Chhoti Si Roshni" candidate pending — never auto-apply).
+5. Simple 3D/orthographic blockouts as FREE camera-planning tool for our Python
+   rig (planning only; final look stays our approved style; Blender GP = HOLD).
+6. Spirit-double trope is generic; our canon already preserves "spirit friend +
+   phone glow" — keep OUR design, no visual copying from this ref.
+
+RIGHTS: "TEEN SECOND" / @anchorlinedigital / "Rohan" = third-party copyrighted
+work. Study = feel/lighting/composition/craft only. Never recreate the character,
+story, frames, or exact designs in any Empire output.
+
 ## Rule reminders
 - Comparable-or-better craft WITHOUT direct copying.
 - Character/account name/DP/trial/approved originals preserved; work on copies.
