@@ -64,6 +64,32 @@
    "tier": "T1->T2"
   }
  },
+ "authority_ladder": {
+  "lane_agents": [
+   "assigned duty only; publish/unlist/trading behind gates+locks (master brain cannot bypass)"
+  ],
+  "master_brain": [
+   "fixes",
+   "learning",
+   "research",
+   "authorized renders",
+   "quorum+AV auto-unlist",
+   "reports",
+   "dispatch",
+   "recovery",
+   "security containment",
+   "tested deploys"
+  ],
+  "owner_only": [
+   "GO orders",
+   "unlist orders",
+   "identity/name changes",
+   "real-money GO",
+   "PR-merge order",
+   "rights disputes"
+  ],
+  "proof": "receipt or it did not happen"
+ },
  "auto_unlist": {
   "never_delete": true,
   "routes": [
@@ -73,6 +99,7 @@
   "schedule": "ghatiya-auto-unlist.yml cron 25 */6 (CH1/CH2/CH3)",
   "view_preservation": "mandatory"
  },
+ "auto_upgrade_loop": "owner teaches -> receipt (source/date/scope) -> rule/code/config fix -> tests green -> deploy -> applied automatically thereafter",
  "channels": {
   "CH1_Unfortunatly_Human": {
    "duration_bars_s": {
@@ -205,7 +232,48 @@
   "no fake-green: regex != feel, flag != detection, count != review, sample != full, field != license",
   "every score carries an evidence pointer (file/second/frame/row)"
  ],
- "schema": "GATE_REGISTRY_V3",
+ "scaling_policy": "1x->2x->...->128x = evidence-based capability doubling at measured bottlenecks; agent counts are not scaling",
+ "schema": "GATE_REGISTRY_V4",
+ "shared_memory_protocol": {
+  "limit_khatam_rule": "checkpoint in repo -> next agent continues from OWNER-BRIEF + state; no rework, no lost work",
+  "one_master_memory": [
+   "state/",
+   "receipts",
+   "OWNER-BRIEF.md (first read)",
+   "dispatch handoffs",
+   "session memory"
+  ]
+ },
+ "skill_agents": {
+  "image_gen_skill": {
+   "bars": [
+    "character-canon match",
+    "resolution >= 1080x1920",
+    "no AI watermark",
+    "rights-clear"
+   ],
+   "free_first": true,
+   "learn_from_paid_reference_only": true
+  },
+  "movie_maker_skill": {
+   "bars": [
+    "animation bans (no loop-fill/slideshow/zoompan)",
+    "fps 24",
+    "rights + 5 rounds"
+   ],
+   "free_first": true
+  },
+  "rule": "skill = test+audit ke baad hi registry me; paid = sirf seekhne ka reference; card/charge kabhi nahi",
+  "short_drama_skill": {
+   "bars": [
+    "story beats",
+    "language_reason_gate",
+    "duration window",
+    "full AV review"
+   ],
+   "free_first": true
+  }
+ },
  "stages": [
   "S1_SOURCE_RIGHTS",
   "S2_SCRIPT_LANGUAGE",
