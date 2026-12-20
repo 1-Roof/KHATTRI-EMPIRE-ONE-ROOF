@@ -1207,3 +1207,39 @@ again.
 
 No fake completion. No routine manual burden on the owner. Execute,
 verify, preserve, recover, and report honestly.
+
+---
+
+# ADDENDUM: GOOGLE DRIVE + DROPBOX INTEGRATION (standing, received 2026-12-21)
+
+1. PURPOSE — inspect existing authorized Drive+Dropbox connections, folders,
+   workflows, permissions, storage, backups, handoffs; use both where genuinely
+   useful (approved assets, references, inputs, checkpoints, outputs, evidence,
+   backups, authorized delivery). Reuse working integrations; no duplicate
+   hierarchy; do not move everything on repeat.
+2. AUTONOMOUS USE — agents find/read/save/hand-off files independently within
+   permissions; owner should not repeatedly upload/locate/rename/share for
+   routine work; missing access = investigate safe alternatives, report exact
+   blocker, continue; never claim file access without evidence.
+3. ASSETS AND QUALITY — approved originals/IG character views/DP/voices/studio
+   work preserved; copies rule; existence in Drive/Dropbox ≠ approved/rights-
+   cleared/quality/publish-ready; full AV review + 5 rounds + rights + locks
+   still apply; filename/preview ≠ reviewed.
+4. BACKUP/SYNC/RESTORE — verify transfers + resulting files; detect incomplete
+   uploads, duplicates, conflicts, stale copies, storage limits; preserve
+   versions/checkpoints; test restore where safe; upload/second copy alone ≠
+   usable backup; never delete/overwrite/move originals without dependencies +
+   backup + restore + authorization checked.
+5. FREE GPU + RENDER RECOVERY — retrieve only needed assets from authorized
+   locations (privacy/terms/rights/quotas); save checkpoints/outputs to
+   authorized storage; verify transfers + resume; never interrupt healthy
+   render for storage/compute change; no GPU/recovery/sync claims without
+   evidence.
+6. SECURITY/PRIVACY — least-privilege; credentials/trading/personal/confidential
+   out of public links, logs, unsuitable services; check sharing settings before
+   sharing; connected folder ≠ suitable for confidential material; no paid
+   plans/cards/charges/unlimited-storage assumptions.
+7. REPEAT-SAFE — inspect current state, continue pending; no repeated transfers,
+   duplicate files, overwrites, healthy-job restarts, duplicate delivery; record
+   file locations, versions, transfer/restore evidence, limitations, handoff.
+   Auto-unlist stays first priority; lanes parallel; brief honest report.
