@@ -792,6 +792,12 @@
       "status": "OK",
       "ts": 1797279981.495956
     },
+    "b8e377d29b1369c57fa17519": {
+      "event": "Pipeline Error",
+      "lane": "INSTAGRAM (@VELOCE_DESK)",
+      "status": "ERROR",
+      "ts": 1797745399.780186
+    },
     "bdc47333ecf83c71aff72289": {
       "event": "Pipeline Error",
       "lane": "CH1 (UNFORTUNATELY HUMAN)",

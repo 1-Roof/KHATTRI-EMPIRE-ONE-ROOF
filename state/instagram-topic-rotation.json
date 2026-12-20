@@ -1,7 +1,7 @@
 {
   "schema": "INSTAGRAM_TOPIC_ROTATION_V1",
-  "edition_index": 52,
-  "last_topic_id": "ig-healing-peace-01",
+  "edition_index": 53,
+  "last_topic_id": "ig-dark-emotion-01",
   "used_topic_ids": [
     "ig-ai-workflow-01",
     "ig-ai-workflow-02",
@@ -38,7 +38,8 @@
     "ig-nostalgia-cartoon-01",
     "ig-emotion-dosti-01",
     "ig-emotion-relation-01",
-    "ig-healing-peace-01"
+    "ig-healing-peace-01",
+    "ig-dark-emotion-01"
   ],
-  "updated_at": "2026-12-20T03:56:41+00:00"
+  "updated_at": "2026-12-20T05:42:20+00:00"
 }
