@@ -253,3 +253,24 @@ bhi aapka hai toh bataiye (alag access lagega); warna hum usse chhedenge nahi.
    NOTE: quorum/policy changes live on BRANCH — scheduled runs use main's code until owner orders PR merge.
 3. **NO-FIXATION / NO-REUSE rule recorded**: routines must be capability-driven; no single-video obsession loops.
 4. **Learning mandate recorded**: references + their related/relative channels + adapt into Empire (Google fine).
+
+---
+
+## Receipt 19 — Owner directive recorded + ghatiya-delete executed (2026-12-21, turn ~328)
+
+**OWNER CONFIRMATION**: `youtube.com/@toonBaaziofficial51296` = owner's CH2 Toonbaazi (identity
+question CLOSED). The @toonbaazi Detective-Mehul channel stays untouched (not verified as owner's).
+
+**NEW OWNER DIRECTIVE (production-quality-first)**: stop escalating gate/tier/bar stacks that still
+yield ghatiya output on auto; FIX THE PRODUCTION itself (learn from references AND their related
+channels, per-channel adaptation, daily awesome-feel content). Old ghatiya: **unpublished → DELETE**
+(= this run), **published → unlist** (= existing lane). Future auto runs must produce no mistakes
+via real learning + real work (honest note: perfection never claimed; quality-at-source + evidence).
+
+**GHATIYA-DELETE EXECUTED** (~1.9 GB unpublished rejected deliveries freed; manifest =
+`state/ghatiya-delete-manifest-2026-12-21.md`): v1–v5 + v2.3-master + deliveries(v3,v5) + video_silent
+(reel-the-visit), reel-pink-heart, PILOT-* iterations, IG-DAILY-LATEST.mp4 + IG drafts (owner-rejected
+output), ch2-autopilot inbox render. PRESERVED: v5b master frames + keys + own-music wav + both
+delivery-class files (v5b local identity UNVERIFIED, kept), canon k1a-rest, character refs/DP/trial,
+owner refs, evidence/proofs, voices (hash-bound), backups, all receipts/docs/git. Cloud-copy deletion
+= next step after dependency check (GDrive addendum).
