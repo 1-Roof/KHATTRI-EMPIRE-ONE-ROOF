@@ -185,3 +185,6 @@ Dreamy desert gas-station sunset, VW van, glowing canopy.
 - CH3-Starlit: banner (dreamy nebula + floating figure + ringed planet, purple/gold, NASA nahi) + DP (crescent-moon-star nebula motif). 
 - CH2-ToonBaaZi: banner (bold comic toon cast, halftone, exaggerated expressions) + DP (side-eye smirk face, readable small).
 - ⏳ Pending: CH1 MEMORIA identity assets + CH2/CH3 final placement after owner channels live. These = channel identity only; no owner review needed ("video/DP/banner review mat karwao").
+
+## 🎨 CH1 MEMORIA IDENTITY (2026-12-20, batch 2): banner (golden-hour window + hazy rooftops + dust motes, cinematic nostalgia) + DP (glowing pocket watch, warm bokeh). All 3 channels' identity assets NOW DONE. /em</think><tool_call><function=bash><parameter=command>cat >> docs/STYLE-REF-LEARNINGS.md << 'EOF'
+pire cross-session retrieval = TESTED WORKING (file intact 187 lines; grep-miss = case/wording, not data loss).
