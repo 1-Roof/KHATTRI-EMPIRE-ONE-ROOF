@@ -180,3 +180,8 @@ Dreamy desert gas-station sunset, VW van, glowing canopy.
 4. Rights evidence = actual asset + intended platform/account/use se match; "100% original" label = sufficient nahi.
 5. Renderer capability test = genuinely different poses/expressions/interaction/scene progression; loop/overlays/rain ≠ animation capability proof. Blender Grease Pencil evaluate; own pipeline improve.
 6. 8 trading links abhi include NAHI. Fail-closed everywhere.
+
+## 🎨 CH2/CH3 IDENTITY ASSETS (2026-12-20, "end me handle" batch 1): `runtime/ig-memory-flix/channel-assets/`
+- CH3-Starlit: banner (dreamy nebula + floating figure + ringed planet, purple/gold, NASA nahi) + DP (crescent-moon-star nebula motif). 
+- CH2-ToonBaaZi: banner (bold comic toon cast, halftone, exaggerated expressions) + DP (side-eye smirk face, readable small).
+- ⏳ Pending: CH1 MEMORIA identity assets + CH2/CH3 final placement after owner channels live. These = channel identity only; no owner review needed ("video/DP/banner review mat karwao").
