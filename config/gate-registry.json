@@ -162,6 +162,10 @@
   "rule": "har text artifact (title/description/hook/narration/on-screen/caption) ka MEASURED language check \u2014 \"hindi me hai toh kyun hai, kaisa hai\" ka jawab numbers se; IG per-story = story_language declaration mandatory (mismatch = FAIL)",
   "script": "scripts/language_reason_gate.py"
  },
+ "learnings_gate": {
+  "qa": "learned-pattern-match is evidence-based (list of learned rules + which rule each design choice maps to), not a label",
+  "rule": "har output par check: kya seekha lagu hua hai? kyun hai aisa? ghatiya toh nahi? \u2014 output jo documented learnings (REJECTION-ROOT-CAUSE A1-A6, state/learnings) follow karta hai wahi pass; jo ghatiya pattern repeat kare = FAIL + root-cause fix"
+ },
  "learnings_source": {
   "refs": [
    "docs/REJECTION-ROOT-CAUSE-2026-12-20.md (A1-A6)",
@@ -169,6 +173,20 @@
    "owner visual refs (feel/craft only)"
   ],
   "rule": "bars NA seekhe hue ghatiya patterns se bante hain \u2014 documented learnings se: kya seekha, kya SACH me acha hai"
+ },
+ "master_brain": {
+  "rule": "ONE master brain (existing control plane) \u2014 duplicate hierarchy nahi; sabhi agents ka alag-alag kaam (channel_agent_teams.json rosters + dispatch handoffs); independent security/rights/creative/publishing controls preserved"
+ },
+ "name_gates": {
+  "bars": [
+   "language_reason_gate",
+   "sound/taste review (\u00a738: awkward-sounding = REJECT, e.g. \"Raat Ke Mehmaan\")",
+   "meaning + emotion + audience fit",
+   "account names NEVER renamed under name pretext",
+   "candidate options + owner pick for identity-level names"
+  ],
+  "scope": "episode names, series names, season names, channel display spellings, reel names \u2014 sab",
+  "tier": "T1 -> T3 (taste judgment documented with reasons)"
  },
  "output_of_output_gates": {
   "final_tier_order": [
@@ -187,7 +205,7 @@
   "no fake-green: regex != feel, flag != detection, count != review, sample != full, field != license",
   "every score carries an evidence pointer (file/second/frame/row)"
  ],
- "schema": "GATE_REGISTRY_V2",
+ "schema": "GATE_REGISTRY_V3",
  "stages": [
   "S1_SOURCE_RIGHTS",
   "S2_SCRIPT_LANGUAGE",
