@@ -6,6 +6,7 @@
    "ok": true,
    "score": 100,
    "verdict": "UNVERIFIED_AUTO_SCORE",
+<<<<<<< Updated upstream
    "graded_at_utc": "2026-12-18T04:50:54.772549+00:00",
    "subject": "silent-resentment-long-0",
    "failed_criteria": [],
@@ -202,6 +203,8 @@
    "ok": true,
    "score": 100,
    "verdict": "UNVERIFIED_AUTO_SCORE",
+=======
+>>>>>>> Stashed changes
    "graded_at_utc": "2026-12-18T10:08:48.679648+00:00",
    "subject": "ambiguous-threat-short-2",
    "failed_criteria": [],
@@ -2604,6 +2607,7 @@
    "human_verified": false
   },
   {
+<<<<<<< Updated upstream
    "channel": "Instagram",
    "ok": true,
    "score": 100,
@@ -2614,4 +2618,209 @@
   }
  ],
  "updated_at_utc": "2026-12-20T16:57:19.002035+00:00"
+=======
+   "channel": "Facebook",
+   "ok": false,
+   "score": 10,
+   "verdict": "NOT_PREMIUM_10",
+   "graded_at_utc": "2026-12-20T16:16:40.182106+00:00",
+   "subject": "FB-DRAFT-001",
+   "failed_criteria": [
+    "base_quality_gate_pass",
+    "muted_autoplay_hook_text",
+    "source_rights_cleared",
+    "ai_disclosure_present"
+   ]
+  },
+  {
+   "channel": "Facebook",
+   "ok": false,
+   "score": 10,
+   "verdict": "NOT_PREMIUM_10",
+   "graded_at_utc": "2026-12-20T16:16:40.186421+00:00",
+   "subject": "FB-DRAFT-001",
+   "failed_criteria": [
+    "base_quality_gate_pass",
+    "muted_autoplay_hook_text",
+    "source_rights_cleared",
+    "ai_disclosure_present"
+   ]
+  },
+  {
+   "channel": "Facebook",
+   "ok": false,
+   "score": 10,
+   "verdict": "NOT_PREMIUM_10",
+   "graded_at_utc": "2026-12-20T16:16:40.191511+00:00",
+   "subject": "FB-DRAFT-001",
+   "failed_criteria": [
+    "base_quality_gate_pass",
+    "muted_autoplay_hook_text",
+    "source_rights_cleared",
+    "ai_disclosure_present"
+   ]
+  },
+  {
+   "channel": "Facebook",
+   "ok": false,
+   "score": 10,
+   "verdict": "NOT_PREMIUM_10",
+   "graded_at_utc": "2026-12-20T16:16:40.195889+00:00",
+   "subject": "FB-DRAFT-001",
+   "failed_criteria": [
+    "base_quality_gate_pass",
+    "muted_autoplay_hook_text",
+    "source_rights_cleared",
+    "ai_disclosure_present"
+   ]
+  },
+  {
+   "channel": "Facebook",
+   "ok": false,
+   "score": 70,
+   "verdict": "NOT_PREMIUM_70",
+   "graded_at_utc": "2026-12-20T16:16:40.201123+00:00",
+   "subject": "FB-DRAFT-001",
+   "failed_criteria": [
+    "base_quality_gate_pass"
+   ]
+  },
+  {
+   "channel": "Facebook",
+   "ok": false,
+   "score": 10,
+   "verdict": "NOT_PREMIUM_10",
+   "graded_at_utc": "2026-12-20T16:32:18.937920+00:00",
+   "subject": "FB-DRAFT-001",
+   "failed_criteria": [
+    "base_quality_gate_pass",
+    "muted_autoplay_hook_text",
+    "source_rights_cleared",
+    "ai_disclosure_present"
+   ]
+  },
+  {
+   "channel": "Facebook",
+   "ok": false,
+   "score": 10,
+   "verdict": "NOT_PREMIUM_10",
+   "graded_at_utc": "2026-12-20T16:32:18.941774+00:00",
+   "subject": "FB-DRAFT-001",
+   "failed_criteria": [
+    "base_quality_gate_pass",
+    "muted_autoplay_hook_text",
+    "source_rights_cleared",
+    "ai_disclosure_present"
+   ]
+  },
+  {
+   "channel": "Facebook",
+   "ok": false,
+   "score": 10,
+   "verdict": "NOT_PREMIUM_10",
+   "graded_at_utc": "2026-12-20T16:32:18.946612+00:00",
+   "subject": "FB-DRAFT-001",
+   "failed_criteria": [
+    "base_quality_gate_pass",
+    "muted_autoplay_hook_text",
+    "source_rights_cleared",
+    "ai_disclosure_present"
+   ]
+  },
+  {
+   "channel": "Facebook",
+   "ok": false,
+   "score": 10,
+   "verdict": "NOT_PREMIUM_10",
+   "graded_at_utc": "2026-12-20T16:32:18.950828+00:00",
+   "subject": "FB-DRAFT-001",
+   "failed_criteria": [
+    "base_quality_gate_pass",
+    "muted_autoplay_hook_text",
+    "source_rights_cleared",
+    "ai_disclosure_present"
+   ]
+  },
+  {
+   "channel": "Facebook",
+   "ok": false,
+   "score": 70,
+   "verdict": "NOT_PREMIUM_70",
+   "graded_at_utc": "2026-12-20T16:32:18.956295+00:00",
+   "subject": "FB-DRAFT-001",
+   "failed_criteria": [
+    "base_quality_gate_pass"
+   ]
+  },
+  {
+   "channel": "Facebook",
+   "ok": false,
+   "score": 10,
+   "verdict": "NOT_PREMIUM_10",
+   "graded_at_utc": "2026-12-20T16:49:19.225446+00:00",
+   "subject": "FB-DRAFT-001",
+   "failed_criteria": [
+    "base_quality_gate_pass",
+    "muted_autoplay_hook_text",
+    "source_rights_cleared",
+    "ai_disclosure_present"
+   ]
+  },
+  {
+   "channel": "Facebook",
+   "ok": false,
+   "score": 10,
+   "verdict": "NOT_PREMIUM_10",
+   "graded_at_utc": "2026-12-20T16:49:19.229753+00:00",
+   "subject": "FB-DRAFT-001",
+   "failed_criteria": [
+    "base_quality_gate_pass",
+    "muted_autoplay_hook_text",
+    "source_rights_cleared",
+    "ai_disclosure_present"
+   ]
+  },
+  {
+   "channel": "Facebook",
+   "ok": false,
+   "score": 10,
+   "verdict": "NOT_PREMIUM_10",
+   "graded_at_utc": "2026-12-20T16:49:19.234877+00:00",
+   "subject": "FB-DRAFT-001",
+   "failed_criteria": [
+    "base_quality_gate_pass",
+    "muted_autoplay_hook_text",
+    "source_rights_cleared",
+    "ai_disclosure_present"
+   ]
+  },
+  {
+   "channel": "Facebook",
+   "ok": false,
+   "score": 10,
+   "verdict": "NOT_PREMIUM_10",
+   "graded_at_utc": "2026-12-20T16:49:19.239578+00:00",
+   "subject": "FB-DRAFT-001",
+   "failed_criteria": [
+    "base_quality_gate_pass",
+    "muted_autoplay_hook_text",
+    "source_rights_cleared",
+    "ai_disclosure_present"
+   ]
+  },
+  {
+   "channel": "Facebook",
+   "ok": false,
+   "score": 70,
+   "verdict": "NOT_PREMIUM_70",
+   "graded_at_utc": "2026-12-20T16:49:19.244742+00:00",
+   "subject": "FB-DRAFT-001",
+   "failed_criteria": [
+    "base_quality_gate_pass"
+   ]
+  }
+ ],
+ "updated_at_utc": "2026-12-20T16:49:19.245162+00:00",
+ "warning": "AUTO-SCORES ONLY — NOT HUMAN-VERIFIED. Misleading-green pattern flagged 2026-12-20 (200/200 x score=100). Do not treat as quality proof; full AV review required before any publish/unlist decision."
+>>>>>>> Stashed changes
 }

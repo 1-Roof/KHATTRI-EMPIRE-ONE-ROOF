@@ -176,6 +176,7 @@
       "status": "LIVE",
       "tests": [
         "test_autonomous_unlist_quorum.py",
+        "test_library_media_fetch.py",
         "test_treasury_and_self_improver.py"
       ]
     },
@@ -1598,6 +1599,19 @@
     },
     {
       "category": "Backend \u00b7 safety, owner control, gates, evidence",
+      "executed_by": [],
+      "executed_indirectly": false,
+      "imported_by": [],
+      "module": "character_continuity_check.py",
+      "purpose": "Character continuity drift check (evidence aid for review round R2).",
+      "scheduled_by": [],
+      "status": "BUILT-IDLE",
+      "tests": [
+        "test_character_continuity_check.py"
+      ]
+    },
+    {
+      "category": "Backend \u00b7 safety, owner control, gates, evidence",
       "executed_by": [
         "control-plane.yml"
       ],
@@ -1734,6 +1748,17 @@
       "tests": [
         "test_daily_review_report.py"
       ]
+    },
+    {
+      "category": "Backend \u00b7 safety, owner control, gates, evidence",
+      "executed_by": [],
+      "executed_indirectly": false,
+      "imported_by": [],
+      "module": "dense_review_grids.py",
+      "purpose": "Dense review grids + audio stats (review Phase 0/1 evidence builder).",
+      "scheduled_by": [],
+      "status": "DESIGNED",
+      "tests": []
     },
     {
       "category": "Backend \u00b7 safety, owner control, gates, evidence",
@@ -1908,13 +1933,15 @@
     },
     {
       "category": "Empire-wide orchestration + One Roof",
-      "executed_by": [],
+      "executed_by": [
+        "ghatiya-auto-unlist.yml"
+      ],
       "executed_indirectly": false,
       "imported_by": [],
       "module": "empire_analytics_sync.py",
       "purpose": "Read-only Multi-Channel Performance Collector & Self-Improvement Bridge.",
       "scheduled_by": [],
-      "status": "BUILT-IDLE",
+      "status": "LIVE",
       "tests": [
         "test_empire_analytics_sync.py",
         "test_scoped_pr_validation.py"
@@ -1997,6 +2024,17 @@
         "test_empire_auto_updater.py",
         "test_scoped_pr_validation.py"
       ]
+    },
+    {
+      "category": "Empire-wide orchestration + One Roof",
+      "executed_by": [],
+      "executed_indirectly": false,
+      "imported_by": [],
+      "module": "empire_capability_audit.py",
+      "purpose": "Empire Capability Audit (owner direction 2026-12-21: Capability Checklists 1+2).",
+      "scheduled_by": [],
+      "status": "DESIGNED",
+      "tests": []
     },
     {
       "category": "Empire-wide orchestration + One Roof",
@@ -2573,6 +2611,7 @@
       "status": "LIVE",
       "tests": [
         "test_ghatiya_auto_unlist_agent.py",
+        "test_library_media_fetch.py",
         "test_scoped_pr_validation.py"
       ]
     },
@@ -2744,6 +2783,17 @@
       "imported_by": [],
       "module": "ig_frame25d_v3.py",
       "purpose": "IG-Memory-Flix 2.5D FRAME-BY-FRAME v3 -- REAL element animation. FILE 04 + new-rule compliant.",
+      "scheduled_by": [],
+      "status": "DESIGNED",
+      "tests": []
+    },
+    {
+      "category": "Backend \u00b7 safety, owner control, gates, evidence",
+      "executed_by": [],
+      "executed_indirectly": false,
+      "imported_by": [],
+      "module": "ig_framebyframe_engine.py",
+      "purpose": "IG frame-by-frame engine \u2014 hand-drawn keyframe animation + living environment.",
       "scheduled_by": [],
       "status": "DESIGNED",
       "tests": []
@@ -2957,6 +3007,21 @@
         "test_ch1_policy_diagnostic.py",
         "test_ch1_verifier.py",
         "test_ch1_verifier_v10.py"
+      ]
+    },
+    {
+      "category": "Backend \u00b7 safety, owner control, gates, evidence",
+      "executed_by": [],
+      "executed_indirectly": true,
+      "imported_by": [
+        "ghatiya_auto_unlist_agent.py"
+      ],
+      "module": "library_media_fetch.py",
+      "purpose": "Fetch the ACTUAL published video file for a library row.",
+      "scheduled_by": [],
+      "status": "LIVE",
+      "tests": [
+        "test_library_media_fetch.py"
       ]
     },
     {
@@ -3816,9 +3881,21 @@
       "scheduled_by": [],
       "status": "LIVE",
       "tests": [
+        "test_library_media_fetch.py",
         "test_published_content_review.py",
         "test_published_content_review_media.py"
       ]
+    },
+    {
+      "category": "Backend \u00b7 safety, owner control, gates, evidence",
+      "executed_by": [],
+      "executed_indirectly": false,
+      "imported_by": [],
+      "module": "quality_mandate_check.py",
+      "purpose": "Quality Mandate enforcement harness v2 (2026-12-20, owner-corrected).",
+      "scheduled_by": [],
+      "status": "DESIGNED",
+      "tests": []
     },
     {
       "category": "Backend \u00b7 safety, owner control, gates, evidence",
@@ -4135,6 +4212,17 @@
     },
     {
       "category": "Backend \u00b7 safety, owner control, gates, evidence",
+      "executed_by": [],
+      "executed_indirectly": false,
+      "imported_by": [],
+      "module": "side_by_side_compare.py",
+      "purpose": "Side-by-side regression comparison sheet (review criterion A4).",
+      "scheduled_by": [],
+      "status": "DESIGNED",
+      "tests": []
+    },
+    {
+      "category": "Backend \u00b7 safety, owner control, gates, evidence",
       "executed_by": [
         "control-plane.yml"
       ],
@@ -4364,6 +4452,17 @@
       "tests": [
         "test_fixture_runners.py"
       ]
+    },
+    {
+      "category": "Backend \u00b7 safety, owner control, gates, evidence",
+      "executed_by": [],
+      "executed_indirectly": false,
+      "imported_by": [],
+      "module": "the_visit_rig.py",
+      "purpose": "THE VISIT v2 \u2014 painterly procedural animation engine.",
+      "scheduled_by": [],
+      "status": "DESIGNED",
+      "tests": []
     },
     {
       "category": "CH2 \u00b7 Toonbaazi (YouTube)",
@@ -4784,9 +4883,9 @@
   "status_rule": "LIVE = a workflow step executes it. Named-only in a workflow file is not execution. BUILT-IDLE = real code and a unit test, nothing calls it. DESIGNED = no workflow, no test.",
   "totals": {
     "built_idle": 94,
-    "designed": 10,
-    "live": 180,
-    "modules": 284,
+    "designed": 16,
+    "live": 182,
+    "modules": 292,
     "workflows": 43
   },
   "workflows": {
