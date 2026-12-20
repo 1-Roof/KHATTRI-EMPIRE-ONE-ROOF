@@ -1,0 +1,77 @@
+{
+  "schema": "GATE_REGISTRY_V1",
+  "updated": "2026-12-21",
+  "owner_spec": "har choti cheez ke liye gate, real numbers (100/100), sequential, per-channel, tiered (ultimate = proof-everywhere)",
+  "principles": [
+    "gate = pass/fail checkpoint; bar = its minimum level; tier = its ladder; number = real measurement",
+    "sequential: S1->S7, skip = fail-closed",
+    "no fake-green: regex != feel, flag != detection, count != review, sample != full, field != license",
+    "every score carries an evidence pointer (file/second/frame/row)"
+  ],
+  "stages": ["S1_SOURCE_RIGHTS", "S2_SCRIPT_LANGUAGE", "S3_AUDIO", "S4_VISUAL", "S5_CREATIVE_REVIEW", "S6_PUBLISH_LOCK", "S7_PLATFORM_VERIFY"],
+  "tiers": {
+    "T1_TECHNICAL": ["S1", "S2", "S3", "S4"],
+    "T2_QUALITY": ["no_ban_violations", "story_beats_present", "pacing_window"],
+    "T3_PREMIUM": ["scorecard_subscores_with_evidence"],
+    "T4_ULTIMATE": ["T1+T2+T3", "initial_full_av_review", "five_independent_evidence_rounds", "platform_read_back", "receipts_complete"]
+  },
+  "universal_number_bars": {
+    "audio_lufs": "-14 +/- 1",
+    "resolution_min_vertical": "1080x1920",
+    "fps_display": 24,
+    "frame_integrity": "no corrupt/blank frame in full pass",
+    "loop_fill_ban": "true (small-fixed-set recycling = auto fail)",
+    "slideshow_zoompan_wikimedia_photos_toonbells_ban": "true",
+    "rights_ledger_row": "required before S6",
+    "evidence_pointer_required_per_score": true
+  },
+  "channels": {
+    "CH1_Unfortunatly_Human": {
+      "language": "en (pure English) >= 95% measured",
+      "subject": "dark psychology, human nature",
+      "voice": "approved EN voice (registry)",
+      "duration_bars_s": {"short": [30, 60], "long": [300, 600]},
+      "publish_lock": "ch1_owner_receipt_gate",
+      "platform_verify": "videos.list read-back"
+    },
+    "CH2_Toonbaazi": {
+      "language": "hinglish (per-story measured)",
+      "subject": "comedy/family",
+      "voice": "hash-bound takes 763d1310 (rights PENDING owner provenance)",
+      "duration_bars_s": {"short": [30, 60], "episode": [420, 480]},
+      "publish_lock": "gated release workflow (ch2-master-release)",
+      "platform_verify": "videos.list read-back"
+    },
+    "CH3_Starlit_Beyond_Star": {
+      "language": "en (pure English) >= 95% measured",
+      "subject": "space + sci-fi facts (NASA = fact source only, never identity)",
+      "voice": "CH3 host identity (config/ch3-voice-identity.json)",
+      "duration_bars_s": {"short": [45, 90]},
+      "publish_lock": "CH3_PUBLISH_AUTHORIZED + owner_lock",
+      "platform_verify": "videos.list read-back",
+      "title_bar": "_polish_title shaping + source-headline evidence"
+    },
+    "IG_Memory_Flix": {
+      "language": "per-story en/hi/hinglish",
+      "subject": "emotional one-off stories (character canon preserved)",
+      "voice": "per-story voice",
+      "duration_bars_s": {"reel": [15, 30]},
+      "publish_lock": "IG_PUBLISH_AUTHORIZED (vars) + owner lock",
+      "platform_verify": "Graph API media read (ig_graph_inventory)",
+      "unlist_mode": "REPORT_ONLY"
+    },
+    "FB_Toonbazi_SEPARATE_FROM_CH2": {
+      "language": "hinglish",
+      "subject": "CH2-related direction, own platform identity (never auto-duplicate CH2)",
+      "duration_bars_s": {"short": [30, 60], "long": [300, 600]},
+      "publish_lock": "FB policy + lock",
+      "unlist_mode": "REPORT_ONLY"
+    }
+  },
+  "auto_unlist": {
+    "routes": ["av_review_confirmed_poor (views never exempt)", "metrics_quorum"],
+    "never_delete": true,
+    "view_preservation": "mandatory",
+    "schedule": "ghatiya-auto-unlist.yml cron 25 */6 (CH1/CH2/CH3)"
+  }
+}
