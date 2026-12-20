@@ -521,6 +521,291 @@ def draw_friend(f, p):
 
 
 # ============================================================ per-frame acting
+# ============================================================ V5 PAINTERLY ENGINE (2026-12-20)
+# ROOT-CAUSE fix for flat-vector rejection: forms get VOLUME from radial light,
+# soft edges, and light-interaction (phone glow lights the character; window = cool rim).
+
+_GRID_CACHE = {}
+
+
+def _get_grid(h, w):
+    key = (h, w)
+    if key not in _GRID_CACHE:
+        _GRID_CACHE[key] = np.mgrid[0:h, 0:w].astype(np.float32)
+    return _GRID_CACHE[key]
+
+
+def _pmask(size, fn, blur=0.0):
+    m = Image.new("L", size, 0)
+    fn(ImageDraw.Draw(m))
+    if blur > 0:
+        half = m.resize((size[0] // 2, size[1] // 2), Image.BILINEAR)
+        half = half.filter(ImageFilter.GaussianBlur(blur * 0.5))
+        m = half.resize(size, Image.BILINEAR)
+    return np.asarray(m, np.float32) / 255.0
+
+
+def _lit(canvas, mask, base, lit, dark, lcx, lcy, rad, grid, power=1.25):
+    xx, yy = grid
+    d = np.clip(np.sqrt((xx - lcx) ** 2 + (yy - lcy) ** 2) / max(rad, 1.0), 0, 1) ** power
+    col = (np.array(lit, np.float32) * (1.0 - d)[..., None] +
+           np.array(dark, np.float32) * d[..., None])
+    col = col * 0.84 + np.array(base, np.float32) * 0.16
+    m3 = mask[..., None]
+    return canvas * (1.0 - m3) + col * m3
+
+
+def draw_him_v5(f, p):
+    """Painterly character: every form lit by phone-warm + window-cool lights."""
+    w, h = W * SS, H * SS
+    s = p["scale"] * SS
+    x, y = p["x"] * w, p["y"] * h
+    eyes = max(0.05, p.get("eyes", 0.8))
+    brow = p.get("brow", 0.0)
+    smile = p.get("smile", 0.3)
+    turn = p.get("head_turn", 0.0)
+    look = p.get("looking", 0.0)
+    arm_heart = p.get("arm_heart", 0.0)
+    dawn = p.get("dawn", 0.0)
+    grid = _get_grid(h, w)
+
+    canvas = np.zeros((h, w, 3), np.float32)
+    alpha = np.zeros((h, w), np.float32)
+
+    def paint(mask_fn, base, lit, dark, lcx, lcy, rad, blur=1.2, power=1.25):
+        nonlocal canvas, alpha
+        m = _pmask((w, h), mask_fn, blur)
+        # SPEED: operate only on the mask bounding box (v5 hot-path fix)
+        ys, xs = np.nonzero(m > 0.004)
+        if ys.size == 0:
+            return
+        y0, y1 = max(0, ys.min() - 2), min(h, ys.max() + 3)
+        x0, x1 = max(0, xs.min() - 2), min(w, xs.max() + 3)
+        sub_grid = (grid[0][y0:y1, x0:x1], grid[1][y0:y1, x0:x1])
+        canvas[y0:y1, x0:x1] = _lit(canvas[y0:y1, x0:x1], m[y0:y1, x0:x1],
+                                    base, lit, dark, lcx, lcy, rad, sub_grid, power)
+        alpha[y0:y1, x0:x1] = np.maximum(alpha[y0:y1, x0:x1], m[y0:y1, x0:x1])
+
+    phx_probe = x + 20 * s
+    phone_c = (x + 20 * s, y + 120 * s)
+    warm_l = mix((255, 196, 150), (255, 214, 178), dawn)
+    skin_b = mix((198, 148, 116), (216, 178, 152), dawn * 0.5)
+
+    # ---- legs + torso + hood (dark cloth: cool rim + warm phone bounce)
+    paint(lambda d: d.polygon(smooth([(x - 300 * s, y + 360 * s), (x - 80 * s, y + 280 * s),
+                                      (x + 200 * s, y + 315 * s), (x + 360 * s, y + 375 * s),
+                                      (x + 335 * s, y + 455 * s), (x - 290 * s, y + 455 * s)]), fill=255),
+          (30, 34, 48), (58, 66, 92), (16, 18, 28), x + 240 * s, y - 60 * s, 620 * s, blur=2.0)
+    paint(lambda d: d.polygon(smooth([(x - 285 * s, y + 45 * s), (x - 245 * s, y - 125 * s),
+                                      (x - 125 * s, y - 215 * s), (x + 125 * s, y - 215 * s),
+                                      (x + 245 * s, y - 125 * s), (x + 285 * s, y + 45 * s),
+                                      (x + 268 * s, y + 365 * s), (x - 268 * s, y + 365 * s)]), fill=255),
+          (26, 29, 41), (74, 82, 110), (13, 15, 23), x + 210 * s, y - 130 * s, 560 * s, blur=2.2)
+    for a, b in (((x - 190 * s, y + 30 * s), (x - 140 * s, y + 330 * s)),
+                 ((x + 175 * s, y + 50 * s), (x + 125 * s, y + 340 * s)),
+                 ((x - 55 * s, y + 70 * s), (x - 30 * s, y + 230 * s))):
+        paint(lambda d, a=a, b=b: d.line([a, b], fill=255, width=int(26 * s)),
+              (16, 18, 27), (22, 25, 36), (10, 11, 18), a[0], a[1], 260 * s, blur=6.0)
+    paint(lambda d: d.polygon(smooth([(x - 170 * s, y - 150 * s), (x, y - 240 * s),
+                                      (x + 170 * s, y - 150 * s), (x + 150 * s, y - 60 * s),
+                                      (x + 120 * s, y - 90 * s), (x - 120 * s, y - 90 * s),
+                                      (x - 150 * s, y - 60 * s)]), fill=255),
+          (21, 23, 33), (56, 62, 86), (11, 12, 19), x + 180 * s, y - 200 * s, 420 * s, blur=2.0)
+
+    # ---- arms
+    ra1 = (x + (285 - 120 * p.get("arm_phone", 1.0)) * s,
+           y + (105 + 130 * (1 - p.get("arm_phone", 1.0))) * s)
+    ra2 = (x + (45 - 30 * arm_heart) * s, y + (205 - 70 * arm_heart) * s)
+    la1 = (x - 285 * s, y + 120 * s)
+    la2 = (x - (45 + 10 * arm_heart) * s, y + (205 - 70 * arm_heart) * s)
+    for a0, a1, a2 in ((x + 195 * s, y - 110 * s), ra1, ra2), ((x - 195 * s, y - 110 * s), la1, la2):
+        paint(lambda d, a=a0, b=a1: d.line([a, b], fill=255, width=int(92 * s)),
+              (24, 27, 38), (66, 73, 98), (12, 13, 21), x + 200 * s, y - 120 * s, 520 * s, blur=3.0)
+        paint(lambda d, a=a1, b=a2: d.line([a, b], fill=255, width=int(78 * s)),
+              (24, 27, 38), (70, 77, 102), (12, 13, 21), phone_c[0], phone_c[1], 300 * s, blur=3.0)
+    for (ax, ay), ang in ((ra1, 0.9), (la1, -0.9)):
+        def tat(d, ax=ax, ay=ay, ang=ang):
+            for k in range(3):
+                ox = ax + math.cos(ang) * k * 20 * s
+                oy = ay + math.sin(ang) * k * 20 * s
+                d.ellipse([ox - 11 * s, oy - 11 * s, ox + 11 * s, oy + 11 * s],
+                          outline=255, width=max(1, int(4 * s)))
+            d.line([ax - 28 * s, ay - 10 * s, ax + 28 * s, ay + 10 * s], fill=255,
+                   width=max(1, int(5 * s)))
+        paint(tat, (20, 15, 12), (30, 22, 18), (12, 9, 7), phone_c[0], phone_c[1], 340 * s, blur=0.8)
+
+    # ---- phone + hands (fingers over phone)
+    phx, phy = (ra2[0] + la2[0]) / 2 - 12 * s, ra2[1] - 78 * s
+    paint(lambda d: d.rounded_rectangle([phx - 42 * s, phy - 78 * s, phx + 42 * s, phy + 78 * s],
+                                        radius=int(14 * s), fill=255),
+          (26, 24, 30), (60, 58, 66), (12, 11, 15), phx, phy, 260 * s, blur=1.0)
+    paint(lambda d: d.rounded_rectangle([phx - 35 * s, phy - 70 * s, phx + 35 * s, phy + 70 * s],
+                                        radius=int(10 * s), fill=255),
+          (250, 232, 218), (255, 248, 240), (214, 186, 170), phx, phy + 30 * s, 220 * s, blur=1.0, power=1.0)
+    paint(lambda d: d.rounded_rectangle([phx - 28 * s, phy - 42 * s, phx + 2 * s, phy - 16 * s],
+                                        radius=int(7 * s), fill=255),
+          (250, 188, 168), (255, 214, 196), (214, 150, 132), phx, phy, 200 * s, blur=1.0)
+    paint(lambda d: d.rounded_rectangle([phx - 8 * s, phy - 2 * s, phx + 28 * s, phy + 22 * s],
+                                        radius=int(7 * s), fill=255),
+          (196, 214, 246), (222, 236, 255), (156, 178, 216), phx, phy, 200 * s, blur=1.0)
+    for hx, hy in (ra2, la2):
+        outward = 1 if hx > x else -1
+        paint(lambda d, hx=hx, hy=hy: d.ellipse([hx - 34 * s, hy - 22 * s, hx + 34 * s, hy + 30 * s], fill=255),
+              skin_b, warm_l, (96, 62, 48), phx, phy, 190 * s, blur=1.6)
+        for k in range(4):
+            fx = phx + outward * (32 - k * 10) * s
+            fy = phy + 74 * s + (k % 2) * 4 * s
+            fl = (26 - k * 3) * s
+            paint(lambda d, fx=fx, fy=fy, fl=fl: d.rounded_rectangle(
+                [fx - 8 * s, fy - fl, fx + 8 * s, fy + 12 * s], radius=int(8 * s), fill=255),
+                skin_b, warm_l, (110, 72, 56), phx, phy, 170 * s, blur=1.2)
+        paint(lambda d: d.rounded_rectangle(
+            [phx + outward * 42 * s - 9 * s, phy + 30 * s, phx + outward * 42 * s + 9 * s, phy + 72 * s],
+            radius=int(9 * s), fill=255),
+            skin_b, warm_l, (110, 72, 56), phx, phy, 170 * s, blur=1.2)
+
+    # ---- neck + head (skin volume: warm phone below, cool window above)
+    hx, hy = x + turn * 52 * s, y - 305 * s
+    paint(lambda d: d.polygon([(x - 58 * s, y - 195 * s), (x + 58 * s, y - 195 * s),
+                               (x + 50 * s, y - 272 * s), (x - 50 * s, y - 272 * s)], fill=255),
+          skin_b, warm_l, (86, 60, 50), phx, phy, 240 * s, blur=3.0)
+    fw, fh = 132 * s, 158 * s
+    paint(lambda d: d.polygon(smooth([(hx - fw, hy - 22 * s), (hx - fw * 0.82, hy - fh * 0.82),
+                                      (hx, hy - fh), (hx + fw * 0.82, hy - fh * 0.82),
+                                      (hx + fw, hy - 22 * s), (hx + fw * 0.76, hy + fh * 0.66),
+                                      (hx, hy + fh), (hx - fw * 0.76, hy + fh * 0.66)]), fill=255),
+          skin_b, mix(warm_l, (255, 224, 196), 0.3), (92, 66, 62), phx, phy - 60 * s, 300 * s, blur=2.0, power=1.05)
+    paint(lambda d: d.ellipse([hx - fw * 0.72, hy + fh * 0.10, hx - fw * 0.12, hy + fh * 0.52], fill=255),
+          (226, 150, 124), (240, 176, 146), (168, 104, 92), phx, phy - 40 * s, 260 * s, blur=7.0)
+    paint(lambda d: d.ellipse([hx + fw * 0.12, hy + fh * 0.10, hx + fw * 0.72, hy + fh * 0.52], fill=255),
+          (212, 132, 112), (228, 160, 132), (150, 92, 84), phx, phy - 40 * s, 260 * s, blur=7.0)
+    paint(lambda d: d.ellipse([hx - fw * 0.8, hy + fh * 0.66, hx + fw * 0.8, hy + fh * 1.02], fill=255),
+          (118, 82, 68), (150, 108, 88), (72, 50, 44), phx, phy - 20 * s, 300 * s, blur=8.0)
+    for side in (-1, 1):
+        paint(lambda d, side=side: d.ellipse([hx + side * fw - 18 * s, hy - 20 * s,
+                                              hx + side * fw + 18 * s, hy + 30 * s], fill=255),
+              skin_b, warm_l, (120, 84, 70), phx, phy, 240 * s, blur=1.6)
+    paint(lambda d: d.ellipse([hx - fw - 9 * s, hy + 26 * s, hx - fw + 9 * s, hy + 52 * s],
+                              outline=255, width=max(1, int(5 * s))),
+          (212, 178, 112), (244, 216, 156), (150, 118, 70), phx, phy, 260 * s, blur=1.0)
+
+    # beard (soft-edged dark form, warm rim toward phone)
+    paint(lambda d: d.polygon(smooth([(hx - fw * 0.94, hy - 8 * s), (hx - fw * 0.62, hy + fh * 0.64),
+                                      (hx, hy + fh * 1.04), (hx + fw * 0.62, hy + fh * 0.64),
+                                      (hx + fw * 0.94, hy - 8 * s), (hx + fw * 0.8, hy + fh * 0.14),
+                                      (hx, hy + fh * 0.44), (hx - fw * 0.8, hy + fh * 0.14)]), fill=255),
+          (40, 28, 22), (84, 58, 42), (18, 12, 10), phx, phy - 90 * s, 300 * s, blur=3.5)
+    paint(lambda d: d.polygon(smooth([(hx - 52 * s, hy + 32 * s), (hx, hy + 21 * s),
+                                      (hx + 52 * s, hy + 32 * s), (hx, hy + 50 * s)]), fill=255),
+          (46, 32, 25), (82, 56, 40), (22, 15, 12), phx, phy - 90 * s, 300 * s, blur=3.0)
+    mc = smile * 22 * s
+    paint(lambda d: d.arc([hx - 40 * s, hy + 24 * s - mc, hx + 48 * s, hy + 62 * s + mc],
+                          start=24 + int(smile * 14), end=156 - int(smile * 14), fill=255,
+                          width=max(2, int(8 * s))),
+          (128, 72, 62), (168, 98, 84), (84, 46, 42), phx, phy - 80 * s, 260 * s, blur=2.2)
+    paint(lambda d: d.polygon([(hx + turn * 12 * s - 7 * s, hy - 8 * s),
+                               (hx + turn * 18 * s - 9 * s, hy + 26 * s),
+                               (hx + turn * 18 * s + 9 * s, hy + 26 * s),
+                               (hx + turn * 12 * s + 7 * s, hy - 8 * s)], fill=255),
+          (196, 138, 112), (226, 172, 140), (140, 94, 82), phx, phy - 70 * s, 240 * s, blur=4.5)
+
+    # eyes: SMALL soft forms (v5 uncanny-fix) — warm sclera, radial iris, soft lids
+    for side in (-1, 1):
+        ex = hx + side * 50 * s + turn * 18 * s
+        ey = hy - 34 * s
+        eo = eyes
+        ew, eh = 25 * s, 13 * s * eo
+        paint(lambda d, ex=ex, ey=ey, ew=ew, eh=eh: d.ellipse([ex - ew, ey - eh, ex + ew, ey + eh], fill=255),
+              (226, 214, 204), (242, 234, 226), (168, 150, 142), phx, phy - 130 * s, 330 * s, blur=1.1, power=1.0)
+        px = ex + look * 10 * s + turn * 10 * s
+        ir = eh * 1.02
+
+        def iris_fn(d, px=px, ir=ir):
+            d.ellipse([px - ir, ey - ir, px + ir, ey + ir], fill=255)
+            d.ellipse([px - ir * 0.55, ey - ir * 0.55, px + ir * 0.55, ey + ir * 0.55], fill=255)
+            d.ellipse([px - ir * 0.32, ey - ir * 0.32, px + ir * 0.32, ey + ir * 0.32], fill=255)
+
+        paint(iris_fn, (108, 74, 48), (148, 104, 66), (52, 34, 24), px, ey - ir * 0.4, ir * 2.6,
+              blur=1.0, power=1.0)
+        paint(lambda d, px=px, ir=ir: d.ellipse(
+            [px - ir * 0.30, ey - ir * 0.36, px - ir * 0.02, ey - ir * 0.10], fill=255),
+            (250, 246, 240), (255, 255, 255), (220, 212, 202), px, ey, ir * 3, blur=1.0)
+        paint(lambda d, ex=ex, ey=ey, ew=ew, eh=eh: d.arc(
+            [ex - ew - 3 * s, ey - eh - 5 * s, ex + ew + 3 * s, ey + eh * 0.6],
+            start=188, end=352, fill=255, width=max(2, int(6 * s))),
+            (86, 60, 48), (120, 84, 66), (48, 32, 26), phx, phy - 130 * s, 330 * s, blur=2.0)
+        b0 = ey - 32 * s - brow * 11 * s
+        paint(lambda d, ex=ex, b0=b0, side=side: d.line(
+            [ex - 31 * s, b0 + side * 4 * s + brow * 3 * s, ex + 27 * s, b0 - side * 7 * s - brow * 6 * s],
+            fill=255, width=max(2, int(8 * s))),
+            (36, 26, 20), (66, 46, 34), (18, 12, 10), phx, phy - 130 * s, 330 * s, blur=2.2)
+
+    # hair (dark volume + warm sheen)
+    paint(lambda d: d.polygon(smooth([(hx - fw * 1.04, hy - 34 * s), (hx - fw * 0.74, hy - fh * 0.94),
+                                      (hx - 12 * s, hy - fh * 1.26), (hx + fw * 0.82, hy - fh * 0.88),
+                                      (hx + fw * 1.06, hy - 28 * s), (hx + fw * 0.88, hy - fh * 0.34),
+                                      (hx + 12 * s, hy - fh * 0.64), (hx - fw * 0.88, hy - fh * 0.32)]), fill=255),
+          (30, 22, 17), (86, 62, 42), (14, 10, 8), x + 220 * s, hy - fh * 0.9, 420 * s, blur=2.6)
+    paint(lambda d: d.polygon(smooth([(hx - fw * 0.55, hy - fh * 1.1), (hx + fw * 0.22, hy - fh * 1.22),
+                                      (hx + fw * 0.9, hy - fh * 0.66), (hx + fw * 0.56, hy - fh * 0.7)]), fill=255),
+          (62, 44, 30), (116, 84, 54), (30, 21, 15), x + 220 * s, hy - fh * 0.95, 400 * s, blur=4.0)
+
+    # LIGHT INTERACTION: phone glow falls on character + cool window rim
+    xx, yy = grid
+    gd = np.clip(np.sqrt((xx - phx) ** 2 + (yy - phy) ** 2) / (330 * s), 0, 1)
+    warmfall = ((1.0 - gd) ** 2 * 26.0)[..., None] * np.array([1.0, 0.72, 0.5], np.float32)
+    canvas = canvas + warmfall * alpha[..., None]
+    rim = np.clip((xx - (x + 120 * s)) / (260 * s), 0, 1) * np.clip((yy - y + 340 * s) / (300 * s), 0, 1)
+    canvas = canvas + (rim * (14.0 + 22.0 * dawn))[..., None] * np.array([0.6, 0.72, 1.0], np.float32) * alpha[..., None]
+
+    out = np.dstack([np.clip(canvas, 0, 255), np.clip(alpha * 255, 0, 255)]).astype(np.uint8)
+    return Image.fromarray(out, "RGBA")
+
+
+def draw_friend_v5(f, p):
+    """Painterly spirit: soft radial light body (painted glow, not sticker)."""
+    w, h = W * SS, H * SS
+    s = p["scale"] * SS
+    cx, cy = p["x"] * w, p["y"] * h
+    r = 66 * s * (1.0 + 0.04 * math.sin(f * 0.12))
+    fade = 1.0 - p.get("fade", 0.0) * 0.92
+    glow = p.get("glow", 1.0)
+    yy, xx = _get_grid(h, w)
+    d = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)
+    body = np.clip(1.0 - (d - r * 0.72) / (r * 0.6), 0, 1) ** 1.5
+    core = np.clip(1.0 - d / (r * 1.9), 0, 1) ** 2.2
+    halo = np.clip(1.0 - d / (r * 3.4), 0, 1) ** 2.6
+    rgb = (np.array([255, 250, 242], np.float32) * body[..., None] * 0.9 +
+           np.array([255, 236, 214], np.float32) * core[..., None] * 0.35 +
+           np.array([255, 224, 190], np.float32) * halo[..., None] * 0.28 * glow)
+    a = np.clip(body * 0.96 + core * 0.3 + halo * 0.22 * glow, 0, 1) * fade
+    out = np.dstack([np.clip(rgb, 0, 255), a * 255]).astype(np.uint8)
+    img = Image.fromarray(out, "RGBA")
+    dr = ImageDraw.Draw(img, "RGBA")
+    if fade > 0.25:
+        eo = int(11 * s)
+        for side in (-1, 1):
+            dr.ellipse([cx + side * 20 * s - eo, cy - 14 * s - eo * 0.7,
+                        cx + side * 20 * s + eo, cy - 14 * s + eo * 0.7],
+                       fill=(96, 62, 42, int(220 * fade)))
+            dr.ellipse([cx + side * 20 * s - eo * 0.4, cy - 18 * s - eo * 0.7,
+                        cx + side * 20 * s + eo * 0.15, cy - 16 * s - eo * 0.25],
+                       fill=(255, 252, 246, int(200 * fade)))
+        dr.arc([cx - 16 * s, cy + 2 * s, cx + 16 * s, cy + 26 * s], start=15, end=165,
+               fill=(148, 92, 66, int(220 * fade)), width=max(2, int(5 * s)))
+        for sx in (-1, 1):
+            dr.ellipse([cx + sx * 34 * s - 10 * s, cy + 2 * s, cx + sx * 34 * s + 10 * s, cy + 18 * s],
+                       fill=(255, 176, 150, int(120 * fade)))
+        for side in (-1, 1):
+            dr.ellipse([cx + side * 52 * s - 15 * s, cy + 26 * s, cx + side * 52 * s + 15 * s, cy + 58 * s],
+                       fill=(255, 248, 238, int(180 * fade)))
+        for side in (-1, 1):
+            dr.polygon([(cx + side * 22 * s - 16 * s, cy - r * 0.82),
+                        (cx + side * 22 * s + 4 * s, cy - r * 0.86),
+                        (cx + side * 22 * s - 6 * s, cy - r * 1.18)],
+                       fill=(255, 248, 238, int(190 * fade)))
+    return img
+
 def acting(f):
     """Return him params, friend params, dawn, grade-tint."""
     sname, f0, f1, cx, cy, z = shot_of(f)
@@ -587,10 +872,16 @@ def render_frame(f: int) -> Image.Image:
     him_p, fr_p, dawn, cam, sname = acting(f)
     scene = draw_scene(f, dawn)
 
-    him_layer, head = draw_him(f, him_p)
+    him_layer = draw_him_v5(f, him_p)
     scene = Image.alpha_composite(scene.convert("RGBA"), him_layer)
-    fr_layer, fr_info = draw_friend(f, fr_p)
-    scene = Image.alpha_composite(scene, fr_layer)
+    fr_on = fr_p.get("glow", 0) > 0 or fr_p.get("fade", 0) < 1
+    if fr_on and fr_p.get("glow", 1.0) > 0.02:
+        fr_layer = draw_friend_v5(f, fr_p)
+        scene = Image.alpha_composite(scene, fr_layer)
+        fr_info = (fr_p["x"] * W * SS, fr_p["y"] * H * SS,
+                   66 * fr_p["scale"] * SS, fr_p.get("glow", 1.0))
+    else:
+        fr_info = None
 
     img = scene.convert("RGB")
     a = np.asarray(img, np.float32)
@@ -697,7 +988,7 @@ def run(test: bool) -> int:
     if test:
         return 0
 
-    out = OUT_DIR / "RAAT-KE-MEHMAN-v4.mp4"
+    out = OUT_DIR / "RAAT-KE-MEHMAN-v5.mp4"
     subprocess.run([exe, "-y", "-framerate", str(FPS), "-start_number", "0",
                     "-i", str(frames_dir / "f%04d.png"), "-c:v", "libx264",
                     "-pix_fmt", "yuv420p", "-crf", "17",
