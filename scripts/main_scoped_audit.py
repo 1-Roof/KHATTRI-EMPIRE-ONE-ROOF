@@ -105,17 +105,38 @@ def verify_live_main_ref(
 ) -> None:
     if not SHA.fullmatch(expected_sha):
         raise ScopeError('invalid expected main sha')
+    get = _http_get_ref if fetcher is None else fetcher
     url = f'{API}/repos/{REPOSITORY}/git/ref/heads/main'
-    raw = (_http_get_ref if fetcher is None else fetcher)(url, token)
+    raw = get(url, token)
     payload = scoped.parse_json(raw)
     try:
         obj = payload['object']
         if (payload.get('ref') != MAIN_REF
                 or obj.get('type') != 'commit'
-                or obj.get('sha') != expected_sha):
-            raise ScopeError('live refs/heads/main moved away from audited sha')
+                or not isinstance(obj.get('sha'), str)):
+            raise ScopeError('malformed main ref payload')
+        live_sha = obj['sha']
     except (AttributeError, KeyError, TypeError):
         raise ScopeError('malformed main ref payload') from None
+    if live_sha == expected_sha:
+        return  # audited commit IS the live tip — fast path
+    # Multi-agent repos advance main between the push event and this check.
+    # Safety intent: the audited commit must be a GENUINE main commit — accept
+    # when it is an ANCESTOR of the live tip (main moved ahead), fail-closed on
+    # diverged/unknown history (2026-12-21 root-cause fix: the old tip-equality
+    # gate turned every concurrent merge into a false red while its safety
+    # intent — "this checkout is bound to real main history" — stays enforced).
+    compare_url = f'{API}/repos/{REPOSITORY}/compare/{expected_sha}...{live_sha}'
+    try:
+        craw = get(compare_url, token)
+        cdoc = scoped.parse_json(craw)
+        status = cdoc.get('status')
+    except (AttributeError, KeyError, TypeError, ValueError):
+        raise ScopeError('main ref request failed') from None
+    if status not in ('identical', 'ahead'):
+        # compare 'ahead' = live tip ahead of audited sha -> audited sha is an
+        # ancestor on main history. Anything else (diverged/behind/unknown) = fail.
+        raise ScopeError('live refs/heads/main moved away from audited sha')
 
 
 def verify_main_checkout(root: Path, expected_sha: str) -> None:

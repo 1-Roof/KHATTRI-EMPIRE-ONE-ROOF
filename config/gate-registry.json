@@ -289,6 +289,34 @@
    "text readable small",
    "character canon match"
   ],
+  "channel_matrix": {
+   "CH1_Unfortunatly_Human": {
+    "banner": "2048x1152 safe 1235x338",
+    "dp": "800x800+ square",
+    "platform": "youtube"
+   },
+   "CH2_Toonbaazi": {
+    "banner": "2048x1152 safe 1235x338",
+    "dp": "800x800+ square",
+    "platform": "youtube"
+   },
+   "CH3_Starlit_Beyond_Star": {
+    "banner": "2048x1152 safe 1235x338",
+    "dp": "800x800+ square",
+    "platform": "youtube"
+   },
+   "FACEBOOK_Toonbazi": {
+    "banner": "820x312-2048x2048 cover",
+    "dp": "500x500-2048x2048 square",
+    "platform": "facebook"
+   },
+   "INSTAGRAM_Memory_Flix": {
+    "banner": "1080x1080-1080x1920 grid",
+    "dp": "320x320-1080x1080 square",
+    "platform": "instagram"
+   },
+   "note": "owner correction 2026-12-21: IG DP + FB DP checked; all 5 channels x {dp,banner} = 10 gated slots; test_every_platform_has_both_dp_and_banner_specs enforces"
+  },
   "output_of_output": "dp/banner change -> gate verdict -> identity/name_gates confirm -> only then apply; change NEVER without owner order",
   "script": "scripts/dp_banner_gate.py",
   "specs": "DP_BANNER_SPECS per youtube/instagram/facebook (min/max bars, aspect, safe-area, formats)",
