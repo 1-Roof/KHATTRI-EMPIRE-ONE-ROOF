@@ -338,6 +338,33 @@
   "rule": "owner routine = agent ka kaam; owner sirf decide kare"
  },
  "owner_spec": "har choti cheez ke liye gate, real numbers (100/100), sequential, per-channel, tiered (ultimate = proof-everywhere)",
+ "perceiver_agents": {
+  "auto_all_auto": "auto-production -> auto-gates -> auto-perceivers (AV) -> auto-unlist (quorum AV-route) -> auto-reports; owner holds GO/identity/rights/real-money only",
+  "class": "DEKH-SUN agents (human-like perception) \u2014 distinct from analyst agents",
+  "members": [
+   "av_full_video_review_gate",
+   "av_review (>=324px playback + SOX audio)",
+   "composition_poll (reviewer votes)",
+   "playback_realism_gate",
+   "character_visual_canon_gate",
+   "audio_voice_prosody_gate"
+  ],
+  "perception_authority": {
+   "final_authority": "perceiver panel = final word on every delivery (output_of_output_gates)",
+   "pass_requires": "evidence (frames + scores + reviewer words) else UNVERIFIED",
+   "quorum": "5 independent perceivers >=3 clear = tier; 2-2 = REVIEW_AGAIN; user/lane labels independent (PROBE_PASSED)",
+   "verdict_power": "perceiver FAIL = hard veto; no stat/label/claim can override"
+  },
+  "routing_rule": "plan->build->analyst_gates->PERCEIVER_panel->deliver; no perceiver verdict = delivery does not count",
+  "self_improvement": "every perceiver rejection -> root-cause -> rule update -> auto-applied next run (auto-upgrade loop)"
+ },
+ "perceiver_routing": [
+  "planning",
+  "generation",
+  "analyst_gates",
+  "perceiver_panel",
+  "delivery_or_reject"
+ ],
  "platform_gates": {
   "facebook": {
    "bars": [
@@ -395,7 +422,7 @@
   "every score carries an evidence pointer (file/second/frame/row)"
  ],
  "scaling_policy": "1x->2x->...->128x = evidence-based capability doubling at measured bottlenecks; agent counts are not scaling",
- "schema": "GATE_REGISTRY_V5",
+ "schema": "GATE_REGISTRY_V6",
  "shared_memory_protocol": {
   "limit_khatam_rule": "checkpoint in repo -> next agent continues from OWNER-BRIEF + state; no rework, no lost work",
   "one_master_memory": [
