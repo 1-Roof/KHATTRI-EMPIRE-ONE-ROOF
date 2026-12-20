@@ -1,8 +1,8 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-20T12:54:37+00:00",
-  "ok": false,
-  "repository_ok": false,
+  "updated_at_utc": "2026-12-20T21:40:57+00:00",
+  "ok": true,
+  "repository_ok": true,
   "cloud_host": {
     "state": "ATTESTED",
     "ok": true,
@@ -18,7 +18,7 @@
   "render_probe": {
     "ok": true,
     "skipped": false,
-    "cloud_percent": 90.0,
+    "cloud_percent": 100.0,
     "source": null,
     "evidence_age_hours": null
   },
@@ -28,27 +28,25 @@
     "removed_dirs": 0
   },
   "auto_test": {
-    "ok": false,
+    "ok": true,
     "skipped": false,
     "tests_ran": 336,
-    "returncode": 1
+    "returncode": 0
   },
   "ci_contract_audit": {
-    "ok": false,
+    "ok": true,
     "workflows_checked": 11,
     "workflows_total": 11,
     "rebase_loops_verified": 8,
     "missing_workflows": [],
-    "unpinned_actions": [
-      "empire-24x7-watchdog.yml:actions/cache@v4"
-    ],
+    "unpinned_actions": [],
     "missing_rebase_loops": [],
     "invalid_json_files": [],
     "ch1_protected_intact": true
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-20T12:54:31.837153+00:00",
+    "generated_at_utc": "2026-12-20T21:40:52.944472+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -81,7 +79,7 @@
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
     "tracked_videos": 51,
-    "total_video_views": 2963
+    "total_video_views": 2933
   },
   "live_signal_count": 7,
   "top_live_signals": [
@@ -91,7 +89,7 @@
     },
     {
       "source": "Space.com",
-      "title": "Don't miss the Ursid meteor shower peak overnight on Dec. 21-22! Here's what to expect"
+      "title": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak (video)"
     },
     {
       "source": "BBC Technology",
@@ -99,7 +97,7 @@
     },
     {
       "source": "Hacker News",
-      "title": "TypeScript's new Content Mapper API is a big deal"
+      "title": "3FS: High Performance Distributed Filesystem"
     },
     {
       "source": "Ars Technica",
@@ -111,7 +109,7 @@
     },
     {
       "source": "Space.com",
-      "title": "SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch (photos)"
+      "title": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the stars from Southern"
     }
   ],
   "honesty_boundaries": {
