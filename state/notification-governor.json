@@ -1,0 +1,12 @@
+{
+  "channels": {
+    "gmail": {
+      "buffer": [],
+      "last_sent_ts": 102300.0
+    },
+    "telegram": {
+      "buffer": [],
+      "last_sent_ts": 1797720686.450973
+    }
+  }
+}

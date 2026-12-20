@@ -1,0 +1,37 @@
+{
+ "title": "Some nights you just breathe [PILOT frame-by-frame trial]",
+ "asset_paths": [
+  "runtime/ig-memory-flix/series/PILOT-framebyframe-breathe.mp4"
+ ],
+ "visual_type": "hand_drawn_frame_by_frame",
+ "identity_bound": true,
+ "disclosed_as_ai": true,
+ "caption": "some nights, you just breathe. #ai #nostalgia #pov #memories Tag a friend",
+ "shots": [
+  {
+   "t": 0.0,
+   "desc": "head bowed rest"
+  },
+  {
+   "t": 3.0,
+   "desc": "mid lift"
+  },
+  {
+   "t": 4.0,
+   "desc": "head lifted"
+  },
+  {
+   "t": 6.0,
+   "desc": "eyes closing"
+  },
+  {
+   "t": 7.0,
+   "desc": "soft smile peace"
+  },
+  {
+   "t": 11.0,
+   "desc": "bounce return"
+  }
+ ],
+ "draft_placeholder": false
+}

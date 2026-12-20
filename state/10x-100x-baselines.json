@@ -1,0 +1,20 @@
+{
+  "schema": "EMPIRE_10X_100X_BASELINES_V1",
+  "metrics": {
+    "reel_render_speed_fps": {
+      "baseline": 24.0,
+      "observations": [
+        {
+          "ts": "2026-12-19T20:36:57Z",
+          "value": 24.0,
+          "evidence": "runtime/ig-memory-flix/2.5d/rain-2.5d.mp4 (168f/7s)"
+        },
+        {
+          "ts": "2026-12-19T20:36:57Z",
+          "value": 24.0,
+          "evidence": "dispatch-handoff-20261219"
+        }
+      ]
+    }
+  }
+}
