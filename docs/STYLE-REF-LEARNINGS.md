@@ -125,3 +125,11 @@ Dreamy desert gas-station sunset, VW van, glowing canopy.
   3. **Voice/dialogue** = TTS synthesis (Edge-TTS licensed voices) = usable.
   4. **Workspace audio** = sirf ToonBaaZi TTS voice samples/auditions (ours) — koi third-party music file nahi.
 - **AGENT-MANAGED ACCOUNT POLICY (permanent)**: har upload ka audio = 100% original synthesis (beds + SFX + voice). IG trending/copyrighted songs = FORBIDDEN (API uploads = strike risk, license nahi). Koi exception nahi bina owner GO ke.
+
+## 🎵 INSTAGRAM MUSIC POLICY (2026-12-20, owner correction: "instagram ka bhi check karle... blue tick hi na mile" — CORRECTED, web-verified)
+- **Trending songs via INSTAGRAM'S OWN music library = 100% LEGAL** — Meta ki label deals hain; blue-tick creators bhi yahi use karte hain. Yeh PEHLE over-strict ban galat tha — corrected.
+- **Account type = CREATOR rakho** (personal/creator = full licensed library with recognizable songs; BUSINESS accounts = sirf Meta Sound Collection ~14K tracks tak limited). Professional (Creator) = API access bhi milta hai (agents ke liye zaroori).
+- **LEGAL music paths (agents ke liye)**: (1) Instagram Audio API = publish ke time catalogue audio attach karna (Business/Creator + FB Page + token); (2) upload file me apna ORIGINAL `make_bed` bed (har platform safe); (3) owner app me baad me IG-library music add kare (normal flow, legal).
+- **ILLEGAL (yehi asli line hai)**: bahar se song download karke video file me embed karna. Koi duration-safe-harbor nahi (10s/30s rule nahi hai). "Personal use" = non-commercial; sponsored/paid content me IG-library songs nahi (independent license ya Sound Collection).
+- **Cross-platform note**: IG library license = sirf IG/FB; YouTube/TikTok repost me woh music nahi (wahan apna bed ya YouTube Audio Library).
+- **Agent-account final policy**: Har reel = apna original bed as base audio (zero-risk, cross-platform safe) + OPTIONAL IG Audio API licensed track attach (legal trending songs, blue-tick style). Downloaded songs = permanent ban.
