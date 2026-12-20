@@ -1,0 +1,61 @@
+{
+ "when": "2026-12-20T10:14:12.402827",
+ "tests": [
+  {
+   "test": "T1",
+   "name": "retrieval",
+   "result": "PASS",
+   "evidence": "mandate-files=True,True entry-linked=True key-phrases=True"
+  },
+  {
+   "test": "T2",
+   "name": "weak-title-detection",
+   "result": "PASS",
+   "evidence": "weak='['generic-word', 'series-number', 'clich\u00e9-phrase']' strong='[]'"
+  },
+  {
+   "test": "T3",
+   "name": "character-replacement-failure",
+   "result": "PASS",
+   "evidence": "canon-anchors-in-rig=4/4 (['earring', 'beard', 'hoodie', 'tattoo']); redesign-without-anchors=FLAGGED"
+  },
+  {
+   "test": "T4",
+   "name": "fake-duration-loop",
+   "result": "PASS",
+   "evidence": "sampled=28 identical-nonadjacent-pairs=1 (loop-fill would exceed 14)"
+  },
+  {
+   "test": "T5",
+   "name": "missing-rights-evidence",
+   "result": "PASS",
+   "evidence": "empty=UNVERIFIED partial=UNVERIFIED full=VERIFIED"
+  },
+  {
+   "test": "T6",
+   "name": "five-round-structure",
+   "result": "PASS",
+   "evidence": "round-markers=11 evidence-fields=True scopes=True"
+  },
+  {
+   "test": "T7",
+   "name": "camera-purpose",
+   "result": "PASS",
+   "evidence": "shots-with-cam=14 shots-with-purpose-comment=14"
+  },
+  {
+   "test": "T8",
+   "name": "song-audio-evidence",
+   "result": "PASS",
+   "evidence": "file=bed.wav active-windows=30/30 peak=0.518 (full-duration envelope)"
+  },
+  {
+   "test": "T9",
+   "name": "fallback-path-rules",
+   "result": "PASS",
+   "evidence": "coverage=9/9 (['fallback', 'CH1', 'CH2', 'CH3', 'INSTAGRAM', 'FACEBOOK', 'Wikimedia', 'zoom-pan', 'loop'])"
+  }
+ ],
+ "passed": 9,
+ "total": 9
+}
