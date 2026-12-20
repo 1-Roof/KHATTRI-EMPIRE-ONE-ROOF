@@ -151,3 +151,12 @@ Dreamy desert gas-station sunset, VW van, glowing canopy.
 - 100/150 frames sirf EXAMPLE the (fixed target/limit nahi). 24FPS har channel par zabardasti nahi — suitable FPS khud decide; detailed action me aur drawings; quiet/rigged/hybrid me count alag; multi-character/layers = alag plan. Frame/keyframe count/FPS/interpolation/runtime = quality proof NAHI — actual motion + finished video review.
 - Start-to-end matching: face/body/hands/hair/clothes/identity/background/lighting/perspective/action/music/continuity shot-to-shot; flicker/broken anatomy/sudden changes/unatural motion fix+retest. Long video ka sirf start/end/sample = review NAHI; shorts/reels bhi start-to-end.
 - Time zyada lage toh bhi quality compromise NAHI. Technique (hand-drawn/frame-by-frame/2D/2.5D/3D/hybrid) = channel feel + actual quality ke hisaab se.
+
+## 🔒 CANON FINAL UPDATE (2026-12-20, owner latest): NECK TATTOO REMOVED + POSTURE + BLACK HOODIE
+- **Neck tattoo = HATA DIYA** (owner: "neck wala tattoo hi hata de") — neck = CLEAN skin, no tattoo. (Earlier honeycomb canon SUPERSEDED.)
+- **Arm tattoo = PILOT ka EXACT design** ("arm tattoo yeh nahi tha") + **neck ko lining style** note tha (now moot — removed). Hand tattoos = pilot exact, dark.
+- **Posture pe dhyan** ("posture pe dhyan de") = natural confident believable pose (na slouch, na stiff, na twisted) — every frame.
+- **Black hoodie = approved** ("black hoodie achi h"). Pink-peach variant also allowed for other reels.
+- **BODY SCALE corrected twice**: weak ❌ → bulky-too-strong ❌ ("body jayda hi ho gyi strong thoda kaam") → **NATURAL ATHLETIC (lean-strong, phsyc lage ekdum)** ✅.
+- **Owner workflow**: "mujhe ab dekhna nhi" = NO image approvals to owner; agent self-audits (tick-mark checklist) + auto-regen on any miss.
+- PRODUCTION = full discipline: direction→storyboard→shot list→costume/location/lighting/color bibles→music plan→then frames (`reel-pink-heart/PRODUCTION-PACKAGE.md` = template).
