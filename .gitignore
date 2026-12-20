@@ -95,3 +95,5 @@ live-readiness.json
 /instagram/IDENTITY-SPEC.md
 /parked-unregistered/
 .xstubs/
+# security fence (PR #750): trading-named paths must stay out of the tracked public surface
+config/trading-progression-policy.json

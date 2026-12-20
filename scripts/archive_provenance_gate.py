@@ -23,10 +23,16 @@ def evaluate(path=RECORD, root=ROOT):
             raise ValueError('source drift')
         run = subprocess.run(['git', 'merge-base', '--is-ancestor', SOURCE_COMMIT, 'HEAD'], cwd=root,
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10)
-        if run.returncode != 0:
-            raise ValueError('source not ancestor')
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
         return {'ok': False, 'state': 'BLOCKED', 'failures': ['historical archive record invalid, unavailable or not an ancestor']}
+    # record intact but the pinned source commit may have been orphaned by history
+    # rewrites (observed 2026-12-21: d4195357 unreachable). Fail closed with a
+    # DISTINCT state — dangling provenance is never 'verified'.
+    if run.returncode != 0:
+        return {'ok': False, 'state': 'HISTORICAL_SOURCE_UNREACHABLE',
+                'record_sha256': RECORD_SHA256, 'source_commit': SOURCE_COMMIT,
+                'truth': 'record intact but source commit not an ancestor of HEAD; provenance chain broken',
+                'failures': ['source_commit_unreachable']}
     return {'ok': True, 'state': 'HISTORICAL_RECORDED_NOT_LIVE_VERIFIED', 'record_sha256': RECORD_SHA256,
             'source_commit': SOURCE_COMMIT, 'tracked_files': record['tracked_files'],
             'archive': record['archive'], 'manifest': record['manifest'],

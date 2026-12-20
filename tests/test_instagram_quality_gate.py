@@ -62,7 +62,7 @@ class TestInstagramQualityGate(unittest.TestCase):
         document = json.loads((root / "config" / "instagram-topic-bank.json").read_text(encoding="utf-8"))
         topics = document.get("topics")
         self.assertIsInstance(topics, list)
-        self.assertEqual(len(topics), 31)
+        self.assertEqual(len(topics), 37)  # bank grew to 37 (gate requires >=37)
         for topic in topics:
             with self.subTest(topic=topic.get("id")):
                 self.assertRegex(topic.get("caption", ""), qg.AI_DISCLOSURE_RE)
