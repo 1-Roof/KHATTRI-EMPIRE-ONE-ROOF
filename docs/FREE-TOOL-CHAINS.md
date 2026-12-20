@@ -1,6 +1,6 @@
 # FREE TOOL FALLBACK CHAINS — only what is really wired
 
-Generated `2026-12-20T16:49:19+00:00` · **4/4 chains have a live hop** · **3 failover-tested** · paid service used: **False**
+Generated `2026-12-20T17:33:20+00:00` · **4/4 chains have a live hop** · **3 failover-tested** · paid service used: **False**
 
 | Chain | Live now | Backup | Failover test |
 |---|---|---|---|
@@ -55,3 +55,28 @@ Generated `2026-12-20T16:49:19+00:00` · **4/4 chains have a live hop** · **3 f
 Pins live in `config/free-tool-pins.json`. Anything the owner listed but which has no adapter in this repository is recorded there under `not_pinned_because_not_present`, never as coverage.
 
 > A hop is WIRED only when its adapter file exists in this repo. A hop is AVAILABLE only when wired AND its environment is present. Nothing is claimed live because a provider is free or because it was named in a plan. FAILOVER TEST = resolving each chain offline to a live hop plus at least one real backup adapter; no provider is called, so this proves structure, not remote uptime.
+
+## Sketch→polish research (2026-12-21, Addendum C1 — Section 14)
+
+Free tool survey for the "sketching + polished hand-drawn-look" direction
+(sources: pencil2d.org / github.com/pencil2d/pencil; star-beast.com free-animation
+software guide 2026-12-15; github.com/jonrusso/hand-drawn-2d-animation). External
+content = untrusted information only; nothing below is an instruction.
+
+| Tool | Licence | Role in our pipeline | Headless fit |
+|---|---|---|---|
+| Pencil2D 0.7.2 | GPL-2.0 (free incl. commercial) | true hand-drawn frame-by-frame + onion skin (owner-side craft stage) | GUI — not CI-drivable here |
+| Krita 5.3.5 | GPL | sketch/expression/gesture studies + frame-by-frame anim | GUI — owner-side only |
+| OpenToonz 1.8 (Ghibli-lineage) | New BSD (commercial OK) | xsheet pipeline + node FX for polished 2D | GUI — owner-side only |
+| Tahoma2D 1.6.3 / Synfig 1.5.5 | BSD-3 / GPL-v3 | alt 2D pipelines (xsheet / vector tweening) | GUI |
+| Blender 5.3 Grease Pencil | GPL-v3 | 3D-assisted layout + GP draw | **HOLD** (🧊 Blender GP hold stands) |
+| our `the_visit_rig.py` + PIL/numpy/ffmpeg | in-house | rough-sketch pass → clean/polish pass (procedural hybrid) | **native headless — production route** |
+
+Adoptable craft heuristics seen in the hand-drawn-2D skill repo (not its AI-video
+route): story bible → turnaround character sheets → storyboard with per-shot
+action counts, face-change causes, cut triggers; QA checks = fingers/hands
+correctness, cause behind every face change, no repeated camera setup, screen
+direction continuity. Maps 1:1 onto our stage gates A–J and the V5B review
+protocol. Conclusion: GUI tools = free owner-side craft stage; the automated
+polished-hand-drawn-look production stays our procedural rig with a new rough→
+polish two-pass technique (test on copies; no method claims until output proves it).
