@@ -1,10 +1,10 @@
 {
   "schema": "EMPIRE_ANALYTICS_SUMMARY_V1",
-  "updated_at_utc": "2026-12-20T21:40:53+00:00",
+  "updated_at_utc": "2026-12-20T21:57:42+00:00",
   "ok": true,
   "mode": "LIVE_READONLY_SYNC",
   "tracked_videos": 51,
-  "total_video_views": 2933,
+  "total_video_views": 2934,
   "total_likes": 19,
   "channels": {
     "CH1": {

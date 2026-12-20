@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-20T21:40:57+00:00",
+  "updated_at_utc": "2026-12-20T21:57:45+00:00",
   "ok": true,
   "repository_ok": true,
   "cloud_host": {
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-20T21:40:52.944472+00:00",
+    "generated_at_utc": "2026-12-20T21:57:42.261310+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -79,7 +79,7 @@
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
     "tracked_videos": 51,
-    "total_video_views": 2933
+    "total_video_views": 2934
   },
   "live_signal_count": 7,
   "top_live_signals": [
