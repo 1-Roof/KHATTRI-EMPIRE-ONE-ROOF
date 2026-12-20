@@ -6,15 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-18T00:39:36.919392+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-18T01:00:08.780028+00:00",
    "subject": "draft",
    "failed_criteria": []
@@ -2406,6 +2397,15 @@
    "score": 100,
    "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-20T12:24:49.517084+00:00",
+   "subject": "draft",
+   "failed_criteria": []
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-20T12:52:04.807694+00:00",
    "subject": "draft",
    "failed_criteria": []
   },
