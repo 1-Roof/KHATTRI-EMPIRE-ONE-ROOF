@@ -240,12 +240,6 @@
       "status": "OK",
       "ts": 1797487518.11626
     },
-    "31f03ef0aa0e06005ec5792c": {
-      "event": "Auto-Check Green",
-      "lane": "EMPIRE AUTO-UPDATE",
-      "status": "OK",
-      "ts": 1796474329.336791
-    },
     "325d6ff105870aff7c403be0": {
       "event": "100% L5 GOD TIER \u2022 Upload",
       "lane": "CH3",
@@ -1175,6 +1169,12 @@
       "lane": "CH3 (DEEPTRACE)",
       "status": "ERROR",
       "ts": 1797345771.642899
+    },
+    "f742238a9fce9c1741eed795": {
+      "event": "Pipeline Error",
+      "lane": "INSTAGRAM (@VELOCE_DESK)",
+      "status": "ERROR",
+      "ts": 1797845345.370946
     },
     "f9e928ae4336db8795043940": {
       "event": "Pipeline Error",
