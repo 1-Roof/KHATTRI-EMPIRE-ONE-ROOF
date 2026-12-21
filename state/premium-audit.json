@@ -6,15 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-21T03:02:21.487305+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-21T03:10:29.773160+00:00",
    "subject": "draft",
    "failed_criteria": []
@@ -1863,7 +1854,16 @@
    "graded_at_utc": "2026-12-21T14:54:42.681604+00:00",
    "subject": "draft",
    "failed_criteria": []
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-21T16:13:23.908270+00:00",
+   "subject": "draft",
+   "failed_criteria": []
   }
  ],
- "updated_at_utc": "2026-12-21T14:54:42.681843+00:00"
+ "updated_at_utc": "2026-12-21T16:13:23.908538+00:00"
 }

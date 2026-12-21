@@ -306,12 +306,6 @@
       "status": "ERROR",
       "ts": 1797785927.981192
     },
-    "409e842a51f04b551ea1b14a": {
-      "event": "100% L5 GOD TIER \u2022 Upload",
-      "lane": "CH3",
-      "status": "OK",
-      "ts": 1796503006.727957
-    },
     "41d3ce027fab4661d3f76900": {
       "event": "Pipeline Error",
       "lane": "INSTAGRAM (@VELOCE_DESK)",
@@ -989,6 +983,12 @@
       "lane": "EMPIRE AUTO-UPDATE",
       "status": "ERROR",
       "ts": 1797026211.313844
+    },
+    "cf8a37acb619f46edcb1df8a": {
+      "event": "Pipeline Error",
+      "lane": "CH3 (DEEPTRACE)",
+      "status": "ERROR",
+      "ts": 1797869973.154555
     },
     "d10b0cd83cccd733ee2911d5": {
       "event": "100% L5 GOD TIER \u2022 Upload",

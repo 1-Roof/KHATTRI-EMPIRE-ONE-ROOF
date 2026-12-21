@@ -4,6 +4,15 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
+      "signal_id": "3d5ce71cc757-1",
+      "topic": "Hubble watches a star explode | Space photo of the day for Dec. 21, 2026 #Shorts",
+      "observed_at_utc": "2026-12-21T16:13:23+00:00",
+      "source_url": "https://www.space.com/astronomy/hubble-space-telescope/hubble-watches-a-star-explode-space-photo-of-the-day-for-dec-21-2026",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "3d5ce71cc757a6d716b8fb4da97b297673438446598c2b32c0ebca16c8f06d50",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
       "signal_id": "dec96d63d86e-1",
       "topic": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy #Shorts",
       "observed_at_utc": "2026-12-21T14:54:42+00:00",
@@ -225,7 +234,7 @@
       "source_url": "https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "05552f1b97e0febea46ecb48a99c67300b2616d01caa23b676818cfee7cc6018",
-      "evidence_state": "hash_bound_snapshot",
+      "evidence_state": "stale_freshness_window_passed",
       "status": "EXCLUDED_BY_OWNER_DIRECTION_2026-12-18",
       "exclusion_reason": "NASA is never CH3 identity (owner: \"nasa ❌\"); at most a rights-cleared FACT SOURCE with honest attribution. NASA-branded topic titles are outdated conflicting direction — do not produce."
     },
@@ -236,7 +245,7 @@
       "source_url": "https://science.nasa.gov/missions/webb/evidence-stacks-up-nasas-webb-details-some-of-first-stars-to-form/",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "070c1397c6b90c051dc96c76af449aac7e0617db775ec332b1337a0ed152d75e",
-      "evidence_state": "hash_bound_snapshot",
+      "evidence_state": "stale_freshness_window_passed",
       "status": "EXCLUDED_BY_OWNER_DIRECTION_2026-12-18",
       "exclusion_reason": "NASA is never CH3 identity (owner: \"nasa ❌\"); at most a rights-cleared FACT SOURCE with honest attribution. NASA-branded topic titles are outdated conflicting direction — do not produce."
     }
