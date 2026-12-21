@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-21T01:29:49+00:00",
+  "generated_at_utc": "2026-12-21T04:37:48+00:00",
   "lanes": [
     {
       "age_hours": 0.1,
@@ -12,7 +12,7 @@
       "workflow": ".github/workflows/ch1-daily-produce.yml"
     },
     {
-      "age_hours": 0.4,
+      "age_hours": 3.5,
       "evidence": "state/ch1-publish-approvals.json",
       "fresh": true,
       "lane": "CH1-publish",
@@ -22,7 +22,7 @@
       "workflow": ".github/workflows/ch1-publish-approved.yml"
     },
     {
-      "age_hours": 346.7,
+      "age_hours": 349.9,
       "evidence": "state/ch2-autopilot-state.json",
       "fresh": false,
       "lane": "CH2",
@@ -32,7 +32,7 @@
       "workflow": ".github/workflows/ch2-daily-produce.yml"
     },
     {
-      "age_hours": 0.2,
+      "age_hours": 3.2,
       "evidence": "state/ch3-topic-rotation.json",
       "fresh": true,
       "lane": "CH3",
@@ -52,7 +52,7 @@
       "workflow": ".github/workflows/instagram-daily-produce.yml"
     },
     {
-      "age_hours": 3.1,
+      "age_hours": 6.2,
       "evidence": "state/facebook-autopilot-state.json",
       "fresh": true,
       "lane": "FACEBOOK",
@@ -102,7 +102,7 @@
       "workflow": ".github/workflows/empire-24x7-watchdog.yml"
     },
     {
-      "age_hours": 8.0,
+      "age_hours": 11.1,
       "evidence": "state/token-lifecycle-status.json",
       "fresh": true,
       "lane": "TOKEN",
@@ -112,7 +112,7 @@
       "workflow": ".github/workflows/empire-token-lifecycle.yml"
     },
     {
-      "age_hours": 3.5,
+      "age_hours": 6.7,
       "evidence": "state/empire-auto-update.json",
       "fresh": true,
       "lane": "AUTOUPDATE",
@@ -122,7 +122,7 @@
       "workflow": ".github/workflows/empire-auto-update.yml"
     },
     {
-      "age_hours": 1.6,
+      "age_hours": 3.1,
       "evidence": "state/backend-audit-receipt.json",
       "fresh": true,
       "lane": "CONTROL",
