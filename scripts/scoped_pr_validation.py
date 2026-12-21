@@ -45,20 +45,18 @@ CONTROL_PATHS = frozenset({
 # Single-use bootstrap. Only this exact pull_request identity may update scoped
 # controls and the identity-bearing files listed below.
 #
-# Re-pinned for PR #761: the free-lifetime stack truth (free-only resource
-# inventory, cloud backup receipts, zero-laptop / zero-manual guarantee)
-# joins the named scoped sources. Same rule as every bootstrap before it --
-# paths are registered, no check is relaxed, and the deny-by-default
-# allowlist is unchanged. The trading paper desk stays OUT: FORBIDDEN_NAMES
-# is the Trading Canon fence and is not relaxed here.
-BOOTSTRAP_PR = 761
-BOOTSTRAP_BRANCH = 'arena/8356b331-youtube-uploader'
-BOOTSTRAP_BASE = '933dc7e53df992b330659039c3d9a5b5f016812b'
+# Re-pinned for PR #789: explicitly register the two automated cloud-sync
+# workflows, their uploader, and its regression tests. The bootstrap only adds
+# these four named source paths; it does not loosen authorization, publishing,
+# protected-read, or history gates.
+BOOTSTRAP_PR = 789
+BOOTSTRAP_BRANCH = 'arena/b03435d7-youtube-uploader'
+BOOTSTRAP_BASE = 'bddb8385605e38f2698580b84bc98d3a942ed1d3'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', 'a2c858e716aa2e0b31316bcfb60d656fa1d2d7a9'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '1961294c5b04831fb8fa7ca500271a505b19bbb6'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
-    '.github/workflows/upload.yml': ('100644', 'blob', '8f26c8e177194e033d7e6e183a101e37045a655d'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', '67f9b8862124a5d960976cf6d186125dab20b9d1'),
+    '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'f6681a4814c67c5f63701539caf3c5eac416d517'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -408,6 +406,10 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'tests/test_free_lifetime_stack.py',
     'state/free-lifetime-stack.json',
     'state/free-lifetime-cloud-backup-receipts.json',
+    '.github/workflows/one-roof-drive-sync.yml',
+    '.github/workflows/one-roof-dropbox-sync.yml',
+    'scripts/one_roof_cloud_sync.py',
+    'tests/test_one_roof_cloud_sync.py',
 })
 
 SHA = re.compile(r'[0-9a-f]{40}\Z')
@@ -982,6 +984,12 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'state/channel-check-2026-12-21.md',
     'state/premium-audit.json',
     'state/notification-governor.json',
+    # Bootstrap #789: automated Drive/Dropbox sync must fail closed on missing
+    # credentials, empty render sets, and unverified Drive upload metadata.
+    '.github/workflows/one-roof-drive-sync.yml',
+    '.github/workflows/one-roof-dropbox-sync.yml',
+    'scripts/one_roof_cloud_sync.py',
+    'tests/test_one_roof_cloud_sync.py',
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.

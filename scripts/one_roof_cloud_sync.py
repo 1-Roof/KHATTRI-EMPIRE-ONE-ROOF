@@ -25,7 +25,8 @@ from pathlib import Path
 DROPBOX_UPLOAD = "https://content.dropboxapi.com/2/files/upload"
 DROPBOX_ROOT = "/KHATTRI-EMPIRE-ONE-ROOF"
 TOKEN_URL = "https://oauth2.googleapis.com/token"
-DRIVE_UPLOAD = "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart"
+DRIVE_UPLOAD = ("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart"
+                "&supportsAllDrives=true&fields=id,name,size,parents,md5Checksum")
 
 
 def _post(url: str, data: bytes, headers: dict[str, str], timeout: int = 120) -> tuple[int, bytes]:
@@ -102,8 +103,16 @@ def drive_sync(path: Path, token: str, folder_id: str) -> dict:
         return {"provider": "google_drive", "ok": False, "status": status,
                 "reason": body.decode("utf-8", "replace")}
     doc = json.loads(body)
-    return {"provider": "google_drive", "ok": True, "id": doc.get("id"),
-            "name": doc.get("name"), "size_bytes": path.stat().st_size}
+    expected_size = path.stat().st_size
+    returned_size = doc.get("size")
+    verified = (isinstance(doc.get("id"), str) and bool(doc["id"])
+                and doc.get("name") == path.name
+                and isinstance(returned_size, str) and returned_size.isdecimal()
+                and int(returned_size) == expected_size)
+    return {"provider": "google_drive", "ok": verified, "id": doc.get("id"),
+            "name": doc.get("name"), "size_bytes": expected_size,
+            "provider_size_bytes": returned_size,
+            **({} if verified else {"reason": "provider metadata did not confirm exact name and size"})}
 
 
 def main() -> int:
@@ -112,6 +121,8 @@ def main() -> int:
     ap.add_argument("--drive", action="store_true")
     ap.add_argument("--dropbox", action="store_true")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--require-configured", action="store_true",
+                    help="fail when any requested provider lacks credentials")
     args = ap.parse_args()
     path = Path(args.file)
     if not path.is_file():
@@ -141,6 +152,9 @@ def main() -> int:
                             "reason": "service-account token exchange failed"})
 
     failed = [r for r in results if r.get("ok") is False]
+    missing_config = [r for r in results if r.get("state") == "NOT_CONFIGURED"]
+    if args.require_configured:
+        failed.extend(missing_config)
     report = {"schema": "ONE_ROOF_CLOUD_SYNC_V1", "file": path.name,
               "size_bytes": path.stat().st_size, "results": results,
               "ok": not failed}

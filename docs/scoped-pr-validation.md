@@ -377,5 +377,27 @@ the worker there: the One Roof probe moves from `NOT_PACKAGED_IN_CONTAINER`
 to `ONE_ROOF_CONTRACTS_VALID_NOT_LIVE` with `contracts_valid: true`, and the
 no-laptop 24/7 probe from 20% to 50% (GitHub lanes, Telegram scripts, cloud
 worker templates and keepalive now provable inside the image). The remaining
-50% is genuine: Drive and Dropbox sync are unwired, the live host heartbeat is
-not attested, and no lane is publish-authorized.
+50% is genuine: the live host heartbeat is not attested, and no lane is
+publish-authorized. Cloud sync now has scheduled workflows, but successful job
+conclusions alone were not transfer proof; the follow-up fail-closed bootstrap
+below addresses that distinction.
+
+## Bootstrap #789 — cloud-sync transfer truth
+
+Pinned to PR #789, branch `arena/b03435d7-youtube-uploader`, exact base
+`bddb8385605e38f2698580b84bc98d3a942ed1d3`. It adds exactly four scoped paths:
+the Drive and Dropbox sync workflows, `scripts/one_roof_cloud_sync.py`, and its
+regression test. Automation mode now fails when credentials are absent or no
+release file is available, and Drive success requires provider-returned ID,
+name, and byte-size equality. Local diagnostic mode still reports
+`NOT_CONFIGURED` without attempting a transfer. No publication, history, or
+protected-read authority is added.
+
+The bootstrap `pull_request` lane must run its exact pinned regression suite;
+the `pull_request_target` metadata-only lane deliberately does not grant
+bootstrap authority and may reject changed controls until the documented owner
+bootstrap review/merge step. That result must be reported explicitly, never
+relabelled green or bypassed. Cloud smoke tests used temporary files only and
+cleaned the Dropbox test folder and trashed the Drive test file after readback
+and conflict checks; future scheduled transfer remains unverified until the
+new fail-closed workflows pass with real provider responses.
