@@ -4,17 +4,6 @@
   {
    "channel": "Facebook",
    "ok": false,
-   "score": 70,
-   "verdict": "NOT_PREMIUM_70",
-   "graded_at_utc": "2026-12-20T21:55:06.649748+00:00",
-   "subject": "FB-DRAFT-001",
-   "failed_criteria": [
-    "base_quality_gate_pass"
-   ]
-  },
-  {
-   "channel": "Facebook",
-   "ok": false,
    "score": 10,
    "verdict": "NOT_PREMIUM_10",
    "graded_at_utc": "2026-12-20T22:29:29.248134+00:00",
@@ -1996,7 +1985,16 @@
    "graded_at_utc": "2026-12-21T08:53:38.728463+00:00",
    "subject": "draft",
    "failed_criteria": []
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-21T09:01:49.646792+00:00",
+   "subject": "draft",
+   "failed_criteria": []
   }
  ],
- "updated_at_utc": "2026-12-21T08:53:38.728704+00:00"
+ "updated_at_utc": "2026-12-21T09:01:49.647095+00:00"
 }
