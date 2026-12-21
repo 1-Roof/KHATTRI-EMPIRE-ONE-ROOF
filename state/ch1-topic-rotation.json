@@ -1,6 +1,5 @@
 {
   "used_topic_ids": [
-    "identity-threat",
     "the-rumination-trap",
     "shifting-blame",
     "unspoken-boundaries",
@@ -82,6 +81,7 @@
     "weaponised-competence",
     "physical-safety-loop",
     "shame-as-control",
-    "broken-promise-economy"
+    "broken-promise-economy",
+    "identity-threat"
   ]
 }
