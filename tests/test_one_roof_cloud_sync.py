@@ -42,6 +42,15 @@ class CloudSyncTests(unittest.TestCase):
         self.assertNotIn("rev", providers["dropbox"])
         self.assertNotIn("id", providers["google_drive"])
 
+    def test_automation_mode_fails_closed_when_credentials_are_missing(self):
+        done = self.run_sync(["--file", "toonbaazi/output/tb-s01e01/"
+                              "tb-s01e01-sample-20s-RELEASE.mp4",
+                              "--dropbox", "--require-configured", "--json"])
+        self.assertEqual(done.returncode, 1)
+        report = json.loads(done.stdout)
+        self.assertFalse(report["ok"])
+        self.assertEqual(report["results"][0]["state"], "NOT_CONFIGURED")
+
     def test_dropbox_rejects_a_bad_token_without_lying(self):
         with mock.patch.object(cs, "_post", return_value=(401, b'{"error":"invalid_access_token"}')):
             result = cs.dropbox_sync(ROOT / "render.yaml", "fake")
@@ -53,6 +62,21 @@ class CloudSyncTests(unittest.TestCase):
         with mock.patch.object(cs, "_post", return_value=(200, payload)):
             result = cs.dropbox_sync(ROOT / "render.yaml", "fake")
         self.assertFalse(result["ok"], "size mismatch must not be success")
+
+    def test_drive_success_requires_provider_name_and_exact_size(self):
+        payload = json.dumps({"id": "drive-id", "name": "render.yaml",
+                              "size": str((ROOT / "render.yaml").stat().st_size)}).encode()
+        with mock.patch.object(cs, "_post", return_value=(200, payload)):
+            result = cs.drive_sync(ROOT / "render.yaml", "fake", "folder-id")
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["size_bytes"], int(result["provider_size_bytes"]))
+
+    def test_drive_size_mismatch_is_not_success(self):
+        payload = json.dumps({"id": "drive-id", "name": "render.yaml", "size": "999"}).encode()
+        with mock.patch.object(cs, "_post", return_value=(200, payload)):
+            result = cs.drive_sync(ROOT / "render.yaml", "fake", "folder-id")
+        self.assertFalse(result["ok"])
+        self.assertIn("reason", result)
 
     def test_upload_targets_the_owner_folder(self):
         self.assertEqual(cs.DROPBOX_ROOT, "/KHATTRI-EMPIRE-ONE-ROOF")

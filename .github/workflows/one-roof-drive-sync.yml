@@ -46,7 +46,11 @@ jobs:
           while IFS= read -r -d '' f; do
             found=$((found+1))
             echo "--- $f"
-            python3 -B scripts/one_roof_cloud_sync.py --file "$f" --drive --json || failed=$((failed+1))
+            python3 -B scripts/one_roof_cloud_sync.py --file "$f" --drive --require-configured --json || failed=$((failed+1))
           done < <(find toonbaazi/output ch1/production ch2/production -name '*-RELEASE.mp4' -print0 2>/dev/null)
           echo "files_found=$found failed=$failed"
+          if [ "$found" -eq 0 ]; then
+            echo "::error::No release renders found; cloud sync cannot be reported as successful"
+            exit 1
+          fi
           exit $failed
