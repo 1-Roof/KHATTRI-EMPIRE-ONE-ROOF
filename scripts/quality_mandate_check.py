@@ -143,33 +143,47 @@ def t5_rights():
     (file with sha256 of the asset + platform + intended use + licence basis)."""
     ev_dir = f"{ROOT}/state/rights-evidence"
     os.makedirs(ev_dir, exist_ok=True)
-    synth = f"{ROOT}/scripts/the_visit_rig.py"
     audio = sorted(glob.glob(f"{ROOT}/runtime/ig-memory-flix/reel-the-visit/series/*.wav"))
     recs = []
-    # check synth-code evidence (our own music synthesis = original basis)
-    if os.path.exists(synth):
-        h = hashlib.sha256(open(synth, "rb").read()).hexdigest()
-        p = f"{ev_dir}/music-synthesis.json"
-        if not os.path.exists(p):
-            json.dump({"asset": "RAAT-KE-MEHMAN-v2 score", "basis": "100% own synthesis (make_bed/synth code)",
-                       "synth_code_sha256": h, "platform": "instagram+facebook (agent-managed)",
-                       "intended_use": "reel audio", "licence": "owner-created original",
-                       "recorded": datetime.datetime.utcnow().isoformat()}, open(p, "w"), indent=1)
-        recs.append(("music-synthesis", json.load(open(p))))
-    audio_ok = False
-    if audio:
-        ah = hashlib.sha256(open(audio[-1], "rb").read()).hexdigest()
-        p = f"{ev_dir}/audio-file.json"
-        if not os.path.exists(p):
-            json.dump({"asset": os.path.basename(audio[-1]), "sha256": ah, "derived_from": "music-synthesis evidence",
-                       "platform": "instagram", "intended_use": "reel audio", "licence": "owner-created original"}, open(p, "w"), indent=1)
-        d = json.load(open(p))
-        audio_ok = d.get("sha256") == ah  # evidence must match the actual file
-        recs.append(("audio-file", d))
+    # Evidence must be supplied/reviewed, never fabricated by this checker.
+    # A code hash or generated audio file alone cannot establish licensing.
+    synth_path = f"{ev_dir}/music-synthesis.json"
+    audio_path = f"{ev_dir}/audio-file.json"
+    invalid_receipts = []
+    def read_receipt(path, label):
+        if not os.path.exists(path):
+            return None
+        try:
+            with open(path, encoding="utf-8") as fh:
+                value = json.load(fh)
+            if not isinstance(value, dict):
+                raise ValueError("receipt root must be an object")
+            return value
+        except (OSError, ValueError, UnicodeError):
+            invalid_receipts.append(label)
+            return None
+
+    synth_data = read_receipt(synth_path, "music-synthesis")
+    if synth_data is not None:
+        recs.append(("music-synthesis", synth_data))
+    audio_data = read_receipt(audio_path, "audio-file")
+    if audio_data is not None:
+        recs.append(("audio-file", audio_data))
+
+    actual_audio_hashes = {
+        os.path.basename(path): hashlib.sha256(open(path, "rb").read()).hexdigest()
+        for path in audio
+    }
+    audio_ok = bool(audio_data) and actual_audio_hashes.get(audio_data.get("asset")) == audio_data.get("sha256")
+    # Rights evidence is accepted only with an explicit human review receipt.
+    required_review = ("reviewer_identity", "reviewed_at_utc", "rights_basis_evidence")
+    reviewed = bool(recs) and all(all(item.get(key) for key in required_review) for _, item in recs)
     needed = ["asset", "platform", "intended_use", "licence"]
-    all_verified = bool(recs) and all(all(r.get(k) for k in needed) for _, r in recs) and audio_ok
+    all_verified = (bool(recs) and not invalid_receipts
+                    and all(all(r.get(k) for k in needed) for _, r in recs)
+                    and audio_ok and reviewed)
     rec("T5", "asset-rights-evidence", all_verified, "MECHANICAL",
-        f"evidence artifacts: {len(recs)} ({[n for n, _ in recs]}); sha256-audio-match={audio_ok}",
+        f"evidence artifacts: {len(recs)} ({[n for n, _ in recs]}); invalid={invalid_receipts}; sha256-audio-match={audio_ok}",
         "legal adequacy of 'owner-created original' claim vs third-party similarity = needs human/legal review (UNVERIFIED dimension)")
 
 

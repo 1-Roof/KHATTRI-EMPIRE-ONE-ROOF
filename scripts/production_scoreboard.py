@@ -153,7 +153,9 @@ def ch2_master_media(root: Path = ROOT) -> dict[str, Any]:
     containers outside a ``samples`` directory count.
     """
     found: list[str] = []
-    for directory in ("toonbaazi", "ch3", "artifacts", "output"):
+    # This is specifically the CH2 scoreboard. Videos from CH3, Instagram or
+    # generic artifacts must never satisfy CH2's master prerequisite.
+    for directory in ("toonbaazi",):
         base = root / directory
         if not base.exists():
             continue
@@ -161,12 +163,18 @@ def ch2_master_media(root: Path = ROOT) -> dict[str, Any]:
             if not path.is_file() or path.suffix.lower() not in VIDEO_SUFFIXES:
                 continue
             relative = path.relative_to(root).as_posix()
-            if "sample" in relative.lower() or "fixture" in relative.lower():
+            # Preview/draft/proxy encodes are useful review evidence but are
+            # not a release master. In particular, a filename containing
+            # RELEASE may still be explicitly marked PREVIEW.
+            parts = {part.lower() for part in path.parts}
+            name = path.stem.lower().replace("_", "-").replace(" ", "-")
+            if (parts & {"samples", "fixtures", "previews", "drafts", "proxies"}
+                    or any(token in name for token in ("sample", "fixture", "preview", "draft", "proxy"))):
                 continue
             found.append(relative)
     return {"master_files": sorted(found)[:10], "master_count": len(found),
             "release_possible": bool(found),
-            "rule": "only video containers outside samples/ count as a master"}
+            "rule": "video containers marked sample, fixture, preview, draft or proxy do not count as release masters"}
 
 
 def ch2_review_counts(root: Path = ROOT) -> dict[str, Any]:
