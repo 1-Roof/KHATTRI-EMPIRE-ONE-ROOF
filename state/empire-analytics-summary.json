@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_ANALYTICS_SUMMARY_V1",
-  "updated_at_utc": "2026-12-21T15:39:35+00:00",
+  "updated_at_utc": "2026-12-21T15:40:44+00:00",
   "ok": true,
   "mode": "LIVE_READONLY_SYNC",
   "tracked_videos": 51,
@@ -26,7 +26,7 @@
     "CH3": {
       "status": "OK",
       "tracked_videos": 15,
-      "channel_views": 625,
+      "channel_views": 634,
       "subscribers": 0,
       "top_video_title": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live #Shorts",
       "top_video_views": 11
