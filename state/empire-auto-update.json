@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-21T15:58:43+00:00",
+  "updated_at_utc": "2026-12-21T15:59:49+00:00",
   "ok": false,
   "repository_ok": false,
   "cloud_host": {
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-21T15:58:38.917553+00:00",
+    "generated_at_utc": "2026-12-21T15:59:43.611369+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -85,7 +85,7 @@
   "top_live_signals": [
     {
       "source": "NASA Breaking",
-      "title": "NASA\u2019s Hubble Data Helps Crack Egg-Shaped Dwarf Planet\u2019s Interior"
+      "title": "APOD: 2026 December 21 \u2013 NGC 1365: The Great Barred Spiral Galaxy"
     },
     {
       "source": "Space.com",
@@ -105,7 +105,7 @@
     },
     {
       "source": "NASA Breaking",
-      "title": "APOD: 2026 December 21 \u2013 NGC 1365: The Great Barred Spiral Galaxy"
+      "title": "APOD: 2026 December 20 \u2013 Solstice: A Year of California Sunsets"
     },
     {
       "source": "Space.com",
