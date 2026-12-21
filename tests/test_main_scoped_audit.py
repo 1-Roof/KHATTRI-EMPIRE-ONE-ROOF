@@ -71,15 +71,18 @@ class MainScopedAuditTests(unittest.TestCase):
                     main_audit.verify_live_main_ref(sha, 'token', fetcher=lambda url, tok, r=raw: r)
 
     def test_every_scoped_path_exists_in_the_tree(self):
-        # Root-cause guard (2026-12-21): 12 registered paths did not exist in the
-        # tree (11 were registered without ever being created; IG-DAILY-LATEST.json
-        # was deleted but left registered). verify_main_checkout demands
-        # SCOPED_PATHS | EXCLUDED_PATHS <= tree, so any stale registration turns
-        # every scoped-main run red. This test catches that at unit level.
-        import os
-        missing = [p for p in sorted(scoped.SCOPED_PATHS | scoped.EXCLUDED_PATHS)
-                   if not (ROOT / p).is_file()]
-        self.assertEqual(missing, [], f'scoped/excluded paths missing from tree: {missing}')
+        # Guard stale scoped registrations against the committed Git tree, not
+        # the working directory: scoped_main intentionally checks out only a
+        # sparse subset, while verify_main_checkout validates complete tree
+        # metadata via ls-tree. A filesystem check falsely rejects valid paths
+        # excluded from sparse checkout (e.g. immutable archive artifacts).
+        result = subprocess.run(
+            ['git', '-C', str(ROOT), 'ls-tree', '-r', '--name-only', 'HEAD'],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, timeout=20,
+        )
+        tracked = set(result.stdout.decode('utf-8').splitlines())
+        missing = sorted((scoped.SCOPED_PATHS | scoped.EXCLUDED_PATHS) - tracked)
+        self.assertEqual(missing, [], f'scoped/excluded paths missing from Git tree: {missing}')
 
     def test_workflow_scoped_main_job_is_unprivileged_sparse_and_aligned(self):
         workflow = WORKFLOW.read_text(encoding='utf-8')
