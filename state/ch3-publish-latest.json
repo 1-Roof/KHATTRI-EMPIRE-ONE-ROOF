@@ -1,6 +1,6 @@
 {
   "schema": "CH3_PUBLISH_VERDICT_V1",
   "published": false,
-  "reason": "publish_result_unreadable",
-  "recorded_at_utc": "2026-12-21T14:35:34.075655Z"
+  "reason": "publish_step_did_not_run_this_cycle",
+  "recorded_at_utc": "2026-12-21T14:55:00.147997Z"
 }

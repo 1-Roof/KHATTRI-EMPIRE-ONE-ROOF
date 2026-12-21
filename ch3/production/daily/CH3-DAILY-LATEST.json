@@ -1,42 +1,42 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "a6c07ea71bd7",
-  "edition_index": 79,
-  "title": "Will 2027 be the year that the in-space economy finally takes off? #Shorts",
-  "source_headline": "Will 2027 be the year that the in-space economy finally takes off?",
-  "source_domain": "SPACE.COM",
+  "topic_id": "dec96d63d86e",
+  "edition_index": 80,
+  "title": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy #Shorts",
+  "source_headline": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy",
+  "source_domain": "SCIENCE.NASA.GOV",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-21T14:30:19+00:00",
+  "generated_at": "2026-12-21T14:54:42+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What can you infer from Space.com's report on Will 2027 be the year that the in-space economy finally takes off??",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: Will 2027 be the year that the in-space economy finally takes off?. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What can you infer from Space.com's report on Will 2027 be the year that the in-space economy finally takes off??\n\nCommercial space projects are a key part of creating an in-space economy that operates from Earth to the moon, experts say. But how real are the premises and the promises?\n\nSource: https://www.space.com/space-exploration/private-spaceflight/will-2027-be-the-year-that-the-in-space-economy-finally-takes-off\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What should you look for in APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What should you look for in APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy?\n\nEach day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer.\n\nSource: https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "Will 2027 be the year that the in-space economy finally takes off? #Shorts",
-    "hook": "What can you infer from Space.com's report on Will 2027 be the year that the in-space economy finally takes off??",
-    "caption": "What can you infer from Space.com's report on Will 2027 be the year that the in-space economy finally takes off??\n\nCommercial space projects are a key part of creating an in-space economy that operates from Earth to the moon, experts say. But how real are the premises and the promises?\n\nSource: https://www.space.com/space-exploration/private-spaceflight/will-2027-be-the-year-that-the-in-space-economy-finally-takes-off\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "in-space",
+    "seo_title": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy #Shorts",
+    "hook": "What should you look for in APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy?",
+    "caption": "What should you look for in APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy?\n\nEach day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer.\n\nSource: https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "APOD",
     "search_terms": [
-      "in-space",
-      "economy",
-      "Space",
-      "Will",
-      "year",
-      "finally",
-      "takes",
-      "infer",
-      "com's",
-      "report",
-      "Commercial",
-      "projects"
+      "APOD",
+      "December",
+      "NGC",
+      "Great",
+      "Barred",
+      "Spiral",
+      "Galaxy",
+      "look",
+      "day",
+      "different",
+      "image",
+      "photograph"
     ],
     "hashtags": [
       "#Shorts",
@@ -46,7 +46,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "536109cbab4206f9a4297964bd5dc8ae93ee428802f3317d326d9244a0e4b08a",
+    "source_sha256": "ae1debbe4134771ca08d32440db85655757a097d87bdcc628abaae6b07b83ae1",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -66,47 +66,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "WILL 2027 BE THE YEAR THAT THE IN-SPACE ECONOMY FINALLY TAKES OFF?",
-      "caption": "What can you infer from Space.com's report on Will 2027 be the year that the in-space economy finally takes off??",
-      "narration": "What can you infer from Space.com's report on Will 2027 be the year that the in-space economy finally takes off??",
-      "image_prompt": "Dramatic documentary opening shot visualizing Will 2027 be the year that the in-space economy finally takes off?, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "Will 2027 be the year that the in-space economy finally takes off?"
+      "on_screen": "APOD: 2026 DECEMBER 21 – NGC 1365: THE GREAT BARRED SPIRAL GALAXY",
+      "caption": "What should you look for in APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy?",
+      "narration": "What should you look for in APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy?",
+      "image_prompt": "Dramatic documentary opening shot visualizing APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "COMMERCIAL SPACE PROJECTS ARE",
-      "caption": "Commercial space projects are a key part of creating an in-space economy that operates from Earth to the moon, experts say.",
-      "narration": "Commercial space projects are a key part of creating an in-space economy that operates from Earth to the moon, experts say.",
-      "image_prompt": "Close-up visual scene depicting Commercial space projects are a key part of creating an in-space economy that operates from Earth to the moon, experts say., crisp modern science and technology documentary photography",
-      "editorial_query": "Will 2027 be the year that the in-space economy finally takes off? Commercial space projects are a key part of creating an in-space economy that operates from Earth to the moon, experts say."
+      "on_screen": "EACH DAY A DIFFERENT",
+      "caption": "Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional",
+      "narration": "Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional",
+      "image_prompt": "Close-up visual scene depicting Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional, crisp modern science and technology documentary photography",
+      "editorial_query": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional"
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "BUT HOW REAL ARE",
-      "caption": "But how real are the premises and the promises?",
-      "narration": "But how real are the premises and the promises?",
-      "image_prompt": "Wide atmospheric documentary frame showing But how real are the premises and the promises?, high contrast natural lighting, 8k",
-      "editorial_query": "Will 2027 be the year that the in-space economy finally takes off? But how real are the premises and the promises?"
+      "on_screen": "RESEARCHERS AT NASA BREAKING",
+      "caption": "Researchers at NASA Breaking just published the full findings.",
+      "narration": "Researchers at NASA Breaking just published the full findings.",
+      "image_prompt": "Wide atmospheric documentary frame showing Researchers at NASA Breaking just published the full findings., high contrast natural lighting, 8k",
+      "editorial_query": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy Researchers at NASA Breaking just published the full findings."
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at will 2027 be the year that the in-space economy finally takes off?.",
-      "narration": "That discovery shifts how experts look at will 2027 be the year that the in-space economy finally takes off?.",
-      "image_prompt": "Futuristic cinematic perspective on Will 2027 be the year that the in-space economy finally takes off?, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "Will 2027 be the year that the in-space economy finally takes off? That discovery shifts how experts look at will 2027 be the year that the in-space economy finally takes off?."
+      "caption": "That discovery shifts how experts look at apod: 2026 december 21 – ngc 1365: the great barred spiral galaxy.",
+      "narration": "That discovery shifts how experts look at apod: 2026 december 21 – ngc 1365: the great barred spiral galaxy.",
+      "image_prompt": "Futuristic cinematic perspective on APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy That discovery shifts how experts look at apod: 2026 december 21 – ngc 1365: the great barred spiral galaxy."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "WATCH HOW SPACE.COM CONNECTS",
-      "caption": "Watch how Space.com connects the key evidence behind this.",
-      "narration": "Watch how Space.com connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on Will 2027 be the year that the in-space economy finally takes off?, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "Will 2027 be the year that the in-space economy finally takes off? Watch how Space.com connects the key evidence behind this."
+      "on_screen": "WATCH HOW NASA BREAKING",
+      "caption": "Watch how NASA Breaking connects the key evidence behind this.",
+      "narration": "Watch how NASA Breaking connects the key evidence behind this.",
+      "image_prompt": "Detailed macro analytical lens on APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy Watch how NASA Breaking connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -114,8 +114,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Will 2027 be the year that the in-space economy finally takes off?, cinematic 9:16",
-      "editorial_query": "Will 2027 be the year that the in-space economy finally takes off? What can you infer from Space.com's report on Will 2027 be the year that the in-space economy finally takes off??"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy, cinematic 9:16",
+      "editorial_query": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy What should you look for in APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy?"
     }
   ],
   "voice_roles": [
@@ -128,21 +128,22 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "Will 2027 be the year that the in-space economy finally takes off?",
-        "url": "https://www.space.com/space-exploration/private-spaceflight/will-2027-be-the-year-that-the-in-space-economy-finally-takes-off",
-        "captured_at_utc": "2026-12-21T14:30:19+00:00",
-        "snapshot_text": "Will 2027 be the year that the in-space economy finally takes off? — Commercial space projects are a key part of creating an in-space economy that operates from Earth to the moon, experts say. But how real are the premises and the promises? (Reported via Space.com: https://www.space.com/space-exploration/private-spaceflight/will-2027-be-the-year-that-the-in-space-economy-finally-takes-off)",
-        "content_sha256": "a6c07ea71bd789967092c8691c67b0fd89af195deb7eae1c44f7ab0ca70de546"
+        "title": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy",
+        "url": "https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/",
+        "captured_at_utc": "2026-12-21T14:54:42+00:00",
+        "snapshot_text": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy — Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. (Reported via NASA Breaking: https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/)",
+        "content_sha256": "dec96d63d86e05bd171a10331a6923ec15919b0edc1f07a7432d14617a80fd88"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "Commercial space projects are a key part of creating an in-space economy that operates from Earth to the moon, experts say. But how real are the premises and the promises?",
+        "text": "Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer.",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
-  }
+  },
+  "lead_image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/NGC1365_Bayliss.jpg?w=1024&h=773&fit=clip"
 }
