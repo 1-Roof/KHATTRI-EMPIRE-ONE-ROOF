@@ -960,6 +960,12 @@
       "status": "OK",
       "ts": 1797814045.868317
     },
+    "c4cdfbd19808d8fa35d61109": {
+      "event": "Pipeline Error",
+      "lane": "CH3 (DEEPTRACE)",
+      "status": "ERROR",
+      "ts": 1797814499.121282
+    },
     "c65ffd0fc98695af4ec1c551": {
       "event": "100% L5 GOD TIER \u2022 Upload",
       "lane": "CH3",
@@ -1043,6 +1049,12 @@
       "lane": "CH3",
       "status": "OK",
       "ts": 1797709393.495935
+    },
+    "d828804d35e9fd79f64c4066": {
+      "event": "100% L5 GOD TIER \u2022 Upload",
+      "lane": "CH3",
+      "status": "OK",
+      "ts": 1797814497.526436
     },
     "d85d98cbb4c74f1bb70b0fda": {
       "event": "Pipeline Error",
