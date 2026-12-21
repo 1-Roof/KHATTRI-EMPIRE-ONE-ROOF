@@ -4,9 +4,18 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
+      "signal_id": "a6c07ea71bd7-1",
+      "topic": "Will 2027 be the year that the in-space economy finally takes off? #Shorts",
+      "observed_at_utc": "2026-12-21T14:30:19+00:00",
+      "source_url": "https://www.space.com/space-exploration/private-spaceflight/will-2027-be-the-year-that-the-in-space-economy-finally-takes-off",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "a6c07ea71bd789967092c8691c67b0fd89af195deb7eae1c44f7ab0ca70de546",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
       "signal_id": "dec96d63d86e-1",
       "topic": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy #Shorts",
-      "observed_at_utc": "2026-12-21T14:19:49+00:00",
+      "observed_at_utc": "2026-12-21T10:24:09+00:00",
       "source_url": "https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "dec96d63d86e05bd171a10331a6923ec15919b0edc1f07a7432d14617a80fd88",
