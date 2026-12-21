@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-21T06:26:44+00:00",
+  "updated_at_utc": "2026-12-21T15:34:17+00:00",
   "ok": false,
   "repository_ok": false,
   "cloud_host": {
@@ -18,7 +18,7 @@
   "render_probe": {
     "ok": true,
     "skipped": false,
-    "cloud_percent": 100.0,
+    "cloud_percent": 90.0,
     "source": null,
     "evidence_age_hours": null
   },
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-21T06:26:33.720528+00:00",
+    "generated_at_utc": "2026-12-21T15:34:00.425039+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -79,37 +79,37 @@
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
     "tracked_videos": 51,
-    "total_video_views": 2613
+    "total_video_views": 2588
   },
   "live_signal_count": 7,
   "top_live_signals": [
     {
+      "source": "NASA Breaking",
+      "title": "APOD: 2026 December 21 \u2013 NGC 1365: The Great Barred Spiral Galaxy"
+    },
+    {
       "source": "Space.com",
-      "title": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak (video)"
+      "title": "Hubble watches a star explode | Space photo of the day for Dec. 21, 2026"
     },
     {
       "source": "BBC Technology",
-      "title": "I asked an AI bot to make my phone calls. Here's what happened"
+      "title": "OpenAI shuts down AI model after it created virtual world for 'wedding'"
+    },
+    {
+      "source": "Hacker News",
+      "title": "OpenAI Voyager announced"
     },
     {
       "source": "Ars Technica",
       "title": "PBS station learned \u201cimportant lessons\u201d after losing access to 50TB of data"
     },
     {
-      "source": "Space.com",
-      "title": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the stars from Southern"
-    },
-    {
-      "source": "BBC Technology",
-      "title": "His stunning exam results sparked suspicions of AI cheating - then he was found dead"
-    },
-    {
-      "source": "Ars Technica",
-      "title": "A new era of meaner, stealthier payment card skimming attacks is dawning"
+      "source": "NASA Breaking",
+      "title": "APOD: 2026 December 20 \u2013 Solstice: A Year of California Sunsets"
     },
     {
       "source": "Space.com",
-      "title": "After 'Avengers: Doomsday', Dr Doom is right \u2014 It really is time for Marvel's multiverse to die"
+      "title": "Watch the 1st epic trailer for 'Einstein's Incredible Universe' (exclusive)"
     }
   ],
   "honesty_boundaries": {
