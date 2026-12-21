@@ -2,17 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "channel": "Facebook",
-   "ok": false,
-   "score": 70,
-   "verdict": "NOT_PREMIUM_70",
-   "graded_at_utc": "2026-12-21T00:00:29.958828+00:00",
-   "subject": "FB-DRAFT-001",
-   "failed_criteria": [
-    "base_quality_gate_pass"
-   ]
-  },
-  {
    "channel": "CH3",
    "ok": true,
    "score": 100,
@@ -1886,7 +1875,16 @@
    "graded_at_utc": "2026-12-21T11:01:14.362228+00:00",
    "subject": "IG-DAILY-LATEST",
    "failed_criteria": []
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-21T11:01:34.760235+00:00",
+   "subject": "draft",
+   "failed_criteria": []
   }
  ],
- "updated_at_utc": "2026-12-21T11:01:14.362582+00:00"
+ "updated_at_utc": "2026-12-21T11:01:34.760708+00:00"
 }
