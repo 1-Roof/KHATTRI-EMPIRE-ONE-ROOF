@@ -1,42 +1,42 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "e82eda27606b",
+  "topic_id": "dec96d63d86e",
   "edition_index": 79,
-  "title": "What time will SpaceX launch Starship Flight 16 on double landing test on Dec. #Shorts",
-  "source_headline": "What time will SpaceX launch Starship Flight 16 on double landing test on Dec. 21? (Full mis",
-  "source_domain": "SPACE.COM",
+  "title": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy #Shorts",
+  "source_headline": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy",
+  "source_domain": "SCIENCE.NASA.GOV",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-21T11:32:06+00:00",
+  "generated_at": "2026-12-21T11:39:49+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What can you infer from Space.com's report on What time will SpaceX launch Starship Flight 16 on double landing?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: What time will SpaceX launch Starship Flight 16 on double landing test on Dec.. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What can you infer from Space.com's report on What time will SpaceX launch Starship Flight 16 on double landing?\n\nSpaceX's last Starship flight of 2026 will launch on Dec. 21 to attempt a historic double landing. Here's what time to see it.\n\nSource: https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-launch-double-landing-test-what-time-full-timeline\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What can you infer from NASA Breaking's report on APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What can you infer from NASA Breaking's report on APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy?\n\nEach day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer.\n\nSource: https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "What time will SpaceX launch Starship Flight 16 on double landing test on Dec. #Shorts",
-    "hook": "What can you infer from Space.com's report on What time will SpaceX launch Starship Flight 16 on double landing?",
-    "caption": "What can you infer from Space.com's report on What time will SpaceX launch Starship Flight 16 on double landing?\n\nSpaceX's last Starship flight of 2026 will launch on Dec. 21 to attempt a historic double landing. Here's what time to see it.\n\nSource: https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-launch-double-landing-test-what-time-full-timeline\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "time",
+    "seo_title": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy #Shorts",
+    "hook": "What can you infer from NASA Breaking's report on APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy?",
+    "caption": "What can you infer from NASA Breaking's report on APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy?\n\nEach day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer.\n\nSource: https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "APOD",
     "search_terms": [
-      "time",
-      "will",
-      "launch",
-      "Starship",
-      "Flight",
-      "double",
-      "landing",
-      "SpaceX",
-      "Dec",
-      "Space",
+      "APOD",
+      "December",
+      "NGC",
+      "Great",
+      "Barred",
+      "Spiral",
+      "Galaxy",
+      "NASA",
       "infer",
-      "com's"
+      "Breaking's",
+      "report",
+      "day"
     ],
     "hashtags": [
       "#Shorts",
@@ -46,7 +46,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "7fedfb5d4e0f19baff7c45e00da3188bd388077fbedf8bcf4b0d39229061b503",
+    "source_sha256": "7129ad4cdcfac63cb54100ab7a7760ab60efd8ea77af22c5349b6843ccc00d93",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -66,47 +66,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "WHAT TIME WILL SPACEX LAUNCH STARSHIP FLIGHT 16 ON DOUBLE LANDING",
-      "caption": "What can you infer from Space.com's report on What time will SpaceX launch Starship Flight 16 on double landing?",
-      "narration": "What can you infer from Space.com's report on What time will SpaceX launch Starship Flight 16 on double landing?",
-      "image_prompt": "Dramatic documentary opening shot visualizing What time will SpaceX launch Starship Flight 16 on double landing test on Dec., cinematic editorial photography, moody studio lighting",
-      "editorial_query": "What time will SpaceX launch Starship Flight 16 on double landing test on Dec."
+      "on_screen": "APOD: 2026 DECEMBER 21 – NGC 1365: THE GREAT BARRED SPIRAL GALAXY",
+      "caption": "What can you infer from NASA Breaking's report on APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy?",
+      "narration": "What can you infer from NASA Breaking's report on APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy?",
+      "image_prompt": "Dramatic documentary opening shot visualizing APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "SPACEX'S LAST STARSHIP FLIGHT",
-      "caption": "SpaceX's last Starship flight of 2026 will launch on Dec. 21 to attempt a historic double landing.",
-      "narration": "SpaceX's last Starship flight of 2026 will launch on Dec. 21 to attempt a historic double landing.",
-      "image_prompt": "Close-up visual scene depicting SpaceX's last Starship flight of 2026 will launch on Dec. 21 to attempt a historic double landing., crisp modern science and technology documentary photography",
-      "editorial_query": "What time will SpaceX launch Starship Flight 16 on double landing test on Dec. SpaceX's last Starship flight of 2026 will launch on Dec. 21 to attempt a historic double landing."
+      "on_screen": "EACH DAY A DIFFERENT",
+      "caption": "Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional",
+      "narration": "Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional",
+      "image_prompt": "Close-up visual scene depicting Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional, crisp modern science and technology documentary photography",
+      "editorial_query": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional"
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "HERE'S WHAT TIME TO",
-      "caption": "Here's what time to see it.",
-      "narration": "Here's what time to see it.",
-      "image_prompt": "Wide atmospheric documentary frame showing Here's what time to see it., high contrast natural lighting, 8k",
-      "editorial_query": "What time will SpaceX launch Starship Flight 16 on double landing test on Dec. Here's what time to see it."
+      "on_screen": "RESEARCHERS AT NASA BREAKING",
+      "caption": "Researchers at NASA Breaking just published the full findings.",
+      "narration": "Researchers at NASA Breaking just published the full findings.",
+      "image_prompt": "Wide atmospheric documentary frame showing Researchers at NASA Breaking just published the full findings., high contrast natural lighting, 8k",
+      "editorial_query": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy Researchers at NASA Breaking just published the full findings."
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at what time will spacex launch starship flight 16 on double landing test on dec..",
-      "narration": "That discovery shifts how experts look at what time will spacex launch starship flight 16 on double landing test on dec..",
-      "image_prompt": "Futuristic cinematic perspective on What time will SpaceX launch Starship Flight 16 on double landing test on Dec., dramatic depth of field, rich atmospheric color",
-      "editorial_query": "What time will SpaceX launch Starship Flight 16 on double landing test on Dec. That discovery shifts how experts look at what time will spacex launch starship flight 16 on double landing test on dec.."
+      "caption": "That discovery shifts how experts look at apod: 2026 december 21 – ngc 1365: the great barred spiral galaxy.",
+      "narration": "That discovery shifts how experts look at apod: 2026 december 21 – ngc 1365: the great barred spiral galaxy.",
+      "image_prompt": "Futuristic cinematic perspective on APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy That discovery shifts how experts look at apod: 2026 december 21 – ngc 1365: the great barred spiral galaxy."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "WATCH HOW SPACE.COM CONNECTS",
-      "caption": "Watch how Space.com connects the key evidence behind this.",
-      "narration": "Watch how Space.com connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on What time will SpaceX launch Starship Flight 16 on double landing test on Dec., sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "What time will SpaceX launch Starship Flight 16 on double landing test on Dec. Watch how Space.com connects the key evidence behind this."
+      "on_screen": "WATCH HOW NASA BREAKING",
+      "caption": "Watch how NASA Breaking connects the key evidence behind this.",
+      "narration": "Watch how NASA Breaking connects the key evidence behind this.",
+      "image_prompt": "Detailed macro analytical lens on APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy Watch how NASA Breaking connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -114,8 +114,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing What time will SpaceX launch Starship Flight 16 on double landing test on Dec., cinematic 9:16",
-      "editorial_query": "What time will SpaceX launch Starship Flight 16 on double landing test on Dec. What can you infer from Space.com's report on What time will SpaceX launch Starship Flight 16 on double landing?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy, cinematic 9:16",
+      "editorial_query": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy What can you infer from NASA Breaking's report on APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy?"
     }
   ],
   "voice_roles": [
@@ -128,21 +128,22 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "What time will SpaceX launch Starship Flight 16 on double landing test on Dec.",
-        "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-launch-double-landing-test-what-time-full-timeline",
-        "captured_at_utc": "2026-12-21T11:32:06+00:00",
-        "snapshot_text": "What time will SpaceX launch Starship Flight 16 on double landing test on Dec. 21? (Full mis — SpaceX's last Starship flight of 2026 will launch on Dec. 21 to attempt a historic double landing. Here's what time to see it. (Reported via Space.com: https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-launch-double-landing-test-what-time-full-timeline)",
-        "content_sha256": "e82eda27606b223555404797aba5912a963ada6fc68c7b6f899b28009c82cca5"
+        "title": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy",
+        "url": "https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/",
+        "captured_at_utc": "2026-12-21T11:39:49+00:00",
+        "snapshot_text": "APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy — Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. (Reported via NASA Breaking: https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/)",
+        "content_sha256": "dec96d63d86e05bd171a10331a6923ec15919b0edc1f07a7432d14617a80fd88"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "SpaceX's last Starship flight of 2026 will launch on Dec. 21 to attempt a historic double landing. Here's what time to see it.",
+        "text": "Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer.",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
-  }
+  },
+  "lead_image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/NGC1365_Bayliss.jpg?w=1024&h=773&fit=clip"
 }
