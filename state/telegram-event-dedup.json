@@ -48,12 +48,6 @@
       "status": "OK",
       "ts": 1796975524.770579
     },
-    "1466859770e15473bbead933": {
-      "event": "Pipeline Error",
-      "lane": "FACEBOOK (TOONBAAZI)",
-      "status": "ERROR",
-      "ts": 1796517458.569498
-    },
     "14a798c7d22705480e17ac1d": {
       "event": "100% L5 GOD TIER \u2022 Upload",
       "lane": "CH3",
@@ -89,12 +83,6 @@
       "lane": "EMPIRE AUTO-UPDATE",
       "status": "ERROR",
       "ts": 1796896254.945409
-    },
-    "1d8c9236315854321d4b054a": {
-      "event": "Pipeline Error",
-      "lane": "INSTAGRAM (@VELOCE_DESK)",
-      "status": "ERROR",
-      "ts": 1796515790.191235
     },
     "1e10a97937229b4b0f2f5bc2": {
       "event": "100% L5 GOD TIER \u2022 Reel",
@@ -239,6 +227,12 @@
       "lane": "CH3",
       "status": "OK",
       "ts": 1797588542.371932
+    },
+    "32cfd20e875e390b4e3d2764": {
+      "event": "100% L5 GOD TIER \u2022 Upload",
+      "lane": "CH3",
+      "status": "OK",
+      "ts": 1797887522.837142
     },
     "32de443b78a1245c79a8b745": {
       "event": "Pipeline Error",
@@ -989,6 +983,12 @@
       "lane": "CH3 (DEEPTRACE)",
       "status": "ERROR",
       "ts": 1797871026.607462
+    },
+    "d0172c9e74be064e5d835bd4": {
+      "event": "Pipeline Error",
+      "lane": "CH3 (DEEPTRACE)",
+      "status": "ERROR",
+      "ts": 1797887524.658285
     },
     "d10b0cd83cccd733ee2911d5": {
       "event": "100% L5 GOD TIER \u2022 Upload",
