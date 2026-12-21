@@ -1,11 +1,19 @@
-name: empire-agent-dispatch
+name: Empire bounded autonomous triage (best-effort 30m)
+# GitHub Actions schedules are approximate and can be delayed or dropped. This
+# is recurring best-effort work, not an always-on 24/7 process guarantee.
 on:
   workflow_dispatch:
   schedule:
-    # two-offset cron (GitHub drops events) — 30-min cadence, governor-safe
+    # two-offset cron — best-effort ~30m cadence; actual free-run availability varies
     - cron: "21,51 * * * *"
 permissions:
   contents: read
+  models: read
+
+concurrency:
+  group: empire-agent-cycle
+  cancel-in-progress: false
+
 jobs:
   dispatch:
     runs-on: ubuntu-latest
@@ -22,12 +30,22 @@ jobs:
           key: notif-gov-${{ github.run_id }}
           restore-keys: |
             notif-gov-
-      - name: Dispatch agents (real duty checks)
-        run: python3 scripts/empire_agent_dispatch.py --fast
-      - name: Handoff artifact
+      - name: Run one bounded autonomous triage and handoff
+        id: cycle
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python3 -B scripts/empire_agent_dispatch_cycle.py --write state/empire-agent-cycle.json
+      - name: Upload check and owner-role handoff receipts
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: agent-dispatch-handoff
-          path: state/agent-dispatch-*.json
-          if-no-files-found: ignore
+          name: empire-agent-cycle-${{ github.run_id }}
+          path: |
+            state/agent-dispatch-*.json
+            state/empire-agent-cycle.json
+          if-no-files-found: warn
+          retention-days: 30
