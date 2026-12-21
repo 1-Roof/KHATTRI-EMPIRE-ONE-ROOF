@@ -35,7 +35,7 @@ class RightsEvidenceTests(unittest.TestCase):
         self.assertFalse((self.ev / "audio-file.json").exists())
         self.assertFalse((self.ev / "music-synthesis.json").exists())
 
-    def test_audio_hash_is_bound_to_named_asset_and_human_review(self):
+    def test_matching_metadata_does_not_self_certify_legal_rights(self):
         payload = {
             "asset": "bed.wav",
             "sha256": hashlib.sha256(b"real-audio-bytes").hexdigest(),
@@ -54,7 +54,9 @@ class RightsEvidenceTests(unittest.TestCase):
         })
         (self.ev / "audio-file.json").write_text(json.dumps(payload))
         result = self.run_t5()
-        self.assertTrue(result[2])
+        self.assertFalse(result[2])
+        self.assertEqual(result[6], "UNVERIFIED")
+        self.assertIn("metadata-consistent=True", result[4])
 
     def test_malformed_receipt_fails_closed_without_crashing(self):
         (self.ev / "audio-file.json").write_text("not-json")

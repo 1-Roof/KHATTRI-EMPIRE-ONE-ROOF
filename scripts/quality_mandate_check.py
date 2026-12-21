@@ -175,16 +175,19 @@ def t5_rights():
         for path in audio
     }
     audio_ok = bool(audio_data) and actual_audio_hashes.get(audio_data.get("asset")) == audio_data.get("sha256")
-    # Rights evidence is accepted only with an explicit human review receipt.
+    # These artifacts are self-asserted JSON, not an independent rights
+    # authority. Even a correct hash and plausible reviewer fields cannot
+    # establish a licence or consent automatically. Keep the dimension visibly
+    # UNVERIFIED until a separate trusted clearance integration exists.
     required_review = ("reviewer_identity", "reviewed_at_utc", "rights_basis_evidence")
     reviewed = bool(recs) and all(all(item.get(key) for key in required_review) for _, item in recs)
     needed = ["asset", "platform", "intended_use", "licence"]
-    all_verified = (bool(recs) and not invalid_receipts
-                    and all(all(r.get(k) for k in needed) for _, r in recs)
-                    and audio_ok and reviewed)
-    rec("T5", "asset-rights-evidence", all_verified, "MECHANICAL",
-        f"evidence artifacts: {len(recs)} ({[n for n, _ in recs]}); invalid={invalid_receipts}; sha256-audio-match={audio_ok}",
-        "legal adequacy of 'owner-created original' claim vs third-party similarity = needs human/legal review (UNVERIFIED dimension)")
+    metadata_consistent = (bool(recs) and not invalid_receipts
+                          and all(all(r.get(k) for k in needed) for _, r in recs)
+                          and audio_ok and reviewed)
+    rec("T5", "asset-rights-evidence", False, "MECHANICAL",
+        f"metadata-consistent={metadata_consistent}; artifacts={len(recs)}; invalid={invalid_receipts}; sha256-audio-match={audio_ok}; independent_rights_authority=UNAVAILABLE",
+        "repository JSON cannot independently prove copyright, licence scope or performer consent", "UNVERIFIED")
 
 
 # ---------- T6: STRUCTURAL 5-round distinctness + honest independence disclosure ----------
