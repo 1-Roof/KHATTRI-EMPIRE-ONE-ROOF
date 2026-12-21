@@ -186,7 +186,21 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add -A
           git commit -m "Auto-fix: bytecode, invalid tracked JSON, paper session ledger [skip ci]"
-          git push origin main
+          # Multi-agent repo: main can advance between checkout and this push.
+          # Rebase onto the live tip first, bounded retries (2026-12-21 root-cause
+          # fix: bare push raced and failed on non-fast-forward).
+          for attempt in 1 2 3; do
+            git fetch -q origin main
+            git rebase -q origin/main
+            if git push origin main; then
+              echo "persisted on attempt $attempt"
+              exit 0
+            fi
+            echo "push raced (attempt $attempt); rebasing and retrying"
+            sleep $((attempt * 5))
+          done
+          echo "::error::persist push failed after 3 rebased attempts"
+          exit 1
 
       - name: Auto-merge every green scoped pull request
         if: ${{ inputs.dry_run != true }}

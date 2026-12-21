@@ -749,8 +749,6 @@ class ScopedMetadataTests(unittest.TestCase):
             'tests/test_empire_24x7_watchdog.py',
             'tests/test_instagram_cinema_and_resumable.py',
             'instagram/production/first-post-manifest.json',
-            'instagram/production/drafts/IG-DAILY-LATEST.json',
-            'instagram/production/rendered/IG-DAILY-LATEST.mp4',
             # Control-pinned scripts the batch must correct, named explicitly:
             # these are catalog entries, so CONTROL_PATHS inherits them and only
             # a bootstrap may update them.
