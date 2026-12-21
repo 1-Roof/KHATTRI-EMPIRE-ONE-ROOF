@@ -828,6 +828,12 @@
       "status": "OK",
       "ts": 1796560922.712749
     },
+    "a40c6ad22148c558e37b52b9": {
+      "event": "Pipeline Error",
+      "lane": "INSTAGRAM (@VELOCE_DESK)",
+      "status": "ERROR",
+      "ts": 1797863389.41893
+    },
     "a6dc9625cfdb09884eeb09fa": {
       "event": "Pipeline Error",
       "lane": "CH1 (UNFORTUNATELY HUMAN)",
@@ -839,12 +845,6 @@
       "lane": "CH1 (UNFORTUNATELY HUMAN)",
       "status": "ERROR",
       "ts": 1796838011.52256
-    },
-    "aa91765485211c5cccd1e540": {
-      "event": "Auto-Check Green",
-      "lane": "EMPIRE AUTO-UPDATE",
-      "status": "OK",
-      "ts": 1796476280.448929
     },
     "ab1c448e3f9c8d2a5786500d": {
       "event": "Pipeline Error",
