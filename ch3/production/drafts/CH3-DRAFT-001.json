@@ -1,41 +1,42 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "32d963c86717",
-  "edition_index": 76,
-  "title": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe #Shorts",
+  "topic_id": "6caebc3cbcca",
+  "edition_index": 77,
+  "title": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak #Shorts",
+  "source_headline": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak",
   "source_domain": "SPACE.COM",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-20T19:34:54+00:00",
+  "generated_at": "2026-12-21T00:25:19+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What can you infer from Space.com's report on On this day in space! Dec. 20, 1904: Mount Wilson Observatory is?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What can you infer from Space.com's report on On this day in space! Dec. 20, 1904: Mount Wilson Observatory is?\n\nOn Dec. 20, 1904, the Mount Wilson Observatory was founded in the mountains of Southern California.\n\nSource: https://www.space.com/space-exploration/on-this-day-in-space-december-20-2026\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What should you look for in Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What should you look for in Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak?\n\nSpaceX wanted to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), but a leak in the propellant-loading system nixed that plan.\n\nSource: https://www.space.com/space-exploration/launches-spacecraft/spacex-aborts-starship-flight-16-launch-due-to-pad-fuel-leak-video\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe #Shorts",
-    "hook": "What can you infer from Space.com's report on On this day in space! Dec. 20, 1904: Mount Wilson Observatory is?",
-    "caption": "What can you infer from Space.com's report on On this day in space! Dec. 20, 1904: Mount Wilson Observatory is?\n\nOn Dec. 20, 1904, the Mount Wilson Observatory was founded in the mountains of Southern California.\n\nSource: https://www.space.com/space-exploration/on-this-day-in-space-december-20-2026\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "space",
+    "seo_title": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak #Shorts",
+    "hook": "What should you look for in Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak?",
+    "caption": "What should you look for in Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak?\n\nSpaceX wanted to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), but a leak in the propellant-loading system nixed that plan.\n\nSource: https://www.space.com/space-exploration/launches-spacecraft/spacex-aborts-starship-flight-16-launch-due-to-pad-fuel-leak-video\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "SpaceX",
     "search_terms": [
-      "space",
-      "Dec",
-      "Mount",
-      "Wilson",
-      "Observatory",
-      "day",
-      "founded",
-      "infer",
-      "com's",
-      "report",
-      "mountains",
-      "Southern"
+      "SpaceX",
+      "Starship",
+      "Flight",
+      "launch",
+      "leak",
+      "Abort",
+      "scrubs",
+      "due",
+      "pad",
+      "fuel",
+      "look",
+      "wanted"
     ],
     "hashtags": [
       "#Shorts",
@@ -45,7 +46,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "ef1fd025d31dfb69187f8e604270cf0656132ac69ae57f235d1c70e9257f1ba5",
+    "source_sha256": "f53ddf76ef0577164e3b2f8ee4312111bda72c296178f99a1001647b9a0e65ed",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -65,20 +66,20 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "ON THIS DAY IN SPACE! DEC. 20, 1904: MOUNT WILSON OBSERVATORY IS",
-      "caption": "What can you infer from Space.com's report on On this day in space! Dec. 20, 1904: Mount Wilson Observatory is?",
-      "narration": "What can you infer from Space.com's report on On this day in space! Dec. 20, 1904: Mount Wilson Observatory is?",
-      "image_prompt": "Dramatic documentary opening shot visualizing On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s"
+      "on_screen": "ABORT! SPACEX SCRUBS STARSHIP FLIGHT 16 LAUNCH DUE TO PAD FUEL LEAK",
+      "caption": "What should you look for in Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak?",
+      "narration": "What should you look for in Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "ON DEC 20 1904",
-      "caption": "On Dec. 20, 1904, the Mount Wilson Observatory was founded in the mountains of Southern California.",
-      "narration": "On Dec. 20, 1904, the Mount Wilson Observatory was founded in the mountains of Southern California.",
-      "image_prompt": "Close-up visual scene depicting On Dec. 20, 1904, the Mount Wilson Observatory was founded in the mountains of Southern California., crisp modern science and technology documentary photography",
-      "editorial_query": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s On Dec. 20, 1904, the Mount Wilson Observatory was founded in the mountains of Southern California."
+      "on_screen": "SPACEX WANTED TO LAUNCH",
+      "caption": "SpaceX wanted to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), but a leak in the propellant-loading",
+      "narration": "SpaceX wanted to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), but a leak in the propellant-loading",
+      "image_prompt": "Close-up visual scene depicting SpaceX wanted to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), but a leak in the propellant-loading, crisp modern science and technology documentary photography",
+      "editorial_query": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak SpaceX wanted to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), but a leak in the propellant-loading"
     },
     {
       "shot_id": 3,
@@ -87,16 +88,16 @@
       "caption": "Researchers at Space.com just published the full findings.",
       "narration": "Researchers at Space.com just published the full findings.",
       "image_prompt": "Wide atmospheric documentary frame showing Researchers at Space.com just published the full findings., high contrast natural lighting, 8k",
-      "editorial_query": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s Researchers at Space.com just published the full findings."
+      "editorial_query": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak Researchers at Space.com just published the full findings."
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at on this day in space! dec. 20, 1904: mount wilson observatory is founded in to observe the s.",
-      "narration": "That discovery shifts how experts look at on this day in space! dec. 20, 1904: mount wilson observatory is founded in to observe the s.",
-      "image_prompt": "Futuristic cinematic perspective on On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s That discovery shifts how experts look at on this day in space! dec. 20, 1904: mount wilson observatory is founded in to observe the s."
+      "caption": "That discovery shifts how experts look at abort! spacex scrubs starship flight 16 launch due to pad fuel leak.",
+      "narration": "That discovery shifts how experts look at abort! spacex scrubs starship flight 16 launch due to pad fuel leak.",
+      "image_prompt": "Futuristic cinematic perspective on Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak That discovery shifts how experts look at abort! spacex scrubs starship flight 16 launch due to pad fuel leak."
     },
     {
       "shot_id": 5,
@@ -104,8 +105,8 @@
       "on_screen": "WATCH HOW SPACE.COM CONNECTS",
       "caption": "Watch how Space.com connects the key evidence behind this.",
       "narration": "Watch how Space.com connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s Watch how Space.com connects the key evidence behind this."
+      "image_prompt": "Detailed macro analytical lens on Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak Watch how Space.com connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -113,8 +114,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s, cinematic 9:16",
-      "editorial_query": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s What can you infer from Space.com's report on On this day in space! Dec. 20, 1904: Mount Wilson Observatory is?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak, cinematic 9:16",
+      "editorial_query": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak What should you look for in Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak?"
     }
   ],
   "voice_roles": [
@@ -127,17 +128,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s",
-        "url": "https://www.space.com/space-exploration/on-this-day-in-space-december-20-2026",
-        "captured_at_utc": "2026-12-20T19:34:54+00:00",
-        "snapshot_text": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the s — On Dec. 20, 1904, the Mount Wilson Observatory was founded in the mountains of Southern California. (Reported via Space.com: https://www.space.com/space-exploration/on-this-day-in-space-december-20-2026)",
-        "content_sha256": "32d963c8671731534408c764f5d06445a975cbf3f0c53415f176aeae98927a2f"
+        "title": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak",
+        "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-aborts-starship-flight-16-launch-due-to-pad-fuel-leak-video",
+        "captured_at_utc": "2026-12-21T00:25:19+00:00",
+        "snapshot_text": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak — SpaceX wanted to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), but a leak in the propellant-loading system nixed that plan. (Reported via Space.com: https://www.space.com/space-exploration/launches-spacecraft/spacex-aborts-starship-flight-16-launch-due-to-pad-fuel-leak-video)",
+        "content_sha256": "6caebc3cbccac4f8912739176ad8a6db9f19207db92427bc3e8c5ef252cc5984"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "On Dec. 20, 1904, the Mount Wilson Observatory was founded in the mountains of Southern California.",
+        "text": "SpaceX wanted to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), but a leak in the propellant-loading system nixed that plan.",
         "source_ids": [
           "SRC-LIVE-001"
         ]

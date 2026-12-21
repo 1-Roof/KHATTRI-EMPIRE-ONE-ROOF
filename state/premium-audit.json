@@ -2,16 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "UNVERIFIED_AUTO_SCORE",
-   "graded_at_utc": "2026-12-19T04:13:14.956678+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": [],
-   "human_verified": false
-  },
-  {
    "channel": "CH1",
    "ok": true,
    "score": 100,
@@ -2568,8 +2558,16 @@
    "failed_criteria": [
     "base_quality_gate_pass"
    ]
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-21T00:25:19.356400+00:00",
+   "subject": "draft",
+   "failed_criteria": []
   }
  ],
- "updated_at_utc": "2026-12-21T00:00:29.959269+00:00",
- "warning": "AUTO-SCORES ONLY — NOT HUMAN-VERIFIED. Misleading-green pattern flagged 2026-12-20 (200/200 x score=100). Do not treat as quality proof; full AV review required before any publish/unlist decision."
+ "updated_at_utc": "2026-12-21T00:25:19.356752+00:00"
 }

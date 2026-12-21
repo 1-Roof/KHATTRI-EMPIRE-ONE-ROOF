@@ -4,6 +4,15 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
+      "signal_id": "6caebc3cbcca-1",
+      "topic": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak #Shorts",
+      "observed_at_utc": "2026-12-21T00:25:19+00:00",
+      "source_url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-aborts-starship-flight-16-launch-due-to-pad-fuel-leak-video",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "6caebc3cbccac4f8912739176ad8a6db9f19207db92427bc3e8c5ef252cc5984",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
       "signal_id": "32d963c86717-1",
       "topic": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe #Shorts",
       "observed_at_utc": "2026-12-20T19:34:54+00:00",
