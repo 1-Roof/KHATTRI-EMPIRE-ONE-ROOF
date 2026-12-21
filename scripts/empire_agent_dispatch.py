@@ -37,6 +37,14 @@ def _exists(*rel: str) -> tuple[bool, str]:
     return ok, f"{len(rel)} path(s) {'found' if ok else 'MISSING'}"
 
 
+def _pytest_check(module: str) -> tuple[bool, int, str]:
+    ok, out = _run([sys.executable, "-m", "pytest", "-q", "--no-header",
+                    f"tests/test_{module}.py"], 180)
+    match = re.search(r"(\d+) passed", out)
+    passed = int(match.group(1)) if match else 0
+    return ok and passed > 0, passed, out[-200:]
+
+
 # ---- orchestrator duties (real checks only) --------------------------------
 def master_control(fast: bool) -> dict[str, Any]:
     ok1, o1 = _run([sys.executable, "scripts/empire_coverage_verifier.py"], 180)
@@ -45,9 +53,11 @@ def master_control(fast: bool) -> dict[str, Any]:
         cov = json.loads(o1[o1.index("{"):])
     except Exception:  # noqa: BLE001
         pass
-    ok2, o2 = _run(["git", "status", "--porcelain"], 30)
-    return {"checks": {"coverage": cov.get("covered"), "coverage_ok": cov.get("ok"), "worktree_clean": ok2},
-            "ok": bool(cov.get("ok")), "detail": o1[-120:]}
+    status_ok, status_output = _run(["git", "status", "--porcelain"], 30)
+    clean = status_ok and not status_output.strip()
+    return {"checks": {"coverage": cov.get("covered"), "coverage_ok": cov.get("ok"),
+                        "git_status_available": status_ok, "worktree_clean": clean},
+            "ok": bool(cov.get("ok")) and status_ok, "detail": o1[-120:]}
 
 
 def content_orchestrator(fast: bool) -> dict[str, Any]:
@@ -81,17 +91,58 @@ def engineering_security(fast: bool) -> dict[str, Any]:
 # ---- council pillars ------------------------------------------------------
 def council(fast: bool) -> dict[str, Any]:
     text = (ROOT / "EMPIRE.md").read_text(encoding="utf-8")
+    topic_path = ROOT / "config/instagram-topic-bank.json"
+    try:
+        topics = json.loads(topic_path.read_text(encoding="utf-8")).get("topics", [])
+    except (OSError, ValueError, TypeError):
+        topics = []
+    investigator_ok, investigator_passed, investigator_detail = _pytest_check("empire_mistake_ledger")
+    executioner_ok, executioner_passed, executioner_detail = _pytest_check("owner_publish_lock")
     checks = {
-        "principle_thinker": all(k in text for k in ("BANS", "HIERARCHY", "NON-NEGOTIABLES")),
-        "expansionist": (ROOT / "config/instagram-topic-bank.json").exists(),
-        "outsider": "slideshow" in text and "Wikimedia" in text,  # ban list present + declared
-        "failure_investigator": (STATE / "notification-governor.json").exists() or True,  # state or first-run
-        "executioner": True,
+        "principle_thinker_policy_present": all(k in text for k in ("BANS", "HIERARCHY", "NON-NEGOTIABLES")),
+        "expansionist_topic_bank_valid": isinstance(topics, list) and len(topics) >= 37,
+        "outsider_policy_present": "slideshow" in text and "Wikimedia" in text,
+        "failure_investigator_tests_passed": investigator_ok,
+        "failure_investigator_tests_count": investigator_passed,
+        "executioner_refusal_tests_passed": executioner_ok,
+        "executioner_tests_count": executioner_passed,
     }
-    return {"checks": checks, "ok": all(checks.values()), "detail": "pillar checks"}
+    details = "; ".join(x for x in (investigator_detail, executioner_detail) if x)
+    return {"checks": checks, "ok": all(
+        value for key, value in checks.items() if key.endswith("_passed") or key.endswith("_valid") or key.endswith("_present")
+    ), "detail": details}
 
 
 # ---- channel teams --------------------------------------------------------
+def ch3_feed_wiring(root: Path = ROOT) -> dict[str, Any]:
+    """Check structural wiring plus a recent, exact-draft-bound workflow receipt."""
+    try:
+        feed_source = (root / "scripts" / "ch3_live_feed.py").read_text(encoding="utf-8")
+        workflow = (root / ".github" / "workflows" / "ch3-daily-produce.yml").read_text(encoding="utf-8")
+    except OSError:
+        return {"code_present": False, "workflow_invokes_feed": False,
+                "live_fetch_verified": False, "receipt_failures": ["feed code/workflow missing"]}
+    code_present = "LIVE_FEEDS:" in feed_source and "def fetch_live_items(" in feed_source
+    workflow_invokes = all(token in workflow for token in (
+        "scripts/ch3_live_feed.py", "scripts/ch3_live_fetch_receipt.py",
+        "state/ch3-live-fetch-verification.json",
+    ))
+    receipt_path = root / "state" / "ch3-live-fetch-verification.json"
+    draft_path = root / "ch3" / "production" / "daily" / "CH3-DAILY-LATEST.json"
+    try:
+        root_text = str(root)
+        if root_text not in sys.path:
+            sys.path.insert(0, root_text)
+        from scripts.ch3_live_fetch_receipt import validate_receipt
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        verification = validate_receipt(receipt, draft_path)
+    except (OSError, ValueError, TypeError):
+        verification = {"ok": False, "failures": ["fresh workflow fetch receipt missing/invalid"]}
+    return {"code_present": code_present, "workflow_invokes_feed": workflow_invokes,
+            "live_fetch_verified": verification.get("ok") is True,
+            "receipt_failures": verification.get("failures", [])}
+
+
 def channel_teams(fast: bool) -> dict[str, Any]:
     ok, out = _run([sys.executable, "scripts/channel_agent_manager.py"], 120)
     teams = {}
@@ -106,8 +157,59 @@ def channel_teams(fast: bool) -> dict[str, Any]:
         "instagram": _exists("scripts/instagram_quality_gate.py", "scripts/ig_2_5d_engine.py")[0],
         "facebook": _exists("scripts/facebook_graph_publish.py", "scripts/facebook_crosspost_engine.py", "scripts/facebook_quality_gate.py")[0],
     }
-    return {"checks": {"team_resolution": ok, **{f"{k}_stack": v for k, v in lanes.items()}},
-            "ok": ok and all(lanes.values()), "detail": str(teams)[:120]}
+    # Agent/team wiring is not production proof. Join it to the freshest
+    # production-readiness evidence and carry each channel's real blocked state
+    # and blocker into the handoff rather than letting a code-path PASS imply
+    # that an account is operational or authorized to publish.
+    production: dict[str, Any] = {}
+    production_fresh = False
+    readiness_path = STATE / "production-readiness.json"
+    try:
+        readiness = json.loads(readiness_path.read_text(encoding="utf-8"))
+        from datetime import datetime, timezone
+        stamp = datetime.fromisoformat(str(readiness.get("generated_at_utc", "")).replace("Z", "+00:00"))
+        age_seconds = (datetime.now(timezone.utc) - stamp.astimezone(timezone.utc)).total_seconds()
+        production_fresh = 0 <= age_seconds <= 24 * 60 * 60
+        aliases = {"CH1": "ch1", "CH2": "ch2", "CH3": "ch3",
+                   "FACEBOOK": "facebook", "INSTAGRAM": "instagram"}
+        for lane in readiness.get("lanes", []):
+            key = str(lane.get("lane", "")).upper()
+            if key in aliases:
+                production[aliases[key]] = {
+                    "state": lane.get("live_state", "UNKNOWN"),
+                    "publish_authorized": lane.get("publish_authorized") is True,
+                    "blocker": lane.get("blocker") or "",
+                }
+    except (OSError, ValueError, TypeError, AttributeError):
+        production = {}
+    feed_wiring = ch3_feed_wiring(ROOT)
+    ch3_row = production.get("ch3")
+    if isinstance(ch3_row, dict):
+        ch3_row["research_feed_wiring"] = feed_wiring
+        if (feed_wiring["code_present"] and feed_wiring["workflow_invokes_feed"]
+                and "no live research feed wired" in str(ch3_row.get("blocker", ""))):
+            if feed_wiring["live_fetch_verified"]:
+                ch3_row["blocker"] = (
+                    "fresh workflow fetch and citation coverage verified; independent "
+                    "source truth review remains unverified"
+                )
+            else:
+                ch3_row["blocker"] = (
+                    "feed code + scheduled workflow are wired; fresh fetch receipt "
+                    "missing/invalid and independent source/fact-check remain unverified"
+                )
+    required_channels = {"ch1", "ch2", "ch3", "facebook", "instagram"}
+    production_complete = production_fresh and required_channels <= production.keys()
+    checks = {"team_resolution": ok, **{f"{k}_stack": v for k, v in lanes.items()},
+              "ch3_feed_code_present": feed_wiring["code_present"],
+              "ch3_feed_workflow_invokes": feed_wiring["workflow_invokes_feed"],
+              "ch3_live_fetch_verified": feed_wiring["live_fetch_verified"],
+              "production_snapshot_fresh": production_fresh,
+              "all_five_production_states_present": production_complete}
+    return {"checks": checks,
+            "ok": ok and all(lanes.values()) and production_complete
+                 and feed_wiring["code_present"] and feed_wiring["workflow_invokes_feed"],
+            "production_status": production, "detail": str(teams)[:120]}
 
 
 def hygiene_sync(fast: bool) -> dict[str, Any]:
@@ -168,12 +270,19 @@ def dispatch(fast: bool = False) -> dict[str, Any]:
         "schema": "EMPIRE_AGENT_DISPATCH_V1",
         "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "fast": fast,
+        "execution_scope": "LOCAL_CONTROL_CHECKS_NOT_INDEPENDENT_AGENT_EXECUTION",
+        "agent_workers_verified": 0,
         "lanes_ok": sum(1 for r in results.values() if r.get("ok")),
         "lanes_total": len(results),
         "results": results,
     }
     STATE.mkdir(exist_ok=True)
-    out = STATE / f"agent-dispatch-{time.strftime('%Y%m%d-%H%M')}.json"
+    # Handoffs are immutable history: minute-resolution names could overwrite
+    # one another during retries or concurrent One Roof dispatches. Include a
+    # nanosecond nonce so parallel runs never share a handoff path.
+    out = STATE / (
+        f"agent-dispatch-{time.strftime('%Y%m%d-%H%M%S')}-{time.time_ns()}.json"
+    )
     out.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     summary["handoff_file"] = str(out.relative_to(ROOT))
     return summary
@@ -184,7 +293,14 @@ def digest(summary: dict[str, Any]) -> str:
     for lane, r in summary["results"].items():
         mark = "✅" if r.get("ok") else "🚨"
         parts.append(f"{mark} {lane}")
-    return f"🎖️ AGENT DISPATCH {summary['lanes_ok']}/{summary['lanes_total']} OK • " + " • ".join(parts)
+    prod = summary.get("results", {}).get("channel_teams", {}).get("production_status", {})
+    blocked = [name for name, row in prod.items()
+               if row.get("state") in {"BLOCKED_OPERATIONAL", "BLOCKED_PRODUCTION_NOT_READY",
+                                        "BLOCKED_PUBLISHER_BINDING_OR_AUTHORIZATION",
+                                        "OWNER_PROTECTED_STATUS_ONLY"}
+               or row.get("publish_authorized") is not True]
+    suffix = " • ⚠️ account production blocked: " + ", ".join(sorted(blocked)) if blocked else ""
+    return f"🛡️ EMPIRE CONTROL DISPATCH {summary['lanes_ok']}/{summary['lanes_total']} checks • " + " • ".join(parts) + suffix
 
 
 def main() -> int:
