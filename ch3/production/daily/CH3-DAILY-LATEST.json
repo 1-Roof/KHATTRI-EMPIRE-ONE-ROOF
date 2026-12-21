@@ -6,7 +6,7 @@
   "source_headline": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak",
   "source_domain": "SPACE.COM",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-21T00:32:24+00:00",
+  "generated_at": "2026-12-21T00:41:46+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
@@ -130,7 +130,7 @@
         "source_id": "SRC-LIVE-001",
         "title": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak",
         "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-aborts-starship-flight-16-launch-due-to-pad-fuel-leak-video",
-        "captured_at_utc": "2026-12-21T00:32:24+00:00",
+        "captured_at_utc": "2026-12-21T00:41:46+00:00",
         "snapshot_text": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak — SpaceX wanted to launch the 16th test flight of its Starship megarocket on Sunday afternoon (Dec. 20), but a leak in the propellant-loading system nixed that plan. (Reported via Space.com: https://www.space.com/space-exploration/launches-spacecraft/spacex-aborts-starship-flight-16-launch-due-to-pad-fuel-leak-video)",
         "content_sha256": "6caebc3cbccac4f8912739176ad8a6db9f19207db92427bc3e8c5ef252cc5984"
       }
