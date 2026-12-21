@@ -1,42 +1,42 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "2aceddeb2793",
-  "edition_index": 78,
-  "title": "SpaceX Starship Flight 16 live updates: Starship launch now set for Dec. 21 #Shorts",
-  "source_headline": "SpaceX Starship Flight 16 live updates: Starship launch now set for Dec. 21 after abort",
-  "source_domain": "SPACE.COM",
+  "topic_id": "72dac262f8a6",
+  "edition_index": 79,
+  "title": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element #Shorts",
+  "source_headline": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element",
+  "source_domain": "SCIENCE.NASA.GOV",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-21T05:15:12+00:00",
+  "generated_at": "2026-12-21T05:20:56+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What would you verify first in SpaceX Starship Flight 16 live updates: Starship launch now set for?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: SpaceX Starship Flight 16 live updates: Starship launch now set for Dec. 21. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What would you verify first in SpaceX Starship Flight 16 live updates: Starship launch now set for?\n\nFollow live updates as SpaceX attempts its Starship Flight 16 test flight with first double landings.\n\nSource: https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-20-2026-starship-launch-double-landing-attempt\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer",
+  "hook": "What can you infer from NASA Breaking's report on NASA’s Dragonfly Gears Up to Probe Titan, Element by Element?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: NASA’s Dragonfly Gears Up to Probe Titan, Element by Element. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What can you infer from NASA Breaking's report on NASA’s Dragonfly Gears Up to Probe Titan, Element by Element?\n\nScience instruments for NASA’s Dragonfly continue to arrive at the Johns Hopkins Applied Physics Laboratory (APL), where the rotorcraft is being assembled for its trip to Saturn’s haze-covered moon, Titan. The latest instrument, the Dragonfly Gamma-ray and Neutron Spectrometer (DraGNS), was integrated with the spacecraft in late November.\n\nSource: https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "SpaceX Starship Flight 16 live updates: Starship launch now set for Dec. 21 #Shorts",
-    "hook": "What would you verify first in SpaceX Starship Flight 16 live updates: Starship launch now set for?",
-    "caption": "What would you verify first in SpaceX Starship Flight 16 live updates: Starship launch now set for?\n\nFollow live updates as SpaceX attempts its Starship Flight 16 test flight with first double landings.\n\nSource: https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-20-2026-starship-launch-double-landing-attempt\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer",
-    "primary_keyword": "Starship",
+    "seo_title": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element #Shorts",
+    "hook": "What can you infer from NASA Breaking's report on NASA’s Dragonfly Gears Up to Probe Titan, Element by Element?",
+    "caption": "What can you infer from NASA Breaking's report on NASA’s Dragonfly Gears Up to Probe Titan, Element by Element?\n\nScience instruments for NASA’s Dragonfly continue to arrive at the Johns Hopkins Applied Physics Laboratory (APL), where the rotorcraft is being assembled for its trip to Saturn’s haze-covered moon, Titan. The latest instrument, the Dragonfly Gamma-ray and Neutron Spectrometer (DraGNS), was integrated with the spacecraft in late November.\n\nSource: https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Dragonfly",
     "search_terms": [
-      "Starship",
-      "Flight",
-      "live",
-      "SpaceX",
-      "updates",
-      "first",
-      "launch",
-      "set",
-      "verify",
-      "attempts",
-      "test",
-      "double"
+      "Dragonfly",
+      "Element",
+      "NASA’s",
+      "Titan",
+      "Science",
+      "Gears",
+      "Probe",
+      "NASA",
+      "infer",
+      "Breaking's",
+      "report",
+      "instruments"
     ],
     "hashtags": [
       "#Shorts",
@@ -46,7 +46,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "9c2b623dd96df828bf818af131deea5f918cd6f06f8f3c57f0cd064e524a19f2",
+    "source_sha256": "94775be7ffa1c83eba487614c81f34a9ded5f58069caa4fb2ad0bfec9ce1b500",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -66,47 +66,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "SPACEX STARSHIP FLIGHT 16 LIVE UPDATES: STARSHIP LAUNCH NOW SET FOR",
-      "caption": "What would you verify first in SpaceX Starship Flight 16 live updates: Starship launch now set for?",
-      "narration": "What would you verify first in SpaceX Starship Flight 16 live updates: Starship launch now set for?",
-      "image_prompt": "Dramatic documentary opening shot visualizing SpaceX Starship Flight 16 live updates: Starship launch now set for Dec. 21, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "SpaceX Starship Flight 16 live updates: Starship launch now set for Dec. 21"
+      "on_screen": "NASA’S DRAGONFLY GEARS UP TO PROBE TITAN, ELEMENT BY ELEMENT",
+      "caption": "What can you infer from NASA Breaking's report on NASA’s Dragonfly Gears Up to Probe Titan, Element by Element?",
+      "narration": "What can you infer from NASA Breaking's report on NASA’s Dragonfly Gears Up to Probe Titan, Element by Element?",
+      "image_prompt": "Dramatic documentary opening shot visualizing NASA’s Dragonfly Gears Up to Probe Titan, Element by Element, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "FOLLOW LIVE UPDATES AS",
-      "caption": "Follow live updates as SpaceX attempts its Starship Flight 16 test flight with first double landings.",
-      "narration": "Follow live updates as SpaceX attempts its Starship Flight 16 test flight with first double landings.",
-      "image_prompt": "Close-up visual scene depicting Follow live updates as SpaceX attempts its Starship Flight 16 test flight with first double landings., crisp modern science and technology documentary photography",
-      "editorial_query": "SpaceX Starship Flight 16 live updates: Starship launch now set for Dec. 21 Follow live updates as SpaceX attempts its Starship Flight 16 test flight with first double landings."
+      "on_screen": "SCIENCE INSTRUMENTS FOR NASA’S",
+      "caption": "Science instruments for NASA’s Dragonfly continue to arrive at the Johns Hopkins Applied Physics Laboratory (APL), where the rotorcraft is",
+      "narration": "Science instruments for NASA’s Dragonfly continue to arrive at the Johns Hopkins Applied Physics Laboratory (APL), where the rotorcraft is",
+      "image_prompt": "Close-up visual scene depicting Science instruments for NASA’s Dragonfly continue to arrive at the Johns Hopkins Applied Physics Laboratory (APL), where the rotorcraft is, crisp modern science and technology documentary photography",
+      "editorial_query": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element Science instruments for NASA’s Dragonfly continue to arrive at the Johns Hopkins Applied Physics Laboratory (APL), where the rotorcraft is"
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "RESEARCHERS AT SPACE.COM JUST",
-      "caption": "Researchers at Space.com just published the full findings.",
-      "narration": "Researchers at Space.com just published the full findings.",
-      "image_prompt": "Wide atmospheric documentary frame showing Researchers at Space.com just published the full findings., high contrast natural lighting, 8k",
-      "editorial_query": "SpaceX Starship Flight 16 live updates: Starship launch now set for Dec. 21 Researchers at Space.com just published the full findings."
+      "on_screen": "THE LATEST INSTRUMENT THE",
+      "caption": "The latest instrument, the Dragonfly Gamma-ray and Neutron Spectrometer (DraGNS), was integrated with the spacecraft in late November.",
+      "narration": "The latest instrument, the Dragonfly Gamma-ray and Neutron Spectrometer (DraGNS), was integrated with the spacecraft in late November.",
+      "image_prompt": "Wide atmospheric documentary frame showing The latest instrument, the Dragonfly Gamma-ray and Neutron Spectrometer (DraGNS), was integrated with the spacecraft in late November., high contrast natural lighting, 8k",
+      "editorial_query": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element The latest instrument, the Dragonfly Gamma-ray and Neutron Spectrometer (DraGNS), was integrated with the spacecraft in late November."
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at spacex starship flight 16 live updates: starship launch now set for dec. 21.",
-      "narration": "That discovery shifts how experts look at spacex starship flight 16 live updates: starship launch now set for dec. 21.",
-      "image_prompt": "Futuristic cinematic perspective on SpaceX Starship Flight 16 live updates: Starship launch now set for Dec. 21, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "SpaceX Starship Flight 16 live updates: Starship launch now set for Dec. 21 That discovery shifts how experts look at spacex starship flight 16 live updates: starship launch now set for dec. 21."
+      "caption": "That discovery shifts how experts look at nasa’s dragonfly gears up to probe titan, element by element.",
+      "narration": "That discovery shifts how experts look at nasa’s dragonfly gears up to probe titan, element by element.",
+      "image_prompt": "Futuristic cinematic perspective on NASA’s Dragonfly Gears Up to Probe Titan, Element by Element, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element That discovery shifts how experts look at nasa’s dragonfly gears up to probe titan, element by element."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "WATCH HOW SPACE.COM CONNECTS",
-      "caption": "Watch how Space.com connects the key evidence behind this.",
-      "narration": "Watch how Space.com connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on SpaceX Starship Flight 16 live updates: Starship launch now set for Dec. 21, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "SpaceX Starship Flight 16 live updates: Starship launch now set for Dec. 21 Watch how Space.com connects the key evidence behind this."
+      "on_screen": "WATCH HOW NASA BREAKING",
+      "caption": "Watch how NASA Breaking connects the key evidence behind this.",
+      "narration": "Watch how NASA Breaking connects the key evidence behind this.",
+      "image_prompt": "Detailed macro analytical lens on NASA’s Dragonfly Gears Up to Probe Titan, Element by Element, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element Watch how NASA Breaking connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -114,8 +114,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing SpaceX Starship Flight 16 live updates: Starship launch now set for Dec. 21, cinematic 9:16",
-      "editorial_query": "SpaceX Starship Flight 16 live updates: Starship launch now set for Dec. 21 What would you verify first in SpaceX Starship Flight 16 live updates: Starship launch now set for?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing NASA’s Dragonfly Gears Up to Probe Titan, Element by Element, cinematic 9:16",
+      "editorial_query": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element What can you infer from NASA Breaking's report on NASA’s Dragonfly Gears Up to Probe Titan, Element by Element?"
     }
   ],
   "voice_roles": [
@@ -128,21 +128,22 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "SpaceX Starship Flight 16 live updates: Starship launch now set for Dec. 21",
-        "url": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-20-2026-starship-launch-double-landing-attempt",
-        "captured_at_utc": "2026-12-21T05:15:12+00:00",
-        "snapshot_text": "SpaceX Starship Flight 16 live updates: Starship launch now set for Dec. 21 after abort — Follow live updates as SpaceX attempts its Starship Flight 16 test flight with first double landings. (Reported via Space.com: https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-20-2026-starship-launch-double-landing-attempt)",
-        "content_sha256": "2aceddeb27936a2cd95aaedb12a08686cef39feb62125eaa82d44cc88f312083"
+        "title": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element",
+        "url": "https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/",
+        "captured_at_utc": "2026-12-21T05:20:56+00:00",
+        "snapshot_text": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element — Science instruments for NASA’s Dragonfly continue to arrive at the Johns Hopkins Applied Physics Laboratory (APL), where the rotorcraft is being assembled for its trip to Saturn’s haze-covered moon, Titan. The latest instrument, the Dragonfly Gamma-ray and Neutron Spectrometer (DraGNS), was integrated with the spacecraft in late November. (Reported via NASA Breaking: https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/)",
+        "content_sha256": "72dac262f8a6b3ef9e953a51fd3dbbf2bb32714e2e2741f6e7dd739a1e773278"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "Follow live updates as SpaceX attempts its Starship Flight 16 test flight with first double landings.",
+        "text": "Science instruments for NASA’s Dragonfly continue to arrive at the Johns Hopkins Applied Physics Laboratory (APL), where the rotorcraft is being assembled for its trip to Saturn’s haze-covered moon, Titan. The latest instrument, the Dragonfly Gamma-ray and Neutron Spectrometer (DraGNS), was integrated with the spacecraft in late November.",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
-  }
+  },
+  "lead_image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/dragonfly/DraGNS_Install.jpg?w=1024&h=682&fit=clip"
 }
