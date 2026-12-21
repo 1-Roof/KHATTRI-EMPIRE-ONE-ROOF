@@ -1,6 +1,6 @@
 {
   "schema": "INSTAGRAM_TOPIC_ROTATION_V1",
-  "edition_index": 58,
+  "edition_index": 59,
   "last_topic_id": "ig-ai-workflow-01",
   "used_topic_ids": [
     "ig-ai-workflow-01",
@@ -41,5 +41,5 @@
     "ig-healing-peace-01",
     "ig-dark-emotion-01"
   ],
-  "updated_at": "2026-12-21T00:43:52+00:00"
+  "updated_at": "2026-12-21T00:46:22+00:00"
 }
