@@ -1084,6 +1084,13 @@ class ScopedMetadataTests(unittest.TestCase):
             'state/free-lifetime-stack.json',
             'state/free-lifetime-cloud-backup-receipts.json',
         }
+        expected_changes |= {
+            # Bootstrap #789 registers only the cloud-sync files being changed.
+            '.github/workflows/one-roof-drive-sync.yml',
+            '.github/workflows/one-roof-dropbox-sync.yml',
+            'scripts/one_roof_cloud_sync.py',
+            'tests/test_one_roof_cloud_sync.py',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.
