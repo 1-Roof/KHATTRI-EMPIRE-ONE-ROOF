@@ -1331,6 +1331,32 @@
       "script_sha256": "520eaed427d11fbeb3a7cd4fcd4c7c080d08a65f94e2c3e7963d4030ab9fa128",
       "video_sha256": "19a1580aadaf82145ac53d3aa1ab4caf7bcc1238c77d9238bc663563c88b6c04",
       "voice_cues_count": 0
+    },
+    {
+      "base_assets_count": 8,
+      "base_assets_fingerprint": "2a4453ae3d9812c28052711d4569e31fba6b88e42ac8635dd397b90fe71ef951",
+      "channel": "ch1",
+      "neural_cues_count": 0,
+      "neural_upgrade_fingerprint": "ce865765a702d3c854c2253f29a71390f388650a59799859089669508bb5b6c8",
+      "quality_verdict": "PASS",
+      "recorded_at_utc": "2026-12-21T05:08:56.317526+00:00",
+      "script_id": "broken-promise-economy-long-0:3694c12947b4",
+      "script_sha256": "3694c12947b4f6c50d53555efe1c67beb0a67dafff458f6ce2c5bb60a31d6b33",
+      "video_sha256": "819e797e4f53670c8e91be6474a95487a7442b697ca37989ed97669251ec123d",
+      "voice_cues_count": 0
+    },
+    {
+      "base_assets_count": 8,
+      "base_assets_fingerprint": "a2667c312b8acc03775a89fca41c6bdad19ba96c9982894de1043b914d77b2e1",
+      "channel": "ch1",
+      "neural_cues_count": 0,
+      "neural_upgrade_fingerprint": "ce865765a702d3c854c2253f29a71390f388650a59799859089669508bb5b6c8",
+      "quality_verdict": "PASS",
+      "recorded_at_utc": "2026-12-21T06:43:53.460638+00:00",
+      "script_id": "identity-threat-long-0:2f26cb6c0a9e",
+      "script_sha256": "2f26cb6c0a9e455f51de1d4bf406e015ec42d1cfc20b2c9f5509ecf93a82a5c3",
+      "video_sha256": "b360894b380a96c2062004e43bbc06af05280f3f83fde642d783375286129b24",
+      "voice_cues_count": 0
     }
   ],
   "version": 1

@@ -1,8 +1,8 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-20T21:57:45+00:00",
-  "ok": true,
-  "repository_ok": true,
+  "updated_at_utc": "2026-12-21T06:26:44+00:00",
+  "ok": false,
+  "repository_ok": false,
   "cloud_host": {
     "state": "ATTESTED",
     "ok": true,
@@ -28,10 +28,10 @@
     "removed_dirs": 0
   },
   "auto_test": {
-    "ok": true,
+    "ok": false,
     "skipped": false,
     "tests_ran": 336,
-    "returncode": 0
+    "returncode": 1
   },
   "ci_contract_audit": {
     "ok": true,
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-20T21:57:42.261310+00:00",
+    "generated_at_utc": "2026-12-21T06:26:33.720528+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -79,14 +79,10 @@
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
     "tracked_videos": 51,
-    "total_video_views": 2934
+    "total_video_views": 2613
   },
   "live_signal_count": 7,
   "top_live_signals": [
-    {
-      "source": "NASA Breaking",
-      "title": "APOD: 2026 December 20 \u2013 Solstice: A Year of California Sunsets"
-    },
     {
       "source": "Space.com",
       "title": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak (video)"
@@ -96,20 +92,24 @@
       "title": "I asked an AI bot to make my phone calls. Here's what happened"
     },
     {
-      "source": "Hacker News",
-      "title": "3FS: High Performance Distributed Filesystem"
-    },
-    {
       "source": "Ars Technica",
       "title": "PBS station learned \u201cimportant lessons\u201d after losing access to 50TB of data"
     },
     {
-      "source": "NASA Breaking",
-      "title": "APOD: 2026 December 19 \u2013 Pinhole Panorama Solargraph"
+      "source": "Space.com",
+      "title": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the stars from Southern"
+    },
+    {
+      "source": "BBC Technology",
+      "title": "His stunning exam results sparked suspicions of AI cheating - then he was found dead"
+    },
+    {
+      "source": "Ars Technica",
+      "title": "A new era of meaner, stealthier payment card skimming attacks is dawning"
     },
     {
       "source": "Space.com",
-      "title": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe the stars from Southern"
+      "title": "After 'Avengers: Doomsday', Dr Doom is right \u2014 It really is time for Marvel's multiverse to die"
     }
   ],
   "honesty_boundaries": {

@@ -4,6 +4,42 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
+      "signal_id": "e82eda27606b-1",
+      "topic": "What time will SpaceX launch Starship Flight 16 on double landing test on Dec. #Shorts",
+      "observed_at_utc": "2026-12-21T08:06:52+00:00",
+      "source_url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-launch-double-landing-test-what-time-full-timeline",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "e82eda27606b223555404797aba5912a963ada6fc68c7b6f899b28009c82cca5",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
+      "signal_id": "72dac262f8a6-1",
+      "topic": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element #Shorts",
+      "observed_at_utc": "2026-12-21T05:20:56+00:00",
+      "source_url": "https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "72dac262f8a6b3ef9e953a51fd3dbbf2bb32714e2e2741f6e7dd739a1e773278",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
+      "signal_id": "2aceddeb2793-1",
+      "topic": "SpaceX Starship Flight 16 live updates: Starship launch now set for Dec. 21 #Shorts",
+      "observed_at_utc": "2026-12-21T05:02:02+00:00",
+      "source_url": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-20-2026-starship-launch-double-landing-attempt",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "2aceddeb27936a2cd95aaedb12a08686cef39feb62125eaa82d44cc88f312083",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
+      "signal_id": "6caebc3cbcca-1",
+      "topic": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak #Shorts",
+      "observed_at_utc": "2026-12-21T00:32:24+00:00",
+      "source_url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-aborts-starship-flight-16-launch-due-to-pad-fuel-leak-video",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "6caebc3cbccac4f8912739176ad8a6db9f19207db92427bc3e8c5ef252cc5984",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
       "signal_id": "32d963c86717-1",
       "topic": "On this day in space! Dec. 20, 1904: Mount Wilson Observatory is founded in to observe #Shorts",
       "observed_at_utc": "2026-12-20T19:34:54+00:00",
@@ -11,17 +47,6 @@
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "32d963c8671731534408c764f5d06445a975cbf3f0c53415f176aeae98927a2f",
       "evidence_state": "hash_bound_snapshot"
-    },
-    {
-      "signal_id": "72dac262f8a6-1",
-      "topic": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element #Shorts",
-      "observed_at_utc": "2026-12-20T12:52:04+00:00",
-      "source_url": "https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/",
-      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "72dac262f8a6b3ef9e953a51fd3dbbf2bb32714e2e2741f6e7dd739a1e773278",
-      "evidence_state": "hash_bound_snapshot",
-      "status": "EXCLUDED_BY_OWNER_DIRECTION_2026-12-18",
-      "exclusion_reason": "NASA is never CH3 identity (owner: \"nasa ❌\"); at most a rights-cleared FACT SOURCE with honest attribution. NASA-branded topic titles are outdated conflicting direction — do not produce."
     },
     {
       "signal_id": "4721cd564581-1",

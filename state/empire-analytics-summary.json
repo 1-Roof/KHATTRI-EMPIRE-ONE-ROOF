@@ -1,16 +1,16 @@
 {
   "schema": "EMPIRE_ANALYTICS_SUMMARY_V1",
-  "updated_at_utc": "2026-12-20T21:57:42+00:00",
+  "updated_at_utc": "2026-12-21T06:26:33+00:00",
   "ok": true,
   "mode": "LIVE_READONLY_SYNC",
   "tracked_videos": 51,
-  "total_video_views": 2934,
+  "total_video_views": 2613,
   "total_likes": 19,
   "channels": {
     "CH1": {
       "status": "OK",
       "tracked_videos": 15,
-      "channel_views": 5268,
+      "channel_views": 5185,
       "subscribers": 27,
       "top_video_title": "The Halo Effect: How one impressive trait quietly tricks your brain into trusting everythin… #shorts",
       "top_video_views": 905
@@ -26,10 +26,10 @@
     "CH3": {
       "status": "OK",
       "tracked_videos": 15,
-      "channel_views": 608,
+      "channel_views": 625,
       "subscribers": 0,
-      "top_video_title": "Doomsday is here! 5 sci-fi movies where the world actually does end #Shorts",
-      "top_video_views": 59
+      "top_video_title": "SpaceX launching Starship megarocket's Flight 16 on Dec. 20: Watch it live #Shorts",
+      "top_video_views": 11
     },
     "Instagram": {
       "status": "OK",
