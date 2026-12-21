@@ -8,26 +8,28 @@
     "status": "unavailable_to_token"
   },
   "fail_on_open_critical": true,
-  "generated_at_utc": "2026-12-18T12:46:15.712548+00:00",
+  "generated_at_utc": "2026-12-21T13:30:45.987443+00:00",
   "manifest_changes": {
     "added": [],
-    "changed": [],
+    "changed": [
+      "requirements-test.txt"
+    ],
     "removed": []
   },
   "manifest_count": 3,
   "manifests": {
     ".github/dependabot.yml": "cd8eaaa5040cb6edfda9ed536c67282c3db9e67fe0cc7b863ef3da08792f2b11",
     "config/free-tool-pins.json": "be384b7fea48e04a0c32cc09f6d5078ac881261576165cb40a45b8d8c9c5bba4",
-    "requirements-test.txt": "614dbee66d97d91fde954b42431da7ccd60bb809dc7234cf3364982d84186ead"
+    "requirements-test.txt": "a62b8d77a74325c9494d104673dc275403300c896b07a058ad4c356175d8a4a0"
   },
   "method": "rule_based_baseline",
   "previous_schema": "KHATTRI_DEPENDENCY_REVIEW_BASELINE_V1",
   "rule_verdicts": [
     {
-      "detail": "manifests unchanged",
-      "result": "no_change",
+      "detail": "manifests moved since the last baseline; the reviewed merge dance (tests green, owner marker) is mandatory",
+      "result": "review_required",
       "rule": "manifest_change_requires_green_tests",
-      "triggered": false
+      "triggered": true
     },
     {
       "detail": "alerts unreadable with this token; sweep gate authoritative",
@@ -44,5 +46,5 @@
   ],
   "schema": "KHATTRI_DEPENDENCY_REVIEW_BASELINE_V1",
   "secret_values_included": false,
-  "verdict": "clean"
+  "verdict": "changes_reviewed"
 }
