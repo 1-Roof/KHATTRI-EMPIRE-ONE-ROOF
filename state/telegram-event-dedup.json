@@ -354,12 +354,6 @@
       "status": "ERROR",
       "ts": 1797197502.927337
     },
-    "4a130fde3c5da84fccae1dce": {
-      "event": "Pipeline Error",
-      "lane": "FACEBOOK (TOONBAAZI)",
-      "status": "ERROR",
-      "ts": 1796539037.388218
-    },
     "4a5978076a8bcd6e98bdfdc5": {
       "event": "100% L5 GOD TIER \u2022 Reel",
       "lane": "INSTAGRAM",
@@ -551,6 +545,12 @@
       "lane": "CH1 (UNFORTUNATELY HUMAN)",
       "status": "ERROR",
       "ts": 1797814534.162671
+    },
+    "6521ccae2e74248197b0a892": {
+      "event": "100% L5 GOD TIER \u2022 Upload",
+      "lane": "CH3",
+      "status": "OK",
+      "ts": 1797888838.70274
     },
     "65f1c99ff5165742fe33cfe2": {
       "event": "Pipeline Error",
@@ -994,7 +994,7 @@
       "event": "Pipeline Error",
       "lane": "CH3 (DEEPTRACE)",
       "status": "ERROR",
-      "ts": 1797888033.003269
+      "ts": 1797888840.509054
     },
     "d10b0cd83cccd733ee2911d5": {
       "event": "100% L5 GOD TIER \u2022 Upload",

@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "b7b84d65f9a7-1",
-      "topic": "NASA Learned How to Fly Spacecraft for Decades on Single Tank of Fuel #Shorts",
-      "observed_at_utc": "2026-12-21T21:13:29+00:00",
-      "source_url": "https://science.nasa.gov/missions/lro/how-to-fly-moon-spacecraft-for-decades-on-single-tank-of-fuel/",
+      "signal_id": "0e44baed4225-1",
+      "topic": "NASA Looks Ahead to Moon Base Mission Control #Shorts",
+      "observed_at_utc": "2026-12-21T21:27:35+00:00",
+      "source_url": "https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "b7b84d65f9a7fce8e9b98547f3c7fcc8129239a767c87023d642f295e6d7b90c",
+      "snapshot_sha256": "0e44baed422546862463ec75f3eb2259a9060de79c75ac6c6ecdf9319afe8c7e",
       "evidence_state": "hash_bound_snapshot"
     },
     {
