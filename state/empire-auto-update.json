@@ -1,8 +1,8 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-20T21:57:45+00:00",
-  "ok": true,
-  "repository_ok": true,
+  "updated_at_utc": "2026-12-21T05:47:39+00:00",
+  "ok": false,
+  "repository_ok": false,
   "cloud_host": {
     "state": "ATTESTED",
     "ok": true,
@@ -18,7 +18,7 @@
   "render_probe": {
     "ok": true,
     "skipped": false,
-    "cloud_percent": 100.0,
+    "cloud_percent": 90.0,
     "source": null,
     "evidence_age_hours": null
   },
@@ -28,10 +28,10 @@
     "removed_dirs": 0
   },
   "auto_test": {
-    "ok": true,
+    "ok": false,
     "skipped": false,
     "tests_ran": 336,
-    "returncode": 0
+    "returncode": 1
   },
   "ci_contract_audit": {
     "ok": true,
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-20T21:57:42.261310+00:00",
+    "generated_at_utc": "2026-12-21T05:47:34.857427+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -79,7 +79,7 @@
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
     "tracked_videos": 51,
-    "total_video_views": 2934
+    "total_video_views": 2615
   },
   "live_signal_count": 7,
   "top_live_signals": [
@@ -97,7 +97,7 @@
     },
     {
       "source": "Hacker News",
-      "title": "3FS: High Performance Distributed Filesystem"
+      "title": "Anthropic to block Claude from being used to pretrain new AI models"
     },
     {
       "source": "Ars Technica",
