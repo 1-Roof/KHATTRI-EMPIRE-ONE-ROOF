@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-21T16:00:54+00:00",
+  "updated_at_utc": "2026-12-21T16:02:30+00:00",
   "ok": false,
   "repository_ok": false,
   "cloud_host": {
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-21T16:00:51.162331+00:00",
+    "generated_at_utc": "2026-12-21T16:02:19.953309+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -96,10 +96,6 @@
       "title": "China vows measures against US laws to restrict AI chip exports"
     },
     {
-      "source": "Hacker News",
-      "title": "Anthropic Wants to End Humanity's Good Fortunes"
-    },
-    {
       "source": "Ars Technica",
       "title": "PBS station learned \u201cimportant lessons\u201d after losing access to 50TB of data"
     },
@@ -110,6 +106,10 @@
     {
       "source": "Space.com",
       "title": "Watch the 1st epic trailer for 'Einstein's Incredible Universe' (exclusive)"
+    },
+    {
+      "source": "BBC Technology",
+      "title": "OpenAI shuts down AI model after it created virtual world for 'wedding'"
     }
   ],
   "honesty_boundaries": {
