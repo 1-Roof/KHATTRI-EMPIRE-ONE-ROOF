@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "a14e623f7b7e-1",
-      "topic": "NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior #Shorts",
-      "observed_at_utc": "2026-12-21T16:21:40+00:00",
-      "source_url": "https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/",
+      "signal_id": "3d5ce71cc757-1",
+      "topic": "Hubble watches a star explode | Space photo of the day for Dec. 21, 2026 #Shorts",
+      "observed_at_utc": "2026-12-21T16:29:40+00:00",
+      "source_url": "https://www.space.com/astronomy/hubble-space-telescope/hubble-watches-a-star-explode-space-photo-of-the-day-for-dec-21-2026",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "a14e623f7b7ef1066b71b37ab77b03c6ea4cdfba7c1a5e8c8b1002e3ba05a4d9",
+      "snapshot_sha256": "3d5ce71cc757a6d716b8fb4da97b297673438446598c2b32c0ebca16c8f06d50",
       "evidence_state": "hash_bound_snapshot"
     },
     {

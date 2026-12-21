@@ -1,42 +1,42 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "a14e623f7b7e",
+  "topic_id": "3d5ce71cc757",
   "edition_index": 80,
-  "title": "NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior #Shorts",
-  "source_headline": "NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior",
-  "source_domain": "SCIENCE.NASA.GOV",
+  "title": "Hubble watches a star explode | Space photo of the day for Dec. 21, 2026 #Shorts",
+  "source_headline": "Hubble watches a star explode | Space photo of the day for Dec. 21, 2026",
+  "source_domain": "SPACE.COM",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-21T16:21:40+00:00",
+  "generated_at": "2026-12-21T16:29:40+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What should you look for in NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What should you look for in NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior?\n\nHaumea is a tough egg to crack, but data collected by Hubble is helping unscramble some of this dwarf planet’s perplexing nature.\n\nSource: https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What should you look for in Hubble watches a star explode | Space photo of the day for Dec. 21?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: Hubble watches a star explode | Space photo of the day for Dec. 21, 2026. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What should you look for in Hubble watches a star explode | Space photo of the day for Dec. 21?\n\nA Hubble Space Telescope image of the supernova 2023ONO inside of the galaxy ESO 480-G11.\n\nSource: https://www.space.com/astronomy/hubble-space-telescope/hubble-watches-a-star-explode-space-photo-of-the-day-for-dec-21-2026\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior #Shorts",
-    "hook": "What should you look for in NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior?",
-    "caption": "What should you look for in NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior?\n\nHaumea is a tough egg to crack, but data collected by Hubble is helping unscramble some of this dwarf planet’s perplexing nature.\n\nSource: https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "Hubble",
+    "seo_title": "Hubble watches a star explode | Space photo of the day for Dec. 21, 2026 #Shorts",
+    "hook": "What should you look for in Hubble watches a star explode | Space photo of the day for Dec. 21?",
+    "caption": "What should you look for in Hubble watches a star explode | Space photo of the day for Dec. 21?\n\nA Hubble Space Telescope image of the supernova 2023ONO inside of the galaxy ESO 480-G11.\n\nSource: https://www.space.com/astronomy/hubble-space-telescope/hubble-watches-a-star-explode-space-photo-of-the-day-for-dec-21-2026\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Space",
     "search_terms": [
+      "Space",
       "Hubble",
-      "Data",
-      "Crack",
-      "Dwarf",
-      "Planet’s",
-      "NASA’s",
-      "Helps",
-      "Egg-Shaped",
-      "Interior",
+      "watches",
+      "star",
+      "explode",
+      "photo",
+      "day",
+      "Dec",
       "look",
-      "Haumea",
-      "tough"
+      "Telescope",
+      "image",
+      "supernova"
     ],
     "hashtags": [
       "#Shorts",
@@ -46,7 +46,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "5bbc85ff6362e62b93ad3cc1134fefe5d307dce8c33dccb94966c5a684729a33",
+    "source_sha256": "38c16da4fd58d47f6e3a9319f3a4082eb23423cf0fe13089bd66e6ca55cc13ac",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -66,47 +66,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "NASA’S HUBBLE DATA HELPS CRACK EGG-SHAPED DWARF PLANET’S INTERIOR",
-      "caption": "What should you look for in NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior?",
-      "narration": "What should you look for in NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior?",
-      "image_prompt": "Dramatic documentary opening shot visualizing NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior"
+      "on_screen": "HUBBLE WATCHES A STAR EXPLODE | SPACE PHOTO OF THE DAY FOR DEC. 21",
+      "caption": "What should you look for in Hubble watches a star explode | Space photo of the day for Dec. 21?",
+      "narration": "What should you look for in Hubble watches a star explode | Space photo of the day for Dec. 21?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Hubble watches a star explode | Space photo of the day for Dec. 21, 2026, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Hubble watches a star explode | Space photo of the day for Dec. 21, 2026"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "HAUMEA IS A TOUGH",
-      "caption": "Haumea is a tough egg to crack, but data collected by Hubble is helping unscramble some of this dwarf planet’s perplexing nature.",
-      "narration": "Haumea is a tough egg to crack, but data collected by Hubble is helping unscramble some of this dwarf planet’s perplexing nature.",
-      "image_prompt": "Close-up visual scene depicting Haumea is a tough egg to crack, but data collected by Hubble is helping unscramble some of this dwarf planet’s perplexing nature., crisp modern science and technology documentary photography",
-      "editorial_query": "NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior Haumea is a tough egg to crack, but data collected by Hubble is helping unscramble some of this dwarf planet’s perplexing nature."
+      "on_screen": "A HUBBLE SPACE TELESCOPE",
+      "caption": "A Hubble Space Telescope image of the supernova 2023ONO inside of the galaxy ESO 480-G11.",
+      "narration": "A Hubble Space Telescope image of the supernova 2023ONO inside of the galaxy ESO 480-G11.",
+      "image_prompt": "Close-up visual scene depicting A Hubble Space Telescope image of the supernova 2023ONO inside of the galaxy ESO 480-G11., crisp modern science and technology documentary photography",
+      "editorial_query": "Hubble watches a star explode | Space photo of the day for Dec. 21, 2026 A Hubble Space Telescope image of the supernova 2023ONO inside of the galaxy ESO 480-G11."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "RESEARCHERS AT NASA BREAKING",
-      "caption": "Researchers at NASA Breaking just published the full findings.",
-      "narration": "Researchers at NASA Breaking just published the full findings.",
-      "image_prompt": "Wide atmospheric documentary frame showing Researchers at NASA Breaking just published the full findings., high contrast natural lighting, 8k",
-      "editorial_query": "NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior Researchers at NASA Breaking just published the full findings."
+      "on_screen": "RESEARCHERS AT SPACE.COM JUST",
+      "caption": "Researchers at Space.com just published the full findings.",
+      "narration": "Researchers at Space.com just published the full findings.",
+      "image_prompt": "Wide atmospheric documentary frame showing Researchers at Space.com just published the full findings., high contrast natural lighting, 8k",
+      "editorial_query": "Hubble watches a star explode | Space photo of the day for Dec. 21, 2026 Researchers at Space.com just published the full findings."
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at nasa’s hubble data helps crack egg-shaped dwarf planet’s interior.",
-      "narration": "That discovery shifts how experts look at nasa’s hubble data helps crack egg-shaped dwarf planet’s interior.",
-      "image_prompt": "Futuristic cinematic perspective on NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior That discovery shifts how experts look at nasa’s hubble data helps crack egg-shaped dwarf planet’s interior."
+      "caption": "That discovery shifts how experts look at hubble watches a star explode | space photo of the day for dec. 21, 2026.",
+      "narration": "That discovery shifts how experts look at hubble watches a star explode | space photo of the day for dec. 21, 2026.",
+      "image_prompt": "Futuristic cinematic perspective on Hubble watches a star explode | Space photo of the day for Dec. 21, 2026, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "Hubble watches a star explode | Space photo of the day for Dec. 21, 2026 That discovery shifts how experts look at hubble watches a star explode | space photo of the day for dec. 21, 2026."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "WATCH HOW NASA BREAKING",
-      "caption": "Watch how NASA Breaking connects the key evidence behind this.",
-      "narration": "Watch how NASA Breaking connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior Watch how NASA Breaking connects the key evidence behind this."
+      "on_screen": "WATCH HOW SPACE.COM CONNECTS",
+      "caption": "Watch how Space.com connects the key evidence behind this.",
+      "narration": "Watch how Space.com connects the key evidence behind this.",
+      "image_prompt": "Detailed macro analytical lens on Hubble watches a star explode | Space photo of the day for Dec. 21, 2026, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Hubble watches a star explode | Space photo of the day for Dec. 21, 2026 Watch how Space.com connects the key evidence behind this."
     },
     {
       "shot_id": 6,
@@ -114,8 +114,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior, cinematic 9:16",
-      "editorial_query": "NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior What should you look for in NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Hubble watches a star explode | Space photo of the day for Dec. 21, 2026, cinematic 9:16",
+      "editorial_query": "Hubble watches a star explode | Space photo of the day for Dec. 21, 2026 What should you look for in Hubble watches a star explode | Space photo of the day for Dec. 21?"
     }
   ],
   "voice_roles": [
@@ -128,22 +128,21 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior",
-        "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/",
-        "captured_at_utc": "2026-12-21T16:21:40+00:00",
-        "snapshot_text": "NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior — Haumea is a tough egg to crack, but data collected by Hubble is helping unscramble some of this dwarf planet’s perplexing nature. (Reported via NASA Breaking: https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/)",
-        "content_sha256": "a14e623f7b7ef1066b71b37ab77b03c6ea4cdfba7c1a5e8c8b1002e3ba05a4d9"
+        "title": "Hubble watches a star explode | Space photo of the day for Dec. 21, 2026",
+        "url": "https://www.space.com/astronomy/hubble-space-telescope/hubble-watches-a-star-explode-space-photo-of-the-day-for-dec-21-2026",
+        "captured_at_utc": "2026-12-21T16:29:40+00:00",
+        "snapshot_text": "Hubble watches a star explode | Space photo of the day for Dec. 21, 2026 — A Hubble Space Telescope image of the supernova 2023ONO inside of the galaxy ESO 480-G11. (Reported via Space.com: https://www.space.com/astronomy/hubble-space-telescope/hubble-watches-a-star-explode-space-photo-of-the-day-for-dec-21-2026)",
+        "content_sha256": "3d5ce71cc757a6d716b8fb4da97b297673438446598c2b32c0ebca16c8f06d50"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "Haumea is a tough egg to crack, but data collected by Hubble is helping unscramble some of this dwarf planet’s perplexing nature.",
+        "text": "A Hubble Space Telescope image of the supernova 2023ONO inside of the galaxy ESO 480-G11.",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
-  },
-  "lead_image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/12/STScI-01M9ZSM10K0Q3HS7Q1QBWN955D.tif?w=1024&h=576&fit=clip"
+  }
 }
