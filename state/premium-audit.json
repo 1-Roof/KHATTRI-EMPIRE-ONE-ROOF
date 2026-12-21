@@ -6,23 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "UNVERIFIED_AUTO_SCORE",
-   "graded_at_utc": "2026-12-20T00:27:19.368863+00:00",
-   "subject": "manufactured-urgency-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/manufactured-urgency-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   },
-   "human_verified": false
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "UNVERIFIED_AUTO_SCORE",
    "graded_at_utc": "2026-12-20T00:35:08.523594+00:00",
    "subject": "relationship-audit-long-0",
    "failed_criteria": [],
@@ -2302,6 +2285,15 @@
    "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-21T04:33:54.408583+00:00",
    "subject": "IG-DAILY-LATEST",
+   "failed_criteria": []
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-21T04:34:39.019417+00:00",
+   "subject": "draft",
    "failed_criteria": []
   },
   {
