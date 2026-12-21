@@ -2,17 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "channel": "Facebook",
-   "ok": false,
-   "score": 70,
-   "verdict": "NOT_PREMIUM_70",
-   "graded_at_utc": "2026-12-19T23:00:33.641774+00:00",
-   "subject": "FB-DRAFT-001",
-   "failed_criteria": [
-    "base_quality_gate_pass"
-   ]
-  },
-  {
    "channel": "Instagram",
    "ok": true,
    "score": 100,
@@ -2366,7 +2355,16 @@
    "graded_at_utc": "2026-12-21T03:54:21.804157+00:00",
    "subject": "draft",
    "failed_criteria": []
+  },
+  {
+   "channel": "CH3",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-21T04:01:30.191257+00:00",
+   "subject": "draft",
+   "failed_criteria": []
   }
  ],
- "updated_at_utc": "2026-12-21T03:54:21.804474+00:00"
+ "updated_at_utc": "2026-12-21T04:01:30.191494+00:00"
 }
