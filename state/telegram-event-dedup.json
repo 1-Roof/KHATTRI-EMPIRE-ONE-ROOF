@@ -624,6 +624,12 @@
       "status": "ERROR",
       "ts": 1797821524.857808
     },
+    "73bba7ef7d02fab23850bdee": {
+      "event": "100% L5 GOD TIER \u2022 Upload",
+      "lane": "CH3",
+      "status": "OK",
+      "ts": 1797889269.425199
+    },
     "740ae3d898002a8ce777b9f0": {
       "event": "100% L5 GOD TIER \u2022 Upload",
       "lane": "CH3",
@@ -701,12 +707,6 @@
       "lane": "CH3",
       "status": "OK",
       "ts": 1797442931.854937
-    },
-    "84d60d92bd1dfa3452015439": {
-      "event": "Pipeline Error",
-      "lane": "FACEBOOK (TOONBAAZI)",
-      "status": "ERROR",
-      "ts": 1796542691.528243
     },
     "855fcaa6ecc8915ae77b061d": {
       "event": "24x7 Reel Auto-Published",
@@ -994,7 +994,7 @@
       "event": "Pipeline Error",
       "lane": "CH3 (DEEPTRACE)",
       "status": "ERROR",
-      "ts": 1797888840.509054
+      "ts": 1797889270.552632
     },
     "d10b0cd83cccd733ee2911d5": {
       "event": "100% L5 GOD TIER \u2022 Upload",
