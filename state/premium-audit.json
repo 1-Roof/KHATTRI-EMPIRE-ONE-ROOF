@@ -2,16 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "UNVERIFIED_AUTO_SCORE",
-   "graded_at_utc": "2026-12-19T15:13:24.819283+00:00",
-   "subject": "draft",
-   "failed_criteria": [],
-   "human_verified": false
-  },
-  {
    "channel": "CH1",
    "ok": true,
    "score": 100,
@@ -2547,7 +2537,16 @@
    "graded_at_utc": "2026-12-21T01:15:08.386741+00:00",
    "subject": "IG-DAILY-LATEST",
    "failed_criteria": []
+  },
+  {
+   "channel": "Instagram",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-21T01:17:37.934469+00:00",
+   "subject": "IG-DAILY-LATEST",
+   "failed_criteria": []
   }
  ],
- "updated_at_utc": "2026-12-21T01:15:08.387172+00:00"
+ "updated_at_utc": "2026-12-21T01:17:37.934847+00:00"
 }
