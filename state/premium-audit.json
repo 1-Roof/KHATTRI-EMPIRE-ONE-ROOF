@@ -6,36 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "UNVERIFIED_AUTO_SCORE",
-   "graded_at_utc": "2026-12-19T14:25:36.306653+00:00",
-   "subject": "draft",
-   "failed_criteria": [],
-   "human_verified": false
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "UNVERIFIED_AUTO_SCORE",
-   "graded_at_utc": "2026-12-19T14:34:44.166454+00:00",
-   "subject": "draft",
-   "failed_criteria": [],
-   "human_verified": false
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "UNVERIFIED_AUTO_SCORE",
-   "graded_at_utc": "2026-12-19T14:41:20.115026+00:00",
-   "subject": "draft",
-   "failed_criteria": [],
-   "human_verified": false
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "UNVERIFIED_AUTO_SCORE",
    "graded_at_utc": "2026-12-19T14:50:20.904647+00:00",
    "subject": "draft",
    "failed_criteria": [],
@@ -2499,6 +2469,22 @@
    "failed_criteria": []
   },
   {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-21T01:02:28.598573+00:00",
+   "subject": "shame-as-control-long-0",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/shame-as-control-long-0.mp4",
+    "shots": 8,
+    "distinct_source_images": 8,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
+  },
+  {
    "channel": "Instagram",
    "ok": true,
    "score": 100,
@@ -2517,6 +2503,22 @@
    "failed_criteria": []
   },
   {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-21T01:05:02.222151+00:00",
+   "subject": "shame-as-control-short-1",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/shame-as-control-short-1.mp4",
+    "shots": 5,
+    "distinct_source_images": 5,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
+  },
+  {
    "channel": "Instagram",
    "ok": true,
    "score": 100,
@@ -2533,7 +2535,23 @@
    "graded_at_utc": "2026-12-21T01:07:08.860553+00:00",
    "subject": "IG-DAILY-LATEST",
    "failed_criteria": []
+  },
+  {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-21T01:08:02.985053+00:00",
+   "subject": "shame-as-control-short-2",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/shame-as-control-short-2.mp4",
+    "shots": 5,
+    "distinct_source_images": 5,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
   }
  ],
- "updated_at_utc": "2026-12-21T01:07:08.861011+00:00"
+ "updated_at_utc": "2026-12-21T01:08:02.985521+00:00"
 }
