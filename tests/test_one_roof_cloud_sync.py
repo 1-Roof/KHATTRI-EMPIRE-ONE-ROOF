@@ -27,14 +27,21 @@ class CloudSyncTests(unittest.TestCase):
                               cwd=ROOT, capture_output=True, text=True,
                               timeout=180, env=clean)
 
+    def run_sync_with_temp_file(self, args, env=None):
+        """Use self-contained input so scoped sparse checkouts need no media blobs."""
+        with tempfile.TemporaryDirectory(prefix="cloud-sync-test-") as temp_dir:
+            media = Path(temp_dir) / "sample.mp4"
+            media.write_bytes(b"test media bytes")
+            args = [str(media) if item == "__TEST_MEDIA__" else item for item in args]
+            return self.run_sync(args, env)
+
     def test_missing_file_refuses(self):
         done = self.run_sync(["--file", "nope.mp4"])
         self.assertEqual(done.returncode, 2)
         self.assertFalse(json.loads(done.stdout)["ok"])
 
     def test_absent_credentials_report_not_configured_and_never_upload(self):
-        done = self.run_sync(["--file", "toonbaazi/output/tb-s01e01/"
-                              "tb-s01e01-sample-20s-RELEASE.mp4"])
+        done = self.run_sync_with_temp_file(["--file", "__TEST_MEDIA__"])
         report = json.loads(done.stdout)
         providers = {r["provider"]: r for r in report["results"]}
         self.assertEqual(providers["dropbox"]["state"], "NOT_CONFIGURED")
@@ -43,9 +50,8 @@ class CloudSyncTests(unittest.TestCase):
         self.assertNotIn("id", providers["google_drive"])
 
     def test_automation_mode_fails_closed_when_credentials_are_missing(self):
-        done = self.run_sync(["--file", "toonbaazi/output/tb-s01e01/"
-                              "tb-s01e01-sample-20s-RELEASE.mp4",
-                              "--dropbox", "--require-configured", "--json"])
+        done = self.run_sync_with_temp_file(["--file", "__TEST_MEDIA__",
+                                             "--dropbox", "--require-configured", "--json"])
         self.assertEqual(done.returncode, 1)
         report = json.loads(done.stdout)
         self.assertFalse(report["ok"])
