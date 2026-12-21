@@ -70,6 +70,17 @@ class MainScopedAuditTests(unittest.TestCase):
                 with self.assertRaises(scoped.ScopeError):
                     main_audit.verify_live_main_ref(sha, 'token', fetcher=lambda url, tok, r=raw: r)
 
+    def test_every_scoped_path_exists_in_the_tree(self):
+        # Root-cause guard (2026-12-21): 12 registered paths did not exist in the
+        # tree (11 were registered without ever being created; IG-DAILY-LATEST.json
+        # was deleted but left registered). verify_main_checkout demands
+        # SCOPED_PATHS | EXCLUDED_PATHS <= tree, so any stale registration turns
+        # every scoped-main run red. This test catches that at unit level.
+        import os
+        missing = [p for p in sorted(scoped.SCOPED_PATHS | scoped.EXCLUDED_PATHS)
+                   if not (ROOT / p).is_file()]
+        self.assertEqual(missing, [], f'scoped/excluded paths missing from tree: {missing}')
+
     def test_workflow_scoped_main_job_is_unprivileged_sparse_and_aligned(self):
         workflow = WORKFLOW.read_text(encoding='utf-8')
         self.assertIn('\n  scoped_main:\n', workflow)
