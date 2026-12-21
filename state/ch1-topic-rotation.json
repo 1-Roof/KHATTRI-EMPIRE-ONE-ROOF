@@ -1,5 +1,6 @@
 {
   "used_topic_ids": [
+    "threat-of-exit",
     "tone-policing",
     "reward-drift",
     "asymmetric-transparency",
@@ -81,7 +82,6 @@
     "the-rumination-trap",
     "shifting-blame",
     "unspoken-boundaries",
-    "phased-artificial-scarcity",
-    "threat-of-exit"
+    "phased-artificial-scarcity"
   ]
 }
