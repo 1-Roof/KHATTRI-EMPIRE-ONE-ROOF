@@ -1,0 +1,41 @@
+name: Full test suite on every pull request
+
+# scoped-pr checks an allowlisted sparse tree, so most test files never ran
+# before a merge. This job runs all of them on the merge result. Failures that
+# main already has are listed but do not block; anything new does.
+# Read-only token, no secrets, nothing published.
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-full-tests-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  full_tests:
+    name: full-tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      # The merge commit and its first parent, which is the main it lands on.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.11"
+      - name: Install the test runner and the libraries the tests import
+        run: >-
+          python -m pip install --quiet --disable-pip-version-check
+          -r requirements-test.txt
+          pytest-xdist==3.9.0 numpy==2.4.6 cryptography==51.0.1
+      - name: Run every test and block what this pull request broke
+        run: python -B scripts/pr_full_tests.py --base HEAD^1 --summary "$GITHUB_STEP_SUMMARY"

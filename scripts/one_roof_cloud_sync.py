@@ -9,9 +9,16 @@ unless the provider returned the uploaded size back.
 Usage:
   one_roof_cloud_sync.py --file PATH [--drive] [--dropbox] [--json]
 Env:
-  DROPBOX_TOKEN            long-lived Dropbox access token
-  GOOGLE_DRIVE_SA_JSON     service-account JSON (raw string)
+  DROPBOX_TOKEN            JSON {"app_key", "app_secret", "refresh_token"}, or a
+                           plain access token (Dropbox expires those in hours)
+  GOOGLE_DRIVE_SA_JSON     JSON {"type": "authorized_user", "client_id",
+                           "client_secret", "refresh_token"}, or a
+                           service-account key
   GOOGLE_DRIVE_FOLDER_ID   destination folder id
+
+A service account has no storage of its own, so Google refuses its uploads to a
+personal My Drive folder. It only works with a Workspace shared drive; use the
+authorized_user form otherwise. scripts/cloud_sync_setup.py creates all three.
 """
 from __future__ import annotations
 
@@ -27,6 +34,7 @@ import urllib.request
 from pathlib import Path
 
 DROPBOX_UPLOAD = "https://content.dropboxapi.com/2/files/upload"
+DROPBOX_TOKEN_URL = "https://api.dropbox.com/oauth2/token"
 DROPBOX_ROOT = "/KHATTRI-EMPIRE-ONE-ROOF"
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 DRIVE_FILES = "https://www.googleapis.com/drive/v3/files"
@@ -41,6 +49,35 @@ def _post(url: str, data: bytes, headers: dict[str, str], timeout: int = 120) ->
             return resp.status, resp.read()
     except urllib.error.HTTPError as exc:
         return exc.code, exc.read()[:500]
+
+
+def _refresh(url: str, form: dict[str, str]) -> tuple[str | None, dict]:
+    """Return (access token, {}) or (None, why the provider refused)."""
+    status, body = _post(url, urllib.parse.urlencode(form).encode(),
+                         {"Content-Type": "application/x-www-form-urlencoded"})
+    try:
+        doc = json.loads(body)
+    except ValueError:
+        doc = {}
+    token = doc.get("access_token") if isinstance(doc, dict) else None
+    if status == 200 and isinstance(token, str) and token:
+        return token, {}
+    # Only the error code: a token response must never reach a public log.
+    code = doc.get("error") if isinstance(doc, dict) else None
+    return None, {"status": status,
+                  "reason": f"token exchange failed {code if isinstance(code, str) else ''}".strip()}
+
+
+def _dropbox_token(secret: str) -> tuple[str | None, dict]:
+    if not secret.startswith("{"):
+        return secret, {}
+    try:
+        doc = json.loads(secret)
+        form = {"grant_type": "refresh_token", "refresh_token": doc["refresh_token"],
+                "client_id": doc["app_key"], "client_secret": doc["app_secret"]}
+    except (ValueError, KeyError):
+        return None, {"reason": "DROPBOX_TOKEN is not valid refresh-token JSON"}
+    return _refresh(DROPBOX_TOKEN_URL, form)
 
 
 def dropbox_sync(path: Path, token: str) -> dict:
@@ -60,12 +97,22 @@ def dropbox_sync(path: Path, token: str) -> dict:
             "size_bytes": doc.get("size"), "content_hash": doc.get("content_hash")}
 
 
-def _drive_token(sa_json: str) -> str | None:
+def _drive_token(secret: str) -> tuple[str | None, dict]:
+    try:
+        sa = json.loads(secret)
+        if sa.get("type") == "authorized_user":
+            return _refresh(TOKEN_URL, {
+                "grant_type": "refresh_token", "refresh_token": sa["refresh_token"],
+                "client_id": sa["client_id"], "client_secret": sa["client_secret"]})
+        return _service_account_token(sa)
+    except (ValueError, KeyError, AttributeError):
+        return None, {"reason": "GOOGLE_DRIVE_SA_JSON is not a usable credential"}
+
+
+def _service_account_token(sa: dict) -> tuple[str | None, dict]:
     import base64
-    import hashlib
     import time
 
-    sa = json.loads(sa_json)
     now = int(time.time())
     header = base64.urlsafe_b64encode(json.dumps({"alg": "RS256", "typ": "JWT"}).encode()).rstrip(b"=")
     claim = base64.urlsafe_b64encode(json.dumps({
@@ -78,19 +125,14 @@ def _drive_token(sa_json: str) -> str | None:
         from cryptography.hazmat.primitives import hashes, serialization
         from cryptography.hazmat.primitives.asymmetric import padding
     except ImportError:
-        return None
+        return None, {"reason": "cryptography library is not installed"}
     key = serialization.load_pem_private_key(sa["private_key"].encode(), password=None)
     signature = key.sign(signing_input, padding.PKCS1v15(), hashes.SHA256())
     assertion = (signing_input + b"." +
                  base64.urlsafe_b64encode(signature).rstrip(b"=")).decode()
-    form = urllib.parse.urlencode({
+    return _refresh(TOKEN_URL, {
         "grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer",
-        "assertion": assertion}).encode()
-    status, body = _post(TOKEN_URL, form,
-                         {"Content-Type": "application/x-www-form-urlencoded"})
-    if status != 200:
-        return None
-    return json.loads(body).get("access_token")
+        "assertion": assertion})
 
 
 def _drive_existing(path: Path, token: str, folder_id: str) -> dict | None:
@@ -178,12 +220,14 @@ def main() -> int:
     results = []
 
     if want_all or args.dropbox:
-        token = os.environ.get("DROPBOX_TOKEN", "").strip()
-        if not token:
+        secret = os.environ.get("DROPBOX_TOKEN", "").strip()
+        if not secret:
             results.append({"provider": "dropbox", "ok": True, "state": "NOT_CONFIGURED",
                             "reason": "DROPBOX_TOKEN secret is absent; nothing was uploaded"})
         else:
-            results.append(dropbox_sync(path, token))
+            token, why = _dropbox_token(secret)
+            results.append(dropbox_sync(path, token) if token else
+                           {"provider": "dropbox", "ok": False, **why})
 
     if want_all or args.drive:
         sa = os.environ.get("GOOGLE_DRIVE_SA_JSON", "").strip()
@@ -192,10 +236,9 @@ def main() -> int:
             results.append({"provider": "google_drive", "ok": True, "state": "NOT_CONFIGURED",
                             "reason": "GOOGLE_DRIVE_SA_JSON or GOOGLE_DRIVE_FOLDER_ID absent"})
         else:
-            token = _drive_token(sa)
+            token, why = _drive_token(sa)
             results.append(drive_sync(path, token, folder) if token else
-                           {"provider": "google_drive", "ok": False,
-                            "reason": "service-account token exchange failed"})
+                           {"provider": "google_drive", "ok": False, **why})
 
     failed = [r for r in results if r.get("ok") is False]
     missing_config = [r for r in results if r.get("state") == "NOT_CONFIGURED"]

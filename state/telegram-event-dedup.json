@@ -12,6 +12,12 @@
       "status": "OK",
       "ts": 1797571824.065423
     },
+    "045a410fbdaacc975732b9ff": {
+      "event": "Pipeline Error",
+      "lane": "FACEBOOK (TOONBAAZI)",
+      "status": "ERROR",
+      "ts": 1797982642.428462
+    },
     "06fbcf702250cc3dcb566841": {
       "event": "100% L5 GOD TIER \u2022 Upload",
       "lane": "CH3",
@@ -1049,12 +1055,6 @@
       "lane": "CH3 (DEEPTRACE)",
       "status": "ERROR",
       "ts": 1797399796.410284
-    },
-    "d9d34585755cee42f8d28256": {
-      "event": "Auto-Check Green",
-      "lane": "EMPIRE AUTO-UPDATE",
-      "status": "OK",
-      "ts": 1796546014.058299
     },
     "daf4725aac59fb12ad6a39b2": {
       "event": "100% L5 GOD TIER \u2022 Upload",
