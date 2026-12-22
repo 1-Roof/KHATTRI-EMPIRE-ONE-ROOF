@@ -37,6 +37,7 @@ import argparse
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 from typing import Any, Callable
@@ -329,6 +330,23 @@ CALLERS: dict[str, Callable[[dict[str, Any], str, str, str], str]] = {
 }
 
 
+# Hop id -> monotonic time until which it is tried last. Process-local on
+# purpose: a new run always starts by trusting the owner's order again.
+COOLDOWN_SECONDS = 300.0
+_RESTING: dict[str, float] = {}
+
+
+def _ordered(chain: tuple[dict[str, Any], ...]) -> list[dict[str, Any]]:
+    """Owner order, with hops that just failed moved to the back, never dropped.
+
+    This is the routing that won the harness council
+    (scripts/brain_chain_proof.py --council): it answers as often as the plain
+    chain and stops paying the timeout of a dead brain on every single task.
+    """
+    now = time.monotonic()
+    return sorted(chain, key=lambda p: _RESTING.get(p["id"], 0.0) > now)
+
+
 def generate(prompt: str, system: str = "", *, max_hops: int | None = None) -> dict[str, Any]:
     """Try each wired provider in order. Returns text plus an honest trail.
 
@@ -340,7 +358,7 @@ def generate(prompt: str, system: str = "", *, max_hops: int | None = None) -> d
         return {"ok": False, "text": "", "provider": None, "trail": [], "reason": "empty_prompt"}
     trail: list[dict[str, Any]] = []
     chain = PROVIDERS if max_hops is None else PROVIDERS[:max_hops]
-    for provider in chain:
+    for provider in _ordered(chain):
         key, env_name = _key_for(provider)
         if not key:
             trail.append({"id": provider["id"], "state": "WIRED_NO_KEY"})
@@ -349,6 +367,7 @@ def generate(prompt: str, system: str = "", *, max_hops: int | None = None) -> d
             text = (CALLERS[provider["id"]](provider, key, prompt, system) or "").strip()
         except urllib.error.HTTPError as exc:  # quota, 401, 429 …
             trail.append({"id": provider["id"], "state": "FAILED", "reason": f"http_{exc.code}"})
+            _RESTING[provider["id"]] = time.monotonic() + COOLDOWN_SECONDS
             continue
         except (urllib.error.URLError, OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
             # Keep what the provider actually said. A bare exception class name
@@ -356,10 +375,13 @@ def generate(prompt: str, system: str = "", *, max_hops: int | None = None) -> d
             detail = str(exc).strip() or type(exc).__name__
             trail.append({"id": provider["id"], "state": "FAILED",
                           "reason": detail[:300], "error": type(exc).__name__})
+            _RESTING[provider["id"]] = time.monotonic() + COOLDOWN_SECONDS
             continue
         if not text:
             trail.append({"id": provider["id"], "state": "FAILED", "reason": "empty_text"})
+            _RESTING[provider["id"]] = time.monotonic() + COOLDOWN_SECONDS
             continue
+        _RESTING.pop(provider["id"], None)
         trail.append({"id": provider["id"], "state": "OK", "env_present": env_name})
         return {"ok": True, "text": text, "provider": provider["id"], "model": provider["model"],
                 "trail": trail, "paid": False}

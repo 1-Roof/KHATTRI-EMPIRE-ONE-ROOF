@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from scripts import brain_chain_proof as brain  # noqa: E402
 from scripts import free_llm_adapter as adapter  # noqa: E402
 
 
@@ -72,6 +73,8 @@ class ProviderWiringTests(unittest.TestCase):
 
 class FailoverTests(unittest.TestCase):
     def setUp(self):
+        adapter._RESTING.clear()
+        self.addCleanup(adapter._RESTING.clear)
         for provider in adapter.PROVIDERS:
             for key in provider["env"]:
                 os.environ.pop(key, None)
@@ -317,6 +320,80 @@ class KeepGoingPastBillingWallTests(unittest.TestCase):
         self.assertIsNotNone(captured.get("ua"))
         self.assertNotIn("Python-urllib", captured["ua"])
         self.assertIn("KhattriEmpireBrain", captured["ua"])
+
+
+class CooldownTests(unittest.TestCase):
+    """A brain that just failed is tried last, and never dropped."""
+
+    def setUp(self):
+        adapter._RESTING.clear()
+        self.addCleanup(adapter._RESTING.clear)
+        self.calls: list[str] = []
+        self.down: set[str] = {"gemini"}
+
+        def fake(provider, key, prompt, system):
+            self.calls.append(provider["id"])
+            if provider["id"] in self.down:
+                raise OSError("down")
+            return "ok"
+
+        for patcher in (mock.patch.object(adapter, "_key_for", lambda p: ("k", "K")),
+                        mock.patch.dict(adapter.CALLERS, {p["id"]: fake for p in adapter.PROVIDERS})):
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def test_dead_brain_costs_one_call_not_one_per_task(self):
+        for _ in range(5):
+            self.assertTrue(adapter.generate("x")["ok"])
+        self.assertEqual(self.calls.count("gemini"), 1)
+
+    def test_resting_brain_is_still_used_when_every_other_brain_is_down(self):
+        adapter.generate("x")
+        self.down = {p["id"] for p in adapter.PROVIDERS} - {"gemini"}
+        self.assertEqual(adapter.generate("x")["provider"], "gemini")
+        self.assertNotIn("gemini", adapter._RESTING)
+
+    def test_owner_order_returns_after_the_rest(self):
+        adapter.generate("x")
+        with mock.patch.object(adapter.time, "monotonic",
+                               return_value=max(adapter._RESTING.values()) + 1):
+            self.assertEqual([p["id"] for p in adapter._ordered(adapter.PROVIDERS)],
+                             [p["id"] for p in adapter.PROVIDERS])
+
+
+class MasterBrainTests(unittest.TestCase):
+    @staticmethod
+    def fetch(render=True, route="active"):
+        def reply(url):
+            if url == brain.RENDER_URL:
+                if not render:
+                    raise OSError("down")
+                return {"live": True}
+            return {"workflows": [{"path": p, "state": route} for p in brain.RENDER_DOWN_ROUTE]}
+        return reply
+
+    def test_render_down_is_carried_by_github_only_when_the_route_is_active(self):
+        self.assertEqual(brain.failover(self.fetch())["verdict"], "RENDER_UP")
+        self.assertEqual(brain.failover(self.fetch(render=False))["verdict"], "GITHUB_ROUTE_CARRIES_ON")
+        self.assertEqual(brain.failover(self.fetch(render=False, route="disabled_manually"))["verdict"],
+                         "NO_PROVEN_ROUTE")
+
+    def test_council_picks_the_shipped_routing_and_leaves_no_trace(self):
+        before = (dict(adapter.CALLERS), dict(adapter._RESTING), adapter._key_for)
+        result = brain.council(tasks=4)
+        self.assertEqual(result["winner"], "chain_with_cooldown")
+        self.assertEqual(len(result["rows"]), 5)
+        self.assertTrue(all(r["by_outage"]["every_brain_down"]["answered"] == 0 for r in result["rows"]))
+        self.assertEqual(before, (dict(adapter.CALLERS), dict(adapter._RESTING), adapter._key_for))
+
+    def test_a_check_that_crashes_is_a_failure_not_a_pass(self):
+        ok = mock.Mock(return_value=[])
+        with mock.patch.multiple(brain, _check_hierarchy=mock.Mock(side_effect=KeyError("x"), __name__="_check_hierarchy"),
+                                 _check_pipelines=ok, _check_gates=ok, _check_plan_claims=ok,
+                                 _check_duplicates=ok):
+            result = brain.detective()
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["findings"][0]["area"], "hierarchy")
 
 
 if __name__ == "__main__":

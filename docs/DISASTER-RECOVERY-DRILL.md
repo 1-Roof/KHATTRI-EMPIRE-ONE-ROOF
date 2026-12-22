@@ -32,3 +32,26 @@ Before executing a live restore from the protected Drive snapshot:
 2. Prepare a brand-new empty isolated destination outside the live repository.
 3. Keep external publishing, credential access, and all cloud/laptop mutations disabled.
 4. Verify owner-only permissions, archive SHA-256, manifest counts, and offline gates.
+
+## If Render goes down
+
+Render serves the `/one-roof` page. Production, the brain and the checks run as
+GitHub Actions on free runners, so they do not need it. The `detective` job in
+`empire-ai-brain-proof.yml` probes Render from GitHub about every three hours
+(GitHub can delay or drop scheduled runs) and prints one of:
+
+- `RENDER_UP`
+- `GITHUB_ROUTE_CARRIES_ON`: Render is down, the backup workflows are active.
+- `NO_PROVEN_ROUTE`: the job fails; look at it.
+
+The web page itself has no second host. While Render is down, read the job summary
+or `docs/ONE-ROOF-STATUS.md` on GitHub instead.
+
+A full copy of every branch and tag was made on 2026-12-22 (Drive folder
+`EMPIRE-FRESH-BACKUP-2026-12-22`, 16 parts). To restore:
+
+```bash
+sha256sum -c SHA256SUMS-PARTS.txt
+cat empire-allbranches-20261222.bundle.part* > all.bundle
+git clone all.bundle restored
+```
