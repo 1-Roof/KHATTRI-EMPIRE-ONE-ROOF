@@ -462,3 +462,17 @@ a read-only token that is not saved, and gets no secret. It does not replace
 `scoped-pr`: the path allowlist, the owner authorization and `scoped-final` work
 as before, and the auto-merge job now requires both checks. No publish,
 protected-read or history authority is added.
+
+## Bootstrap #800 — CH3 plates, CH2 mouth rig, A/V gate, Instagram topics
+
+Pinned to PR #800, branch `arena/3ea223b9-khattri-empire-one-roof`, exact base
+`5fbd87f7e60474a70bf36cf8a80d909332baaa38`. It adds 43 exact scoped paths and no
+pattern: `BOOTSTRAP_ALLOWED_CHANGES` in `scripts/scoped_pr_validation.py` lists
+them. They are the painted CH3 plates and their manifest, the CH2 mouth-rig,
+voice-clean and sound-mix scripts with their EP01 evidence, the full-video A/V
+gate and its test, and the Instagram Memory Flix topics, stills and evidence.
+
+`config/instagram-topic-bank.json` is not added: the name fence blocks it, and the
+fence is unchanged. The new topics live in `config/instagram-memory-flix-topics.json`.
+The scoped regression list does not change; `full-tests` runs every test file. No
+publish, protected-read or history authority is added.

@@ -45,17 +45,18 @@ CONTROL_PATHS = frozenset({
 # Single-use bootstrap. Only this exact pull_request identity may update scoped
 # controls and the identity-bearing files listed below.
 #
-# Re-pinned for PR #799: register the cloud-sync setup, the full-suite PR gate and
-# their tests. The bootstrap only adds these five named source paths; it does not
-# loosen authorization, publishing, protected-read, or history gates.
-BOOTSTRAP_PR = 799
-BOOTSTRAP_BRANCH = 'arena/21ddb707-khattri-empire-one-roof'
-BOOTSTRAP_BASE = '8772efbb38d271e79fb554becf09310909e2bf47'
+# Re-pinned for PR #800: register the CH3 painted plates, the CH2 mouth rig and
+# review tools, the full-video A/V gate and the Instagram identity topics. The
+# bootstrap only adds named paths; it does not loosen authorization, publishing,
+# protected-read, or history gates.
+BOOTSTRAP_PR = 800
+BOOTSTRAP_BRANCH = 'arena/3ea223b9-khattri-empire-one-roof'
+BOOTSTRAP_BASE = '5fbd87f7e60474a70bf36cf8a80d909332baaa38'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', 'd49ac2cbc351ef349b273d4edfc8540845891dbc'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '6bd12cff67f3492db346ef2fbbba56190a8d43e6'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'c0216513143c6b72949462c9075ba30fbcd98654'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', '7f65c4e2c73ac0dc52985213e3210e566a97ae79'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -429,6 +430,50 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'scripts/pr_full_tests.py',
     'tests/test_cloud_sync_setup.py',
     'tests/test_pr_full_tests.py',
+    # Bootstrap #800: CH3 plates, CH2 mouth rig, A/V gate, Instagram topics.
+    'ch3/assets/plates/climate_ocean.jpg',
+    'ch3/assets/plates/data_desk.jpg',
+    'ch3/assets/plates/earth_orbit.jpg',
+    'ch3/assets/plates/galaxy.jpg',
+    'ch3/assets/plates/mars.jpg',
+    'ch3/assets/plates/mission_control.jpg',
+    'ch3/assets/plates/moon_base.jpg',
+    'ch3/assets/plates/plates.json',
+    'ch3/assets/plates/rocket_launch.jpg',
+    'ch3/assets/plates/science_lab.jpg',
+    'ch3/assets/plates/server_room.jpg',
+    'config/channel-agent-teams.json',
+    'config/instagram-memory-flix-topics.json',
+    'docs/STYLE-REF-LEARNINGS.md',
+    'instagram/production/drafts/IG-DRAFT-001.json',
+    'instagram/production/evidence/IG-PAPERBOAT-01-av-gate.json',
+    'instagram/production/evidence/IG-PAPERBOAT-01-viewing.json',
+    'instagram/production/keyframes/ig-healing-paperboat-01/a1.jpg',
+    'instagram/production/keyframes/ig-healing-paperboat-01/a2.jpg',
+    'instagram/production/keyframes/ig-healing-paperboat-01/a3.jpg',
+    'instagram/production/keyframes/ig-healing-paperboat-01/a4.jpg',
+    'instagram/production/keyframes/ig-healing-paperboat-01/b1.jpg',
+    'instagram/production/keyframes/ig-healing-paperboat-01/b2.jpg',
+    'instagram/production/keyframes/ig-healing-paperboat-01/b3.jpg',
+    'instagram/production/keyframes/ig-healing-paperboat-01/b4.jpg',
+    'instagram/production/keyframes/ig-healing-paperboat-01/scenes.json',
+    'scripts/av_full_video_review_gate.py',
+    'scripts/ch2_2d_rig_engine.py',
+    'scripts/ch2_ep01_sound_mix.py',
+    'scripts/ch2_ep01_voice_clean.py',
+    'scripts/ch2_mouth_rig.py',
+    'scripts/ch2_shorts_extractor.py',
+    'scripts/ig_framebyframe_engine.py',
+    'scripts/instagram_content_pipeline.py',
+    'tests/test_av_full_video_review_gate.py',
+    'toonbaazi/output/tb-s01e01/evidence/ep01-av-gate.json',
+    'toonbaazi/output/tb-s01e01/evidence/ep01-viewing.json',
+    'toonbaazi/output/tb-s01e01/evidence/ep01-voice-readback.json',
+    'toonbaazi/output/tb-s01e01/evidence/ep01-voiced-timeline.json',
+    'toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S04_A_FIX1_KEYFRAME.png',
+    'toonbaazi/production/episodes/tb-s01e01/mouth-rig.json',
+    'toonbaazi/production/fb-packaging-spec.md',
+    'toonbaazi/series-canon.json',
 })
 
 # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
@@ -1057,6 +1102,50 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'scripts/pr_full_tests.py',
     'tests/test_cloud_sync_setup.py',
     'tests/test_pr_full_tests.py',
+    # Bootstrap #800: CH3 plates, CH2 mouth rig, A/V gate, Instagram topics.
+    'ch3/assets/plates/climate_ocean.jpg',
+    'ch3/assets/plates/data_desk.jpg',
+    'ch3/assets/plates/earth_orbit.jpg',
+    'ch3/assets/plates/galaxy.jpg',
+    'ch3/assets/plates/mars.jpg',
+    'ch3/assets/plates/mission_control.jpg',
+    'ch3/assets/plates/moon_base.jpg',
+    'ch3/assets/plates/plates.json',
+    'ch3/assets/plates/rocket_launch.jpg',
+    'ch3/assets/plates/science_lab.jpg',
+    'ch3/assets/plates/server_room.jpg',
+    'config/channel-agent-teams.json',
+    'config/instagram-memory-flix-topics.json',
+    'docs/STYLE-REF-LEARNINGS.md',
+    'instagram/production/drafts/IG-DRAFT-001.json',
+    'instagram/production/evidence/IG-PAPERBOAT-01-av-gate.json',
+    'instagram/production/evidence/IG-PAPERBOAT-01-viewing.json',
+    'instagram/production/keyframes/ig-healing-paperboat-01/a1.jpg',
+    'instagram/production/keyframes/ig-healing-paperboat-01/a2.jpg',
+    'instagram/production/keyframes/ig-healing-paperboat-01/a3.jpg',
+    'instagram/production/keyframes/ig-healing-paperboat-01/a4.jpg',
+    'instagram/production/keyframes/ig-healing-paperboat-01/b1.jpg',
+    'instagram/production/keyframes/ig-healing-paperboat-01/b2.jpg',
+    'instagram/production/keyframes/ig-healing-paperboat-01/b3.jpg',
+    'instagram/production/keyframes/ig-healing-paperboat-01/b4.jpg',
+    'instagram/production/keyframes/ig-healing-paperboat-01/scenes.json',
+    'scripts/av_full_video_review_gate.py',
+    'scripts/ch2_2d_rig_engine.py',
+    'scripts/ch2_ep01_sound_mix.py',
+    'scripts/ch2_ep01_voice_clean.py',
+    'scripts/ch2_mouth_rig.py',
+    'scripts/ch2_shorts_extractor.py',
+    'scripts/ig_framebyframe_engine.py',
+    'scripts/instagram_content_pipeline.py',
+    'tests/test_av_full_video_review_gate.py',
+    'toonbaazi/output/tb-s01e01/evidence/ep01-av-gate.json',
+    'toonbaazi/output/tb-s01e01/evidence/ep01-viewing.json',
+    'toonbaazi/output/tb-s01e01/evidence/ep01-voice-readback.json',
+    'toonbaazi/output/tb-s01e01/evidence/ep01-voiced-timeline.json',
+    'toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S04_A_FIX1_KEYFRAME.png',
+    'toonbaazi/production/episodes/tb-s01e01/mouth-rig.json',
+    'toonbaazi/production/fb-packaging-spec.md',
+    'toonbaazi/series-canon.json',
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.
