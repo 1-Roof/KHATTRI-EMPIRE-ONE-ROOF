@@ -13,6 +13,25 @@ from scripts import empire_auto_updater as updater
 
 
 class EmpireAutoUpdaterTests(unittest.TestCase):
+    def test_auto_test_subprocess_cannot_send_real_owner_notifications(self) -> None:
+        with mock.patch.dict(os.environ, {
+            "TELEGRAM_BOT_TOKEN": "fake-bot-token",
+            "TELEGRAM_CHAT_ID": "-12345",
+            "GMAIL_SENDER": "owner@example.test",
+            "GMAIL_APP_PASSWORD": "fake-password",
+            "GMAIL_RECIPIENT": "owner@example.test",
+        }), mock.patch.object(
+            updater.subprocess, "run",
+            return_value=mock.Mock(returncode=0, stdout="Ran 321 tests in 1s", stderr=""),
+        ) as run:
+            result = updater.run_auto_tests()
+        child_env = run.call_args.kwargs["env"]
+        self.assertEqual(result["tests_ran"], 321)
+        self.assertEqual(child_env["NOTIFICATIONS_DISABLED"], "1")
+        for key in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "GMAIL_SENDER",
+                    "GMAIL_APP_PASSWORD", "GMAIL_RECIPIENT"):
+            self.assertNotIn(key, child_env)
+
     def test_auto_clean_prunes_only_stale_tmp_and_keeps_receipts(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

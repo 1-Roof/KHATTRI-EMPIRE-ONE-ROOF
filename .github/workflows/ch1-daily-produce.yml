@@ -75,11 +75,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Telegram duty roll-call digest
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python scripts/overall_empire_score.py --digest --send
+      - name: Preview duty roll-call digest (no notification)
+        run: python scripts/overall_empire_score.py --digest
 
   produce:
     if: ${{ github.event_name == 'workflow_dispatch' || vars.CH1_AUTOPILOT_PRODUCE_ENABLED == 'true' }}

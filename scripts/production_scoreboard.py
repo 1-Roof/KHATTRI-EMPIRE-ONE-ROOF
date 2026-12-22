@@ -146,27 +146,26 @@ VIDEO_SUFFIXES = (".mp4", ".mov", ".mkv", ".webm")
 
 
 def ch2_master_media(root: Path = ROOT) -> dict[str, Any]:
-    """A released master means a real VIDEO file, not a plan and not a sample.
+    """Count only exact-candidate CH2 master encodes, never arbitrary videos.
 
-    Table-read audio samples are evidence of work, not a master. Counting them
-    would make the lane look release-ready when no video exists, so only video
-    containers outside a ``samples`` directory count.
+    Media from other lanes, generic artifacts, previews, drafts and files with
+    an ambiguous episode/name cannot satisfy the active episode's master bar.
+    This is only a media-presence signal, not a rights, QC or publishing pass.
     """
     found: list[str] = []
-    for directory in ("toonbaazi", "ch3", "artifacts", "output"):
-        base = root / directory
-        if not base.exists():
-            continue
-        for path in base.rglob("*"):
+    target = root / "toonbaazi" / "output" / "tb-s01e01"
+    if target.is_dir():
+        for path in target.iterdir():
             if not path.is_file() or path.suffix.lower() not in VIDEO_SUFFIXES:
                 continue
-            relative = path.relative_to(root).as_posix()
-            if "sample" in relative.lower() or "fixture" in relative.lower():
+            name = path.stem.lower().replace("_", "-").replace(" ", "-")
+            if ("tb-s01e01" not in name or "master" not in name
+                    or any(token in name for token in ("sample", "fixture", "preview", "draft", "proxy"))):
                 continue
-            found.append(relative)
+            found.append(path.relative_to(root).as_posix())
     return {"master_files": sorted(found)[:10], "master_count": len(found),
             "release_possible": bool(found),
-            "rule": "only video containers outside samples/ count as a master"}
+            "rule": "only tb-s01e01 master-named video files directly in its CH2 output directory count; media presence does not mean clearance"}
 
 
 def ch2_review_counts(root: Path = ROOT) -> dict[str, Any]:

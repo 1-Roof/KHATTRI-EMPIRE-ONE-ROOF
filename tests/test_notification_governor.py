@@ -60,6 +60,9 @@ def test_is_important_classification():
     assert not is_important("publish gate OK • auto-approved", "OK")
     assert not is_important("✅ sync ok • owner dashboard updated", "OK")
     assert not is_important("✅ upload complete", "OK")
+    # Routine warning banners are paced; actual errors/blocks remain immediate.
+    assert not is_important("⚠️ render warning", "WARN")
+    assert is_important("🚨 render failed", "ERROR")
 
 
 def test_fresh_state_slot_window(tmp_path, monkeypatch):

@@ -156,6 +156,18 @@ jobs:
           echo "ready=$READY" >> "$GITHUB_OUTPUT"
           cat runtime/ch3-autopilot/preflight.json
 
+      - name: Record exact CH3 live-fetch and citation-coverage receipt
+        if: ${{ steps.draft.outputs.found == 'true' && steps.gates.outputs.ready == 'true' && github.ref_name == 'main' }}
+        run: |
+          set -euo pipefail
+          python3 scripts/ch3_live_fetch_receipt.py \
+            --draft "$DRAFT_PATH" \
+            --preflight runtime/ch3-autopilot/preflight.json \
+            --out state/ch3-live-fetch-verification.json \
+            --run-id "$GITHUB_RUN_ID" \
+            --workflow-sha "$GITHUB_SHA" \
+            --event "$GITHUB_EVENT_NAME"
+
       - name: Promote the quality-passing daily draft to the current-draft slot
         if: steps.draft.outputs.found == 'true'
         run: |
@@ -457,7 +469,7 @@ jobs:
           else
             echo "render outcome=${{ steps.render_dedup.outcome }}; skipping rendered-video & strip persist"
           fi
-          FILES="state/ch3-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json state/voice-theme-heal-log.json state/ch3-tts-last-error.json ch3/production/first-asset-manifest.json ch3/production/daily/CH3-DAILY-LATEST.json config/ch3-trend-signals.json ch3/production/drafts/CH3-DRAFT-001.json state/ch3-publish-latest.json config/ch3-content-direction.json"
+          FILES="state/ch3-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json state/voice-theme-heal-log.json state/ch3-tts-last-error.json state/ch3-live-fetch-verification.json ch3/production/first-asset-manifest.json ch3/production/daily/CH3-DAILY-LATEST.json config/ch3-trend-signals.json ch3/production/drafts/CH3-DRAFT-001.json state/ch3-publish-latest.json config/ch3-content-direction.json"
           # One precise exception to the always-persist rule: YouTube's daily
           # upload cap (uploadLimitExceeded, HTTP 400 -- observed 2026-12-14,
           # ten uploads deep) is external and resets within hours, so burning

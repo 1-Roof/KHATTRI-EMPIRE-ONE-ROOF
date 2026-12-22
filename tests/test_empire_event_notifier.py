@@ -56,6 +56,90 @@ class PatternTests(unittest.TestCase):
     def test_cooldown_is_six_hours(self):
         self.assertEqual(n.DEFAULT_DEDUP_COOLDOWN_SECONDS, 6 * 3600)
 
+    def test_repeated_pipeline_errors_ignore_changing_run_id(self):
+        from tempfile import TemporaryDirectory
+
+        with TemporaryDirectory() as tmp:
+            state = Path(tmp) / "events.json"
+            first = n.is_duplicate_event(
+                lane="Instagram", event="Pipeline Error",
+                summary="Run 50769941749 fail hua — Watchdog auto-heal check kar raha hai.",
+                status="ERROR", state_path=state, now_ts=1000,
+            )
+            n.record_event_sent(
+                first[1], lane="Instagram", event="Pipeline Error",
+                status="ERROR", state_path=state, now_ts=1000,
+            )
+            repeated = n.is_duplicate_event(
+                lane="Instagram", event="Pipeline Error",
+                summary="Run 50788305721 fail hua — Watchdog auto-heal check kar raha hai.",
+                status="ERROR", state_path=state, now_ts=1001,
+            )
+            self.assertFalse(first[0])
+            self.assertTrue(repeated[0])
+            self.assertEqual(first[1], repeated[1])
+
+    def test_distinct_pipeline_failure_details_still_alert(self):
+        from tempfile import TemporaryDirectory
+
+        with TemporaryDirectory() as tmp:
+            state = Path(tmp) / "events.json"
+            first = n.is_duplicate_event(
+                lane="Instagram", event="Pipeline Error",
+                summary="Run 1001 failed: render timeout", status="ERROR",
+                state_path=state, now_ts=1000,
+            )
+            n.record_event_sent(first[1], lane="Instagram", event="Pipeline Error",
+                                status="ERROR", state_path=state, now_ts=1000)
+            other = n.is_duplicate_event(
+                lane="Instagram", event="Pipeline Error",
+                summary="Run 1002 failed: publish authorization missing", status="ERROR",
+                state_path=state, now_ts=1001,
+            )
+            self.assertFalse(other[0])
+
+    def test_repeated_auto_audit_attention_counters_share_cooldown_key(self):
+        first = n._dedup_summary(
+            "Auto-Audit Attention Required", "96% Sync 75/75 Tests 336 CI 11/11", "ERROR")
+        retry = n._dedup_summary(
+            "Auto-Audit Attention Required", "97% Sync 76/76 Tests 340 CI 12/12", "ERROR")
+        self.assertEqual(first, retry)
+
+    def test_repeated_auto_update_errors_ignore_new_run_id(self):
+        first = n._dedup_summary("Auto-Update Error", "Run 123 failed", "ERROR")
+        retry = n._dedup_summary("Auto-Update Error", "Run 456 failed", "ERROR")
+        self.assertEqual(first, retry)
+
+    def test_routine_success_is_suppressed_for_both_channels(self):
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+
+        with (
+            TemporaryDirectory() as tmp,
+            patch.object(n, "send_telegram") as telegram,
+            patch.object(n, "send_gmail") as gmail,
+        ):
+            result = n.notify_event(
+                lane="CH3", event="Upload Complete", summary="Published successfully",
+                status="OK", dedup_state_path=Path(tmp) / "events.json",
+            )
+        self.assertTrue(result["suppressed"])
+        telegram.assert_not_called()
+        gmail.assert_not_called()
+
+    def test_notifications_disabled_suppresses_even_critical_test_alerts(self):
+        from unittest.mock import patch
+        with (
+            patch.dict(os.environ, {"NOTIFICATIONS_DISABLED": "1"}),
+            patch.object(n, "send_telegram") as telegram,
+            patch.object(n, "send_gmail") as gmail,
+        ):
+            result = n.notify_event(
+                lane="CI", event="Pipeline Error", summary="test failure", status="ERROR")
+        self.assertEqual(result["reason"], "notifications_disabled_by_environment")
+        telegram.assert_not_called()
+        gmail.assert_not_called()
+
 
 class SendFallbackTests(unittest.TestCase):
     """A Telegram Markdown parse error must retry as plain text, not drop."""

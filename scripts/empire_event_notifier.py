@@ -179,6 +179,30 @@ def _save_event_dedup(doc: dict[str, Any], state_path: Path = EVENT_DEDUP_STATE_
     tmp.replace(state_path)
 
 
+def _dedup_summary(event: str, summary: str, status: str) -> str:
+    """Ignore per-run IDs in repeated pipeline-failure alerts, not error details.
+
+    Scheduled retries have a new Actions run ID each time, which previously
+    made identical failures look unique and bypassed the six-hour event dedup.
+    Keep the rest of the summary intact so a genuinely different failure still
+    generates an alert.
+    """
+    normalized = summary.strip()
+    event_key = event.strip().casefold()
+    is_failure = status.strip().upper() in {"ERROR", "FAIL", "FAILED"}
+    if is_failure and event_key in {
+        "pipeline error", "pipeline failure", "auto-update error"
+    }:
+        # GitHub run IDs change on retry/re-run; they are not a new incident.
+        normalized = re.sub(r"(?i)\b(run\s+)#?\d+\b", r"\1<RUN_ID>", normalized)
+    elif is_failure and event_key == "auto-audit attention required":
+        # This event carries only changing health counters, not a specific new
+        # fault. Coalesce repeated audit-attention mail/pings to one incident
+        # per cooldown instead of emitting one for every scheduled retry.
+        normalized = "recurring audit attention"
+    return normalized
+
+
 def is_duplicate_event(
     *,
     lane: str,
@@ -190,7 +214,8 @@ def is_duplicate_event(
     now_ts: float | None = None,
 ) -> tuple[bool, str]:
     now = float(now_ts if now_ts is not None else datetime.now(timezone.utc).timestamp())
-    key_raw = f"{lane.strip().upper()}|{event.strip()}|{summary.strip()}|{status.strip().upper()}"
+    stable_summary = _dedup_summary(event, summary, status)
+    key_raw = f"{lane.strip().upper()}|{event.strip()}|{stable_summary}|{status.strip().upper()}"
     event_hash = hashlib.sha256(key_raw.encode("utf-8")).hexdigest()[:24]
     doc = _load_event_dedup(state_path)
     rec = (doc.get("recent") or {}).get(event_hash)
@@ -247,6 +272,34 @@ def notify_event(
     )
     if dry_run:
         return {"ok": True, "dry_run": True, "telegram_preview": tg_msg, "gmail_subject": gmail_subj}
+
+    # Hard stop for test/CI subprocesses. This check precedes all transports,
+    # including critical alerts, because tests must never contact owners.
+    if os.environ.get("NOTIFICATIONS_DISABLED", "").strip().lower() in {"1", "true", "yes"}:
+        return {
+            "ok": True,
+            "deduplicated": False,
+            "suppressed": True,
+            "reason": "notifications_disabled_by_environment",
+            "telegram": {"sent": False, "reason": "notifications_disabled"},
+            "gmail": {"sent": False, "reason": "notifications_disabled"},
+        }
+
+    # Successful FYI pings are noise, not alerts. Keep previews available for
+    # tests/manual review, but never deliver routine success/celebration emails
+    # or Telegram messages. Actionable WARN/ERROR and explicit critical events
+    # continue through deduplication and the per-channel governor.
+    if status.strip().upper() in {"OK", "SUCCESS", "DONE", "COMPLETED"}:
+        from scripts.notification_governor import is_important as _is_important
+        if not _is_important(f"{clean_event} {clean_summary}", status):
+            return {
+                "ok": True,
+                "deduplicated": False,
+                "suppressed": True,
+                "reason": "routine_success_notifications_disabled",
+                "telegram": {"sent": False, "reason": "routine_success_suppressed"},
+                "gmail": {"sent": False, "reason": "routine_success_suppressed"},
+            }
 
     is_dup, event_hash = is_duplicate_event(
         lane=clean_lane,

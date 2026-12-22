@@ -24,12 +24,12 @@ MIN_GAP_SECONDS = int(os.environ.get("NOTIFICATION_MIN_GAP_SECONDS", str(30 * 60
 BUFFER_MAX = 6
 
 _IMPORTANT_RE = re.compile(
-    r"(🚨|⚠️|❌|STRIKE|EXPIRED|URGENT|"
+    r"(🚨|❌|STRIKE|EXPIRED|URGENT|"
     r"action needed|GO needed|approval needed|owner action|"
     r"monetiz|revenue|payout|milestone|viral|breakthrough)",
     re.IGNORECASE,
 )
-_IMPORTANT_STATUS = {"ERROR", "FAIL", "FAILED", "BLOCKED", "HOLD", "WARN", "URGENT"}
+_IMPORTANT_STATUS = {"ERROR", "FAIL", "FAILED", "BLOCKED", "HOLD", "URGENT"}
 
 # Fresh-state fallback (CI runs with no persisted state): routine pings may only
 # leave during the first minutes of each 30-min slot -> max 2 routine sends per

@@ -722,6 +722,34 @@ jobs:
               'tests/test_one_roof_cloud_sync.py',
           })
           
+          # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
+          PR790_PR = 790
+          PR790_BRANCH = 'arena/b03435d7-youtube-uploader'
+          PR790_BASE = '6a961300f64118cfc6c20b3cc2141008accc3831'
+          PR790_PATHS = frozenset({
+              '.github/workflows/empire-agent-dispatch.yml',
+              'docs/EMPIRE-BOUNDED-AUTONOMOUS-CYCLE.md',
+              'scripts/ch3_live_fetch_receipt.py',
+              'scripts/empire_agent_dispatch.py',
+              'scripts/empire_agent_dispatch_cycle.py',
+              'scripts/empire_event_notifier.py',
+              'scripts/notification_governor.py',
+              'scripts/quality_mandate_check.py',
+              'tests/test_ch3_live_fetch_receipt.py',
+              'tests/test_empire_agent_cycle.py',
+              'tests/test_empire_agent_dispatch.py',
+              'tests/test_empire_event_notifier.py',
+              'tests/test_notification_governor.py',
+              'tests/test_quality_mandate_rights_evidence.py',
+          })
+          PR790_CONTROL_BLOBS = {
+              '.github/workflows/control-plane.yml': ('100644', 'blob', 'd52667ab7356e7ac173074da6a87b0fa6e1ab7e3'),
+              '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
+              '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
+              'scripts/scoped_pr_validation.py': ('100644', 'blob', '93320875f6b3da41d538a3e57ff6ba5748644f1c'),
+              'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
+          }
+
           SHA = re.compile(r'[0-9a-f]{40}\Z')
           BRANCH = re.compile(r'arena/[A-Za-z0-9_-]{1,80}\Z')
           VALID_PATH = re.compile(r'[A-Za-z0-9._/ -]+\Z')
@@ -1438,7 +1466,7 @@ jobs:
           
           
           TEST_SUPPORT_PATHS, TEST_SUPPORT_CATALOG_BLOB_SHA1 = _load_test_support_catalog()
-          SCOPED_PATHS = SCOPED_PATHS | TEST_SUPPORT_PATHS
+          SCOPED_PATHS = SCOPED_PATHS | TEST_SUPPORT_PATHS | PR790_PATHS
           CONTROL_PATHS = CONTROL_PATHS | TEST_SUPPORT_PATHS
           
           
@@ -1460,12 +1488,18 @@ jobs:
           
           
           def is_bootstrap_identity(identity: Identity) -> bool:
-              return (identity.event == 'pull_request'
-                      and identity.number == BOOTSTRAP_PR
-                      and identity.branch == BOOTSTRAP_BRANCH
-                      and identity.base == BOOTSTRAP_BASE)
+              old_bootstrap = (identity.number == BOOTSTRAP_PR and identity.branch == BOOTSTRAP_BRANCH
+                               and identity.base == BOOTSTRAP_BASE)
+              pr790_bootstrap = (identity.number == PR790_PR and identity.branch == PR790_BRANCH
+                                 and identity.base == PR790_BASE)
+              return identity.event == 'pull_request' and (old_bootstrap or pr790_bootstrap)
           
           
+          def allowed_changes_for_identity(identity: Identity) -> frozenset[str]:
+              if is_bootstrap_identity(identity):
+                  return BOOTSTRAP_ALLOWED_CHANGES | (PR790_PATHS if identity.number == PR790_PR else frozenset())
+              return SCOPED_PATHS - CONTROL_PATHS - PR790_PATHS
+
           def validate_identity(identity: Identity) -> None:
               if (not isinstance(identity, Identity) or type(identity.number) is not int or identity.number < 66
                       or identity.number >= 2**31 or not isinstance(identity.branch, str)
@@ -1478,8 +1512,9 @@ jobs:
                   # Only the exact dedicated bootstrap PR from main may propose updates to
                   # scoped control files. Later PRs run tests without pull_request_target
                   # privileges and must also match the trusted base control blobs.
-                  if (identity.number == BOOTSTRAP_PR
-                          and (identity.branch != BOOTSTRAP_BRANCH or identity.base != BOOTSTRAP_BASE)):
+                  if (identity.number in (BOOTSTRAP_PR, PR790_PR)
+                          and not (identity.number == BOOTSTRAP_PR and identity.branch == BOOTSTRAP_BRANCH and identity.base == BOOTSTRAP_BASE)
+                          and not (identity.number == PR790_PR and identity.branch == PR790_BRANCH and identity.base == PR790_BASE)):
                       raise ScopeError('unsupported bootstrap')
               elif identity.event == 'pull_request_target':
                   if identity.number < 67 or identity.workflow_sha != identity.base:
@@ -1907,7 +1942,7 @@ jobs:
                   raise ScopeError('tree incomplete') from None
           
           
-          def validate_bootstrap_base_tree(tree: object, base: object) -> None:
+          def validate_bootstrap_base_tree(tree: object, base: object, identity: Identity | None = None) -> None:
               """Verify pinned controls and require every read-only support blob to be unchanged."""
               validate_tree(tree, base, check_controls=False, check_excluded_unchanged=True)
               head_entries, base_entries = _parse_tree_entries(tree), _parse_tree_entries(base)
@@ -1916,7 +1951,8 @@ jobs:
                   if (head_row is None or base_row is None
                           or any(head_row.get(key) != base_row.get(key) for key in ('mode', 'type', 'sha'))):
                       raise ScopeError('read-only test support changed')
-              for path, expected_meta in BOOTSTRAP_BASE_CONTROL_BLOBS.items():
+              pins = PR790_CONTROL_BLOBS if identity is not None and identity.number == PR790_PR else BOOTSTRAP_BASE_CONTROL_BLOBS
+              for path, expected_meta in pins.items():
                   row = base_entries.get(path)
                   if row is None or (row.get('mode'), row.get('type'), row.get('sha')) != expected_meta:
                       raise ScopeError('bootstrap base control mismatch')
@@ -1965,7 +2001,7 @@ jobs:
               _validate_scope_policy()
               validate_identity(identity)
               bootstrap = is_bootstrap_identity(identity)
-              allowed_changes = BOOTSTRAP_ALLOWED_CHANGES if bootstrap else (SCOPED_PATHS - CONTROL_PATHS)
+              allowed_changes = allowed_changes_for_identity(identity)
               before = collect_live_snapshot(identity, token, fetch, allowed_changes)
               tree = fetch(f'/repos/{REPOSITORY}/git/trees/{identity.head}?recursive=1', token)
               validate_test_support_catalog_tree(tree)
@@ -1983,7 +2019,7 @@ jobs:
               base = (running if identity.workflow_sha == identity.base else
                       fetch(f'/repos/{REPOSITORY}/git/trees/{identity.base}?recursive=1', token))
               if bootstrap:
-                  validate_bootstrap_base_tree(tree, base)
+                  validate_bootstrap_base_tree(tree, base, identity)
               else:
                   # A head-controlled pull_request workflow is not itself a trusted
                   # control. All non-bootstrap PRs must match live base controls as well;
@@ -2589,6 +2625,7 @@ jobs:
                                           '.github/workflows/codeql.yml',
                                           '.github/workflows/control-plane.yml',
                                           '.github/workflows/dependency-review-baseline.yml',
+                                          '.github/workflows/empire-agent-dispatch.yml',
                                           '.github/workflows/empire-ai-brain-proof.yml',
                                           '.github/workflows/empire-auto-ops.yml',
                                           '.github/workflows/empire-auto-update.yml',
@@ -2599,6 +2636,8 @@ jobs:
                                           '.github/workflows/instagram-daily-produce.yml',
                                           '.github/workflows/non-ch1-channel-kit-operations.yml',
                                           '.github/workflows/one-roof-cloud-keepalive.yml',
+                                          '.github/workflows/one-roof-drive-sync.yml',
+                                          '.github/workflows/one-roof-dropbox-sync.yml',
                                           '.github/workflows/one-roof-live-snapshot.yml',
                                           '.github/workflows/public-surface-gate.yml',
                                           '.github/workflows/security-safety-sweep.yml',
@@ -2683,6 +2722,7 @@ jobs:
                                           'config/facebook-content-strategy.json',
                                           'config/facebook-source-release-contract.json',
                                           'config/free-tool-pins.json',
+                                          'config/gate-registry.json',
                                           'config/ghatiya-auto-unlist-policy.json',
                                           'config/instagram-caption-seo-profile.json',
                                           'config/instagram-persona-strategy.json',
@@ -2742,20 +2782,29 @@ jobs:
                                           'docs/CH2-EP01-REV4-PRODUCTION-BRIEF.md',
                                           'docs/CONTINUE-HERE.md',
                                           'docs/DISASTER-RECOVERY-DRILL.md',
+                                          'docs/EMPIRE-ARMY-AUTHORITY-2026-12-21.md',
                                           'docs/EMPIRE-AUDIT-VERIFIED.md',
+                                          'docs/EMPIRE-BOUNDED-AUTONOMOUS-CYCLE.md',
                                           'docs/EMPIRE-DIRECTION.md',
                                           'docs/EXPERIMENTAL-GUARDIAN.md',
                                           'docs/FREE-LIFETIME-STACK.md',
                                           'docs/FREE-TOOL-CHAINS.md',
                                           'docs/FULL-INVENTORY.md',
+                                          'docs/GATE-SYSTEM-EXPLAINED-2026-12-21.md',
                                           'docs/LAPTOP-CREDENTIAL-DISCOVERY.md',
+                                          'docs/LEARNINGS-LEDGER-2026-12-21.md',
                                           'docs/ONE-ROOF-HIERARCHY.md',
                                           'docs/ONE-ROOF-LIVE.md',
                                           'docs/ONE-ROOF-STATUS.md',
+                                          'docs/OWNER-COMPLETE-DIRECTION-2026-12-21.md',
+                                          'docs/OWNER-DIRECTION-ADDENDA-2026-12-21.md',
+                                          'docs/OWNER-MASTER-DIRECTION.md',
                                           'docs/OWNER-PUBLISH-LOCK.md',
                                           'docs/OWNER-VAULT-AND-PROJECTS.md',
+                                          'docs/PERCEIVER-AGENTS-2026-12-21.md',
                                           'docs/PLATFORM-PLAN-MAPPING.md',
                                           'docs/PUBLIC-REPO-SECURITY-POSTURE.md',
+                                          'docs/REJECTION-ROOT-CAUSE-2026-12-20.md',
                                           'docs/REPOSITORY-HYGIENE.md',
                                           'docs/SCOREBOARD.md',
                                           'docs/SECRET-VAULT.md',
@@ -2934,6 +2983,7 @@ jobs:
                                           'scripts/ch3_decision_engine.py',
                                           'scripts/ch3_fact_check_gate.py',
                                           'scripts/ch3_live_feed.py',
+                                          'scripts/ch3_live_fetch_receipt.py',
                                           'scripts/ch3_quality_gate.py',
                                           'scripts/ch3_readiness_gate.py',
                                           'scripts/ch3_trend_research.py',
@@ -2945,14 +2995,20 @@ jobs:
                                           'scripts/cinematic_scene_engine.py',
                                           'scripts/content_safety_checks.py',
                                           'scripts/control_plane_coverage_gate.py',
+                                          'scripts/daily_review_report.py',
                                           'scripts/dependency_review_baseline.py',
                                           'scripts/disaster_recovery_drill.py',
                                           'scripts/disaster_recovery_gate.py',
+                                          'scripts/dp_banner_gate.py',
                                           'scripts/empire_322_roster.py',
+                                          'scripts/empire_agent_dispatch.py',
+                                          'scripts/empire_agent_dispatch_cycle.py',
                                           'scripts/empire_analytics_sync.py',
                                           'scripts/empire_auto_updater.py',
                                           'scripts/empire_clone_to_hf.py',
+                                          'scripts/empire_coverage_verifier.py',
                                           'scripts/empire_direction_validator.py',
+                                          'scripts/empire_event_notifier.py',
                                           'scripts/empire_premium_grade_gate.py',
                                           'scripts/empire_studio_assets.py',
                                           'scripts/empire_token_lifecycle.py',
@@ -2969,17 +3025,21 @@ jobs:
                                           'scripts/git_persist_state.py',
                                           'scripts/git_transport_preflight.py',
                                           'scripts/hf_storage_adapter.py',
+                                          'scripts/ig_graph_inventory.py',
                                           'scripts/instagram_asset_render_engine.py',
                                           'scripts/instagram_graph_publish.py',
                                           'scripts/instagram_quality_gate.py',
                                           'scripts/instagram_readiness_gate.py',
+                                          'scripts/language_reason_gate.py',
                                           'scripts/laptop_bridge_contract_gate.py',
                                           'scripts/laptop_secret_candidates.py',
                                           'scripts/laptop_wipe_readiness_gate.py',
                                           'scripts/legacy_package_verifier.py',
                                           'scripts/main_scoped_audit.py',
                                           'scripts/master_control_panel_gate.py',
+                                          'scripts/notification_governor.py',
                                           'scripts/offline_backtest_engine.py',
+                                          'scripts/one_roof_cloud_sync.py',
                                           'scripts/one_roof_lane_status.py',
                                           'scripts/one_roof_live_snapshot.py',
                                           'scripts/one_roof_safe_paths.py',
@@ -2998,6 +3058,7 @@ jobs:
                                           'scripts/public_surface_scan.py',
                                           'scripts/publish_exposure_audit.py',
                                           'scripts/publish_gate_drift_audit.py',
+                                          'scripts/quality_mandate_check.py',
                                           'scripts/qwen_local_brain.py',
                                           'scripts/release_gate.py',
                                           'scripts/resume_brief.py',
@@ -3021,12 +3082,17 @@ jobs:
                                           'scripts/workflow_heartbeat.py',
                                           'scripts/youtube_unlist_executor.py',
                                           'state/backend-audit-receipt.json',
+                                          'state/channel-check-2026-12-21.md',
                                           'state/cloud-sync-attestation.json',
                                           'state/free-lifetime-cloud-backup-receipts.json',
                                           'state/free-lifetime-stack.json',
                                           'state/free-tool-fallback-chains.json',
                                           'state/full-inventory.json',
+                                          'state/ghatiya-delete-manifest-2026-12-21.md',
+                                          'state/master-direction-execution-2026-12-21.md',
+                                          'state/notification-governor.json',
                                           'state/one-roof-live.json',
+                                          'state/premium-audit.json',
                                           'state/production-readiness.json',
                                           'state/safe-mutation-evidence.json',
                                           'state/security-control-center.json',
@@ -3065,6 +3131,7 @@ jobs:
                                           'tests/test_ch3_decision_engine.py',
                                           'tests/test_ch3_live_feed.py',
                                           'tests/test_ch3_live_feed_and_publish.py',
+                                          'tests/test_ch3_live_fetch_receipt.py',
                                           'tests/test_ch3_quality_gate.py',
                                           'tests/test_ch3_readiness_gate.py',
                                           'tests/test_ch3_youtube_publish.py',
@@ -3082,14 +3149,18 @@ jobs:
                                           'tests/test_dashboard_cycle_regressions.py',
                                           'tests/test_dependency_review_baseline.py',
                                           'tests/test_disaster_recovery_drill.py',
+                                          'tests/test_dp_banner_gate.py',
                                           'tests/test_empire_10x_100x_multipliers.py',
                                           'tests/test_empire_24x7_watchdog.py',
                                           'tests/test_empire_322_agent_architecture.py',
                                           'tests/test_empire_322_roster.py',
+                                          'tests/test_empire_agent_cycle.py',
+                                          'tests/test_empire_agent_dispatch.py',
                                           'tests/test_empire_analytics_sync.py',
                                           'tests/test_empire_auto_updater.py',
                                           'tests/test_empire_clone_to_hf.py',
                                           'tests/test_empire_direction_validator.py',
+                                          'tests/test_empire_event_notifier.py',
                                           'tests/test_empire_master_scaling_and_seo.py',
                                           'tests/test_empire_premium_grade_gate.py',
                                           'tests/test_empire_token_lifecycle.py',
@@ -3124,7 +3195,9 @@ jobs:
                                           'tests/test_laptop_wipe_readiness_gate.py',
                                           'tests/test_legacy_package_resilience.py',
                                           'tests/test_main_scoped_audit.py',
+                                          'tests/test_notification_governor.py',
                                           'tests/test_offline_backtest_engine.py',
+                                          'tests/test_one_roof_cloud_sync.py',
                                           'tests/test_one_roof_live_snapshot.py',
                                           'tests/test_one_roof_wiring_and_publishers.py',
                                           'tests/test_operations.py',
@@ -3148,6 +3221,7 @@ jobs:
                                           'tests/test_public_surface_scan.py',
                                           'tests/test_publish_exposure_audit.py',
                                           'tests/test_publish_gate_drift_audit.py',
+                                          'tests/test_quality_mandate_rights_evidence.py',
                                           'tests/test_qwen_local_brain.py',
                                           'tests/test_resume_brief_and_heartbeat.py',
                                           'tests/test_rights_intake_board.py',
@@ -3161,6 +3235,7 @@ jobs:
                                           'tests/test_v1_delete_audit.py',
                                           'tests/test_validate_project.py',
                                           'tests/test_windows_cleanup_safety.py',
+                                          'tests/test_workflow_yaml_strict.py',
                                           'tests/test_youtube_unlist_executor.py',
                                           'tools/build_laptop_kit.py',
                                           'toonbaazi/characters.json',
@@ -3187,31 +3262,6 @@ jobs:
                                           'toonbaazi/production/owner-autonomy-grant.json',
                                           'toonbaazi/production/receipt-contract.json',
                                           'toonbaazi/production/rights-clearance-contract.json',
-                                          'config/gate-registry.json',
-                                          'docs/GATE-SYSTEM-EXPLAINED-2026-12-21.md',
-                                          'docs/EMPIRE-ARMY-AUTHORITY-2026-12-21.md',
-                                          'docs/PERCEIVER-AGENTS-2026-12-21.md',
-                                          'docs/LEARNINGS-LEDGER-2026-12-21.md',
-                                          'docs/REJECTION-ROOT-CAUSE-2026-12-20.md',
-                                          'docs/OWNER-DIRECTION-ADDENDA-2026-12-21.md',
-                                          'docs/OWNER-COMPLETE-DIRECTION-2026-12-21.md',
-                                          'docs/OWNER-MASTER-DIRECTION.md',
-                                          'scripts/language_reason_gate.py',
-                                          'scripts/dp_banner_gate.py',
-                                          'scripts/empire_coverage_verifier.py',
-                                          'scripts/daily_review_report.py',
-                                          'scripts/ig_graph_inventory.py',
-                                          'tests/test_dp_banner_gate.py',
-                                          'tests/test_workflow_yaml_strict.py',
-                                          'state/master-direction-execution-2026-12-21.md',
-                                          'state/ghatiya-delete-manifest-2026-12-21.md',
-                                          'state/channel-check-2026-12-21.md',
-                                          'state/premium-audit.json',
-                                          'state/notification-governor.json',
-                                          '.github/workflows/one-roof-drive-sync.yml',
-                                          '.github/workflows/one-roof-dropbox-sync.yml',
-                                          'scripts/one_roof_cloud_sync.py',
-                                          'tests/test_one_roof_cloud_sync.py',
               # END MAIN SCOPED PATHS
           )
           def fail(msg):

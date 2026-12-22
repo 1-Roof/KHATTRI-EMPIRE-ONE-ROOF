@@ -249,7 +249,15 @@ def run_auto_tests(root: Path = ROOT, *, skip_tests: bool = False) -> dict[str, 
     if skip_tests or os.environ.get("EMPIRE_AUTO_UPDATER_SKIP_TESTS") == "1":
         return {"ok": True, "skipped": True, "tests_ran": 0}
     cmd = [sys.executable, "-m", "unittest", *CORE_TEST_MODULES]
-    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "EMPIRE_AUTO_UPDATER_SKIP_TESTS": "1"}
+    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "EMPIRE_AUTO_UPDATER_SKIP_TESTS": "1",
+           "NOTIFICATIONS_DISABLED": "1"}
+    # The auto-updater itself needs provider credentials, but its unit tests
+    # use fake publish IDs and must never inherit mail/chat credentials. Without
+    # this isolation, mocked Instagram/YouTube success tests emitted real
+    # Gmail/Telegram FYIs on every scheduled auto-update run.
+    for key in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "GMAIL_SENDER",
+                "GMAIL_APP_PASSWORD", "GMAIL_RECIPIENT"):
+        env.pop(key, None)
     proc = subprocess.run(cmd, cwd=str(root), env=env, capture_output=True, text=True, timeout=120)
     combined = (proc.stdout or "") + "\n" + (proc.stderr or "")
     m = _TESTS_RAN_RE.search(combined)

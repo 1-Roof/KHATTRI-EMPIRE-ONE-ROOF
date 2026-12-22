@@ -214,7 +214,7 @@ jobs:
               proc = subprocess.run(
                   [sys.executable, "scripts/empire_event_notifier.py",
                    "--lane", "TRADING PAPER", "--event", "GO Readiness Daily",
-                   "--summary", summary, "--status", "OK", "--force"],
+                   "--summary", summary, "--status", "OK"],
                   capture_output=True, text=True, timeout=90)
               print((proc.stdout or proc.stderr)[-1200:])
               sent = False

@@ -128,15 +128,59 @@ class HonestLaneAndMasterTests(unittest.TestCase):
             self.assertEqual(media["master_count"], 0)
             self.assertFalse(media["release_possible"])
 
-    def test_a_real_video_counts_as_a_master(self):
+    def test_exact_candidate_master_in_output_counts(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            target = root / "toonbaazi" / "episodes"
+            target = root / "toonbaazi" / "output" / "tb-s01e01"
             target.mkdir(parents=True)
-            (target / "ep01-master.mp4").write_bytes(b"x")
+            (target / "tb-s01e01-master.mp4").write_bytes(b"x")
             media = scoreboard.ch2_master_media(root)
             self.assertEqual(media["master_count"], 1)
             self.assertTrue(media["release_possible"])
+
+    def test_arbitrary_or_other_episode_video_does_not_count(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "toonbaazi" / "output" / "tb-s01e01"
+            target.mkdir(parents=True)
+            (target / "ep01-master.mp4").write_bytes(b"x")
+            (target / "tb-s01e02-master.mp4").write_bytes(b"x")
+            media = scoreboard.ch2_master_media(root)
+            self.assertEqual(media["master_count"], 0)
+            self.assertFalse(media["release_possible"])
+
+    def test_preview_named_release_encode_is_not_a_master(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "toonbaazi" / "output" / "tb-s01e01"
+            target.mkdir(parents=True)
+            (target / "tb-s01e01-EP01-PREVIEW-RELEASE.mp4").write_bytes(b"x")
+            media = scoreboard.ch2_master_media(root)
+            self.assertEqual(media["master_count"], 0)
+            self.assertFalse(media["release_possible"])
+
+    def test_preview_directory_and_draft_name_do_not_count(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            previews = root / "toonbaazi" / "previews"
+            previews.mkdir(parents=True)
+            (previews / "ep01-final.mp4").write_bytes(b"x")
+            drafts = root / "toonbaazi" / "episodes"
+            drafts.mkdir()
+            (drafts / "ep02-draft.mov").write_bytes(b"x")
+            media = scoreboard.ch2_master_media(root)
+            self.assertEqual(media["master_count"], 0)
+            self.assertFalse(media["release_possible"])
+
+    def test_other_channel_video_cannot_satisfy_ch2_master(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            other = root / "ch3" / "production" / "rendered"
+            other.mkdir(parents=True)
+            (other / "CH3-DAILY-LATEST.mp4").write_bytes(b"x")
+            media = scoreboard.ch2_master_media(root)
+            self.assertEqual(media["master_count"], 0)
+            self.assertFalse(media["release_possible"])
 
     def test_next_action_points_at_the_missing_master(self):
         action = scoreboard.honest_next_action(

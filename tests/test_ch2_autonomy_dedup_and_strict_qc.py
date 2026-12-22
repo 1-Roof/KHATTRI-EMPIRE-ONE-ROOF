@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import struct
 import tempfile
 import unittest
@@ -416,7 +417,7 @@ class Ch2AutonomyDedupStrictQcTests(unittest.TestCase):
             self.assertEqual(result["premium"]["score"], 85)
 
     def test_empire_event_notifier_deduplicates_repeat_telegram_messages(self) -> None:
-        with tempfile.TemporaryDirectory() as td:
+        with tempfile.TemporaryDirectory() as td, mock.patch.dict(os.environ, {"NOTIFICATIONS_DISABLED": ""}):
             dedup_path = Path(td) / "ev-dedup.json"
             with (
                 mock.patch.object(notifier, "send_telegram", return_value={"sent": True}) as m_tg,
@@ -424,16 +425,16 @@ class Ch2AutonomyDedupStrictQcTests(unittest.TestCase):
             ):
                 r1 = notifier.notify_event(
                     lane="CH3",
-                    event="Short Published",
-                    summary="Ep 1 done",
-                    status="OK",
+                    event="Pipeline Error",
+                    summary="Episode render failed on source validation",
+                    status="ERROR",
                     dedup_state_path=dedup_path,
                 )
                 r2 = notifier.notify_event(
                     lane="CH3",
-                    event="Short Published",
-                    summary="Ep 1 done",
-                    status="OK",
+                    event="Pipeline Error",
+                    summary="Episode render failed on source validation",
+                    status="ERROR",
                     dedup_state_path=dedup_path,
                 )
             self.assertFalse(r1["deduplicated"])
