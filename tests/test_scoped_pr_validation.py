@@ -642,6 +642,26 @@ class ScopedMetadataTests(unittest.TestCase):
             with self.subTest(), self.assertRaises(scoped.ScopeError):
                 scoped.validate_identity(identity)
         self.assertTrue(scoped.is_bootstrap_identity(self.identity))
+        pr790 = scoped.Identity(
+            scoped.PR790_PR, scoped.PR790_BRANCH, scoped.PR790_BASE,
+            'c' * 40, scoped.PR790_BASE, 'pull_request',
+        )
+        self.assertTrue(scoped.is_bootstrap_identity(pr790))
+        self.assertEqual(scoped.allowed_changes_for_identity(pr790) & scoped.PR790_PATHS,
+                         scoped.PR790_PATHS)
+        # A different PR, a different branch, or a different base gets no part
+        # of this narrowly-scoped authorization.
+        for other in (
+            scoped.Identity(791, scoped.PR790_BRANCH, scoped.PR790_BASE,
+                            'c' * 40, scoped.PR790_BASE, 'pull_request'),
+            scoped.Identity(scoped.PR790_PR, 'arena/other', scoped.PR790_BASE,
+                            'c' * 40, scoped.PR790_BASE, 'pull_request'),
+            scoped.Identity(scoped.PR790_PR, scoped.PR790_BRANCH, 'd' * 40,
+                            'c' * 40, 'd' * 40, 'pull_request'),
+        ):
+            self.assertFalse(scoped.is_bootstrap_identity(other))
+            self.assertTrue(scoped.PR790_PATHS.isdisjoint(
+                scoped.allowed_changes_for_identity(other)))
         target_bootstrap = scoped.Identity(
             scoped.BOOTSTRAP_PR, scoped.BOOTSTRAP_BRANCH, scoped.BOOTSTRAP_BASE,
             'a' * 40, scoped.BOOTSTRAP_BASE, 'pull_request_target',

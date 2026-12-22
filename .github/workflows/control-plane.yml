@@ -722,6 +722,34 @@ jobs:
               'tests/test_one_roof_cloud_sync.py',
           })
           
+          # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
+          PR790_PR = 790
+          PR790_BRANCH = 'arena/b03435d7-youtube-uploader'
+          PR790_BASE = '6a961300f64118cfc6c20b3cc2141008accc3831'
+          PR790_PATHS = frozenset({
+              '.github/workflows/empire-agent-dispatch.yml',
+              'docs/EMPIRE-BOUNDED-AUTONOMOUS-CYCLE.md',
+              'scripts/ch3_live_fetch_receipt.py',
+              'scripts/empire_agent_dispatch.py',
+              'scripts/empire_agent_dispatch_cycle.py',
+              'scripts/empire_event_notifier.py',
+              'scripts/notification_governor.py',
+              'scripts/quality_mandate_check.py',
+              'tests/test_ch3_live_fetch_receipt.py',
+              'tests/test_empire_agent_cycle.py',
+              'tests/test_empire_agent_dispatch.py',
+              'tests/test_empire_event_notifier.py',
+              'tests/test_notification_governor.py',
+              'tests/test_quality_mandate_rights_evidence.py',
+          })
+          PR790_CONTROL_BLOBS = {
+              '.github/workflows/control-plane.yml': ('100644', 'blob', 'd52667ab7356e7ac173074da6a87b0fa6e1ab7e3'),
+              '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
+              '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
+              'scripts/scoped_pr_validation.py': ('100644', 'blob', '93320875f6b3da41d538a3e57ff6ba5748644f1c'),
+              'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
+          }
+
           SHA = re.compile(r'[0-9a-f]{40}\Z')
           BRANCH = re.compile(r'arena/[A-Za-z0-9_-]{1,80}\Z')
           VALID_PATH = re.compile(r'[A-Za-z0-9._/ -]+\Z')
@@ -1438,7 +1466,7 @@ jobs:
           
           
           TEST_SUPPORT_PATHS, TEST_SUPPORT_CATALOG_BLOB_SHA1 = _load_test_support_catalog()
-          SCOPED_PATHS = SCOPED_PATHS | TEST_SUPPORT_PATHS
+          SCOPED_PATHS = SCOPED_PATHS | TEST_SUPPORT_PATHS | PR790_PATHS
           CONTROL_PATHS = CONTROL_PATHS | TEST_SUPPORT_PATHS
           
           
@@ -1460,12 +1488,18 @@ jobs:
           
           
           def is_bootstrap_identity(identity: Identity) -> bool:
-              return (identity.event == 'pull_request'
-                      and identity.number == BOOTSTRAP_PR
-                      and identity.branch == BOOTSTRAP_BRANCH
-                      and identity.base == BOOTSTRAP_BASE)
+              old_bootstrap = (identity.number == BOOTSTRAP_PR and identity.branch == BOOTSTRAP_BRANCH
+                               and identity.base == BOOTSTRAP_BASE)
+              pr790_bootstrap = (identity.number == PR790_PR and identity.branch == PR790_BRANCH
+                                 and identity.base == PR790_BASE)
+              return identity.event == 'pull_request' and (old_bootstrap or pr790_bootstrap)
           
           
+          def allowed_changes_for_identity(identity: Identity) -> frozenset[str]:
+              if is_bootstrap_identity(identity):
+                  return BOOTSTRAP_ALLOWED_CHANGES | (PR790_PATHS if identity.number == PR790_PR else frozenset())
+              return SCOPED_PATHS - CONTROL_PATHS - PR790_PATHS
+
           def validate_identity(identity: Identity) -> None:
               if (not isinstance(identity, Identity) or type(identity.number) is not int or identity.number < 66
                       or identity.number >= 2**31 or not isinstance(identity.branch, str)
@@ -1478,8 +1512,9 @@ jobs:
                   # Only the exact dedicated bootstrap PR from main may propose updates to
                   # scoped control files. Later PRs run tests without pull_request_target
                   # privileges and must also match the trusted base control blobs.
-                  if (identity.number == BOOTSTRAP_PR
-                          and (identity.branch != BOOTSTRAP_BRANCH or identity.base != BOOTSTRAP_BASE)):
+                  if (identity.number in (BOOTSTRAP_PR, PR790_PR)
+                          and not (identity.number == BOOTSTRAP_PR and identity.branch == BOOTSTRAP_BRANCH and identity.base == BOOTSTRAP_BASE)
+                          and not (identity.number == PR790_PR and identity.branch == PR790_BRANCH and identity.base == PR790_BASE)):
                       raise ScopeError('unsupported bootstrap')
               elif identity.event == 'pull_request_target':
                   if identity.number < 67 or identity.workflow_sha != identity.base:
@@ -1907,7 +1942,7 @@ jobs:
                   raise ScopeError('tree incomplete') from None
           
           
-          def validate_bootstrap_base_tree(tree: object, base: object) -> None:
+          def validate_bootstrap_base_tree(tree: object, base: object, identity: Identity | None = None) -> None:
               """Verify pinned controls and require every read-only support blob to be unchanged."""
               validate_tree(tree, base, check_controls=False, check_excluded_unchanged=True)
               head_entries, base_entries = _parse_tree_entries(tree), _parse_tree_entries(base)
@@ -1916,7 +1951,8 @@ jobs:
                   if (head_row is None or base_row is None
                           or any(head_row.get(key) != base_row.get(key) for key in ('mode', 'type', 'sha'))):
                       raise ScopeError('read-only test support changed')
-              for path, expected_meta in BOOTSTRAP_BASE_CONTROL_BLOBS.items():
+              pins = PR790_CONTROL_BLOBS if identity is not None and identity.number == PR790_PR else BOOTSTRAP_BASE_CONTROL_BLOBS
+              for path, expected_meta in pins.items():
                   row = base_entries.get(path)
                   if row is None or (row.get('mode'), row.get('type'), row.get('sha')) != expected_meta:
                       raise ScopeError('bootstrap base control mismatch')
@@ -1965,7 +2001,7 @@ jobs:
               _validate_scope_policy()
               validate_identity(identity)
               bootstrap = is_bootstrap_identity(identity)
-              allowed_changes = BOOTSTRAP_ALLOWED_CHANGES if bootstrap else (SCOPED_PATHS - CONTROL_PATHS)
+              allowed_changes = allowed_changes_for_identity(identity)
               before = collect_live_snapshot(identity, token, fetch, allowed_changes)
               tree = fetch(f'/repos/{REPOSITORY}/git/trees/{identity.head}?recursive=1', token)
               validate_test_support_catalog_tree(tree)
@@ -1983,7 +2019,7 @@ jobs:
               base = (running if identity.workflow_sha == identity.base else
                       fetch(f'/repos/{REPOSITORY}/git/trees/{identity.base}?recursive=1', token))
               if bootstrap:
-                  validate_bootstrap_base_tree(tree, base)
+                  validate_bootstrap_base_tree(tree, base, identity)
               else:
                   # A head-controlled pull_request workflow is not itself a trusted
                   # control. All non-bootstrap PRs must match live base controls as well;
