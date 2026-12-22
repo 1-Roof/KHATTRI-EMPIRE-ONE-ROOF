@@ -137,6 +137,29 @@ class LongTitleDraftTests(unittest.TestCase):
                 )
 
 
+class HonestFillTests(unittest.TestCase):
+    """One-sentence sources must not be padded with invented claims."""
+
+    def _draft(self):
+        return feed.build_ch3_draft_from_item({
+            "title": "NASA Looks Ahead to Moon Base Mission Control",
+            "url": "https://www.nasa.gov/image-article/moon-base/",
+            "source_name": "NASA Breaking",
+            "summary": "NASA leaders and Apollo flight director Gene Kranz came together at Johnson "
+                       "Space Center to share the agency's vision for Moon Base Mission Control.",
+        })
+
+    def test_no_invented_claims_and_no_feed_label_as_an_institute(self):
+        spoken = " ".join(s["narration"] for s in self._draft()["shots"])
+        for bad in ("NASA Breaking", "Researchers at", "full findings", "discovery shifts", "key evidence"):
+            self.assertNotIn(bad, spoken)
+        self.assertIn("Moon Base Mission Control.", spoken)  # the real sentence is not cut
+
+    def test_on_screen_headlines_do_not_end_on_a_connective(self):
+        for shot in self._draft()["shots"]:
+            self.assertNotIn(shot["on_screen"].split()[-1].lower(), feed._DANGLING)
+
+
 class WidgetJunkFactGuardTests(unittest.TestCase):
     """URL/widget dumps must never become speakable facts.
 
@@ -162,7 +185,7 @@ class WidgetJunkFactGuardTests(unittest.TestCase):
         fact = draft["shots"][1]["narration"]
         self.assertNotIn("://", fact)
         self.assertNotIn("Points:", fact)
-        self.assertEqual(fact, "Fresh reporting from Tadhg Lewis is developing.")
+        self.assertTrue(fact.startswith("Tadhg Lewis reports: "), fact)
         self.assertNotIn("://", draft["hook"])
         for shot in draft["shots"]:
             with self.subTest(shot=shot.get("on_screen")):

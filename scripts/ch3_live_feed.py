@@ -62,6 +62,24 @@ LIVE_FEEDS: tuple[tuple[str, str], ...] = (
     ("Nature News", "https://www.nature.com/nature.rss"),
 )
 
+# Feed labels are not organisations. "Researchers at NASA Breaking" was narrated
+# as if the feed were an institute (edition 81, 2026-12-21).
+SPOKEN_SOURCE = {
+    "NASA Breaking": "NASA",
+    "BBC Technology": "the BBC",
+    "Nature News": "Nature",
+}
+_DANGLING = {
+    "a", "an", "the", "and", "or", "but", "of", "to", "in", "on", "at", "for", "from", "with",
+    "by", "as", "is", "are", "was", "were", "has", "have", "had", "will", "that", "this", "its",
+    "their", "how", "into", "than", "be", "been", "it", "they",
+}
+
+
+def _spoken_source(name: str) -> str:
+    return SPOKEN_SOURCE.get(name, name)
+
+
 TAG_RE = re.compile(r"<[^>]+>")
 WS_RE = re.compile(r"\s+")
 
@@ -372,12 +390,39 @@ def build_ch3_draft_from_item(
         words = [w.strip(",.;:!?\"'()[]") for w in (txt or "").split() if w.strip(",.;:!?\"'()[]")]
         if not words:
             return _smart_cut(title, 56)
-        return " ".join(words[:max_words]).upper()
+        picked = words[:max_words]
+        while len(picked) > 2 and picked[-1].lower() in _DANGLING:
+            picked.pop()
+        return " ".join(picked).upper()
+
+    def _fact_cut(txt: str, limit: int = 200) -> str:
+        """Keep a whole sentence; if it is too long, stop at a clause, never mid-phrase."""
+        t = (txt or "").strip()
+        if len(t) <= limit:
+            return t
+        head = t[:limit]
+        for sep in ("; ", ", ", " — ", " – "):
+            pos = head.rfind(sep)
+            if pos >= 60:
+                return head[:pos].rstrip(",;:- ") + "."
+        return _smart_cut(t, limit)
 
     sentences = [s for s in _split_sentences(summary) if _narration_sane(s)]
-    fact_1 = _smart_cut(sentences[0] if sentences else f"Fresh reporting from {source_name} is developing.", 140)
-    fact_2 = _smart_cut(sentences[1] if len(sentences) > 1 else f"Researchers at {source_name} just published the full findings.", 140)
-    fact_3 = _smart_cut(sentences[2] if len(sentences) > 2 else f"That discovery shifts how experts look at {title.lower()}.", 140)
+    spoken = _spoken_source(source_name)
+    # A one-sentence source used to be padded with invented claims ("just published
+    # the full findings", "that discovery shifts how experts look at..."). When the
+    # source runs out of facts, say so instead.
+    honest_fill = (
+        (f"This comes from {spoken}. The original is linked in the description.", "SOURCE LINKED BELOW"),
+        ("That is all the source text we read says. Anything more would be a guess.", "NO GUESSING"),
+        ("This video has not been independently fact-checked, so read the original before you share it.",
+         "READ THE ORIGINAL"),
+    )
+    facts: list[tuple[str, str]] = [(_fact_cut(x), _headline_phrase(x, 6)) for x in sentences[:4]]
+    if not facts:
+        facts = [(_fact_cut(f"{spoken} reports: {title}."), _headline_phrase(title, 6))]
+    facts += list(honest_fill)[: 4 - len(facts)]
+    (fact_1, head_1), (fact_2, head_2), (fact_3, head_3), (fact_4, head_4) = facts
 
     voice_id_doc = {}
     vpath = root / VOICE_IDENTITY_REL
@@ -400,15 +445,15 @@ def build_ch3_draft_from_item(
     # loses its last word (observed 2026-12-17: "...U.S. Space Force" ->
     # "...U.S. Space?" at 64).
     clean_title_short = _smart_cut(title, 69)
-    clean_source_short = _smart_cut(source_name, 16)
+    clean_source_short = _smart_cut(spoken, 16)
     # No tight pre-cut: the hook's own 120-char word-safe budget below does
     # the clipping, so the tail ends on a whole phrase ("...growing a plant")
     # instead of a dangling fragment ("...growing a").
     clean_detail = _smart_cut(fact_1, 140)
     hook_cores = (
-        f"What can you infer from {clean_source_short}'s report on {clean_title_short}?",
-        f"What should you look for in {clean_title_short}?",
-        f"What would you verify first in {clean_title_short}?",
+        f"What does {clean_source_short}'s report actually tell you: {clean_title_short}?",
+        f"What should you know about this: {clean_title_short}?",
+        f"How much of this can you verify: {clean_title_short}?",
     )
     hook_tails = (
         clean_detail,
@@ -438,11 +483,6 @@ def build_ch3_draft_from_item(
                 if _hook_clipped.endswith((".", "!", "?", ":", '"', "'"))
                 else _smart_cut(_hook_core, 120)
             )
-    fact_4 = _smart_cut(
-        sentences[3] if len(sentences) > 3 else f"Watch how {source_name} connects the key evidence behind this.",
-        140,
-    )
-
     shots = [
         {
             "shot_id": 1,
@@ -456,7 +496,7 @@ def build_ch3_draft_from_item(
         {
             "shot_id": 2,
             "beat": "discovery",
-            "on_screen": _headline_phrase(fact_1, 4),
+            "on_screen": head_1,
             "caption": fact_1,
             "narration": fact_1,
             "image_prompt": f"Close-up visual scene depicting {fact_1}, crisp modern science and technology documentary photography",
@@ -473,7 +513,7 @@ def build_ch3_draft_from_item(
         {
             "shot_id": 3,
             "beat": "breakdown",
-            "on_screen": _headline_phrase(fact_2, 4),
+            "on_screen": head_2,
             "caption": fact_2,
             "narration": fact_2,
             "image_prompt": f"Wide atmospheric documentary frame showing {fact_2}, high contrast natural lighting, 8k",
@@ -486,7 +526,7 @@ def build_ch3_draft_from_item(
         {
             "shot_id": 4,
             "beat": "impact",
-            "on_screen": _headline_phrase(fact_3, 4),
+            "on_screen": head_3,
             "caption": fact_3,
             "narration": fact_3,
             "image_prompt": f"Futuristic cinematic perspective on {title}, dramatic depth of field, rich atmospheric color",
@@ -495,7 +535,7 @@ def build_ch3_draft_from_item(
         {
             "shot_id": 5,
             "beat": "perspective",
-            "on_screen": _headline_phrase(fact_4, 4),
+            "on_screen": head_4,
             "caption": fact_4,
             "narration": fact_4,
             "image_prompt": f"Detailed macro analytical lens on {title}, sleek dark studio lighting, editorial cinematography",
@@ -530,7 +570,7 @@ def build_ch3_draft_from_item(
     )
     logline = (
         f"AI-assisted Deep Trace briefing summarizing primary-source reporting "
-        f"from {source_name} on: {title}. Source coverage is provided; factual accuracy still needs independent review."
+        f"from {spoken} on: {title}. Source coverage is provided; factual accuracy still needs independent review."
     )
     caption_seo = viral_caption_seo_framework.build_caption_seo(
         "CH3",

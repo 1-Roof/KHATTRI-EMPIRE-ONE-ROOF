@@ -196,6 +196,18 @@ class ProduceTests(unittest.TestCase):
         self.assertEqual(result["requested"], [],
                          "a video the Owner was never offered is not 'requested'")
 
+    def test_undelivered_approval_does_not_fail_a_locked_review_run(self):
+        """Owner lock on: review copies only, so the run stays green but reports."""
+        env = {"TELEGRAM_BOT_TOKEN": "tok", "TELEGRAM_CHAT_ID": "chat"}
+        with mock.patch.dict("os.environ", env, clear=True), \
+             mock.patch.object(autopilot, "_publishing_locked_by_owner", return_value=True), \
+             mock.patch.object(approval_gate, "request_approval", return_value=False):
+            result = autopilot.produce(FakeVoiceover(), FakeVideoAssembler())
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["reason"], "review_copies_only_owner_lock")
+        self.assertEqual(len(result["approval_failures"]), 3)
+        self.assertEqual(result["requested"], [], "nothing becomes publishable")
+
     def test_failed_approval_send_carries_a_secret_free_diagnosis(self):
         """A failed approval send must say WHY, without leaking the token.
 

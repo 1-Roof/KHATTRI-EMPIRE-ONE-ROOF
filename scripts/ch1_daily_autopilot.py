@@ -46,6 +46,7 @@ from scripts import ch1_publish_quota as publish_quota  # noqa: E402
 from scripts import ch2_render_technical_qc as render_qc  # noqa: E402
 from scripts import empire_premium_grade_gate as premium_grade_gate  # noqa: E402
 from scripts import telegram_render_dedup as render_dedup  # noqa: E402
+from scripts import owner_publish_lock  # noqa: E402
 from scripts import owner_voice_theme_heal as voice_theme_heal  # noqa: E402
 
 RUNTIME_DIR = ROOT / "runtime" / "ch1-autopilot"
@@ -552,6 +553,16 @@ def _load_topic(topic_id: str) -> dict[str, Any] | None:
     return None
 
 
+def _publishing_locked_by_owner() -> bool:
+    """True only when the owner has deliberately locked CH1 publishing.
+
+    An unreadable lock is NOT treated as a lock here: that is a fault and the
+    run must stay red so somebody looks at it.
+    """
+    verdict = owner_publish_lock.evaluate("ch1")
+    return verdict["state"] in {"LOCKED_BY_OWNER", "LANE_NOT_AUTHORIZED"}
+
+
 def _telegram_send_diagnosis(token: str, chat_id: str) -> str:
     """Explain WHY a Telegram approval button could not be delivered.
 
@@ -1032,9 +1043,20 @@ def produce(
     # healthy scheduled cycle over a notification (and, before the retry fix, it
     # fired the whole produce twice). In TAP mode it stays fatal, because the
     # Owner genuinely cannot approve anything that never reached them.
-    blocking_approval_failures = [] if approval_gate.auto_approve_enabled() else approval_failures
+    # While the owner keeps CH1 locked, the run makes review copies only: nobody
+    # can publish them, so an undelivered approval button is reported but does
+    # not fail the run (run 51168229880 failed for exactly this). No video is
+    # approved by this; the approval gate and the lock are untouched.
+    review_only = _publishing_locked_by_owner()
+    not_blocking = approval_gate.auto_approve_enabled() or review_only
+    blocking_approval_failures = [] if not_blocking else approval_failures
+    if blocking_approval_failures:
+        reason = "telegram_approval_request_failed"
+    else:
+        reason = "review_copies_only_owner_lock" if review_only else "produced"
     return {
         "ok": not blocking_approval_failures,
+        "reason": reason,
         "dry_run": dry_run,
         "topic_id": scripts_result["topic_id"],
         "requested": requested,
@@ -2152,6 +2174,9 @@ def _emit_produce_annotation(result: dict[str, Any]) -> None:
     ]
     if result.get("approval_failures"):
         parts.append("approval_failures=%d" % len(result["approval_failures"]))
+        first = result["approval_failures"][0]
+        if isinstance(first, dict):
+            parts.append("diagnosis=%s" % str(first.get("diagnosis", ""))[:120])
     if blocked and isinstance(blocked[0], dict):
         parts.append("first_blocked=%s" % str(blocked[0].get("slug", ""))[:80])
         parts.append("score=%s" % str(blocked[0].get("score", ""))[:20])
