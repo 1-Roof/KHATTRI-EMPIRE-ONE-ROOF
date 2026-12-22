@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import json
 import os
 import tempfile
@@ -387,7 +388,14 @@ class InstagramCinemaAndResumableTests(unittest.TestCase):
                 json.dumps(manifest_doc), encoding="utf-8"
             )
 
-            outbox_dir = Path(tempfile.mkdtemp(prefix="ig-outbox-test-"))
+            records: list[dict] = []
+
+            def fake_record_store(method, path, body=None):
+                if method == "GET":
+                    return None
+                records.append(json.loads(base64.b64decode(body["content"])))
+                return {"content": {"sha": "blob"}}
+
             with _owner_open(), patch.dict(
                 os.environ,
                 {
@@ -395,10 +403,10 @@ class InstagramCinemaAndResumableTests(unittest.TestCase):
                     "IG_GRAPH_ACCESS_TOKEN": "tok_abc",
                     "IG_BUSINESS_ACCOUNT_ID": "ig_123",
                     "IG_VIDEO_PUBLIC_URL": "",
-                    "ONE_ROOF_OUTBOX_DIR": str(outbox_dir),
                 },
                 clear=False,
-            ), patch("scripts.instagram_graph_publish.urllib.request.urlopen", side_effect=fake_urlopen):
+            ), patch("scripts.publish_guard._github", side_effect=fake_record_store), \
+                 patch("scripts.instagram_graph_publish.urllib.request.urlopen", side_effect=fake_urlopen):
                 res = instagram_graph_publish.publish_reel(
                     draft_path, video_path, dry_run=False, root=root, require_strict_qc=False
                 )
@@ -407,7 +415,8 @@ class InstagramCinemaAndResumableTests(unittest.TestCase):
             self.assertTrue(res["published"])
             self.assertEqual(res["media_id"], "media_777")
             self.assertEqual(res["upload_mode"], "resumable_binary")
-            self.assertTrue((outbox_dir / "INSTAGRAM.json").is_file())
+            self.assertEqual(records[0]["state"], "SENDING")
+            self.assertEqual((records[-1]["state"], records[-1]["provider_ref"]), ("SENT", "ig:media_777"))
             self.assertTrue(any("rupload.facebook.com" in u for _, u in calls))
 
     def test_graph_publisher_refuses_drafts_without_the_caption_seo_package(self) -> None:

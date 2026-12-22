@@ -15,6 +15,8 @@ Refuses unless ALL of the following hold:
      scripts/ch2_telegram_clip_gate.autonomy_unlocked() is true (the
      owner's one-time EP01 sample-clip Accept).
   3. The video file's own sha256 matches what the approval was issued for.
+  4. scripts/publish_guard.py confirms that the token belongs to the expected
+     channel, and that no earlier attempt sent, or may have sent, this video.
 
 On any refusal this prints why and exits non-zero without ever calling the
 network. On success it marks the approval consumed (so it cannot be
@@ -28,10 +30,11 @@ repository, never logged, never included in any receipt:
   CH2_YT_CREDENTIALS   JSON object: {"client_id": "...", "client_secret": "..."}
   CH2_YT_TOKENS_MAIN   either the refresh token string itself, or JSON:
                        {"refresh_token": "..."}
-  CH2_EXPECTED_CHANNEL_ID   optional; if set, the upload response's channel
-                            id is checked against it and the call is
-                            refused on a mismatch instead of silently
-                            publishing to the wrong channel.
+  CH2_EXPECTED_CHANNEL_ID   required; the token's channel is compared with it
+                            before the upload and nothing is sent on a
+                            mismatch.
+  GH_TOKEN, GITHUB_REPOSITORY   required; the attempt is recorded on main
+                            before the upload (scripts/publish_guard.py).
   TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID   optional, for the post-publish FYI
                             only; a missing/invalid pair just skips the FYI,
                             it never blocks or reverses the publish.
@@ -43,6 +46,7 @@ import hashlib
 import json
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -54,6 +58,7 @@ from scripts import owner_publish_lock  # noqa: E402
 from scripts import ch2_control_gate  # noqa: E402
 from scripts import ch2_telegram_publish_gate as approval_gate  # noqa: E402
 from scripts import final_output_checklist  # noqa: E402
+from scripts import publish_guard  # noqa: E402
 from scripts import empire_token_lifecycle as token_lifecycle  # noqa: E402
 
 TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token"
@@ -64,8 +69,7 @@ REQUIRED_SCOPE_SUBSTRING = "youtube.upload"
 FORBIDDEN_SCOPE_TOKENS = ("force-ssl", ".delete", "youtubepartner")
 
 
-class PublishRefused(Exception):
-    pass
+PublishRefused = publish_guard.PublishRefused
 
 
 def sha256_file(path: Path) -> str:
@@ -222,17 +226,30 @@ def publish(video_path: Path, *, title: str, description: str, tags: list[str],
         raise PublishRefused("CH2_YT_CREDENTIALS / CH2_YT_TOKENS_MAIN not set or incomplete")
 
     access_token = _refresh_access_token(client_id, client_secret, refresh_token)
-    session_url = _start_resumable_session(access_token, title=title, description=description,
-                                            tags=tags, privacy_status=privacy_status)
-    result = _upload_bytes(session_url, video_path)
-
-    expected_channel_id = os.environ.get("CH2_EXPECTED_CHANNEL_ID", "").strip()
-    actual_channel_id = str((result.get("snippet") or {}).get("channelId") or "")
-    if expected_channel_id and actual_channel_id and expected_channel_id != actual_channel_id:
-        raise PublishRefused(
-            f"uploaded video landed on channel {actual_channel_id!r}, "
-            f"not the expected {expected_channel_id!r}; approval is not consumed"
-        )
+    expected_channel_id = publish_guard.require_youtube_channel(
+        access_token, "CH2_EXPECTED_CHANNEL_ID"
+    )
+    with publish_guard.claim("ch2", video_sha256=video_sha256, content=title) as attempt:
+        session_url = _start_resumable_session(access_token, title=title, description=description,
+                                                tags=tags, privacy_status=privacy_status)
+        attempt.sending()
+        try:
+            result = _upload_bytes(session_url, video_path)
+        except urllib.error.HTTPError as exc:
+            if publish_guard.is_rejection(exc.code):
+                attempt.rejected()
+            raise
+        video_id = str(result.get("id") or "")
+        if not video_id:
+            raise PublishRefused("YouTube accepted the upload but returned no video id")
+        attempt.ref = f"yt:{video_id}"
+        actual_channel_id = str((result.get("snippet") or {}).get("channelId") or "")
+        if actual_channel_id and expected_channel_id != actual_channel_id:
+            raise PublishRefused(
+                f"uploaded video {video_id} landed on channel {actual_channel_id!r}, "
+                f"not the expected {expected_channel_id!r}; approval is not consumed"
+            )
+        attempt.sent()
 
     approval_gate.mark_consumed(video_sha256)
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "")

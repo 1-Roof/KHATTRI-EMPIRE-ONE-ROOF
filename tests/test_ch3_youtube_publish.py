@@ -20,21 +20,6 @@ class EndpointTests(unittest.TestCase):
     def test_the_token_endpoint_is_https(self):
         self.assertTrue(pub.TOKEN_ENDPOINT.startswith("https://"))
 
-    def test_the_outbox_defaults_to_a_temp_directory(self):
-        """The publish outbox is a staging area, not repository content."""
-        import os
-        from unittest import mock
-        with mock.patch.dict(os.environ, {}, clear=False):
-            os.environ.pop("ONE_ROOF_OUTBOX_DIR", None)
-            out = str(pub._outbox_root())
-        self.assertIn("one-roof-publish-outbox", out)
-
-    def test_a_custom_outbox_is_honoured(self):
-        import os
-        from unittest import mock
-        with mock.patch.dict(os.environ, {"ONE_ROOF_OUTBOX_DIR": "/tmp/custom-out"}, clear=False):
-            self.assertEqual(str(pub._outbox_root()), "/tmp/custom-out")
-
 
 class OAuthTests(unittest.TestCase):
     def test_missing_oauth_env_refuses_with_its_own_exception(self):

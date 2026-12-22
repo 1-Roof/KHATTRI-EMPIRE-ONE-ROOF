@@ -253,6 +253,7 @@ jobs:
           CH3_YT_CREDENTIALS: ${{ secrets.CH3_YT_CREDENTIALS }}
           CH3_YT_TOKENS_MAIN: ${{ secrets.CH3_YT_TOKENS_MAIN }}
           CH3_EXPECTED_CHANNEL_ID: ${{ vars.CH3_EXPECTED_CHANNEL_ID }}
+          GH_TOKEN: ${{ github.token }}  # publish_guard.py records the attempt on main
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GMAIL_SENDER: ${{ secrets.GMAIL_SENDER }}

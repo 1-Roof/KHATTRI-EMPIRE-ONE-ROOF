@@ -24,13 +24,6 @@ class EndpointTests(unittest.TestCase):
             with self.subTest(url=url):
                 self.assertRegex(url, r"/v\d+\.\d+$")
 
-    def test_the_outbox_defaults_to_a_temp_directory(self):
-        import os
-        from unittest import mock
-        with mock.patch.dict(os.environ, {}, clear=False):
-            os.environ.pop("ONE_ROOF_OUTBOX_DIR", None)
-            self.assertIn("one-roof-publish-outbox", str(ig._outbox_root()))
-
 
 class HashTests(unittest.TestCase):
     def test_hash_is_stable(self):

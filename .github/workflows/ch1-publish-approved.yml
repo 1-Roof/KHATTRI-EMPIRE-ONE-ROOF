@@ -51,7 +51,8 @@ permissions:
 
 concurrency:
   group: ch1-autopilot-publish
-  cancel-in-progress: true
+  # Never cancel: a new poll must not kill an upload that is already running.
+  cancel-in-progress: false
 
 jobs:
   # The owner's lock decides whether this job runs at all. A separate job can

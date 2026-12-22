@@ -1124,6 +1124,14 @@ class ScopedMetadataTests(unittest.TestCase):
             'scripts/empire_auto_merge.py',
             'tests/test_empire_auto_merge.py',
         }
+        expected_changes |= {
+            # Bootstrap #797 registers only the publish guard, its two test
+            # files and the control-panel doc.
+            'docs/MASTER-CONTROL-PANEL.md',
+            'scripts/publish_guard.py',
+            'tests/test_publish_guard.py',
+            'tests/test_publish_guard_lanes.py',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.

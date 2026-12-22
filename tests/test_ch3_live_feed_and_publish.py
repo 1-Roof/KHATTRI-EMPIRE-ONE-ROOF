@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import json
 import os
 import tempfile
@@ -259,7 +260,7 @@ class Ch3LiveFeedAndPublishTests(unittest.TestCase):
             self.assertEqual([event["attempt"] for event in log["events"]], [1, 2])
             self.assertTrue(all(event["outcome"].startswith("REPAIR_CALLBACK_FAILED_") for event in log["events"]))
 
-    def test_ch3_youtube_publish_records_real_outbox_on_resumable_upload(self) -> None:
+    def test_ch3_youtube_publish_records_the_attempt_on_resumable_upload(self) -> None:
         class _Resp:
             def __init__(self, data: dict, headers: dict | None = None) -> None:
                 self._raw = json.dumps(data).encode("utf-8")
@@ -309,13 +310,21 @@ class Ch3LiveFeedAndPublishTests(unittest.TestCase):
             owner_voice_theme_heal.write_voice_render_receipt(
                 "CH3", video_path, "kokoro_onnx:am_michael", root=root
             )
-            outbox_dir = Path(tempfile.mkdtemp(prefix="ch3-outbox-test-"))
             uploaded_metadata: list[dict] = []
+            records: list[dict] = []
+
+            def fake_record_store(method, path, body=None):
+                if method == "GET":
+                    return None
+                records.append(json.loads(base64.b64decode(body["content"])))
+                return {"content": {"sha": "blob"}}
 
             def fake_urlopen(req, timeout=30):
                 url = req.full_url if hasattr(req, "full_url") else str(req)
                 if "oauth2.googleapis.com/token" in url:
                     return _Resp({"access_token": "tok_ch3"})
+                if "/youtube/v3/channels" in url:
+                    return _Resp({"items": [{"id": "UC_CH3"}]})
                 if "uploadType=resumable" in url:
                     body = getattr(req, "data", None)
                     if not isinstance(body, bytes):
@@ -331,9 +340,9 @@ class Ch3LiveFeedAndPublishTests(unittest.TestCase):
                 "CH3_YT_CREDENTIALS": json.dumps({"client_id": "cid", "client_secret": "csec"}),
                 "CH3_YT_TOKENS_MAIN": "rtok",
                 "CH3_EXPECTED_CHANNEL_ID": "UC_CH3",
-                "ONE_ROOF_OUTBOX_DIR": str(outbox_dir),
             }
             with _owner_open(), patch.dict(os.environ, env, clear=False), \
+                 patch("scripts.publish_guard._github", side_effect=fake_record_store), \
                  patch("scripts.ch3_youtube_publish.urllib.request.urlopen", side_effect=fake_urlopen):
                 out = ch3_youtube_publish.publish_video(
                     draft_path, video_path, dry_run=False, privacy="public", root=root, require_strict_qc=False
@@ -341,7 +350,8 @@ class Ch3LiveFeedAndPublishTests(unittest.TestCase):
             self.assertTrue(out["ok"])
             self.assertTrue(out["published"])
             self.assertEqual(out["video_id"], "yt_short_999")
-            self.assertTrue((outbox_dir / "CH3.json").is_file())
+            self.assertEqual(records[0]["state"], "SENDING")
+            self.assertEqual((records[-1]["state"], records[-1]["provider_ref"]), ("SENT", "yt:yt_short_999"))
 
             self.assertEqual(len(uploaded_metadata), 1)
             uploaded_snippet = uploaded_metadata[0]["snippet"]

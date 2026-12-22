@@ -9,6 +9,8 @@ Refuses unless ALL of the following hold:
      and that approval has not already been consumed or expired.
   3. The video file's own sha256 matches what the approval was issued for
      (a file swapped in after approval can never ride on an old tap).
+  4. scripts/publish_guard.py confirms that the token belongs to the expected
+     channel, and that no earlier attempt sent, or may have sent, this video.
 
 On any refusal this prints why and exits non-zero without ever calling
 the network. On success it marks the approval consumed so it cannot be
@@ -21,10 +23,10 @@ deployment/ch1_ch2_worker/worker.py's PUBLISHER_REQUIRED_CREDENTIALS:
   YT_CREDENTIALS   JSON object: {"client_id": "...", "client_secret": "..."}
   YT_TOKENS_MAIN   either the refresh token string itself, or JSON:
                    {"refresh_token": "..."}
-  EXPECTED_CHANNEL_ID   optional; if set, the upload response's channel id
-                        is checked against it and the call is refused on a
-                        mismatch instead of silently publishing to the
-                        wrong channel.
+  EXPECTED_CHANNEL_ID   required; the token's channel is compared with it
+                        before the upload and nothing is sent on a mismatch.
+  GH_TOKEN, GITHUB_REPOSITORY   required; the attempt is recorded on main
+                        before the upload (scripts/publish_guard.py).
 """
 from __future__ import annotations
 
@@ -46,6 +48,7 @@ from scripts import ch1_control_gate  # noqa: E402
 from scripts import ch1_telegram_publish_gate as approval_gate  # noqa: E402
 from scripts import owner_publish_lock  # noqa: E402
 from scripts import owner_voice_theme_heal as voice_theme_heal  # noqa: E402
+from scripts import publish_guard  # noqa: E402
 
 TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token"
 UPLOAD_ENDPOINT = "https://www.googleapis.com/upload/youtube/v3/videos"
@@ -56,8 +59,11 @@ REQUIRED_SCOPE_SUBSTRING = "youtube.upload"
 FORBIDDEN_SCOPE_TOKENS = ("force-ssl", ".delete", "youtubepartner")
 
 
-class PublishRefused(Exception):
-    pass
+PublishRefused = publish_guard.PublishRefused
+
+
+class UploadRejected(PublishRefused):
+    """YouTube's reply proves that the video was not posted."""
 
 
 def sha256_file(path: Path) -> str:
@@ -217,7 +223,8 @@ def _upload_bytes(session_url: str, video_path: Path) -> dict:
             return json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         reason = _youtube_error_reason(exc)
-        raise PublishRefused(
+        refusal = UploadRejected if publish_guard.is_rejection(exc.code) else PublishRefused
+        raise refusal(
             f"upload bytes rejected: HTTP {exc.code}"
             + (f" ({reason})" if reason else "")
         ) from None
@@ -511,17 +518,28 @@ def publish(video_path: Path, *, title: str, description: str, tags: list[str],
         raise PublishRefused("YT_CREDENTIALS / YT_TOKENS_MAIN not set or incomplete")
 
     access_token = _refresh_access_token(client_id, client_secret, refresh_token)
-    session_url = _start_resumable_session(access_token, title=title, description=description,
-                                            tags=tags, privacy_status=privacy_status)
-    result = _upload_bytes(session_url, video_path)
-
-    expected_channel_id = os.environ.get("EXPECTED_CHANNEL_ID", "").strip()
-    actual_channel_id = str((result.get("snippet") or {}).get("channelId") or "")
-    if expected_channel_id and actual_channel_id and expected_channel_id != actual_channel_id:
-        raise PublishRefused(
-            f"uploaded video landed on channel {actual_channel_id!r}, "
-            f"not the expected {expected_channel_id!r}; approval is not consumed"
-        )
+    expected_channel_id = publish_guard.require_youtube_channel(access_token, "EXPECTED_CHANNEL_ID")
+    with publish_guard.claim("ch1", video_sha256=video_sha256, content=narrated_text,
+                             content_once=True) as attempt:
+        session_url = _start_resumable_session(access_token, title=title, description=description,
+                                                tags=tags, privacy_status=privacy_status)
+        attempt.sending()
+        try:
+            result = _upload_bytes(session_url, video_path)
+        except UploadRejected:
+            attempt.rejected()
+            raise
+        video_id = str(result.get("id") or "")
+        if not video_id:
+            raise PublishRefused("YouTube accepted the upload but returned no video id")
+        attempt.ref = f"yt:{video_id}"
+        actual_channel_id = str((result.get("snippet") or {}).get("channelId") or "")
+        if actual_channel_id and expected_channel_id != actual_channel_id:
+            raise PublishRefused(
+                f"uploaded video {video_id} landed on channel {actual_channel_id!r}, "
+                f"not the expected {expected_channel_id!r}; approval is not consumed"
+            )
+        attempt.sent()
 
     approval_gate.mark_consumed(video_sha256)
     # Remember what the audience has now seen, so the next cycle cannot repeat it.
