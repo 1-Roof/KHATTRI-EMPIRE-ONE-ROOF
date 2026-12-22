@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-22T14:35:17+00:00",
+  "updated_at_utc": "2026-12-22T14:36:31+00:00",
   "ok": false,
   "repository_ok": false,
   "cloud_host": {
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-22T14:35:11.449972+00:00",
+    "generated_at_utc": "2026-12-22T14:36:28.657031+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -97,7 +97,7 @@
     },
     {
       "source": "Hacker News",
-      "title": "Ask HN: Any way we could have an additional, non-AI frontpage?"
+      "title": "Bosch launches official heat pump APIs for local and remote access"
     },
     {
       "source": "Ars Technica",
