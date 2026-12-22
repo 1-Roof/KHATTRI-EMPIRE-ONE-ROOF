@@ -1,6 +1,5 @@
 {
   "used_topic_ids": [
-    "reward-drift",
     "asymmetric-transparency",
     "credible-threat",
     "forgone-conclusion",
@@ -82,6 +81,7 @@
     "unspoken-boundaries",
     "phased-artificial-scarcity",
     "threat-of-exit",
-    "tone-policing"
+    "tone-policing",
+    "reward-drift"
   ]
 }
