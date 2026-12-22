@@ -310,3 +310,8 @@ class DutyOrchestratorTests(unittest.TestCase):
         with mock.patch.dict("os.environ", {}, clear=True):
             rc = scoring._digest_main(["--digest"])
         self.assertEqual(rc, 0)
+
+    def test_scheduled_duty_digest_does_not_send_telegram(self):
+        workflow = (ROOT / ".github/workflows/ch1-daily-produce.yml").read_text(encoding="utf-8")
+        self.assertIn("run: python scripts/overall_empire_score.py --digest", workflow)
+        self.assertNotIn("overall_empire_score.py --digest --send", workflow)
