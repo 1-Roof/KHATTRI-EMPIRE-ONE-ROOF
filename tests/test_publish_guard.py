@@ -14,6 +14,7 @@ import os
 import tempfile
 import unittest
 import urllib.error
+import urllib.parse
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
@@ -92,20 +93,21 @@ class FakeInternet:
 
     def __call__(self, req, timeout=None):
         url = req if isinstance(req, str) else req.full_url
-        if "api.github.com" in url:
+        host = urllib.parse.urlsplit(url).hostname
+        if host == "api.github.com":
             return self.github(req, url)
-        if "oauth2.googleapis.com/token" in url:
+        if host == "oauth2.googleapis.com":
             return Reply({"access_token": "tok"})
         if "/youtube/v3/channels" in url:
             return Reply({"items": [{"id": self.channel}]})
         if "uploadType=resumable" in url:
             self.sessions += 1
             return Reply({}, {"Location": "https://upload.invalid/session"})
-        if "upload.invalid" in url:
+        if host == "upload.invalid":
             return self.post(url, {"id": "vid1", "snippet": {"channelId": self.channel}})
         if url.endswith("/ig1/media"):
             return Reply({"id": "container1"})
-        if "rupload.facebook.com" in url:
+        if host == "rupload.facebook.com":
             return Reply({"success": True})
         if "fields=status_code" in url:
             return Reply({"status_code": "FINISHED"})
