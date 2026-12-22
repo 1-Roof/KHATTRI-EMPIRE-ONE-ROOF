@@ -6,6 +6,8 @@ Refuses unless every one of these holds:
   * head branch starts with an allowed prefix
   * the `scoped-final` GitHub Actions check has completed successfully; that
     check is what enforces the scoped validator's path allowlist
+  * the `full-tests` check has completed successfully; that check runs the whole
+    suite and fails on anything the pull request breaks
   * no check is failing or pending
   * the complete list of changed files was read
   * no protected path is touched: workflows, the owner publish locks, any
@@ -30,9 +32,10 @@ ALLOWED_PREFIXES = ("arena/", "auto/", "fix/")
 GREEN_STATES = {"success"}
 BLOCKING_STATES = {"failure", "error", "cancelled", "timed_out", "action_required",
                    "startup_failure", "stale"}
-# One green check of any kind is not enough: this one runs last and fails
-# unless the scoped regressions passed for the exact head.
-REQUIRED_CHECK = "scoped-final"
+# One green check of any kind is not enough. scoped-final runs last and fails
+# unless the scoped regressions passed for the exact head; full-tests fails when
+# the pull request breaks any test in the whole suite.
+REQUIRED_CHECKS = ("scoped-final", "full-tests")
 REQUIRED_CHECK_APP = "github-actions"
 PAGE_SIZE = 100
 MAX_PAGES = 30  # GitHub lists at most 3000 files for one pull request.
@@ -49,6 +52,7 @@ GUARD_PATTERNS = (
     "*empire_auto_merge.py", "*empire_auto_fix.py",
     "*agent_authority_gate.py", "agent-authority-matrix.json", "*agent_guard.py",
     "*scoped_pr_validation.py", "scoped-pr-test-support.json", "*main_scoped_audit.py",
+    "*pr_full_tests.py",
 )
 
 
@@ -102,8 +106,8 @@ def protected_reason(path: str) -> str | None:
     return None
 
 
-def _required_check_passed(checks: list[dict]) -> bool:
-    return any(c.get("name") == REQUIRED_CHECK
+def _required_check_passed(checks: list[dict], name: str) -> bool:
+    return any(c.get("name") == name
                and (c.get("app") or {}).get("slug") == REQUIRED_CHECK_APP
                and (c.get("conclusion") or "").lower() in GREEN_STATES
                for c in checks)
@@ -136,8 +140,9 @@ def decide(pr: dict, checks: list[dict], files: list[dict]) -> tuple[bool, list[
         reasons.append("pending checks: " + ", ".join(sorted(map(str, pending))))
     if not checks:
         reasons.append("no checks at all")
-    if checks and not _required_check_passed(checks):
-        reasons.append(f"required check {REQUIRED_CHECK!r} has not succeeded")
+    for name in REQUIRED_CHECKS:
+        if checks and not _required_check_passed(checks, name):
+            reasons.append(f"required check {name!r} has not succeeded")
 
     if not files:
         reasons.append("no files changed")

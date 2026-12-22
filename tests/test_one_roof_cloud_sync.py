@@ -8,6 +8,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import urllib.parse
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 from pathlib import Path
 from unittest import mock
 
@@ -114,6 +117,73 @@ class CloudSyncTests(unittest.TestCase):
                              env={"GOOGLE_DRIVE_SA_JSON": "{}"})
         report = json.loads(done.stdout)
         self.assertEqual(report["results"][0]["state"], "NOT_CONFIGURED")
+
+
+class TokenTests(unittest.TestCase):
+    """The access token is fetched fresh, and a refusal never prints a secret."""
+
+    DROPBOX = json.dumps({"app_key": "k", "app_secret": "s-secret", "refresh_token": "r-secret"})
+    DRIVE = json.dumps({"type": "authorized_user", "client_id": "c",
+                        "client_secret": "s-secret", "refresh_token": "r-secret"})
+
+    def test_refresh_token_is_exchanged_at_the_provider(self):
+        for exchange, secret, url in ((cs._dropbox_token, self.DROPBOX, cs.DROPBOX_TOKEN_URL),
+                                      (cs._drive_token, self.DRIVE, cs.TOKEN_URL)):
+            with self.subTest(url=url), mock.patch.object(
+                    cs, "_post", return_value=(200, b'{"access_token": "fresh"}')) as post:
+                self.assertEqual(exchange(secret), ("fresh", {}))
+                self.assertEqual(post.call_args.args[0], url)
+                form = urllib.parse.parse_qs(post.call_args.args[1].decode())
+                self.assertEqual(form["grant_type"], ["refresh_token"])
+                self.assertEqual(form["refresh_token"], ["r-secret"])
+
+    def test_plain_dropbox_token_still_works_without_an_exchange(self):
+        with mock.patch.object(cs, "_post") as post:
+            self.assertEqual(cs._dropbox_token("sl.abc"), ("sl.abc", {}))
+        post.assert_not_called()
+
+    def test_service_account_key_still_signs_its_own_request(self):
+        try:
+            from cryptography.hazmat.primitives import serialization
+            from cryptography.hazmat.primitives.asymmetric import rsa
+        except ImportError:
+            self.skipTest("cryptography is not installed")
+        key = rsa.generate_private_key(public_exponent=65537, key_size=2048).private_bytes(
+            serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+            serialization.NoEncryption()).decode()
+        secret = json.dumps({"type": "service_account", "client_email": "a@b", "private_key": key})
+        with mock.patch.object(cs, "_post", return_value=(200, b'{"access_token": "fresh"}')) as post:
+            self.assertEqual(cs._drive_token(secret), ("fresh", {}))
+        self.assertIn(b"jwt-bearer", post.call_args.args[1])
+
+    def test_unusable_secret_is_refused_before_any_request(self):
+        with mock.patch.object(cs, "_post") as post:
+            for exchange, secret in ((cs._dropbox_token, "{}"), (cs._dropbox_token, "{broken"),
+                                     (cs._drive_token, "{}"), (cs._drive_token, "not json"),
+                                     (cs._drive_token, "[]"),
+                                     (cs._drive_token, '{"type": "authorized_user"}'),
+                                     (cs._drive_token,
+                                      '{"client_email": "a@b", "private_key": "broken"}')):
+                with self.subTest(secret=secret):
+                    token, why = exchange(secret)
+                    self.assertIsNone(token)
+                    self.assertTrue(why["reason"])
+        post.assert_not_called()
+
+    def test_refused_exchange_fails_the_run_and_hides_every_secret(self):
+        reply = b'{"error": "invalid_grant", "error_description": "r-secret s-secret"}'
+        env = {"DROPBOX_TOKEN": self.DROPBOX, "GOOGLE_DRIVE_SA_JSON": self.DRIVE,
+               "GOOGLE_DRIVE_FOLDER_ID": "f", "GITHUB_ACTIONS": "true"}
+        out, err = StringIO(), StringIO()
+        with mock.patch.dict(os.environ, env), \
+                mock.patch.object(sys, "argv", ["sync", "--file", str(ROOT / "render.yaml")]), \
+                mock.patch.object(cs, "_post", return_value=(400, reply)) as post, \
+                redirect_stdout(out), redirect_stderr(err):
+            self.assertEqual(cs.main(), 1)
+        self.assertEqual(post.call_count, 2, "a refused token must not be followed by an upload")
+        self.assertEqual([r["ok"] for r in json.loads(out.getvalue())["results"]], [False, False])
+        self.assertEqual(err.getvalue().count("http=400 token exchange failed invalid_grant"), 2)
+        self.assertNotIn("secret", (out.getvalue() + err.getvalue()).lower())
 
 
 class DriveLookupTests(unittest.TestCase):

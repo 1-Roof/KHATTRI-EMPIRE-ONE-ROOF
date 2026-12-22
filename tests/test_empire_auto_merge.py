@@ -28,9 +28,12 @@ def check(name="scoped-final", conclusion="success", app="github-actions"):
     return {"name": name, "conclusion": conclusion, "app": {"slug": app}}
 
 
+FULL = check(name="full-tests")
+
+
 class AutoMergeRefusalTests(unittest.TestCase):
     def decide(self, **kw):
-        return am.decide(kw.get("pr", pr()), kw.get("checks", [check()]),
+        return am.decide(kw.get("pr", pr()), kw.get("checks", [check(), FULL]),
                          kw.get("files", [{"filename": "docs/x.md"}]))
 
     def test_a_clean_pr_is_allowed(self):
@@ -56,10 +59,10 @@ class AutoMergeRefusalTests(unittest.TestCase):
                 self.assertFalse(self.decide(pr=pr(branch=branch))[0])
 
     def test_failing_check_is_refused(self):
-        self.assertFalse(self.decide(checks=[check(conclusion="failure")])[0])
+        self.assertFalse(self.decide(checks=[check(conclusion="failure"), FULL])[0])
 
     def test_pending_check_is_refused(self):
-        self.assertFalse(self.decide(checks=[check(conclusion="in_progress")])[0])
+        self.assertFalse(self.decide(checks=[check(conclusion="in_progress"), FULL])[0])
 
     def test_no_checks_is_refused(self):
         self.assertFalse(self.decide(checks=[])[0])
@@ -78,7 +81,7 @@ class AutoMergeRefusalTests(unittest.TestCase):
         self.assertFalse(self.decide(files=[])[0])
 
     def test_unsupported_check_state_is_not_treated_as_green(self):
-        self.assertFalse(self.decide(checks=[check(conclusion="neutral")])[0])
+        self.assertFalse(self.decide(checks=[check(conclusion="neutral"), FULL])[0])
 
     def test_every_publish_control_is_refused(self):
         for path in (
@@ -110,6 +113,8 @@ class AutoMergeRefusalTests(unittest.TestCase):
             "scripts/scoped_pr_validation.py",
             "config/scoped-pr-test-support.json",
             "scripts/agent_authority_gate.py",
+            "scripts/pr_full_tests.py",
+            "tests/test_pr_full_tests.py",
         ):
             with self.subTest(path=path):
                 self.assertFalse(self.decide(files=[{"filename": path}])[0])
@@ -143,18 +148,22 @@ class AutoMergeRefusalTests(unittest.TestCase):
             [check(name="scan")],
             [check(name="scoped-pr")],
             [check(conclusion="skipped"), check(name="scan")],
-            [check(app="some-other-app")],
+            [check(app="some-other-app"), FULL],
+            [check()],
+            [FULL],
+            [check(), check(name="full-tests", conclusion="skipped")],
+            [check(), check(name="full-tests", app="some-other-app")],
         ):
             with self.subTest(rows=rows):
                 self.assertFalse(self.decide(checks=rows)[0])
 
     def test_skipped_duplicate_beside_a_green_required_check_is_allowed(self):
         """control-plane.yml reports scoped-final twice: one real, one skipped."""
-        ok, reasons = self.decide(checks=[check(), check(conclusion="skipped")])
+        ok, reasons = self.decide(checks=[check(), check(conclusion="skipped"), FULL])
         self.assertTrue(ok, reasons)
 
     def test_every_refusal_returns_a_reason(self):
-        ok, reasons = self.decide(checks=[check(conclusion="failure")])
+        ok, reasons = self.decide(checks=[check(conclusion="failure"), FULL])
         self.assertFalse(ok)
         self.assertTrue(reasons)
         self.assertTrue(all(isinstance(r, str) for r in reasons))
@@ -173,7 +182,7 @@ class AutoMergeMainTests(unittest.TestCase):
             page = int(re.search(r"[?&]page=(\d+)", path).group(1)) if "page=" in path else 1
             window = slice((page - 1) * am.PAGE_SIZE, page * am.PAGE_SIZE)
             if "/check-runs" in path:
-                return {"check_runs": [check()][window]}
+                return {"check_runs": [check(), FULL][window]}
             if "/files" in path:
                 return files[window]
             return pr(changed_files=len(files))

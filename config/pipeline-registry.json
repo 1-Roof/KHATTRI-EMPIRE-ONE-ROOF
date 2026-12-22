@@ -224,7 +224,7 @@
    ]
   },
   "one-roof-drive-sync.yml": {
-   "purpose": "Push every release render to Google Drive from the runner; reports NOT_CONFIGURED when the service-account secret is absent.",
+   "purpose": "Push every release render to Google Drive from the runner; fails with NOT_CONFIGURED when the login secret is absent.",
    "external_publish": false,
    "destructive_actions": false,
    "triggers": [
@@ -234,7 +234,7 @@
    ]
   },
   "one-roof-dropbox-sync.yml": {
-   "purpose": "Push every release render to Dropbox from the runner; reports NOT_CONFIGURED when the token secret is absent.",
+   "purpose": "Push every release render to Dropbox from the runner; fails with NOT_CONFIGURED when the login secret is absent.",
    "external_publish": false,
    "destructive_actions": false,
    "triggers": [
@@ -247,6 +247,12 @@
    "name": "One Roof live truth snapshot",
    "schedule": "*/10 * * * *",
    "purpose": "writes the single committed owner-facing truth file state/one-roof-live.json and rebuilds the owner scoreboard; review-only, never authorizes publishing",
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "pr-full-tests.yml": {
+   "purpose": "runs the whole test suite on every pull request; blocks failures that the pull request adds and lists the ones main already has",
+   "schedule": "on: pull_request (no cron)",
    "external_publish": false,
    "destructive_actions": false
   },
