@@ -298,6 +298,9 @@ test.
   sound, **3–4 weeks per video**; acting = exaggerated expressions,
   reactions and scenarios; "unexpected angle" comedy writing; anonymity by
   choice. Exact software **UNVERIFIED** (never named in sources).
+- **CH2 reference priority (owner, 2026-12-22):** "Reference Hard Toonz se
+  seekho, Not Your Type sirf related hai." Hard Toonz = primary; Not Your Type
+  = related context only. Lessons: `docs/FREE-REFERENCE-LEARNING.md`.
 - **CH2 — Hard Toonz:** content strategy **VERIFIED** (RAD Worldwide case
   study,2026-06): Hindi animated channel, **4.59M subs /441M views across
   just36 videos**, hyper-specific Indian middle-class family/school

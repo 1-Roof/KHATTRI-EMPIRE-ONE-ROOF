@@ -683,6 +683,12 @@ class UploadRejectionReasonTests(unittest.TestCase):
     invalid_grant.
     """
 
+    def setUp(self):
+        # These cases sit behind the owner lock, which ships closed.
+        opened = _owner_open()
+        opened.start()
+        self.addCleanup(opened.stop)
+
     def _http_error(self, url, code, body):
         import io
         import urllib.error

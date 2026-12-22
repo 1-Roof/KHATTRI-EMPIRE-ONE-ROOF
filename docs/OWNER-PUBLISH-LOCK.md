@@ -22,6 +22,13 @@ of half-running.
 Production, rendering, review copies, Telegram previews, reports, analytics and
 all read-only checks keep working. Only the publish call is refused.
 
+## Current state
+
+All five lanes are closed since 2026-12-22, on the owner's words: "Haan, sab
+channel ka publish band karo." This replaces the earlier GOs for `ch1`, `ch3`
+and `instagram`. `state` is `LOCKED` and every lane is `authorized: false`, so
+changing only one of the two opens nothing.
+
 ## Reopening one lane
 
 The lock never grants publishing by itself — it can only remove a refusal. A

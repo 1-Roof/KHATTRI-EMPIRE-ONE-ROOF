@@ -83,10 +83,8 @@ class RefusalTests(unittest.TestCase):
         self.assertTrue("readiness" in str(ctx.exception) or "draft" in str(ctx.exception))
 
     def test_the_owner_lock_is_consulted_first_and_can_refuse(self):
-        """Lock-first fail-closed order. The shipped lock authorizes
-        instagram (owner GO 2026-12-18 quoted in
-        config/owner-publish-lock.json); this pins the refusal path so any
-        future owner hold refuses before anything else is even consulted."""
+        """Lock-first fail-closed order: an owner hold refuses before
+        anything else is even consulted."""
         import os
         from unittest import mock
         refusing = {"authorized": False, "state": "LOCKED_BY_OWNER", "reason": "test-refusal"}
@@ -98,10 +96,11 @@ class RefusalTests(unittest.TestCase):
         self.assertIn("owner publish lock refuses Instagram", str(ctx.exception))
         self.assertIn("LOCKED_BY_OWNER", str(ctx.exception))
 
-    def test_the_shipped_lock_authorizes_instagram_on_the_owner_go(self):
+    def test_the_shipped_lock_refuses_instagram(self):
         from scripts import owner_publish_lock
         lock = owner_publish_lock.evaluate("instagram")
-        self.assertIs(lock.get("authorized"), True)
+        self.assertIs(lock.get("authorized"), False)
+        self.assertEqual(lock.get("state"), "LOCKED_BY_OWNER")
 
     def test_the_publish_switch_is_read_as_a_strict_string(self):
         import inspect

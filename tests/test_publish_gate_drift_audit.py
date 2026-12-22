@@ -156,22 +156,13 @@ class ShippedTreeDriftTests(unittest.TestCase):
 
     def test_every_lane_is_locked_by_the_shipped_file(self):
         report = drift.evaluate(ROOT)
-        # Owner GOs (2026-12-14 "all go but ghatiya na ho kuch bhi" reopened
-        # ch1 and ch3; 2026-12-18 "ch3 and instagram pe publish nahi hua
-        # haha check bro khud kar" reopened instagram) -- one lane per
-        # change in reviewed PRs. Every other lane must still be locked by
-        # the shipped file, and the reopened lanes must appear nowhere in
-        # locked_lanes.
+        # Owner, 2026-12-22: "Haan, sab channel ka publish band karo."
         self.assertEqual(
             report["locked_lanes"],
-            ["ch2", "facebook"],
-            "only the owner-reopened lanes may leave locked_lanes; "
-            "everything else stays locked until the owner reopens it "
-            "in a reviewed PR, one lane per change",
+            ["ch1", "ch2", "ch3", "facebook", "instagram"],
+            "every lane stays locked until the owner reopens it in a "
+            "reviewed PR, one lane per change",
         )
-        self.assertNotIn("ch1", report["locked_lanes"])
-        self.assertNotIn("ch3", report["locked_lanes"])
-        self.assertNotIn("instagram", report["locked_lanes"])
 
 
 class UploadHelperGuardTests(unittest.TestCase):
