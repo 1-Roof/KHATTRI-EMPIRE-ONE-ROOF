@@ -355,18 +355,18 @@ jobs:
           # Single-use bootstrap. Only this exact pull_request identity may update scoped
           # controls and the identity-bearing files listed below.
           #
-          # Re-pinned for PR #793: register the manual CH2 reference-learning workflow, its
-          # collector, its regression test and its doc. The bootstrap only adds these four
-          # named source paths; it does not loosen authorization, publishing,
-          # protected-read, or history gates.
-          BOOTSTRAP_PR = 793
-          BOOTSTRAP_BRANCH = 'arena/520e4ae8-khattri-empire-one-roof'
-          BOOTSTRAP_BASE = 'cf9ad6127ceed6335774b3e21e388276c77ff977'
+          # Re-pinned for PR #796: register the watchdog, the auto-merge guard and the
+          # guard's regression test. The bootstrap only adds these three named source
+          # paths; it does not loosen authorization, publishing, protected-read, or
+          # history gates.
+          BOOTSTRAP_PR = 796
+          BOOTSTRAP_BRANCH = 'arena/532433be-khattri-empire-one-roof'
+          BOOTSTRAP_BASE = 'd46841e3fb3f36da99cdb14932f4575e6ecae989'
           BOOTSTRAP_BASE_CONTROL_BLOBS = {
-              '.github/workflows/control-plane.yml': ('100644', 'blob', '720c22f65590fed4438482063639b858608a8b2d'),
+              '.github/workflows/control-plane.yml': ('100644', 'blob', '7e5c5705c975f00f355113f5d2bdd0d4e902647f'),
               '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
               '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-              'scripts/scoped_pr_validation.py': ('100644', 'blob', 'e95c7d58ddb13c887a5d1dc35dc8859b4cf84289'),
+              'scripts/scoped_pr_validation.py': ('100644', 'blob', 'f1ca8d89446c375df85a07148df94d78c9508a75'),
               'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
           }
           BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -725,6 +725,10 @@ jobs:
               'docs/FREE-REFERENCE-LEARNING.md',
               'scripts/reference_learning_pack.py',
               'tests/test_reference_learning_pack.py',
+              # Bootstrap #796: rerun cap and the owner-only auto-merge guard.
+              'scripts/empire_24x7_watchdog.py',
+              'scripts/empire_auto_merge.py',
+              'tests/test_empire_auto_merge.py',
           })
           
           # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
@@ -1338,6 +1342,10 @@ jobs:
               'docs/FREE-REFERENCE-LEARNING.md',
               'scripts/reference_learning_pack.py',
               'tests/test_reference_learning_pack.py',
+              # Bootstrap #796: rerun cap and the owner-only auto-merge guard.
+              'scripts/empire_24x7_watchdog.py',
+              'scripts/empire_auto_merge.py',
+              'tests/test_empire_auto_merge.py',
           })
           # Names are used only for tree metadata and absence/alias checks, not for blob
           # reads. Unknown historical aliases cannot be ruled out by this list.
@@ -2347,6 +2355,7 @@ jobs:
               test_validate_project.ProjectValidationTests.test_local_steps_cover_workflow_python_commands_in_order \
               test_one_roof_cloud_sync \
               test_reference_learning_pack \
+              test_empire_auto_merge \
               test_unattended_safety_gate > "${RUNNER_TEMP}/scoped-pr-tests.log" 2>&1
           rc=$?
           if [ "$rc" -ne 0 ]; then
@@ -3213,6 +3222,9 @@ jobs:
                                           'docs/FREE-REFERENCE-LEARNING.md',
                                           'scripts/reference_learning_pack.py',
                                           'tests/test_reference_learning_pack.py',
+                                          'scripts/empire_24x7_watchdog.py',
+                                          'scripts/empire_auto_merge.py',
+                                          'tests/test_empire_auto_merge.py',
                                           'tests/test_one_roof_live_snapshot.py',
                                           'tests/test_one_roof_wiring_and_publishers.py',
                                           'tests/test_operations.py',

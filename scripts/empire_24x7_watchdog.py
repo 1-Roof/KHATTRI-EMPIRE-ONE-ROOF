@@ -75,6 +75,11 @@ AUTO_HEAL_WORKFLOWS = frozenset({
     "empire-auto-update.yml",
     "channel-readiness-notify.yml",
 })
+# Total attempts per run: the original plus one automatic rerun. A rerun that
+# finishes wakes this watchdog again, so without a cap one deliberate block
+# looped to GitHub's 50-attempt limit.
+MAX_RUN_ATTEMPTS = 2
+FAILED_CONCLUSIONS = frozenset({"failure", "startup_failure", "timed_out"})
 TOKEN_RE = re.compile(r"^\d{6,14}:[A-Za-z0-9_-]{20,80}$")
 CHAT_ID_RE = re.compile(r"^-?\d{5,20}$")
 
@@ -711,7 +716,7 @@ def check_github_workflows(
     github_token: str | None = None,
     auto_heal: bool = True,
 ) -> dict[str, Any]:
-    """Read latest main-branch run for each 24/7 workflow and auto-rerun safe failed runs."""
+    """Read latest main-branch run for each 24/7 workflow and rerun a safe failed run once."""
     headers = {
         "User-Agent": "khattri-empire-watchdog/2.1",
         "Accept": "application/vnd.github+json",
@@ -735,10 +740,13 @@ def check_github_workflows(
                 run = runs[0]
                 conc = run.get("conclusion") or run.get("status") or "unknown"
                 results[wf] = str(conc)
-                if conc == "failure":
+                if conc in FAILED_CONCLUSIONS:
                     healed_run = False
                     run_id = run.get("id")
-                    if auto_heal and github_token and wf in AUTO_HEAL_WORKFLOWS and run_id:
+                    attempt = run.get("run_attempt")
+                    # An unknown attempt number is never rerun: the cap could not hold.
+                    may_rerun = conc == "failure" and isinstance(attempt, int) and attempt < MAX_RUN_ATTEMPTS
+                    if auto_heal and github_token and wf in AUTO_HEAL_WORKFLOWS and run_id and may_rerun:
                         try:
                             rerun_url = f"https://api.github.com/repos/{repo}/actions/runs/{run_id}/rerun-failed-jobs"
                             rerun_req = urllib.request.Request(rerun_url, headers=headers, data=b"", method="POST")
@@ -757,7 +765,8 @@ def check_github_workflows(
     return {
         "ok": len(failed) == 0,
         "checked": len(WATCHED_WORKFLOWS),
-        "healthy_count": sum(1 for v in results.values() if v in ("success", "auto_healed_rerun_triggered")),
+        # A rerun that was only just requested has not proved anything yet.
+        "healthy_count": sum(1 for v in results.values() if v == "success"),
         "failed": failed,
         "auto_healed": auto_healed,
         "workflows": results,
@@ -1032,6 +1041,7 @@ def should_notify(
     force: bool = False,
     last_heartbeat_utc: str | None = None,
     heartbeat_hours: float = 6.0,
+    prev_failed: list[str] | None = None,
 ) -> bool:
     if force:
         return True
@@ -1039,7 +1049,12 @@ def should_notify(
     wf = snapshot.get("workflows") or {}
     if not render.get("ok") or render.get("healed"):
         return True
-    if not wf.get("ok", True) or bool(wf.get("auto_healed")):
+    if wf.get("auto_healed"):
+        return True
+    # A failure that stays failed is announced once, then only by the heartbeat.
+    if not wf.get("ok", True) and (
+        prev_failed is None or sorted(wf.get("failed") or []) != sorted(prev_failed)
+    ):
         return True
     growth = (snapshot.get("sovereign_intel") or {}).get("growth_repair_loop") or {}
     if growth.get("repaired_and_passed", 0) > 0 or growth.get("purged_trash", 0) > 0 or bool(growth.get("unlist_notifications")):
@@ -1070,11 +1085,14 @@ def main(argv: list[str] | None = None) -> int:
 
     prev_fp = None
     last_hb = None
+    prev_failed = None
     if args.state_file and args.state_file.is_file():
         try:
             st_doc = json.loads(args.state_file.read_text(encoding="utf-8"))
             prev_fp = st_doc.get("fingerprint")
             last_hb = st_doc.get("last_heartbeat_utc")
+            if isinstance(st_doc.get("failed_workflows"), list):
+                prev_failed = [str(name) for name in st_doc["failed_workflows"]]
         except Exception:
             pass
     elif args.out.is_file():
@@ -1089,7 +1107,9 @@ def main(argv: list[str] | None = None) -> int:
     snap["hud_preview"] = hud
     snap["separate_notifications_preview"] = extra_alerts
 
-    if args.notify and should_notify(snap, prev_fp, force=args.force, last_heartbeat_utc=last_hb):
+    if args.notify and should_notify(
+        snap, prev_fp, force=args.force, last_heartbeat_utc=last_hb, prev_failed=prev_failed
+    ):
         token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
         chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
         main_res = send_telegram_hud(hud, token, chat_id)
@@ -1119,6 +1139,7 @@ def main(argv: list[str] | None = None) -> int:
                     {
                         "schema": "WATCHDOG_HEARTBEAT_V1",
                         "fingerprint": snap.get("fingerprint"),
+                        "failed_workflows": sorted((snap.get("workflows") or {}).get("failed") or []),
                         "last_heartbeat_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
                     },
                     indent=2,
