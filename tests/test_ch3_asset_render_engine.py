@@ -981,3 +981,62 @@ class VideoBrollFrameTests(unittest.TestCase):
                 Path(tmp) / "nope.mp4", Path(tmp) / "seq", width=360, height=640
             )
         self.assertEqual(frames, [])
+
+
+class PaintedPlateLibraryTests(unittest.TestCase):
+    def setUp(self):
+        from scripts import ch3_asset_render_engine as engine
+
+        self.engine = engine
+        self.library = engine._ch3_plate_library(engine.ROOT)
+
+    def _pick(self, headline, lines):
+        return self.engine._ch3_choose_plates(
+            {"source_headline": headline, "shots": [{"narration": x} for x in lines]},
+            self.library)
+
+    def test_manifest_matches_the_committed_files(self):
+        import hashlib
+
+        self.assertGreaterEqual(len(self.library), 10)
+        for name, meta in self.library.items():
+            self.assertEqual(hashlib.sha256(meta["path"].read_bytes()).hexdigest(),
+                             meta["sha256"], name)
+
+    def test_moon_story_gets_six_distinct_space_plates_and_no_mars(self):
+        picked = self._pick("NASA Looks Ahead to Moon Base Mission Control",
+                            ["Apollo flight director", "a", "b", "c", "d", "e"])
+        self.assertEqual(len(set(picked)), 6)
+        self.assertNotIn(None, picked)
+        self.assertIn("moon_base", picked)
+        self.assertIn("mission_control", picked)
+        self.assertNotIn("mars", picked)
+
+    def test_line_gets_the_plate_it_names(self):
+        picked = self._pick("Ocean satellite tracks storms", ["The satellite passes over", "The ocean warms"])
+        self.assertEqual(picked, ["earth_orbit", "climate_ocean"])
+
+    def test_unrelated_story_never_gets_space_art(self):
+        picked = self._pick("Why people said yes", ["They paid for it", "Nothing else is known", "x"])
+        self.assertEqual([p for p in picked if p], ["data_desk"])
+        # whole words only: "said"/"paid" must not count as "AI"
+
+    def test_missing_library_is_empty_not_an_error(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(self.engine._ch3_plate_library(Path(tmp)), {})
+
+    def test_plate_moves_locally_without_camera_travel(self):
+        import numpy as np
+        from PIL import Image
+
+        meta = self.library["climate_ocean"]
+        img = Image.open(meta["path"]).convert("RGB")
+        living = self.engine._Ch3LivingPlate(img, meta, 540, 960)
+        a = np.asarray(living.frame(0.0), dtype=np.int16)
+        b = np.asarray(living.frame(1.2), dtype=np.int16)
+        diff = np.abs(a - b).mean(axis=2)
+        self.assertGreater(diff[620:].mean(), 0.75)   # the sea moves
+        # The headland and ship above the sea are not bent or shifted.
+        self.assertLess((diff[450:530] > 12).mean(), 0.05)

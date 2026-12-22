@@ -31,7 +31,7 @@
         "target_fps_gpu": 60,
         "audio_standard": "-14 LUFS with multi-track dialogue ducking and cafe-rain foley",
         "craft_pillars": [
-          "7-8 minute (420s min) full long-form satirical narrative",
+          "5:30 minute (315-345s) full long-form satirical narrative",
           "43 of 43 locked cinematic character keyframes",
           "LivePortrait natural eye-blinking and expressive eyebrow acting",
           "MuseTalk millisecond phoneme-viseme lip-sync alignment",

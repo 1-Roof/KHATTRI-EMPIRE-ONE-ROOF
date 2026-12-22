@@ -1,0 +1,29 @@
+{
+  "schema": "AV_FULL_VIDEO_REVIEW_V1",
+  "video": "IG-PAPERBOAT-01-REVIEW.mp4",
+  "lane": "instagram",
+  "video_sha256": "4aaff109d89d5eff80a68edd239fe200a30baf8b0c48460e9328020bf784cbb6",
+  "verdict": "FAIL_VIEWING",
+  "ok": false,
+  "machine_failures": [],
+  "viewing_failures": [
+    "view_sound_not_passed",
+    "view_reference_match_not_passed"
+  ],
+  "measured": {
+    "decoded": true,
+    "seconds": 19.4,
+    "size": [
+      1080,
+      1920
+    ],
+    "fps": 30.0,
+    "has_audio": true,
+    "lufs": -14.1,
+    "true_peak_db": -3.2,
+    "silent": [],
+    "frozen": [],
+    "black": []
+  },
+  "publish_authorized": false
+}

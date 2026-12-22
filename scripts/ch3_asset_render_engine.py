@@ -1504,6 +1504,133 @@ def _ch3_static_plate(img, *, width: int, height: int,
     return out
 
 
+PLATE_LIBRARY_REL = "ch3/assets/plates"
+
+
+def _ch3_plate_library(root: Path) -> dict[str, dict[str, Any]]:
+    """Painted topic plates committed with the repo; {} when absent or bad."""
+    base = Path(root) / PLATE_LIBRARY_REL
+    try:
+        doc = json.loads((base / "plates.json").read_text(encoding="utf-8"))
+        return {
+            str(name): {**meta, "path": base / f"{name}.jpg"}
+            for name, meta in doc["plates"].items()
+            if (base / f"{name}.jpg").is_file()
+        }
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return {}
+
+
+def _ch3_plate_score(meta: dict[str, Any], text: str) -> int:
+    """How many of the plate's subjects the text names, as whole words."""
+    import re
+
+    return sum(
+        1 for tag in meta.get("tags") or []
+        if re.search(rf"\b{re.escape(str(tag))}s?\b", text, re.IGNORECASE)
+    )
+
+
+def _ch3_choose_plates(
+    draft: dict[str, Any], library: dict[str, dict[str, Any]]
+) -> list[str | None]:
+    """One plate name per shot, or None where nothing matches the story.
+
+    Only subjects the source headline or the narration names are eligible, so
+    a chip story never gets a Mars rover. Leftover beats take general scenes of
+    the same field and then the neutral desk. A plate is used once per video, and a beat with no honest
+    match keeps the drawn backdrop.
+    """
+    shots = [s if isinstance(s, dict) else {} for s in draft.get("shots") or []]
+    lines = [f"{s.get('on_screen') or ''} {s.get('narration') or ''}" for s in shots]
+    story = " ".join([str(draft.get("source_headline") or draft.get("title") or ""), *lines])
+    story_score = {n: _ch3_plate_score(m, story) for n, m in library.items()}
+    chosen: list[str | None] = [None] * len(shots)
+    free = [n for n, score in story_score.items() if score]
+    # Strongest line-to-plate matches first, then the story's other subjects.
+    pairs = sorted(
+        ((_ch3_plate_score(library[n], line), story_score[n], -i, n)
+         for i, line in enumerate(lines) for n in free),
+        reverse=True,
+    )
+    for line_score, _story, neg_i, name in pairs:
+        if line_score and chosen[-neg_i] is None and name in free:
+            chosen[-neg_i] = name
+            free.remove(name)
+    free.sort(key=lambda n: -story_score[n])
+    # Then general scenes from the same field: an orbit view suits any space
+    # story, but a Mars rover is only for a story that names Mars.
+    fields = {library[n].get("family") for n, score in story_score.items() if score}
+    free += [n for n, m in library.items() if m.get("family_fill")
+             and m.get("family") in fields and not story_score[n]]
+    free += [n for n, m in library.items() if m.get("neutral")]
+    for i in range(len(chosen)):
+        if chosen[i] is None and free:
+            chosen[i] = free.pop(0)
+    return chosen
+
+
+class _Ch3LivingPlate:
+    """A painted plate whose own light, water and smoke move.
+
+    The frame never zooms or pans (owner ban). Bright points (stars, windows,
+    screens) shimmer in place, and the regions listed in plates.json (sea,
+    exhaust, cloud) are bent by a slow travelling wave with feathered edges.
+    """
+
+    def __init__(self, img: Any, meta: dict[str, Any], width: int, height: int):
+        import numpy as np
+
+        self.np = np
+        plate = _ch3_static_plate(img, width=width, height=height,
+                                  darken_top=0.0, darken_bottom=0.0).convert("RGB")
+        self.base = np.asarray(plate, dtype=np.uint8)
+        # Only small lights shimmer: brighter than their own surroundings.
+        # Pulsing a whole sun or flame drew visible rings across it.
+        from PIL import ImageFilter
+
+        grey = plate.convert("L")
+        luma = np.asarray(grey, dtype=np.float32)
+        around = np.asarray(grey.filter(ImageFilter.GaussianBlur(width / 45)), dtype=np.float32)
+        lift = luma - around
+        yy, xx = np.nonzero((lift > 24) & (around < 150))
+        self.spots = (yy, xx)
+        self.spot_rgb = self.base[yy, xx].astype(np.float32)
+        self.spot_gain = np.clip((lift[yy, xx] - 24) / 50, 0, 1)
+        unit = width / 1080
+        # neighbouring pixels share a phase, so a lamp breathes as one lamp
+        self.phase = (np.sin(xx / (31 * unit)) * 2.4 + np.cos(yy / (43 * unit)) * 2.9
+                      + (xx + yy) / (260 * unit))
+        self.flow = []
+        for f in meta.get("flow") or []:
+            x0, y0, x1, y1 = f["box"]
+            c0, r0, c1, r1 = int(x0 * width), int(y0 * height), int(x1 * width), int(y1 * height)
+            ys, xs = np.mgrid[r0:r1, c0:c1]
+            ramp = max(1.0, 0.18 * (r1 - r0))
+            up = np.clip((ys - r0) / ramp, 0, 1) if r0 > 0 else 1.0
+            down = np.clip((r1 - 1 - ys) / ramp, 0, 1) if r1 < height else 1.0
+            self.flow.append((f, ys, xs, (up * down).astype(np.float32), unit))
+
+    def frame(self, t: float) -> Any:
+        from PIL import Image
+
+        np = self.np
+        out = self.base.copy()
+        if self.spots[0].size:
+            k = 1 + 0.35 * self.spot_gain * np.sin(2.6 * t + self.phase)
+            out[self.spots] = np.clip(self.spot_rgb * k[:, None], 0, 255).astype(np.uint8)
+        lit = out.copy() if self.flow else out
+        for f, ys, xs, soft, unit in self.flow:
+            wave = f["scale"] * unit
+            w = f["speed"]
+            dx = f["dx"] * unit * soft * np.sin(ys / wave * 2.1 + xs / (wave * 3) + w * t)
+            dy = f["dy"] * unit * soft * np.sin(xs / wave * 1.3 - ys / (wave * 2) + w * 0.8 * t)
+            sy = np.clip(ys + dy, 0, self.base.shape[0] - 1).astype(np.intp)
+            sx = np.clip(xs + dx, 0, self.base.shape[1] - 1).astype(np.intp)
+            out[ys, xs] = lit[sy, sx]
+        return Image.fromarray(out)
+
+
 def _video_frame_index(t_rel: float, n_frames: int, fps: int = 24) -> int:
     """Which extracted b-roll frame shows at t_rel seconds into the shot."""
     if n_frames <= 0:
@@ -1557,6 +1684,7 @@ def _ch3_draw_scene_motion(
     t: float,
     seed: int,
     alpha_scale: float = 1.0,
+    bands: bool = True,
 ) -> None:
     """In-scene environment motion: air in the room, not camera tricks.
 
@@ -1607,7 +1735,7 @@ def _ch3_draw_scene_motion(
     # (media floor 0.75, strict floor 1.25) at luminance lift 5.53
     # (subtlety cap 6.0) -- both budgets honest with margin.
     band_a = int(18 * alpha_scale)
-    if band_a >= 4:
+    if bands and band_a >= 4:
         for k, phase in enumerate((0.0, 2.1, 4.2)):
             off = (0.26 * math.sin(0.45 * t + phase) + 0.44 * k - 0.3) * width
             draw.polygon(
@@ -1642,6 +1770,7 @@ def _ch3_cinema_frame(
     blend_alpha: float = 1.0,
     caption_cues: list[dict[str, Any]] | None = None,
     current_time_s: float = 0.0,
+    painted_plate: bool = False,
 ) -> bytes:
     import math
     import textwrap
@@ -1660,20 +1789,21 @@ def _ch3_cinema_frame(
     # the media-QC motion floor with camera travel. The plate is static;
     # _ch3_draw_scene_motion + animated captions/UI below carry every
     # frame's real motion.
+    dark_top, dark_bottom = (0.25, 0.40) if painted_plate else (0.42, 0.66)
     base_rgba = _ch3_static_plate(
         base_bg,
         width=width,
         height=height,
-        darken_top=0.42,
-        darken_bottom=0.66,
+        darken_top=dark_top,
+        darken_bottom=dark_bottom,
     )
     if prev_bg_img is not None and blend_alpha < 1.0:
         prev_rgba = _ch3_static_plate(
             prev_bg_img,
             width=width,
             height=height,
-            darken_top=0.42,
-            darken_bottom=0.66,
+            darken_top=dark_top,
+            darken_bottom=dark_bottom,
         )
         base_rgba = Image.blend(prev_rgba, base_rgba, max(0.0, min(1.0, blend_alpha)))
 
@@ -1692,6 +1822,7 @@ def _ch3_cinema_frame(
         # arithmetic mix, no hashlib import needed in this composer scope;
         # stable across runs and distinct per shot/edition
         seed=(shot_index * 7919 + edition_index * 104729 + 17) & 0x7FFFFFFF,
+        bands=not painted_plate,
     )
     if base_rgba.mode != "RGBA":
         base_rgba = base_rgba.convert("RGBA")
@@ -1848,6 +1979,9 @@ def render_ch3_cinema_short(
         allow_remote = min(width, height) >= 500 and studio is not None
         kf_dir = Path(root).resolve() / "ch3" / "production" / "keyframes" / topic_id
         shot_imgs: list[Any] = [None] * len(shots)
+        plate_library = _ch3_plate_library(Path(root))
+        plate_names = _ch3_choose_plates(draft, plate_library) if plate_library else []
+        living: dict[int, _Ch3LivingPlate] = {}
         visual_sources: list[str] = ["procedural_studio"] * len(shots)
         pending_specs: list[dict[str, Any]] = []
         pending_indices: list[int] = []
@@ -1869,6 +2003,17 @@ def render_ch3_cinema_short(
                     continue
                 except Exception:
                     pass
+            plate_name = plate_names[idx] if idx < len(plate_names) else None
+            if plate_name:
+                try:
+                    plate_meta = plate_library[plate_name]
+                    shot_imgs[idx] = Image.open(plate_meta["path"]).convert("RGB")
+                    visual_sources[idx] = f"painted_plate:{plate_name}"
+                    living[idx] = _Ch3LivingPlate(shot_imgs[idx], plate_meta, width, height)
+                    continue
+                except Exception:  # noqa: BLE001 - keep the plate still, or fall to the drawn one
+                    if shot_imgs[idx] is not None:
+                        continue
             if allow_remote:
                 seed_val = int(hashlib.sha256(f"{topic_id}:{sid}".encode("utf-8")).hexdigest()[:8], 16)
                 spec = {
@@ -2102,6 +2247,11 @@ def render_ch3_cinema_short(
                             bg_src = Image.open(v_seq[_video_frame_index(t - t0, len(v_seq))])
                         except Exception:
                             bg_src = shot_imgs[s_idx] if s_idx < len(shot_imgs) else None
+                    if s_idx in living:
+                        bg_src = living[s_idx].frame(t)
+                        # Painted scenes meet on a clean cut: a dissolve shows
+                        # two artworks at once and belongs to neither beat.
+                        blend_alpha = 1.0
                     frame = _ch3_cinema_frame(
                         width=width,
                         height=height,
@@ -2118,6 +2268,10 @@ def render_ch3_cinema_short(
                         fonts=fonts,
                         bg_img=bg_src,
                         prev_bg_img=shot_imgs[s_idx - 1] if s_idx > 0 else None,
+                        # a painted plate brings its own light; the hard-edged
+                        # sweeps only lay grey wedges over the artwork
+                        # and are already graded, so they need a lighter scrim
+                        painted_plate=s_idx in living,
                         blend_alpha=blend_alpha,
                         caption_cues=shot_cues[s_idx] if s_idx < len(shot_cues) else None,
                         current_time_s=t,

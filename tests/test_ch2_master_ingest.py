@@ -24,12 +24,21 @@ class MasterIngestTests(unittest.TestCase):
         return base
 
     def _facts(self, **kw):
-        base = {"ffprobe": True, "duration_seconds": 449.666, "width": 1920,
+        base = {"ffprobe": True, "duration_seconds": 332.375, "width": 1920,
                 "height": 1080, "has_audio": True, "audio_codec": "aac"}
         base.update(kw)
         return base
 
-    def test_real_master_passes_every_check(self):
+    def test_old_seven_minute_master_is_outside_the_new_window(self):
+        # The first Drive master (449.7s) predates the 5:30 rule of 2026-12-22.
+        receipt = ingest.build_receipt(file_id=ingest.KNOWN_EP01_FILE_ID,
+                                       result=self._result(),
+                                       facts=self._facts(duration_seconds=449.666),
+                                       source="google_drive")
+        self.assertFalse(receipt["checks"]["duration_in_episode_window"])
+        self.assertFalse(receipt["ready_for_release_gate"])
+
+    def test_master_in_the_window_passes_every_check(self):
         receipt = ingest.build_receipt(file_id=ingest.KNOWN_EP01_FILE_ID,
                                        result=self._result(), facts=self._facts(),
                                        source="google_drive")
@@ -46,7 +55,7 @@ class MasterIngestTests(unittest.TestCase):
     def test_short_video_is_not_release_ready(self):
         receipt = ingest.build_receipt(file_id="x", result=self._result(),
                                        facts=self._facts(duration_seconds=61.0), source="drive")
-        self.assertFalse(receipt["checks"]["duration_in_7_to_8_minutes"])
+        self.assertFalse(receipt["checks"]["duration_in_episode_window"])
         self.assertFalse(receipt["ready_for_release_gate"])
 
     def test_missing_ffprobe_is_recorded_not_guessed(self):

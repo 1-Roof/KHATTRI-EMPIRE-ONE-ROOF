@@ -302,7 +302,15 @@ class InstagramCinemaAndResumableTests(unittest.TestCase):
             )
             seen: list[str] = []
             bank = json.loads((root / "config" / "instagram-topic-bank.json").read_text(encoding="utf-8"))
-            total = len(bank["topics"])
+            overlay_rel = Path("config") / "instagram-memory-flix-topics.json"
+            (root / overlay_rel).write_text((ROOT / overlay_rel).read_text(encoding="utf-8"), encoding="utf-8")
+            overlay = json.loads((root / overlay_rel).read_text(encoding="utf-8"))
+            bank_ids = {t["id"] for t in bank["topics"]}
+            self.assertLessEqual(set(overlay["retired_topic_ids"]), bank_ids)
+            active = (bank_ids | {t["id"] for t in overlay["topics"]}) - set(overlay["retired_topic_ids"])
+            self.assertFalse([t for t in active if t.startswith("ig-ai-workflow")])
+            self.assertIn("ig-healing-paperboat-01", active)
+            total = len(active)
             for _ in range(total + 1):
                 res = instagram_content_pipeline.build_daily_production_draft(root, advance_rotation=True)
                 self.assertIsNotNone(res)
@@ -452,7 +460,7 @@ class InstagramCinemaAndResumableTests(unittest.TestCase):
             root = Path(tmp)
             (root / "config").mkdir()
             (root / "state").mkdir()
-            for fname in ("instagram-persona-strategy.json", "instagram-topic-bank.json"):
+            for fname in ("instagram-persona-strategy.json", "instagram-topic-bank.json", "ig-reel-playbook.json"):
                 (root / "config" / fname).write_text((ROOT / "config" / fname).read_text(encoding="utf-8"), encoding="utf-8")
 
             d1 = instagram_content_pipeline.build_daily_production_draft(root, advance_rotation=True)
@@ -483,7 +491,7 @@ class IdentityMigrationAndRedLineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "state").mkdir()
-            for fname in ("instagram-persona-strategy.json", "instagram-topic-bank.json"):
+            for fname in ("instagram-persona-strategy.json", "instagram-topic-bank.json", "ig-reel-playbook.json"):
                 (root / "config").mkdir(exist_ok=True)
                 (root / "config" / fname).write_text(
                     (ROOT / "config" / fname).read_text(encoding="utf-8"), encoding="utf-8")

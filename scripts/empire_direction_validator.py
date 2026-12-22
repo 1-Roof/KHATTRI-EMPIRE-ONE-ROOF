@@ -103,7 +103,7 @@ def validate_empire_direction() -> dict:
     # Check directives in direction
     directives_found = (
         "anime" in content
-        and ("7-8 min" in content or "7–8 minute" in content)
+        and "5:30 min" in content
         and ("L0 Locked" in content or "Canon L0 Locked" in content)
         and "unlist" in content
     )

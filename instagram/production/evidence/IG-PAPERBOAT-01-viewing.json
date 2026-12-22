@@ -1,0 +1,6 @@
+{"video_sha256":"4aaff109d89d5eff80a68edd239fe200a30baf8b0c48460e9328020bf784cbb6","views":{
+"picture":{"verdict":"pass","finding":"30 frames across the full reel viewed. Same man and same boy in every pose, two arms each, captions clear of faces, no debug text."},
+"sound":{"verdict":"needs_listening","finding":"Measured only: -14.1 LUFS, peak -3.2 dB, no gaps, piano notes visible above the rain in the spectrum. Nobody has heard it yet."},
+"story":{"verdict":"pass","finding":"Tired man, notices the boat, memory of the boy, boat in his hands, closing question. The turn arrives at about 5 seconds."},
+"reference_match":{"verdict":"needs_work","finding":"Mood and caption formula follow the owner's theme file. Motion is limited: eight drawn poses with moving rain and water, not full animation."},
+"outsider":{"verdict":"pass","finding":"Understandable without sound. The last line asks a question that a viewer can answer in the comments."}}}

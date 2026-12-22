@@ -8,8 +8,11 @@ Honest boundary:
   - On CPU alone (GitHub Actions without a GPU), `PIL.Image.Transform.MESH`
     cannot hallucinate opening mouths, blinking eyes, or moving separate limbs.
     It provides subtle 2.5D depth-parallax, breathing sway, dynamic speaker-side
-    framing, lantern glow, and monsoon rain over the intact V4 artwork.
-  - Real blinking, head turns, and lip-sync on these 43 flat PNGs require the
+    framing and dust motes over the intact V4 artwork.
+  - Lip movement of the current speaker is drawn by `scripts/ch2_mouth_rig.py`
+    when the episode has a `mouth-rig.json` (stylised cartoon mouths driven by the
+    voice take, not neural lip-sync).
+  - Real blinking, head turns, and photoreal lip-sync on these flat PNGs require the
     GPU neural pass in `scripts/ch2_neural_animate.py` + `toonbaazi/colab/ch2_free_gpu_studio.ipynb`
     (LivePortrait + MuseTalk), OR dedicated layered PSD / 3D character models.
 
@@ -20,10 +23,16 @@ from __future__ import annotations
 
 import math
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts import ch2_mouth_rig  # noqa: E402
+
 DEFAULT_WIDTH = 1920
 DEFAULT_HEIGHT = 1080
 DEFAULT_FPS = 24
@@ -239,38 +248,33 @@ def _apply_scene_atmosphere(
     shot_id: str,
     t_sec: float,
 ) -> None:
-    """Add living atmospheric lighting, shadows, rain streaks (S01), warm
-    cafe chai-steam/dust bokeh (S02-S10), and climax rim contrast (S11+)
+    """Add living atmospheric dust motes and the S01-B lightning flash
     directly over the painted keyframe without obscuring faces."""
     from PIL import Image, ImageDraw, ImageEnhance  # type: ignore
 
-    draw = ImageDraw.Draw(frame, "RGBA")
+    # Draw on a clear layer and blend it. Drawing straight on an RGBA frame
+    # stores the colour at full strength, which put a solid orange disc over the
+    # table lantern in every S01 shot.
+    layer = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
     sc_upper = scene.strip().upper()
-    if sc_upper == "S01":
-        # Animated monsoon rain streaks in upper/outer window area
-        for r_i in range(55):
-            rx = (r_i * 43 - int(t_sec * 185)) % width
-            ry = (r_i * 89 + int(t_sec * 690)) % int(height * 0.78)
-            draw.line([(rx, ry), (rx - 15, ry + 54)], fill=(195, 224, 255, 52), width=2)
+    # Dust motes only. No drawn rain: the trio sits indoors and the rain is
+    # already painted in the windows; streaks over the frame fell on their faces.
+    # No drawn lantern glow either: the lantern is at a different place in each
+    # keyframe, so a fixed spot landed on hands and jackets.
+    is_climax = sc_upper in ("S11", "S12", "S13", "S14")
+    mote_col = (255, 198, 128, 80) if is_climax else (255, 224, 165, 70)
+    for m_i in range(24):
+        mx = (m_i * 71 + int(math.sin(t_sec * 0.9 + m_i) * 16)) % width
+        my = (m_i * 53 - int(t_sec * 34)) % int(height * 0.80)
+        mr = 2 + (m_i % 3)
+        draw.ellipse((mx - mr, my - mr, mx + mr, my + mr), fill=mote_col)
+    frame.alpha_composite(layer)
 
-        # Soft warm lantern pulse without harsh geometric edge rectangles
-        pulse = int(14 + 10 * math.sin(t_sec * 6.5))
-        lx, ly = int(width * 0.53), int(height * 0.74)
-        draw.ellipse((lx - 80, ly - 64, lx + 80, ly + 64), fill=(255, 182, 72, max(6, pulse)))
-
-        # S01-B dramatic lightning flash
-        if shot_id == "S01-B" and 0.22 <= (t_sec % 3.5) <= 0.40:
-            bright = ImageEnhance.Brightness(frame.convert("RGB")).enhance(1.24).convert("RGBA")
-            frame.paste(bright, (0, 0))
-    else:
-        # Subtle warm cafe dust/steam motes only — no artificial top blobs or edge bars
-        is_climax = sc_upper in ("S11", "S12", "S13", "S14")
-        mote_col = (255, 198, 128, 30) if is_climax else (255, 224, 165, 26)
-        for m_i in range(24):
-            mx = (m_i * 71 + int(math.sin(t_sec * 0.9 + m_i) * 16)) % width
-            my = (m_i * 53 - int(t_sec * 34)) % int(height * 0.80)
-            mr = 2 + (m_i % 3)
-            draw.ellipse((mx - mr, my - mr, mx + mr, my + mr), fill=mote_col)
+    # S01-B dramatic lightning flash
+    if shot_id == "S01-B" and 0.22 <= (t_sec % 3.5) <= 0.40:
+        bright = ImageEnhance.Brightness(frame.convert("RGB")).enhance(1.24).convert("RGBA")
+        frame.paste(bright, (0, 0))
 
 
 def render_rigged_segment(
@@ -315,6 +319,24 @@ def render_rigged_segment(
         focus_override=str(unit.get("focus_character") or ""),
     )
     base_img = _prepare_keyframe_canvas(src_img, width, height)
+    rig = ch2_mouth_rig.load_rig(episode_dir)
+    src_size = Image.open(src_img).size
+    painter = None
+    track: list[tuple[float, float]] = []
+    if str(unit.get("cut_role") or "") == "speaker_lipsync":
+        mark = ch2_mouth_rig.mouth_for(rig, str(src_img), speaker)
+        if mark is not None and cue_id not in (rig.get("offscreen_cues") or {}):
+            painter = ch2_mouth_rig.MouthPainter(base_img, src_size, mark)
+            track = ch2_mouth_rig.openness_track(aud_wav, frames, fps)
+    # Frame the face that is really there; fixed left/center/right anchors point at
+    # the wrong person whenever a keyframe seats the trio differently.
+    face = ch2_mouth_rig.face_for(rig, str(src_img), str(cam["focus"])) if cam["mode"] == "closeup" else None
+    face_px = ch2_mouth_rig.to_canvas(src_size, width, height, *face) if face else None
+    if painter is not None:
+        # Close enough that the mouth is about 5% of the picture width.
+        cam["zoom"] = max(1.3, min(2.1, 0.05 * width / max(1.0, painter.w)))
+    elif cam["mode"] == "closeup" and rig.get("faces") and face_px is None:
+        cam["zoom"] = 1.08  # requested listener is not in this picture: stay wide
     sub_img = Image.open(sub_png).convert("RGBA") if (sub_png and sub_png.is_file()) else None
 
     vf_parts = []
@@ -371,7 +393,8 @@ def render_rigged_segment(
                 speech_energy=smoothed_energy,
                 emotion=emotion,
             )
-            frame = base_img.transform(
+            posed = painter.paint(base_img, *track[f_idx]) if painter is not None else base_img
+            frame = posed.transform(
                 (width, height),
                 Image.Transform.MESH,
                 mesh_quads,
@@ -387,7 +410,10 @@ def render_rigged_segment(
                 z = float(cam["zoom"]) + 0.05 * (1.0 - ease)
             else:
                 z = float(cam["zoom"]) + 0.05 * ease
-            if cam["mode"] == "closeup" and cam["focus"] in CHARACTER_ANCHORS:
+            if face_px is not None:
+                fx = face_px[0]
+                fy = face_px[1] + height * 0.10 / z
+            elif cam["mode"] == "closeup" and cam["focus"] in CHARACTER_ANCHORS:
                 ax, ay = CHARACTER_ANCHORS[cam["focus"]]
                 fx = width * (0.5 + (ax - 0.5) * 0.72)
                 fy = height * (0.48 + (ay - 0.48) * 0.55)
@@ -399,13 +425,16 @@ def render_rigged_segment(
             elif move == "parallax_pan_left":
                 fx -= width * 0.025 * (ease - 0.5)
 
-            cw = int(width / z)
-            ch = int(height / z)
-            x0 = max(0, min(width - cw, int(fx - cw / 2)))
-            y0 = max(0, min(height - ch, int(fy - ch / 2)))
-            if cw < width or ch < height:
-                frame = frame.crop((x0, y0, x0 + cw, y0 + ch)).resize(
-                    (width, height), Image.Resampling.BILINEAR
+            # Sub-pixel crop: integer crops made slow camera moves step and jitter.
+            cw, ch = width / z, height / z
+            x0 = max(0.0, min(width - cw, fx - cw / 2))
+            y0 = max(0.0, min(height - ch, fy - ch / 2))
+            if z > 1.0:
+                frame = frame.transform(
+                    (width, height),
+                    Image.Transform.AFFINE,
+                    (1 / z, 0.0, x0, 0.0, 1 / z, y0),
+                    resample=Image.Resampling.BICUBIC,
                 )
 
             if sub_img is not None:

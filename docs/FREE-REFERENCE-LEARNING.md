@@ -50,7 +50,7 @@ Captions were read through a web page reader, not collected by the workflow, and
 
 On EP 01, YouTube marks 5:42-5:58 as most replayed. That says where viewers returned, not why.
 
-### Use it on a Toonbaazi script (7-8 minutes)
+### Use it on a Toonbaazi script (5:30 minutes)
 
 - First line: is a problem already happening?
 - Can each character's want be said in five words?

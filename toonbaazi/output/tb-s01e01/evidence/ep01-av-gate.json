@@ -1,0 +1,35 @@
+{
+  "schema": "AV_FULL_VIDEO_REVIEW_V1",
+  "video": "tb-s01e01-EP01-VOICED-REVIEW.mp4",
+  "lane": "ch2",
+  "video_sha256": "8080c7848c65e4d18d85e3425612e4e485216a12b438d27c3062bf807f5d6b31",
+  "verdict": "FAIL_VIEWING",
+  "ok": false,
+  "machine_failures": [],
+  "viewing_failures": [
+    "view_sound_not_passed",
+    "view_story_not_passed",
+    "view_reference_match_not_passed"
+  ],
+  "measured": {
+    "decoded": true,
+    "seconds": 332.38,
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 24.0,
+    "has_audio": true,
+    "lufs": -14.5,
+    "true_peak_db": -1.6,
+    "silent": [],
+    "frozen": [
+      [
+        0.25,
+        3.5
+      ]
+    ],
+    "black": []
+  },
+  "publish_authorized": false
+}

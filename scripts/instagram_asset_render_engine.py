@@ -643,7 +643,11 @@ def apply_active_identity(asset: dict) -> dict:
             core = re.sub(r"[ _-]", "", token).casefold()
             if core.endswith("desk"):
                 tight = brand.replace(" ", "")
-                return ("#" + tight) if token.startswith("#") else tight
+                if token.startswith("#"):
+                    return "#" + tight
+                if " " in token:  # a written name keeps its space
+                    return brand.upper() if token.isupper() else brand
+                return tight
             return brand.split()[0]
         return re.sub(r"#?veloce(?:[ _-]?desk)?", repl, text, flags=re.I)
 

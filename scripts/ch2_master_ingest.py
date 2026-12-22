@@ -164,7 +164,8 @@ def build_receipt(*, file_id: str, result: dict[str, Any], facts: dict[str, Any]
     duration = facts.get("duration_seconds")
     checks = {
         "size_matches_known_master": size == KNOWN_EP01_BYTES,
-        "duration_in_7_to_8_minutes": bool(duration and 420 <= duration <= 500),
+        # Owner rule 2026-12-22: episodes run 5:30 (315-345s).
+        "duration_in_episode_window": bool(duration and 315 <= duration <= 345),
         "resolution_is_1080p": facts.get("width") == 1920 and facts.get("height") == 1080,
         "has_audio": facts.get("has_audio") is True,
         "sha256_recorded": bool(result.get("sha256")),

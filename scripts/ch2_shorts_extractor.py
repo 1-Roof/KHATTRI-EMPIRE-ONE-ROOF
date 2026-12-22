@@ -90,7 +90,7 @@ def build_shorts_plan(
     locks = inspect_shorts_locks()
     expanded = assembler.plan_expanded_cuts(ep_dir)
 
-    # Map each base cue_id to its start/end timestamps inside the 7-8 min episode timeline
+    # Map each base cue_id to its start/end timestamps inside the 5:30 min episode timeline
     cue_windows: dict[str, tuple[float, float]] = {}
     t_cursor = 0.0
     for cut in expanded["cuts"]:
@@ -148,7 +148,7 @@ def extract_shorts(
     out_dir: Path,
 ) -> dict[str, Any]:
     """Fail-closed 9:16 vertical Short extraction from an already-finished,
-    Technical-QC-verified 7-8 min CH2 main episode MP4."""
+    Technical-QC-verified 5:30 min CH2 main episode MP4."""
     locks = inspect_shorts_locks()
     if not locks["canon_lock_present"]:
         return {"ok": False, "reason": "shorts_canon_lock_missing", "locks": locks}
