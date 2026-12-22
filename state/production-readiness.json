@@ -8,13 +8,10 @@
   ],
   "build_failed_checks": [],
   "ch2_media": {
-    "master_count": 2,
-    "master_files": [
-      "ch3/production/rendered/CH3-DAILY-LATEST.mp4",
-      "toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4"
-    ],
-    "release_possible": true,
-    "rule": "only video containers outside samples/ count as a master"
+    "master_count": 0,
+    "master_files": [],
+    "release_possible": false,
+    "rule": "only tb-s01e01 master-named video files directly in its CH2 output directory count; media presence does not mean clearance"
   },
   "ch2_review": {
     "checks_exact_pass": 8,
@@ -35,12 +32,12 @@
     "contracts_valid": true,
     "endpoint": "https://youtube-uploader-qbs4.onrender.com/one-roof",
     "missing_checkpoints": [],
-    "observed_at_utc": "2026-12-22T11:58:42.206584Z",
+    "observed_at_utc": "2026-12-22T14:39:27.291569Z",
     "passed": 10,
     "state": "ONE_ROOF_CONTRACTS_VALID_NOT_LIVE",
     "total": 10
   },
-  "generated_at_utc": "2026-12-22T11:58:43+00:00",
+  "generated_at_utc": "2026-12-22T14:39:28+00:00",
   "lane_states": {
     "ch1": "OWNER_PROTECTED_STATUS_ONLY",
     "ch2": "BLOCKED_PRODUCTION_NOT_READY",
@@ -52,7 +49,7 @@
   "lanes": [
     {
       "blocker": "publish receipts (owner run) not recorded",
-      "evidence": "approved=322 pending=0 rejected=0",
+      "evidence": "approved=325 pending=0 rejected=0",
       "label": "YouTube \u2014 unfortunately human",
       "lane": "CH1",
       "live_state": "OWNER_PROTECTED_STATUS_ONLY",
@@ -145,10 +142,10 @@
     }
   },
   "next_best_action": {
-    "action": "clear the next review check: animatic_retention",
-    "points_available": 4,
-    "who": "agent",
-    "why": "it is the cheapest remaining CH2 blocker"
+    "action": "render the CH2 ep01 master (no video file exists yet)",
+    "points_available": 21,
+    "who": "agent + owner gates",
+    "why": "without a real master nothing can be released, so CH2, IG and FB stay blocked"
   },
   "numbers": {
     "build_percent": 100,
