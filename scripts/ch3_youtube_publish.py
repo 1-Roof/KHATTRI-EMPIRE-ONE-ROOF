@@ -6,8 +6,9 @@ Refuses unless ALL hold:
   1. `scripts/ch3_readiness_gate.py` reports 100/100 readiness.
   2. `scripts/ch3_fact_check_gate.py` and `scripts/ch3_quality_gate.py` pass on `draft_path`.
   3. `CH3_PUBLISH_AUTHORIZED == "true"` AND `config/owner-khattri-priority-loyalty-charter.json` exists.
-  4. Rendered MP4 exists on disk and `one_roof_publish_outbox` allows a new intent for `(CH3, ch3-youtube, sha256)`.
-  5. Isolated CH3 OAuth credentials (`CH3_YT_CREDENTIALS` + `CH3_YT_TOKENS_MAIN`) are valid.
+  4. Rendered MP4 exists on disk and `publish_guard` finds no earlier attempt that sent, or may have sent, it.
+  5. Isolated CH3 OAuth credentials (`CH3_YT_CREDENTIALS` + `CH3_YT_TOKENS_MAIN`) are valid
+     and belong to `CH3_EXPECTED_CHANNEL_ID` (checked before the upload).
 
 Supports `--dry-run` for safe workflow preflight without calling YouTube.
 """
@@ -18,7 +19,6 @@ import hashlib
 import json
 import os
 import sys
-import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -35,8 +35,8 @@ from scripts import ch3_fact_check_gate  # noqa: E402
 from scripts import ch3_quality_gate  # noqa: E402
 from scripts import ch3_readiness_gate  # noqa: E402
 from scripts import empire_token_lifecycle as token_lifecycle  # noqa: E402
-from scripts import one_roof_publish_outbox as outbox  # noqa: E402
 from scripts import owner_voice_theme_heal as voice_theme_heal  # noqa: E402
+from scripts import publish_guard  # noqa: E402
 from scripts import telegram_render_dedup  # noqa: E402
 from scripts.viral_caption_seo_framework import validate_caption_seo_package  # noqa: E402
 
@@ -44,13 +44,7 @@ TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token"
 UPLOAD_ENDPOINT = "https://www.googleapis.com/upload/youtube/v3/videos"
 
 
-def _outbox_root() -> Path:
-    custom = os.environ.get("ONE_ROOF_OUTBOX_DIR", "").strip()
-    return Path(custom) if custom else (Path(tempfile.gettempdir()) / "one-roof-publish-outbox")
-
-
-class Ch3PublishRefused(Exception):
-    pass
+Ch3PublishRefused = publish_guard.PublishRefused
 
 
 def sha256_file(path: Path) -> str:
@@ -236,12 +230,9 @@ def _publish_video_core(
     draft = pre["draft"]
     digest = pre["video_sha256"]
 
-    outbox_root = _outbox_root()
-    intent = outbox.record_intent(outbox_root, "CH3", "ch3-youtube", digest)
-    intent_id = intent["intent_id"]
-
     try:
         access_token = _refresh_access_token(client_id, client_secret, refresh_token)
+        expected_ch = publish_guard.require_youtube_channel(access_token, "CH3_EXPECTED_CHANNEL_ID")
         caption_seo = draft["caption_seo"]
         title = str(caption_seo.get("seo_title") or draft.get("title") or "Deep Trace Short")[:100]
         description = str(caption_seo["caption"])[:5000]
@@ -261,27 +252,39 @@ def _publish_video_core(
                 "X-Upload-Content-Type": "video/mp4",
             },
         )
-        with urllib.request.urlopen(init_req, timeout=30) as init_resp:
-            upload_url = init_resp.headers.get("Location")
-        if not upload_url:
-            raise Ch3PublishRefused("YouTube resumable init did not return Location header")
+        with publish_guard.claim(
+            "ch3", video_sha256=digest,
+            content=str(draft.get("topic_id") or caption_seo["caption"]), content_once=True,
+        ) as attempt:
+            with urllib.request.urlopen(init_req, timeout=30) as init_resp:
+                upload_url = init_resp.headers.get("Location")
+            if not upload_url:
+                raise Ch3PublishRefused("YouTube resumable init did not return Location header")
 
-        put_req = urllib.request.Request(
-            upload_url,
-            data=video_path.read_bytes(),
-            method="PUT",
-            headers={"Content-Type": "video/mp4"},
-        )
-        with urllib.request.urlopen(put_req, timeout=300) as put_resp:
-            resp_json = json.loads(put_resp.read().decode("utf-8"))
-        video_id = str(resp_json.get("id") or "")
-        expected_ch = os.environ.get("CH3_EXPECTED_CHANNEL_ID", "").strip()
-        actual_ch = str((resp_json.get("snippet") or {}).get("channelId") or "")
-        if expected_ch and actual_ch and actual_ch != expected_ch:
-            outbox.mark_uncertain(outbox_root, "CH3", "ch3-youtube", digest, "channel_id_mismatch")
-            raise Ch3PublishRefused(f"channel mismatch: expected {expected_ch}, got {actual_ch}")
-
-        outbox.mark_completed(outbox_root, "CH3", "ch3-youtube", digest, f"yt:{video_id}")
+            put_req = urllib.request.Request(
+                upload_url,
+                data=video_path.read_bytes(),
+                method="PUT",
+                headers={"Content-Type": "video/mp4"},
+            )
+            attempt.sending()
+            try:
+                with urllib.request.urlopen(put_req, timeout=300) as put_resp:
+                    resp_json = json.loads(put_resp.read().decode("utf-8"))
+            except urllib.error.HTTPError as exc:
+                if publish_guard.is_rejection(exc.code):
+                    attempt.rejected()
+                raise
+            video_id = str(resp_json.get("id") or "")
+            if not video_id:
+                raise Ch3PublishRefused("YouTube accepted the upload but returned no video id")
+            attempt.ref = f"yt:{video_id}"
+            actual_ch = str((resp_json.get("snippet") or {}).get("channelId") or "")
+            if actual_ch and actual_ch != expected_ch:
+                raise Ch3PublishRefused(
+                    f"channel mismatch: video {video_id} expected {expected_ch}, got {actual_ch}"
+                )
+            attempt.sent()
         # Custom thumbnail from our own render (idea-to-final pipeline):
         # fail-soft by design - the video is already up, a thumbnail problem
         # must never roll it back; it reports and the daily loop can retry.
@@ -312,7 +315,7 @@ def _publish_video_core(
             "published": True,
             "video_id": video_id,
             "privacy": privacy,
-            "intent_id": intent_id,
+            "intent_id": attempt.claim_id,
             "thumbnail": thumb_note,
         }
     except urllib.error.HTTPError as exc:
@@ -320,20 +323,9 @@ def _publish_video_core(
             err_msg = exc.read().decode("utf-8", errors="replace")[:400]
         except Exception:
             err_msg = str(exc)
-        outbox.mark_definitive_failure(outbox_root, "CH3", "ch3-youtube", digest, f"http_{exc.code}")
         raise Ch3PublishRefused(f"YouTube API HTTP {exc.code}: {err_msg}") from None
     except (urllib.error.URLError, TimeoutError) as exc:
-        outbox.mark_uncertain(outbox_root, "CH3", "ch3-youtube", digest, f"network:{type(exc).__name__}")
-        raise Ch3PublishRefused(f"network/upload uncertain: {type(exc).__name__}") from exc
-    except Exception as exc:
-        if not isinstance(exc, Ch3PublishRefused):
-            outbox.mark_definitive_failure(outbox_root, "CH3", "ch3-youtube", digest, f"error:{type(exc).__name__}")
-        else:
-            try:
-                outbox.mark_definitive_failure(outbox_root, "CH3", "ch3-youtube", digest, str(exc)[:200])
-            except outbox.OutboxError:
-                pass
-        raise
+        raise Ch3PublishRefused(f"network/upload failed: {type(exc).__name__}") from exc
 
 
 def publish_video(
@@ -447,7 +439,7 @@ def main(argv: list[str] | None = None) -> int:
             )
         print(json.dumps(res, indent=2, ensure_ascii=False))
         return 0
-    except (Ch3PublishRefused, outbox.OutboxError) as exc:
+    except Ch3PublishRefused as exc:
         if os.environ.get("GITHUB_ACTIONS") == "true":
             # Workflow commands end at the first newline and Google error
             # bodies are pretty-printed JSON, so the production hold used to

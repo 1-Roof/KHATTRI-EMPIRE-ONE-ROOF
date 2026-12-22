@@ -434,3 +434,16 @@ Registering a path lets an ordinary PR change it, not merge itself: the
 auto-merge job refuses any PR that touches a workflow, a publish lock, a
 publisher or approval gate, or the merge guard, so those wait for the owner. No
 publish, protected-read or history authority is added.
+
+## Bootstrap #797 — one upload per video, checked channel
+
+Pinned to PR #797, branch `arena/21e7ae9d-khattri-empire-one-roof`, exact base
+`1deb9297d1cc61a85c4e60c48479103b3b250447`. It adds exactly four scoped paths:
+`scripts/publish_guard.py`, `tests/test_publish_guard.py`,
+`tests/test_publish_guard_lanes.py`, and `docs/MASTER-CONTROL-PANEL.md`. The
+publishers and publish workflows that call the guard were already registered. The
+scoped regression list also gains `test_publish_guard`. The lane tests stay out of
+it: they import the real publishers, which need 11 modules that are not in the
+scoped tree (rights and readiness gates among them), so they were run locally
+only. No publish, protected-read or history authority is added: the owner lock is still read before the guard, and the
+auto-merge job refuses any PR that touches a publisher or a workflow.

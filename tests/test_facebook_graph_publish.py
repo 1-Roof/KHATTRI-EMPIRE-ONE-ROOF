@@ -114,8 +114,10 @@ class FacebookGraphPublishTests(unittest.TestCase):
             ),
             patch.object(facebook_graph_publish.telegram_render_dedup, "load_state", return_value={}),
             patch.object(facebook_graph_publish.telegram_render_dedup, "record_sent_render"),
-            patch.object(facebook_graph_publish.outbox, "record_intent", return_value={"intent_id": "intent-test"}),
-            patch.object(facebook_graph_publish.outbox, "mark_completed"),
+            patch.object(
+                facebook_graph_publish.publish_guard, "_github",
+                side_effect=lambda method, *_: None if method == "GET" else {"content": {"sha": "blob"}},
+            ),
             patch.object(facebook_graph_publish, "_send_telegram_fyi"),
         )
 
@@ -141,7 +143,6 @@ class FacebookGraphPublishTests(unittest.TestCase):
             with ExitStack() as stack:
                 for patcher in self._publisher_patches(row):
                     stack.enter_context(patcher)
-                stack.enter_context(patch.object(facebook_graph_publish, "_outbox_root", return_value=root / "outbox"))
                 mock_urlopen = stack.enter_context(urlopen_patch)
                 stack.enter_context(env_patch)
                 result = facebook_graph_publish.publish_video(root=root)

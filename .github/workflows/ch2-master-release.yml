@@ -27,7 +27,8 @@ on:
         default: true
 
 permissions:
-  contents: read
+  # write: publish_guard.py records the attempt on main before the upload.
+  contents: write
 
 concurrency:
   group: ch2-master-release
@@ -133,6 +134,8 @@ jobs:
 
       - name: Publish only if the owner-only flag says yes
         id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}  # publish_guard.py records the attempt on main
         run: |
           set -euo pipefail
           python3 -B - <<'PY'
