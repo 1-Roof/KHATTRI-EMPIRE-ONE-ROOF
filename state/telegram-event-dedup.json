@@ -822,12 +822,6 @@
       "status": "ERROR",
       "ts": 1797863554.009299
     },
-    "a6dc9625cfdb09884eeb09fa": {
-      "event": "Pipeline Error",
-      "lane": "CH1 (UNFORTUNATELY HUMAN)",
-      "status": "ERROR",
-      "ts": 1796542975.875376
-    },
     "a9856a27c3e2c319ccfef4b6": {
       "event": "Pipeline Error",
       "lane": "CH1 (UNFORTUNATELY HUMAN)",
@@ -839,6 +833,12 @@
       "lane": "CH3",
       "status": "OK",
       "ts": 1797888031.350115
+    },
+    "aa62f2bbf6a55646426304da": {
+      "event": "Auto-Audit Attention Required",
+      "lane": "EMPIRE AUTO-UPDATE",
+      "status": "ERROR",
+      "ts": 1797948696.051247
     },
     "ab1c448e3f9c8d2a5786500d": {
       "event": "Pipeline Error",

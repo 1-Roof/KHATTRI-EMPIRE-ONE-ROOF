@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-22T01:03:14+00:00",
+  "updated_at_utc": "2026-12-22T14:11:34+00:00",
   "ok": false,
   "repository_ok": false,
   "cloud_host": {
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-22T01:03:11.105585+00:00",
+    "generated_at_utc": "2026-12-22T14:11:27.102287+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -79,25 +79,25 @@
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
     "tracked_videos": 51,
-    "total_video_views": 2572
+    "total_video_views": 2574
   },
   "live_signal_count": 7,
   "top_live_signals": [
     {
       "source": "NASA Breaking",
-      "title": "NASA Awards Contracts to Expand Moon Base Development"
+      "title": "APOD: 2026 December 22 \u2013 Stars Dance and Sing with Gaia"
     },
     {
       "source": "Space.com",
-      "title": "SpaceX launches Starship Flight 16 megarocket, catches giant booster in double landing attempt (video)"
+      "title": "Astronauts move SpaceX Crew Dragon capsule at ISS to make room for Boeing's Starliner (video)"
     },
     {
       "source": "BBC Technology",
-      "title": "OpenAI shuts down AI model after it created virtual world for 'wedding'"
+      "title": "Major Xbox outage stops some gamers from logging in and playing games"
     },
     {
       "source": "Hacker News",
-      "title": "Opus 5.6 can't write a tokenizer"
+      "title": "Ask HN: Any way we could have an additional, non-AI frontpage?"
     },
     {
       "source": "Ars Technica",
@@ -105,11 +105,11 @@
     },
     {
       "source": "NASA Breaking",
-      "title": "NASA \u2018Moon Joy\u2019 Exhibit Shares Artemis II with Orlando Travelers"
+      "title": "Curiosity Blog, Sols 5104-5110: Imaging Sedimentological Features at \u2018Valle Grande\u2019"
     },
     {
       "source": "Space.com",
-      "title": "'Aliens' and 'The Terminator' actor Lance Henriksen has died at 86"
+      "title": "This newly discovered ancient star is a mysterious Christmas present for astronomers"
     }
   ],
   "honesty_boundaries": {
