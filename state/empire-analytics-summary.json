@@ -1,10 +1,10 @@
 {
   "schema": "EMPIRE_ANALYTICS_SUMMARY_V1",
-  "updated_at_utc": "2026-12-22T00:57:14+00:00",
+  "updated_at_utc": "2026-12-22T00:58:36+00:00",
   "ok": true,
   "mode": "LIVE_READONLY_SYNC",
   "tracked_videos": 51,
-  "total_video_views": 2572,
+  "total_video_views": 2569,
   "total_likes": 19,
   "channels": {
     "CH1": {
@@ -29,7 +29,7 @@
       "channel_views": 634,
       "subscribers": 0,
       "top_video_title": "SpaceX Starship Flight 16 live updates: Starship launch now set for Dec. 21 #Shorts",
-      "top_video_views": 8
+      "top_video_views": 4
     },
     "Instagram": {
       "status": "OK",

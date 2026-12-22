@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-22T00:57:18+00:00",
+  "updated_at_utc": "2026-12-22T00:58:48+00:00",
   "ok": false,
   "repository_ok": false,
   "cloud_host": {
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-22T00:57:14.376908+00:00",
+    "generated_at_utc": "2026-12-22T00:58:36.225594+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -79,7 +79,7 @@
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
     "tracked_videos": 51,
-    "total_video_views": 2572
+    "total_video_views": 2569
   },
   "live_signal_count": 7,
   "top_live_signals": [
@@ -96,10 +96,6 @@
       "title": "OpenAI shuts down AI model after it created virtual world for 'wedding'"
     },
     {
-      "source": "Hacker News",
-      "title": "Opus 5.6 can't write a tokenizer"
-    },
-    {
       "source": "Ars Technica",
       "title": "PBS station learned \u201cimportant lessons\u201d after losing access to 50TB of data"
     },
@@ -110,6 +106,10 @@
     {
       "source": "Space.com",
       "title": "'Aliens' and 'The Terminator' actor Lance Henriksen has died at 86"
+    },
+    {
+      "source": "BBC Technology",
+      "title": "Microsoft boss calls out 'ever-increasing tax' created by new AI models"
     }
   ],
   "honesty_boundaries": {
