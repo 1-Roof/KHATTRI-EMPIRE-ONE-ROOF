@@ -271,19 +271,87 @@ class Empire24x7WatchdogTests(unittest.TestCase):
 
         resps = (
             [_Resp({"workflow_runs": [{"id": 100 + i, "conclusion": "success"}]}) for i in range(len(watchdog.WATCHED_WORKFLOWS) - 1)]
-            + [_Resp({"workflow_runs": [{"id": 999, "conclusion": "failure"}]})]
+            + [_Resp({"workflow_runs": [{"id": 999, "run_attempt": 1, "conclusion": "failure"}]})]
             + [_Resp({}, status=201)]
         )
         with mock.patch("urllib.request.urlopen", side_effect=resps):
             res = watchdog.check_github_workflows(github_token="ghs_test", auto_heal=True)
         self.assertTrue(res["ok"])
         self.assertEqual(res["auto_healed"], [watchdog.WATCHED_WORKFLOWS[-1]])
+        # Requested is not repaired: only finished, successful runs are healthy.
+        self.assertEqual(res["healthy_count"], len(watchdog.WATCHED_WORKFLOWS) - 1)
         snap = watchdog.collect_snapshot(skip_network=True)
         snap["workflows"] = res
         self.assertTrue(watchdog.should_notify(snap, snap["fingerprint"], force=False))
         hud = watchdog.format_scifi_hud(snap)
         self.assertIn("Bhai hua tha fail", hud)
         self.assertIn("pehle se bhi tagda", hud)
+
+    def _check_with_ch2_run(self, run: dict) -> tuple[dict, list[str]]:
+        """Run the workflow check with one CH2 run; return the result and the rerun URLs."""
+        reruns: list[str] = []
+
+        class _Resp:
+            status = 201
+
+            def __init__(self, payload: dict):
+                self._payload = payload
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return json.dumps(self._payload).encode("utf-8")
+
+        def fake(req, timeout=None):
+            if req.get_method() == "POST":
+                reruns.append(req.full_url)
+                run["run_attempt"] += 1
+                return _Resp({})
+            is_ch2 = "ch2-daily-produce.yml" in req.full_url
+            return _Resp({"workflow_runs": [run if is_ch2 else {"id": 1, "run_attempt": 1, "conclusion": "success"}]})
+
+        with mock.patch("urllib.request.urlopen", side_effect=fake):
+            res = watchdog.check_github_workflows(github_token="ghs_test", auto_heal=True)
+        return res, reruns
+
+    def test_a_run_that_keeps_failing_is_rerun_once_not_fifty_times(self) -> None:
+        run = {"id": 42, "run_attempt": 1, "conclusion": "failure"}
+        reruns: list[str] = []
+        for _ in range(60):
+            res, urls = self._check_with_ch2_run(run)
+            reruns += urls
+        self.assertEqual(len(reruns), 1)
+        self.assertEqual(run["run_attempt"], watchdog.MAX_RUN_ATTEMPTS)
+        self.assertFalse(res["ok"])
+        self.assertEqual(res["failed"], ["ch2-daily-produce.yml"])
+
+    def test_unknown_attempt_and_startup_failure_are_reported_but_never_rerun(self) -> None:
+        for run in (
+            {"id": 42, "conclusion": "failure"},
+            {"id": 42, "run_attempt": None, "conclusion": "failure"},
+            {"id": 42, "run_attempt": 1, "conclusion": "startup_failure"},
+            {"id": 42, "run_attempt": 50, "conclusion": "startup_failure"},
+        ):
+            with self.subTest(run=run):
+                res, reruns = self._check_with_ch2_run(run)
+                self.assertEqual(reruns, [])
+                self.assertEqual(res["failed"], ["ch2-daily-produce.yml"])
+
+    def test_an_unchanged_failure_is_announced_once_until_the_heartbeat(self) -> None:
+        snap = watchdog.collect_snapshot(skip_network=True)
+        snap["workflows"] = {"ok": False, "failed": ["ch2-daily-produce.yml"]}
+        fp = snap["fingerprint"]
+        same = ["ch2-daily-produce.yml"]
+        self.assertTrue(watchdog.should_notify(snap, fp))
+        self.assertTrue(watchdog.should_notify(snap, fp, prev_failed=[]))
+        self.assertFalse(watchdog.should_notify(snap, fp, prev_failed=same))
+        self.assertTrue(watchdog.should_notify(snap, fp, prev_failed=["ch1-daily-produce.yml"]))
+        self.assertTrue(watchdog.should_notify(
+            snap, fp, prev_failed=same, last_heartbeat_utc="2020-01-01T00:00:00+00:00"))
 
     def test_autoheal_retries_transient_error_then_succeeds(self) -> None:
         class _Resp:

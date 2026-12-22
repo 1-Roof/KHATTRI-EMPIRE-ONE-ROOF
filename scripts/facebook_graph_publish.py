@@ -11,8 +11,8 @@ Refuses unless ALL hold:
      `facebook_posting_automation` verifies the selected native variant, its
      exact source-copy binding, and the channel-bound SEO recommendation.
   2. `FB_PUBLISH_AUTHORIZED == "true"` AND `FB_PAGE_ACCESS_TOKEN` + `FB_PAGE_ID` exist.
-  3. The rendered MP4 still matches its manifest hash and `one_roof_publish_outbox`
-     permits a new `(FACEBOOK, fb-page, sha256)` intent.
+  3. The rendered MP4 still matches its manifest hash and `publish_guard`
+     finds no earlier attempt that sent, or may have sent, this video.
 """
 from __future__ import annotations
 
@@ -21,7 +21,6 @@ import hashlib
 import json
 import os
 import sys
-import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -38,20 +37,14 @@ from scripts import ch2_render_technical_qc  # noqa: E402
 from scripts import facebook_crosspost_engine  # noqa: E402
 from scripts import facebook_posting_automation  # noqa: E402
 from scripts import facebook_readiness_gate  # noqa: E402
-from scripts import one_roof_publish_outbox as outbox  # noqa: E402
+from scripts import publish_guard  # noqa: E402
 from scripts import telegram_render_dedup  # noqa: E402
 from scripts.viral_caption_seo_framework import build_caption_seo, validate_caption_seo_package  # noqa: E402
 
 GRAPH_VIDEO_BASE = "https://graph-video.facebook.com/v21.0"
 
 
-def _outbox_root() -> Path:
-    custom = os.environ.get("ONE_ROOF_OUTBOX_DIR", "").strip()
-    return Path(custom) if custom else (Path(tempfile.gettempdir()) / "one-roof-publish-outbox")
-
-
-class FacebookPublishRefused(Exception):
-    pass
+FacebookPublishRefused = publish_guard.PublishRefused
 
 
 def sha256_file(path: Path) -> str:
@@ -385,10 +378,6 @@ def publish_video(
     if not token or not page_id:
         raise FacebookPublishRefused("missing FB_PAGE_ACCESS_TOKEN or FB_PAGE_ID")
 
-    outbox_root = _outbox_root()
-    intent = outbox.record_intent(outbox_root, "FACEBOOK", "fb-page", digest)
-    intent_id = intent["intent_id"]
-
     boundary = f"----KhattriFB{uuid.uuid4().hex}"
     fields = {"access_token": token, "title": upload_title, "description": upload_description}
     parts: list[bytes] = []
@@ -414,12 +403,22 @@ def publish_video(
             method="POST",
             headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
         )
-        with urllib.request.urlopen(req, timeout=180) as resp:
-            video_id = str(json.loads(resp.read().decode("utf-8")).get("id") or "")
-        if not video_id:
-            outbox.mark_uncertain(outbox_root, "FACEBOOK", "fb-page", digest, "missing_video_id")
-            raise FacebookPublishRefused("Facebook video upload returned no id")
-        outbox.mark_completed(outbox_root, "FACEBOOK", "fb-page", digest, f"fb:{video_id}")
+        with publish_guard.claim(
+            "facebook", video_sha256=digest, content=upload_description
+        ) as attempt:
+            attempt.sending()
+            try:
+                with urllib.request.urlopen(req, timeout=180) as resp:
+                    video_id = str(json.loads(resp.read().decode("utf-8")).get("id") or "")
+            except urllib.error.HTTPError as exc:
+                body = exc.read().decode("utf-8", errors="replace")
+                if body and publish_guard.is_rejection(exc.code, body):
+                    attempt.rejected()
+                raise FacebookPublishRefused(f"Facebook Graph HTTP {exc.code}: {body[:400]}") from None
+            if not video_id:
+                raise FacebookPublishRefused("Facebook video upload returned no id")
+            attempt.ref = f"fb:{video_id}"
+            attempt.sent()
         telegram_render_dedup.record_sent_render(
             channel="facebook",
             video_path=video_path,
@@ -432,7 +431,7 @@ def publish_video(
             "ok": True,
             "published": True,
             "video_id": video_id,
-            "intent_id": intent_id,
+            "intent_id": attempt.claim_id,
             "video_sha256": digest,
             "manifest_path": selected_manifest,
             "seo_title": upload_title,
@@ -451,25 +450,8 @@ def publish_video(
                 "picture_variety": media_qc.get("picture_variety"),
             },
         }
-    except urllib.error.HTTPError as exc:
-        try:
-            err_msg = exc.read().decode("utf-8", errors="replace")[:400]
-        except Exception:
-            err_msg = str(exc)
-        outbox.mark_definitive_failure(outbox_root, "FACEBOOK", "fb-page", digest, f"http_{exc.code}")
-        raise FacebookPublishRefused(f"Facebook Graph HTTP {exc.code}: {err_msg}") from None
     except (urllib.error.URLError, TimeoutError) as exc:
-        outbox.mark_uncertain(outbox_root, "FACEBOOK", "fb-page", digest, f"network:{type(exc).__name__}")
-        raise FacebookPublishRefused(f"network/upload uncertain: {type(exc).__name__}") from exc
-    except Exception as exc:
-        if not isinstance(exc, FacebookPublishRefused):
-            outbox.mark_definitive_failure(outbox_root, "FACEBOOK", "fb-page", digest, f"error:{type(exc).__name__}")
-        else:
-            try:
-                outbox.mark_definitive_failure(outbox_root, "FACEBOOK", "fb-page", digest, str(exc)[:200])
-            except outbox.OutboxError:
-                pass
-        raise
+        raise FacebookPublishRefused(f"network/upload failed: {type(exc).__name__}") from exc
 
 
 def verify_credentials() -> dict[str, Any]:
@@ -547,7 +529,7 @@ def main(argv: list[str] | None = None) -> int:
                 )
         print(json.dumps(res, indent=2, ensure_ascii=False))
         return 0
-    except (FacebookPublishRefused, outbox.OutboxError) as exc:
+    except FacebookPublishRefused as exc:
         if os.environ.get("GITHUB_ACTIONS") == "true":
             print(f"::error::{exc}", file=sys.stderr)
         print(json.dumps({"ok": False, "published": False, "refused_reason": str(exc)}, indent=2))

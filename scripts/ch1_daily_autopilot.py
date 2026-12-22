@@ -1824,6 +1824,9 @@ def publish_approved() -> dict[str, Any]:
     # Permanently unpublishable artifacts (voice receipt can never be bound
     # to them). Refused, not retried, and not counted as this run failing.
     unwritable_voice: list[dict[str, Any]] = []
+    # An earlier attempt may already have published these. They wait for a
+    # person to check the channel; retrying could upload the same video twice.
+    outcome_unknown: list[dict[str, Any]] = []
     dedup_state_path = ROOT / "state" / "telegram-render-dedup.json"
 
     for video_sha256, entry in list(pending.items()):
@@ -1983,6 +1986,12 @@ def publish_approved() -> dict[str, Any]:
                     f"CH1 published (auto-approve mode -- no tap needed):\n"
                     f"{entry.get('title', '')}\n{link}",
                 )
+        except publisher.publish_guard.AlreadySent as exc:
+            if exc.state == publisher.publish_guard.SENT:
+                already_published.append(video_sha256)
+            else:
+                outcome_unknown.append({"video_sha256": video_sha256, "reason": str(exc)})
+                print(f"::warning title=CH1 upload needs a manual check::{exc}")
         except publisher.PublishRefused as exc:
             failed.append({"video_sha256": video_sha256, "reason": str(exc)})
         except Exception as exc:  # noqa: BLE001 - e.g. an HTTP/network error from
@@ -2014,7 +2023,7 @@ def publish_approved() -> dict[str, Any]:
     nothing_to_do = not (published or still_pending or quota_deferred
                          or already_published or refused_variety
                          or refused_style or failed
-                         or unwritable_voice)
+                         or unwritable_voice or outcome_unknown)
     probe: dict[str, Any] = {}
     if nothing_to_do:
         probe = _artifact_disk_probe()
@@ -2049,6 +2058,7 @@ def publish_approved() -> dict[str, Any]:
         "refused_variety": refused_variety,
         "refused_style": refused_style,
         "unwritable_voice": unwritable_voice,
+        "outcome_unknown": outcome_unknown,
         "failed": failed,
     }
 
@@ -2126,6 +2136,7 @@ def _emit_verdict_annotation(result: dict[str, Any]) -> None:
         "refused_variety=%d" % len(result.get("refused_variety") or []),
         "refused_style=%d" % len(result.get("refused_style") or []),
         "unwritable_voice=%d" % len(result.get("unwritable_voice") or []),
+        "outcome_unknown=%d" % len(result.get("outcome_unknown") or []),
         "failed=%d" % len(result.get("failed") or []),
     ]
     failures = result.get("failed") or []
@@ -2135,7 +2146,7 @@ def _emit_verdict_annotation(result: dict[str, Any]) -> None:
     # operator's side, so the annotation is the ONLY place a held video's
     # exact gate reason can surface. Three entries, ninety chars each -- enough
     # to act on, short enough to stay one annotation line.
-    for bucket in ("refused_variety", "refused_style", "unwritable_voice"):
+    for bucket in ("refused_variety", "refused_style", "unwritable_voice", "outcome_unknown"):
         entries = result.get(bucket) or []
         if entries and isinstance(entries[0], dict):
             detail = " | ".join(str(e.get("reason", ""))[:90] for e in entries[:3])

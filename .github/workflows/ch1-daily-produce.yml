@@ -363,6 +363,7 @@ jobs:
           YT_CREDENTIALS: ${{ secrets.YT_CREDENTIALS }}
           YT_TOKENS_MAIN: ${{ secrets.YT_TOKENS_MAIN }}
           EXPECTED_CHANNEL_ID: ${{ secrets.EXPECTED_CHANNEL_ID }}
+          GH_TOKEN: ${{ github.token }}  # publish_guard.py records the attempt on main
           # The Owner's standing auto-approve switch must reach the PUBLISHER
           # too, not just the producer. publish_approved() only calls
           # record_auto_approval() when auto_approve_enabled() is true; without
@@ -435,6 +436,7 @@ jobs:
           YT_CREDENTIALS: ${{ secrets.YT_CREDENTIALS }}
           YT_TOKENS_MAIN: ${{ secrets.YT_TOKENS_MAIN }}
           EXPECTED_CHANNEL_ID: ${{ secrets.EXPECTED_CHANNEL_ID }}
+          GH_TOKEN: ${{ github.token }}  # publish_guard.py records the attempt on main
           # Same reason as the same-run step above: the publisher needs the
           # Owner's auto-approve switch in its environment or publish_approved()
           # never calls record_auto_approval().

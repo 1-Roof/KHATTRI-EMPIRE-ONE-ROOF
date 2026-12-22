@@ -13,7 +13,7 @@ Refuses unless ALL hold:
   1. `scripts/instagram_readiness_gate.py` reports 100/100 readiness.
   2. `scripts/instagram_quality_gate.py` passes with `disclosed_as_ai == True`.
   3. `IG_PUBLISH_AUTHORIZED == "true"` AND `IG_GRAPH_ACCESS_TOKEN` + `IG_BUSINESS_ACCOUNT_ID` exist.
-  4. `one_roof_publish_outbox` permits a new `(INSTAGRAM, ig-reels, sha256)` intent.
+  4. `publish_guard` finds no earlier attempt that sent, or may have sent, this Reel.
 """
 from __future__ import annotations
 
@@ -22,7 +22,6 @@ import hashlib
 import json
 import os
 import sys
-import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -38,7 +37,7 @@ from scripts import owner_publish_lock  # noqa: E402
 from scripts import ch2_render_technical_qc  # noqa: E402
 from scripts import instagram_quality_gate  # noqa: E402
 from scripts import instagram_readiness_gate  # noqa: E402
-from scripts import one_roof_publish_outbox as outbox  # noqa: E402
+from scripts import publish_guard  # noqa: E402
 from scripts import telegram_render_dedup  # noqa: E402
 from scripts.viral_caption_seo_framework import validate_caption_seo_package  # noqa: E402
 
@@ -46,13 +45,7 @@ GRAPH_BASE = "https://graph.facebook.com/v21.0"
 RUPLOAD_BASE = "https://rupload.facebook.com/ig-api-upload/v21.0"
 
 
-def _outbox_root() -> Path:
-    custom = os.environ.get("ONE_ROOF_OUTBOX_DIR", "").strip()
-    return Path(custom) if custom else (Path(tempfile.gettempdir()) / "one-roof-publish-outbox")
-
-
-class InstagramPublishRefused(Exception):
-    pass
+InstagramPublishRefused = publish_guard.PublishRefused
 
 
 def sha256_file(path: Path) -> str:
@@ -188,99 +181,95 @@ def publish_reel(
         raise InstagramPublishRefused("IG_VIDEO_PUBLIC_URL must start with https:// when set")
 
     digest = sha256_file(video_path)
-    outbox_root = _outbox_root()
-    intent = outbox.record_intent(outbox_root, "INSTAGRAM", "ig-reels", digest)
-    intent_id = intent["intent_id"]
     caption = str(draft.get("caption") or draft.get("hook") or "AI-created visual reel.")[:2200]
     upload_mode = "video_url" if public_url else "resumable_binary"
 
     try:
-        container_params: dict[str, str] = {
-            "media_type": "REELS",
-            "caption": caption,
-            "access_token": token,
-        }
-        if public_url:
-            container_params["video_url"] = public_url
-        else:
-            container_params["upload_type"] = "resumable"
+        # The topic bank repeats on purpose, so an old topic may be posted again.
+        with publish_guard.claim(
+            "instagram", video_sha256=digest, content=str(draft.get("topic_id") or caption),
+        ) as attempt:
+            container_params: dict[str, str] = {
+                "media_type": "REELS",
+                "caption": caption,
+                "access_token": token,
+            }
+            if public_url:
+                container_params["video_url"] = public_url
+            else:
+                container_params["upload_type"] = "resumable"
 
-        create_body = urllib.parse.urlencode(container_params).encode("utf-8")
-        req = urllib.request.Request(f"{GRAPH_BASE}/{ig_user_id}/media", data=create_body, method="POST")
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            container_id = str(json.loads(resp.read().decode("utf-8")).get("id") or "")
-        if not container_id:
-            raise InstagramPublishRefused("Instagram media container creation returned no id")
+            create_body = urllib.parse.urlencode(container_params).encode("utf-8")
+            req = urllib.request.Request(f"{GRAPH_BASE}/{ig_user_id}/media", data=create_body, method="POST")
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                container_id = str(json.loads(resp.read().decode("utf-8")).get("id") or "")
+            if not container_id:
+                raise InstagramPublishRefused("Instagram media container creation returned no id")
 
-        if not public_url:
-            video_bytes = video_path.read_bytes()
-            rupload_req = urllib.request.Request(
-                f"{RUPLOAD_BASE}/{container_id}",
-                data=video_bytes,
-                method="POST",
-                headers={
-                    "Authorization": f"OAuth {token}",
-                    "offset": "0",
-                    "file_size": str(len(video_bytes)),
-                    "Content-Type": "application/octet-stream",
-                },
-            )
-            with urllib.request.urlopen(rupload_req, timeout=180) as rup_resp:
-                rup_payload = json.loads(rup_resp.read().decode("utf-8"))
-            if not rup_payload.get("success", True):
-                raise InstagramPublishRefused(f"Instagram resumable upload failed: {rup_payload}")
+            if not public_url:
+                video_bytes = video_path.read_bytes()
+                rupload_req = urllib.request.Request(
+                    f"{RUPLOAD_BASE}/{container_id}",
+                    data=video_bytes,
+                    method="POST",
+                    headers={
+                        "Authorization": f"OAuth {token}",
+                        "offset": "0",
+                        "file_size": str(len(video_bytes)),
+                        "Content-Type": "application/octet-stream",
+                    },
+                )
+                with urllib.request.urlopen(rupload_req, timeout=180) as rup_resp:
+                    rup_payload = json.loads(rup_resp.read().decode("utf-8"))
+                if not rup_payload.get("success", True):
+                    raise InstagramPublishRefused(f"Instagram resumable upload failed: {rup_payload}")
 
-        final_status = ""
-        for _ in range(24):
-            st_req = urllib.request.Request(
-                f"{GRAPH_BASE}/{container_id}?fields=status_code,status&access_token={urllib.parse.quote(token)}"
-            )
-            with urllib.request.urlopen(st_req, timeout=20) as st_resp:
-                st_payload = json.loads(st_resp.read().decode("utf-8"))
-            final_status = str(st_payload.get("status_code") or "")
-            if final_status == "FINISHED":
-                break
-            if final_status in ("ERROR", "EXPIRED"):
-                raise InstagramPublishRefused(f"Instagram container processing {final_status}: {st_payload}")
-            time.sleep(5)
-        if final_status != "FINISHED":
-            outbox.mark_uncertain(outbox_root, "INSTAGRAM", "ig-reels", digest, f"container_timeout:{final_status}")
-            raise InstagramPublishRefused(f"Instagram media container did not finish in time (status={final_status})")
+            final_status = ""
+            for _ in range(24):
+                st_req = urllib.request.Request(
+                    f"{GRAPH_BASE}/{container_id}?fields=status_code,status&access_token={urllib.parse.quote(token)}"
+                )
+                with urllib.request.urlopen(st_req, timeout=20) as st_resp:
+                    st_payload = json.loads(st_resp.read().decode("utf-8"))
+                final_status = str(st_payload.get("status_code") or "")
+                if final_status == "FINISHED":
+                    break
+                if final_status in ("ERROR", "EXPIRED"):
+                    raise InstagramPublishRefused(f"Instagram container processing {final_status}: {st_payload}")
+                time.sleep(5)
+            if final_status != "FINISHED":
+                raise InstagramPublishRefused(f"Instagram media container did not finish in time (status={final_status})")
 
-        pub_body = urllib.parse.urlencode({"creation_id": container_id, "access_token": token}).encode("utf-8")
-        pub_req = urllib.request.Request(f"{GRAPH_BASE}/{ig_user_id}/media_publish", data=pub_body, method="POST")
-        with urllib.request.urlopen(pub_req, timeout=30) as pub_resp:
-            media_id = str(json.loads(pub_resp.read().decode("utf-8")).get("id") or "")
-        if not media_id:
-            outbox.mark_uncertain(outbox_root, "INSTAGRAM", "ig-reels", digest, "missing_media_id")
-            raise InstagramPublishRefused("media_publish returned no id")
-
-        outbox.mark_completed(outbox_root, "INSTAGRAM", "ig-reels", digest, f"ig:{media_id}")
+            pub_body = urllib.parse.urlencode({"creation_id": container_id, "access_token": token}).encode("utf-8")
+            pub_req = urllib.request.Request(f"{GRAPH_BASE}/{ig_user_id}/media_publish", data=pub_body, method="POST")
+            # A container is invisible; only media_publish makes the Reel appear.
+            attempt.sending()
+            try:
+                with urllib.request.urlopen(pub_req, timeout=30) as pub_resp:
+                    media_id = str(json.loads(pub_resp.read().decode("utf-8")).get("id") or "")
+            except urllib.error.HTTPError as exc:
+                body = exc.read().decode("utf-8", errors="replace")
+                if body and publish_guard.is_rejection(exc.code, body):
+                    attempt.rejected()
+                raise InstagramPublishRefused(f"Instagram Graph HTTP {exc.code}: {body[:400]}") from None
+            if not media_id:
+                raise InstagramPublishRefused("media_publish returned no id")
+            attempt.ref = f"ig:{media_id}"
+            attempt.sent()
         _send_telegram_fyi(f"📸 Instagram Reel published: media_id={media_id} ({upload_mode})")
         return {
             "schema": "INSTAGRAM_GRAPH_PUBLISH_RESULT_V1",
             "ok": True,
             "published": True,
             "media_id": media_id,
-            "intent_id": intent_id,
+            "intent_id": attempt.claim_id,
             "upload_mode": upload_mode,
         }
     except urllib.error.HTTPError as exc:
         err_msg = _read_http_error(exc)
-        outbox.mark_definitive_failure(outbox_root, "INSTAGRAM", "ig-reels", digest, f"http_{exc.code}")
         raise InstagramPublishRefused(f"Instagram Graph HTTP {exc.code}: {err_msg}") from None
     except (urllib.error.URLError, TimeoutError) as exc:
-        outbox.mark_uncertain(outbox_root, "INSTAGRAM", "ig-reels", digest, f"network:{type(exc).__name__}")
-        raise InstagramPublishRefused(f"network/publish uncertain: {type(exc).__name__}") from exc
-    except Exception as exc:
-        if not isinstance(exc, InstagramPublishRefused):
-            outbox.mark_definitive_failure(outbox_root, "INSTAGRAM", "ig-reels", digest, f"error:{type(exc).__name__}")
-        else:
-            try:
-                outbox.mark_definitive_failure(outbox_root, "INSTAGRAM", "ig-reels", digest, str(exc)[:200])
-            except outbox.OutboxError:
-                pass
-        raise
+        raise InstagramPublishRefused(f"network/publish failed: {type(exc).__name__}") from exc
 
 
 def verify_credentials() -> dict[str, Any]:
@@ -353,7 +342,7 @@ def main(argv: list[str] | None = None) -> int:
             )
         print(json.dumps(res, indent=2, ensure_ascii=False))
         return 0
-    except (InstagramPublishRefused, outbox.OutboxError) as exc:
+    except InstagramPublishRefused as exc:
         if os.environ.get("GITHUB_ACTIONS") == "true":
             print(f"::error::{exc}", file=sys.stderr)
         print(json.dumps({"ok": False, "published": False, "refused_reason": str(exc)}, indent=2))

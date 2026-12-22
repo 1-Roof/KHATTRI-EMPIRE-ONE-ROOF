@@ -14,6 +14,12 @@ from unittest import mock
 from scripts import ch1_youtube_publish as pub
 from scripts import ch1_telegram_publish_gate as approval_gate
 from scripts import owner_publish_lock
+from scripts import publish_guard
+
+
+def _record_store(method, path, body=None):
+    """GitHub's answer for a video nobody has sent; test_publish_guard.py covers the rest."""
+    return None if method == "GET" else {"content": {"sha": "blob"}}
 
 
 def _owner_open():
@@ -287,6 +293,8 @@ class Ch1YoutubePublishRefusalTests(unittest.TestCase):
         with mock.patch.object(pub.ch1_control_gate, "evaluate", return_value=_passing_gate()), \
              mock.patch.object(approval_gate, "is_approved", return_value=True) as is_approved, \
              mock.patch.object(approval_gate, "mark_consumed") as mark_consumed, \
+             mock.patch.object(publish_guard, "_github", side_effect=_record_store), \
+             mock.patch.object(publish_guard, "require_youtube_channel", return_value="UC_expected"), \
              mock.patch.object(pub, "_refresh_access_token", return_value="access-token") as refresh, \
              mock.patch.object(pub, "_start_resumable_session", return_value="https://upload.example/session") as start, \
              mock.patch.object(pub, "_upload_bytes", return_value={"id": "abc123"}) as upload, \
@@ -309,6 +317,8 @@ class Ch1YoutubePublishRefusalTests(unittest.TestCase):
         with mock.patch.object(pub.ch1_control_gate, "evaluate", return_value=_passing_gate()), \
              mock.patch.object(approval_gate, "is_approved", return_value=True), \
              mock.patch.object(approval_gate, "mark_consumed"), \
+             mock.patch.object(publish_guard, "_github", side_effect=_record_store), \
+             mock.patch.object(publish_guard, "require_youtube_channel", return_value="UC_expected"), \
              mock.patch.object(pub, "_refresh_access_token", return_value="access-token") as refresh, \
              mock.patch.object(pub, "_start_resumable_session", return_value="https://upload.example/session"), \
              mock.patch.object(pub, "_upload_bytes", return_value={"id": "abc123"}), \
@@ -321,11 +331,12 @@ class Ch1YoutubePublishRefusalTests(unittest.TestCase):
         env = {
             "YT_CREDENTIALS": '{"client_id": "id", "client_secret": "secret"}',
             "YT_TOKENS_MAIN": "refresh",
-            "EXPECTED_CHANNEL_ID": "UC_expected",
         }
         with mock.patch.object(pub.ch1_control_gate, "evaluate", return_value=_passing_gate()), \
              mock.patch.object(approval_gate, "is_approved", return_value=True), \
              mock.patch.object(approval_gate, "mark_consumed") as mark_consumed, \
+             mock.patch.object(publish_guard, "_github", side_effect=_record_store), \
+             mock.patch.object(publish_guard, "require_youtube_channel", return_value="UC_expected"), \
              mock.patch.object(pub, "_refresh_access_token", return_value="access-token"), \
              mock.patch.object(pub, "_start_resumable_session", return_value="https://upload.example/session"), \
              mock.patch.object(pub, "_upload_bytes",

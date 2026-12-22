@@ -45,18 +45,17 @@ CONTROL_PATHS = frozenset({
 # Single-use bootstrap. Only this exact pull_request identity may update scoped
 # controls and the identity-bearing files listed below.
 #
-# Re-pinned for PR #793: register the manual CH2 reference-learning workflow, its
-# collector, its regression test and its doc. The bootstrap only adds these four
-# named source paths; it does not loosen authorization, publishing,
-# protected-read, or history gates.
-BOOTSTRAP_PR = 793
-BOOTSTRAP_BRANCH = 'arena/520e4ae8-khattri-empire-one-roof'
-BOOTSTRAP_BASE = 'cf9ad6127ceed6335774b3e21e388276c77ff977'
+# Re-pinned for PR #797: register the publish guard, its two test files and the
+# control-panel doc. The bootstrap only adds these four named source paths; it
+# does not loosen authorization, publishing, protected-read, or history gates.
+BOOTSTRAP_PR = 797
+BOOTSTRAP_BRANCH = 'arena/21e7ae9d-khattri-empire-one-roof'
+BOOTSTRAP_BASE = '1deb9297d1cc61a85c4e60c48479103b3b250447'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', '720c22f65590fed4438482063639b858608a8b2d'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', 'f5fdfcc3af0416757e9bd85d56a150ce17c44910'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'e95c7d58ddb13c887a5d1dc35dc8859b4cf84289'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', '32ebfe019a6846578e0439c14ffa1867026ecc80'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -415,6 +414,15 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'docs/FREE-REFERENCE-LEARNING.md',
     'scripts/reference_learning_pack.py',
     'tests/test_reference_learning_pack.py',
+    # Bootstrap #796: rerun cap and the owner-only auto-merge guard.
+    'scripts/empire_24x7_watchdog.py',
+    'scripts/empire_auto_merge.py',
+    'tests/test_empire_auto_merge.py',
+    # Bootstrap #797: send a video once, and only to the expected channel.
+    'docs/MASTER-CONTROL-PANEL.md',
+    'scripts/publish_guard.py',
+    'tests/test_publish_guard.py',
+    'tests/test_publish_guard_lanes.py',
 })
 
 # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
@@ -1028,6 +1036,15 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'docs/FREE-REFERENCE-LEARNING.md',
     'scripts/reference_learning_pack.py',
     'tests/test_reference_learning_pack.py',
+    # Bootstrap #796: rerun cap and the owner-only auto-merge guard.
+    'scripts/empire_24x7_watchdog.py',
+    'scripts/empire_auto_merge.py',
+    'tests/test_empire_auto_merge.py',
+    # Bootstrap #797: send a video once, and only to the expected channel.
+    'docs/MASTER-CONTROL-PANEL.md',
+    'scripts/publish_guard.py',
+    'tests/test_publish_guard.py',
+    'tests/test_publish_guard_lanes.py',
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.
