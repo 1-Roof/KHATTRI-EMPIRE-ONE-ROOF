@@ -1,6 +1,5 @@
 {
   "used_topic_ids": [
-    "asymmetric-transparency",
     "credible-threat",
     "forgone-conclusion",
     "foot-in-the-door",
@@ -82,6 +81,7 @@
     "phased-artificial-scarcity",
     "threat-of-exit",
     "tone-policing",
-    "reward-drift"
+    "reward-drift",
+    "asymmetric-transparency"
   ]
 }
