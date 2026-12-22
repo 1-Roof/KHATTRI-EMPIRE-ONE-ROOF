@@ -401,3 +401,22 @@ relabelled green or bypassed. Cloud smoke tests used temporary files only and
 cleaned the Dropbox test folder and trashed the Drive test file after readback
 and conflict checks; future scheduled transfer remains unverified until the
 new fail-closed workflows pass with real provider responses.
+
+## Bootstrap #793 — CH2 reference-learning lane
+
+Pinned to PR #793, branch `arena/520e4ae8-khattri-empire-one-roof`, exact base
+`cf9ad6127ceed6335774b3e21e388276c77ff977`. It adds exactly four scoped paths: the
+manual `ch2-reference-learning.yml` workflow, `scripts/reference_learning_pack.py`,
+its regression test, and `docs/FREE-REFERENCE-LEARNING.md`. The files come
+from PR #792 and ship here because every allowlisted path must already exist in
+the validated head tree, so they cannot be registered first and added later.
+Three things differ from #792: actions are pinned to the registered commits (the
+repository hygiene test rejects `@v4` tags), the push trigger for the old branch
+is gone, and a refused or partial collection now reports its reason and fails
+the run instead of hiding it. The lane reads public metadata, available captions and the
+thumbnail only. No video stream is downloaded, nothing is published, and no
+publish, protected-read or history authority is added.
+
+PR #792 also deletes `instagram/production/rendered/IG-DAILY-LATEST.mp4` and
+registers `one-roof-free-build-fallback.yml`, a workflow that does not exist on
+`main`. Neither is included or allowlisted here.

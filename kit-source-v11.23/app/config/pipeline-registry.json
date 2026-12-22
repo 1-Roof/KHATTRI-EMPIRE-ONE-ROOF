@@ -287,6 +287,12 @@
    "dry_run_only": true,
    "external_publish": false,
    "destructive_actions": false
+  },
+  "ch2-reference-learning.yml": {
+   "purpose": "manual free collection of public metadata, available English/Hindi captions and thumbnail for reference-only study; no video stream download or publishing",
+   "schedule": null,
+   "external_publish": false,
+   "destructive_actions": false
   }
  },
  "retired_workflows": [
