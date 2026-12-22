@@ -49,6 +49,9 @@ DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.file"
 DRIVE_FOLDER = "KHATTRI-EMPIRE-ONE-ROOF-AUTO-SYNC"
 FOLDER_TYPE = "application/vnd.google-apps.folder"
 DROPBOX_AUTHORIZE = "https://www.dropbox.com/oauth2/authorize"
+# What each login is stored as on GitHub, in the order the functions return it.
+STORED_AS = {"drive": ("GOOGLE_DRIVE_SA_JSON", "GOOGLE_DRIVE_FOLDER_ID"),
+             "dropbox": ("DROPBOX_TOKEN",)}
 
 
 class SetupError(Exception):
@@ -90,7 +93,7 @@ def _drive_folder(access_token: str) -> str:
     return folder["id"]
 
 
-def drive_secrets() -> dict[str, str]:
+def drive_login() -> tuple[str, ...]:
     client_id = input("Google OAuth client id: ").strip()
     client_secret = getpass.getpass("Google OAuth client secret (hidden): ").strip()
     state = secrets.token_urlsafe(24)
@@ -106,14 +109,12 @@ def drive_secrets() -> dict[str, str]:
     doc = _exchange(cs.TOKEN_URL, {
         "code": catcher.received_code, "client_id": client_id, "client_secret": client_secret,
         "redirect_uri": consent.REDIRECT_URI})
-    return {
-        "GOOGLE_DRIVE_SA_JSON": json.dumps({
-            "type": "authorized_user", "client_id": client_id,
-            "client_secret": client_secret, "refresh_token": doc["refresh_token"]}),
-        "GOOGLE_DRIVE_FOLDER_ID": _drive_folder(doc["access_token"])}
+    return (json.dumps({"type": "authorized_user", "client_id": client_id,
+                        "client_secret": client_secret, "refresh_token": doc["refresh_token"]}),
+            _drive_folder(doc["access_token"]))
 
 
-def dropbox_secrets() -> dict[str, str]:
+def dropbox_login() -> tuple[str, ...]:
     app_key = input("Dropbox app key: ").strip()
     app_secret = getpass.getpass("Dropbox app secret (hidden): ").strip()
     _open(DROPBOX_AUTHORIZE + "?" + urllib.parse.urlencode({
@@ -121,8 +122,8 @@ def dropbox_secrets() -> dict[str, str]:
     code = getpass.getpass("Paste the code Dropbox shows (hidden): ").strip()
     doc = _exchange(cs.DROPBOX_TOKEN_URL,
                     {"code": code, "client_id": app_key, "client_secret": app_secret})
-    return {"DROPBOX_TOKEN": json.dumps({
-        "app_key": app_key, "app_secret": app_secret, "refresh_token": doc["refresh_token"]})}
+    return (json.dumps({"app_key": app_key, "app_secret": app_secret,
+                        "refresh_token": doc["refresh_token"]}),)
 
 
 def _open(url: str) -> None:
@@ -144,8 +145,10 @@ def main(argv: list[str] | None = None) -> int:
         gh = shutil.which("gh")
         if not gh or not _gh(gh, "auth", "status"):
             raise SetupError("install the GitHub CLI and run `gh auth login` first")
-        for name, value in (drive_secrets() if provider == "drive" else dropbox_secrets()).items():
-            if not _gh(gh, "secret", "set", name, "--repo", consent.DEFAULT_REPO, value=value):
+        login = drive_login() if provider == "drive" else dropbox_login()
+        for position, name in enumerate(STORED_AS[provider]):
+            if not _gh(gh, "secret", "set", name, "--repo", consent.DEFAULT_REPO,
+                       value=login[position]):
                 raise SetupError(f"GitHub refused {name}; log in to gh as the repository owner")
             print(f"{name} saved on GitHub.")
     except SetupError as exc:
