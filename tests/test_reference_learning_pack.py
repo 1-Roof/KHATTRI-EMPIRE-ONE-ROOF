@@ -57,7 +57,7 @@ class ReferenceLearningPackTests(unittest.TestCase):
             raise subprocess.CalledProcessError(1, cmd, stderr='ERROR: Sign in to confirm\n')
 
         def http(url, limit):
-            return b'\xff\xd8img' if 'i.ytimg.com' in url else b'{"title":"T","author_name":"C"}'
+            return b'\xff\xd8img' if url.startswith('https://i.ytimg.com/') else b'{"title":"T","author_name":"C"}'
         report = self.make(run, http)
         self.assertFalse(report['transcript_collected'])
         self.assertEqual(report['thumbnail_file'], 'thumbnail.jpg')
