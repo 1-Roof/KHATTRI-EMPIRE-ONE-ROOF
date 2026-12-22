@@ -118,3 +118,19 @@ Har cheez pe gate (V3 registry): video/voice/title/description/thumbnail/names/m
   — real numbers + learnings-gate + output-of-output + final T1→T4. Atomic level tak
   check; fail = rok + fix + retest. Ghatiya ka chance = jo bach bhi jaye, unlist army +
   root-cause loop. PERFECT ka vaada nahi — PAR EVIDENCE-BINA-KUCH-PASS ka vaada hai.
+
+===============================================================================
+11. MASTER BRAIN — sab agents ka ek hi panna (2026-12-22)
+===============================================================================
+Har agent kaam se pehle ye chalata hai. Ye registries se TAAZA banta hai, apna koi
+alag memory/state nahi rakhta, isliye doosra hierarchy ya purani copy nahi banti.
+
+  python3 -B scripts/brain_chain_proof.py --master            kaun kiske neeche, duty, lane, lock
+  python3 -B scripts/brain_chain_proof.py --detective --live  tooti kadiyan, saboot ke saath
+  python3 -B scripts/brain_chain_proof.py --council           5 routing harness ka muqabla
+
+  Hierarchy: Owner -> One Roof Core -> 5 orchestrators -> channel lead -> pod lead -> role.
+  Detective sirf dekhta hai: na delete, na publish, na trade. FAIL = pehle wo theek karo.
+  Council: 72 task, 6 tarah ki kharabi (simulation). `chain_with_cooldown` jeeta: 60 jawab,
+    115 calls; purani chain 60 jawab, 186 calls. Wahi ab `free_llm_adapter.py` me chalta hai.
+  Role ka naam roster me hona = kaam ka saboot NAHI. Saboot = receipt.

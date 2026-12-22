@@ -16,15 +16,20 @@ Env:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
+import re
+import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
 DROPBOX_UPLOAD = "https://content.dropboxapi.com/2/files/upload"
 DROPBOX_ROOT = "/KHATTRI-EMPIRE-ONE-ROOF"
 TOKEN_URL = "https://oauth2.googleapis.com/token"
+DRIVE_FILES = "https://www.googleapis.com/drive/v3/files"
 DRIVE_UPLOAD = ("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart"
                 "&supportsAllDrives=true&fields=id,name,size,parents,md5Checksum")
 
@@ -88,7 +93,32 @@ def _drive_token(sa_json: str) -> str | None:
     return json.loads(body).get("access_token")
 
 
+def _drive_existing(path: Path, token: str, folder_id: str) -> dict | None:
+    """Return the identical copy already in the folder, if there is one."""
+    name = path.name.replace("\\", "\\\\").replace("'", "\\'")
+    query = urllib.parse.urlencode({
+        "q": f"name = '{name}' and '{folder_id}' in parents and trashed = false",
+        "fields": "files(id,name,size,md5Checksum)", "pageSize": "100",
+        "supportsAllDrives": "true", "includeItemsFromAllDrives": "true"})
+    req = urllib.request.Request(f"{DRIVE_FILES}?{query}",
+                                 headers={"Authorization": f"Bearer {token}"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            files = json.loads(resp.read()).get("files", [])
+    except (OSError, ValueError):
+        return None
+    digest = hashlib.md5(path.read_bytes(), usedforsecurity=False).hexdigest()
+    return next((f for f in files if f.get("md5Checksum") == digest), None)
+
+
 def drive_sync(path: Path, token: str, folder_id: str) -> dict:
+    # Drive keeps every upload as a separate file, so a six-hourly job would
+    # fill the folder with identical copies. Same bytes there already: done.
+    found = _drive_existing(path, token, folder_id)
+    if found:
+        return {"provider": "google_drive", "ok": True, "state": "ALREADY_SYNCED",
+                "id": found.get("id"), "name": found.get("name"),
+                "size_bytes": path.stat().st_size, "provider_size_bytes": found.get("size")}
     boundary = "khattriBoundary7f3a"
     metadata = {"name": path.name, "parents": [folder_id]}
     head = (f"--{boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"
@@ -113,6 +143,22 @@ def drive_sync(path: Path, token: str, folder_id: str) -> dict:
             "name": doc.get("name"), "size_bytes": expected_size,
             "provider_size_bytes": returned_size,
             **({} if verified else {"reason": "provider metadata did not confirm exact name and size"})}
+
+
+def _reason_code(result: dict) -> str:
+    """Short provider error code for a public log line; never the raw body."""
+    text = str(result.get("reason") or result.get("state") or "unknown")
+    try:
+        doc = json.loads(text)
+        error = doc.get("error")
+        text = (doc.get("error_summary")
+                or (error.get("errors") or [{}])[0].get("reason") or error.get("status")
+                if isinstance(error, dict) else doc.get("error_summary") or error)
+    except (ValueError, AttributeError):
+        # _post keeps 500 bytes, so a long body is cut JSON: pick the code out.
+        hit = re.search(r'"(?:error_summary|reason|status)"\s*:\s*"([^"]{1,80})"', text)
+        text = hit.group(1) if hit else text
+    return re.sub(r"[^A-Za-z0-9_./ -]", " ", str(text))[:80].strip()
 
 
 def main() -> int:
@@ -159,6 +205,10 @@ def main() -> int:
               "size_bytes": path.stat().st_size, "results": results,
               "ok": not failed}
     print(json.dumps(report, indent=2))
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        for r in failed:
+            print(f"::error title=Cloud sync {r['provider']}::{path.name}: "
+                  f"http={r.get('status', 'none')} {_reason_code(r)}", file=sys.stderr)
     return 0 if not failed else 1
 
 

@@ -1,6 +1,7 @@
 """Cloud sync must never claim an upload it did not perform."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import subprocess
@@ -18,6 +19,27 @@ from scripts import one_roof_cloud_sync as cs  # noqa: E402
 
 
 class CloudSyncTests(unittest.TestCase):
+    def setUp(self):
+        # No test may reach the real Drive listing.
+        patcher = mock.patch.object(cs, "_drive_existing", return_value=None)
+        self.existing = patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_drive_never_uploads_a_second_identical_copy(self):
+        self.existing.return_value = {"id": "old", "name": "render.yaml", "size": "1"}
+        with mock.patch.object(cs, "_post") as post:
+            result = cs.drive_sync(ROOT / "render.yaml", "fake", "folder-id")
+        post.assert_not_called()
+        self.assertEqual((result["ok"], result["state"], result["id"]), (True, "ALREADY_SYNCED", "old"))
+
+    def test_failure_code_is_short_and_never_the_raw_body(self):
+        self.assertEqual(cs._reason_code({"reason": '{"error_summary": "expired_access_token/..", "error": {".tag": "x"}}'}),
+                         "expired_access_token/..")
+        self.assertEqual(cs._reason_code({"reason": '{"error": {"code": 403, "errors": [{"reason": "storageQuotaExceeded"}]}}'}),
+                         "storageQuotaExceeded")
+        self.assertEqual(cs._reason_code({"reason": '{"error": {"message": "who@x", "errors": [{"reason": "notFound", "mess'}),
+                         "notFound")
+
     def run_sync(self, args, env=None):
         clean = {k: v for k, v in os.environ.items()
                  if k not in ("DROPBOX_TOKEN", "GOOGLE_DRIVE_SA_JSON",
@@ -92,6 +114,20 @@ class CloudSyncTests(unittest.TestCase):
                              env={"GOOGLE_DRIVE_SA_JSON": "{}"})
         report = json.loads(done.stdout)
         self.assertEqual(report["results"][0]["state"], "NOT_CONFIGURED")
+
+
+class DriveLookupTests(unittest.TestCase):
+    def lookup(self, md5):
+        reply = mock.MagicMock()
+        reply.__enter__.return_value.read.return_value = json.dumps(
+            {"files": [{"id": "a", "name": "render.yaml", "md5Checksum": md5}]}).encode()
+        with mock.patch.object(cs.urllib.request, "urlopen", return_value=reply):
+            return cs._drive_existing(ROOT / "render.yaml", "fake", "folder-id")
+
+    def test_only_identical_bytes_count_as_already_there(self):
+        digest = hashlib.md5((ROOT / "render.yaml").read_bytes(), usedforsecurity=False).hexdigest()
+        self.assertEqual(self.lookup(digest)["id"], "a")
+        self.assertIsNone(self.lookup("0" * 32), "same name, other content must still upload")
 
 
 if __name__ == "__main__":

@@ -20,6 +20,7 @@ on:
     branches: [main]
     paths:
       - "scripts/free_llm_adapter.py"
+      - "scripts/brain_chain_proof.py"
 
 permissions:
   contents: write
@@ -49,6 +50,13 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
+          # A workflow someone switched off cannot be dispatched, and switching
+          # it back on is the owner's call. Say so instead of failing the brain.
+          state=$(gh api "repos/$GH_REPO/actions/workflows/441216578" --jq .state)
+          if [ "$state" != "active" ]; then
+            echo "::warning title=CH3-CATCHUP skipped::CH3 produce workflow is $state; nothing was dispatched"
+            exit 0
+          fi
           last=$(gh run list --workflow=441216578 --limit 1 --json createdAt --jq '.[0].createdAt')
           if [ -z "$last" ] || [ "$last" = "null" ]; then
             echo "no prior CH3 produce run found -- dispatching"
@@ -64,6 +72,35 @@ jobs:
             echo "CH3 produce fresh (${age}m ago) -- no dispatch"
             echo "::notice::CH3-CATCHUP ok fresh=${age}m"
           fi
+
+  detective:
+    # Runs on GitHub, so it still reports when Render is the thing that broke.
+    name: Master Brain detective (Render, wiring, publish lock)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.11"
+      - name: Look for broken links
+        run: |
+          set -uo pipefail
+          python3 -B scripts/brain_chain_proof.py --council | tee -a "$GITHUB_STEP_SUMMARY"
+          rc=0
+          python3 -B scripts/brain_chain_proof.py --detective --live > "$RUNNER_TEMP/detective.txt" || rc=$?
+          tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/detective.txt"
+          echo "::notice title=DETECTIVE::$(grep -E '^FAIL=|\[render\]|^RENDER' "$RUNNER_TEMP/detective.txt" | tr '\n' ' ')"
+          grep '^FAIL \[' "$RUNNER_TEMP/detective.txt" | sed 's/^/::error title=DETECTIVE::/' || true
+          exit "$rc"
 
   prove:
     name: Ask the Khattri Brain a real question
