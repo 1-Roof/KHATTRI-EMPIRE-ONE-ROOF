@@ -447,3 +447,18 @@ it: they import the real publishers, which need 11 modules that are not in the
 scoped tree (rights and readiness gates among them), so they were run locally
 only. No publish, protected-read or history authority is added: the owner lock is still read before the guard, and the
 auto-merge job refuses any PR that touches a publisher or a workflow.
+
+## Bootstrap #799 — whole suite on every pull request, lasting cloud login
+
+Pinned to PR #799, branch `arena/21ddb707-khattri-empire-one-roof`, exact base
+`8772efbb38d271e79fb554becf09310909e2bf47`. It adds exactly five scoped paths:
+`.github/workflows/pr-full-tests.yml`, `scripts/pr_full_tests.py`,
+`tests/test_pr_full_tests.py`, `scripts/cloud_sync_setup.py`, and
+`tests/test_cloud_sync_setup.py`. The scoped regression list does not change: the
+new `full-tests` job runs every test file, these two included.
+
+`full-tests` is a separate `pull_request` job. It checks out the public tree with
+a read-only token that is not saved, and gets no secret. It does not replace
+`scoped-pr`: the path allowlist, the owner authorization and `scoped-final` work
+as before, and the auto-merge job now requires both checks. No publish,
+protected-read or history authority is added.

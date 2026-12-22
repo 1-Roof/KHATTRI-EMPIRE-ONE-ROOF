@@ -1132,6 +1132,15 @@ class ScopedMetadataTests(unittest.TestCase):
             'tests/test_publish_guard.py',
             'tests/test_publish_guard_lanes.py',
         }
+        expected_changes |= {
+            # Bootstrap #799 registers only the cloud-sync setup, the
+            # full-suite PR gate and their tests.
+            '.github/workflows/pr-full-tests.yml',
+            'scripts/cloud_sync_setup.py',
+            'scripts/pr_full_tests.py',
+            'tests/test_cloud_sync_setup.py',
+            'tests/test_pr_full_tests.py',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.

@@ -355,17 +355,17 @@ jobs:
           # Single-use bootstrap. Only this exact pull_request identity may update scoped
           # controls and the identity-bearing files listed below.
           #
-          # Re-pinned for PR #797: register the publish guard, its two test files and the
-          # control-panel doc. The bootstrap only adds these four named source paths; it
-          # does not loosen authorization, publishing, protected-read, or history gates.
-          BOOTSTRAP_PR = 797
-          BOOTSTRAP_BRANCH = 'arena/21e7ae9d-khattri-empire-one-roof'
-          BOOTSTRAP_BASE = '1deb9297d1cc61a85c4e60c48479103b3b250447'
+          # Re-pinned for PR #799: register the cloud-sync setup, the full-suite PR gate and
+          # their tests. The bootstrap only adds these five named source paths; it does not
+          # loosen authorization, publishing, protected-read, or history gates.
+          BOOTSTRAP_PR = 799
+          BOOTSTRAP_BRANCH = 'arena/21ddb707-khattri-empire-one-roof'
+          BOOTSTRAP_BASE = '8772efbb38d271e79fb554becf09310909e2bf47'
           BOOTSTRAP_BASE_CONTROL_BLOBS = {
-              '.github/workflows/control-plane.yml': ('100644', 'blob', 'f5fdfcc3af0416757e9bd85d56a150ce17c44910'),
+              '.github/workflows/control-plane.yml': ('100644', 'blob', 'd49ac2cbc351ef349b273d4edfc8540845891dbc'),
               '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
               '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-              'scripts/scoped_pr_validation.py': ('100644', 'blob', '32ebfe019a6846578e0439c14ffa1867026ecc80'),
+              'scripts/scoped_pr_validation.py': ('100644', 'blob', 'c0216513143c6b72949462c9075ba30fbcd98654'),
               'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
           }
           BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -733,6 +733,12 @@ jobs:
               'scripts/publish_guard.py',
               'tests/test_publish_guard.py',
               'tests/test_publish_guard_lanes.py',
+              # Bootstrap #799: a cloud login that lasts, and the whole suite on every PR.
+              '.github/workflows/pr-full-tests.yml',
+              'scripts/cloud_sync_setup.py',
+              'scripts/pr_full_tests.py',
+              'tests/test_cloud_sync_setup.py',
+              'tests/test_pr_full_tests.py',
           })
           
           # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
@@ -1355,6 +1361,12 @@ jobs:
               'scripts/publish_guard.py',
               'tests/test_publish_guard.py',
               'tests/test_publish_guard_lanes.py',
+              # Bootstrap #799: a cloud login that lasts, and the whole suite on every PR.
+              '.github/workflows/pr-full-tests.yml',
+              'scripts/cloud_sync_setup.py',
+              'scripts/pr_full_tests.py',
+              'tests/test_cloud_sync_setup.py',
+              'tests/test_pr_full_tests.py',
           })
           # Names are used only for tree metadata and absence/alias checks, not for blob
           # reads. Unknown historical aliases cannot be ruled out by this list.
@@ -3239,6 +3251,11 @@ jobs:
                                           'scripts/publish_guard.py',
                                           'tests/test_publish_guard.py',
                                           'tests/test_publish_guard_lanes.py',
+                                          '.github/workflows/pr-full-tests.yml',
+                                          'scripts/cloud_sync_setup.py',
+                                          'scripts/pr_full_tests.py',
+                                          'tests/test_cloud_sync_setup.py',
+                                          'tests/test_pr_full_tests.py',
                                           'tests/test_one_roof_live_snapshot.py',
                                           'tests/test_one_roof_wiring_and_publishers.py',
                                           'tests/test_operations.py',
