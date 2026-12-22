@@ -66,44 +66,27 @@ def _document(state="LOCKED", lanes=None):
 
 
 class ShippedLockTests(unittest.TestCase):
-    """The shipped file opens exactly the owner-reopened lane, nothing else."""
+    """The shipped file closes every lane (owner, 2026-12-22)."""
 
-    def test_the_committed_lock_opens_only_the_owner_reopened_lane(self):
+    def test_the_committed_lock_closes_every_lane(self):
         document = json.loads((ROOT / LOCK_REL).read_text(encoding="utf-8"))
         self.assertEqual(document["schema"], lock.SCHEMA)
-        self.assertEqual(document["state"], "OPEN")
+        self.assertEqual(document["state"], "LOCKED")
         self.assertEqual(set(document["lanes"]), set(lock.KNOWN_LANES))
         for lane in sorted(lock.KNOWN_LANES):
             with self.subTest(lane=lane):
                 verdict = lock.evaluate(lane)
-                if lane in ("ch1", "ch3", "instagram"):
-                    # Owner GOs, reopened one lane per change in reviewed PRs.
-                    # CH1/CH3 (2026-12-14: "all go but ghatiya na ho kuch bhi"):
-                    # owner-confirmed voice, non-wikimedia sources, six-frame
-                    # strips inspected. Instagram (2026-12-18: "ch3 and
-                    # instagram pe publish nahi hua haha check bro khud kar"):
-                    # the explicit GO the combo-direction hold waited for.
-                    # Every other lane stays closed.
-                    self.assertIs(verdict["authorized"], True)
-                    self.assertEqual(verdict["state"], "OWNER_AUTHORIZED")
-                else:
-                    self.assertIs(verdict["authorized"], False)
-                    self.assertEqual(verdict["state"], "LANE_NOT_AUTHORIZED")
+                self.assertIs(verdict["authorized"], False)
+                self.assertEqual(verdict["state"], "LOCKED_BY_OWNER")
 
-    def test_the_lock_authorizes_no_lane_beyond_the_owners_hold(self):
+    def test_no_lane_reopens_if_only_the_state_word_is_flipped(self):
+        """Both switches are closed, so one careless edit opens nothing."""
         document = json.loads((ROOT / LOCK_REL).read_text(encoding="utf-8"))
-        text = json.dumps(document).lower()
         self.assertIn("never grants publishing", document["truth"].lower())
-        # Only the reviewed lanes may be authorized in the shipped file,
-        # reopened one lane per change on named owner GOs: ch1 and ch3
-        # (2026-12-14) and instagram (2026-12-18 explicit GO) -- and only
-        # inside the named lanes map: no wildcard, no "all", nothing wider
-        # than the owner's decisions.
-        authorized = [
-            lane for lane, entry in document["lanes"].items()
-            if isinstance(entry, dict) and entry.get("authorized") is True
-        ]
-        self.assertEqual(authorized, ["ch1", "ch3", "instagram"])
+        self.assertIn("sab channel ka publish band karo", document["locked_by"])
+        for lane, entry in document["lanes"].items():
+            with self.subTest(lane=lane):
+                self.assertIs(entry["authorized"], False)
 
 
 class LockSemanticsTests(unittest.TestCase):
@@ -224,51 +207,53 @@ class EveryPublisherConsultsTheLockTests(unittest.TestCase):
                 self.assertLess(index - text.rfind("\ndef ", 0, index), 1200)
 
 
-class LiveRefusalTests(unittest.TestCase):
-    """The shipped lock reopens CH1 and CH3; every other lane still refuses."""
+def _owner_open():
+    """Pretend the owner reopened the lane, to reach the gates behind the lock."""
+    return mock.patch.object(
+        lock, "evaluate",
+        return_value={"authorized": True, "state": "OWNER_AUTHORIZED", "reason": None},
+    )
 
-    def test_ch1_owner_reopen_is_pinned_and_publish_still_fails_closed(self):
-        from scripts import owner_publish_lock
+
+class LiveRefusalTests(unittest.TestCase):
+    """Every publisher refuses on the shipped lock, and again behind it."""
+
+    def test_ch1_publisher_refuses_with_the_shipped_lock(self):
         from scripts import ch1_youtube_publish as pub
 
-        # Owner GO (in-conversation, 2026-12-14: "all go but ghatiya na ho
-        # kuch bhi") reopened ch1 in a reviewed PR after both named reopen
-        # conditions passed and the six-frame strips were inspected. This
-        # pins the reopens: ch1 open, ch3 and instagram reopened in their
-        # own one-lane PRs on named owner GOs, and the remaining lanes shut
-        # as they were -- nothing wider.
-        verdict = owner_publish_lock.evaluate("ch1")
-        self.assertTrue(verdict["authorized"], verdict)
-        self.assertEqual(verdict["state"], "OWNER_AUTHORIZED")
-        # Even with a manifest in hand the upload path must still fail closed
-        # on the very next check -- the file cannot exist -- and never reach
-        # an upload session.
         with self.assertRaises(pub.PublishRefused) as caught:
             pub.publish(Path("/does/not/exist.mp4"), title="t", description="d", tags=[])
-        for lane in ("ch2", "facebook"):
-            self.assertFalse(owner_publish_lock.evaluate(lane)["authorized"], lane)
+        self.assertIn("LOCKED_BY_OWNER", str(caught.exception))
+        with _owner_open(), self.assertRaises(pub.PublishRefused) as caught:
+            pub.publish(Path("/does/not/exist.mp4"), title="t", description="d", tags=[])
+        self.assertNotIn("owner publish lock", str(caught.exception))
 
-    def test_ch3_publisher_still_fails_closed_past_the_shipped_lock(self):
+    def test_ch2_publisher_refuses_with_the_shipped_lock(self):
+        from scripts import ch2_youtube_publish as pub
+
+        with self.assertRaises(Exception) as caught:
+            pub.publish(Path("/does/not/exist.mp4"), title="t", description="d", tags=[])
+        self.assertIn("LOCKED_BY_OWNER", str(caught.exception))
+
+    def test_ch3_publisher_refuses_with_the_shipped_lock(self):
         from scripts import ch3_youtube_publish as pub
 
-        # The owner reopened ch3 (GO 2026-12-14, own one-lane PR), so the
-        # lock passes -- the upload path must still refuse at the very next
-        # fail-closed check (the voice-lock gate on a missing file) and
-        # never reach an upload session.
         with self.assertRaises(pub.Ch3PublishRefused) as caught:
+            pub.publish_video(Path("/no/draft.json"), Path("/no/video.mp4"))
+        self.assertIn("LOCKED_BY_OWNER", str(caught.exception))
+        # Behind an opened lock the voice-lock gate still refuses.
+        with _owner_open(), self.assertRaises(pub.Ch3PublishRefused) as caught:
             pub.publish_video(Path("/no/draft.json"), Path("/no/video.mp4"))
         self.assertIn("voice-lock gate", str(caught.exception))
 
-    def test_instagram_publisher_still_fails_closed_past_the_shipped_lock(self):
+    def test_instagram_publisher_refuses_with_the_shipped_lock(self):
         from scripts import instagram_graph_publish as pub
 
-        # The owner reopened instagram (GO 2026-12-18, own one-lane PR), so
-        # the lock passes -- the upload path must still refuse at a
-        # fail-closed check (the readiness gate while first_post_ready is
-        # honestly unmet, or the missing draft) and never reach an upload
-        # session. The exact first-refusing stage depends on real repo state;
-        # the invariant is fail-closed before any upload session.
         with self.assertRaises(pub.InstagramPublishRefused) as caught:
+            pub.publish_reel(Path("/no/draft.json"), Path("/no/video.mp4"))
+        self.assertIn("LOCKED_BY_OWNER", str(caught.exception))
+        # Behind an opened lock the readiness/draft checks still refuse.
+        with _owner_open(), self.assertRaises(pub.InstagramPublishRefused) as caught:
             pub.publish_reel(Path("/no/draft.json"), Path("/no/video.mp4"))
         reason = str(caught.exception)
         self.assertTrue("readiness_gate failed" in reason or "readiness gate failed" in reason

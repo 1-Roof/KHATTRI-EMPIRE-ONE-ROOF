@@ -7,7 +7,7 @@ on:
         description: Public YouTube video URL to inspect for reference-only study
         required: true
         type: string
-        default: https://www.youtube.com/watch?v=H5_XCkiCgms
+        default: https://www.youtube.com/watch?v=5mmWjrhfQ14
       requested_date_label:
         description: Requested report date label (informational; run timestamp remains UTC)
         required: true
@@ -34,7 +34,7 @@ jobs:
         id: collect
         continue-on-error: true
         env:
-          SOURCE_URL: ${{ inputs.source_url || 'https://www.youtube.com/watch?v=H5_XCkiCgms' }}
+          SOURCE_URL: ${{ inputs.source_url || 'https://www.youtube.com/watch?v=5mmWjrhfQ14' }}
           DATE_LABEL: ${{ inputs.requested_date_label || '2026-12-23' }}
         run: |
           OUT="artifacts/ch2-reference-${DATE_LABEL}"
@@ -44,7 +44,7 @@ jobs:
       - name: Record access failure, if collection was blocked
         if: steps.collect.outcome != 'success'
         env:
-          SOURCE_URL: ${{ inputs.source_url || 'https://www.youtube.com/watch?v=H5_XCkiCgms' }}
+          SOURCE_URL: ${{ inputs.source_url || 'https://www.youtube.com/watch?v=5mmWjrhfQ14' }}
           DATE_LABEL: ${{ inputs.requested_date_label || '2026-12-23' }}
         run: |
           mkdir -p "artifacts/ch2-reference-${DATE_LABEL}"
