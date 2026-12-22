@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-22T14:40:14+00:00",
+  "updated_at_utc": "2026-12-22T23:13:21+00:00",
   "ok": false,
   "repository_ok": false,
   "cloud_host": {
@@ -14,7 +14,7 @@
     "overall_pct": 96,
     "overall_level": "L4 AUTO-PRO"
   },
-  "view_only_summary": "96% L4 AUTO-PRO \u2022 336 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
+  "view_only_summary": "96% L4 AUTO-PRO \u2022 339 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
   "render_probe": {
     "ok": true,
     "skipped": false,
@@ -30,7 +30,7 @@
   "auto_test": {
     "ok": false,
     "skipped": false,
-    "tests_ran": 336,
+    "tests_ran": 339,
     "returncode": 1
   },
   "ci_contract_audit": {
@@ -46,12 +46,15 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-22T14:40:09.199358+00:00",
+    "generated_at_utc": "2026-12-22T23:13:18.424534+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
+      "ch1",
       "ch2",
-      "facebook"
+      "ch3",
+      "facebook",
+      "instagram"
     ],
     "findings": [],
     "honesty": {
@@ -78,26 +81,26 @@
   },
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
-    "tracked_videos": 51,
-    "total_video_views": 2574
+    "tracked_videos": 43,
+    "total_video_views": 2581
   },
   "live_signal_count": 7,
   "top_live_signals": [
     {
       "source": "NASA Breaking",
-      "title": "APOD: 2026 December 22 \u2013 Stars Dance and Sing with Gaia"
+      "title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage"
     },
     {
       "source": "Space.com",
-      "title": "Astronauts move SpaceX Crew Dragon capsule at ISS to make room for Boeing's Starliner (video)"
+      "title": "'Dune: Part Three' confirms it: Denis Villeneuve's trilogy really is the 'Star Wars' of our times"
     },
     {
       "source": "BBC Technology",
-      "title": "Major Xbox outage stops some gamers from logging in and playing games"
+      "title": "Major Xbox outage resolved after gamers were unable to log in and play games"
     },
     {
       "source": "Hacker News",
-      "title": "Bosch launches official heat pump APIs for local and remote access"
+      "title": "AI is worse for the climate than previously known"
     },
     {
       "source": "Ars Technica",
@@ -105,11 +108,11 @@
     },
     {
       "source": "NASA Breaking",
-      "title": "Curiosity Blog, Sols 5104-5110: Imaging Sedimentological Features at \u2018Valle Grande\u2019"
+      "title": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module"
     },
     {
       "source": "Space.com",
-      "title": "This newly discovered ancient star is a mysterious Christmas present for astronomers"
+      "title": "NASA looks to legendary Apollo director Gene Kranz for advice on Moon Base command and control"
     }
   ],
   "honesty_boundaries": {
