@@ -1,6 +1,12 @@
 name: CH2 reference learning evidence
 
 on:
+  push:
+    branches:
+      - arena/b03435d7-youtube-uploader
+    paths:
+      - .github/workflows/ch2-reference-learning.yml
+      - scripts/reference_learning_pack.py
   workflow_dispatch:
     inputs:
       source_url:
@@ -32,8 +38,8 @@ jobs:
         id: collect
         continue-on-error: true
         env:
-          SOURCE_URL: ${{ inputs.source_url }}
-          DATE_LABEL: ${{ inputs.requested_date_label }}
+          SOURCE_URL: ${{ inputs.source_url || 'https://www.youtube.com/watch?v=H5_XCkiCgms' }}
+          DATE_LABEL: ${{ inputs.requested_date_label || '2026-12-23' }}
         run: |
           OUT="artifacts/ch2-reference-${DATE_LABEL}"
           mkdir -p "$OUT"
@@ -42,8 +48,8 @@ jobs:
       - name: Record access failure, if collection was blocked
         if: steps.collect.outcome != 'success'
         env:
-          SOURCE_URL: ${{ inputs.source_url }}
-          DATE_LABEL: ${{ inputs.requested_date_label }}
+          SOURCE_URL: ${{ inputs.source_url || 'https://www.youtube.com/watch?v=H5_XCkiCgms' }}
+          DATE_LABEL: ${{ inputs.requested_date_label || '2026-12-23' }}
         run: |
           mkdir -p "artifacts/ch2-reference-${DATE_LABEL}"
           python - <<'PY'
@@ -55,8 +61,8 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ch2-reference-${{ inputs.requested_date_label }}-${{ github.run_id }}
-          path: artifacts/ch2-reference-${{ inputs.requested_date_label }}/
+          name: ch2-reference-${{ inputs.requested_date_label || '2026-12-23' }}-${{ github.run_id }}
+          path: artifacts/ch2-reference-${{ inputs.requested_date_label || '2026-12-23' }}/
           if-no-files-found: error
           retention-days: 14
       - name: Fail run if source could not be collected
