@@ -1,6 +1,5 @@
 {
   "used_topic_ids": [
-    "negging",
     "confirmation-bias",
     "dunning-kruger",
     "zeigarnik-effect",
@@ -82,6 +81,7 @@
     "foot-in-the-door",
     "sunk-cost-fallacy",
     "triangulation",
-    "intermittent-reinforcement"
+    "intermittent-reinforcement",
+    "negging"
   ]
 }
