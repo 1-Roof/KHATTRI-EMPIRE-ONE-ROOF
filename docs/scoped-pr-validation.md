@@ -420,3 +420,17 @@ publish, protected-read or history authority is added.
 PR #792 also deletes `instagram/production/rendered/IG-DAILY-LATEST.mp4` and
 registers `one-roof-free-build-fallback.yml`, a workflow that does not exist on
 `main`. Neither is included or allowlisted here.
+
+## Bootstrap #796 — watchdog rerun cap and auto-merge guard
+
+Pinned to PR #796, branch `arena/532433be-khattri-empire-one-roof`, exact base
+`d46841e3fb3f36da99cdb14932f4575e6ecae989`. It adds exactly three scoped paths:
+`scripts/empire_24x7_watchdog.py`, `scripts/empire_auto_merge.py`, and
+`tests/test_empire_auto_merge.py`. The scoped regression list also gains the
+auto-merge tests. The watchdog tests stay out of it: they import 15 modules that
+are not in the scoped tree, so they were run locally only.
+
+Registering a path lets an ordinary PR change it, not merge itself: the
+auto-merge job refuses any PR that touches a workflow, a publish lock, a
+publisher or approval gate, or the merge guard, so those wait for the owner. No
+publish, protected-read or history authority is added.

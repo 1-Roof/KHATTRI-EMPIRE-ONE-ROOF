@@ -4,11 +4,14 @@
 Refuses unless every one of these holds:
   * the PR is open, from this repository (never a fork)
   * head branch starts with an allowed prefix
-  * the scoped verification check has completed successfully
-  * no check is failing
-  * the diff touches only paths the scoped validator already allows
-  * the owner publish flag is untouched
+  * the `scoped-final` GitHub Actions check has completed successfully; that
+    check is what enforces the scoped validator's path allowlist
+  * no check is failing or pending
+  * the complete list of changed files was read
+  * no protected path is touched: workflows, the owner publish locks, any
+    publisher or approval gate, or this merge guard itself
 
+A refused pull request is simply left open for the owner to merge by hand.
 Never force-pushes, never merges a red build, never merges a fork.
 """
 from __future__ import annotations
@@ -19,12 +22,34 @@ import subprocess
 import sys
 import urllib.error
 import urllib.request
+from fnmatch import fnmatchcase
 
 REPOSITORY = "1-Roof/KHATTRI-EMPIRE-ONE-ROOF"
 API = "https://api.github.com"
 ALLOWED_PREFIXES = ("arena/", "auto/", "fix/")
 GREEN_STATES = {"success"}
-BLOCKING_STATES = {"failure", "error", "cancelled", "timed_out", "action_required"}
+BLOCKING_STATES = {"failure", "error", "cancelled", "timed_out", "action_required",
+                   "startup_failure", "stale"}
+# One green check of any kind is not enough: this one runs last and fails
+# unless the scoped regressions passed for the exact head.
+REQUIRED_CHECK = "scoped-final"
+REQUIRED_CHECK_APP = "github-actions"
+PAGE_SIZE = 100
+MAX_PAGES = 30  # GitHub lists at most 3000 files for one pull request.
+
+# Only the owner merges changes to these. Patterns match the lower-cased file
+# name in any directory, so the kit copies and the tests are covered too.
+PUBLISH_PATTERNS = (
+    "*publish*", "*approv*", "*unlist*", "*upload*",
+    "*-lock.json", "*_lock.py",
+    "*control_gate*.py", "*daily_autopilot*.py", "channel_thumbnail_toolkit.py",
+    "main.py", "worker.py", "laptop_24x7_worker.py",
+)
+GUARD_PATTERNS = (
+    "*empire_auto_merge.py", "*empire_auto_fix.py",
+    "*agent_authority_gate.py", "agent-authority-matrix.json", "*agent_guard.py",
+    "*scoped_pr_validation.py", "scoped-pr-test-support.json", "*main_scoped_audit.py",
+)
 
 
 def _token() -> str:
@@ -48,6 +73,40 @@ def _call(method: str, path: str, body: dict | None = None) -> object:
             return json.loads(raw) if raw else {}
     except urllib.error.HTTPError as exc:
         return {"_error": exc.code, "_body": exc.read()[:400].decode("utf-8", "replace")}
+
+
+def _call_pages(path: str, key: str | None = None) -> list[dict] | None:
+    """Read every page of a list endpoint. None means the list is unusable."""
+    rows: list[dict] = []
+    for page in range(1, MAX_PAGES + 1):
+        doc = _call("GET", f"{path}?per_page={PAGE_SIZE}&page={page}")
+        batch = doc.get(key) if key and isinstance(doc, dict) else doc
+        if not isinstance(batch, list):
+            return None
+        rows.extend(batch)
+        if len(batch) < PAGE_SIZE:
+            return rows
+    return rows
+
+
+def protected_reason(path: str) -> str | None:
+    """Why this path may only be merged by the owner, or None if it is ordinary."""
+    lowered = path.lower()
+    name = lowered.rsplit("/", 1)[-1]
+    if lowered.startswith(".github/"):
+        return "touches workflow files"
+    if any(fnmatchcase(name, pattern) for pattern in PUBLISH_PATTERNS):
+        return "touches the owner publish controls"
+    if any(fnmatchcase(name, pattern) for pattern in GUARD_PATTERNS):
+        return "touches the auto-merge guard"
+    return None
+
+
+def _required_check_passed(checks: list[dict]) -> bool:
+    return any(c.get("name") == REQUIRED_CHECK
+               and (c.get("app") or {}).get("slug") == REQUIRED_CHECK_APP
+               and (c.get("conclusion") or "").lower() in GREEN_STATES
+               for c in checks)
 
 
 def decide(pr: dict, checks: list[dict], files: list[dict]) -> tuple[bool, list[str]]:
@@ -77,16 +136,22 @@ def decide(pr: dict, checks: list[dict], files: list[dict]) -> tuple[bool, list[
         reasons.append("pending checks: " + ", ".join(sorted(map(str, pending))))
     if not checks:
         reasons.append("no checks at all")
-    if checks and not any((c.get("conclusion") or "").lower() in GREEN_STATES for c in checks):
-        reasons.append("no successful check")
+    if checks and not _required_check_passed(checks):
+        reasons.append(f"required check {REQUIRED_CHECK!r} has not succeeded")
 
-    paths = [f.get("filename", "") for f in files]
-    if any(p.startswith(".github/workflows/") for p in paths):
-        reasons.append("touches workflow files")
-    if any(p in ("config/toonbaazi-channel-lock.json",) for p in paths):
-        reasons.append("touches the owner publish flag")
-    if not paths:
+    if not files:
         reasons.append("no files changed")
+    elif pr.get("changed_files") != len(files):
+        reasons.append(f"incomplete file list: read {len(files)} of {pr.get('changed_files')}")
+    # A rename also reports the old path: moving a lock away counts as touching it.
+    blocked: dict[str, set[str]] = {}
+    for item in files:
+        for path in (item.get("filename"), item.get("previous_filename")):
+            reason = protected_reason(path) if path else None
+            if reason:
+                blocked.setdefault(reason, set()).add(path)
+    for reason, paths in sorted(blocked.items()):
+        reasons.append(f"{reason}: " + ", ".join(sorted(paths)))
     return (not reasons), reasons
 
 
@@ -99,16 +164,17 @@ def main() -> int:
     if "_error" in pr:
         print(json.dumps({"ok": False, "error": "pr fetch failed", "detail": pr}))
         return 2
-    checks = _call("GET", f"/repos/{REPOSITORY}/commits/{pr['head']['sha']}/check-runs")
-    rows = (checks or {}).get("check_runs", []) if isinstance(checks, dict) else []
-    files = _call("GET", f"/repos/{REPOSITORY}/pulls/{pr_number}/files?per_page=100")
-    ok, reasons = decide(pr, rows, files if isinstance(files, list) else [])
+    head_sha = pr["head"]["sha"]
+    checks = _call_pages(f"/repos/{REPOSITORY}/commits/{head_sha}/check-runs", "check_runs")
+    files = _call_pages(f"/repos/{REPOSITORY}/pulls/{pr_number}/files")
+    ok, reasons = decide(pr, checks or [], files or [])
     result = {"ok": ok, "pr": pr_number, "branch": pr["head"]["ref"], "reasons": reasons}
     if not ok:
         print(json.dumps(result, indent=2))
         return 1
     merged = _call("PUT", f"/repos/{REPOSITORY}/pulls/{pr_number}/merge",
-                   {"merge_method": "squash"})
+                   # GitHub refuses the merge if the branch moved after the checks.
+                   {"merge_method": "squash", "sha": head_sha})
     if "_error" in merged or not merged.get("merged"):
         result.update({"ok": False, "merge_failed": merged})
         print(json.dumps(result, indent=2))
