@@ -1,7 +1,5 @@
 {
   "used_topic_ids": [
-    "foot-in-the-door",
-    "sunk-cost-fallacy",
     "triangulation",
     "intermittent-reinforcement",
     "negging",
@@ -82,6 +80,8 @@
     "reward-drift",
     "asymmetric-transparency",
     "credible-threat",
-    "forgone-conclusion"
+    "forgone-conclusion",
+    "foot-in-the-door",
+    "sunk-cost-fallacy"
   ]
 }
