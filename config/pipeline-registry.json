@@ -243,6 +243,16 @@
     "push(paths)"
    ]
   },
+  "one-roof-free-build-fallback.yml": {
+   "purpose": "Free GitHub-hosted validation build of the One Roof image when Render builds are blocked; local runner image only, never pushes or deploys",
+   "external_publish": false,
+   "destructive_actions": false,
+   "triggers": [
+    "pull_request(paths)",
+    "push(main paths)",
+    "workflow_dispatch"
+   ]
+  },
   "one-roof-live-snapshot.yml": {
    "name": "One Roof live truth snapshot",
    "schedule": "*/10 * * * *",
@@ -285,6 +295,12 @@
    "purpose": "manual report-only public readiness contract validation; no checkout, credentials, merge or deployment",
    "schedule": null,
    "dry_run_only": true,
+   "external_publish": false,
+   "destructive_actions": false
+  },
+  "ch2-reference-learning.yml": {
+   "purpose": "manual free collection of public metadata, available English/Hindi captions and thumbnail for reference-only study; no video stream download or publishing",
+   "schedule": null,
    "external_publish": false,
    "destructive_actions": false
   }
