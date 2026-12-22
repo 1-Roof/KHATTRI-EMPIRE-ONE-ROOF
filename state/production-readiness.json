@@ -32,12 +32,12 @@
     "contracts_valid": true,
     "endpoint": "https://youtube-uploader-qbs4.onrender.com/one-roof",
     "missing_checkpoints": [],
-    "observed_at_utc": "2026-12-22T19:09:38.678982Z",
+    "observed_at_utc": "2026-12-22T22:10:34.986366Z",
     "passed": 10,
     "state": "ONE_ROOF_CONTRACTS_VALID_NOT_LIVE",
     "total": 10
   },
-  "generated_at_utc": "2026-12-22T19:09:39+00:00",
+  "generated_at_utc": "2026-12-22T22:10:36+00:00",
   "lane_states": {
     "ch1": "OWNER_PROTECTED_STATUS_ONLY",
     "ch2": "BLOCKED_PRODUCTION_NOT_READY",
@@ -49,7 +49,7 @@
   "lanes": [
     {
       "blocker": "publish receipts (owner run) not recorded",
-      "evidence": "approved=325 pending=0 rejected=0",
+      "evidence": "approved=328 pending=0 rejected=0",
       "label": "YouTube \u2014 unfortunately human",
       "lane": "CH1",
       "live_state": "OWNER_PROTECTED_STATUS_ONLY",
@@ -104,7 +104,7 @@
     },
     {
       "blocker": "bot token alive, approval gate waiting on the owner",
-      "evidence": "token=BOT_ALIVE at 2026-12-22T15:12:58+00:00",
+      "evidence": "token=BOT_ALIVE at 2026-12-22T19:35:22+00:00",
       "label": "Telegram approval gate",
       "lane": "TELEGRAM",
       "live_state": "GATE_TOKEN_ALIVE",
