@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-22T14:36:31+00:00",
+  "updated_at_utc": "2026-12-22T14:37:43+00:00",
   "ok": false,
   "repository_ok": false,
   "cloud_host": {
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-22T14:36:28.657031+00:00",
+    "generated_at_utc": "2026-12-22T14:37:39.455603+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -84,10 +84,6 @@
   "live_signal_count": 7,
   "top_live_signals": [
     {
-      "source": "NASA Breaking",
-      "title": "APOD: 2026 December 22 \u2013 Stars Dance and Sing with Gaia"
-    },
-    {
       "source": "Space.com",
       "title": "Astronauts move SpaceX Crew Dragon capsule at ISS to make room for Boeing's Starliner (video)"
     },
@@ -104,12 +100,16 @@
       "title": "PBS station learned \u201cimportant lessons\u201d after losing access to 50TB of data"
     },
     {
-      "source": "NASA Breaking",
-      "title": "Curiosity Blog, Sols 5104-5110: Imaging Sedimentological Features at \u2018Valle Grande\u2019"
-    },
-    {
       "source": "Space.com",
       "title": "This newly discovered ancient star is a mysterious Christmas present for astronomers"
+    },
+    {
+      "source": "BBC Technology",
+      "title": "FTC sues Roblox and its CEO for 'empty promises' over child safety claims"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Ask HN: Any way we could have an additional, non-AI frontpage?"
     }
   ],
   "honesty_boundaries": {
