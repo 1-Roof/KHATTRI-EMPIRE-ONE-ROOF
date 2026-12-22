@@ -1,6 +1,6 @@
 {
   "schema": "FREE_VIDEO_SOURCE_PROBE_V1",
-  "observed_at_utc": "2026-12-22T06:31:52.807558+00:00",
+  "observed_at_utc": "2026-12-22T14:27:27.587636+00:00",
   "nasa_video": {
     "status": 200,
     "hits": 405,
@@ -13,12 +13,12 @@
     "hits": 4217,
     "items": [
       {
-        "identifier": "Film_Riot_56",
-        "title": "Film Riot 56: Batman, Mafia and Mother Effing Nature!"
+        "identifier": "capscav-EP_Foster_CAPS_make_space_2014",
+        "title": "EP Foster & CAPS make! space 2014"
       },
       {
-        "identifier": "GBLIVE012620140221",
-        "title": "CATS in Space and the ISS Gets a Laser!! [GB LIVE 126]"
+        "identifier": "PapaSprain_TimesICPossibleSpace-times160102",
+        "title": "papa sprain _ Times I C Possible Space-Times [160102]"
       },
       {
         "identifier": "climate-engineering-tennessee-senate-is-first-to-pass-bill-to-ban-geoengineering",
@@ -30,12 +30,12 @@
       "rights": "",
       "license": ""
     },
-    "mp4_status": 403,
-    "mp4_bytes": 0,
-    "mp4_type": ""
+    "mp4_status": 200,
+    "mp4_bytes": 100000,
+    "mp4_type": "video/mp4"
   },
   "usable": {
     "nasa_video": false,
-    "archive_org_video": false
+    "archive_org_video": true
   }
 }
