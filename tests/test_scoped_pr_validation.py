@@ -1111,6 +1111,13 @@ class ScopedMetadataTests(unittest.TestCase):
             'scripts/one_roof_cloud_sync.py',
             'tests/test_one_roof_cloud_sync.py',
         }
+        expected_changes |= {
+            # Bootstrap #793 registers only the CH2 reference-learning lane.
+            '.github/workflows/ch2-reference-learning.yml',
+            'docs/FREE-REFERENCE-LEARNING.md',
+            'scripts/reference_learning_pack.py',
+            'tests/test_reference_learning_pack.py',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.

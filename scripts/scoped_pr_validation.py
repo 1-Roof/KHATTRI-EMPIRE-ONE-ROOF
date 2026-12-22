@@ -45,18 +45,18 @@ CONTROL_PATHS = frozenset({
 # Single-use bootstrap. Only this exact pull_request identity may update scoped
 # controls and the identity-bearing files listed below.
 #
-# Re-pinned for PR #789: explicitly register the two automated cloud-sync
-# workflows, their uploader, and its regression tests. The bootstrap only adds
-# these four named source paths; it does not loosen authorization, publishing,
+# Re-pinned for PR #793: register the manual CH2 reference-learning workflow, its
+# collector, its regression test and its doc. The bootstrap only adds these four
+# named source paths; it does not loosen authorization, publishing,
 # protected-read, or history gates.
-BOOTSTRAP_PR = 789
-BOOTSTRAP_BRANCH = 'arena/b03435d7-youtube-uploader'
-BOOTSTRAP_BASE = 'bddb8385605e38f2698580b84bc98d3a942ed1d3'
+BOOTSTRAP_PR = 793
+BOOTSTRAP_BRANCH = 'arena/520e4ae8-khattri-empire-one-roof'
+BOOTSTRAP_BASE = 'cf9ad6127ceed6335774b3e21e388276c77ff977'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', '1961294c5b04831fb8fa7ca500271a505b19bbb6'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '720c22f65590fed4438482063639b858608a8b2d'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'f6681a4814c67c5f63701539caf3c5eac416d517'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'e95c7d58ddb13c887a5d1dc35dc8859b4cf84289'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -410,6 +410,11 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     '.github/workflows/one-roof-dropbox-sync.yml',
     'scripts/one_roof_cloud_sync.py',
     'tests/test_one_roof_cloud_sync.py',
+    # Bootstrap #793: manual, free, reference-only CH2 evidence collection.
+    '.github/workflows/ch2-reference-learning.yml',
+    'docs/FREE-REFERENCE-LEARNING.md',
+    'scripts/reference_learning_pack.py',
+    'tests/test_reference_learning_pack.py',
 })
 
 # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
@@ -1018,6 +1023,11 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     '.github/workflows/one-roof-dropbox-sync.yml',
     'scripts/one_roof_cloud_sync.py',
     'tests/test_one_roof_cloud_sync.py',
+    # Bootstrap #793: manual, free, reference-only CH2 evidence collection.
+    '.github/workflows/ch2-reference-learning.yml',
+    'docs/FREE-REFERENCE-LEARNING.md',
+    'scripts/reference_learning_pack.py',
+    'tests/test_reference_learning_pack.py',
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.
