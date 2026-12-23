@@ -150,6 +150,24 @@ class GitPersistStateTests(unittest.TestCase):
             self.assertEqual(rot["edition_index"], 2)
             self.assertEqual(rot["used_urls"], ["https://a.example", "https://b.example"])
 
+    def test_a_state_commit_never_starts_a_render_build(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _git(["init", "--bare", "-b", "main", "remote.git"], root)
+            _git(["clone", str(root / "remote.git"), "work"], root)
+            work = root / "work"
+            _git(["config", "user.name", "Test"], work)
+            _git(["config", "user.email", "test@example.com"], work)
+            _git(["commit", "--allow-empty", "-m", "seed"], work)
+            _git(["push", "origin", "HEAD:main"], work)
+            for given in ("Watchdog [skip ci]", "Watchdog [skip ci] [skip render]"):
+                (work / "state.json").write_text(json.dumps({"given": given}), encoding="utf-8")
+                result = persist_state(cwd=work, branch="main", message=given,
+                                       files=["state.json"], sleep_seconds=0)
+                self.assertTrue(result["committed"], result)
+                self.assertEqual(_git(["log", "-1", "--format=%s", "main"], root / "remote.git"),
+                                 "Watchdog [skip ci] [skip render]")
+
     def test_all_persist_workflows_use_conflict_safe_persister(self) -> None:
         repo_root = Path(__file__).resolve().parents[1]
         workflows = [
