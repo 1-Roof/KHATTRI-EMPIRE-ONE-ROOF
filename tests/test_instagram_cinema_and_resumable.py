@@ -626,6 +626,7 @@ class DialogueMixTests(unittest.TestCase):
 
         from PIL import Image
 
+        from scripts import ig_framebyframe_engine
         from scripts import instagram_asset_render_engine
         from scripts.ig_framebyframe_engine import render
 
@@ -649,8 +650,16 @@ class DialogueMixTests(unittest.TestCase):
                 fh.setframerate(48000)
                 fh.writeframes(struct.pack("<%dh" % len(samples), *samples))
             out = root / "out.mp4"
-            render(frames, [1.0, 1.0], False, out, [{"voice": "v.wav"}, {}])
-            self.assertTrue(out.is_file() and out.stat().st_size > 50_000)
+            # Render at test size, not full 1080x1920: the point is the audio
+            # path, and the full-frame float32 pipeline is too heavy to run
+            # inside the parallel full suite on CI runners.
+            original_size = ig_framebyframe_engine.SIZE
+            ig_framebyframe_engine.SIZE = (270, 480)
+            try:
+                render(frames, [1.0, 1.0], False, out, [{"voice": "v.wav"}, {}])
+            finally:
+                ig_framebyframe_engine.SIZE = original_size
+            self.assertTrue(out.is_file() and out.stat().st_size > 10_000)
 
 
 def ig_engine():
