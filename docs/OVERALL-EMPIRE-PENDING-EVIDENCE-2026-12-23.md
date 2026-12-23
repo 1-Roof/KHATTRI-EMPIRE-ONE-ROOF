@@ -1,0 +1,19 @@
+# Overall Empire pending work — evidence 2026-12-23
+
+Owner order: *"Overall Empire ka saara pending kaam karo, ek-ek karke… Publish band rakho, trading paper par, saboot do."*
+
+Machine-readable proof: `state/overall-empire-pending-20261223.json`, `state/av-five-round-review-20261223.json`.
+
+## Done this pass
+1. **PR #814 MERGED** (`44f4a87d`) — CH3 real A/V check + gate-fix recheck evidence.
+2. **NASA ban enforced**: `scripts/sanitize_ch3_nasa_ban.py` backed up originals to `runtime/ch3-av-fix/backups/`, removed every NASA name/URL from `ch3/production/daily/CH3-DAILY-LATEST.json` and `ch3/production/drafts/CH3-DRAFT-001.json` (0 mentions after). New original 1080×1920 24fps CH3 short `runtime/ch3-av-fix/CH3-NASA-FREE-CANDIDATE.mp4` (`2df42a78…`, 36.63s, −14.4 LUFS, −2.3 dBFS, 0 machine fails, 0 NASA in 56 viewed frames) built by `scripts/build_ch3_nasa_free.py` with session studio narration and committed painted plates.
+3. **Instagram 3 failures fixed**: canonical 6s 12fps no-audio placeholder (`7fde3b37…`) untouched; new original 1080×1920 24fps 16.28s reel `runtime/ig-av-fix/IG-DAILY-LATEST-GATE-FIXED.mp4` (`ae880514…`, −15.0 LUFS, −2.6 dBFS, 0 machine fails).
+4. **Facebook original built**: `runtime/fb-av-fix/FB-DAILY-LATEST-ORIGINAL.mp4` (`0d335277…`, 16.24s, 1080×1920 24fps, −14.1 LUFS, −2.9 dBFS, 0 machine fails) from CH3's own "MINUTES ITEM 3" concept; FB placeholder draft left untouched.
+5. **A/V review 5×**: `scripts/av_five_round_review.py` ran `scripts/av_review_agent.py` 5 rounds per channel (15 full decodes + 840 sampled frames + 15 spectrograms) — all `machine_failures: []`, SHA-stable.
+6. **Bars / gates / tiers / premium**: hygiene `ok:true`, snapshot budget `ok:true`, rights clearance `PENDING`, quality mandate 6/8 mechanical PASS, bounded pytest 52 passed/40 subtests. Premium grade gate: CH3 45, Instagram 100, Facebook 10; `authorizes_publish:false` on all. Overall Empire score **47.9%** (down from 49.5% honestly because CH3 citations/rights went fail-closed after NASA removal).
+
+## Honest limits (not claimed)
+- 5 agent rounds ≠ continuous human watch/listen or 5 independent human reviewers; `five_view_review_template` stays PENDING.
+- CH3 needs fresh permitted non-NASA citation coverage + rights; FB needs a rights-cleared CH2 source; IG/FB procedural art is minimal and below premium visual-feel bar.
+- Originality recheck against SHA-locked reference transcripts is blocked (git-ignored scratch transcripts absent); PR #808 passing state restored untouched.
+- Publish `false`, trading `LOCKED_CANON` paper-only, no cloud upload/delete, canonical originals byte-unchanged.

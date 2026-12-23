@@ -1,0 +1,612 @@
+{
+  "schema": "ONE_ROOF_AV_FIVE_ROUND_REVIEW_20261223",
+  "generated_at_utc": "2026-12-23T10:07:23Z",
+  "owner_order": "A/V review 5 baar, fail ho toh theek karke dobara check karo. Publish band rakho, saboot do.",
+  "agent": "scripts/av_review_agent.py",
+  "rounds_per_candidate": 5,
+  "candidates": [
+    {
+      "channel": "CH3",
+      "lane": "ch3",
+      "video": "runtime/ch3-av-fix/CH3-NASA-FREE-CANDIDATE.mp4",
+      "video_sha256": "2df42a78c98ce6efe40d57545692e5f517392cdbe591b1d0db44e4f0885dce7b",
+      "rounds": [
+        {
+          "round": 1,
+          "exit_code": 0,
+          "ok": true,
+          "video_sha256": "2df42a78c98ce6efe40d57545692e5f517392cdbe591b1d0db44e4f0885dce7b",
+          "evidence_json_sha256": "b4bdb17b18d27c62389645321a6bfa6f763ccc569f419c32095c28ef783b9bf4",
+          "seconds": 36.63,
+          "size": [
+            1080,
+            1920
+          ],
+          "fps": 24.0,
+          "lufs": -14.4,
+          "true_peak_db": -2.3,
+          "silent_spans": 1,
+          "frozen_spans": 24,
+          "black_spans": 0,
+          "machine_failures": [],
+          "sheets": [
+            {
+              "path": "runtime/ch3-av-fix/rounds/round1/visual-sheet-1.jpg",
+              "sha256": "b84d386b37307940872d42aee7c403e1f2ee19d6f7b5787b7b21f57f28e7587d"
+            },
+            {
+              "path": "runtime/ch3-av-fix/rounds/round1/visual-sheet-2.jpg",
+              "sha256": "95469a741f39ff740e00dcd1bdf37ad12b41be44f907c6ee31717a19117500f4"
+            },
+            {
+              "path": "runtime/ch3-av-fix/rounds/round1/visual-sheet-3.jpg",
+              "sha256": "2982eb14e2015158816f88fff31dec6f1d40cc578dcecfdf0e0c8adb01b9abad"
+            },
+            {
+              "path": "runtime/ch3-av-fix/rounds/round1/visual-sheet-4.jpg",
+              "sha256": "797c4a4a92a0884a026381a1af448cf27a1dd09509b6428d091b0a569e216eca"
+            }
+          ],
+          "audio_evidence_sha256": "f1a935171bc0e842813ed7218d2de60ba37e784eda0df9da424d303b497e3f42"
+        },
+        {
+          "round": 2,
+          "exit_code": 0,
+          "ok": true,
+          "video_sha256": "2df42a78c98ce6efe40d57545692e5f517392cdbe591b1d0db44e4f0885dce7b",
+          "evidence_json_sha256": "095e3b0c11105ba1e05c325ff0f46006801f524cb656d706d136a6ae7ce1a357",
+          "seconds": 36.63,
+          "size": [
+            1080,
+            1920
+          ],
+          "fps": 24.0,
+          "lufs": -14.4,
+          "true_peak_db": -2.3,
+          "silent_spans": 1,
+          "frozen_spans": 24,
+          "black_spans": 0,
+          "machine_failures": [],
+          "sheets": [
+            {
+              "path": "runtime/ch3-av-fix/rounds/round2/visual-sheet-1.jpg",
+              "sha256": "b84d386b37307940872d42aee7c403e1f2ee19d6f7b5787b7b21f57f28e7587d"
+            },
+            {
+              "path": "runtime/ch3-av-fix/rounds/round2/visual-sheet-2.jpg",
+              "sha256": "95469a741f39ff740e00dcd1bdf37ad12b41be44f907c6ee31717a19117500f4"
+            },
+            {
+              "path": "runtime/ch3-av-fix/rounds/round2/visual-sheet-3.jpg",
+              "sha256": "2982eb14e2015158816f88fff31dec6f1d40cc578dcecfdf0e0c8adb01b9abad"
+            },
+            {
+              "path": "runtime/ch3-av-fix/rounds/round2/visual-sheet-4.jpg",
+              "sha256": "797c4a4a92a0884a026381a1af448cf27a1dd09509b6428d091b0a569e216eca"
+            }
+          ],
+          "audio_evidence_sha256": "f1a935171bc0e842813ed7218d2de60ba37e784eda0df9da424d303b497e3f42"
+        },
+        {
+          "round": 3,
+          "exit_code": 0,
+          "ok": true,
+          "video_sha256": "2df42a78c98ce6efe40d57545692e5f517392cdbe591b1d0db44e4f0885dce7b",
+          "evidence_json_sha256": "026bf12caa10029898ea7dad2a8344cabb198cb61914829240465f3cd9e0635e",
+          "seconds": 36.63,
+          "size": [
+            1080,
+            1920
+          ],
+          "fps": 24.0,
+          "lufs": -14.4,
+          "true_peak_db": -2.3,
+          "silent_spans": 1,
+          "frozen_spans": 24,
+          "black_spans": 0,
+          "machine_failures": [],
+          "sheets": [
+            {
+              "path": "runtime/ch3-av-fix/rounds/round3/visual-sheet-1.jpg",
+              "sha256": "b84d386b37307940872d42aee7c403e1f2ee19d6f7b5787b7b21f57f28e7587d"
+            },
+            {
+              "path": "runtime/ch3-av-fix/rounds/round3/visual-sheet-2.jpg",
+              "sha256": "95469a741f39ff740e00dcd1bdf37ad12b41be44f907c6ee31717a19117500f4"
+            },
+            {
+              "path": "runtime/ch3-av-fix/rounds/round3/visual-sheet-3.jpg",
+              "sha256": "2982eb14e2015158816f88fff31dec6f1d40cc578dcecfdf0e0c8adb01b9abad"
+            },
+            {
+              "path": "runtime/ch3-av-fix/rounds/round3/visual-sheet-4.jpg",
+              "sha256": "797c4a4a92a0884a026381a1af448cf27a1dd09509b6428d091b0a569e216eca"
+            }
+          ],
+          "audio_evidence_sha256": "f1a935171bc0e842813ed7218d2de60ba37e784eda0df9da424d303b497e3f42"
+        },
+        {
+          "round": 4,
+          "exit_code": 0,
+          "ok": true,
+          "video_sha256": "2df42a78c98ce6efe40d57545692e5f517392cdbe591b1d0db44e4f0885dce7b",
+          "evidence_json_sha256": "5f2ed9c0c6b1ccf2813765bd9f691dcc0f577d45b0f3ed2e08df5e3c415d15d2",
+          "seconds": 36.63,
+          "size": [
+            1080,
+            1920
+          ],
+          "fps": 24.0,
+          "lufs": -14.4,
+          "true_peak_db": -2.3,
+          "silent_spans": 1,
+          "frozen_spans": 24,
+          "black_spans": 0,
+          "machine_failures": [],
+          "sheets": [
+            {
+              "path": "runtime/ch3-av-fix/rounds/round4/visual-sheet-1.jpg",
+              "sha256": "b84d386b37307940872d42aee7c403e1f2ee19d6f7b5787b7b21f57f28e7587d"
+            },
+            {
+              "path": "runtime/ch3-av-fix/rounds/round4/visual-sheet-2.jpg",
+              "sha256": "95469a741f39ff740e00dcd1bdf37ad12b41be44f907c6ee31717a19117500f4"
+            },
+            {
+              "path": "runtime/ch3-av-fix/rounds/round4/visual-sheet-3.jpg",
+              "sha256": "2982eb14e2015158816f88fff31dec6f1d40cc578dcecfdf0e0c8adb01b9abad"
+            },
+            {
+              "path": "runtime/ch3-av-fix/rounds/round4/visual-sheet-4.jpg",
+              "sha256": "797c4a4a92a0884a026381a1af448cf27a1dd09509b6428d091b0a569e216eca"
+            }
+          ],
+          "audio_evidence_sha256": "f1a935171bc0e842813ed7218d2de60ba37e784eda0df9da424d303b497e3f42"
+        },
+        {
+          "round": 5,
+          "exit_code": 0,
+          "ok": true,
+          "video_sha256": "2df42a78c98ce6efe40d57545692e5f517392cdbe591b1d0db44e4f0885dce7b",
+          "evidence_json_sha256": "8eb10d7f8464ffbdd3c5a6cd089d22aa002fd235701362303bd60a3a2806d10c",
+          "seconds": 36.63,
+          "size": [
+            1080,
+            1920
+          ],
+          "fps": 24.0,
+          "lufs": -14.4,
+          "true_peak_db": -2.3,
+          "silent_spans": 1,
+          "frozen_spans": 24,
+          "black_spans": 0,
+          "machine_failures": [],
+          "sheets": [
+            {
+              "path": "runtime/ch3-av-fix/rounds/round5/visual-sheet-1.jpg",
+              "sha256": "b84d386b37307940872d42aee7c403e1f2ee19d6f7b5787b7b21f57f28e7587d"
+            },
+            {
+              "path": "runtime/ch3-av-fix/rounds/round5/visual-sheet-2.jpg",
+              "sha256": "95469a741f39ff740e00dcd1bdf37ad12b41be44f907c6ee31717a19117500f4"
+            },
+            {
+              "path": "runtime/ch3-av-fix/rounds/round5/visual-sheet-3.jpg",
+              "sha256": "2982eb14e2015158816f88fff31dec6f1d40cc578dcecfdf0e0c8adb01b9abad"
+            },
+            {
+              "path": "runtime/ch3-av-fix/rounds/round5/visual-sheet-4.jpg",
+              "sha256": "797c4a4a92a0884a026381a1af448cf27a1dd09509b6428d091b0a569e216eca"
+            }
+          ],
+          "audio_evidence_sha256": "f1a935171bc0e842813ed7218d2de60ba37e784eda0df9da424d303b497e3f42"
+        }
+      ],
+      "all_five_machine_clean": true,
+      "stable_evidence_across_rounds": true
+    },
+    {
+      "channel": "Instagram",
+      "lane": "instagram",
+      "video": "runtime/ig-av-fix/IG-DAILY-LATEST-GATE-FIXED.mp4",
+      "video_sha256": "ae88051452a29f5a991119dc461ac412d8a40603416cf0b346490a3a2ab6e193",
+      "rounds": [
+        {
+          "round": 1,
+          "exit_code": 0,
+          "ok": true,
+          "video_sha256": "ae88051452a29f5a991119dc461ac412d8a40603416cf0b346490a3a2ab6e193",
+          "evidence_json_sha256": "e68a01c0776e214fddfdfa05dba42b8aac9ffccfd8d92ae05c8bf1a8f1f03c6e",
+          "seconds": 16.28,
+          "size": [
+            1080,
+            1920
+          ],
+          "fps": 24.0,
+          "lufs": -15.0,
+          "true_peak_db": -2.6,
+          "silent_spans": 4,
+          "frozen_spans": 17,
+          "black_spans": 0,
+          "machine_failures": [],
+          "sheets": [
+            {
+              "path": "runtime/ig-av-fix/rounds/round1/visual-sheet-1.jpg",
+              "sha256": "8475d94edbd9c602ac9beb4313bd33d1d182faea41d134574551df4cdffb9801"
+            },
+            {
+              "path": "runtime/ig-av-fix/rounds/round1/visual-sheet-2.jpg",
+              "sha256": "4f941dec945026d4dab3b8c9bae4c1d2f6ec1726d70c3038e9cbb19780654fa7"
+            },
+            {
+              "path": "runtime/ig-av-fix/rounds/round1/visual-sheet-3.jpg",
+              "sha256": "43484840546b164b69c36be1db2b89a957749842cd973fe18ecd2f2c7eaa8ca1"
+            },
+            {
+              "path": "runtime/ig-av-fix/rounds/round1/visual-sheet-4.jpg",
+              "sha256": "c51af026c78aa48c5c84158399c14beefe131e78234b1aadefca7f4a3d12821d"
+            }
+          ],
+          "audio_evidence_sha256": "5769e54d5bae7bc5b767ce192ba28487816ef8cb05f215574a28b29d5f544f32"
+        },
+        {
+          "round": 2,
+          "exit_code": 0,
+          "ok": true,
+          "video_sha256": "ae88051452a29f5a991119dc461ac412d8a40603416cf0b346490a3a2ab6e193",
+          "evidence_json_sha256": "b4055231a5f6296e67b9b6bc508ff3256bb656bf2d6a1aa49a8f2907842f7c73",
+          "seconds": 16.28,
+          "size": [
+            1080,
+            1920
+          ],
+          "fps": 24.0,
+          "lufs": -15.0,
+          "true_peak_db": -2.6,
+          "silent_spans": 4,
+          "frozen_spans": 17,
+          "black_spans": 0,
+          "machine_failures": [],
+          "sheets": [
+            {
+              "path": "runtime/ig-av-fix/rounds/round2/visual-sheet-1.jpg",
+              "sha256": "8475d94edbd9c602ac9beb4313bd33d1d182faea41d134574551df4cdffb9801"
+            },
+            {
+              "path": "runtime/ig-av-fix/rounds/round2/visual-sheet-2.jpg",
+              "sha256": "4f941dec945026d4dab3b8c9bae4c1d2f6ec1726d70c3038e9cbb19780654fa7"
+            },
+            {
+              "path": "runtime/ig-av-fix/rounds/round2/visual-sheet-3.jpg",
+              "sha256": "43484840546b164b69c36be1db2b89a957749842cd973fe18ecd2f2c7eaa8ca1"
+            },
+            {
+              "path": "runtime/ig-av-fix/rounds/round2/visual-sheet-4.jpg",
+              "sha256": "c51af026c78aa48c5c84158399c14beefe131e78234b1aadefca7f4a3d12821d"
+            }
+          ],
+          "audio_evidence_sha256": "5769e54d5bae7bc5b767ce192ba28487816ef8cb05f215574a28b29d5f544f32"
+        },
+        {
+          "round": 3,
+          "exit_code": 0,
+          "ok": true,
+          "video_sha256": "ae88051452a29f5a991119dc461ac412d8a40603416cf0b346490a3a2ab6e193",
+          "evidence_json_sha256": "0cd09ad568498be6ff7484d59f2cbf4a7c8d7ea5593354038afd6ff14c18b231",
+          "seconds": 16.28,
+          "size": [
+            1080,
+            1920
+          ],
+          "fps": 24.0,
+          "lufs": -15.0,
+          "true_peak_db": -2.6,
+          "silent_spans": 4,
+          "frozen_spans": 17,
+          "black_spans": 0,
+          "machine_failures": [],
+          "sheets": [
+            {
+              "path": "runtime/ig-av-fix/rounds/round3/visual-sheet-1.jpg",
+              "sha256": "8475d94edbd9c602ac9beb4313bd33d1d182faea41d134574551df4cdffb9801"
+            },
+            {
+              "path": "runtime/ig-av-fix/rounds/round3/visual-sheet-2.jpg",
+              "sha256": "4f941dec945026d4dab3b8c9bae4c1d2f6ec1726d70c3038e9cbb19780654fa7"
+            },
+            {
+              "path": "runtime/ig-av-fix/rounds/round3/visual-sheet-3.jpg",
+              "sha256": "43484840546b164b69c36be1db2b89a957749842cd973fe18ecd2f2c7eaa8ca1"
+            },
+            {
+              "path": "runtime/ig-av-fix/rounds/round3/visual-sheet-4.jpg",
+              "sha256": "c51af026c78aa48c5c84158399c14beefe131e78234b1aadefca7f4a3d12821d"
+            }
+          ],
+          "audio_evidence_sha256": "5769e54d5bae7bc5b767ce192ba28487816ef8cb05f215574a28b29d5f544f32"
+        },
+        {
+          "round": 4,
+          "exit_code": 0,
+          "ok": true,
+          "video_sha256": "ae88051452a29f5a991119dc461ac412d8a40603416cf0b346490a3a2ab6e193",
+          "evidence_json_sha256": "51148cbe7323d90c0759a7cf9ae42d827c19f23b344dd91d39792aff0daa65a8",
+          "seconds": 16.28,
+          "size": [
+            1080,
+            1920
+          ],
+          "fps": 24.0,
+          "lufs": -15.0,
+          "true_peak_db": -2.6,
+          "silent_spans": 4,
+          "frozen_spans": 17,
+          "black_spans": 0,
+          "machine_failures": [],
+          "sheets": [
+            {
+              "path": "runtime/ig-av-fix/rounds/round4/visual-sheet-1.jpg",
+              "sha256": "8475d94edbd9c602ac9beb4313bd33d1d182faea41d134574551df4cdffb9801"
+            },
+            {
+              "path": "runtime/ig-av-fix/rounds/round4/visual-sheet-2.jpg",
+              "sha256": "4f941dec945026d4dab3b8c9bae4c1d2f6ec1726d70c3038e9cbb19780654fa7"
+            },
+            {
+              "path": "runtime/ig-av-fix/rounds/round4/visual-sheet-3.jpg",
+              "sha256": "43484840546b164b69c36be1db2b89a957749842cd973fe18ecd2f2c7eaa8ca1"
+            },
+            {
+              "path": "runtime/ig-av-fix/rounds/round4/visual-sheet-4.jpg",
+              "sha256": "c51af026c78aa48c5c84158399c14beefe131e78234b1aadefca7f4a3d12821d"
+            }
+          ],
+          "audio_evidence_sha256": "5769e54d5bae7bc5b767ce192ba28487816ef8cb05f215574a28b29d5f544f32"
+        },
+        {
+          "round": 5,
+          "exit_code": 0,
+          "ok": true,
+          "video_sha256": "ae88051452a29f5a991119dc461ac412d8a40603416cf0b346490a3a2ab6e193",
+          "evidence_json_sha256": "2bbcb304bbf5b77632a844f672d24d80616a3dd0880df67ae734690b40e6571a",
+          "seconds": 16.28,
+          "size": [
+            1080,
+            1920
+          ],
+          "fps": 24.0,
+          "lufs": -15.0,
+          "true_peak_db": -2.6,
+          "silent_spans": 4,
+          "frozen_spans": 17,
+          "black_spans": 0,
+          "machine_failures": [],
+          "sheets": [
+            {
+              "path": "runtime/ig-av-fix/rounds/round5/visual-sheet-1.jpg",
+              "sha256": "8475d94edbd9c602ac9beb4313bd33d1d182faea41d134574551df4cdffb9801"
+            },
+            {
+              "path": "runtime/ig-av-fix/rounds/round5/visual-sheet-2.jpg",
+              "sha256": "4f941dec945026d4dab3b8c9bae4c1d2f6ec1726d70c3038e9cbb19780654fa7"
+            },
+            {
+              "path": "runtime/ig-av-fix/rounds/round5/visual-sheet-3.jpg",
+              "sha256": "43484840546b164b69c36be1db2b89a957749842cd973fe18ecd2f2c7eaa8ca1"
+            },
+            {
+              "path": "runtime/ig-av-fix/rounds/round5/visual-sheet-4.jpg",
+              "sha256": "c51af026c78aa48c5c84158399c14beefe131e78234b1aadefca7f4a3d12821d"
+            }
+          ],
+          "audio_evidence_sha256": "5769e54d5bae7bc5b767ce192ba28487816ef8cb05f215574a28b29d5f544f32"
+        }
+      ],
+      "all_five_machine_clean": true,
+      "stable_evidence_across_rounds": true
+    },
+    {
+      "channel": "Facebook",
+      "lane": "facebook",
+      "video": "runtime/fb-av-fix/FB-DAILY-LATEST-ORIGINAL.mp4",
+      "video_sha256": "0d335277abe40cc7c34d4eeb7f69fe6dd1e8fc2e8e5d2de6882728b1be00081e",
+      "rounds": [
+        {
+          "round": 1,
+          "exit_code": 0,
+          "ok": true,
+          "video_sha256": "0d335277abe40cc7c34d4eeb7f69fe6dd1e8fc2e8e5d2de6882728b1be00081e",
+          "evidence_json_sha256": "577ebb7d4720c6f5364fdbc8bd0b4495c1fad5e10179446ca8ef74766bf1bfbe",
+          "seconds": 16.24,
+          "size": [
+            1080,
+            1920
+          ],
+          "fps": 24.0,
+          "lufs": -14.1,
+          "true_peak_db": -2.9,
+          "silent_spans": 6,
+          "frozen_spans": 11,
+          "black_spans": 0,
+          "machine_failures": [],
+          "sheets": [
+            {
+              "path": "runtime/fb-av-fix/rounds/round1/visual-sheet-1.jpg",
+              "sha256": "c52e62f55b28a7f88ba4054796fb3fe3752d6206e92eae71d5256a3e4e33d728"
+            },
+            {
+              "path": "runtime/fb-av-fix/rounds/round1/visual-sheet-2.jpg",
+              "sha256": "e88a9b2d7b221a7d86f9323efe4ac25b8be1b3a2e1144a3bc66adecaa471a25c"
+            },
+            {
+              "path": "runtime/fb-av-fix/rounds/round1/visual-sheet-3.jpg",
+              "sha256": "44c8f4923258992e056782b1510141771c6be99a2bac41031e417c99d48325e5"
+            },
+            {
+              "path": "runtime/fb-av-fix/rounds/round1/visual-sheet-4.jpg",
+              "sha256": "d39b9f7c0687929edaa93679e6af4b75a9cfc0a43ab789bdcefd7ed818d9cc46"
+            }
+          ],
+          "audio_evidence_sha256": "c6420709ae01374440fae31701911a97be6069fbdcf06d2b9caf153b297ce9dd"
+        },
+        {
+          "round": 2,
+          "exit_code": 0,
+          "ok": true,
+          "video_sha256": "0d335277abe40cc7c34d4eeb7f69fe6dd1e8fc2e8e5d2de6882728b1be00081e",
+          "evidence_json_sha256": "7e340dd2ae1f4caf45bb3ddff998806c88d276d44acc162044fab45cd777892b",
+          "seconds": 16.24,
+          "size": [
+            1080,
+            1920
+          ],
+          "fps": 24.0,
+          "lufs": -14.1,
+          "true_peak_db": -2.9,
+          "silent_spans": 6,
+          "frozen_spans": 11,
+          "black_spans": 0,
+          "machine_failures": [],
+          "sheets": [
+            {
+              "path": "runtime/fb-av-fix/rounds/round2/visual-sheet-1.jpg",
+              "sha256": "c52e62f55b28a7f88ba4054796fb3fe3752d6206e92eae71d5256a3e4e33d728"
+            },
+            {
+              "path": "runtime/fb-av-fix/rounds/round2/visual-sheet-2.jpg",
+              "sha256": "e88a9b2d7b221a7d86f9323efe4ac25b8be1b3a2e1144a3bc66adecaa471a25c"
+            },
+            {
+              "path": "runtime/fb-av-fix/rounds/round2/visual-sheet-3.jpg",
+              "sha256": "44c8f4923258992e056782b1510141771c6be99a2bac41031e417c99d48325e5"
+            },
+            {
+              "path": "runtime/fb-av-fix/rounds/round2/visual-sheet-4.jpg",
+              "sha256": "d39b9f7c0687929edaa93679e6af4b75a9cfc0a43ab789bdcefd7ed818d9cc46"
+            }
+          ],
+          "audio_evidence_sha256": "c6420709ae01374440fae31701911a97be6069fbdcf06d2b9caf153b297ce9dd"
+        },
+        {
+          "round": 3,
+          "exit_code": 0,
+          "ok": true,
+          "video_sha256": "0d335277abe40cc7c34d4eeb7f69fe6dd1e8fc2e8e5d2de6882728b1be00081e",
+          "evidence_json_sha256": "6cccf0a7258b6305bf9f5e871a00a8e98ad58624c8bf70f126cdd917a3f3480f",
+          "seconds": 16.24,
+          "size": [
+            1080,
+            1920
+          ],
+          "fps": 24.0,
+          "lufs": -14.1,
+          "true_peak_db": -2.9,
+          "silent_spans": 6,
+          "frozen_spans": 11,
+          "black_spans": 0,
+          "machine_failures": [],
+          "sheets": [
+            {
+              "path": "runtime/fb-av-fix/rounds/round3/visual-sheet-1.jpg",
+              "sha256": "c52e62f55b28a7f88ba4054796fb3fe3752d6206e92eae71d5256a3e4e33d728"
+            },
+            {
+              "path": "runtime/fb-av-fix/rounds/round3/visual-sheet-2.jpg",
+              "sha256": "e88a9b2d7b221a7d86f9323efe4ac25b8be1b3a2e1144a3bc66adecaa471a25c"
+            },
+            {
+              "path": "runtime/fb-av-fix/rounds/round3/visual-sheet-3.jpg",
+              "sha256": "44c8f4923258992e056782b1510141771c6be99a2bac41031e417c99d48325e5"
+            },
+            {
+              "path": "runtime/fb-av-fix/rounds/round3/visual-sheet-4.jpg",
+              "sha256": "d39b9f7c0687929edaa93679e6af4b75a9cfc0a43ab789bdcefd7ed818d9cc46"
+            }
+          ],
+          "audio_evidence_sha256": "c6420709ae01374440fae31701911a97be6069fbdcf06d2b9caf153b297ce9dd"
+        },
+        {
+          "round": 4,
+          "exit_code": 0,
+          "ok": true,
+          "video_sha256": "0d335277abe40cc7c34d4eeb7f69fe6dd1e8fc2e8e5d2de6882728b1be00081e",
+          "evidence_json_sha256": "c50fc5ca52c4ede5980f7964ae34a0a06150e0ce982321097fe0197c12a5d368",
+          "seconds": 16.24,
+          "size": [
+            1080,
+            1920
+          ],
+          "fps": 24.0,
+          "lufs": -14.1,
+          "true_peak_db": -2.9,
+          "silent_spans": 6,
+          "frozen_spans": 11,
+          "black_spans": 0,
+          "machine_failures": [],
+          "sheets": [
+            {
+              "path": "runtime/fb-av-fix/rounds/round4/visual-sheet-1.jpg",
+              "sha256": "c52e62f55b28a7f88ba4054796fb3fe3752d6206e92eae71d5256a3e4e33d728"
+            },
+            {
+              "path": "runtime/fb-av-fix/rounds/round4/visual-sheet-2.jpg",
+              "sha256": "e88a9b2d7b221a7d86f9323efe4ac25b8be1b3a2e1144a3bc66adecaa471a25c"
+            },
+            {
+              "path": "runtime/fb-av-fix/rounds/round4/visual-sheet-3.jpg",
+              "sha256": "44c8f4923258992e056782b1510141771c6be99a2bac41031e417c99d48325e5"
+            },
+            {
+              "path": "runtime/fb-av-fix/rounds/round4/visual-sheet-4.jpg",
+              "sha256": "d39b9f7c0687929edaa93679e6af4b75a9cfc0a43ab789bdcefd7ed818d9cc46"
+            }
+          ],
+          "audio_evidence_sha256": "c6420709ae01374440fae31701911a97be6069fbdcf06d2b9caf153b297ce9dd"
+        },
+        {
+          "round": 5,
+          "exit_code": 0,
+          "ok": true,
+          "video_sha256": "0d335277abe40cc7c34d4eeb7f69fe6dd1e8fc2e8e5d2de6882728b1be00081e",
+          "evidence_json_sha256": "2a888148c26fd78c45e654ce6f6d1cf52de6535212e86e8be206e50835b0e5ee",
+          "seconds": 16.24,
+          "size": [
+            1080,
+            1920
+          ],
+          "fps": 24.0,
+          "lufs": -14.1,
+          "true_peak_db": -2.9,
+          "silent_spans": 6,
+          "frozen_spans": 11,
+          "black_spans": 0,
+          "machine_failures": [],
+          "sheets": [
+            {
+              "path": "runtime/fb-av-fix/rounds/round5/visual-sheet-1.jpg",
+              "sha256": "c52e62f55b28a7f88ba4054796fb3fe3752d6206e92eae71d5256a3e4e33d728"
+            },
+            {
+              "path": "runtime/fb-av-fix/rounds/round5/visual-sheet-2.jpg",
+              "sha256": "e88a9b2d7b221a7d86f9323efe4ac25b8be1b3a2e1144a3bc66adecaa471a25c"
+            },
+            {
+              "path": "runtime/fb-av-fix/rounds/round5/visual-sheet-3.jpg",
+              "sha256": "44c8f4923258992e056782b1510141771c6be99a2bac41031e417c99d48325e5"
+            },
+            {
+              "path": "runtime/fb-av-fix/rounds/round5/visual-sheet-4.jpg",
+              "sha256": "d39b9f7c0687929edaa93679e6af4b75a9cfc0a43ab789bdcefd7ed818d9cc46"
+            }
+          ],
+          "audio_evidence_sha256": "c6420709ae01374440fae31701911a97be6069fbdcf06d2b9caf153b297ce9dd"
+        }
+      ],
+      "all_five_machine_clean": true,
+      "stable_evidence_across_rounds": true
+    }
+  ],
+  "truth": "Five real full-decode + 56-frame dense-sheet + full-spectrogram agent rounds per candidate. Machine/dense-sampled rounds are NOT continuous human watch/listen or five independent human reviewers; five_view_status remains PENDING; publish stays OFF.",
+  "all_five_rounds_clean": true,
+  "publish_authorized": false
+}
