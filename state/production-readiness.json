@@ -28,16 +28,17 @@
   },
   "cloud": {
     "checkpoints": {},
+    "container_checkpoints_percent": 100.0,
     "container_live": true,
     "contracts_valid": true,
     "endpoint": "https://youtube-uploader-qbs4.onrender.com/one-roof",
     "missing_checkpoints": [],
-    "observed_at_utc": "2026-12-23T21:34:15.867924Z",
+    "observed_at_utc": "2026-12-23T23:41:26.703941Z",
     "passed": 10,
     "state": "ONE_ROOF_CONTRACTS_VALID_NOT_LIVE",
     "total": 10
   },
-  "generated_at_utc": "2026-12-23T21:34:17+00:00",
+  "generated_at_utc": "2026-12-23T23:41:27+00:00",
   "lane_states": {
     "ch1": "OWNER_PROTECTED_STATUS_ONLY",
     "ch2": "BLOCKED_PRODUCTION_NOT_READY",
@@ -120,7 +121,7 @@
   "lanes_total": 6,
   "meaning": {
     "build": "Is the code, gates and test suite healthy?",
-    "live_24x7": "Is the cloud system running the right image and able to work without a laptop?",
+    "live_24x7": "How many lanes ran without a laptop and ended in success? Free schedule, not guaranteed 24/7.",
     "mission": "Is the business goal actually achieved (published, released, paid)?"
   },
   "mission_breakdown": {
