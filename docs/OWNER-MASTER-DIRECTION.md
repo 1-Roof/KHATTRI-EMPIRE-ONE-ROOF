@@ -1,5 +1,17 @@
 # /empire — COMPLETE OWNER MASTER DIRECTION (standing, repeat-safe)
 
+## Latest owner decisions (2026-12-23) — these win over older text below
+
+- CH2 Toonbaazi: the only reference is Hard Toonz. "Not Your Type" is no longer a reference.
+- CH3 is named Starlit Beyond Orbit. NASA is banned: no story, source, image or
+  mention until the lead agent's written decision. Citations and rights stay required.
+- Instagram Memory Flix: no narration. Dialogue inside the scene plus music.
+- CH1: the owner's tap approves each video. There is no automatic approval (RULE 40).
+- Publishing stays closed and trading stays paper-only until the owner's separate GO.
+- One Master Brain only; on a conflict the newest owner decision wins.
+- Do not promise 24/7 on free tiers: schedule, heartbeat and a free fallback.
+
+
 Full text of the owner's master direction (2026-12-21 message, titled "COMPLETE
 OWNER MASTER DIRECTION"). This is the canonical repeat-safe prompt: the owner may
 resend it; on every receipt retrieve actual state, continue from the correct

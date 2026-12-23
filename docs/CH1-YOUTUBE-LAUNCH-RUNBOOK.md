@@ -713,6 +713,15 @@ contract removed (3 skipped).
 
 ## 11. Owner decision 2026-12-01: auto-publish without a per-video Telegram tap
 
+**Replaced on 2026-12-23. This section is history only.** The switch
+`CH1_AUTOPILOT_AUTO_APPROVE`, `auto_approve_enabled()` and
+`record_auto_approval()` are gone (RULE 40): only the Owner's tap approves a
+CH1 video, and records the switch once approved no longer count. Leaving the
+repo variable at `"true"` has no effect. The tap itself never worked before:
+its button data was 76 bytes against Telegram's limit of 64. It now carries the
+first 32 digits of the video hash. While `config/owner-publish-lock.json` keeps
+CH1 locked, no approval button is sent.
+
 The Owner was asked, in-conversation, an explicit binary question: keep the
 one-tap Telegram Approve/Reject gate before each CH1 video publishes, or
 remove it so a produced video publishes automatically. The Owner chose

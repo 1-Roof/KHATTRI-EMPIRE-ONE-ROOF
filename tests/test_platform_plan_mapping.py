@@ -63,13 +63,18 @@ class ReferenceBindingTests(unittest.TestCase):
         """Every proper-noun reference in the mapping must exist in the direction
         doc -- the mapping may never invent a reference the owner did not give."""
         named = {
-            "MEMORIA", "HARD TOONZ", "NOT YOUR TYPE", "SPACE BETWEEN STARS",
-            "NASA",
+            "MEMORIA", "HARD TOONZ", "SPACE BETWEEN STARS",
         }
         for ref in named:
             with self.subTest(reference=ref):
                 self.assertIn(ref, DIRECTION)
                 self.assertIn(ref, json.dumps(MAPPING))
+
+    def test_references_the_owner_ruled_out_do_not_come_back(self):
+        """Owner 2026-12-23: Hard Toonz only for CH2, NASA banned on CH3."""
+        platforms = MAPPING["platforms"]
+        self.assertNotIn("NOT YOUR TYPE", json.dumps(platforms["CH2_TOONBAAZI"]).upper())
+        self.assertNotIn("NASA", json.dumps(platforms["CH3_DEEPTRACE"]["references"]))
 
     def test_every_evidence_path_exists(self):
         for name, row in MAPPING["platforms"].items():

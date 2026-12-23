@@ -74,7 +74,7 @@
         },
         "ch3_deeptrace": {
           "target_roles": 50,
-          "focus": "Space Between Stars anime space storytelling, real NASA missions, verified citations",
+          "focus": "Space Between Stars anime space storytelling, real space missions (no NASA), verified citations",
           "functional_pods": {
             "primary_source_nasa_radar": 10,
             "space_between_stars_anime_visuals": 12,

@@ -16,13 +16,13 @@ human reviewer jaisa. Ye "stats/label" agents se ALAG hain:
   playback_realism + audio listen    |  cover ratio / title metrics
   character-canon VISUAL match       |  rights scans, security scans
 
-SUDHAAR (2026-12-22): neeche ke 5 naam PLAN hain. Repo me inki koi file nahi hai,
-isliye inka koi PASS maujood nahi. `brain_chain_proof.py --detective` ye batata rehta hai.
+SUDHAAR (2026-12-23): pehli do files repo mein hain. Baaki teen sirf PLAN hain, isliye
+unka koi PASS maujood nahi.
 
-PLANNED PERCEIVERS (abhi bane nahi):
+PERCEIVERS:
   - scripts/av_full_video_review_gate.py — poora video dekh-sun ke verdict
-  - scripts/av_review.py — ≥324px playback, freeze/motion/SOX audio
-  - scripts/composition_poll.py — reviewer votes (61d81d64, 3×3 rejects)
+  - scripts/av_review_agent.py — ≥324px playback, freeze/motion/audio check
+  - composition_poll (nahi bana) — reviewer votes (61d81d64, 3×3 rejects)
   - playback_realism_gate.py — frames dekh ke realistic playback check
   - character_visual_canon_gate.py — visual canon comparison
 

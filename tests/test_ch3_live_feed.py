@@ -640,13 +640,6 @@ class LeadImageTests(unittest.TestCase):
 
         return _Resp(body)
 
-    def test_nasa_host_gate(self):
-        self.assertTrue(feed._nasa_host("https://science.nasa.gov/image-article/apod-x/"))
-        self.assertTrue(feed._nasa_host("https://www.nasa.gov/news-release/x/"))
-        self.assertFalse(feed._nasa_host("https://www.animenewsnetwork.com/news/x"))
-        self.assertFalse(feed._nasa_host("https://evil-nasa.gov.example.com/x"))
-        self.assertFalse(feed._nasa_host(""))
-
     def test_fetch_article_item_carries_og_image(self):
         from unittest import mock
 

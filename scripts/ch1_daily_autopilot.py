@@ -668,6 +668,8 @@ def produce(
     except Exception as exc:  # noqa: BLE001 - must never take production down
         stage1_result = {"ok": False, "reason": f"exception:{type(exc).__name__}"}
 
+    review_only = _publishing_locked_by_owner()
+    review_copies: list[dict[str, Any]] = []
     manifest = _load_manifest()
     requested: list[dict[str, Any]] = []
     premium_blocked: list[dict[str, Any]] = []
@@ -974,26 +976,17 @@ def produce(
             # video could pass every gate, be recorded as requested, and still have
             # no approval row the Owner could ever tap -- a silent dead end. Record
             # it as a visible per-video failure instead of dropping it on the floor.
-            # When the Owner's standing auto-approve switch is ON, the per-video
-            # Telegram tap is not the approval path at all: record_auto_approval()
-            # is. Sending a button first is not just redundant, it is a dead end --
-            # that message carries a 76-byte callback_data against Telegram's
-            # 64-byte cap, so it is rejected with 400 BUTTON_DATA_INVALID, never
-            # writes a state record, and then is_approved() refuses the hash (no
-            # record) *and* publish_approved() never sees the video because it was
-            # skipped below. Auto mode therefore has to record its own decision
-            # directly instead of waiting for a button that cannot be delivered.
-            # The switch is owner-controlled and OFF by default; with it off this
-            # branch is not taken and the Telegram tap remains the only path.
-            if approval_gate.auto_approve_enabled():
-                asked = approval_gate.record_auto_approval(video_sha256, str(meta["title"]))
-            else:
-                asked = approval_gate.request_approval(
-                    token, chat_id,
-                    video_sha256=video_sha256,
-                    title=meta["title"],
-                    description_preview=meta["description"],
-                )
+            # While the owner keeps CH1 locked nobody can publish, so asking for
+            # a tap would be a false promise: keep the review copy, send nothing.
+            if review_only:
+                review_copies.append({"video_sha256": video_sha256, "kind": kind, "title": meta["title"]})
+                continue
+            asked = approval_gate.request_approval(
+                token, chat_id,
+                video_sha256=video_sha256,
+                title=meta["title"],
+                description_preview=meta["description"],
+            )
             if not asked:
                 if telegram_diagnosis is None:
                     telegram_diagnosis = _telegram_send_diagnosis(token, chat_id)
@@ -1003,16 +996,8 @@ def produce(
                     "reason": "telegram_approval_request_failed",
                     "diagnosis": telegram_diagnosis,
                 })
-                # Do NOT skip recording the render. A failed Telegram send in
-                # TAP mode genuinely leaves the video unapprovable by anyone, so
-                # there is nothing to publish and skipping is correct. In AUTO
-                # mode the approval decision does not depend on Telegram at all
-                # (record_auto_approval already wrote it), so dropping the video
-                # here would discard a fully approved render purely because a
-                # notification could not be delivered -- and if we fall through,
-                # the same-run publish step gets a real chance to upload it.
-                if not approval_gate.auto_approve_enabled():
-                    continue
+                # A video the owner was never asked about can never be approved.
+                continue
             # Stored relative to ROOT (not absolute) so the manifest stays valid
             # after being restored into a different checkout -- e.g. a later,
             # separate GitHub Actions run that pulls this run's video artifact
@@ -1037,29 +1022,19 @@ def produce(
 
     if not dry_run:
         _save_manifest(manifest)
-    # In AUTO mode an approval-notification failure is a cosmetic problem, not a
-    # production failure: the render exists, its approval record exists, and the
-    # publish step can use it. Reporting ok:false there would fail an otherwise
-    # healthy scheduled cycle over a notification (and, before the retry fix, it
-    # fired the whole produce twice). In TAP mode it stays fatal, because the
-    # Owner genuinely cannot approve anything that never reached them.
-    # While the owner keeps CH1 locked, the run makes review copies only: nobody
-    # can publish them, so an undelivered approval button is reported but does
-    # not fail the run (run 51168229880 failed for exactly this). No video is
-    # approved by this; the approval gate and the lock are untouched.
-    review_only = _publishing_locked_by_owner()
-    not_blocking = approval_gate.auto_approve_enabled() or review_only
-    blocking_approval_failures = [] if not_blocking else approval_failures
-    if blocking_approval_failures:
+    # An undelivered approval button is fatal: the owner cannot approve a video
+    # that never reached them. A locked run asks for nothing, so it cannot fail here.
+    if approval_failures:
         reason = "telegram_approval_request_failed"
     else:
         reason = "review_copies_only_owner_lock" if review_only else "produced"
     return {
-        "ok": not blocking_approval_failures,
+        "ok": not approval_failures,
         "reason": reason,
         "dry_run": dry_run,
         "topic_id": scripts_result["topic_id"],
         "requested": requested,
+        "review_copies": review_copies,
         "premium_blocked": premium_blocked,
         "approval_failures": approval_failures,
         "stage1": stage1_result,
@@ -1854,13 +1829,7 @@ def publish_approved() -> dict[str, Any]:
             if not dedup_check.get("ok"):
                 already_published.append(video_sha256)
                 continue
-        # auto_approve_enabled() is consulted directly (not only inside
-        # is_approved()) because a separate poller run restores this run's
-        # pending-videos manifest from the producer's artifact but never
-        # that producer run's own local Telegram-approval state file --
-        # without this, auto-approve mode would silently never publish
-        # anything outside the single job that both produced and polled.
-        if not (approval_gate.is_approved(video_sha256) or approval_gate.auto_approve_enabled()):
+        if not approval_gate.is_approved(video_sha256):
             still_pending.append(video_sha256)
             continue
         # The same source-image variety guard as production, applied again at the
@@ -1946,19 +1915,6 @@ def publish_approved() -> dict[str, Any]:
         if publish_quota.remaining_today(QUOTA_STATE_PATH) <= 0:
             quota_deferred.append(video_sha256)
             continue
-        # Cross-runner approval recording (runbook section 11.2): this poller
-        # job restores the producer's video+manifest artifact but never that
-        # producer run's local state/ch1-publish-approvals.json, and the
-        # publisher's own is_approved() chokepoint must keep refusing hashes
-        # with no record at all on this runner (RULE 40 -- that check and
-        # ch1_youtube_publish.py itself are never bypassed). When the Owner's
-        # auto-approve switch is on, record that standing decision for this
-        # exact manifest sha first, so the untouched publisher-side gate sees
-        # a real, sha-bound, single-use approval instead of refusing every
-        # video. With the switch off, record_auto_approval() is a no-op and
-        # the per-video Telegram tap remains the only path to publishing.
-        if approval_gate.auto_approve_enabled():
-            approval_gate.record_auto_approval(video_sha256, str(entry.get("title", "")))
         try:
             result = publisher.publish(
                 vid_file,
@@ -1983,7 +1939,7 @@ def publish_approved() -> dict[str, Any]:
                 link = f"https://youtu.be/{video_id}" if video_id else "(no video id returned)"
                 approval_gate.notify(
                     token, chat_id,
-                    f"CH1 published (auto-approve mode -- no tap needed):\n"
+                    f"CH1 published (you approved this video):\n"
                     f"{entry.get('title', '')}\n{link}",
                 )
         except publisher.publish_guard.AlreadySent as exc:

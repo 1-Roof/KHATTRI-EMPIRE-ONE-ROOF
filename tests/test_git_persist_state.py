@@ -227,43 +227,11 @@ class GitPersistStateTests(unittest.TestCase):
         # exits 1, which aborts the step before the annotation is printed -- so
         # the pipeline must be made non-fatal or the annotation silently vanishes
         # exactly when the output is empty or fully filtered out.
-    def test_producer_receives_the_owner_auto_approve_switch(self) -> None:
-        """The auto-approve switch must reach the PRODUCE step, not only publish.
-
-        ch1-publish-approved.yml wired vars.CH1_AUTOPILOT_AUTO_APPROVE, but
-        ch1-daily-produce.yml never did. So with the switch ON in the repo
-        variables (confirmed live: AUTOAPPROVE=true), auto_approve_enabled() was
-        still false inside the producer, which therefore took the Telegram-tap
-        path -- and that message is rejected (76-byte callback_data against
-        Telegram's 64-byte cap), so no approval record was ever written and
-        nothing could publish.
-        """
-        import yaml
-        repo_root = Path(__file__).resolve().parents[1]
-        doc = yaml.safe_load(
-            (repo_root / ".github" / "workflows" / "ch1-daily-produce.yml").read_text(encoding="utf-8")
-        )
-        steps = doc["jobs"]["produce"]["steps"]
-        # Every step that can observe or act on an approval needs the switch:
-        # produce() decides the approval path, and BOTH publish steps call
-        # publish_approved(), which only records an auto-approval when
-        # auto_approve_enabled() is true. Missing it in any of them silently
-        # degrades that step back to tap mode.
-        required = [
-            "Produce today's 1 long",
-            "Publish videos approved during THIS run",
-            # Renamed by the duplicate-step fix: the second publish step is now
-            # a retry that only runs when the first one failed.
-            "Retry publishing only if the step above failed",
-        ]
-        for prefix in required:
-            step = next((x for x in steps if (x.get("name") or "").startswith(prefix)), None)
-            self.assertIsNotNone(step, f"step not found: {prefix}")
-            self.assertIn(
-                "CH1_AUTOPILOT_AUTO_APPROVE", (step.get("env") or {}),
-                f"'{prefix}' does not receive vars.CH1_AUTOPILOT_AUTO_APPROVE; "
-                "auto mode will silently behave as tap mode in that step",
-            )
+    def test_no_workflow_wires_the_removed_auto_approve_switch(self) -> None:
+        """RULE 40: only the owner's tap approves a CH1 video."""
+        workflows = Path(__file__).resolve().parents[1] / ".github" / "workflows"
+        for name in ("ch1-daily-produce.yml", "ch1-publish-approved.yml"):
+            self.assertNotIn("AUTO_APPROVE", (workflows / name).read_text(encoding="utf-8"), name)
 
     def test_publish_steps_report_the_reason_under_bash_e(self) -> None:
         """A failing publish must still be able to say WHY it failed.

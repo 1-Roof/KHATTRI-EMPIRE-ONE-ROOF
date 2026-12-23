@@ -253,15 +253,6 @@ def _extract_og_image(raw: str) -> str:
     return ""
 
 
-def _nasa_host(url: str) -> bool:
-    """US-government NASA properties only: public-domain rights class."""
-    try:
-        host = (urllib.parse.urlparse(url).hostname or "").lower()
-    except Exception:  # noqa: BLE001
-        return False
-    return bool(host) and (host == "nasa.gov" or host.endswith(".nasa.gov"))
-
-
 def fetch_article_item(url: str, *, source_name: str = "Direct Source", timeout: int = 15) -> dict[str, str]:
     """Fetch one article page for an explicit ``--url`` override.
 
@@ -651,13 +642,6 @@ def build_ch3_draft_from_item(
             ],
         },
     }
-    # Story lead image: only a NASA-property og:image survives the rights
-    # gate here (US-government works = public domain, same class as the
-    # image-API leg); press-site images are dropped at the door so the
-    # renderer never sees a URL it could misuse.
-    lead = str(item.get("image_url") or "").strip()
-    if lead and _nasa_host(lead):
-        draft["lead_image_url"] = lead
     return draft
 
 

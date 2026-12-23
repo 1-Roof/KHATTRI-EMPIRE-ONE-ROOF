@@ -86,7 +86,6 @@
       ],
       "references": [
         "HARD TOONZ",
-        "NOT YOUR TYPE",
         "Ghatiya underperformer auto-unlist lifecycle (quorum-gated, view-preserving, never-delete) -- scripts/ghatiya_auto_unlist_agent.py + config/ghatiya-auto-unlist-policy.json (owner directive 2026-12-18)"
       ],
       "status": "449.04s (7m 29s) master render receipt ready; 43 keyframes; review board 8/15 certified (render_technical_qc closed deterministically); cast locked (Golu=v22, Rocky=v55, Khattri=v25, Professor=v08)",
@@ -106,7 +105,7 @@
     },
     "CH3_DEEPTRACE": {
       "plan": {
-        "kaam": "USA audience ke liye English real space missions, NASA discoveries aur human journeys",
+        "kaam": "USA audience ke liye English real space missions, discoveries aur human journeys",
         "gate": "Facts -> original animation -> full video/audio review -> rights -> authorized publishing",
         "agent_work": "Space research, fact-checking, script, animation, SEO aur analytics"
       },
@@ -125,10 +124,9 @@
       ],
       "references": [
         "SPACE BETWEEN STARS",
-        "NASA (facts layer -- real missions, APOD, discoveries)",
         "Ghatiya underperformer auto-unlist lifecycle (quorum-gated, view-preserving, never-delete) -- scripts/ghatiya_auto_unlist_agent.py + config/ghatiya-auto-unlist-policy.json (owner directive 2026-12-18)"
       ],
-      "status": "Live NASA APOD RSS ingestion active; anime-inspired space visual engine active; camera legs banned; media QC pass",
+      "status": "Live space feeds active (NASA banned by the owner, 2026-12-23); anime-inspired space visual engine active; camera legs banned; media QC pass",
       "pending_work": "Multi-layer depth and mote animation consistency across all generated space plates; automated fact-check evidence binding",
       "enforcement": {
         "evidence": [

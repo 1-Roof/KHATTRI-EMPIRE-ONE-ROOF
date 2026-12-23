@@ -38,6 +38,10 @@ MAX_APPROVAL_AGE_SECONDS = 24 * 3600  # a stale, un-acted-on approval expires
 TOKEN_RE = re.compile(r"[0-9]{1,20}:[A-Za-z0-9_-]{1,200}")
 CHAT_ID_RE = re.compile(r"-?[1-9][0-9]{0,19}")
 SHA256_RE = re.compile(r"[0-9a-f]{64}")
+# Telegram refuses callback_data over 64 bytes, so a button carries the first
+# 32 hex digits of the video hash. A full hash made it 76 bytes and no approval
+# button could ever be delivered.
+BUTTON_ID_LENGTH = 32
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -96,6 +100,20 @@ def _save_state(data: dict) -> None:
     tmp.replace(STATE_PATH)
 
 
+def _approval_buttons(video_sha256: str) -> dict:
+    button_id = video_sha256[:BUTTON_ID_LENGTH]
+    return {"inline_keyboard": [[
+        {"text": "Approve \u2705", "callback_data": f"ch1_approve:{button_id}"},
+        {"text": "Reject \u274c", "callback_data": f"ch1_reject:{button_id}"},
+    ]]}
+
+
+def _requested_hash(requests: dict, button_id: str) -> str | None:
+    """The one requested video a button belongs to; None when unknown or unclear."""
+    matches = [sha for sha in requests if sha.startswith(button_id)]
+    return matches[0] if len(matches) == 1 else None
+
+
 def request_approval(token: str, chat_id: str, *, video_sha256: str, title: str,
                       description_preview: str) -> bool:
     """Send ONE approval request for this exact video hash. Idempotent: a
@@ -121,12 +139,7 @@ def request_approval(token: str, chat_id: str, *, video_sha256: str, title: str,
     payload = {
         "chat_id": chat_id,
         "text": text,
-        "reply_markup": {
-            "inline_keyboard": [[
-                {"text": "Approve \u2705", "callback_data": f"ch1_approve:{video_sha256}"},
-                {"text": "Reject \u274c", "callback_data": f"ch1_reject:{video_sha256}"},
-            ]]
-        },
+        "reply_markup": _approval_buttons(video_sha256),
     }
     result = _telegram_call(token, "sendMessage", payload)
     if result is None:
@@ -176,12 +189,7 @@ def resend_stale_pending(token: str, chat_id: str) -> int:
         payload = {
             "chat_id": chat_id,
             "text": text,
-            "reply_markup": {
-                "inline_keyboard": [[
-                    {"text": "Approve \u2705", "callback_data": f"ch1_approve:{video_sha256}"},
-                    {"text": "Reject \u274c", "callback_data": f"ch1_reject:{video_sha256}"},
-                ]]
-            },
+            "reply_markup": _approval_buttons(video_sha256),
         }
         result = _telegram_call(token, "sendMessage", payload)
         if result is None:
@@ -236,11 +244,12 @@ def poll_approvals(token: str, chat_id: str) -> int:
         sender_chat = message.get("chat")
         if not isinstance(sender_chat, dict) or str(sender_chat.get("id")) != str(chat_id):
             continue  # not the owner's chat -- ignore, never record
-        match = re.fullmatch(r"(ch1_approve|ch1_reject):([0-9a-f]{64})", data)
+        match = re.fullmatch(rf"(ch1_approve|ch1_reject):([0-9a-f]{{{BUTTON_ID_LENGTH}}})", data)
         if not match:
             continue
-        action, video_sha256 = match.group(1), match.group(2)
-        record = state["requests"].get(video_sha256)
+        action = match.group(1)
+        video_sha256 = _requested_hash(state["requests"], match.group(2))
+        record = state["requests"].get(video_sha256) if video_sha256 else None
         if not record or record.get("status") != "pending":
             continue
         if now - int(record.get("requested_at", 0)) > MAX_APPROVAL_AGE_SECONDS:
@@ -259,131 +268,25 @@ def poll_approvals(token: str, chat_id: str) -> int:
     return changed
 
 
-# Explicit owner opt-out of the per-video Telegram tap, recorded here as a
-# named, reversible switch (not a code deletion) per the owner's own
-# 2026-12-01 in-conversation decision to auto-publish without a human tap.
-# Defaults OFF (safe): the tap is required unless the owner has deliberately
-# set this GitHub Actions repo variable/env var to "true". Flip it back to
-# unset/"false" at any time to restore the original one-tap-per-video gate;
-# no code change is needed either way.
-AUTO_APPROVE_ENV = "CH1_AUTOPILOT_AUTO_APPROVE"
-
-
-def auto_approve_enabled() -> bool:
-    """Public so callers that only have a manifest entry (and no local
-    Telegram-approval state -- e.g. a separate poller run that restored a
-    different run's artifact but never had that run's local approval-gate
-    state file) can still correctly treat every pending video as approved
-    when the owner has explicitly turned this switch on.
-
-    Yields to the owner publish lock. The switch is a GitHub Actions variable:
-    nobody can read its value from the code, it leaves no reviewable record, and
-    it was confirmed live as AUTOAPPROVE=true while the owner had said no public
-    publishing. So an on switch is not sufficient on its own -- the reviewed lock
-    file must also authorize this lane. While the lock is LOCKED this returns
-    False, is_approved() never promotes a pending record to approved, and
-    publish_approved() leaves every pending video pending. That is the intended
-    state: videos wait, they do not leak out.
-    """
-    if os.environ.get(AUTO_APPROVE_ENV, "").strip().lower() != "true":
-        return False
-    try:
-        from scripts import owner_publish_lock  # local: keeps import cost off cold paths
-        verdict = owner_publish_lock.evaluate("ch1")
-    except Exception:  # noqa: BLE001 - an unreadable lock is not an approval
-        return False
-    return verdict.get("authorized") is True
-
-
 def is_approved(video_sha256: str) -> bool:
     """The only function the real uploader should consult. True exactly
-    once per approved, not-yet-consumed, not-expired video hash -- or,
-    when the owner has explicitly set CH1_AUTOPILOT_AUTO_APPROVE=true,
-    true for any pending, not-yet-consumed video (auto-approved in place,
-    still recorded in state so mark_consumed/dedup behave identically)."""
+    once per owner-tapped, not-yet-consumed, not-expired video hash.
+
+    Records marked `auto_approved` were written by a switch that no longer
+    exists, without a tap. They stay on file as history and never approve."""
     if not SHA256_RE.fullmatch(video_sha256):
         return False
-    state = _load_state()
-    record = state["requests"].get(video_sha256)
-    if not record or record.get("consumed"):
+    record = _load_state()["requests"].get(video_sha256)
+    if not record or record.get("consumed") or record.get("auto_approved"):
         return False
-    if record.get("status") == "pending" and auto_approve_enabled():
-        record["status"] = "approved"
-        record["auto_approved"] = True
-        record["decided_at"] = int(time.time())
-        _save_state(state)
     if record.get("status") != "approved":
         return False
-    if int(time.time()) - int(record.get("decided_at", 0)) > MAX_APPROVAL_AGE_SECONDS:
-        return False
-    return True
-
-
-def record_auto_approval(video_sha256: str, title: str = "") -> bool:
-    """Record the Owner's standing auto-approve decision (the named,
-    reversible CH1_AUTOPILOT_AUTO_APPROVE switch -- see runbook section 11)
-    for ONE exact video hash in this runner's local approval state.
-
-    Why this exists: ch1_youtube_publish.publish() -- the repo's only upload
-    path -- re-checks is_approved(video_sha256) before any network call, and
-    is_approved() deliberately refuses any hash that has no request record
-    at all on this runner (it never blanket-approves unknown hashes, even
-    with the switch on). A separate ch1-publish-approved.yml poller run
-    restores the producer's runtime/ video+manifest artifact but NEVER the
-    producer run's local state/ch1-publish-approvals.json (runbook section
-    11.1), so without a record here every restored pending video was
-    PublishRefused -- which, since the poller reports ok=not-failed, turned
-    every poll run red (runbook section 11.2).
-
-    This is the Owner's existing switch doing its documented job, not a new
-    bypass or flag: it does nothing unless auto_approve_enabled() is true,
-    it records exactly the sha the orchestrator is about to publish, and the
-    publisher's untouched is_approved() chokepoint still gates the upload --
-    sha-bound, single-use (mark_consumed) and 24h-expiring as always. A
-    firmer decision is never overridden: an explicit "rejected" tap or an
-    already "consumed" approval makes this a no-op returning False, and a
-    real Owner tap's approved record is left byte-for-byte alone. With the
-    switch off, nothing is ever written and the per-video Telegram tap
-    remains the only path to an approval record.
-    """
-    if not auto_approve_enabled():
-        return False
-    if not SHA256_RE.fullmatch(video_sha256):
-        return False
-    state = _load_state()
-    record = state["requests"].get(video_sha256)
-    now = int(time.time())
-    if isinstance(record, dict):
-        if record.get("consumed") or record.get("status") == "rejected":
-            return False  # a firmer decision wins; never resurrect or replay
-        if record.get("status") == "approved" and not record.get("auto_approved"):
-            return True  # a real Owner tap already covers this; leave it alone
-        # No record, a pending request, or a stale auto-approval (e.g. this
-        # video was quota-deferred): record/refresh the auto-approval so the
-        # 24h expiry window runs from THIS run's decision, exactly like the
-        # in-place promotion is_approved() does for pending records.
-        record["status"] = "approved"
-        record["auto_approved"] = True
-        record["decided_at"] = now
-    else:
-        state["requests"][video_sha256] = {
-            "status": "approved",
-            "title": (title or "")[:200],
-            "description_preview": "",
-            "requested_at": now,
-            "message_id": None,
-            "auto_approved": True,
-            "decided_at": now,
-            "consumed": False,
-        }
-    _save_state(state)
-    return True
+    return int(time.time()) - int(record.get("decided_at", 0)) <= MAX_APPROVAL_AGE_SECONDS
 
 
 def notify(token: str, chat_id: str, text: str) -> None:
     """One-way FYI message -- no button, no reply expected, nothing to act
-    on. Used for auto-approved publishes so the owner still sees what went
-    live without being asked to check or approve anything. Best-effort:
+    on. Used after a publish so the owner sees what went live. Best-effort:
     a delivery failure here never blocks or reverses the publish."""
     if not TOKEN_RE.fullmatch(token) or not CHAT_ID_RE.fullmatch(str(chat_id)):
         return
@@ -424,8 +327,7 @@ def is_published(video_sha256: str) -> bool:
     orchestrator checks this BEFORE attempting anything, so an already-out
     video is skipped quietly instead of being re-attempted (the publisher's
     pinned consumed check would refuse it, and a refused publish turns the
-    whole poll run red). Switch-independent on purpose: consumed means the
-    exact bytes went out, with the auto-approve switch on or off."""
+    whole poll run red)."""
     if not SHA256_RE.fullmatch(video_sha256):
         return False
     record = _load_state()["requests"].get(video_sha256)

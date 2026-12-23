@@ -11,6 +11,7 @@ import json
 import shutil
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -83,13 +84,11 @@ def _write_bank(root: Path, topics: list[dict]) -> None:
 
 
 def _owner_open():
-    """Open the owner publish lock for cases about auto-approve.
+    """Open the owner publish lock for this case.
 
-    auto_approve_enabled() now yields to the owner lock. The shipped file's
-    state (ch1 owner-reopened, every other lane locked) is pinned by
-    tests/test_owner_publish_lock.py and
-    tests/test_ch1_telegram_publish_gate.py; these cases are about what the
-    autopilot does when the owner HAS authorized the lane.
+    The shipped file's state is pinned by tests/test_owner_publish_lock.py;
+    these cases are about what the autopilot does when the owner HAS
+    authorized the lane.
     """
     from scripts import owner_publish_lock
     return mock.patch.object(
@@ -196,18 +195,6 @@ class ProduceTests(unittest.TestCase):
         self.assertEqual(result["requested"], [],
                          "a video the Owner was never offered is not 'requested'")
 
-    def test_undelivered_approval_does_not_fail_a_locked_review_run(self):
-        """Owner lock on: review copies only, so the run stays green but reports."""
-        env = {"TELEGRAM_BOT_TOKEN": "tok", "TELEGRAM_CHAT_ID": "chat"}
-        with mock.patch.dict("os.environ", env, clear=True), \
-             mock.patch.object(autopilot, "_publishing_locked_by_owner", return_value=True), \
-             mock.patch.object(approval_gate, "request_approval", return_value=False):
-            result = autopilot.produce(FakeVoiceover(), FakeVideoAssembler())
-        self.assertTrue(result["ok"])
-        self.assertEqual(result["reason"], "review_copies_only_owner_lock")
-        self.assertEqual(len(result["approval_failures"]), 3)
-        self.assertEqual(result["requested"], [], "nothing becomes publishable")
-
     def test_failed_approval_send_carries_a_secret_free_diagnosis(self):
         """A failed approval send must say WHY, without leaking the token.
 
@@ -261,34 +248,6 @@ class ProduceTests(unittest.TestCase):
         self.assertEqual(len(calls), 1, "diagnosis probe fired more than once")
         self.assertEqual(probe.call_count, 1)
 
-    def test_the_shipped_approval_button_data_exceeds_telegram_limit(self):
-        """Documents the live CH1 blocker as an executable fact.
-
-        Telegram hard-caps inline_keyboard callback_data at 64 bytes. The shipped
-        approval button builds 'ch1_approve:' + a full 64-char sha256 = 76 bytes,
-        and 'ch1_reject:' + sha = 75 bytes. Telegram answers 400 BUTTON_DATA_INVALID,
-        so request_approval() returns False for every video and nothing ever reaches
-        the Owner -- which is exactly why state/ch1-publish-approvals.json has been
-        frozen at 22 entries since 2026-12-07 while renders kept scoring
-        PREMIUM_100.
-
-        This test asserts the CURRENT (broken) byte counts so the defect cannot be
-        forgotten or accidentally "fixed" in the wrong place. It is expected to be
-        replaced by a passing assertion once the gate itself carries a compliant
-        encoding -- scripts/ch1_telegram_publish_gate.py is a CONTROL_PATHS file and
-        cannot be changed from the scoped lane.
-        """
-        sha = "1bbc46bc862bfb2ba158ce427df0a7915b54230d88b9ebca7e594c4dd09463d2"
-        approve = f"ch1_approve:{sha}"
-        reject = f"ch1_reject:{sha}"
-        self.assertEqual(len(sha), 64)
-        self.assertEqual(len(approve.encode()), 76, "approve callback_data length changed")
-        self.assertEqual(len(reject.encode()), 75, "reject callback_data length changed")
-        self.assertGreater(len(approve.encode()), 64,
-                           "if this now fits in 64 bytes, the bug is fixed and this "
-                           "test must be replaced with a positive assertion")
-        self.assertGreater(len(reject.encode()), 64)
-
     def test_both_scheduled_crons_are_declared_and_are_idempotent_by_design(self):
         """A dropped cron must not mean a dropped cycle.
 
@@ -317,51 +276,23 @@ class ProduceTests(unittest.TestCase):
         self.assertEqual(doc["concurrency"]["cancel-in-progress"], False,
                          "an offset trigger must not cancel the primary run mid-produce")
 
-    def test_auto_approve_records_its_own_decision_without_telegram(self):
-        """With CH1_AUTOPILOT_AUTO_APPROVE=true the tap is not the approval path.
-
-        Live state on 2026-12-09 was AUTOAPPROVE=true PRODUCE=true PUBLISH=true,
-        yet nothing had published since 2026-12-07. Cause: produce() still called
-        request_approval() first, whose button carries a 76-byte callback_data
-        against Telegram's 64-byte cap, so it was rejected with 400
-        BUTTON_DATA_INVALID, wrote no record, and the video was skipped -- so the
-        auto-approve path never even got a chance to run.
-
-        Auto mode must record its own decision directly and must not depend on
-        Telegram delivery at all.
-        """
-        env = {"TELEGRAM_BOT_TOKEN": "tok", "TELEGRAM_CHAT_ID": "chat",
-               "CH1_AUTOPILOT_AUTO_APPROVE": "true"}
-        with _owner_open(), mock.patch.dict("os.environ", env, clear=True), \
-             mock.patch.object(approval_gate, "request_approval") as req, \
-             mock.patch.object(approval_gate, "record_auto_approval",
-                               return_value=True) as rec:
+    def test_a_locked_run_sends_no_approval_buttons(self):
+        """Nobody can publish while the owner lock is on, so nothing is asked."""
+        env = {"TELEGRAM_BOT_TOKEN": "tok", "TELEGRAM_CHAT_ID": "chat"}
+        with mock.patch.dict("os.environ", env, clear=True), \
+             mock.patch.object(autopilot, "_publishing_locked_by_owner", return_value=True), \
+             mock.patch.object(approval_gate, "request_approval") as ask:
             result = autopilot.produce(FakeVoiceover(), FakeVideoAssembler())
-        self.assertEqual(req.call_count, 0, "auto mode must not send approval buttons")
-        self.assertEqual(rec.call_count, 3, "auto mode must record all three videos")
+        ask.assert_not_called()
         self.assertTrue(result["ok"])
-        self.assertEqual(result["approval_failures"], [])
-        self.assertEqual(len(result["requested"]), 3)
-
-    def test_auto_mode_keeps_a_render_when_the_notification_fails(self):
-        """A failed notification must not discard a fully approved render."""
-        env = {"TELEGRAM_BOT_TOKEN": "tok", "TELEGRAM_CHAT_ID": "chat",
-               "CH1_AUTOPILOT_AUTO_APPROVE": "true"}
-        with _owner_open(), mock.patch.dict("os.environ", env, clear=True), \
-             mock.patch.object(approval_gate, "record_auto_approval", return_value=False), \
-             mock.patch.object(autopilot, "_telegram_send_diagnosis", return_value="probe"):
-            result = autopilot.produce(FakeVoiceover(), FakeVideoAssembler())
-        # the failure is still reported for visibility ...
-        self.assertEqual(len(result["approval_failures"]), 3)
-        # ... but it is not fatal in auto mode, and the renders are recorded
-        self.assertTrue(result["ok"], "auto mode must not fail the cycle over a notification")
-        self.assertEqual(len(result["requested"]), 3)
+        self.assertEqual(result["reason"], "review_copies_only_owner_lock")
+        self.assertEqual(result["requested"], [], "nothing becomes publishable")
+        self.assertEqual(len(result["review_copies"]), 3)
 
     def test_tap_mode_still_fails_when_the_approval_never_arrives(self):
-        """With the switch OFF the Telegram tap is the only path: stay fatal."""
+        """The Telegram tap is the only path: stay fatal."""
         env = {"TELEGRAM_BOT_TOKEN": "tok", "TELEGRAM_CHAT_ID": "chat"}
         with _owner_open(), mock.patch.dict("os.environ", env, clear=True), \
-             mock.patch.object(approval_gate, "auto_approve_enabled", return_value=False), \
              mock.patch.object(approval_gate, "request_approval", return_value=False), \
              mock.patch.object(autopilot, "_telegram_send_diagnosis", return_value="probe"):
             result = autopilot.produce(FakeVoiceover(), FakeVideoAssembler())
@@ -727,92 +658,24 @@ class PublishApprovedTests(unittest.TestCase):
             result = autopilot.publish_approved()
         self.assertEqual(result["published"], [])
 
-    def test_auto_approve_publishes_even_when_local_approval_state_is_empty(self):
-        """Regression test for the cross-job state gap: the publish-approved
-        GitHub Actions job runs on a fresh runner that only ever restores
-        the producer job's runtime/ video+manifest artifact, never the
-        producer job's local state/ch1-publish-approvals.json (Telegram
-        request records never leave that other, already-finished runner).
-        So is_approved() alone can never be True here even for a video the
-        owner genuinely tapped Approve on. With the owner's auto-approve
-        switch on, publish_approved() must still publish by consulting
-        auto_approve_enabled() directly, not only through is_approved()."""
-        with _owner_open(), mock.patch.dict("os.environ", {approval_gate.AUTO_APPROVE_ENV: "true"}, clear=True), \
-             mock.patch.object(approval_gate, "is_approved", return_value=False), \
-             mock.patch.object(publisher, "publish", return_value={"ok": True, "video_id": "yt999"}) as pub:
-            result = autopilot.publish_approved()
-        self.assertEqual(len(result["published"]), 1)
-        self.assertEqual(result["published"][0]["video_id"], "yt999")
-        pub.assert_called_once()
-        manifest_after = json.loads(self.manifest_path.read_text(encoding="utf-8"))
-        self.assertNotIn("abc123", manifest_after["pending"])
-
-    def test_auto_approve_on_fresh_runner_clears_the_publisher_side_gate(self):
-        """Regression test for the 2026-12-03 red poll step (runbook section
-        11.2). ch1_youtube_publish.publish() re-checks the REAL
-        approval_gate.is_approved() before uploading, and on a fresh poller
-        runner there is no request record for the restored manifest's videos
-        (the producer's local state file never leaves its own runner), so the
-        publisher refused every video -- and since the run reports
-        ok=not-failed, every poll run exited 1. With the Owner's auto-approve
-        switch on, publish_approved() must record that standing decision for
-        the exact sha first, so the untouched publisher-side gate passes and
-        the run goes green without any bypass of the gate itself."""
-        video_sha = hashlib.sha256(b"fake video bytes").hexdigest()
-        # Real variety evidence, same as the shared fixture: publish_approved()
-        # refuses a render whose source-image variety it cannot verify.
-        draft_path = self.root / "video-draft.json"
-        draft_path.write_text(json.dumps({
-            "scene_image_prompts": ["a", "b", "c", "d"],
-            "scene_image_sha256s": ["h1", "h2", "h3", "h4"],
-        }), encoding="utf-8")
-        manifest = {"pending": {video_sha: {
-            "video_path": "video.mp4", "draft_qc_path": "video-draft.json",
-            "title": "How You Know an Apology Is Real (Not a Guilt Trap)",
-            "description": (
-                "Notice whether an apology owns the impact on you or flips the "
-                "blame back onto your reaction. Watch what happens after the "
-                "word sorry -- that pattern is the real answer. #shorts"
-            ),
-            "tags": ["#shorts", "psychology"], "kind": "long",
-            "topic_id": "sample",
-            "narration_text": (
-                "You can tell an apology is real when it names the harm it "
-                "caused you instead of explaining itself. Watch what happens "
-                "after the word sorry: if the next sentence moves the blame "
-                "onto your reaction, the apology was a management step, not "
-                "ownership. A real apology changes what happens next, because "
-                "the person speaking has let your experience matter more than "
-                "their self-image, and that shift is something you can feel "
-                "in the conversation itself. So notice the pattern after the "
-                "word sorry. That's your real answer about whether anything "
-                "has actually changed for you."
-            )}}}
+    def test_the_removed_auto_approve_switch_publishes_nothing(self):
+        """RULE 40: still "true" as a repo variable, and an old record it approved
+        is still on file. Neither replaces the owner's tap."""
+        video_sha = "a" * 64
+        manifest = json.loads(self.manifest_path.read_text(encoding="utf-8"))
+        manifest["pending"] = {video_sha: manifest["pending"]["abc123"]}
         self.manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
         gate_state = self.root / "state" / "ch1-publish-approvals.json"
-        approved_at_publish_time: dict[str, bool] = {}
-
-        def fake_publish(path, **kwargs):
-            # Exactly what the real publisher.publish() consults before any
-            # network call: the real is_approved() on this runner's state.
-            approved_at_publish_time["value"] = approval_gate.is_approved(video_sha)
-            return {"ok": True, "video_id": "yt777"}
-
-        with _owner_open(), mock.patch.dict("os.environ", {approval_gate.AUTO_APPROVE_ENV: "true"}, clear=True), \
+        gate_state.parent.mkdir(parents=True, exist_ok=True)
+        gate_state.write_text(json.dumps({"version": 1, "requests": {video_sha: {
+            "status": "approved", "auto_approved": True, "consumed": False,
+            "decided_at": int(time.time())}}}), encoding="utf-8")
+        with _owner_open(), mock.patch.dict("os.environ", {"CH1_AUTOPILOT_AUTO_APPROVE": "true"}, clear=True), \
              mock.patch.object(approval_gate, "STATE_PATH", gate_state), \
-             mock.patch.object(publisher, "publish", side_effect=fake_publish) as pub:
+             mock.patch.object(publisher, "publish") as pub:
             result = autopilot.publish_approved()
-        self.assertTrue(result["ok"])
-        self.assertEqual(result["failed"], [])
-        self.assertEqual(len(result["published"]), 1)
-        pub.assert_called_once()
-        self.assertTrue(approved_at_publish_time["value"])  # publisher-side gate passed
-        state = json.loads(gate_state.read_text(encoding="utf-8"))
-        record = state["requests"][video_sha]
-        self.assertEqual(record["status"], "approved")
-        self.assertTrue(record["auto_approved"])
-        manifest_after = json.loads(self.manifest_path.read_text(encoding="utf-8"))
-        self.assertNotIn(video_sha, manifest_after["pending"])
+        pub.assert_not_called()
+        self.assertEqual(result["still_pending"], [video_sha])
 
     def test_consumed_record_skips_reupload_instead_of_failing_the_run(self):
         """Follow-up to the 2026-12-03 fix (runbook section 11.2): the first
@@ -841,7 +704,6 @@ class PublishApprovedTests(unittest.TestCase):
         self.assertEqual(result["published"], [])
         self.assertEqual(result["already_published"], [video_sha])
         pub.assert_not_called()
-        # a consumed record is never resurrected by the auto-approve recorder
         state = json.loads(gate_state.read_text(encoding="utf-8"))
         self.assertTrue(state["requests"][video_sha]["consumed"])
 
@@ -1618,12 +1480,9 @@ class LegacyUnprovenRenderIsNotUploadedTests(unittest.TestCase):
         video.write_bytes(b"x" * 2048)
         self.manifest = {"pending": {"ab" * 32: entry}}
         autopilot.MANIFEST_PATH.write_text(json.dumps(self.manifest), encoding="utf-8")
-        with _owner_open(), mock.patch.dict("os.environ", {"CH1_AUTOPILOT_AUTO_APPROVE": "true",
-                                            "TELEGRAM_BOT_TOKEN": "",
-                                            "TELEGRAM_CHAT_ID": ""}), \
+        with _owner_open(), mock.patch.dict("os.environ", {"TELEGRAM_BOT_TOKEN": "", "TELEGRAM_CHAT_ID": ""}), \
                 mock.patch.object(autopilot.approval_gate, "is_published", return_value=False), \
-                mock.patch.object(autopilot.approval_gate, "auto_approve_enabled", return_value=True), \
-                mock.patch.object(autopilot.approval_gate, "record_auto_approval", return_value=True), \
+                mock.patch.object(autopilot.approval_gate, "is_approved", return_value=True), \
                 mock.patch.object(autopilot.render_dedup, "check_render_eligibility",
                                   return_value={"ok": True}), \
                 mock.patch.object(autopilot.voice_theme_heal, "verify_voice_render",
