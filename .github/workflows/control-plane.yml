@@ -355,18 +355,17 @@ jobs:
           # Single-use bootstrap. Only this exact pull_request identity may update scoped
           # controls and the identity-bearing files listed below.
           #
-          # Re-pinned for PR #811: let the triage read the committed agent teams, show its
-          # crashes, and run the mistake-ledger test it already names. The bootstrap only adds
-          # these named paths; it does not loosen authorization, publishing, protected-read, or
-          # history gates.
-          BOOTSTRAP_PR = 811
-          BOOTSTRAP_BRANCH = 'arena/dc9a1330-khattri-empire-one-roof'
-          BOOTSTRAP_BASE = '9537f42391c2700679f5601a8dbfb455b4007901'
+          # Re-pinned for PR #812: let the triage accept a model answer wrapped in one code
+          # fence. No path is added; it does not loosen authorization, publishing,
+          # protected-read, or history gates.
+          BOOTSTRAP_PR = 812
+          BOOTSTRAP_BRANCH = 'arena/35da034f-khattri-empire-one-roof'
+          BOOTSTRAP_BASE = '142497f647d62eb251ea90b5b91d36c0b8c53fe8'
           BOOTSTRAP_BASE_CONTROL_BLOBS = {
-              '.github/workflows/control-plane.yml': ('100644', 'blob', '91cbb261a50dd5e8f68d0dfeb7ae20dc55952738'),
+              '.github/workflows/control-plane.yml': ('100644', 'blob', 'f175c9ab004dc24c53d808448ba3fd0e3eb45c60'),
               '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
               '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-              'scripts/scoped_pr_validation.py': ('100644', 'blob', 'f493d9b5a7d9aa7659b8b17f54713d1af3f2d714'),
+              'scripts/scoped_pr_validation.py': ('100644', 'blob', 'ccd22f6ab6663b3c4712905cc273a706012cb1a2'),
               'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
           }
           BOOTSTRAP_ALLOWED_CHANGES = frozenset({
