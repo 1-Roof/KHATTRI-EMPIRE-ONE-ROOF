@@ -547,3 +547,10 @@ Pinned to PR #824, branch `arena/748e6f39-khattri-empire-one-roof`, exact base
 `3475f839b1c4eff007e47660dd6bb27705e38b2c`. Bumps urllib3 in the secret scanner's pinned requirements.
 It adds 0 scoped path(s).
 No publish, protected-read or history authority is added.
+
+## Bootstrap #826 — every gate, five A/V reviews and honest 24/7 evidence
+
+Pinned to PR #826, branch `arena/7d4a0cd4-khattri-empire-one-roof`, exact base
+`d1d60aeb608bb12e2c71245d8a17cd720f7d5f41`. Runs every gate and five A/V reviews on a schedule, reports 24/7 from real run history, and records the one-time GO rule.
+It adds 10 scoped path(s): `.github/workflows/empire-gate-sweep.yml`, `config/empire-gate-sweep.json`, `config/owner-one-time-go.json`, `scripts/av_auto_review.py`, `scripts/empire_ai_brain_proof.py`, `scripts/empire_gate_sweep.py`, `scripts/empire_live_truth.py`, `scripts/go_readiness_alert.py`, `scripts/owner_one_time_go.py`, `tests/test_empire_24x7_completion.py`.
+No publish, protected-read or history authority is added.

@@ -62,6 +62,11 @@ WATCHED_WORKFLOWS = (
     "empire-auto-update.yml",
     "envcheck.yml",
     "channel-readiness-notify.yml",
+    "empire-agent-dispatch.yml",
+    "one-roof-live-snapshot.yml",
+    "empire-ai-brain-proof.yml",
+    "one-roof-drive-sync.yml",
+    "one-roof-dropbox-sync.yml",
 )
 AUTO_HEAL_WORKFLOWS = frozenset({
     "ch1-daily-produce.yml",
@@ -74,6 +79,11 @@ AUTO_HEAL_WORKFLOWS = frozenset({
     "empire-token-lifecycle.yml",
     "empire-auto-update.yml",
     "channel-readiness-notify.yml",
+    "empire-agent-dispatch.yml",
+    "one-roof-live-snapshot.yml",
+    "empire-ai-brain-proof.yml",
+    "one-roof-drive-sync.yml",
+    "one-roof-dropbox-sync.yml",
 })
 # Total attempts per run: the original plus one automatic rerun. A rerun that
 # finishes wakes this watchdog again, so without a cap one deliberate block
@@ -580,7 +590,7 @@ def evaluate_sovereign_hud_intel(root: Path = ROOT) -> dict[str, Any]:
         sync_pct = 100
     tok_cfg = int(tok_state.get("configured_count") or 0)
     tok_hlth = int(tok_state.get("healthy_count") or 0)
-    tok_pct = round(100.0 * tok_hlth / tok_cfg) if tok_cfg > 0 else 100
+    tok_pct = round(100.0 * tok_hlth / tok_cfg) if tok_cfg > 0 else 0
     infra_pct = round((sync_pct + tok_pct) / 2.0)
     overall_pct = round((production_avg_pct + infra_pct) / 2.0)
     return {
@@ -762,8 +772,13 @@ def check_github_workflows(
         except Exception as exc:  # noqa: BLE001
             results[wf] = f"error:{type(exc).__name__}"
 
+    # Not being able to look is not the same as looking and finding it healthy.
+    unverified = sorted(
+        wf for wf, state in results.items() if state == "no_runs" or state.startswith("error:")
+    )
     return {
-        "ok": len(failed) == 0,
+        "ok": not failed and not unverified,
+        "unverified": unverified,
         "checked": len(WATCHED_WORKFLOWS),
         # A rerun that was only just requested has not proved anything yet.
         "healthy_count": sum(1 for v in results.values() if v == "success"),
@@ -791,9 +806,9 @@ def collect_snapshot(
             "publish_authorized": False,
         }
         workflows_status: dict[str, Any] = {
-            "ok": True,
-            "checked": len(WATCHED_WORKFLOWS),
-            "healthy_count": len(WATCHED_WORKFLOWS),
+            "ok": None,  # nothing was checked, so nothing is healthy
+            "checked": 0,
+            "healthy_count": 0,
             "failed": [],
             "skipped": True,
         }
@@ -853,7 +868,7 @@ def format_scifi_hud(snapshot: dict[str, Any], *, mode: str = "AUTO_WATCHDOG") -
     render_badge = "🟢 ONLINE" if render.get("ok") else "🔴 ALERT"
     heal_tag = " ⚡AUTO-HEALED" if render.get("healed") else ""
     cloud_pct = render.get("cloud_percent")
-    cloud_line = f"{cloud_pct}% 24/7 Cloud" if cloud_pct is not None else "80% 24/7 Cloud"
+    cloud_line = f"{cloud_pct}% 24/7 Cloud" if cloud_pct is not None else "Cloud not measured"
     seed_src = f"{snapshot.get('checked_at_utc', '')}:{snapshot.get('fingerprint', '')}"
     seed = int(hashlib.sha256(seed_src.encode()).hexdigest()[:8], 16)
 
@@ -883,22 +898,24 @@ def format_scifi_hud(snapshot: dict[str, Any], *, mode: str = "AUTO_WATCHDOG") -
         return f"• *{label}:* `{pct}%` `{lvl}` — _{note}_"
 
     prog = intel.get("empire_progress") or {}
-    ov_pct = int(prog.get("overall_pct", 96))
-    ov_lvl = str(prog.get("overall_level", "L4 AUTO-PRO"))
-    prod_pct = int(prog.get("production_avg_pct", 91))
+    ov_pct = prog.get("overall_pct", "?")
+    ov_lvl = str(prog.get("overall_level", "NOT MEASURED"))
+    prod_pct = prog.get("production_avg_pct", "?")
     wf_chk = int(wf.get("checked") or len(WATCHED_WORKFLOWS))
-    wf_hlth = int(wf.get("healthy_count") or wf_chk)
+    wf_hlth = int(wf.get("healthy_count") or 0)
     wf_pct = round(100.0 * wf_hlth / max(1, wf_chk))
     wf_line = f"{wf_hlth}/{wf_chk} ({wf_pct}%)"
     if wf_healed:
         wf_line += f" • Healed: {', '.join(wf_healed)}"
     if wf.get("failed"):
         wf_line += f" • Failed: {', '.join(wf['failed'])}"
+    if wf.get("unverified"):
+        wf_line += f" • Not verified: {', '.join(wf['unverified'])}"
     tok = intel.get("token_lifecycle") or {}
     tok_cfg = int(tok.get("configured_count") or 0)
     tok_hlth = int(tok.get("healthy_count") or 0)
-    tok_pct = round(100.0 * tok_hlth / max(1, tok_cfg)) if tok_cfg > 0 else 100
-    tok_line = f"{tok_hlth}/{tok_cfg} ({tok_pct}%)" if tok_cfg > 0 else "6/6 (100%)"
+    tok_pct = round(100.0 * tok_hlth / max(1, tok_cfg)) if tok_cfg > 0 else 0
+    tok_line = f"{tok_hlth}/{tok_cfg} ({tok_pct}%)" if tok_cfg > 0 else "not measured"
     gpu = intel.get("free_gpu_bridge") or {}
     gpu_line = (
         f"GPU ONLINE ({gpu.get('total_cached_keyframes', 0)})"
@@ -1052,7 +1069,7 @@ def should_notify(
     if wf.get("auto_healed"):
         return True
     # A failure that stays failed is announced once, then only by the heartbeat.
-    if not wf.get("ok", True) and (
+    if wf.get("ok") is False and (
         prev_failed is None or sorted(wf.get("failed") or []) != sorted(prev_failed)
     ):
         return True

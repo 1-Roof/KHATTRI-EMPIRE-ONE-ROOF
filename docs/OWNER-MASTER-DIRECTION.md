@@ -7,7 +7,12 @@
   mention until the lead agent's written decision. Citations and rights stay required.
 - Instagram Memory Flix: no narration. Dialogue inside the scene plus music.
 - CH1: the owner's tap approves each video. There is no automatic approval (RULE 40).
-- Publishing stays closed and trading stays paper-only until the owner's separate GO.
+- Publishing stays closed and trading stays paper-only until the owner's one-time GO.
+- One-time GO (owner direction, 2026-12-23): he gives one GO, once, when the setup is
+  proven ready and running. It names its limit for publish, money and delete, and its
+  date. Nobody asks for it earlier and nobody asks again later. Record and readiness
+  check: `config/owner-one-time-go.json`, `scripts/owner_one_time_go.py`.
+- Owner does no manual work and no checking: agents verify with evidence.
 - One Master Brain only; on a conflict the newest owner decision wins.
 - Do not promise 24/7 on free tiers: schedule, heartbeat and a free fallback.
 

@@ -1,0 +1,14 @@
+{
+ "schema": "OWNER_ONE_TIME_GO_V1",
+ "source": "Owner direction, 2026-12-23. This is not a rule from empire-command-clean.md, whose commands 348 and 825 differ; on a conflict the newest owner direction wins.",
+ "rule": "The owner gives one GO, once, when the setup is proven ready and running. No separate GO is asked for afterwards. Nobody asks for it before that.",
+ "status": "NOT_GIVEN",
+ "given_at_utc": null,
+ "owner_words": null,
+ "limits": {
+  "publish": null,
+  "money": null,
+  "delete": null
+ },
+ "note": "Recording a GO here does not open anything. config/owner-publish-lock.json stays the only publish switch and is opened in a reviewed pull request, inside the limits written above."
+}

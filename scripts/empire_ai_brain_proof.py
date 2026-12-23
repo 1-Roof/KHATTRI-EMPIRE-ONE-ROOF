@@ -30,9 +30,42 @@ def provider_states() -> list[dict]:
     return adapter.provider_states()
 
 
+def probe_each() -> list[dict]:
+    """Ask every provider on its own.
+
+    ``generate`` stops at the first answer, so it can never show that the hops
+    behind the first one work. A key is not a fallback until it has answered.
+    """
+    rows = []
+    for provider in adapter.PROVIDERS:
+        key, _ = adapter._key_for(provider)
+        row = {"id": provider["id"], "state": "NO_KEY"}
+        if key:
+            begun = time.time()
+            try:
+                text = (adapter.CALLERS[provider["id"]](provider, key, QUESTION, PROMPT) or "").strip()
+                row["state"] = "ANSWERED" if text else "FAILED"
+                row["model"] = provider["model"]
+                if not text:
+                    row["reason"] = "empty_text"
+            except Exception as exc:  # noqa: BLE001 - the failure is the finding
+                row.update(state="FAILED", reason=(str(exc).replace(key, "***") or type(exc).__name__)[:300])
+            row["latency_seconds"] = round(time.time() - begun, 2)
+        rows.append(row)
+    return rows
+
+
+def failover(each: list[dict]) -> dict:
+    """If the first answering provider died, would another free one answer?"""
+    answered = [row["id"] for row in each if row["state"] == "ANSWERED"]
+    return {"answering": answered, "proven": len(answered) >= 2,
+            "takes_over": answered[1] if len(answered) >= 2 else None}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--write")
+    ap.add_argument("--each", action="store_true", help="also ask every provider on its own")
     args = ap.parse_args()
 
     started = time.time()
@@ -49,6 +82,7 @@ def main() -> int:
         result = {"answered": False, "error": type(exc).__name__,
                   "detail": str(exc)[:300]}
 
+    each = probe_each() if args.each else []
     report = {
         "schema": "EMPIRE_AI_BRAIN_PROOF_V1",
         "observed_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -56,6 +90,8 @@ def main() -> int:
         "latency_seconds": round(time.time() - started, 2),
         "result": result,
         "providers": provider_states(),
+        "each_provider_live": each,
+        "failover": failover(each),
         "free_chain": ["github_models (GITHUB_TOKEN)", "gemini", "groq", "qwen_local"],
         "new_secret_required": False,
         "truth": ("A proof of one answer at one moment. It does not establish "

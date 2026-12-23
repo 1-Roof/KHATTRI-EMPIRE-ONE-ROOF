@@ -22,6 +22,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: one-roof-live-snapshot
@@ -53,10 +54,15 @@ jobs:
           python3 scripts/production_scoreboard.py
 
       - name: Refresh the owner brief and the honest lane heartbeat
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 scripts/free_tool_fallback_chains.py --json
           python3 scripts/workflow_heartbeat.py --json
+          # The heartbeat only knows how old a file is. This asks GitHub how each
+          # lane's last run really ended and how long it stayed silent.
+          python3 scripts/empire_live_truth.py
           python3 scripts/resume_brief.py --json
           python3 scripts/full_inventory.py --json
           python3 scripts/agent_hiring_board.py

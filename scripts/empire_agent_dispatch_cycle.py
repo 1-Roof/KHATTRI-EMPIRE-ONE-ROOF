@@ -106,10 +106,21 @@ def validate_recommendation(text: str, roles: list[dict[str, Any]]) -> dict[str,
     return obj
 
 
+def red_gates(path: Path = ROOT / "state" / "empire-gate-sweep.json") -> list[dict[str, str]]:
+    """The gate sweep's open tickets, so a red gate reaches the agent who must fix it."""
+    try:
+        rows = json.loads(path.read_text(encoding="utf-8"))["rows"]
+        return [{"gate": str(r["gate"])[:60], "maker": str(r["maker"])[:60], "checker": str(r["checker"])[:60]}
+                for r in rows if r["verdict"] == "FAIL"][:40]
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
+
+
 def run_cycle(*, out_path: Path, fast: bool = True) -> dict[str, Any]:
     roles = load_roles()
     receipt = dispatch(fast=fast)
     evidence = validate_dispatch(receipt)
+    evidence["red_gates"] = red_gates()
     evidence_bytes = json.dumps(evidence, sort_keys=True, separators=(",", ":")).encode()
     outcome = adapter.generate(
         "Analyze this bounded local check receipt and select one existing team role for "
@@ -131,6 +142,7 @@ def run_cycle(*, out_path: Path, fast: bool = True) -> dict[str, Any]:
         "model": {"answered": outcome.get("ok") is True, "provider": outcome.get("provider"),
                   "model": outcome.get("model"), "trail": outcome.get("trail", []),
                   "paid": outcome.get("paid") is True},
+        "red_gates": evidence["red_gates"],
         "recommendation": None,
         "limitations": ["one coordinator model call; not independent agents",
                         "recommendation is not execution, approval, or proof of production readiness",

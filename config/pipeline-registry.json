@@ -299,6 +299,12 @@
    "schedule": null,
    "external_publish": false,
    "destructive_actions": false
+  },
+  "empire-gate-sweep.yml": {
+   "purpose": "runs every gate script, five A/V reviews and five quality gates on each lane's newest finished video, and the one-time GO readiness check; persists evidence only, never publishes",
+   "schedule": "17 4 * * *",
+   "external_publish": false,
+   "destructive_actions": false
   }
  },
  "retired_workflows": [

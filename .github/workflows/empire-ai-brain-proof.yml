@@ -120,7 +120,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: python3 -B scripts/empire_ai_brain_proof.py --write state/ai-brain-proof.json
+        run: python3 -B scripts/empire_ai_brain_proof.py --each --write state/ai-brain-proof.json
       # Owner directive: when the main visual leg fails, agents must find or
       # make another suitable topic-matched visual -- "sirf plain ya ghatiya
       # background se kaam na chalayein". GitHub Models is the only free,

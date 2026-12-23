@@ -135,13 +135,21 @@ jobs:
           FB_PUBLISH_AUTHORIZED: ${{ vars.FB_PUBLISH_AUTHORIZED }}
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          PUBLISH_AUTHORIZED: ${{ steps.owner_lock.outputs.authorized }}
         run: |
+          set -euo pipefail
           python3 scripts/facebook_posting_automation.py > runtime/facebook-autopilot/posting.json
           # Luxury grading is the publisher's DEFAULT (--no-require-luxury is
           # the diagnostics opt-out); the old --require-luxury spelling does
           # not exist and made argparse exit2, failing this step every day
           # regardless of configuration.
-          python3 scripts/facebook_graph_publish.py --dry-run --verify-creds > runtime/facebook-autopilot/publish-preflight.json
+          # While the owner lock is closed nothing can be posted, so a refused
+          # login is a warning (same rule as the Instagram lane). The token
+          # lane keeps reporting the login itself as red.
+          python3 scripts/facebook_graph_publish.py --dry-run --verify-creds > runtime/facebook-autopilot/publish-preflight.json || {
+            [ "$PUBLISH_AUTHORIZED" != "true" ] || exit 1
+            echo "::warning::Facebook login refused by Meta (token needs renewal). Publishing is locked, so production continues."
+          }
           cat runtime/facebook-autopilot/posting.json
           cat runtime/facebook-autopilot/publish-preflight.json
 

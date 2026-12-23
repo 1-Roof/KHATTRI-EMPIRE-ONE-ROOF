@@ -7,6 +7,40 @@
 - **Source doc:** `empire-command-clean.md` (2714 commands, clean corrected)
 - **Purani doc:** `empire-command-200.md` — replace ho gayi, ise base mat banao
 
+## Clarified Goal (owner direction)
+
+- **Owner zero manual:** owner kaam bhi nahi karta, checking bhi nahi. Agents saboot ke saath verify karte hain.
+- **Owner GO sirf 3 taale:** publish, paisa, delete.
+- **"Saare" ka matlab saare gates.** `scripts/empire_gate_sweep.py` list par bharosa nahi karta, har gate khud dhoondhta hai.
+- **24/7** = schedule + heartbeat + catch-up + free fallback. Free tier par asal 24/7 ka daava nahi, 100% guarantee nahi.
+- **Publish band** jab tak saare gates + 5 A/V review + 5 quality gates pass na hon aur owner ka GO na ho.
+
+### Owner GO — one-time rule (`Owner direction`, doc ka rule nahi)
+
+Owner ek hi GO dega, tab jab setup ready aur chalta hua saabit ho. Usse pehle koi GO nahi maangega, baad mein alag-alag GO nahi. Clean doc ki cmd 348 aur 825 isse alag hain; naya owner direction chalega, doc waisa hi rahega.
+
+| Cheez | Value / saboot |
+|---|---|
+| GO diya? | Nahi (`config/owner-one-time-go.json`, `NOT_GIVEN`) |
+| GO date, publish / paisa / delete limit | Khali. Tabhi bharenge jab saare saboot hon |
+| Setup ready, live 24/7, saare gates, 5 + 5 pass | To verify. `scripts/owner_one_time_go.py` har 6 ghante 8 sharten naapta hai -> `state/owner-go-readiness.json` |
+
+## 24/7 system: kya asli tha, kya sirf likha tha (2026-12-23, 22:58 UTC)
+
+| Hissa | Asli | Sirf likha / kami | Ab kya joda |
+|---|---|---|---|
+| Orchestrator | Schedule par chalta hai | Lal gate us tak pahunchta hi nahi tha; model ki salah khud execute nahi hoti | Lal gates maker + checker ke naam ke saath uske input mein |
+| Schedule | Workflows cron par hain | GitHub cron chhod deta hai: watchdog 30 min ka, par 2.9 h chup; CH3 42 h chup | 13 aur workflows catch-up ko jagate hain |
+| Catch-up | 7 lanes, asli dispatch (run 51451869295) | Baaki lanes chhooti thi | Orchestrator, watchdog, keepalive, snapshot, auto-ops, dono sync, brain, gate sweep, token bhi |
+| Heartbeat | File ki umar dekhta tha | Fail hui lane ko bhi LIVE bolta tha: 11/13 | Asli run history se: 14/19 = 73.7% |
+| Watchdog | Chalta aur theek karta tha | GitHub na padh paye toh bhi "healthy" | Na padh paye toh `unverified` |
+| Free fallback | Chain likhi thi, sirf Gemini saabit | Doosra provider kabhi parkha nahi gaya | Har provider se alag sawaal (`--each`) |
+| Gates | 122 control scripts mein se 24 schedule par | 12 band shart ke peeche, 18 kahin se nahi | Har 6 ghante saare gates; har FAIL par maker aur alag checker |
+| 5 A/V review + 5 quality gates | Sirf hisaab lagane wala code | Video koi khud nahi dekhta tha | Free Gemini 5 alag blind baar; pehle kharab clip pakadni hoti hai |
+| Trading GO message | Band shart ke bina GO ki baat karta tha | One-time rule ke khilaf | `may_ask_owner` true hone tak chup |
+
+Pehla poora gate sweep: 120 mile, 80 PASS, 8 asli FAIL, 1 unwired; baaki 31 video/tool/purane hain aur har ek ki wajah `config/empire-gate-sweep.json` mein hai.
+
 ## Padhne ke rules
 
 - **Likha hua** = plan/doc mein likha hai. Iska matlab kaam ho gaya aisa nahi.

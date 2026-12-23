@@ -30,6 +30,7 @@ VIEWS = ("picture", "sound", "story", "reference_match", "outsider")
 # gap = longest allowed silent stretch, freeze = longest allowed still stretch
 LANES: dict[str, dict[str, Any]] = {
     "ch1": dict(size=(1920, 1080), seconds=(60, 1800), gap=2.5, freeze=4.0),
+    "ch1_short": dict(size=(1080, 1920), seconds=(15, 60), gap=1.5, freeze=2.0),
     "ch2": dict(size=(1920, 1080), seconds=(315, 345), gap=2.5, freeze=4.0),
     "ch3": dict(size=(1080, 1920), seconds=(15, 60), gap=1.5, freeze=2.0),
     "instagram": dict(size=(1080, 1920), seconds=(6, 90), gap=1.5, freeze=1.5),
