@@ -508,3 +508,10 @@ the triage workflow, `scripts/empire_agent_dispatch_cycle.py`, its test and its 
 Ordinary PRs still may not change them. The scoped regression list does not change;
 `full-tests` runs every test file. No publish, protected-read or history authority is
 added.
+
+## Bootstrap #812 — triage accepts a fenced model answer
+
+Pinned to PR #812, branch `arena/35da034f-khattri-empire-one-roof`, exact base
+`142497f647d62eb251ea90b5b91d36c0b8c53fe8`. It adds no path. It changes
+`scripts/empire_agent_dispatch_cycle.py` and its test, which ordinary PRs may not
+change. No publish, protected-read or history authority is added.

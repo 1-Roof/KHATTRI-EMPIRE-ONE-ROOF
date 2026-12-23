@@ -66,6 +66,16 @@ def test_model_recommendation_schema_and_role_are_validated():
             raise AssertionError("invalid model answer accepted")
 
 
+def test_only_one_fence_around_the_whole_answer_is_unwrapped():
+    plain = cycle.validate_recommendation(valid_answer(), roles())
+    for fenced in (f"```json\n{valid_answer()}\n```", f"```\n{valid_answer()}\n```\n"):
+        assert cycle.validate_recommendation(fenced, roles()) == plain
+    for bad in (f"Here you go:\n```json\n{valid_answer()}\n```", f"```json\n{valid_answer()}",
+                f"```json\n{valid_answer()}\n```\n```json\n{valid_answer()}\n```"):
+        with pytest.raises(ValueError, match="model_response_not_json"):
+            cycle.validate_recommendation(bad, roles())
+
+
 def test_unavailable_model_creates_honest_no_action_receipt(tmp_path, monkeypatch):
     monkeypatch.setattr(cycle, "dispatch", lambda fast: valid_receipt())
     monkeypatch.setattr(cycle.adapter, "generate", lambda *a, **k: {
