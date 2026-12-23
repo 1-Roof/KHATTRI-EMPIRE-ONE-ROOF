@@ -61,7 +61,7 @@ jobs:
             echo "nothing new to persist"
             exit 0
           fi
-          git commit -m "Market warehouse: dedup candle sync [skip ci]"
+          git commit -m "Market warehouse: dedup candle sync [skip ci] [skip render]"
           for i in 1 2 3; do
             git pull --rebase origin main && git push origin main && exit 0
             sleep 5

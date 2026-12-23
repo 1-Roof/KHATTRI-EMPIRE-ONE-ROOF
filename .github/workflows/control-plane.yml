@@ -355,18 +355,18 @@ jobs:
           # Single-use bootstrap. Only this exact pull_request identity may update scoped
           # controls and the identity-bearing files listed below.
           #
-          # Re-pinned for PR #800: register the CH3 painted plates, the CH2 mouth rig and
-          # review tools, the full-video A/V gate and the Instagram identity topics. The
-          # bootstrap only adds named paths; it does not loosen authorization, publishing,
-          # protected-read, or history gates.
-          BOOTSTRAP_PR = 800
-          BOOTSTRAP_BRANCH = 'arena/3ea223b9-khattri-empire-one-roof'
-          BOOTSTRAP_BASE = '5fbd87f7e60474a70bf36cf8a80d909332baaa38'
+          # Re-pinned for PR #805: register the last three workflows that commit to main
+          # directly, so their commits can skip Render builds. The bootstrap only adds these
+          # named paths; it does not loosen authorization, publishing, protected-read, or
+          # history gates.
+          BOOTSTRAP_PR = 805
+          BOOTSTRAP_BRANCH = 'arena/36c3ac67-khattri-empire-one-roof'
+          BOOTSTRAP_BASE = '096b30f617cfb7c3b9ae1c6e10824579a0d0f3b1'
           BOOTSTRAP_BASE_CONTROL_BLOBS = {
-              '.github/workflows/control-plane.yml': ('100644', 'blob', '6bd12cff67f3492db346ef2fbbba56190a8d43e6'),
+              '.github/workflows/control-plane.yml': ('100644', 'blob', '255171222ab8f3a481e64a0c08ca4098ef2b7d24'),
               '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
               '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-              'scripts/scoped_pr_validation.py': ('100644', 'blob', '7f65c4e2c73ac0dc52985213e3210e566a97ae79'),
+              'scripts/scoped_pr_validation.py': ('100644', 'blob', 'a5cac550f8a7c1cc809dfb8772c28aa580595622'),
               'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
           }
           BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -784,6 +784,10 @@ jobs:
               'toonbaazi/production/episodes/tb-s01e01/mouth-rig.json',
               'toonbaazi/production/fb-packaging-spec.md',
               'toonbaazi/series-canon.json',
+              # Bootstrap #805: the last three workflows that commit to main directly.
+              '.github/workflows/channel-branding-generate.yml',
+              '.github/workflows/daily-review-report.yml',
+              '.github/workflows/market-warehouse-sync.yml',
           })
           
           # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
@@ -1456,6 +1460,10 @@ jobs:
               'toonbaazi/production/episodes/tb-s01e01/mouth-rig.json',
               'toonbaazi/production/fb-packaging-spec.md',
               'toonbaazi/series-canon.json',
+              # Bootstrap #805: the last three workflows that commit to main directly.
+              '.github/workflows/channel-branding-generate.yml',
+              '.github/workflows/daily-review-report.yml',
+              '.github/workflows/market-warehouse-sync.yml',
           })
           # Names are used only for tree metadata and absence/alias checks, not for blob
           # reads. Unknown historical aliases cannot be ruled out by this list.
@@ -3384,6 +3392,9 @@ jobs:
                                           'tests/test_publish_guard.py',
                                           'tests/test_publish_guard_lanes.py',
                                           '.github/workflows/pr-full-tests.yml',
+                                          '.github/workflows/channel-branding-generate.yml',
+                                          '.github/workflows/daily-review-report.yml',
+                                          '.github/workflows/market-warehouse-sync.yml',
                                           'scripts/cloud_sync_setup.py',
                                           'scripts/pr_full_tests.py',
                                           'tests/test_cloud_sync_setup.py',

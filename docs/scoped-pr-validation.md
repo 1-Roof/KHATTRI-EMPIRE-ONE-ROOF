@@ -476,3 +476,13 @@ gate and its test, and the Instagram Memory Flix topics, stills and evidence.
 fence is unchanged. The new topics live in `config/instagram-memory-flix-topics.json`.
 The scoped regression list does not change; `full-tests` runs every test file. No
 publish, protected-read or history authority is added.
+
+## Bootstrap #805 — last three direct committers skip Render builds
+
+Pinned to PR #805, branch `arena/36c3ac67-khattri-empire-one-roof`, exact base
+`096b30f617cfb7c3b9ae1c6e10824579a0d0f3b1`. It adds exactly three scoped paths:
+`.github/workflows/channel-branding-generate.yml`,
+`.github/workflows/daily-review-report.yml`, and
+`.github/workflows/market-warehouse-sync.yml`. Only their commit messages change.
+The scoped regression list does not change. No publish, protected-read or history
+authority is added.
