@@ -1,42 +1,42 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "ae442ab05cd1",
-  "edition_index": 85,
-  "title": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026 #Shorts",
-  "source_headline": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026",
-  "source_domain": "SPACE.COM",
+  "topic_id": "aea5c16e6268",
+  "edition_index": 86,
+  "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL #Shorts",
+  "source_headline": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
+  "source_domain": "NASA.GOV",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-23T18:59:16+00:00",
+  "generated_at": "2026-12-23T20:55:56+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What does Space.com's report actually tell you: NASA's X-59 jet makes its 50th flight | Space photo of the day for?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What does Space.com's report actually tell you: NASA's X-59 jet makes its 50th flight | Space photo of the day for?\n\nNASA’s X-59 quiet supersonic research aircraft took to the air for the 50th time on Dec. 15, 2026, lifting off from NASA’s Armstrong Flight Research Center in Edwards, California.\n\nSource: https://www.space.com/astronomy/earth/nasas-x-59-jet-makes-its-50th-flight-space-photo-of-the-day-for-dec-23-2026\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What should you know about this: NASA’s MoonFall Lunar Drones Taking Shape at JPL?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA on: NASA’s MoonFall Lunar Drones Taking Shape at JPL. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What should you know about this: NASA’s MoonFall Lunar Drones Taking Shape at JPL?\n\nThe mission, MoonFall, is part of Phase 1 of Moon Base, humanity’s […]\n\nSource: https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026 #Shorts",
-    "hook": "What does Space.com's report actually tell you: NASA's X-59 jet makes its 50th flight | Space photo of the day for?",
-    "caption": "What does Space.com's report actually tell you: NASA's X-59 jet makes its 50th flight | Space photo of the day for?\n\nNASA’s X-59 quiet supersonic research aircraft took to the air for the 50th time on Dec. 15, 2026, lifting off from NASA’s Armstrong Flight Research Center in Edwards, California.\n\nSource: https://www.space.com/astronomy/earth/nasas-x-59-jet-makes-its-50th-flight-space-photo-of-the-day-for-dec-23-2026\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "Space",
+    "seo_title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL #Shorts",
+    "hook": "What should you know about this: NASA’s MoonFall Lunar Drones Taking Shape at JPL?",
+    "caption": "What should you know about this: NASA’s MoonFall Lunar Drones Taking Shape at JPL?\n\nThe mission, MoonFall, is part of Phase 1 of Moon Base, humanity’s […]\n\nSource: https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "MoonFall",
     "search_terms": [
-      "Space",
-      "flight",
+      "MoonFall",
       "NASA’s",
-      "research",
-      "NASA's",
-      "jet",
-      "makes",
-      "photo",
-      "day",
-      "Dec",
-      "com's",
-      "report"
+      "Lunar",
+      "Drones",
+      "Taking",
+      "Shape",
+      "JPL",
+      "know",
+      "mission",
+      "part",
+      "Phase",
+      "Moon"
     ],
     "hashtags": [
       "#Shorts",
@@ -46,7 +46,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "796c77e84826ea3c8b737a18ec9d060d4d6b04d74cd40e54ab50f2169fcc1c9c",
+    "source_sha256": "ceeac8a05316b7ee219cbb6e735431f55a44e2342f062449c8d4969d9a96c7d6",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -66,29 +66,29 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "NASA'S X-59 JET MAKES ITS 50TH FLIGHT | SPACE PHOTO OF THE DAY FOR",
-      "caption": "What does Space.com's report actually tell you: NASA's X-59 jet makes its 50th flight | Space photo of the day for?",
-      "narration": "What does Space.com's report actually tell you: NASA's X-59 jet makes its 50th flight | Space photo of the day for?",
-      "image_prompt": "Dramatic documentary opening shot visualizing NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026"
+      "on_screen": "NASA’S MOONFALL LUNAR DRONES TAKING SHAPE AT JPL",
+      "caption": "What should you know about this: NASA’s MoonFall Lunar Drones Taking Shape at JPL?",
+      "narration": "What should you know about this: NASA’s MoonFall Lunar Drones Taking Shape at JPL?",
+      "image_prompt": "Dramatic documentary opening shot visualizing NASA’s MoonFall Lunar Drones Taking Shape at JPL, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "NASA’s MoonFall Lunar Drones Taking Shape at JPL"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "NASA’S X-59 QUIET SUPERSONIC RESEARCH AIRCRAFT",
-      "caption": "NASA’s X-59 quiet supersonic research aircraft took to the air for the 50th time on Dec. 15, 2026, lifting off from NASA’s Armstrong Flight Research Center in Edwards, California.",
-      "narration": "NASA’s X-59 quiet supersonic research aircraft took to the air for the 50th time on Dec. 15, 2026, lifting off from NASA’s Armstrong Flight Research Center in Edwards, California.",
-      "image_prompt": "Close-up visual scene depicting NASA’s X-59 quiet supersonic research aircraft took to the air for the 50th time on Dec. 15, 2026, lifting off from NASA’s Armstrong Flight Research Center in Edwards, California., crisp modern science and technology documentary photography",
-      "editorial_query": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026 NASA’s X-59 quiet supersonic research aircraft took to the air for the 50th time on Dec. 15, 2026, lifting off from NASA’s Armstrong Flight Research Center in Edwards, California."
+      "on_screen": "NASA’S MOONFALL LUNAR DRONES TAKING SHAPE",
+      "caption": "NASA reports: NASA’s MoonFall Lunar Drones Taking Shape at JPL.",
+      "narration": "NASA reports: NASA’s MoonFall Lunar Drones Taking Shape at JPL.",
+      "image_prompt": "Close-up visual scene depicting NASA reports: NASA’s MoonFall Lunar Drones Taking Shape at JPL., crisp modern science and technology documentary photography",
+      "editorial_query": "NASA’s MoonFall Lunar Drones Taking Shape at JPL NASA reports: NASA’s MoonFall Lunar Drones Taking Shape at JPL."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
       "on_screen": "SOURCE LINKED BELOW",
-      "caption": "This comes from Space.com. The original is linked in the description.",
-      "narration": "This comes from Space.com. The original is linked in the description.",
-      "image_prompt": "Wide atmospheric documentary frame showing This comes from Space.com. The original is linked in the description., high contrast natural lighting, 8k",
-      "editorial_query": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026 This comes from Space.com. The original is linked in the description."
+      "caption": "This comes from NASA. The original is linked in the description.",
+      "narration": "This comes from NASA. The original is linked in the description.",
+      "image_prompt": "Wide atmospheric documentary frame showing This comes from NASA. The original is linked in the description., high contrast natural lighting, 8k",
+      "editorial_query": "NASA’s MoonFall Lunar Drones Taking Shape at JPL This comes from NASA. The original is linked in the description."
     },
     {
       "shot_id": 4,
@@ -96,8 +96,8 @@
       "on_screen": "NO GUESSING",
       "caption": "That is all the source text we read says. Anything more would be a guess.",
       "narration": "That is all the source text we read says. Anything more would be a guess.",
-      "image_prompt": "Futuristic cinematic perspective on NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026 That is all the source text we read says. Anything more would be a guess."
+      "image_prompt": "Futuristic cinematic perspective on NASA’s MoonFall Lunar Drones Taking Shape at JPL, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "NASA’s MoonFall Lunar Drones Taking Shape at JPL That is all the source text we read says. Anything more would be a guess."
     },
     {
       "shot_id": 5,
@@ -105,8 +105,8 @@
       "on_screen": "READ THE ORIGINAL",
       "caption": "This video has not been independently fact-checked, so read the original before you share it.",
       "narration": "This video has not been independently fact-checked, so read the original before you share it.",
-      "image_prompt": "Detailed macro analytical lens on NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026 This video has not been independently fact-checked, so read the original before you share it."
+      "image_prompt": "Detailed macro analytical lens on NASA’s MoonFall Lunar Drones Taking Shape at JPL, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "NASA’s MoonFall Lunar Drones Taking Shape at JPL This video has not been independently fact-checked, so read the original before you share it."
     },
     {
       "shot_id": 6,
@@ -114,8 +114,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026, cinematic 9:16",
-      "editorial_query": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026 What does Space.com's report actually tell you: NASA's X-59 jet makes its 50th flight | Space photo of the day for?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing NASA’s MoonFall Lunar Drones Taking Shape at JPL, cinematic 9:16",
+      "editorial_query": "NASA’s MoonFall Lunar Drones Taking Shape at JPL What should you know about this: NASA’s MoonFall Lunar Drones Taking Shape at JPL?"
     }
   ],
   "voice_roles": [
@@ -128,21 +128,22 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026",
-        "url": "https://www.space.com/astronomy/earth/nasas-x-59-jet-makes-its-50th-flight-space-photo-of-the-day-for-dec-23-2026",
-        "captured_at_utc": "2026-12-23T18:59:16+00:00",
-        "snapshot_text": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026 — NASA’s X-59 quiet supersonic research aircraft took to the air for the 50th time on Dec. 15, 2026, lifting off from NASA’s Armstrong Flight Research Center in Edwards, California. (Reported via Space.com: https://www.space.com/astronomy/earth/nasas-x-59-jet-makes-its-50th-flight-space-photo-of-the-day-for-dec-23-2026)",
-        "content_sha256": "ae442ab05cd14155655669e8c5fd3a91e5e677f7159ad9540475c26d67a8b3a0"
+        "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
+        "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
+        "captured_at_utc": "2026-12-23T20:55:56+00:00",
+        "snapshot_text": "NASA’s MoonFall Lunar Drones Taking Shape at JPL — The mission, MoonFall, is part of Phase 1 of Moon Base, humanity’s […] (Reported via NASA Breaking: https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/)",
+        "content_sha256": "aea5c16e62686d45c430bf7cebc7ecef347ddc91a14da0d4a1d7ad6eec26cf61"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "NASA’s X-59 quiet supersonic research aircraft took to the air for the 50th time on Dec. 15, 2026, lifting off from NASA’s Armstrong Flight Research Center in Edwards, California.",
+        "text": "The mission, MoonFall, is part of Phase 1 of Moon Base, humanity’s […]",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
-  }
+  },
+  "lead_image_url": "https://www.nasa.gov/wp-content/uploads/2026/12/1-pia26786-moonfall-artwork-scouting.jpg"
 }
