@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-23T06:09:33+00:00",
+  "updated_at_utc": "2026-12-23T06:37:25+00:00",
   "ok": false,
   "repository_ok": false,
   "cloud_host": {
@@ -10,17 +10,17 @@
   },
   "empire_progress": {
     "production_avg_pct": 91,
-    "infra_pct": 100,
-    "overall_pct": 96,
+    "infra_pct": 84,
+    "overall_pct": 88,
     "overall_level": "L4 AUTO-PRO"
   },
-  "view_only_summary": "96% L4 AUTO-PRO \u2022 343 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
+  "view_only_summary": "88% L4 AUTO-PRO \u2022 343 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
   "render_probe": {
     "ok": true,
     "skipped": false,
-    "cloud_percent": 90.0,
-    "source": null,
-    "evidence_age_hours": null
+    "cloud_percent": null,
+    "source": "keepalive_commit_evidence",
+    "evidence_age_hours": 0.17
   },
   "auto_clean": {
     "ok": true,
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-23T06:09:30.295280+00:00",
+    "generated_at_utc": "2026-12-23T06:36:37.825019+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -75,8 +75,8 @@
   "ch3_feed_count": 6,
   "free_gpu_mode": "CACHED_GPU_KEYFRAMES",
   "token_lifecycle": {
-    "ok": true,
-    "healthy_count": 6,
+    "ok": false,
+    "healthy_count": 4,
     "configured_count": 6
   },
   "analytics_summary": {
