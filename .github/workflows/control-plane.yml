@@ -355,16 +355,16 @@ jobs:
           # Single-use bootstrap. Only this exact pull_request identity may update scoped
           # controls and the identity-bearing files listed below.
           #
-          # Re-pinned for PR #822: CH1 tap-only approval, the NASA ban on CH3, a sync that never overwrites, and the work of PR #821.
+          # Re-pinned for PR #823: Bumps PyYAML in the secret scanner and in the test requirements.
           # No control loosening; publishing stays LOCKED by the owner file.
-          BOOTSTRAP_PR = 822
+          BOOTSTRAP_PR = 823
           BOOTSTRAP_BRANCH = 'arena/748e6f39-khattri-empire-one-roof'
-          BOOTSTRAP_BASE = 'b85fbc7f0fcec4d22ef0f8d2fd2ef34390316233'
+          BOOTSTRAP_BASE = 'b5860185549914e8ee9dc92dcab1f5e18efc1d0f'
           BOOTSTRAP_BASE_CONTROL_BLOBS = {
-              '.github/workflows/control-plane.yml': ('100644', 'blob', 'a0b6590ee72bc4ff87db76a008e063830cba6394'),
-              '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
+              '.github/workflows/control-plane.yml': ('100644', 'blob', '3cb390e65a301317b4663867971cd6b29e5a4001'),
+              '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
               '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-              'scripts/scoped_pr_validation.py': ('100644', 'blob', '47eaa7f65eb1abdde29fb7650ffbd992caf1555d'),
+              'scripts/scoped_pr_validation.py': ('100644', 'blob', '2bcb612e8e6f2c8dc7105d8042bfe6a15d92f073'),
               'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
           }
           BOOTSTRAP_ALLOWED_CHANGES = frozenset({
