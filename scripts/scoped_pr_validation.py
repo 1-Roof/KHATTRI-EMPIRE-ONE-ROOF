@@ -45,18 +45,18 @@ CONTROL_PATHS = frozenset({
 # Single-use bootstrap. Only this exact pull_request identity may update scoped
 # controls and the identity-bearing files listed below.
 #
-# Re-pinned for PR #806: register the painted stills and scene plans for the two
-# new Instagram topics, window seat and power cut. The
-# named paths; it does not loosen authorization, publishing, protected-read, or
+# Re-pinned for PR #811: let the triage read the committed agent teams, show its
+# crashes, and run the mistake-ledger test it already names. The bootstrap only adds
+# these named paths; it does not loosen authorization, publishing, protected-read, or
 # history gates.
-BOOTSTRAP_PR = 806
-BOOTSTRAP_BRANCH = 'arena/66d4d96d-khattri-empire-one-roof'
-BOOTSTRAP_BASE = '5395d08c583779e6854f7a1ae35bcff39727b90e'
+BOOTSTRAP_PR = 811
+BOOTSTRAP_BRANCH = 'arena/dc9a1330-khattri-empire-one-roof'
+BOOTSTRAP_BASE = '9537f42391c2700679f5601a8dbfb455b4007901'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', '6fd1e226c4653e33b9d7494418be3d97c115dfe6'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '91cbb261a50dd5e8f68d0dfeb7ae20dc55952738'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'f145d3ad194317f415ec610f24da00b025da3ca4'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'f493d9b5a7d9aa7659b8b17f54713d1af3f2d714'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -490,6 +490,12 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     '.github/workflows/channel-branding-generate.yml',
     '.github/workflows/daily-review-report.yml',
     '.github/workflows/market-warehouse-sync.yml',
+    # Bootstrap #811: triage reads the agent teams and no longer hides a crash.
+    '.github/workflows/empire-agent-dispatch.yml',
+    'docs/EMPIRE-BOUNDED-AUTONOMOUS-CYCLE.md',
+    'scripts/empire_agent_dispatch_cycle.py',
+    'tests/test_empire_agent_cycle.py',
+    'tests/test_empire_mistake_ledger.py',
 })
 
 # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
@@ -1178,6 +1184,8 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     '.github/workflows/channel-branding-generate.yml',
     '.github/workflows/daily-review-report.yml',
     '.github/workflows/market-warehouse-sync.yml',
+    # Bootstrap #811: triage reads the agent teams and no longer hides a crash.
+    'tests/test_empire_mistake_ledger.py',
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.
