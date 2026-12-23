@@ -224,7 +224,7 @@
    ]
   },
   "one-roof-drive-sync.yml": {
-   "purpose": "Push every release render to Google Drive from the runner; fails with NOT_CONFIGURED when the login secret is absent.",
+   "purpose": "Push every release render to Google Drive from the runner; without a working login it fails and shows a link to log in from a phone.",
    "external_publish": false,
    "destructive_actions": false,
    "triggers": [
@@ -234,7 +234,7 @@
    ]
   },
   "one-roof-dropbox-sync.yml": {
-   "purpose": "Push every release render to Dropbox from the runner; fails with NOT_CONFIGURED when the login secret is absent.",
+   "purpose": "Push every release render to Dropbox from the runner; without a working login it fails and shows a link to log in from a phone.",
    "external_publish": false,
    "destructive_actions": false,
    "triggers": [
