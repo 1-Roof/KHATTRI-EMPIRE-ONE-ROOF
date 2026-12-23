@@ -4,21 +4,21 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
+      "signal_id": "bc091505f69a-1",
+      "topic": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage #Shorts",
+      "observed_at_utc": "2026-12-23T09:56:34+00:00",
+      "source_url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "bc091505f69a041ccffea0b33dd76fdfa30cc4a1fa1e2250eea8d41bfabf9bdf",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
       "signal_id": "c013e8ab915f-1",
       "topic": "APOD: 2026 December 23 – The Missing Corpse in SNR G156.2+5.7 #Shorts",
       "observed_at_utc": "2026-12-23T06:36:36+00:00",
       "source_url": "https://science.nasa.gov/image-article/apod-2026-december-23-the-missing-corpse-in-snr-g156-25-7/",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "c013e8ab915ff8397e4acd9781a1175894a32315e45b2a4ffbb347d78f2c8e39",
-      "evidence_state": "hash_bound_snapshot"
-    },
-    {
-      "signal_id": "bc091505f69a-1",
-      "topic": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage #Shorts",
-      "observed_at_utc": "2026-12-23T01:18:10+00:00",
-      "source_url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
-      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "bc091505f69a041ccffea0b33dd76fdfa30cc4a1fa1e2250eea8d41bfabf9bdf",
       "evidence_state": "hash_bound_snapshot"
     },
     {
