@@ -618,6 +618,32 @@ class PaintedReelRoutingTests(unittest.TestCase):
         self.assertEqual(res["reason"], "media_qc_failed")
 
 
+class DialogueMixTests(unittest.TestCase):
+    def test_scene_voice_clip_is_mixed_into_the_reel(self):
+        import wave
+
+        from PIL import Image
+
+        from scripts.ig_framebyframe_engine import render
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            frames = []
+            for name, color in (("a.jpg", (120, 80, 40)), ("b.jpg", (40, 60, 120))):
+                path = root / name
+                Image.new("RGB", (270, 480), color).save(path)
+                frames.append(path)
+            voice = root / "v.wav"
+            with wave.open(str(voice), "wb") as fh:
+                fh.setnchannels(1)
+                fh.setsampwidth(2)
+                fh.setframerate(48000)
+                fh.writeframes(b"\x00\x00" * 4800)
+            out = root / "out.mp4"
+            render(frames, [0.6, 0.6], False, out, [{"voice": "v.wav"}, {}])
+            self.assertTrue(out.is_file() and out.stat().st_size > 50_000)
+
+
 def ig_engine():
     from scripts import instagram_asset_render_engine
     return instagram_asset_render_engine

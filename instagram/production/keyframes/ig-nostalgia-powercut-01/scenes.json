@@ -11,7 +11,8 @@
   "lamp": [
    0.05,
    0.12
-  ]
+  ],
+  "voice": "d1.mp3"
  },
  {
   "frame": "s2.jpg",
@@ -26,8 +27,8 @@
  },
  {
   "frame": "s3.jpg",
-  "hold": 2.0,
-  "caption": "Every elder had one ghost story",
+  "hold": 2.4,
+  "caption": "Har ghar se ek kahani nikli.",
   "rain": 0,
   "steam": [
    0.856,
@@ -36,11 +37,12 @@
   "lamp": [
    0.856,
    0.62
-  ]
+  ],
+  "voice": "d2.mp3"
  },
  {
   "frame": "s3.jpg",
-  "hold": 2.0,
+  "hold": 1.6,
   "caption": "...and the whole lane went quiet",
   "rain": 0,
   "steam": [
@@ -55,13 +57,14 @@
  {
   "frame": "s4.jpg",
   "hold": 3.6,
-  "caption": "When the light came back, everybody cheered",
+  "caption": "Light aa gayi! Light aa gayi!",
   "rain": 0,
   "steam": null,
   "lamp": [
    0.07,
    0.1
-  ]
+  ],
+  "voice": "d3.mp3"
  },
  {
   "frame": "s5.jpg",

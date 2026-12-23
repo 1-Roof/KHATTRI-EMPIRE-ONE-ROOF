@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -223,12 +224,89 @@ def render(frames: list[Path], holds: list[float], bounce: bool, out: Path,
     _synth_rain(rain_wav, dur)
 
     ff = _ffmpeg()
-    mix = f"amix=inputs=2:duration=longest:weights=1 1:normalize=0,loudnorm=I=-14:TP=-1.2:LRA=11"
-    cmd = [
-        ff, "-y",
-        "-i", str(silent),
-        "-i", str(bed), "-i", str(rain_wav),
-        "-filter_complex", f"[1:a][2:a]{mix}[a]",
+    # Optional in-scene dialogue ("voice": "d1.mp3" on a scene): a character
+    # speaks inside the scene over a ducked music bed, starting a few frames
+    # after the pose lands. Scenes without it keep the plain bed+rain mix.
+    voices: list[tuple[int, Path]] = []
+    starts = [0]
+    for c in counts:
+        starts.append(starts[-1] + c)
+    for i, sc in enumerate(scenes):
+        if sc.get("voice"):
+            clip = frames[i].parent / str(sc["voice"])
+            if not clip.is_file():
+                raise RuntimeError(f"dialogue clip missing: {clip}")
+            voices.append((starts[i] + 8, clip))
+    mix_wav: Path | None = None
+    mix2_wav: Path | None = None
+    if voices:
+        parts = ["[0:a]volume=0.8[bed]", "[1:a]volume=0.45[rain]"]
+        labels = ["[bed]", "[rain]"]
+        for n, (start_frame, _clip) in enumerate(voices):
+            ms = round(start_frame * 1000 / FPS)
+            parts.append(
+                f"[{n + 2}:a]aresample=48000,aformat=channel_layouts=stereo,"
+                f"adelay={ms}|{ms},volume=1.3[v{n}]"
+            )
+            labels.append(f"[v{n}]")
+        weights = " ".join(["1"] * len(labels))
+        mix_filt = ";".join(parts + [
+            f"{''.join(labels)}amix=inputs={len(labels)}:duration=longest:"
+            f"weights={weights}:normalize=0[a]"
+        ])
+        mix_wav = out.parent / f"_{out.stem}_mix.wav"
+        mix_cmd = [ff, "-y"]
+        for src in [bed, rain_wav] + [c for _s, c in voices]:
+            mix_cmd += ["-i", str(src)]
+        mix_cmd += ["-filter_complex", mix_filt, "-map", "[a]",
+                    "-ar", "48000", "-ac", "2", str(mix_wav)]
+        made = subprocess.run(mix_cmd, capture_output=True, timeout=900)
+        if made.returncode != 0:
+            raise RuntimeError(made.stderr.decode()[-600:])
+        # Measure this exact mix with ebur128 (the same meter the A/V gate
+        # uses), then apply one steady makeup gain into a peak limiter.
+        # Loudnorm's own target lands low when dialogue is sparse in a long
+        # quiet bed (measured -18.4 and -16.7 LUFS against a -14 target),
+        # so guessing from its offset is not reliable here.
+        probe = subprocess.run(
+            [ff, "-i", str(mix_wav), "-af", "ebur128=peak=true",
+             "-f", "null", "-"],
+            capture_output=True, timeout=900)
+        tail = probe.stderr.decode("utf-8", "replace")
+        tail = tail[tail.rfind("Summary:"):] if "Summary:" in tail else ""
+        mi = re.search(r"I:\s+(-?[\d.]+) LUFS", tail)
+        if mi is None or float(mi.group(1)) <= -60:
+            raise RuntimeError("dialogue mix measured silent; refusing to guess loudness")
+        gain = -13.5 - float(mi.group(1))
+        mix2_wav = out.parent / f"_{out.stem}_mix2.wav"
+        stage = subprocess.run(
+            [ff, "-y", "-i", str(mix_wav),
+             "-af", f"volume={gain:.2f}dB,alimiter=limit=0.78:level=false",
+             "-ar", "48000", "-ac", "2", str(mix2_wav)],
+            capture_output=True, timeout=900)
+        if stage.returncode != 0:
+            raise RuntimeError(stage.stderr.decode()[-600:])
+        # The limiter eats some loudness on peaky dialogue; measure once
+        # more and top up so the finished reel lands on target.
+        probe2 = subprocess.run(
+            [ff, "-i", str(mix2_wav), "-af", "ebur128=peak=true",
+             "-f", "null", "-"],
+            capture_output=True, timeout=900)
+        tail2 = probe2.stderr.decode("utf-8", "replace")
+        tail2 = tail2[tail2.rfind("Summary:"):] if "Summary:" in tail2 else ""
+        mi2 = re.search(r"I:\s+(-?[\d.]+) LUFS", tail2)
+        gain2 = -13.5 - float(mi2.group(1)) if mi2 else 0.0
+        filt = f"[1:a]volume={gain2:.2f}dB,alimiter=limit=0.78:level=false[a]"
+        cmd = [ff, "-y", "-i", str(silent), "-i", str(mix2_wav),
+               "-filter_complex", filt]
+    else:
+        filt = ("[1:a][2:a]amix=inputs=2:duration=longest:weights=1 1:"
+                "normalize=0,loudnorm=I=-14:TP=-1.2:LRA=11[a]")
+        cmd = [ff, "-y"]
+        for src in [silent, bed, rain_wav]:
+            cmd += ["-i", str(src)]
+        cmd += ["-filter_complex", filt]
+    cmd += [
         "-map", "0:v", "-map", "[a]",
         "-c:v", "copy",
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
@@ -236,6 +314,10 @@ def render(frames: list[Path], holds: list[float], bounce: bool, out: Path,
         "-t", f"{dur:.3f}", str(out),
     ]
     proc = subprocess.run(cmd, capture_output=True, timeout=900)
+    if mix_wav is not None:
+        mix_wav.unlink(missing_ok=True)
+    if mix2_wav is not None:
+        mix2_wav.unlink(missing_ok=True)
     if proc.returncode != 0:
         raise RuntimeError(proc.stderr.decode()[-600:])
     silent.unlink(missing_ok=True)
