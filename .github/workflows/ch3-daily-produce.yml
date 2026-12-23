@@ -466,6 +466,13 @@ jobs:
           # safety state, not render output.
           EXTRA=""
           if [ "${{ steps.render_dedup.outcome }}" = "success" ]; then
+            # Full quality goes to the run artifact. Git keeps a small 540p
+            # preview: a 28 MB file per run would swell the repo every 3 hours.
+            cp "$VIDEO_PATH" runtime/ch3-autopilot/review-copy.mp4
+            ffmpeg -nostdin -v error -y -i runtime/ch3-autopilot/review-copy.mp4 -vf scale=540:960 \
+              -c:v libx264 -crf 31 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -movflags +faststart \
+              runtime/preview.mp4
+            mv runtime/preview.mp4 "$VIDEO_PATH"
             EXTRA="state/ch3-frame-evidence/latest.jpg state/ch3-frame-evidence/source-first-frame.jpg ch3/production/rendered/CH3-DAILY-LATEST.mp4"
           else
             echo "render outcome=${{ steps.render_dedup.outcome }}; skipping rendered-video & strip persist"
@@ -512,7 +519,6 @@ jobs:
           name: ch3-autopilot-produce-${{ github.run_id }}
           path: |
             runtime/ch3-autopilot/
-            ch3/production/rendered/
             state/voice-theme-heal-log.json
           retention-days: 14
           if-no-files-found: ignore

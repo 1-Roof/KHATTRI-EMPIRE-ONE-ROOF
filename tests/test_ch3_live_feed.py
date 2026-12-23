@@ -43,6 +43,30 @@ class PathTests(unittest.TestCase):
                 self.assertNotIn("..", str(rel))
 
 
+class WholeSentenceNarrationTests(unittest.TestCase):
+    def _lines(self, summary):
+        from scripts import ch3_live_feed
+
+        draft = ch3_live_feed.build_ch3_draft_from_item({
+            "title": "NASA Sets Artemis III Rollout Coverage", "summary": summary,
+            "url": "https://www.nasa.gov/x/", "source_name": "NASA Breaking"})
+        return [s["narration"] for s in draft["shots"]]
+
+    def test_truncated_feed_summary_never_reaches_the_narrator_as_a_fragment(self):
+        lines = self._lines(
+            "NASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch "
+            "System) rocket rolls to Launch Pad 39B to undergo a tanking test at the agency\u2019s Kennedy "
+            "Space Center in Florida. The agency is targeting no earlier than 6 a.m. EST Monday, Dec. 28, "
+            "to begin the multi-hour, approximately 4-mile [\u2026]")
+        self.assertTrue(lines[1].endswith("Kennedy Space Center in Florida."), lines[1])
+        self.assertEqual(lines[2], "The agency is targeting no earlier than 6 a.m. EST Monday, Dec. 28.")
+        self.assertFalse([x for x in lines if "\u2026" in x or "..." in x], lines)
+
+    def test_fragment_with_no_clean_clause_is_dropped(self):
+        lines = self._lines("Engineers finished the heat shield inspection this week. The team found that the new [\u2026]")
+        self.assertFalse([x for x in lines if "found that the new" in x], lines)
+
+
 if __name__ == "__main__":
     unittest.main()
 

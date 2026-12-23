@@ -395,17 +395,25 @@ def build_ch3_draft_from_item(
             picked.pop()
         return " ".join(picked).upper()
 
-    def _fact_cut(txt: str, limit: int = 200) -> str:
-        """Keep a whole sentence; if it is too long, stop at a clause, never mid-phrase."""
+    def _fact_cut(txt: str, limit: int = 240) -> str:
+        """A whole sentence, or its main clause, or "" -- never a fragment.
+
+        Feeds cut their summaries off ("...approximately 4-mile [\u2026]"), and the
+        narrator read those broken endings aloud (run 51213054300).
+        """
         t = (txt or "").strip()
-        if len(t) <= limit:
-            return t
-        head = t[:limit]
-        for sep in ("; ", ", ", " — ", " – "):
-            pos = head.rfind(sep)
-            if pos >= 60:
-                return head[:pos].rstrip(",;:- ") + "."
-        return _smart_cut(t, limit)
+        broken = re.search(r"\s*(?:\[?\s*(?:\u2026|\.\.\.)\s*\]?)\s*$", t)
+        if broken:
+            t = t[: broken.start()]
+        elif len(t) <= limit:
+            if t.endswith((".", "!", "?", '"', "\u201d", "'", "\u2019", ")")):
+                return t
+            if len(summary) < 320:  # short feed line without its full stop
+                return t.rstrip(",;:- ") + "."
+        # Stop where a trailing clause starts; the part before it stands alone.
+        clause = r"[,;] (?=(?:to|which|who|as|with|after|before|while|when|where|and|but|including|during)\b)"
+        ends = [m.start() for m in re.finditer(clause, t[:limit]) if m.start() >= 40]
+        return t[: ends[-1]].rstrip(",;:- .") + "." if ends else ""
 
     sentences = [s for s in _split_sentences(summary) if _narration_sane(s)]
     spoken = _spoken_source(source_name)
@@ -418,9 +426,11 @@ def build_ch3_draft_from_item(
         ("This video has not been independently fact-checked, so read the original before you share it.",
          "READ THE ORIGINAL"),
     )
-    facts: list[tuple[str, str]] = [(_fact_cut(x), _headline_phrase(x, 6)) for x in sentences[:4]]
+    facts: list[tuple[str, str]] = [
+        (fact, _headline_phrase(fact, 6)) for fact in map(_fact_cut, sentences[:4]) if fact
+    ]
     if not facts:
-        facts = [(_fact_cut(f"{spoken} reports: {title}."), _headline_phrase(title, 6))]
+        facts = [(f"{spoken} reports: {title}.", _headline_phrase(title, 6))]
     facts += list(honest_fill)[: 4 - len(facts)]
     (fact_1, head_1), (fact_2, head_2), (fact_3, head_3), (fact_4, head_4) = facts
 
