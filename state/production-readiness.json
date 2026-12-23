@@ -32,12 +32,12 @@
     "contracts_valid": true,
     "endpoint": "https://youtube-uploader-qbs4.onrender.com/one-roof",
     "missing_checkpoints": [],
-    "observed_at_utc": "2026-12-22T23:51:00.814595Z",
+    "observed_at_utc": "2026-12-23T02:36:07.204042Z",
     "passed": 10,
     "state": "ONE_ROOF_CONTRACTS_VALID_NOT_LIVE",
     "total": 10
   },
-  "generated_at_utc": "2026-12-22T23:51:01+00:00",
+  "generated_at_utc": "2026-12-23T02:36:08+00:00",
   "lane_states": {
     "ch1": "OWNER_PROTECTED_STATUS_ONLY",
     "ch2": "BLOCKED_PRODUCTION_NOT_READY",
