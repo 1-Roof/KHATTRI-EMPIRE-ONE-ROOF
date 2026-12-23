@@ -45,17 +45,17 @@ CONTROL_PATHS = frozenset({
 # Single-use bootstrap. Only this exact pull_request identity may update scoped
 # controls and the identity-bearing files listed below.
 #
-# Re-pinned for PR #812: let the triage accept a model answer wrapped in one code
-# fence. No path is added; it does not loosen authorization, publishing,
-# protected-read, or history gates.
-BOOTSTRAP_PR = 812
-BOOTSTRAP_BRANCH = 'arena/35da034f-khattri-empire-one-roof'
-BOOTSTRAP_BASE = '142497f647d62eb251ea90b5b91d36c0b8c53fe8'
+# Re-pinned for PR #815: in-scene dialogue clips (d1-d3.mp3) for the painted
+# window-seat and power-cut Instagram topics, mixed over the music bed. No
+# control loosening; publishing stays LOCKED by the owner file.
+BOOTSTRAP_PR = 815
+BOOTSTRAP_BRANCH = 'arena/3d781837-khattri-empire-one-roof'
+BOOTSTRAP_BASE = '3d5334fc6c46bb73454a3e9d53cfed2cb2c9f96c'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', 'f175c9ab004dc24c53d808448ba3fd0e3eb45c60'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '546c4fa6bda02f5edd2ed7b0d1e69a8d934a54fc'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'ccd22f6ab6663b3c4712905cc273a706012cb1a2'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'f119c80775909fc191a8b42ef0f1567c4238ede1'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -462,12 +462,18 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'instagram/production/keyframes/ig-nostalgia-powercut-01/s4.jpg',
     'instagram/production/keyframes/ig-nostalgia-powercut-01/s5.jpg',
     'instagram/production/keyframes/ig-nostalgia-powercut-01/scenes.json',
+    'instagram/production/keyframes/ig-nostalgia-powercut-01/d1.mp3',
+    'instagram/production/keyframes/ig-nostalgia-powercut-01/d2.mp3',
+    'instagram/production/keyframes/ig-nostalgia-powercut-01/d3.mp3',
     'instagram/production/keyframes/ig-relation-lastseat-01/s1.jpg',
     'instagram/production/keyframes/ig-relation-lastseat-01/s2.jpg',
     'instagram/production/keyframes/ig-relation-lastseat-01/s3.jpg',
     'instagram/production/keyframes/ig-relation-lastseat-01/s4.jpg',
     'instagram/production/keyframes/ig-relation-lastseat-01/s5.jpg',
     'instagram/production/keyframes/ig-relation-lastseat-01/scenes.json',
+    'instagram/production/keyframes/ig-relation-lastseat-01/d1.mp3',
+    'instagram/production/keyframes/ig-relation-lastseat-01/d2.mp3',
+    'instagram/production/keyframes/ig-relation-lastseat-01/d3.mp3',
     'scripts/av_full_video_review_gate.py',
     'scripts/ch2_2d_rig_engine.py',
     'scripts/ch2_ep01_sound_mix.py',
@@ -1156,12 +1162,18 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'instagram/production/keyframes/ig-nostalgia-powercut-01/s4.jpg',
     'instagram/production/keyframes/ig-nostalgia-powercut-01/s5.jpg',
     'instagram/production/keyframes/ig-nostalgia-powercut-01/scenes.json',
+    'instagram/production/keyframes/ig-nostalgia-powercut-01/d1.mp3',
+    'instagram/production/keyframes/ig-nostalgia-powercut-01/d2.mp3',
+    'instagram/production/keyframes/ig-nostalgia-powercut-01/d3.mp3',
     'instagram/production/keyframes/ig-relation-lastseat-01/s1.jpg',
     'instagram/production/keyframes/ig-relation-lastseat-01/s2.jpg',
     'instagram/production/keyframes/ig-relation-lastseat-01/s3.jpg',
     'instagram/production/keyframes/ig-relation-lastseat-01/s4.jpg',
     'instagram/production/keyframes/ig-relation-lastseat-01/s5.jpg',
     'instagram/production/keyframes/ig-relation-lastseat-01/scenes.json',
+    'instagram/production/keyframes/ig-relation-lastseat-01/d1.mp3',
+    'instagram/production/keyframes/ig-relation-lastseat-01/d2.mp3',
+    'instagram/production/keyframes/ig-relation-lastseat-01/d3.mp3',
     'scripts/av_full_video_review_gate.py',
     'scripts/ch2_2d_rig_engine.py',
     'scripts/ch2_ep01_sound_mix.py',
