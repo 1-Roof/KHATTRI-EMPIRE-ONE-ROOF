@@ -17,3 +17,17 @@ Machine-readable proof: `state/overall-empire-pending-20261223.json`, `state/av-
 - CH3 needs fresh permitted non-NASA citation coverage + rights; FB needs a rights-cleared CH2 source; IG/FB procedural art is minimal and below premium visual-feel bar.
 - Originality recheck against SHA-locked reference transcripts is blocked (git-ignored scratch transcripts absent); PR #808 passing state restored untouched.
 - Publish `false`, trading `LOCKED_CANON` paper-only, no cloud upload/delete, canonical originals byte-unchanged.
+
+## Correction (2026-12-23, evening)
+
+- The Instagram candidate in item 3 and in the addendum below carries narration. The owner's rule for
+  Memory Flix is no narration, so it is rejected, and the builder no longer makes it.
+- The Overall Empire score in item 6 is history and must not be quoted as the current one.
+- The autopilot wrote a NASA draft again after the sanitizing. The feed itself now refuses NASA.
+
+## Continuation addendum (post PR #819 merge)
+
+- PR #819 MERGED (`1a071f65`); main autopilot's new CH3 edition-83 draft (NASA-titled, original `02c792c9…`) was merged then sanitized to `840adcb6…` after backup; new canonical video `07b867cc…` preserved untouched. New fail-closed `scripts/ch3_nasa_ban_gate.py`: 0 viewer-facing hits.
+- IG and FB upgraded to one richer original 2.5D deliverable each (`4868e377…`, `d8346669…`) with painterly figures/halos/dusk hills/pinned notices; 5 fresh A/V agent rounds clean per channel (`state/av-five-round-review-20261223.json`), round-5 sheets viewed.
+- Full pytest honestly run: **5502 passed, 14 failed, 7 errors, 10141 subtests passed**; failures are environment/state-drift items (shallow clone, protected receipts, harness fixtures), not suppressed; `tests_green` stays false.
+- Continuation proof: `state/overall-empire-continuation-20261223.json`. Publish OFF, trading paper-only, no cloud mutation.

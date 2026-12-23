@@ -233,7 +233,7 @@ class WidgetJunkFactGuardTests(unittest.TestCase):
 
 
 class TopicDirectionTests(unittest.TestCase):
-    """Owner direction 2026-12-15: Space/NASA is CH3's ONLY topic.
+    """Space is CH3's ONLY topic; NASA stories are banned (owner 2026-12-23).
 
     "Space/NASA ko channel ka common topic rakho ... unrelated anime
     motivation aur NASA news ko alag-alag themes ki tarah alternate mat
@@ -247,8 +247,51 @@ class TopicDirectionTests(unittest.TestCase):
         joined = " ".join(names).casefold()
         self.assertNotIn("ai", " ".join(n for n in names if n in ("MIT News AI & Tech", "ScienceDaily AI")))
         self.assertNotIn("artificial-intelligence", str(feed.LIVE_FEEDS))
-        self.assertIn("NASA Breaking", names)
+        self.assertIn("Space.com", names)
         self.assertIn("Nature News", names)
+
+    def test_no_feed_in_the_live_set_is_nasa(self):
+        # Owner 2026-12-23: "NASA wala hissa hatao, ban hai".
+        self.assertNotIn("nasa", str(feed.LIVE_FEEDS).casefold())
+        self.assertIn("ESA Science", [name for name, _url in feed.LIVE_FEEDS])
+
+    def test_a_story_naming_nasa_is_never_picked_from_any_feed(self):
+        import tempfile
+        from pathlib import Path as _P
+
+        def item(**over):
+            return dict({"source_name": "Space.com", "title": "Telescope resolves distant nebula",
+                         "url": "https://s.example/1", "summary": "A clear view of the gas."}, **over)
+
+        banned = [item(title="NASA's X-59 jet makes its 50th flight | Space photo of the day"),
+                  item(summary="The NASA/ESA/CSA telescope took the picture."),
+                  item(url="https://science.nasa.gov/x"),
+                  item(url="https://phys.org/news/2026-12-nasa-roman-coronagraph.html")]
+        with tempfile.TemporaryDirectory() as td:
+            root = _P(td)
+            for bad in banned:
+                with self.subTest(bad=bad):
+                    self.assertIsNone(feed.pick_unseen_item([bad], root=root))
+            self.assertFalse((root / "state").exists(), "a banned story must not use up a topic")
+            picked = feed.pick_unseen_item([*banned, item(url="https://s.example/2")], root=root)
+        self.assertEqual(picked["url"], "https://s.example/2")
+        self.assertFalse(feed._banned_agency({"title": "Monasabian canals on Mars"}))
+
+    def test_a_directed_url_and_a_finished_draft_are_refused_too(self):
+        import tempfile
+        from pathlib import Path as _P
+        from unittest import mock
+
+        clean = {"source_name": "Space.com", "title": "Telescope resolves distant nebula",
+                 "url": "https://s.example/1", "summary": "A clear view of the gas."}
+        with tempfile.TemporaryDirectory() as td:
+            with mock.patch.object(feed, "fetch_article_item",
+                                   return_value=dict(clean, url="https://www.nasa.gov/x")):
+                directed = feed.run_live(root=_P(td), source_url="https://www.nasa.gov/x")
+            with mock.patch.object(feed, "build_ch3_draft_from_item", return_value={"hook": "What NASA saw"}):
+                drafted = feed.run_live(root=_P(td), items=[clean], advance_rotation=False)
+            self.assertFalse((_P(td) / feed.DAILY_DRAFT_REL).exists())
+        self.assertEqual([directed["reason"], drafted["reason"]], ["banned_agency_nasa"] * 2)
 
     def test_ai_topic_titles_are_never_selected(self):
         import tempfile
@@ -256,7 +299,7 @@ class TopicDirectionTests(unittest.TestCase):
 
         items = [
             {"source_name": "BBC Technology", "title": "AI startup raises funds", "url": "https://a.example/1", "summary": "s"},
-            {"source_name": "NASA Breaking", "title": "Artemis launch window confirmed", "url": "https://n.example/2", "summary": "s"},
+            {"source_name": "Space.com", "title": "Moon launch window confirmed", "url": "https://n.example/2", "summary": "s"},
         ]
         with tempfile.TemporaryDirectory() as td:
             picked = feed.pick_unseen_item(items, root=_P(td))
@@ -337,9 +380,9 @@ class TopicDirectionTests(unittest.TestCase):
             "summary": "s",
         }
         space_item = {
-            "source_name": "NASA Breaking",
-            "title": "Artemis II Launch Window Confirmed",
-            "url": "https://www.nasa.gov/news/artemis-window",
+            "source_name": "Space.com",
+            "title": "Moon Launch Window Confirmed",
+            "url": "https://www.space.com/moon-window",
             "summary": "s",
         }
         with tempfile.TemporaryDirectory() as td:
@@ -510,10 +553,10 @@ class SourceUrlOverrideTests(unittest.TestCase):
         from unittest import mock
 
         space = {
-            "source_name": "NASA Breaking",
-            "title": "Artemis launch window confirmed",
-            "url": "https://science.nasa.gov/image-article/apod-x/",
-            "summary": "NASA set the Artemis launch window after reviewing the pad data.",
+            "source_name": "Space.com",
+            "title": "Artemis moon launch window confirmed",
+            "url": "https://www.space.com/artemis-window",
+            "summary": "Mission teams set the Artemis launch window after reviewing the pad data.",
         }
         with tempfile.TemporaryDirectory() as td:
             root = _P(td)
@@ -533,7 +576,7 @@ class SourceUrlOverrideTests(unittest.TestCase):
                 encoding="utf-8",
             )
             with mock.patch.object(feed, "fetch_article_item", return_value=dict(space)):
-                res = feed.run_live(root=root, source_url="https://science.nasa.gov/image-article/apod-x/")
+                res = feed.run_live(root=root, source_url=space["url"])
             self.assertTrue(res["ok"], res)
             self.assertIn("Artemis", res["title"])
             rot_after = _json.loads((root / "state" / "ch3-topic-rotation.json").read_text(encoding="utf-8"))
@@ -597,13 +640,6 @@ class LeadImageTests(unittest.TestCase):
 
         return _Resp(body)
 
-    def test_nasa_host_gate(self):
-        self.assertTrue(feed._nasa_host("https://science.nasa.gov/image-article/apod-x/"))
-        self.assertTrue(feed._nasa_host("https://www.nasa.gov/news-release/x/"))
-        self.assertFalse(feed._nasa_host("https://www.animenewsnetwork.com/news/x"))
-        self.assertFalse(feed._nasa_host("https://evil-nasa.gov.example.com/x"))
-        self.assertFalse(feed._nasa_host(""))
-
     def test_fetch_article_item_carries_og_image(self):
         from unittest import mock
 
@@ -611,50 +647,15 @@ class LeadImageTests(unittest.TestCase):
             item = feed.fetch_article_item("https://science.nasa.gov/image-article/apod-x/")
         self.assertEqual(item["image_url"], "https://science.nasa.gov/wp-content/uploads/filaments.jpg")
 
-    def test_draft_carries_nasa_lead_and_drops_press_lead(self):
-        import json as _json
-        import tempfile
-        from pathlib import Path as _P
-        from unittest import mock
-
-        def _root(td):
-            root = _P(td)
-            (root / "config").mkdir()
-            (root / "state").mkdir()
-            for fname in (
-                "ch3-content-direction.json",
-                "ch3-voice-identity.json",
-                "ch3-asset-rights-ledger.json",
-                "owner-voice-theme-preferences.json",
-            ):
-                (root / "config" / fname).write_text(
-                    (ROOT / "config" / fname).read_text(encoding="utf-8"), encoding="utf-8"
-                )
-            return root
-
-        space = {
-            "source_name": "NASA Breaking",
-            "title": "Artemis launch window confirmed",
-            "url": "https://science.nasa.gov/image-article/apod-x/",
-            "summary": "NASA set the Artemis launch window after reviewing the pad data.",
-            "image_url": "https://science.nasa.gov/wp-content/uploads/filaments.jpg",
-        }
-        with tempfile.TemporaryDirectory() as td:
-            root = _root(td)
-            with mock.patch.object(feed, "fetch_article_item", return_value=dict(space)):
-                res = feed.run_live(root=root, source_url=space["url"])
-            self.assertTrue(res["ok"], res)
-            draft = _json.loads((root / res["draft_path"]).read_text(encoding="utf-8"))
-            self.assertEqual(draft.get("lead_image_url"), space["image_url"])
-
-        press = dict(space, image_url="https://cdn.animenewsnetwork.com/x.jpg")
-        with tempfile.TemporaryDirectory() as td:
-            root = _root(td)
-            with mock.patch.object(feed, "fetch_article_item", return_value=dict(press)):
-                res = feed.run_live(root=root, source_url=space["url"])
-            self.assertTrue(res["ok"], res)
-            draft = _json.loads((root / res["draft_path"]).read_text(encoding="utf-8"))
-            self.assertNotIn("lead_image_url", draft, "press-site og:image must be dropped at the door")
+    def test_a_press_lead_image_never_reaches_the_draft(self):
+        draft = feed.build_ch3_draft_from_item({
+            "source_name": "Space.com",
+            "title": "Artemis moon launch window confirmed",
+            "url": "https://www.space.com/artemis-window",
+            "summary": "Mission teams set the Artemis launch window after reviewing the pad data.",
+            "image_url": "https://cdn.animenewsnetwork.com/x.jpg",
+        })
+        self.assertNotIn("lead_image_url", draft, "press-site og:image must be dropped at the door")
 
 
 class PageChromeAndTitleTagTests(unittest.TestCase):
@@ -759,10 +760,10 @@ class PageChromeAndTitleTagTests(unittest.TestCase):
 
 
 _SIGNAL_RSS = b"""<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>NASA Breaking</title>
+<rss version="2.0"><channel><title>Space.com</title>
 <item>
   <title>Artemis II Telemetry Milestone Completed Ahead of Orbit Test</title>
-  <link>https://www.nasa.gov/missions/artemis/artemis-ii-telemetry-milestone</link>
+  <link>https://www.space.com/artemis/artemis-ii-telemetry-milestone</link>
   <description>Engineers completed full end to end telemetry verification across deep space relay stations. Next integration step begins this month.</description>
 </item>
 </channel></rss>
@@ -789,7 +790,7 @@ class SignalRecordingTests(unittest.TestCase):
         return root
 
     def test_successful_fetch_records_a_contract_compliant_signal(self):
-        items = feed.parse_rss_items(_SIGNAL_RSS, "NASA Breaking")
+        items = feed.parse_rss_items(_SIGNAL_RSS, "Space.com")
         with tempfile.TemporaryDirectory() as tmp:
             root = self._prepared_root(tmp)
             res = feed.run_live(root=root, items=items, advance_rotation=True)
@@ -888,3 +889,34 @@ class LanguageReasonGateTests(unittest.TestCase):
     def test_empty_text_fails_closed(self):
         g = self._g()
         self.assertEqual(g.evaluate_field("CH1", "title", "   ")["decision"], "FAIL")
+
+
+class NasaBanGateTests(unittest.TestCase):
+    """Owner 2026-12-23: "NASA wala hissa hatao, ban hai." """
+
+    def test_gate_refuses_a_nasa_or_missing_draft_and_accepts_a_clean_one(self):
+        import contextlib
+        import io
+        from unittest import mock
+
+        from scripts import ch3_nasa_ban_gate as gate
+
+        def run() -> int:
+            with contextlib.redirect_stdout(io.StringIO()):
+                return gate.main()
+
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(gate, "ROOT", Path(td)):
+            for rel in gate.DRAFTS[:2]:
+                (Path(td) / rel).parent.mkdir(parents=True, exist_ok=True)
+                (Path(td) / rel).write_text(json.dumps({"title": "A comet returns"}))
+            self.assertEqual(run(), 0)
+            draft = Path(td) / gate.DRAFTS[1]
+            draft.write_text(json.dumps({"title": "A NASA comet returns"}))
+            self.assertEqual(run(), 1)
+            draft.unlink()
+            self.assertEqual(run(), 1)
+
+    def test_the_daily_workflow_runs_the_gate_before_it_renders(self):
+        text = (ROOT / ".github/workflows/ch3-daily-produce.yml").read_text(encoding="utf-8")
+        self.assertLess(text.index("scripts/ch3_nasa_ban_gate.py"),
+                        text.index("scripts/ch3_asset_render_engine.py --cinema"))

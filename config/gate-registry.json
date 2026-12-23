@@ -245,7 +245,7 @@
    "language": "en (pure English) >= 95% measured",
    "platform_verify": "videos.list read-back",
    "publish_lock": "CH3_PUBLISH_AUTHORIZED + owner_lock",
-   "subject": "space + sci-fi facts (NASA = fact source only, never identity)",
+   "subject": "space + sci-fi facts (NASA banned 2026-12-23, no story, source or mention)",
    "title_bar": "_polish_title shaping + source-headline evidence",
    "voice": "CH3 host identity (config/ch3-voice-identity.json)"
   },

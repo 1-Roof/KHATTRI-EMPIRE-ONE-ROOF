@@ -1,0 +1,149 @@
+# Empire Setup Audit — Status File (Clean)
+
+- **Date:** 2026-12-23 (UTC)
+- **Auditor:** Arena agent
+- **Project / Repo:** 1-Roof/KHATTRI-EMPIRE-ONE-ROOF
+- **Audit scope:** existing Empire setup (files, plans, agents, channels, gates, tools)
+- **Source doc:** `empire-command-clean.md` (2714 commands, clean corrected)
+- **Purani doc:** `empire-command-200.md` — replace ho gayi, ise base mat banao
+
+## Padhne ke rules
+
+- **Likha hua** = plan/doc mein likha hai. Iska matlab kaam ho gaya aisa nahi.
+- **Asli** = file, code, command output ya screenshot se verify hua.
+- **Saboot** = file path + line, command output, ya link. Bina saboot "Done" nahi.
+- **Status:** `Done` / `Partial` / `Sirf Likha` / `Missing` / `Duplicate` / `Quarantined`
+- **Missing** = plan mein hai, par asli mein nahi mila.
+- **Duplicates** = ek hi cheez ki extra copy. Asli copy kabhi mat hatao, sirf extra copy.
+- **% (asli)** = Done items ÷ total items × 100. Sirf verified Done ginte hain.
+- **% (likha hua)** = alag dikhao. Dono ko mat milao.
+- Kuch bhi guess mat karo. Jo nahi mila, use `Missing` ya `To verify` likho.
+- Free only, paid kuch nahi. Publish band. Trading paper-only.
+- Password/token sirf haan/na; value chat mein kabhi nahi.
+- Free tier par asal 24/7 ki guarantee mat likho.
+
+**% ka matlab:** har row mein `% (asli)` sirf 0 ya 100 hai. Done = 100, baaki sab 0. Aadhe kaam ka number andaza hota, isliye nahi diya.
+
+## 1. Kamiyan — Priority Items
+
+| # | Kaam | Asli (verified) | Saboot | Missing cheezein | Duplicates | Status | % (asli) |
+|---|---|---|---|---|---|---|---|
+| 1 | Dropbox public link band + fresh backup | 1 public link mila, band kiya; dobara ginti 0. Repo ka backup, restore test pass. Dropbox ki akeli 2 videos + 66 reference photos ki copy Drive par | Drive `EMPIRE-FRESH-BACKUP-2026-12-23`: repo tar sha256 `25ca30c9…83b7`; videos aur 2 photo zip ka sha256 Drive se barabar | Google Site "Unfortunately Human" public hai ya nahi: To verify. Git history sirf 22 Dec wale backup mein, uska restore test baaki | — | Done | 100 |
+| 2 | AUTO-SYNC direction/delete-fail check | Ek hi disha: repo → cloud. Code mein delete call nahi. Overwrite aur fail lookup par duplicate banne ki galti theek ki | `scripts/one_roof_cloud_sync.py`, `tests/test_one_roof_cloud_sync.py`; runs 51346675051, 51355039504 pass | Naya code merge ke baad asli run se dekhna hai | Section 5 | Partial | 0 |
+| 3 | PR #821 | Blocker: 5 files gate ki list mein nahi thi. Uska kaam is PR mein, Instagram narration aur stale-score galti theek karke | `scripts/ch3_nasa_ban_gate.py`, `scripts/build_original_channel_shorts.py` | Merge ka saboot PR ke checks par | — | Partial | 0 |
+| 4 | Master Brain pakka | Ek hi brain. Live jaanch FAIL=0. AI ne asli jawab diya (Gemini). Galat chetavni theek ki | `scripts/brain_chain_proof.py`, `state/ai-brain-proof.json` | Facebook, CH2 aur token lane abhi laal | — | Done | 100 |
+| 5 | Duplicates safai | List bani, kuch delete nahi hua | Section 5 | Owner GO, quarantine, alag checker | 4 jodi repo mein, 3 cloud mein | Partial | 0 |
+| 6 | Render free fallback | Site jawab de rahi hai (HTTP 200). Bekaar deploy rokne ka marker lag chuka. Free build minutes khatam, 1 January ko reset | `state/one-roof-keepalive.json`, PR #811 | Reset ke baad asli deploy ka saboot | — | Partial | 0 |
+| 7 | Review points 9–12 | 9 (CH1 auto-approve) aur 11 (README) theek. 10 aur 12 sirf naap kar likhe | `scripts/ch1_telegram_publish_gate.py`, `README.md` | 10: `control-plane.yml` mein validator ki poori copy. 12: repo ~1.56 GB | 10 | Partial | 0 |
+| 8 | Overall % file | Yahi file, Section 6 | `docs/EMPIRE-AUDIT-STATUS.md` | — | — | Done | 100 |
+| 9 | Policy vs code takraav | CH1 auto-approve hataya. NASA feed, plan aur render se pehle ka gate theek. "Not Your Type" reference hata | `scripts/ch3_live_feed.py`, `.github/workflows/ch3-daily-produce.yml`, `config/platform-plan-mapping.json` | CH2 gate EP01 accept ke baad har episode khud approve karta hai (owner ka likha grant), publish lock use rokta hai. `toonbaazi/reference-registry.json` mein purane naam record ke roop mein | — | Done | 100 |
+| 10 | Dependabot #816/#817/#818 | Is kaam ke merge ke baad ek-ek karke | PR #816, #817, #818 | Teeno update | — | Sirf Likha | 0 |
+| 11 | Login/token | 6 mein 4 theek. Instagram aur Facebook: password badla, isliye login toota | `state/token-lifecycle-status.json` (19:36 UTC) | Owner ko Facebook par ek baar login karke dobara Allow karna hai | — | Partial | 0 |
+
+## 2. Channels
+
+60 FPS ka number file se naapa gaya hai, naam se nahi. Interpolation ko asli 60 fps nahi gina.
+
+| Channel | Reference | Script | Awaaz / Audio | Video 60 FPS | Thumbnail | Gates pass | Saboot | Missing | Duplicates | Status | % (asli) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| CH1 Unfortunately Human | MEMORIA feel (likha hai, A/V naap nahi) | Engine hai | Engine hai | Missing (24 fps engine) | Drive par EP01 A/B/C | Publish band; har video par owner tap | `scripts/ch1_daily_autopilot.py` | Asli 60 fps, aaj ki poori A/V review | — | Partial | 0 |
+| CH2 Toonbaazi | Hard Toonz (config theek) | EP01 hai | EP01 mein hai | Missing (24 fps, 449 s) | Drive par drafts | Nahi: pre-render gate rokta hai (run 51335568884) | `toonbaazi/output/tb-s01e01/` | Asli 60 fps, agla episode | PROFESSOR voice 2 copy | Partial | 0 |
+| CH3 Starlit Beyond Orbit | Space Between Stars | Current draft abhi NASA ka hai | Hai | Missing (24 fps, 44.1 s) | To verify | Nahi: NASA gate fail | `python scripts/ch3_nasa_ban_gate.py` | Bina NASA ka naya draft, citation, rights | Draft 2 copy (workflow khud banata hai) | Partial | 0 |
+| Instagram Memory Flix | 66 owner photos, 2 pilot videos | Hai | Scene dialogue + music clips | Missing (12 fps, 6.0 s) | To verify | Login toota | `instagram/production/rendered/IG-DAILY-LATEST.mp4` | Asli 60 fps, login | — | Partial | 0 |
+| Facebook Toonbaazi | CH2 se alag | Notice-board script hai | Review copy | Missing | Missing | Nahi: login (run 51362000941) | `scripts/build_original_channel_shorts.py` | Page binding, owner GO, login | — | Partial | 0 |
+| Trading (paper-only) | — | — | — | — | — | Paper-only; asli order ka raasta nahi | `state/trading-paper-monitor.json`, `state/trading-paper-ledger.jsonl` (5 entries) | Lambi paper history | — | Done | 100 |
+
+## 3. Agents / Hierarchy
+
+Owner → AI brain / assistant → orchestrator → agents.
+
+| Role / Agent | Duty | Likha hua | Asli | Saboot | Missing cheezein | Status | % (asli) |
+|---|---|---|---|---|---|---|---|
+| Owner (top) | Direction, GO | Haan | Active: publish lock owner ki file | `config/owner-publish-lock.json` | — | Done | 100 |
+| AI brain / assistant | Jawab, script | Haan | Asli jawab: Gemini, 23 Dec 20:33 UTC | `state/ai-brain-proof.json` | — | Done | 100 |
+| 24/7 orchestrator | Duty baantna | Haan | Schedule par chalta hai (run 51436116356). 24/7 guarantee nahi | `.github/workflows/empire-agent-dispatch.yml` | Free tier par run chhoot sakte hain | Partial | 0 |
+| Master Brain | Chain ki jaanch | Haan | FAIL=0 | `scripts/brain_chain_proof.py` | — | Done | 100 |
+| Lead agent | Kaam ka faisla | Haan | Naam likhe hain; faisle ka alag record nahi mila | `config/pod-lead-crosswalk.json` | NASA par lead ka likha faisla | Sirf Likha | 0 |
+| Duty agents (research, script, design, A/V) | 46 kaam | Haan | 7 lane ke script chalte hain; 46 alag chalte agents ka saboot nahi | `config/channel-agent-teams.json` (6 team) | Har role ka alag saboot | Partial | 0 |
+| Gate / tier / premium agents | Quality rokna | Haan | CH2 ko asal mein roka | run 51335568884 | — | Done | 100 |
+| A/V review agents (5 + 5 gates) | Dekh-sun kar jaanch | Haan | 5 machine round chale; insaan jaisi review nahi. 24 jame hue hisse the, phir bhi fail nahi bola | `state/av-five-round-review-20261223.json` | Insaan jaisi 5 review, 5 quality gate ka saboot | Partial | 0 |
+| Bug-fix / error-fix agents | Galti theek | Haan | Alag chalne ka saboot nahi | — | Saboot | Sirf Likha | 0 |
+| Detective agents | Jad dhoondhna | Haan | Detective mode chalta hai | `brain_chain_proof.py --detective` | — | Done | 100 |
+| Council | Alag jaanch | Haan | Skill hai; aaj chalne ka saboot nahi | `.claude/skills/council-five-views` | Vote record | Partial | 0 |
+| Harness (5 candidates test) | 5 mein se best | Haan | Nahi mila | — | Poora harness | Missing | 0 |
+
+## 4. Tooling / Plugins / Infra
+
+| Cheez | Likha hua | Asli | Saboot | Missing cheezein | Status | % (asli) |
+|---|---|---|---|---|---|---|
+| Superpowers | Haan | Repo mein nahi mila | `grep -rniI superpowers .` khaali | Install | Missing | 0 |
+| GSD Core | Haan | Repo mein nahi mila | `grep -rniI gsd .` khaali | Install | Missing | 0 |
+| CodeRabbit | Haan | Config nahi mila | `.coderabbit*` nahi hai | Owner ki app permission | Missing | 0 |
+| Awesome Skills | Haan | 5 apni skill hain, alag collection nahi | `.claude/skills/` | Collection | Partial | 0 |
+| Engine / machine | Haan | 3 channel ke engine code mein, 24 fps | `scripts/ch3_asset_render_engine.py` | Asli 60 fps | Partial | 0 |
+| Kits (laptop wala hissa) | Haan | Kit repo mein hai | `kit-source-v11.23/1-TAP-START-HERE.md` | Laptop par chalne ka saboot: To verify | Partial | 0 |
+| Bots (check, sync, backup, report) | Haan | Check aur sync chalte hain. Daily review report workflow band hai | runs 51346675051, 51355039504 | Daily report chalu karna | Partial | 0 |
+| Schedule + heartbeat + free fallback | Haan | Schedule aur heartbeat chalte hain, fallback chain hai | `state/workflow-heartbeat.json`, `state/free-tool-fallback-chains.json` | — | Done | 100 |
+| Fallback chain (Render band ho toh) | Haan | GitHub Actions ka kaam Render par nirbhar nahi; site ka doosra host nahi | `render.yaml` | Doosra free host | Partial | 0 |
+| Security / privacy gates | Haan | Secret scan aur CodeQL pass. Dropbox link 0 | CodeQL run 51318587044 | CODEOWNERS nahi hai | Partial | 0 |
+
+## 5. Duplicate / Delete Gates
+
+- [x] **Fresh backup** — Drive `EMPIRE-FRESH-BACKUP-2026-12-23`
+- [ ] **Guarantee surety** — hash dekha; har location ki jaanch baaki
+- [ ] **Quarantine** — kuch move nahi hua
+- [ ] **Checker alag** — baaki
+- [ ] **Owner GO** — nahi mila
+
+Kuch delete nahi hua. `AGENTS.md` = `CLAUDE.md` aur CH3 ke 2 draft jaan-boojh kar ek jaise hain, inhe safai mein mat ginna.
+
+| # | Duplicate | Asli copy | Extra copy | Fresh backup | Guarantee surety | Quarantine | Checker | Owner GO | Final delete |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | CH3 banner | `channel-kits/ch3/branding/channel-banner.png` | `proposed-banners/deeptrace-premium-banner.png` | Haan | Hash barabar | Nahi | Nahi | Nahi | Pending |
+| 2 | PROFESSOR voice08 | `…/voice-references/PROFESSOR-voice08-locked.mp3` | `…/voice-auditions/PROFESSOR-voice08-audition.mp3` | Haan | Hash barabar; audition record bhi hai | Nahi | Nahi | Nahi | Pending |
+| 3 | Drive EP01 + 20 s sample | Drive folder `1ps0u7SJSpErgdK3UhVO7trSQ6H3bGS3v` | Drive sync folder `1uq4h_nQxzrhWU5opYs84MmPjQVOyVSyw` | Haan (repo tar mein) | Sync ne dobara banayi | Nahi | Nahi | Nahi | Pending |
+| 4 | Dropbox EP01 + 20 s sample | `/KHATTRI-EMPIRE-ONE-ROOF` | `/Apps/1-Roof/KHATTRI-EMPIRE-ONE-ROOF` | Haan (repo tar mein) | Sync ne dobara banayi | Nahi | Nahi | Nahi | Pending |
+
+## 6. Overall % — Summary
+
+Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
+
+| Area | Total | Done (asli) | Partial | Sirf likha | Missing | % (asli) | % (likha hua) |
+|---|---|---|---|---|---|---|---|
+| Kamiyan (Priority) | 11 | 4 | 6 | 1 | 0 | 36.4 | 100.0 |
+| Channels | 6 | 1 | 5 | 0 | 0 | 16.7 | 100.0 |
+| Agents / Hierarchy | 12 | 5 | 4 | 2 | 1 | 41.7 | 91.7 |
+| Tooling / Infra | 10 | 1 | 6 | 0 | 3 | 10.0 | 70.0 |
+| **Total** | 39 | 11 | 21 | 3 | 4 | **28.2** | **89.7** |
+
+- `% (asli) = Done ÷ Total × 100`
+- `% (likha hua) = (Done + Partial + Sirf likha) ÷ Total × 100`
+
+## 7. Saboot log
+
+| # | Claim | Saboot | Date |
+|---|---|---|---|
+| 1 | Public link 0 | Dropbox shared-link list, aakhri page tak | 2026-12-23 |
+| 2 | Repo backup khul sakta hai | 3 part jodkar khola; git tree `1359d8f7…d720` main `069fe82b` ke barabar | 2026-12-23 |
+| 3 | 66 photos ki copy sahi | 66/66 Dropbox content hash barabar; Drive zip sha256 `2bb558d5…`, `c4f8af4f…` | 2026-12-23 |
+| 4 | Master Brain FAIL=0 | `python scripts/brain_chain_proof.py --detective --live` | 2026-12-23 |
+| 5 | Video fps | mp4 header: EP01 24, CH3 24, Instagram 12 | 2026-12-23 |
+| 6 | Publish band | `config/owner-publish-lock.json` = LOCKED, 5 lane `false` | 2026-12-23 |
+
+## 8. Rukavat — sirf owner kar sakta hai
+
+| # | Rukavat | Ek step |
+|---|---|---|
+| 1 | Instagram + Facebook login | Facebook par login karke app ko dobara Allow karna |
+| 2 | Duplicates delete | Section 5 dekhkar "delete GO" kehna |
+| 3 | CodeRabbit | GitHub par app ko Allow karna (chahiye toh) |
+
+## 9. Next actions
+
+| # | Action | Kaun | Kab |
+|---|---|---|---|
+| 1 | Merge ke baad dono sync chalana | Agent | 2026-12-23 |
+| 2 | Dependabot #816, #817, #818 ek-ek karke | Agent | 2026-12-23 |
+| 3 | CH3 ka bina-NASA draft | Autopilot | Agla daily run |
+| 4 | Render deploy ki jaanch | Agent | 1 January ke baad |
+| 5 | Asli 60 fps frame-by-frame pilot | Agent | Agla kaam |

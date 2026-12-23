@@ -245,7 +245,6 @@ class Ch1QueueTests(LaneCase):
                 mock.patch.object(auto, "_save_manifest"),
                 mock.patch.object(gate, "is_published", return_value=False),
                 mock.patch.object(gate, "is_approved", return_value=True),
-                mock.patch.object(gate, "auto_approve_enabled", return_value=False),
                 mock.patch.object(auto, "_draft_source_variety", return_value={"ok": True}),
                 mock.patch.object(auto, "_scene_variety_failure", return_value={}),
                 mock.patch.object(auto, "_edit_verdict_evidence", return_value={"ok": True}),

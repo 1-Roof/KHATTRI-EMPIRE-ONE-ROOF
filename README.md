@@ -12,6 +12,23 @@ Agents own routine checks and unchanged HOLDs without repeat Owner prompts. The 
 The [V1 project and laptop kit map](docs/OWNER-VAULT-AND-PROJECTS.md#master-ecosystem-index--canonical-vault-owner_scoped_pr_validation_v1)
 is navigation. Neither code nor a linked document proves activation.
 
+## Setup and tests
+
+Python 3.12. The control plane itself needs no package; the tests need the ones in `requirements-test.txt`.
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements-test.txt pytest-xdist==3.9.0 numpy==2.4.6 cryptography==51.0.1
+python -m pytest -q tests/test_one_roof_cloud_sync.py   # one file
+python scripts/pr_full_tests.py --base origin/main      # whole suite, reports only what your branch broke
+```
+
+- The whole suite rewrites tracked files. Run it through `pr_full_tests.py`, which uses its own checkout, not directly in your working copy.
+- It needs full git history: `git fetch --unshallow` in a shallow clone.
+- `git clone --filter=blob:none` skips old media blobs; the full clone is about 1.5 GB.
+- Rendering needs `requirements-render.txt` and `ffmpeg`. Publishing stays closed by `config/owner-publish-lock.json`.
+- Pull requests may only change paths named in `scripts/scoped_pr_validation.py`; see [`docs/scoped-pr-validation.md`](docs/scoped-pr-validation.md).
+
 ## Selected source capabilities — not deployment proof
 
 - health-agent source for integrity, content stock, queue, credentials and policy

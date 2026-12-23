@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import urllib.error
 import urllib.parse
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
@@ -93,6 +94,45 @@ class CloudSyncTests(unittest.TestCase):
         with mock.patch.object(cs, "_post", return_value=(200, payload)):
             result = cs.dropbox_sync(ROOT / "render.yaml", "fake")
         self.assertFalse(result["ok"], "size mismatch must not be success")
+
+    def test_dropbox_keeps_a_different_file_that_already_holds_the_name(self):
+        source = ROOT / "render.yaml"
+        size = source.stat().st_size
+        calls = []
+
+        def post(url, data, headers, timeout=120):
+            calls.append(json.loads(headers["Dropbox-API-Arg"]))
+            if len(calls) == 1:
+                return 409, b'{"error_summary": "path/conflict/file/..."}'
+            return 200, json.dumps({"size": size, "path_display": calls[-1]["path"]}).encode()
+
+        with mock.patch.object(cs, "_post", side_effect=post):
+            result = cs.dropbox_sync(source, "fake")
+        self.assertTrue(result["ok"], result)
+        self.assertEqual([c["mode"] for c in calls], ["add", "add"], "never overwrite")
+        digest = hashlib.sha256(source.read_bytes()).hexdigest()[:12]
+        self.assertEqual(result["path"], f"{cs.DROPBOX_ROOT}/render-{digest}.yaml")
+
+    def test_drive_failed_duplicate_check_uploads_nothing(self):
+        for error in (urllib.error.HTTPError("u", 503, "busy", None, None), TimeoutError(), ValueError()):
+            self.existing.side_effect = error
+            with self.subTest(error=error), mock.patch.object(cs, "_post") as post:
+                result = cs.drive_sync(ROOT / "render.yaml", "fake", "folder-id")
+                post.assert_not_called()
+                self.assertFalse(result["ok"])
+
+    def test_a_file_deleted_in_the_repo_is_never_deleted_in_the_cloud(self):
+        # One direction only: the sync knows no delete request, and a missing
+        # source stops before any network call.
+        env = {"DROPBOX_TOKEN": "t", "GOOGLE_DRIVE_SA_JSON": "{}", "GOOGLE_DRIVE_FOLDER_ID": "f"}
+        with mock.patch.dict(os.environ, env), mock.patch.object(cs.urllib.request, "urlopen") as net, \
+                mock.patch.object(sys, "argv", ["sync", "--file", "deleted-test-file.mp4"]), \
+                redirect_stdout(StringIO()):
+            self.assertEqual(cs.main(), 2)
+        net.assert_not_called()
+        source = (ROOT / "scripts" / "one_roof_cloud_sync.py").read_text(encoding="utf-8")
+        for word in ("files/delete", "DELETE", '"trashed": True', "overwrite"):
+            self.assertNotIn(word, source)
 
     def test_drive_success_requires_provider_name_and_exact_size(self):
         payload = json.dumps({"id": "drive-id", "name": "render.yaml",

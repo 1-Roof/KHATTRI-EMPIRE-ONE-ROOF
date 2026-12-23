@@ -207,13 +207,6 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          # The Owner's standing auto-approve switch must reach the PRODUCER, not
-          # only the publish poller. Without it here, auto_approve_enabled() is
-          # always false in this step, so produce took the Telegram-tap path even
-          # with the switch ON in the repo variables -- and that tap cannot be
-          # delivered (76-byte callback_data vs Telegram's 64-byte cap), so no
-          # approval record was ever written and nothing could publish.
-          CH1_AUTOPILOT_AUTO_APPROVE: ${{ vars.CH1_AUTOPILOT_AUTO_APPROVE }}
         run: |
           set -euo pipefail
           EXTRA_ARGS=""
@@ -364,12 +357,6 @@ jobs:
           YT_TOKENS_MAIN: ${{ secrets.YT_TOKENS_MAIN }}
           EXPECTED_CHANNEL_ID: ${{ secrets.EXPECTED_CHANNEL_ID }}
           GH_TOKEN: ${{ github.token }}  # publish_guard.py records the attempt on main
-          # The Owner's standing auto-approve switch must reach the PUBLISHER
-          # too, not just the producer. publish_approved() only calls
-          # record_auto_approval() when auto_approve_enabled() is true; without
-          # this the render is produced and recorded but the publisher still
-          # waits for a Telegram tap that cannot be delivered.
-          CH1_AUTOPILOT_AUTO_APPROVE: ${{ vars.CH1_AUTOPILOT_AUTO_APPROVE }}
         run: |
           set -uo pipefail
           # publish_approved() is the unchanged, approval-gated publisher.
@@ -437,10 +424,6 @@ jobs:
           YT_TOKENS_MAIN: ${{ secrets.YT_TOKENS_MAIN }}
           EXPECTED_CHANNEL_ID: ${{ secrets.EXPECTED_CHANNEL_ID }}
           GH_TOKEN: ${{ github.token }}  # publish_guard.py records the attempt on main
-          # Same reason as the same-run step above: the publisher needs the
-          # Owner's auto-approve switch in its environment or publish_approved()
-          # never calls record_auto_approval().
-          CH1_AUTOPILOT_AUTO_APPROVE: ${{ vars.CH1_AUTOPILOT_AUTO_APPROVE }}
         run: |
           # This step used to print nothing at all, so its result was invisible
           # in both the log and the summary. Echo the JSON like the same-run

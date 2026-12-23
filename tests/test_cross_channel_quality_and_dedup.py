@@ -46,7 +46,7 @@ def _owner_open():
 class CrossChannelQualityAndDedupTests(unittest.TestCase):
     def test_ch3_live_feed_refuses_repeat_when_all_urls_exhausted(self) -> None:
         items = [
-            {"source_name": "NASA", "title": "Signal A", "url": "https://nasa.gov/a", "summary": "First brief."},
+            {"source_name": "Phys.org Space", "title": "Signal A", "url": "https://phys.org/a", "summary": "First brief."},
         ]
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -63,10 +63,10 @@ class CrossChannelQualityAndDedupTests(unittest.TestCase):
 
     def test_ch3_live_feed_also_skips_urls_already_in_telegram_render_dedup(self) -> None:
         items = [
-            {"source_name": "NASA", "title": "Already Sent", "url": "https://nasa.gov/sent", "summary": "Sent."},
-            {"source_name": "NASA", "title": "Fresh Item", "url": "https://nasa.gov/fresh", "summary": "Fresh."},
+            {"source_name": "Phys.org Space", "title": "Already Sent", "url": "https://phys.org/sent", "summary": "Sent."},
+            {"source_name": "Phys.org Space", "title": "Fresh Item", "url": "https://phys.org/fresh", "summary": "Fresh."},
         ]
-        sent_topic_id = hashlib.sha256(b"https://nasa.gov/sent").hexdigest()[:12]
+        sent_topic_id = hashlib.sha256(b"https://phys.org/sent").hexdigest()[:12]
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "state").mkdir()
@@ -76,7 +76,7 @@ class CrossChannelQualityAndDedupTests(unittest.TestCase):
             )
             chosen = ch3_live_feed.pick_unseen_item(items, root=root, advance_rotation=True)
             self.assertIsNotNone(chosen)
-            self.assertEqual(chosen["url"], "https://nasa.gov/fresh")
+            self.assertEqual(chosen["url"], "https://phys.org/fresh")
 
     def test_ch3_and_ig_cinema_fail_closed_when_tts_unavailable(self) -> None:
         sample_draft = {
@@ -141,7 +141,7 @@ class CrossChannelQualityAndDedupTests(unittest.TestCase):
                     json.dumps(manifest_doc), encoding="utf-8"
                 )
 
-            items = [{"source_name": "NASA", "title": "Signal Z", "url": "https://nasa.gov/z", "summary": "Test summary."}]
+            items = [{"source_name": "Phys.org Space", "title": "Signal Z", "url": "https://phys.org/z", "summary": "Test summary."}]
             res = ch3_live_feed.run_live(root=root, items=items, advance_rotation=False)
             ch3_draft = root / res["draft_path"]
             ig_draft = root / "ig_draft.json"

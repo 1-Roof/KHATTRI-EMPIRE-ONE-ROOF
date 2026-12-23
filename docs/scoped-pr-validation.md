@@ -526,3 +526,10 @@ not change it. Two test files that were already scoped,
 `tests/test_ch1_launch_schedule_gate.py` and `tests/test_laptop_secret_candidates.py`,
 may change in this PR too. The scoped regression list does not change; `full-tests` runs every test
 file. No publish, protected-read or history authority is added.
+
+## Bootstrap #822 — owner rules, sync safety and the audit status
+
+Pinned to PR #822, branch `arena/748e6f39-khattri-empire-one-roof`, exact base
+`b85fbc7f0fcec4d22ef0f8d2fd2ef34390316233`. CH1 tap-only approval, the NASA ban on CH3, a sync that never overwrites, and the work of PR #821.
+It adds 7 scoped path(s): `docs/EMPIRE-AUDIT-STATUS.md`, `docs/OVERALL-EMPIRE-PENDING-EVIDENCE-2026-12-23.md`, `scripts/build_original_channel_shorts.py`, `scripts/ch3_nasa_ban_gate.py`, `state/av-five-round-review-20261223.json`, `state/overall-empire-continuation-20261223.json`, `tests/test_brain_chain_proof.py`.
+No publish, protected-read or history authority is added.

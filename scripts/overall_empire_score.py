@@ -355,7 +355,7 @@ ORG_CHART = {
         "ch1": {
             "emoji": "🎭",
             "name": "CH1 Unfortunately Human",
-            "duty": "produce → refuse-only gates → Telegram tap / AUTOAPPROVE → publish; unlist-only cleanup",
+            "duty": "produce → refuse-only gates → owner's Telegram tap → publish; unlist-only cleanup",
             "specialists": [
                 "ch1_daily_autopilot", "youtube_unlist_executor",
                 "ch1_telegram_publish_gate", "ch1_launch_schedule_gate",
@@ -533,7 +533,7 @@ def build_digest(status: dict) -> str:
             f"⚖️ <b>Rights QC</b> — {status['rights_qc_pending']} slots pending (S01-S03 stay held)")
     lines.append("")
     lines.append("🟡 <b>TUMHARA KAM (owner-only):</b>")
-    lines.append("• AUTOAPPROVE var = true (Settings→Actions→Variables) — full zero-manual")
+    lines.append("• CH1: har video par Telegram tap (auto-approve hata diya gaya hai)")
     lines.append("• IG: direction ✓ + ek naam + \"IG chalu\" GO")
     lines.append("• Trading: exchange keys + refresh")
     lines.append("")

@@ -1234,6 +1234,23 @@ class ScopedMetadataTests(unittest.TestCase):
             'tests/test_laptop_secret_candidates.py',
             'tests/test_pre_ch2_line_gate.py',
         }
+        expected_changes |= {
+            # Bootstrap #822: owner rules, sync safety and the audit status.
+            'README.md',
+            'config/gate-registry.json',
+            'docs/CH1-CONTINUITY.md',
+            'docs/CH1-YOUTUBE-LAUNCH-RUNBOOK.md',
+            'docs/EMPIRE-AUDIT-STATUS.md',
+            'docs/OVERALL-EMPIRE-PENDING-EVIDENCE-2026-12-23.md',
+            'docs/OWNER-MASTER-DIRECTION.md',
+            'docs/PERCEIVER-AGENTS-2026-12-21.md',
+            'scripts/build_original_channel_shorts.py',
+            'scripts/ch3_nasa_ban_gate.py',
+            'state/av-five-round-review-20261223.json',
+            'state/overall-empire-continuation-20261223.json',
+            'tests/test_brain_chain_proof.py',
+            'tests/test_git_persist_state.py',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.
