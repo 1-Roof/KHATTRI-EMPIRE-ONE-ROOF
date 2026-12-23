@@ -126,6 +126,7 @@ class GateTests(unittest.TestCase):
         code, report = self.check({"tests/test_a.py": GOOD}, {"tests/test_a.py": flaky})
         self.assertEqual(code, 0)
         self.assertIn("passed when run again (does not block): 1", report)
+        self.assertIn("::warning title=Failed once, passed when run again::tests/test_a.py::test_a", self.printed)
         self.assertEqual(self.git("status", "--porcelain"), "")
 
 

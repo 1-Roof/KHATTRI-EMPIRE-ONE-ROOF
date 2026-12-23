@@ -175,6 +175,8 @@ def main(argv: list[str] | None = None) -> int:
           f"{full['skipped']} skipped")
     for name in groups["old"]:
         print(f"::warning title=Already broken on main::{name}")
+    for name in groups["unstable"]:
+        print(f"::warning title=Failed once, passed when run again::{name}")
     for name in groups["new"]:
         print(f"::error title=Broken by this pull request::{name}")
     return 1 if groups["new"] else 0

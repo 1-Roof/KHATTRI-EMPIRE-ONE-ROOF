@@ -522,5 +522,7 @@ Pinned to PR #820, branch `arena/db7c6669-khattri-empire-one-roof`, exact base
 `6206a2fa497885949c3cf672ac22bb6a9000d813`. It adds one scoped path,
 `tests/test_pre_ch2_line_gate.py`. One file of the one-PR exception for #790,
 `tests/test_empire_agent_dispatch.py`, may also change in this PR; ordinary PRs still may
-not change it. The scoped regression list does not change; `full-tests` runs every test
+not change it. Two test files that were already scoped,
+`tests/test_ch1_launch_schedule_gate.py` and `tests/test_laptop_secret_candidates.py`,
+may change in this PR too. The scoped regression list does not change; `full-tests` runs every test
 file. No publish, protected-read or history authority is added.
