@@ -4,6 +4,15 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
+      "signal_id": "c013e8ab915f-1",
+      "topic": "APOD: 2026 December 23 – The Missing Corpse in SNR G156.2+5.7 #Shorts",
+      "observed_at_utc": "2026-12-23T05:49:04+00:00",
+      "source_url": "https://science.nasa.gov/image-article/apod-2026-december-23-the-missing-corpse-in-snr-g156-25-7/",
+      "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "snapshot_sha256": "c013e8ab915ff8397e4acd9781a1175894a32315e45b2a4ffbb347d78f2c8e39",
+      "evidence_state": "hash_bound_snapshot"
+    },
+    {
       "signal_id": "bc091505f69a-1",
       "topic": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage #Shorts",
       "observed_at_utc": "2026-12-23T01:18:10+00:00",
@@ -100,7 +109,7 @@
       "source_url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-launching-starship-megarockets-flight-16-on-dec-20-watch-it-live",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "220779e2622a321fda87fc77811f5cff5c5c98b2ac42d86ff7784939808451e3",
-      "evidence_state": "hash_bound_snapshot"
+      "evidence_state": "stale_freshness_window_passed"
     },
     {
       "signal_id": "7943a707b368-1",
@@ -109,7 +118,7 @@
       "source_url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-super-heavy-fueling-test-first-florida-launch",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "7943a707b368726bfbe26c6422b562bedf0d4a9482027aeb72ce9088895a37ef",
-      "evidence_state": "hash_bound_snapshot"
+      "evidence_state": "stale_freshness_window_passed"
     },
     {
       "signal_id": "85aa68567b22-1",
