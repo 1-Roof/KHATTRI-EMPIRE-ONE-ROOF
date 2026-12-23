@@ -497,3 +497,14 @@ topic (`ig-relation-lastseat-01`) and for the power-cut topic
 (`ig-nostalgia-powercut-01`), so the daily Instagram lane renders three topics
 instead of repeating the paper boat reel. No publish, protected-read or
 history authority is added.
+
+## Bootstrap #811 — triage reads the agent teams and shows its crashes
+
+Pinned to PR #811, branch `arena/dc9a1330-khattri-empire-one-roof`, exact base
+`9537f42391c2700679f5601a8dbfb455b4007901`. It adds exactly one scoped path,
+`tests/test_empire_mistake_ledger.py`, which the council lane already named but which
+never existed. Four files of the one-PR exception for #790 may also change in this PR:
+the triage workflow, `scripts/empire_agent_dispatch_cycle.py`, its test and its doc.
+Ordinary PRs still may not change them. The scoped regression list does not change;
+`full-tests` runs every test file. No publish, protected-read or history authority is
+added.

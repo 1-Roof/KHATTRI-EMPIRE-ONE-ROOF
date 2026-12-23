@@ -1209,6 +1209,14 @@ class ScopedMetadataTests(unittest.TestCase):
             'instagram/production/keyframes/ig-relation-lastseat-01/s5.jpg',
             'instagram/production/keyframes/ig-relation-lastseat-01/scenes.json',
         }
+        expected_changes |= {
+            # Bootstrap #811: triage reads the agent teams and no longer hides a crash.
+            '.github/workflows/empire-agent-dispatch.yml',
+            'docs/EMPIRE-BOUNDED-AUTONOMOUS-CYCLE.md',
+            'scripts/empire_agent_dispatch_cycle.py',
+            'tests/test_empire_agent_cycle.py',
+            'tests/test_empire_mistake_ledger.py',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.
