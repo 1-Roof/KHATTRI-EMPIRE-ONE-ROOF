@@ -47,16 +47,16 @@ CONTROL_PATHS = frozenset({
 #
 # Re-pinned for PR #806: register the painted stills and scene plans for the two
 # new Instagram topics, window seat and power cut. The
-# bootstrap only adds named paths; it does not loosen authorization, publishing,
-# protected-read, or history gates.
+# named paths; it does not loosen authorization, publishing, protected-read, or
+# history gates.
 BOOTSTRAP_PR = 806
 BOOTSTRAP_BRANCH = 'arena/66d4d96d-khattri-empire-one-roof'
-BOOTSTRAP_BASE = '096b30f617cfb7c3b9ae1c6e10824579a0d0f3b1'
+BOOTSTRAP_BASE = '5395d08c583779e6854f7a1ae35bcff39727b90e'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', '255171222ab8f3a481e64a0c08ca4098ef2b7d24'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '6fd1e226c4653e33b9d7494418be3d97c115dfe6'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'a5cac550f8a7c1cc809dfb8772c28aa580595622'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'f145d3ad194317f415ec610f24da00b025da3ca4'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -486,6 +486,10 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'toonbaazi/production/episodes/tb-s01e01/mouth-rig.json',
     'toonbaazi/production/fb-packaging-spec.md',
     'toonbaazi/series-canon.json',
+    # Bootstrap #805: the last three workflows that commit to main directly.
+    '.github/workflows/channel-branding-generate.yml',
+    '.github/workflows/daily-review-report.yml',
+    '.github/workflows/market-warehouse-sync.yml',
 })
 
 # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
@@ -1170,6 +1174,10 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'toonbaazi/production/episodes/tb-s01e01/mouth-rig.json',
     'toonbaazi/production/fb-packaging-spec.md',
     'toonbaazi/series-canon.json',
+    # Bootstrap #805: the last three workflows that commit to main directly.
+    '.github/workflows/channel-branding-generate.yml',
+    '.github/workflows/daily-review-report.yml',
+    '.github/workflows/market-warehouse-sync.yml',
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.

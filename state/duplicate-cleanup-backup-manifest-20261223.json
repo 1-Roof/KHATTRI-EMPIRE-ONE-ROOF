@@ -1,0 +1,130 @@
+{
+  "schema": "ONE_ROOF_DUPLICATE_CLEANUP_BACKUP_V1",
+  "created_at_utc": "2026-12-23T08:48:22Z",
+  "owner_order": "Duplicate safai karo, backup ke baad. Asli kabhi mat hatao, sirf extra copy hatao. Publish band rakho, saboot do.",
+  "policy": "Backup verified before deletion; recoverable trash only; never permanent purge; canonical originals untouched; publishing unchanged.",
+  "backup_folder_dropbox": "/KHATTRI-EMPIRE-FREE-BACKUPS/DUPLICATE-CLEANUP-BACKUP-20261223",
+  "backup_created": [
+    {
+      "path": "/KHATTRI-EMPIRE-FREE-BACKUPS/DUPLICATE-CLEANUP-BACKUP-20261223/Apps-1-Roof-sample-20s-RELEASE.mp4",
+      "id": "id:n8Xhts0JH7UAAAAAAAAFag",
+      "rev": "016634926ebd580000000033cc3ff71",
+      "size_bytes": 10089558,
+      "content_hash": "3c67ae20ba9c461ce26ecfa4858d51370e987ec1631815855fd9f18cdc6be173"
+    },
+    {
+      "path": "/KHATTRI-EMPIRE-FREE-BACKUPS/DUPLICATE-CLEANUP-BACKUP-20261223/Apps-1-Roof-EP01-PREVIEW-RELEASE.mp4",
+      "id": "id:n8Xhts0JH7UAAAAAAAAFaw",
+      "rev": "016634926f13ae1000000033cc3ff71",
+      "size_bytes": 36626993,
+      "content_hash": "7e5a35c0810cc4d32a6b8dfef35f1f7c877d163b0a0a04ad96d0319f43ad67ff"
+    }
+  ],
+  "canonical_originals_preserved": {
+    "google_drive": {
+      "folder_name": "KHATTRI-EMPIRE-ONE-ROOF",
+      "folder_id": "1ps0u7SJSpErgdK3UhVO7trSQ6H3bGS3v",
+      "files": [
+        {
+          "id": "1csyuHztD2rpd1LzJORrtM-10ps3qpL3s",
+          "name": "tb-s01e01-sample-20s-RELEASE.mp4",
+          "size_bytes": 10089558,
+          "sha256": "dc41ac6e8a0ac2ab4969aacc92808fe9cbb0b7a1bb36c6e4d24d3bcc78703590",
+          "modified_time": "2026-12-22T23:14:15.769Z"
+        },
+        {
+          "id": "12tojinw8j78XGBlR2VYUMQEBzDCpS6cW",
+          "name": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
+          "size_bytes": 36626993,
+          "sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
+          "modified_time": "2026-12-08T11:39:58.204Z",
+          "attested_by": "state/cloud-sync-attestation.json"
+        }
+      ]
+    },
+    "dropbox": {
+      "folder_path": "/KHATTRI-EMPIRE-ONE-ROOF",
+      "files": [
+        {
+          "id": "id:n8Xhts0JH7UAAAAAAAAFZA",
+          "path": "/KHATTRI-EMPIRE-ONE-ROOF/tb-s01e01-sample-20s-RELEASE.mp4",
+          "size_bytes": 10089558,
+          "content_hash": "3c67ae20ba9c461ce26ecfa4858d51370e987ec1631815855fd9f18cdc6be173"
+        },
+        {
+          "id": "id:n8Xhts0JH7UAAAAAAAAFZQ",
+          "path": "/KHATTRI-EMPIRE-ONE-ROOF/tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
+          "size_bytes": 36626993,
+          "content_hash": "7e5a35c0810cc4d32a6b8dfef35f1f7c877d163b0a0a04ad96d0319f43ad67ff",
+          "attested_by": "state/cloud-sync-attestation.json"
+        }
+      ]
+    }
+  },
+  "extra_copies_targeted": [
+    {
+      "provider": "google_drive",
+      "id": "1pO9wkRpgBUahZauEb3dw8oZo1Jr9F83c",
+      "folder": "KHATTRI-EMPIRE-ONE-ROOF-AUTO-SYNC",
+      "name": "tb-s01e01-sample-20s-RELEASE.mp4",
+      "size_bytes": 10089558,
+      "sha256": "dc41ac6e8a0ac2ab4969aacc92808fe9cbb0b7a1bb36c6e4d24d3bcc78703590",
+      "modified_time": "2026-12-23T00:26:12.152Z"
+    },
+    {
+      "provider": "google_drive",
+      "id": "17G4uegdwRcxglfy3-2UgaDFvdjlf212F",
+      "folder": "KHATTRI-EMPIRE-ONE-ROOF-AUTO-SYNC",
+      "name": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
+      "size_bytes": 36626993,
+      "sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
+      "modified_time": "2026-12-23T00:26:09.658Z"
+    },
+    {
+      "provider": "dropbox",
+      "path": "/Apps/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/tb-s01e01-sample-20s-RELEASE.mp4",
+      "size_bytes": 10089558,
+      "content_hash": "3c67ae20ba9c461ce26ecfa4858d51370e987ec1631815855fd9f18cdc6be173",
+      "modified_time": "2026-12-23T00:34:59Z"
+    },
+    {
+      "provider": "dropbox",
+      "path": "/Apps/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
+      "size_bytes": 36626993,
+      "content_hash": "7e5a35c0810cc4d32a6b8dfef35f1f7c877d163b0a0a04ad96d0319f43ad67ff",
+      "modified_time": "2026-12-23T00:34:58Z"
+    }
+  ],
+  "ambiguous_duplicates_left_untouched": [
+    {
+      "provider": "google_drive",
+      "name": "voiceover_sample_script1.mp3",
+      "size_bytes": 138780,
+      "sha256": "a88622ab2c0fcff89f9b79f204695b7e62d661356c7f674a89a1f24fcb739d07",
+      "ids": ["1AihXieMZdwOHjS7dMREpIeft1IQ6210x", "1ZDR8KJXObZhMYQuBoyZSkN9WySadMqx6"],
+      "reason": "Two legacy folders with no canonical original designation; preserving provenance"
+    }
+  ],
+  "restore_instructions": "Recover trashed Drive files via Drive trash (untrash_file) or re-copy from the untouched canonical Drive originals; recover trashed Dropbox files via Dropbox 30-day trash or copy from /KHATTRI-EMPIRE-FREE-BACKUPS/DUPLICATE-CLEANUP-BACKUP-20261223.",
+  "post_action_verified_at_utc": "2026-12-23T08:50:00Z",
+  "post_action_verification": {
+    "drive_auto_sync_folder_active_files": 0,
+    "drive_canonical_release_files": 2,
+    "drive_canonical_sha256_unchanged": true,
+    "drive_extra_copies_in_trash": 2,
+    "dropbox_app_folder_active_files": 0,
+    "dropbox_app_folder_deleted_entries_recoverable": 2,
+    "dropbox_canonical_release_files": 2,
+    "dropbox_canonical_content_hash_unchanged": true,
+    "dropbox_backup_folder_files": 3,
+    "dropbox_used_bytes_after": 350762792,
+    "dropbox_allocation_bytes": 2147483648
+  },
+  "publish_status": "UNCHANGED_LOCKED",
+  "publish_evidence": {
+    "state_one_roof_live_publish_authorized": false,
+    "owner_brief_trading": "LOCKED_CANON",
+    "owner_brief_blocked_lanes": ["CH2", "CH3", "FACEBOOK", "INSTAGRAM"],
+    "publishing_or_upload_tools_called": false
+  }
+}

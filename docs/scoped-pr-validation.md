@@ -477,10 +477,20 @@ fence is unchanged. The new topics live in `config/instagram-memory-flix-topics.
 The scoped regression list does not change; `full-tests` runs every test file. No
 publish, protected-read or history authority is added.
 
+## Bootstrap #805 — last three direct committers skip Render builds
+
+Pinned to PR #805, branch `arena/36c3ac67-khattri-empire-one-roof`, exact base
+`096b30f617cfb7c3b9ae1c6e10824579a0d0f3b1`. It adds exactly three scoped paths:
+`.github/workflows/channel-branding-generate.yml`,
+`.github/workflows/daily-review-report.yml`, and
+`.github/workflows/market-warehouse-sync.yml`. Only their commit messages change.
+The scoped regression list does not change. No publish, protected-read or history
+authority is added.
+
 ## Bootstrap #806 — Instagram painted stills for two topics
 
 Pinned to PR #806, branch `arena/66d4d96d-khattri-empire-one-roof`, exact base
-`096b30f617cfb7c3b9ae1c6e10824579a0d0f3b1`. It adds 12 exact scoped paths and no
+`5395d08c583779e6854f7a1ae35bcff39727b90e`. It adds 12 exact scoped paths and no
 pattern: `BOOTSTRAP_ALLOWED_CHANGES` in `scripts/scoped_pr_validation.py` lists
 them. They are the five painted stills and the scene plan for the window-seat
 topic (`ig-relation-lastseat-01`) and for the power-cut topic

@@ -1188,6 +1188,12 @@ class ScopedMetadataTests(unittest.TestCase):
             'toonbaazi/series-canon.json',
         }
         expected_changes |= {
+            # Bootstrap #805: the last three workflows that commit to main directly.
+            '.github/workflows/channel-branding-generate.yml',
+            '.github/workflows/daily-review-report.yml',
+            '.github/workflows/market-warehouse-sync.yml',
+        }
+        expected_changes |= {
             # Bootstrap #806: painted stills and scene plans for the window-seat
             # and power-cut Instagram topics.
             'instagram/production/keyframes/ig-nostalgia-powercut-01/s1.jpg',
