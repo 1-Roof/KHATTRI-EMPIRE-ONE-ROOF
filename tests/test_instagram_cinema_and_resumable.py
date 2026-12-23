@@ -620,18 +620,20 @@ class PaintedReelRoutingTests(unittest.TestCase):
 
 class DialogueMixTests(unittest.TestCase):
     def test_scene_voice_clip_is_mixed_into_the_reel(self):
+        import importlib.util
         import math
         import struct
         import wave
 
         from PIL import Image
 
-        from scripts import ig_framebyframe_engine
         from scripts import instagram_asset_render_engine
         from scripts.ig_framebyframe_engine import render
 
         if instagram_asset_render_engine._ffmpeg_exe() is None:
             self.skipTest("ffmpeg is unavailable")
+        if importlib.util.find_spec("scipy") is None:
+            self.skipTest("scipy is unavailable (rain synth needs it)")
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             frames = []
@@ -650,16 +652,8 @@ class DialogueMixTests(unittest.TestCase):
                 fh.setframerate(48000)
                 fh.writeframes(struct.pack("<%dh" % len(samples), *samples))
             out = root / "out.mp4"
-            # Render at test size, not full 1080x1920: the point is the audio
-            # path, and the full-frame float32 pipeline is too heavy to run
-            # inside the parallel full suite on CI runners.
-            original_size = ig_framebyframe_engine.SIZE
-            ig_framebyframe_engine.SIZE = (270, 480)
-            try:
-                render(frames, [1.0, 1.0], False, out, [{"voice": "v.wav"}, {}])
-            finally:
-                ig_framebyframe_engine.SIZE = original_size
-            self.assertTrue(out.is_file() and out.stat().st_size > 10_000)
+            render(frames, [1.0, 1.0], False, out, [{"voice": "v.wav"}, {}])
+            self.assertTrue(out.is_file() and out.stat().st_size > 50_000)
 
 
 def ig_engine():
