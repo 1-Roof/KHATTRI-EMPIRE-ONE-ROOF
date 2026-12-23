@@ -3,8 +3,7 @@
   "fingerprint": "ae46a15e792d",
   "failed_workflows": [
     "ch2-daily-produce.yml",
-    "empire-token-lifecycle.yml",
-    "facebook-daily-produce.yml"
+    "empire-token-lifecycle.yml"
   ],
-  "last_heartbeat_utc": "2026-12-23T14:29:04+00:00"
+  "last_heartbeat_utc": "2026-12-23T14:58:03+00:00"
 }
