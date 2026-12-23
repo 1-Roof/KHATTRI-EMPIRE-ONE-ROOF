@@ -1169,18 +1169,6 @@ class ScopedMetadataTests(unittest.TestCase):
             'instagram/production/keyframes/ig-healing-paperboat-01/b3.jpg',
             'instagram/production/keyframes/ig-healing-paperboat-01/b4.jpg',
             'instagram/production/keyframes/ig-healing-paperboat-01/scenes.json',
-            'instagram/production/keyframes/ig-nostalgia-powercut-01/s1.jpg',
-            'instagram/production/keyframes/ig-nostalgia-powercut-01/s2.jpg',
-            'instagram/production/keyframes/ig-nostalgia-powercut-01/s3.jpg',
-            'instagram/production/keyframes/ig-nostalgia-powercut-01/s4.jpg',
-            'instagram/production/keyframes/ig-nostalgia-powercut-01/s5.jpg',
-            'instagram/production/keyframes/ig-nostalgia-powercut-01/scenes.json',
-            'instagram/production/keyframes/ig-relation-lastseat-01/s1.jpg',
-            'instagram/production/keyframes/ig-relation-lastseat-01/s2.jpg',
-            'instagram/production/keyframes/ig-relation-lastseat-01/s3.jpg',
-            'instagram/production/keyframes/ig-relation-lastseat-01/s4.jpg',
-            'instagram/production/keyframes/ig-relation-lastseat-01/s5.jpg',
-            'instagram/production/keyframes/ig-relation-lastseat-01/scenes.json',
             'scripts/av_full_video_review_gate.py',
             'scripts/ch2_2d_rig_engine.py',
             'scripts/ch2_ep01_sound_mix.py',
@@ -1198,6 +1186,22 @@ class ScopedMetadataTests(unittest.TestCase):
             'toonbaazi/production/episodes/tb-s01e01/mouth-rig.json',
             'toonbaazi/production/fb-packaging-spec.md',
             'toonbaazi/series-canon.json',
+        }
+        expected_changes |= {
+            # Bootstrap #806: painted stills and scene plans for the window-seat
+            # and power-cut Instagram topics.
+            'instagram/production/keyframes/ig-nostalgia-powercut-01/s1.jpg',
+            'instagram/production/keyframes/ig-nostalgia-powercut-01/s2.jpg',
+            'instagram/production/keyframes/ig-nostalgia-powercut-01/s3.jpg',
+            'instagram/production/keyframes/ig-nostalgia-powercut-01/s4.jpg',
+            'instagram/production/keyframes/ig-nostalgia-powercut-01/s5.jpg',
+            'instagram/production/keyframes/ig-nostalgia-powercut-01/scenes.json',
+            'instagram/production/keyframes/ig-relation-lastseat-01/s1.jpg',
+            'instagram/production/keyframes/ig-relation-lastseat-01/s2.jpg',
+            'instagram/production/keyframes/ig-relation-lastseat-01/s3.jpg',
+            'instagram/production/keyframes/ig-relation-lastseat-01/s4.jpg',
+            'instagram/production/keyframes/ig-relation-lastseat-01/s5.jpg',
+            'instagram/production/keyframes/ig-relation-lastseat-01/scenes.json',
         }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
