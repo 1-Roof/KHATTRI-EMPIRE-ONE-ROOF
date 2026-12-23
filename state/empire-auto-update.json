@@ -1,26 +1,26 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-23T06:37:25+00:00",
-  "ok": false,
-  "repository_ok": false,
+  "updated_at_utc": "2026-12-23T13:56:29+00:00",
+  "ok": true,
+  "repository_ok": true,
   "cloud_host": {
     "state": "ATTESTED",
     "ok": true,
     "reason": null
   },
   "empire_progress": {
-    "production_avg_pct": 91,
+    "production_avg_pct": 87,
     "infra_pct": 84,
-    "overall_pct": 88,
+    "overall_pct": 86,
     "overall_level": "L4 AUTO-PRO"
   },
-  "view_only_summary": "88% L4 AUTO-PRO \u2022 343 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
+  "view_only_summary": "86% L4 AUTO-PRO \u2022 346 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
   "render_probe": {
     "ok": true,
     "skipped": false,
-    "cloud_percent": null,
-    "source": "keepalive_commit_evidence",
-    "evidence_age_hours": 0.17
+    "cloud_percent": 90.0,
+    "source": null,
+    "evidence_age_hours": null
   },
   "auto_clean": {
     "ok": true,
@@ -28,10 +28,10 @@
     "removed_dirs": 0
   },
   "auto_test": {
-    "ok": false,
+    "ok": true,
     "skipped": false,
-    "tests_ran": 343,
-    "returncode": 1
+    "tests_ran": 346,
+    "returncode": 0
   },
   "ci_contract_audit": {
     "ok": true,
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-23T06:36:37.825019+00:00",
+    "generated_at_utc": "2026-12-23T13:56:06.854682+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -82,7 +82,7 @@
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
     "tracked_videos": 43,
-    "total_video_views": 2583
+    "total_video_views": 2584
   },
   "live_signal_count": 7,
   "top_live_signals": [
@@ -92,15 +92,11 @@
     },
     {
       "source": "Space.com",
-      "title": "'Dune: Part Three' confirms it: Denis Villeneuve's trilogy really is the 'Star Wars' of our times"
+      "title": "Watch the biggest full moon of the year today with this free supermoon livestream"
     },
     {
       "source": "BBC Technology",
-      "title": "Why TV prices are beating inflation"
-    },
-    {
-      "source": "Hacker News",
-      "title": "Clint Eastwood has died"
+      "title": "Anthropic AI agents could lie, cheat and bypass safety controls, says independent report"
     },
     {
       "source": "Ars Technica",
@@ -112,7 +108,11 @@
     },
     {
       "source": "Space.com",
-      "title": "NASA looks to legendary Apollo director Gene Kranz for advice on Moon Base command and control"
+      "title": "Christmas Eve supermoon: The closest full moon since 2018 rises tonight! Here's what to expect"
+    },
+    {
+      "source": "BBC Technology",
+      "title": "Why new US chip controls will be all but impossible to enforce"
     }
   ],
   "honesty_boundaries": {

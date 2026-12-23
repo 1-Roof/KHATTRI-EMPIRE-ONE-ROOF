@@ -1,10 +1,10 @@
 {
- "bars": 251,
+ "bars": 250,
  "engine": {
   "best_by_total_return": "sma_cross",
   "freshness": {
-   "as_of": "2026-12-20",
-   "last_bar": "2026-12-18",
+   "as_of": "2026-12-23",
+   "last_bar": "2026-12-21",
    "max_stale_days": 5,
    "ok": true,
    "reason": null,
@@ -20,8 +20,8 @@
   "schema": "TRADING_COMPARISON_V1",
   "strategies": {
    "mean_reversion": {
-    "bars": 251,
-    "first_date": "2025-12-19",
+    "bars": 250,
+    "first_date": "2025-12-23",
     "honesty_boundaries": {
      "authorizes_no_trading": true,
      "computed_from_the_supplied_series_only": true,
@@ -30,20 +30,20 @@
      "no_lookahead_the_signal_is_shifted_one_bar": true,
      "places_no_orders": true
     },
-    "last_date": "2026-12-18",
+    "last_date": "2026-12-21",
     "metrics": {
-     "annualised_return": 0.019996,
-     "buy_and_hold_return": 0.068305,
-     "daily_volatility": 0.008363,
-     "excess_vs_buy_and_hold": -0.04847,
+     "annualised_return": 0.01547,
+     "buy_and_hold_return": 0.063587,
+     "daily_volatility": 0.008373,
+     "excess_vs_buy_and_hold": -0.048302,
      "losses": 3,
      "max_drawdown": -0.105812,
-     "sharpe": 0.3447,
-     "time_in_market": 0.4462,
-     "total_return": 0.019835,
-     "trades": 34,
-     "win_rate": 0.8235,
-     "wins": 14
+     "sharpe": 0.3038,
+     "time_in_market": 0.444,
+     "total_return": 0.015284,
+     "trades": 32,
+     "win_rate": 0.8125,
+     "wins": 13
     },
     "parameters": {
      "cost_bps_per_trade": 5.0,
@@ -56,8 +56,8 @@
     "strategy": "mean_reversion"
    },
    "momentum": {
-    "bars": 251,
-    "first_date": "2025-12-19",
+    "bars": 250,
+    "first_date": "2025-12-23",
     "honesty_boundaries": {
      "authorizes_no_trading": true,
      "computed_from_the_supplied_series_only": true,
@@ -66,19 +66,19 @@
      "no_lookahead_the_signal_is_shifted_one_bar": true,
      "places_no_orders": true
     },
-    "last_date": "2026-12-18",
+    "last_date": "2026-12-21",
     "metrics": {
-     "annualised_return": 0.009816,
-     "buy_and_hold_return": 0.068305,
-     "daily_volatility": 0.004891,
-     "excess_vs_buy_and_hold": -0.058567,
-     "losses": 8,
+     "annualised_return": 0.009579,
+     "buy_and_hold_return": 0.063587,
+     "daily_volatility": 0.004906,
+     "excess_vs_buy_and_hold": -0.054122,
+     "losses": 9,
      "max_drawdown": -0.099439,
-     "sharpe": 0.3465,
-     "time_in_market": 0.4701,
-     "total_return": 0.009738,
-     "trades": 28,
-     "win_rate": 0.4286,
+     "sharpe": 0.3564,
+     "time_in_market": 0.468,
+     "total_return": 0.009465,
+     "trades": 30,
+     "win_rate": 0.4,
      "wins": 6
     },
     "parameters": {
@@ -92,8 +92,8 @@
     "strategy": "momentum"
    },
    "sma_cross": {
-    "bars": 251,
-    "first_date": "2025-12-19",
+    "bars": 250,
+    "first_date": "2025-12-23",
     "honesty_boundaries": {
      "authorizes_no_trading": true,
      "computed_from_the_supplied_series_only": true,
@@ -102,16 +102,16 @@
      "no_lookahead_the_signal_is_shifted_one_bar": true,
      "places_no_orders": true
     },
-    "last_date": "2026-12-18",
+    "last_date": "2026-12-21",
     "metrics": {
-     "annualised_return": 0.033751,
-     "buy_and_hold_return": 0.068305,
-     "daily_volatility": 0.006255,
-     "excess_vs_buy_and_hold": -0.034826,
+     "annualised_return": 0.033889,
+     "buy_and_hold_return": 0.063587,
+     "daily_volatility": 0.006268,
+     "excess_vs_buy_and_hold": -0.030108,
      "losses": 0,
      "max_drawdown": -0.059967,
-     "sharpe": 0.3944,
-     "time_in_market": 0.5418,
+     "sharpe": 0.3952,
+     "time_in_market": 0.544,
      "total_return": 0.033478,
      "trades": 2,
      "win_rate": 1.0,
@@ -129,10 +129,10 @@
    }
   }
  },
- "first_date": "2025-12-19",
- "generated_utc": "2026-12-20T21:57:45+00:00",
- "last_close": 7301.330078,
- "last_date": "2026-12-18",
+ "first_date": "2025-12-23",
+ "generated_utc": "2026-12-23T13:56:30+00:00",
+ "last_close": 7349.160156,
+ "last_date": "2026-12-21",
  "paper_only": true,
  "places_no_orders": true,
  "real_money_authorized": false,
