@@ -844,7 +844,7 @@
       "event": "Auto-Audit Attention Required",
       "lane": "EMPIRE AUTO-UPDATE",
       "status": "ERROR",
-      "ts": 1798006105.174109
+      "ts": 1798006175.438976
     },
     "ab1c448e3f9c8d2a5786500d": {
       "event": "Pipeline Error",
