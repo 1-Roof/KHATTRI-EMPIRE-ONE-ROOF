@@ -1193,6 +1193,22 @@ class ScopedMetadataTests(unittest.TestCase):
             '.github/workflows/daily-review-report.yml',
             '.github/workflows/market-warehouse-sync.yml',
         }
+        expected_changes |= {
+            # Bootstrap #806: painted stills and scene plans for the window-seat
+            # and power-cut Instagram topics.
+            'instagram/production/keyframes/ig-nostalgia-powercut-01/s1.jpg',
+            'instagram/production/keyframes/ig-nostalgia-powercut-01/s2.jpg',
+            'instagram/production/keyframes/ig-nostalgia-powercut-01/s3.jpg',
+            'instagram/production/keyframes/ig-nostalgia-powercut-01/s4.jpg',
+            'instagram/production/keyframes/ig-nostalgia-powercut-01/s5.jpg',
+            'instagram/production/keyframes/ig-nostalgia-powercut-01/scenes.json',
+            'instagram/production/keyframes/ig-relation-lastseat-01/s1.jpg',
+            'instagram/production/keyframes/ig-relation-lastseat-01/s2.jpg',
+            'instagram/production/keyframes/ig-relation-lastseat-01/s3.jpg',
+            'instagram/production/keyframes/ig-relation-lastseat-01/s4.jpg',
+            'instagram/production/keyframes/ig-relation-lastseat-01/s5.jpg',
+            'instagram/production/keyframes/ig-relation-lastseat-01/scenes.json',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.

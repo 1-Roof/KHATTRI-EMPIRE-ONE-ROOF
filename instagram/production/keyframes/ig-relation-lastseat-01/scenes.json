@@ -1,0 +1,57 @@
+[
+ {
+  "frame": "s1.jpg",
+  "hold": 3.2,
+  "caption": "Nobody fights you for it anymore",
+  "rain": 0,
+  "steam": null,
+  "lamp": [
+   0.78,
+   0.18
+  ]
+ },
+ {
+  "frame": "s2.jpg",
+  "hold": 3.6,
+  "caption": "Two kids. One window seat.",
+  "rain": 0,
+  "steam": null,
+  "lamp": [
+   0.85,
+   0.15
+  ]
+ },
+ {
+  "frame": "s3.jpg",
+  "hold": 3.6,
+  "caption": "He always let you win",
+  "rain": 0,
+  "steam": null,
+  "lamp": [
+   0.88,
+   0.18
+  ]
+ },
+ {
+  "frame": "s4.jpg",
+  "hold": 3.8,
+  "caption": "Now you live in different cities",
+  "rain": 0,
+  "steam": null,
+  "lamp": [
+   0.8,
+   0.2
+  ]
+ },
+ {
+  "frame": "s5.jpg",
+  "hold": 4.4,
+  "caption": "Call him. He would still let you win.",
+  "rain": 0,
+  "steam": null,
+  "lamp": [
+   0.8,
+   0.25
+  ]
+ }
+]

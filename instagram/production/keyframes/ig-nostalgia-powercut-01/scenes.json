@@ -1,0 +1,77 @@
+[
+ {
+  "frame": "s1.jpg",
+  "hold": 3.2,
+  "caption": "The best evenings started with a power cut",
+  "rain": 0.5,
+  "steam": [
+   0.32,
+   0.4
+  ],
+  "lamp": [
+   0.05,
+   0.12
+  ]
+ },
+ {
+  "frame": "s2.jpg",
+  "hold": 3.8,
+  "caption": "The whole street came outside",
+  "rain": 0,
+  "steam": null,
+  "lamp": [
+   0.5,
+   0.57
+  ]
+ },
+ {
+  "frame": "s3.jpg",
+  "hold": 2.0,
+  "caption": "Every elder had one ghost story",
+  "rain": 0,
+  "steam": [
+   0.856,
+   0.64
+  ],
+  "lamp": [
+   0.856,
+   0.62
+  ]
+ },
+ {
+  "frame": "s3.jpg",
+  "hold": 2.0,
+  "caption": "...and the whole lane went quiet",
+  "rain": 0,
+  "steam": [
+   0.856,
+   0.64
+  ],
+  "lamp": [
+   0.856,
+   0.62
+  ]
+ },
+ {
+  "frame": "s4.jpg",
+  "hold": 3.6,
+  "caption": "When the light came back, everybody cheered",
+  "rain": 0,
+  "steam": null,
+  "lamp": [
+   0.07,
+   0.1
+  ]
+ },
+ {
+  "frame": "s5.jpg",
+  "hold": 4.4,
+  "caption": "Now the lights never go out. Nobody comes out.",
+  "rain": 0,
+  "steam": null,
+  "lamp": [
+   0.65,
+   0.08
+  ]
+ }
+]
