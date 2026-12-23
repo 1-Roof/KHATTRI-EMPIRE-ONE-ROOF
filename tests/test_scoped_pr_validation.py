@@ -1187,6 +1187,12 @@ class ScopedMetadataTests(unittest.TestCase):
             'toonbaazi/production/fb-packaging-spec.md',
             'toonbaazi/series-canon.json',
         }
+        expected_changes |= {
+            # Bootstrap #805: the last three workflows that commit to main directly.
+            '.github/workflows/channel-branding-generate.yml',
+            '.github/workflows/daily-review-report.yml',
+            '.github/workflows/market-warehouse-sync.yml',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.
