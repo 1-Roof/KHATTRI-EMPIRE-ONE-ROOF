@@ -4,7 +4,10 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -29,8 +32,11 @@ def test_dispatch_fast_all_lanes():
     assert any(row["publish_authorized"] is False for row in channels.values())
     assert channels["ch3"]["research_feed_wiring"]["code_present"] is True
     assert channels["ch3"]["research_feed_wiring"]["workflow_invokes_feed"] is True
-    assert channels["ch3"]["research_feed_wiring"]["live_fetch_verified"] is False
-    assert "fresh fetch receipt missing/invalid" in channels["ch3"]["blocker"]
+    # The committed receipt is valid for 72 hours and for one exact draft, so either
+    # answer can be true today. It must agree with its own failure list.
+    wiring = channels["ch3"]["research_feed_wiring"]
+    assert wiring["live_fetch_verified"] is (not wiring["receipt_failures"])
+    assert channels["ch3"]["publish_authorized"] is False
     assert "account production blocked" in p.stdout
     assert p.returncode == 0
 
@@ -56,6 +62,27 @@ def test_council_fails_closed_if_behavioral_duties_do_not_run(monkeypatch):
     assert result["ok"] is False
     assert result["checks"]["failure_investigator_tests_passed"] is False
     assert result["checks"]["executioner_refusal_tests_passed"] is False
+
+
+@pytest.mark.parametrize("verified, blocker", [
+    (False, "fresh fetch receipt missing/invalid"),
+    (True, "independent source truth review remains unverified"),
+])
+def test_ch3_stays_blocked_with_and_without_a_fetch_receipt(tmp_path, monkeypatch, verified, blocker):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import empire_agent_dispatch as ad
+
+    (tmp_path / "production-readiness.json").write_text(json.dumps({
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(), "lanes": [{
+        "lane": "CH3", "live_state": "BLOCKED_OPERATIONAL", "publish_authorized": False,
+        "blocker": "no live research feed wired yet"}]}), encoding="utf-8")
+    monkeypatch.setattr(ad, "STATE", tmp_path)
+    monkeypatch.setattr(ad, "ch3_feed_wiring", lambda _root: {
+        "code_present": True, "workflow_invokes_feed": True,
+        "live_fetch_verified": verified, "receipt_failures": []})
+    row = ad.channel_teams(fast=True)["production_status"]["ch3"]
+    assert blocker in row["blocker"]
+    assert row["publish_authorized"] is False
 
 
 def test_ch3_feed_wiring_is_structural_not_live_fetch_proof(tmp_path):

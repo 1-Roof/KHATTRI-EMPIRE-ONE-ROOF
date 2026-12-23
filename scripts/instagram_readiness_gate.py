@@ -62,15 +62,17 @@ MILESTONES: tuple[tuple[str, int, str, tuple[str, ...], str], ...] = (
 )
 
 
-def _declared_artifact_exists(root: Path, doc: dict) -> bool:
-    """A manifest that names a rendered video must point at a real file.
+def _declared_artifact_exists(root: Path, doc: dict, key: str) -> bool:
+    """A manifest that names a video or its draft must point at a real file.
 
     Without this, a manifest whose ``video_path`` was never rendered counts as
     proof of a produced post. That is exactly the kind of paper-only evidence
     this gate exists to refuse, so a declared path is checked on disk: it must
-    exist, sit inside the repository, and carry real bytes.
+    exist, sit inside the repository, and carry real bytes. The draft counts too:
+    the owner rejected the first post and its draft was deleted, but the video
+    stayed in Git and kept this gate at 100.
     """
-    declared = doc.get("video_path")
+    declared = doc.get(key)
     if not isinstance(declared, str) or not declared.strip():
         return False
     candidate = (root / declared).resolve()
@@ -92,9 +94,8 @@ def _json_milestone_met(root: Path, path: Path, required_keys: tuple[str, ...]) 
         return False
     if not isinstance(doc, dict) or not all(key in doc for key in required_keys):
         return False
-    if "video_path" in doc:
-        return _declared_artifact_exists(root, doc)
-    return True
+    return all(_declared_artifact_exists(root, doc, key)
+               for key in ("video_path", "source_draft") if key in doc)
 
 
 def _script_milestone_met(path: Path) -> bool:

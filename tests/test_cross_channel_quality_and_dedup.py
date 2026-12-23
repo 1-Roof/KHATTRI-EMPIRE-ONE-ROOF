@@ -122,9 +122,9 @@ class CrossChannelQualityAndDedupTests(unittest.TestCase):
                 "instagram_content_pipeline.py", "instagram_posting_automation.py", "instagram_quality_gate.py",
             ):
                 (root / "scripts" / sname).write_text((ROOT / "scripts" / sname).read_text(encoding="utf-8"), encoding="utf-8")
-            # The readiness gates now refuse to score a manifest whose declared
-            # render is absent (2026-12-08), so these fixtures materialize the
-            # file each manifest points at. Otherwise readiness -- not the
+            # The readiness gates refuse to score a manifest whose declared
+            # render or draft is absent, so these fixtures materialize the
+            # files each manifest points at. Otherwise readiness -- not the
             # strict media QC this test is about -- would be the first refusal
             # and the assertions below would never be reached.
             for manifest_rel in (
@@ -132,9 +132,11 @@ class CrossChannelQualityAndDedupTests(unittest.TestCase):
                 "instagram/production/first-post-manifest.json",
             ):
                 manifest_doc = json.loads((ROOT / manifest_rel).read_text(encoding="utf-8"))
-                declared = root / manifest_doc["video_path"]
-                declared.parent.mkdir(parents=True, exist_ok=True)
-                declared.write_bytes(b"rendered-fixture-bytes")
+                for key in ("video_path", "source_draft"):
+                    if key in manifest_doc:
+                        declared = root / manifest_doc[key]
+                        declared.parent.mkdir(parents=True, exist_ok=True)
+                        declared.write_bytes(b"rendered-fixture-bytes")
                 (root / manifest_rel).write_text(
                     json.dumps(manifest_doc), encoding="utf-8"
                 )

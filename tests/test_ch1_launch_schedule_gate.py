@@ -2456,16 +2456,19 @@ class DaemonAuditSeesRealFilesTests(unittest.TestCase):
 
     def setUp(self) -> None:
         self.tmp = Path(tempfile.mkdtemp())
-        # The audit asks for the Owner's explicit acknowledgement before it judges
-        # anything real; without this every test would stop at R-OWNER.
-        self._prev_allow = os.environ.get("KHATTRI_ENGINE_ALLOW")
+        # The audit asks for the Owner's explicit acknowledgement and refuses a
+        # GitHub runner before it judges anything real; without these every test
+        # would stop at R-OWNER or R-CI.
+        self._saved = {k: os.environ.get(k) for k in ("GITHUB_ACTIONS", "KHATTRI_ENGINE_ALLOW")}
+        os.environ.pop("GITHUB_ACTIONS", None)
         os.environ["KHATTRI_ENGINE_ALLOW"] = "YES_I_AM_THE_OWNER"
 
     def tearDown(self) -> None:
-        if self._prev_allow is None:
-            os.environ.pop("KHATTRI_ENGINE_ALLOW", None)
-        else:
-            os.environ["KHATTRI_ENGINE_ALLOW"] = self._prev_allow
+        for key, value in self._saved.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def _audit(self, **kwargs):

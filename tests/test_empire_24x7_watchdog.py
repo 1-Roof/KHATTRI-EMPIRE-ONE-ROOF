@@ -162,8 +162,32 @@ class Empire24x7WatchdogTests(unittest.TestCase):
         self.assertEqual(triage["channels"]["CH2"]["retention_flag"], "NOT_REPORTED")
         self.assertFalse(triage["honesty_boundaries"]["collector_added"])
 
+    @staticmethod
+    def _snapshot(healthy: int) -> dict:
+        """The repository's snapshot, with this many of 6 logins working.
+
+        state/token-lifecycle-status.json is rewritten every few hours from the
+        real logins, so a dead login changed the score this file expects.
+        """
+        real = watchdog._safe_load_json
+
+        def load(path: Path) -> dict:
+            if path.name == "token-lifecycle-status.json":
+                return {"ok": healthy == 6, "configured_count": 6, "healthy_count": healthy}
+            return real(path)
+
+        with mock.patch.object(watchdog, "_safe_load_json", load):
+            return watchdog.collect_snapshot(skip_network=True)
+
+    def test_a_dead_login_lowers_the_overall_score(self) -> None:
+        good, bad = (self._snapshot(n)["sovereign_intel"]["empire_progress"] for n in (6, 4))
+        self.assertEqual(good["infra_pct"], 100)
+        self.assertLess(bad["infra_pct"], 100)
+        self.assertLess(bad["overall_pct"], good["overall_pct"])
+        self.assertEqual(bad["production_avg_pct"], good["production_avg_pct"])
+
     def test_offline_snapshot_and_scifi_hud_formatting(self) -> None:
-        snap = watchdog.collect_snapshot(skip_network=True)
+        snap = self._snapshot(healthy=6)
         self.assertEqual(snap["schema"], "KHATTRI_EMPIRE_24X7_WATCHDOG_V2")
         self.assertTrue(snap["render"]["ok"])
         self.assertIs(snap["honesty_boundaries"]["calls_telegram_get_updates"], False)

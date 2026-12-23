@@ -102,6 +102,29 @@ class Ch1OwnerReceiptGateTests(unittest.TestCase):
 if __name__=='__main__':unittest.main()
 
 
+def _materialize_in_a_copy(receipt, pin):
+    """Run the real script on a copy of what it reads.
+
+    It writes the owner receipt and pin into state/. In the real checkout those
+    paths hold the owner's own files: a test must not replace or delete them, and
+    must not leave the documented sample behind, which other tests then score as
+    a verified CH1.
+    """
+    import os
+    import shutil
+    import subprocess
+    import sys
+    with tempfile.TemporaryDirectory() as temp:
+        for name in ("scripts", "config", "state", "channel1-dark-v3", "bridge"):
+            if (ROOT / name).is_dir():
+                shutil.copytree(ROOT / name, Path(temp) / name, ignore=shutil.ignore_patterns(
+                    "__pycache__", "ch1-owner-control-receipt.json", "ch1-independent-channel-pin.json"))
+        env = dict(os.environ, CH1_OWNER_RECEIPT_JSON=json.dumps(receipt),
+                   CH1_CHANNEL_PIN_JSON=json.dumps(pin))
+        return subprocess.run([sys.executable, "-B", "scripts/ch1_materialize_owner_state.py"],
+                              cwd=temp, env=env, capture_output=True, text=True, timeout=120)
+
+
 class DocumentedTemplateDriftTests(unittest.TestCase):
     """The copy-paste templates in docs must stay valid against the real gate.
 
@@ -149,9 +172,6 @@ class DocumentedTemplateDriftTests(unittest.TestCase):
 
     def test_documented_template_actually_verifies_end_to_end(self):
         """Run the real materialize + gate path with the documented templates."""
-        import os
-        import subprocess
-        import sys
         receipt = self._documented_receipt()
         pin = self._documented_pin()
         # observed_at is fixed in the docs; refresh it so the 90-day rule holds
@@ -180,38 +200,18 @@ class DocumentedTemplateDriftTests(unittest.TestCase):
             raise unittest.SkipTest(
                 "prerequisites absent in this checkout (" + ", ".join(missing)
                 + "); schema assertions cover the contract instead")
-        env = dict(os.environ,
-                   CH1_OWNER_RECEIPT_JSON=json.dumps(receipt),
-                   CH1_CHANNEL_PIN_JSON=json.dumps(pin))
-        state_dir = ROOT / "state"
-        created_dir = not state_dir.is_dir()
-        state_dir.mkdir(parents=True, exist_ok=True)
-        written = [state_dir / "ch1-owner-control-receipt.json",
-                   state_dir / "ch1-independent-channel-pin.json"]
+        proc = _materialize_in_a_copy(receipt, pin)
         try:
-            proc = subprocess.run(
-                [sys.executable, "scripts/ch1_materialize_owner_state.py"],
-                cwd=ROOT, env=env, capture_output=True, text=True, timeout=120)
-            try:
-                out = json.loads(proc.stdout)
-            except ValueError as exc:
-                self.fail(f"materialize printed no JSON (rc={proc.returncode}): "
-                          f"stdout={proc.stdout[:400]!r} stderr={proc.stderr[:400]!r}")
-                raise AssertionError from exc
-            self.assertEqual(proc.returncode, 0,
-                             f"documented templates do not verify: {out}")
-            self.assertTrue(out["readonly_control_ready"])
-            self.assertEqual(out["owner_receipt_state"], "VERIFIED_READ_ONLY_OWNER_CONTROL")
-            self.assertFalse(out["activation_ready"], "activation must stay false by design")
-        finally:
-            for path in written:
-                if path.exists():
-                    path.unlink()
-            if created_dir:
-                try:
-                    state_dir.rmdir()
-                except OSError:
-                    pass
+            out = json.loads(proc.stdout)
+        except ValueError as exc:
+            self.fail(f"materialize printed no JSON (rc={proc.returncode}): "
+                      f"stdout={proc.stdout[:400]!r} stderr={proc.stderr[:400]!r}")
+            raise AssertionError from exc
+        self.assertEqual(proc.returncode, 0,
+                         f"documented templates do not verify: {out}")
+        self.assertTrue(out["readonly_control_ready"])
+        self.assertEqual(out["owner_receipt_state"], "VERIFIED_READ_ONLY_OWNER_CONTROL")
+        self.assertFalse(out["activation_ready"], "activation must stay false by design")
 
 
 class MaterializePrerequisiteTests(unittest.TestCase):
@@ -246,9 +246,6 @@ class MaterializePrerequisiteTests(unittest.TestCase):
 
     def test_missing_prerequisite_is_not_reported_as_a_secret_problem(self):
         """A missing state file must not look like invalid owner secrets."""
-        import os
-        import subprocess
-        import sys
         # The integration path needs the full CONTROL_PATHS gate chain; a
         # scoped runner without it can neither run nor disprove anything here.
         needed = [ROOT / "scripts" / "ch1_control_gate.py",
@@ -256,32 +253,11 @@ class MaterializePrerequisiteTests(unittest.TestCase):
         if not all(p.is_file() for p in needed):
             raise unittest.SkipTest("full gate chain not present in this checkout")
         if (ROOT / "state" / "laptop-installation-status.json").is_file():
-            # hide it only for this subprocess via a temp root copy is expensive;
-            # instead assert the documented distinction directly on the helper.
-            env = dict(os.environ,
-                       CH1_OWNER_RECEIPT_JSON=json.dumps(self._receipt()),
-                       CH1_CHANNEL_PIN_JSON=json.dumps(self._pin()))
-            proc = subprocess.run([sys.executable, "scripts/ch1_materialize_owner_state.py"],
-                                  cwd=ROOT, env=env, capture_output=True, text=True, timeout=120)
+            proc = _materialize_in_a_copy(self._receipt(), self._pin())
             out = json.loads(proc.stdout)
             # with prerequisites present it verifies; the state name must never
             # be the secrets-related one
             self.assertNotIn(out["state"], ("SECRETS_NOT_SET", "SECRETS_INVALID"))
-            # Never delete a real owner file to clean up after a test. On a live
-            # checkout those two paths hold the owner's verified receipt and pin;
-            # removing them silently drops a verified channel back to ATTENTION,
-            # which is exactly what happened before this guard existed.
-            for path in (ROOT / "state" / "ch1-owner-control-receipt.json",
-                         ROOT / "state" / "ch1-independent-channel-pin.json"):
-                if path.exists():
-                    try:
-                        written_by_this_test = path.read_bytes() in (
-                            json.dumps(self._receipt()).encode(), json.dumps(self._pin()).encode(),
-                        )
-                    except OSError:
-                        written_by_this_test = False
-                    if written_by_this_test:
-                        path.unlink()
         else:
             raise unittest.SkipTest("prerequisite already absent; covered by the skip case")
 

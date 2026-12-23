@@ -128,6 +128,22 @@ class TestInstagramReadinessGate(unittest.TestCase):
                 self.assertEqual(line["earned"], expected)
                 self.assertEqual(report["earned"], 80 + expected)
 
+    def test_a_video_whose_declared_draft_was_deleted_is_not_a_ready_post(self):
+        for draft_exists, expected in ((False, 0), (True, 20)):
+            with self.subTest(draft_exists=draft_exists), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                post = root / "instagram" / "production"
+                post.mkdir(parents=True)
+                (post / "reel.mp4").write_bytes(b"\x00\x00\x00\x18ftypmp42")
+                if draft_exists:
+                    (post / "draft.json").write_text("{}")
+                (post / "first-post-manifest.json").write_text(json.dumps({
+                    "post_id": "p1", "produced_by": "pipeline", "qc_state": "pass",
+                    "video_path": "instagram/production/reel.mp4",
+                    "source_draft": "instagram/production/draft.json",
+                }))
+                self.assertEqual(gate.evaluate(root)["earned"], expected)
+
     def test_declared_video_path_outside_repository_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -197,6 +197,13 @@ class MetadataInventoryTests(unittest.TestCase):
 
 
 class CommandTests(unittest.TestCase):
+    def setUp(self):
+        # With a system language set, argparse itself looks for translation files
+        # and would trip the "unexpected stat" guards below.
+        env = patch.dict(os.environ, {"LANGUAGE": "C"})
+        env.start()
+        self.addCleanup(env.stop)
+
     def test_non_windows_blocks_before_probing_drives(self):
         errors = io.StringIO()
         with patch.object(inventory.sys, "platform", "linux"), \
