@@ -29,15 +29,15 @@
 | # | Kaam | Asli (verified) | Saboot | Missing cheezein | Duplicates | Status | % (asli) |
 |---|---|---|---|---|---|---|---|
 | 1 | Dropbox public link band + fresh backup | 1 public link mila, band kiya; dobara ginti 0. Repo ka backup, restore test pass. Dropbox ki akeli 2 videos + 66 reference photos ki copy Drive par | Drive `EMPIRE-FRESH-BACKUP-2026-12-23`: repo tar sha256 `25ca30c9…83b7`; videos aur 2 photo zip ka sha256 Drive se barabar | Google Site "Unfortunately Human" public hai ya nahi: To verify. Git history sirf 22 Dec wale backup mein, uska restore test baaki | — | Done | 100 |
-| 2 | AUTO-SYNC direction/delete-fail check | Ek hi disha: repo → cloud. Code mein delete call nahi. Overwrite aur fail lookup par duplicate banne ki galti theek ki | `scripts/one_roof_cloud_sync.py`, `tests/test_one_roof_cloud_sync.py`; runs 51346675051, 51355039504 pass | Naya code merge ke baad asli run se dekhna hai | Section 5 | Partial | 0 |
-| 3 | PR #821 | Blocker: 5 files gate ki list mein nahi thi. Uska kaam is PR mein, Instagram narration aur stale-score galti theek karke | `scripts/ch3_nasa_ban_gate.py`, `scripts/build_original_channel_shorts.py` | Merge ka saboot PR ke checks par | — | Partial | 0 |
+| 2 | AUTO-SYNC direction/delete-fail check | Ek hi disha: repo → cloud. Code mein delete call nahi. Overwrite aur fail lookup par duplicate banne ki galti theek ki | `scripts/one_roof_cloud_sync.py`, `tests/test_one_roof_cloud_sync.py`; merge ke baad runs 51443416869 (Drive), 51443422176 (Dropbox) pass | — (test file par: overwrite 0, delete request 0, cloud fail par upload 0) | Section 5 | Done | 100 |
+| 3 | PR #821 | Blocker: 5 files gate ki list mein nahi thi. Uska kaam #822 ke saath merge; Instagram narration aur stale-score galti theek karke | `scripts/ch3_nasa_ban_gate.py`, `scripts/build_original_channel_shorts.py` | —. Merge `ef46a5e5`, 5346 test pass, 0 fail | — | Done | 100 |
 | 4 | Master Brain pakka | Ek hi brain. Live jaanch FAIL=0. AI ne asli jawab diya (Gemini). Galat chetavni theek ki | `scripts/brain_chain_proof.py`, `state/ai-brain-proof.json` | Facebook, CH2 aur token lane abhi laal | — | Done | 100 |
 | 5 | Duplicates safai | List bani, kuch delete nahi hua | Section 5 | Owner GO, quarantine, alag checker | 4 jodi repo mein, 3 cloud mein | Partial | 0 |
 | 6 | Render free fallback | Site jawab de rahi hai (HTTP 200). Bekaar deploy rokne ka marker lag chuka. Free build minutes khatam, 1 January ko reset | `state/one-roof-keepalive.json`, PR #811 | Reset ke baad asli deploy ka saboot | — | Partial | 0 |
-| 7 | Review points 9–12 | 9 (CH1 auto-approve) aur 11 (README) theek. 10 aur 12 sirf naap kar likhe | `scripts/ch1_telegram_publish_gate.py`, `README.md` | 10: `control-plane.yml` mein validator ki poori copy. 12: repo ~1.56 GB | 10 | Partial | 0 |
+| 7 | Review points 9–12 | 9 (CH1 auto-approve) aur 11 (README) theek. 10: validator ki copy jaan-boojh kar hai (checkout se pehle chalti hai) aur test dono ko barabar rakhta hai, isliye rehne di. 12: 1.56 GB mein 1.26 GB sirf CH3 ki ek video ke 248 purane version | `scripts/ch1_telegram_publish_gate.py`, `README.md`, `tests/test_scoped_pr_validation.py:1342`, `git rev-list --objects HEAD`. Nayi CH3 copy 28.4 MB se ghatkar 0.9–2.3 MB | 12: purani history chhoti karna = delete, isliye owner GO chahiye | — | Partial | 0 |
 | 8 | Overall % file | Yahi file, Section 6 | `docs/EMPIRE-AUDIT-STATUS.md` | — | — | Done | 100 |
 | 9 | Policy vs code takraav | CH1 auto-approve hataya. NASA feed, plan aur render se pehle ka gate theek. "Not Your Type" reference hata | `scripts/ch3_live_feed.py`, `.github/workflows/ch3-daily-produce.yml`, `config/platform-plan-mapping.json` | CH2 gate EP01 accept ke baad har episode khud approve karta hai (owner ka likha grant), publish lock use rokta hai. `toonbaazi/reference-registry.json` mein purane naam record ke roop mein | — | Done | 100 |
-| 10 | Dependabot #816/#817/#818 | Is kaam ke merge ke baad ek-ek karke | PR #816, #817, #818 | Teeno update | — | Sirf Likha | 0 |
+| 10 | Dependabot #816/#817/#818 | #816 aur #817 ka update main par (#823, #824), dono par 5346 test pass. #818 nahi kiya: naya scipy Python 3.12 maangta hai, tests 3.11 par chalte hain | PR #816, #817, #818 | #818: pehle test ka Python badalna hoga. Channel render 3.12 par hain, unhe naya scipy pehle se milta hai | — | Partial | 0 |
 | 11 | Login/token | 6 mein 4 theek. Instagram aur Facebook: password badla, isliye login toota | `state/token-lifecycle-status.json` (19:36 UTC) | Owner ko Facebook par ek baar login karke dobara Allow karna hai | — | Partial | 0 |
 
 ## 2. Channels
@@ -48,7 +48,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | CH1 Unfortunately Human | MEMORIA feel (likha hai, A/V naap nahi) | Engine hai | Engine hai | Missing (24 fps engine) | Drive par EP01 A/B/C | Publish band; har video par owner tap | `scripts/ch1_daily_autopilot.py` | Asli 60 fps, aaj ki poori A/V review | — | Partial | 0 |
 | CH2 Toonbaazi | Hard Toonz (config theek) | EP01 hai | EP01 mein hai | Missing (24 fps, 449 s) | Drive par drafts | Nahi: pre-render gate rokta hai (run 51335568884) | `toonbaazi/output/tb-s01e01/` | Asli 60 fps, agla episode | PROFESSOR voice 2 copy | Partial | 0 |
-| CH3 Starlit Beyond Orbit | Space Between Stars | Current draft abhi NASA ka hai | Hai | Missing (24 fps, 44.1 s) | To verify | Nahi: NASA gate fail | `python scripts/ch3_nasa_ban_gate.py` | Bina NASA ka naya draft, citation, rights | Draft 2 copy (workflow khud banata hai) | Partial | 0 |
+| CH3 Starlit Beyond Orbit | Space Between Stars | ESA ki khabar, NASA ka naam 0 baar | Hai | Missing (24 fps, 32.7 s) | To verify | NASA gate pass. Publish band | `python scripts/ch3_nasa_ban_gate.py`, run 51443426821 | Asli 60 fps, rights record. `config/channel-agent-teams.json` mein purana naam "Starlit Beyond Star" | Draft 2 copy (workflow khud banata hai) | Partial | 0 |
 | Instagram Memory Flix | 66 owner photos, 2 pilot videos | Hai | Scene dialogue + music clips | Missing (12 fps, 6.0 s) | To verify | Login toota | `instagram/production/rendered/IG-DAILY-LATEST.mp4` | Asli 60 fps, login | — | Partial | 0 |
 | Facebook Toonbaazi | CH2 se alag | Notice-board script hai | Review copy | Missing | Missing | Nahi: login (run 51362000941) | `scripts/build_original_channel_shorts.py` | Page binding, owner GO, login | — | Partial | 0 |
 | Trading (paper-only) | — | — | — | — | — | Paper-only; asli order ka raasta nahi | `state/trading-paper-monitor.json`, `state/trading-paper-ledger.jsonl` (5 entries) | Lambi paper history | — | Done | 100 |
@@ -91,7 +91,7 @@ Owner → AI brain / assistant → orchestrator → agents.
 
 - [x] **Fresh backup** — Drive `EMPIRE-FRESH-BACKUP-2026-12-23`
 - [ ] **Guarantee surety** — hash dekha; har location ki jaanch baaki
-- [ ] **Quarantine** — kuch move nahi hua
+- [ ] **Quarantine** — kuch move nahi hua. Sync apne folder ki file dobara bana deta hai, isliye GO ke baad sync folder wali copy rakhni hai aur doosri quarantine karni hai
 - [ ] **Checker alag** — baaki
 - [ ] **Owner GO** — nahi mila
 
@@ -110,11 +110,11 @@ Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
 
 | Area | Total | Done (asli) | Partial | Sirf likha | Missing | % (asli) | % (likha hua) |
 |---|---|---|---|---|---|---|---|
-| Kamiyan (Priority) | 11 | 4 | 6 | 1 | 0 | 36.4 | 100.0 |
+| Kamiyan (Priority) | 11 | 6 | 5 | 0 | 0 | 54.5 | 100.0 |
 | Channels | 6 | 1 | 5 | 0 | 0 | 16.7 | 100.0 |
 | Agents / Hierarchy | 12 | 5 | 4 | 2 | 1 | 41.7 | 91.7 |
 | Tooling / Infra | 10 | 1 | 6 | 0 | 3 | 10.0 | 70.0 |
-| **Total** | 39 | 11 | 21 | 3 | 4 | **28.2** | **89.7** |
+| **Total** | 39 | 13 | 20 | 2 | 4 | **33.3** | **89.7** |
 
 - `% (asli) = Done ÷ Total × 100`
 - `% (likha hua) = (Done + Partial + Sirf likha) ÷ Total × 100`
@@ -129,6 +129,11 @@ Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
 | 4 | Master Brain FAIL=0 | `python scripts/brain_chain_proof.py --detective --live` | 2026-12-23 |
 | 5 | Video fps | mp4 header: EP01 24, CH3 24, Instagram 12 | 2026-12-23 |
 | 6 | Publish band | `config/owner-publish-lock.json` = LOCKED, 5 lane `false` | 2026-12-23 |
+| 7 | PR #822, #821 merged | `ef46a5e5`; run 51441413407: 5346 pass, 0 fail | 2026-12-23 |
+| 8 | Sync ne na overwrite kiya, na nayi copy banayi | Drive aur Dropbox folder: wahi 2 file, wahi id aur time | 2026-12-23 |
+| 9 | Delete-fail test (sirf test file) | Asli sync script, nakli cloud: 6 step, DELETE request 0, pehli file jaisi ki taisi | 2026-12-23 |
+| 10 | Dependabot #816, #817 | Merge #823, #824; hash PyPI se barabar | 2026-12-23 |
+| 11 | #818 fail hota hai | run 51446082456; pip: Python 3.11 ke liye scipy 1.18.1 nahi hai | 2026-12-23 |
 
 ## 8. Rukavat — sirf owner kar sakta hai
 
@@ -142,8 +147,8 @@ Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
 
 | # | Action | Kaun | Kab |
 |---|---|---|---|
-| 1 | Merge ke baad dono sync chalana | Agent | 2026-12-23 |
-| 2 | Dependabot #816, #817, #818 ek-ek karke | Agent | 2026-12-23 |
-| 3 | CH3 ka bina-NASA draft | Autopilot | Agla daily run |
-| 4 | Render deploy ki jaanch | Agent | 1 January ke baad |
+| 1 | Facebook par login karke Allow | Owner | Jab time ho |
+| 2 | Duplicates: GO ke baad 30 din quarantine | Owner GO, phir agent | GO par |
+| 3 | Render deploy ki jaanch | Agent | 1 January ke baad |
+| 4 | CH2 ka pre-render gate theek | Agent | Agla kaam |
 | 5 | Asli 60 fps frame-by-frame pilot | Agent | Agla kaam |
