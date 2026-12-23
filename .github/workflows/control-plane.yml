@@ -360,7 +360,7 @@ jobs:
           # control loosening; publishing stays LOCKED by the owner file.
           BOOTSTRAP_PR = 815
           BOOTSTRAP_BRANCH = 'arena/3d781837-khattri-empire-one-roof'
-          BOOTSTRAP_BASE = '2ff159e8ab79664db13ad5ec6a869ca97e236d4e'
+          BOOTSTRAP_BASE = '6206a2fa497885949c3cf672ac22bb6a9000d813'
           BOOTSTRAP_BASE_CONTROL_BLOBS = {
               '.github/workflows/control-plane.yml': ('100644', 'blob', '546c4fa6bda02f5edd2ed7b0d1e69a8d934a54fc'),
               '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
