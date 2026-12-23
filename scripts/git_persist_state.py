@@ -17,6 +17,12 @@ from pathlib import Path
 from typing import Any
 
 
+# Render rebuilds the worker image on every push to main and does not read
+# [skip ci]. State commits change nothing worth a build, and hundreds a day used
+# up the month's free build minutes.
+SKIP_DEPLOY = "[skip render]"
+
+
 def _run(cmd: list[str], *, cwd: Path, check: bool = True) -> subprocess.CompletedProcess[str]:
     return subprocess.run(cmd, cwd=str(cwd), capture_output=True, text=True, check=check)
 
@@ -189,6 +195,9 @@ def persist_state(
 
     _run(["git", "config", "user.name", "github-actions[bot]"], cwd=cwd, check=False)
     _run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], cwd=cwd, check=False)
+
+    if SKIP_DEPLOY not in message:
+        message = f"{message} {SKIP_DEPLOY}"
 
     last_err = ""
     for attempt in range(1, max_attempts + 1):
