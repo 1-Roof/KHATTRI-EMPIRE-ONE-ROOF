@@ -1,6 +1,5 @@
 {
   "used_topic_ids": [
-    "zeigarnik-effect",
     "anchoring-bias",
     "scarcity-principle",
     "cognitive-dissonance",
@@ -82,6 +81,7 @@
     "intermittent-reinforcement",
     "negging",
     "confirmation-bias",
-    "dunning-kruger"
+    "dunning-kruger",
+    "zeigarnik-effect"
   ]
 }

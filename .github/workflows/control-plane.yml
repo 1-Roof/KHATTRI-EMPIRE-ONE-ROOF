@@ -360,12 +360,12 @@ jobs:
           # protected-read, or history gates.
           BOOTSTRAP_PR = 820
           BOOTSTRAP_BRANCH = 'arena/db7c6669-khattri-empire-one-roof'
-          BOOTSTRAP_BASE = '6206a2fa497885949c3cf672ac22bb6a9000d813'
+          BOOTSTRAP_BASE = 'ad09493c9616f8ec3ad571d4119c6b8f764e4652'
           BOOTSTRAP_BASE_CONTROL_BLOBS = {
-              '.github/workflows/control-plane.yml': ('100644', 'blob', '546c4fa6bda02f5edd2ed7b0d1e69a8d934a54fc'),
+              '.github/workflows/control-plane.yml': ('100644', 'blob', '7ef122d2a3156962856430d9e6c58786d9a9d95c'),
               '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
               '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-              'scripts/scoped_pr_validation.py': ('100644', 'blob', 'f119c80775909fc191a8b42ef0f1567c4238ede1'),
+              'scripts/scoped_pr_validation.py': ('100644', 'blob', 'd0ede2da7d6e10a369e11de8c8cf5a595296b688'),
               'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
           }
           BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -772,12 +772,18 @@ jobs:
               'instagram/production/keyframes/ig-nostalgia-powercut-01/s4.jpg',
               'instagram/production/keyframes/ig-nostalgia-powercut-01/s5.jpg',
               'instagram/production/keyframes/ig-nostalgia-powercut-01/scenes.json',
+              'instagram/production/keyframes/ig-nostalgia-powercut-01/d1.mp3',
+              'instagram/production/keyframes/ig-nostalgia-powercut-01/d2.mp3',
+              'instagram/production/keyframes/ig-nostalgia-powercut-01/d3.mp3',
               'instagram/production/keyframes/ig-relation-lastseat-01/s1.jpg',
               'instagram/production/keyframes/ig-relation-lastseat-01/s2.jpg',
               'instagram/production/keyframes/ig-relation-lastseat-01/s3.jpg',
               'instagram/production/keyframes/ig-relation-lastseat-01/s4.jpg',
               'instagram/production/keyframes/ig-relation-lastseat-01/s5.jpg',
               'instagram/production/keyframes/ig-relation-lastseat-01/scenes.json',
+              'instagram/production/keyframes/ig-relation-lastseat-01/d1.mp3',
+              'instagram/production/keyframes/ig-relation-lastseat-01/d2.mp3',
+              'instagram/production/keyframes/ig-relation-lastseat-01/d3.mp3',
               'scripts/av_full_video_review_gate.py',
               'scripts/ch2_2d_rig_engine.py',
               'scripts/ch2_ep01_sound_mix.py',
@@ -839,7 +845,7 @@ jobs:
               'scripts/scoped_pr_validation.py': ('100644', 'blob', '93320875f6b3da41d538a3e57ff6ba5748644f1c'),
               'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
           }
-
+          
           SHA = re.compile(r'[0-9a-f]{40}\Z')
           BRANCH = re.compile(r'arena/[A-Za-z0-9_-]{1,80}\Z')
           VALID_PATH = re.compile(r'[A-Za-z0-9._/ -]+\Z')
@@ -1471,12 +1477,18 @@ jobs:
               'instagram/production/keyframes/ig-nostalgia-powercut-01/s4.jpg',
               'instagram/production/keyframes/ig-nostalgia-powercut-01/s5.jpg',
               'instagram/production/keyframes/ig-nostalgia-powercut-01/scenes.json',
+              'instagram/production/keyframes/ig-nostalgia-powercut-01/d1.mp3',
+              'instagram/production/keyframes/ig-nostalgia-powercut-01/d2.mp3',
+              'instagram/production/keyframes/ig-nostalgia-powercut-01/d3.mp3',
               'instagram/production/keyframes/ig-relation-lastseat-01/s1.jpg',
               'instagram/production/keyframes/ig-relation-lastseat-01/s2.jpg',
               'instagram/production/keyframes/ig-relation-lastseat-01/s3.jpg',
               'instagram/production/keyframes/ig-relation-lastseat-01/s4.jpg',
               'instagram/production/keyframes/ig-relation-lastseat-01/s5.jpg',
               'instagram/production/keyframes/ig-relation-lastseat-01/scenes.json',
+              'instagram/production/keyframes/ig-relation-lastseat-01/d1.mp3',
+              'instagram/production/keyframes/ig-relation-lastseat-01/d2.mp3',
+              'instagram/production/keyframes/ig-relation-lastseat-01/d3.mp3',
               'scripts/av_full_video_review_gate.py',
               'scripts/ch2_2d_rig_engine.py',
               'scripts/ch2_ep01_sound_mix.py',
@@ -1673,7 +1685,7 @@ jobs:
               if is_bootstrap_identity(identity):
                   return BOOTSTRAP_ALLOWED_CHANGES | (PR790_PATHS if identity.number == PR790_PR else frozenset())
               return SCOPED_PATHS - CONTROL_PATHS - PR790_PATHS
-
+          
           def validate_identity(identity: Identity) -> None:
               if (not isinstance(identity, Identity) or type(identity.number) is not int or identity.number < 66
                       or identity.number >= 2**31 or not isinstance(identity.branch, str)
@@ -3414,12 +3426,18 @@ jobs:
                                           'instagram/production/keyframes/ig-nostalgia-powercut-01/s4.jpg',
                                           'instagram/production/keyframes/ig-nostalgia-powercut-01/s5.jpg',
                                           'instagram/production/keyframes/ig-nostalgia-powercut-01/scenes.json',
+              'instagram/production/keyframes/ig-nostalgia-powercut-01/d1.mp3',
+              'instagram/production/keyframes/ig-nostalgia-powercut-01/d2.mp3',
+              'instagram/production/keyframes/ig-nostalgia-powercut-01/d3.mp3',
                                           'instagram/production/keyframes/ig-relation-lastseat-01/s1.jpg',
                                           'instagram/production/keyframes/ig-relation-lastseat-01/s2.jpg',
                                           'instagram/production/keyframes/ig-relation-lastseat-01/s3.jpg',
                                           'instagram/production/keyframes/ig-relation-lastseat-01/s4.jpg',
                                           'instagram/production/keyframes/ig-relation-lastseat-01/s5.jpg',
                                           'instagram/production/keyframes/ig-relation-lastseat-01/scenes.json',
+              'instagram/production/keyframes/ig-relation-lastseat-01/d1.mp3',
+              'instagram/production/keyframes/ig-relation-lastseat-01/d2.mp3',
+              'instagram/production/keyframes/ig-relation-lastseat-01/d3.mp3',
                                           'scripts/av_full_video_review_gate.py',
                                           'scripts/ch2_2d_rig_engine.py',
                                           'scripts/ch2_ep01_sound_mix.py',

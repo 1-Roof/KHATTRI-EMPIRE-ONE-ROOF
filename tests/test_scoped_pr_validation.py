@@ -1218,6 +1218,16 @@ class ScopedMetadataTests(unittest.TestCase):
             'tests/test_empire_mistake_ledger.py',
         }
         expected_changes |= {
+            # Bootstrap #815: in-scene dialogue clips for the painted
+            # window-seat and power-cut Instagram topics.
+            'instagram/production/keyframes/ig-nostalgia-powercut-01/d1.mp3',
+            'instagram/production/keyframes/ig-nostalgia-powercut-01/d2.mp3',
+            'instagram/production/keyframes/ig-nostalgia-powercut-01/d3.mp3',
+            'instagram/production/keyframes/ig-relation-lastseat-01/d1.mp3',
+            'instagram/production/keyframes/ig-relation-lastseat-01/d2.mp3',
+            'instagram/production/keyframes/ig-relation-lastseat-01/d3.mp3',
+        }
+        expected_changes |= {
             # Bootstrap #820: tests that already failed on main.
             'tests/test_ch1_launch_schedule_gate.py',
             'tests/test_empire_agent_dispatch.py',

@@ -50,12 +50,12 @@ CONTROL_PATHS = frozenset({
 # protected-read, or history gates.
 BOOTSTRAP_PR = 820
 BOOTSTRAP_BRANCH = 'arena/db7c6669-khattri-empire-one-roof'
-BOOTSTRAP_BASE = '6206a2fa497885949c3cf672ac22bb6a9000d813'
+BOOTSTRAP_BASE = 'ad09493c9616f8ec3ad571d4119c6b8f764e4652'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', '546c4fa6bda02f5edd2ed7b0d1e69a8d934a54fc'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '7ef122d2a3156962856430d9e6c58786d9a9d95c'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'f119c80775909fc191a8b42ef0f1567c4238ede1'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'd0ede2da7d6e10a369e11de8c8cf5a595296b688'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -462,12 +462,18 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'instagram/production/keyframes/ig-nostalgia-powercut-01/s4.jpg',
     'instagram/production/keyframes/ig-nostalgia-powercut-01/s5.jpg',
     'instagram/production/keyframes/ig-nostalgia-powercut-01/scenes.json',
+    'instagram/production/keyframes/ig-nostalgia-powercut-01/d1.mp3',
+    'instagram/production/keyframes/ig-nostalgia-powercut-01/d2.mp3',
+    'instagram/production/keyframes/ig-nostalgia-powercut-01/d3.mp3',
     'instagram/production/keyframes/ig-relation-lastseat-01/s1.jpg',
     'instagram/production/keyframes/ig-relation-lastseat-01/s2.jpg',
     'instagram/production/keyframes/ig-relation-lastseat-01/s3.jpg',
     'instagram/production/keyframes/ig-relation-lastseat-01/s4.jpg',
     'instagram/production/keyframes/ig-relation-lastseat-01/s5.jpg',
     'instagram/production/keyframes/ig-relation-lastseat-01/scenes.json',
+    'instagram/production/keyframes/ig-relation-lastseat-01/d1.mp3',
+    'instagram/production/keyframes/ig-relation-lastseat-01/d2.mp3',
+    'instagram/production/keyframes/ig-relation-lastseat-01/d3.mp3',
     'scripts/av_full_video_review_gate.py',
     'scripts/ch2_2d_rig_engine.py',
     'scripts/ch2_ep01_sound_mix.py',
@@ -1161,12 +1167,18 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'instagram/production/keyframes/ig-nostalgia-powercut-01/s4.jpg',
     'instagram/production/keyframes/ig-nostalgia-powercut-01/s5.jpg',
     'instagram/production/keyframes/ig-nostalgia-powercut-01/scenes.json',
+    'instagram/production/keyframes/ig-nostalgia-powercut-01/d1.mp3',
+    'instagram/production/keyframes/ig-nostalgia-powercut-01/d2.mp3',
+    'instagram/production/keyframes/ig-nostalgia-powercut-01/d3.mp3',
     'instagram/production/keyframes/ig-relation-lastseat-01/s1.jpg',
     'instagram/production/keyframes/ig-relation-lastseat-01/s2.jpg',
     'instagram/production/keyframes/ig-relation-lastseat-01/s3.jpg',
     'instagram/production/keyframes/ig-relation-lastseat-01/s4.jpg',
     'instagram/production/keyframes/ig-relation-lastseat-01/s5.jpg',
     'instagram/production/keyframes/ig-relation-lastseat-01/scenes.json',
+    'instagram/production/keyframes/ig-relation-lastseat-01/d1.mp3',
+    'instagram/production/keyframes/ig-relation-lastseat-01/d2.mp3',
+    'instagram/production/keyframes/ig-relation-lastseat-01/d3.mp3',
     'scripts/av_full_video_review_gate.py',
     'scripts/ch2_2d_rig_engine.py',
     'scripts/ch2_ep01_sound_mix.py',
