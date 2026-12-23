@@ -30,22 +30,30 @@ jobs:
           key: notif-gov-${{ github.run_id }}
           restore-keys: |
             notif-gov-
+      # The council lane runs pytest and the hygiene lane reads YAML.
+      - name: Install what the local checks import
+        run: python -m pip install --quiet --disable-pip-version-check -r requirements-test.txt
       - name: Run one bounded autonomous triage and handoff
         id: cycle
-        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: python3 -B scripts/empire_agent_dispatch_cycle.py --write state/empire-agent-cycle.json
+        run: |
+          rc=0
+          python3 -B scripts/empire_agent_dispatch_cycle.py --write state/empire-agent-cycle.json || rc=$?
+          # 3 = the checks ran but no free model gave a usable answer (shown as a
+          # warning). Anything else that is not 0 is a crash and must stay red.
+          if [ "$rc" -eq 3 ]; then exit 0; fi
+          exit "$rc"
       - name: Upload check and owner-role handoff receipts
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: empire-agent-cycle-${{ github.run_id }}
           path: |
-            state/agent-dispatch-*.json
+            state/agent-dispatch-*-*-*.json
             state/empire-agent-cycle.json
           if-no-files-found: warn
           retention-days: 30

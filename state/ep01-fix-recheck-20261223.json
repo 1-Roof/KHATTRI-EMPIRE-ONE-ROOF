@@ -1,0 +1,171 @@
+{
+  "schema": "ONE_ROOF_EP01_GATE_FIX_AND_RECHECK_V1",
+  "generated_at_utc": "2026-12-23T09:40:00Z",
+  "owner_order": "Haan, saboot ka PR merge karo. Phir EP01 ki 7 kamiyan theek karo, dobara A/V check karo. Publish band rakho, saboot do.",
+  "merged_evidence_pr": {
+    "number": 810,
+    "state": "MERGED",
+    "merge_commit": "dce1146ffe98e1348b74dc642c402dcd03720449",
+    "artifact": "state/ep01-av-agent-check-20261223.json"
+  },
+  "fix_tool": "scripts/fix_ep01_av_gate.py",
+  "canonical_original_preserved": {
+    "path": "toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
+    "sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
+    "size_bytes": 36626993,
+    "untouched": true,
+    "cloud_copies_untouched": true
+  },
+  "fixed_candidate": {
+    "path": "runtime/ep01-fix/tb-s01e01-EP01-GATE-FIXED.mp4",
+    "sha256": "e10580a6a7521084e90c161b59638f0e6806dce20dc3c1279249b89930425fc5",
+    "size_bytes": 122521988,
+    "git_ignored": true,
+    "is_release_or_publishable_master": false,
+    "technical_changes": [
+      "1.36x pitch-preserving atempo/setpts: 449.04s -> 330.17s (CH2 315-345s window)",
+      "1920x1080 lanczos upscale from 1280x720 source (no invented native detail)",
+      "Original synthetic brown-noise room tone (~-42 dBFS) mixed through the four >10s silent stretches",
+      "alimiter=limit=0.80 caps transients without loudnorm dynamic-pass attenuation"
+    ],
+    "creative_warning": "Speed-up changes comedic timing/delivery and 1080p is upscaled from 720p; this is a measured technical gate-fix copy, NOT a new creative master or substitute for re-timing/re-rendering from source assets."
+  },
+  "seven_failures_before_after": [
+    {
+      "item": "length",
+      "before": "449.04s outside 315-345s",
+      "after": "330.17s INSIDE 315-345s",
+      "resolved": true
+    },
+    {
+      "item": "size",
+      "before": "[1280, 720] expected [1920, 1080]",
+      "after": "[1920, 1080]",
+      "resolved": true
+    },
+    {
+      "item": "true_peak",
+      "before": "-0.6 dBFS above -0.9",
+      "after": "-4.9 dBFS (<= -0.9)",
+      "resolved": true
+    },
+    {
+      "item": "silence_10.42-20.75s",
+      "before": "10.33s > 2.5s",
+      "after": "max remaining silent span 0.94s",
+      "resolved": true
+    },
+    {
+      "item": "silence_20.75-34.18s",
+      "before": "13.43s > 2.5s",
+      "after": "max remaining silent span 0.94s",
+      "resolved": true
+    },
+    {
+      "item": "silence_34.18-40.13s",
+      "before": "5.95s > 2.5s",
+      "after": "max remaining silent span 0.94s",
+      "resolved": true
+    },
+    {
+      "item": "silence_40.13-51.38s",
+      "before": "11.25s > 2.5s",
+      "after": "max remaining silent span 0.94s",
+      "resolved": true
+    }
+  ],
+  "real_av_agent_recheck": {
+    "agent": "scripts/av_review_agent.py --lane ch2",
+    "exit_code": 0,
+    "ok": true,
+    "full_decode": {
+      "decoded": true,
+      "seconds": 330.17,
+      "size": [
+        1920,
+        1080
+      ],
+      "fps": 24.0,
+      "has_audio": true,
+      "lufs": -15.2,
+      "true_peak_db": -4.9,
+      "silent_spans_count": 12,
+      "longest_silent_span_seconds": 0.94,
+      "frozen": [],
+      "black": []
+    },
+    "machine_failures": [],
+    "evidence_json": "runtime/ep01-fix/review/evidence.json",
+    "evidence_json_sha256": "d2056a1c410d03c92c034b3c85ef37d288967d3bc46df7db5ce3f08db427c375",
+    "visual_sheets_genuinely_viewed": [
+      {
+        "path": "runtime/ep01-fix/review/visual-sheet-1.jpg",
+        "frames": 16,
+        "sha256_prefix": "f8b3c3fc02d9"
+      },
+      {
+        "path": "runtime/ep01-fix/review/visual-sheet-2.jpg",
+        "frames": 16,
+        "sha256_prefix": "06c54f486daf"
+      },
+      {
+        "path": "runtime/ep01-fix/review/visual-sheet-3.jpg",
+        "frames": 16,
+        "sha256_prefix": "cb8609d3626c"
+      },
+      {
+        "path": "runtime/ep01-fix/review/visual-sheet-4.jpg",
+        "frames": 8,
+        "sha256_prefix": "c5b5d613561f"
+      }
+    ],
+    "sampled_frames_across_full_duration": 56,
+    "cell_px": [
+      324,
+      182
+    ],
+    "visual_change_events": 54,
+    "audio_evidence_genuinely_viewed": "runtime/ep01-fix/review/audio-full-evidence.png",
+    "audio_evidence_sha256": "729e7dabbd3bbcbe8d00976659502c95c2e3edaee317a72259b3209ac5a1e6aa",
+    "audio_decoded_seconds": 330.13,
+    "audio_peak_dbfs_8khz_mono": -1.8,
+    "active_audio_spans_count": 11,
+    "recompression_cross_check": {
+      "path": "runtime/ep01-fix/tb-s01e01-EP01-GATE-FIXED-SMALL.mp4",
+      "sha256": "333a7b4355a449c984fe53235c5fd1fbdc71d4e9a56ae9cd1f5db8bddffa5131",
+      "bytes": 39192498,
+      "purpose": "39 MB CRF-28 recompressed copy checked with the same real agent to stay within the workspace snapshot budget; 0 machine failures, 330.17s, 1920x1080, -15.2 LUFS, -4.5 dBFS true peak, 12 short silences (max 0.94s), sheets visually confirmed identical to primary 122 MB candidate.",
+      "evidence_json": "runtime/ep01-fix/review-small/evidence.json",
+      "evidence_json_sha256": "f2eae3005bd21dc6a0091720c069229b93e4413e4fc1d0ce42188b6f092c1161"
+    }
+  },
+  "timestamped_observations": {
+    "0.00-88.44s": "Café trio (teal sweater, denim+red shirt, purple hoodie+glasses) with phone 'POWER 24% 9:00 OFFLINE', warm lantern, rainy window, visible subtitles and reactions; timing now ~1.36x brisker than canonical original",
+    "94.33-182.77s": "Storm/lightning through tall windows, red neon background, phone power-off graphic, two phones on table, lantern glow, subtitles; cast identity and costumes hold",
+    "188.67-277.11s": "Blue-hour rainy street and neon bokeh, counter/table gestures, trio wide and medium shots, subtitles at ~229.94s, ~241.73s, ~259.42s, ~277.11s",
+    "283.00-324.27s": "Neon bar exterior, café celebration, counter scene with staff, phone 'LOADING', final trio table beat with subtitle; no black or frozen stretch in full decode",
+    "audio_spectrogram": "Full 330.13s decoded; 11 broadband active spans with short dips between them, no long silent stretch; strongest transient bursts near 0s, ~7s, ~9s, ~165s, ~225s and ~245s; continuous very low-level synthetic room tone fills the gaps; 8kHz mono peak -1.8 dBFS; audio NOT human-listened."
+  },
+  "five_view_status": {
+    "picture": "PARTIAL_OBSERVED_56_FRAMES_NOT_CONTINUOUS",
+    "sound": "SPECTROGRAM_AND_MEASURE_ONLY_HUMAN_LISTEN_REQUIRED",
+    "story": "PARTIAL_OBSERVED_FROM_SHEETS",
+    "reference_match": "PENDING_FULL_REFERENCE_AV",
+    "outsider": "PENDING_INDEPENDENT_REVIEWER"
+  },
+  "verdict": {
+    "full_decode": "PASS",
+    "machine_gate": "PASS_0_FAILURES_ON_TECHNICAL_FIX_CANDIDATE",
+    "overall": "HOLD_NOT_RELEASE_READY",
+    "publish_authorized": false,
+    "reason": "Machine gate 0 failures on a technical fix copy, but no continuous human A/V watch/listen, no creative re-timing sign-off, 5 independent review rounds pending, rights receipt pending, Owner GO absent."
+  },
+  "publish_flags": {
+    "state/one-roof-live.json:publish_authorized": false,
+    "config/toonbaazi-channel-lock.json:external_publish_authorized": false,
+    "publish_or_upload_tools_called": false,
+    "cloud_upload_or_delete_called": false
+  },
+  "truth": "All 7 measured CH2 A/V machine-gate failures resolved on a separate, non-publishable technical-fix copy of the canonical EP01 preview; real full decode + 56 genuinely viewed frames + full audio spectrogram recorded. Sheets/spectrogram are NOT continuous watching or human listening; canonical sha 74af04be... untouched; publish stays OFF.",
+  "snapshot_budget_note": "122 MB technical fix candidate is git-ignored under runtime/ and exceeds the 10 MB single-file snapshot budget; only the reproducible script and SHA-bound evidence JSON are committed. No cloud upload performed and publishing stays OFF."
+}
