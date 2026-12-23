@@ -2,33 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-21T11:26:04.421861+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-21T11:28:22.873625+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-21T11:31:07.137863+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
    "channel": "CH3",
    "ok": true,
    "score": 100,
@@ -2409,7 +2382,55 @@
    "graded_at_utc": "2026-12-23T20:55:57.139051+00:00",
    "subject": "draft",
    "failed_criteria": []
+  },
+  {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-23T21:00:56.696751+00:00",
+   "subject": "door-in-the-face-long-0",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/door-in-the-face-long-0.mp4",
+    "shots": 8,
+    "distinct_source_images": 8,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
+  },
+  {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-23T21:04:22.663535+00:00",
+   "subject": "door-in-the-face-short-1",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/door-in-the-face-short-1.mp4",
+    "shots": 5,
+    "distinct_source_images": 5,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
+  },
+  {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-23T21:07:08.416215+00:00",
+   "subject": "door-in-the-face-short-2",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/door-in-the-face-short-2.mp4",
+    "shots": 5,
+    "distinct_source_images": 5,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
   }
  ],
- "updated_at_utc": "2026-12-23T20:55:57.139466+00:00"
+ "updated_at_utc": "2026-12-23T21:07:08.416690+00:00"
 }
