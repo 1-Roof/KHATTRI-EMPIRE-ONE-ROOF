@@ -826,7 +826,7 @@
       "event": "Pipeline Error",
       "lane": "CH3 (DEEPTRACE)",
       "status": "ERROR",
-      "ts": 1797985453.681182
+      "ts": 1797985576.570235
     },
     "a9856a27c3e2c319ccfef4b6": {
       "event": "Pipeline Error",
