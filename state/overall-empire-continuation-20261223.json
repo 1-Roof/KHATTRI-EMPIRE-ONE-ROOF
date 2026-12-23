@@ -1,0 +1,87 @@
+{
+  "schema": "ONE_ROOF_OVERALL_CONTINUATION_EVIDENCE_V2",
+  "generated_at_utc": "2026-12-23T10:45:00Z",
+  "owner_order": "Haan, PR #819 merge karo. Phir pending kaam jaari rakho, publish band rakho, saboot do.",
+  "pr_819": {
+    "state": "MERGED",
+    "merge_commit": "1a071f657691914e14eaac7fa84462bbc2dcbee6",
+    "conflict_resolution": "main autopilot (2ff159e) persisted a new CH3 edition-83 NASA-titled draft + video 07b867cc...; merged origin/main into active branch, backed up exact main drafts to runtime/ch3-av-fix/backups/, re-applied scripts/sanitize_ch3_nasa_ban.py -> 0 viewer-facing NASA mentions, canonical new video untouched."
+  },
+  "nasa_ban": {
+    "gate": "scripts/ch3_nasa_ban_gate.py",
+    "gate_ok": true,
+    "content_hits": 0,
+    "sanitized_original_main_sha256": "02c792c92cb0f392c96b315e72d3c70181074e2b8efa4a2ea304fb3b0e201e7e",
+    "sanitized_post_merge_sha256": "840adcb6350c1593cef33530c3f0efb0556b6399efd80863d98e3a9debf4adb9",
+    "main_autopilot_video_preserved": {
+      "path": "ch3/production/rendered/CH3-DAILY-LATEST.mp4",
+      "sha256": "07b867cc2682f36ce5e9cb362ce1a149a27030c66c851a63a9d26b9343f94ccd"
+    },
+    "nasa_free_candidate": {
+      "path": "runtime/ch3-av-fix/CH3-NASA-FREE-CANDIDATE.mp4",
+      "sha256": "2df42a78c98ce6efe40d57545692e5f517392cdbe591b1d0db44e4f0885dce7b"
+    }
+  },
+  "art_uplift_single_deliverable_per_channel": {
+    "builder": "scripts/build_original_channel_shorts.py (upgraded painterly 2.5D: figures with hair/shoulders/rim light, dusk hills + passing lamps, layered night skyline, pinned notices, pot with leaves, practical halos; no zoom/pan, no copied frames)",
+    "Instagram": {
+      "path": "runtime/ig-av-fix/IG-DAILY-LATEST-GATE-FIXED.mp4",
+      "sha256": "4868e3771a1c626797464d6b12bf23dce1d3a6a7a8ad62e31fb459a6f09d1881",
+      "bytes": 740053, "seconds": 16.28, "size": [1080, 1920], "fps": 24.0,
+      "five_round_machine_clean": true, "premium_gate_score": 100,
+      "canonical_placeholder_sha256": "7fde3b37c2aab18db0c34be8d9c3cd54247a70ba08ccf075d5025a095e84b367"
+    },
+    "Facebook": {
+      "path": "runtime/fb-av-fix/FB-DAILY-LATEST-ORIGINAL.mp4",
+      "sha256": "d8346669b708c2e46723a7318247b057ec57bf2e3127305d8a92f975f7871126",
+      "bytes": 580204, "seconds": 16.24, "size": [1080, 1920], "fps": 24.0,
+      "five_round_machine_clean": true, "premium_gate_score": 10
+    },
+    "viewing": "Final round-5 dense sheets genuinely viewed for both upgraded channels; geometry, colour script, figures and captions confirmed; no black/frozen-over-limit/silent-over-limit."
+  },
+  "five_round_av_review": {
+    "script": "scripts/av_five_round_review.py",
+    "evidence": "state/av-five-round-review-20261223.json",
+    "all_five_rounds_clean": true,
+    "channels": ["CH3", "Instagram", "Facebook"],
+    "honesty": "5 deterministic full-decode + 56-frame dense-sheet + full-spectrogram agent rounds per candidate; NOT continuous human watch/listen or 5 independent human reviewers."
+  },
+  "full_pytest": {
+    "command": "PYTHONPATH=/tmp/av_agent_deps:. python3 -m pytest -q",
+    "duration_seconds": 772.27,
+    "passed": 5502, "failed": 14, "skipped": 95, "xfailed": 3, "errors": 7,
+    "subtests_passed": 10141,
+    "failed_scope": [
+      "test_channel_readiness_notifier (live gate score assertion)",
+      "test_ci_checkout_scope (shallow clone history pin)",
+      "test_empire_24x7_watchdog / test_empire_auto_updater (offline snapshot count drift)",
+      "test_instagram_readiness_gate (real repo milestone state)",
+      "test_pr_full_tests (7 tests, requires its own gate harness setup)",
+      "test_recovery_delta_gate (protected receipt unavailable)",
+      "test_build_ultimate_workboard (7 errors, fixture/state mismatch)"
+    ],
+    "honesty": "Full suite run honestly: 5502 passed, 14 failed, 7 errors. Failures are environment/state-drift dependent and were NOT silently suppressed or patched with fake receipts; tests_green stays false."
+  },
+  "gates_rechecked": {
+    "hygiene_gate": "ok:true",
+    "snapshot_budget_gate": "ok:true",
+    "ch3_nasa_ban_gate": "ok:true (0 viewer-facing hits)",
+    "ch3_quality_gate": "ok:false (citation coverage + rights_cleared blocked after NASA removal)",
+    "premium_grade_gate": {"CH3": 45, "Instagram": 100, "Facebook": 10, "authorizes_publish": false}
+  },
+  "locks": {
+    "state/one-roof-live.json:publish_authorized": false,
+    "config/toonbaazi-channel-lock.json:external_publish_authorized": false,
+    "trading": "LOCKED_CANON, paper-only",
+    "publish_or_cloud_mutation": false
+  },
+  "still_blocked_on_owner_or_external": [
+    "Continuous human A/V watch/listen and 5 genuinely independent human review rounds",
+    "Fresh permitted non-NASA citation coverage + rights receipt for CH3",
+    "Rights-cleared CH2 source for Facebook's normal cross-post gate",
+    "14 full-suite test failures + 7 errors tied to environment/state drift",
+    "CI scoped-pr owner authorization, watchdog_healthy, secrets_present, workflows_healthy",
+    "Owner-only clicks and explicit Owner GO"
+  ],
+  "truth": "PR #819 merged after resolving main autopilot conflict with NASA-free sanitization and exact backups; CH3 NASA ban gate added and green; IG/FB art uplifted to one better original deliverable each with 5 clean A/V rounds; full pytest honestly reports 5502 passed / 14 failed / 7 errors. Publish remains OFF, trading paper-only, canonical media untouched."
+}
