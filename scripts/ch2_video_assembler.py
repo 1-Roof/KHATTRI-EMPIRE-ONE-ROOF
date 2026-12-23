@@ -761,6 +761,8 @@ def _rig_image(rig: dict[str, Any], image: str, cue_id: str = "", shot_id: str =
     if not key:
         return image
     swapped = str(Path(image).with_name(f"EP01_{key}_KEYFRAME.png"))
+    if not (ROOT / swapped).is_file():  # repaired stills are stored as JPG
+        swapped = str(Path(swapped).with_suffix(".jpg"))
     return swapped if (ROOT / swapped).is_file() else image
 
 
