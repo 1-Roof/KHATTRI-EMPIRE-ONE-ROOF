@@ -1,8 +1,8 @@
 {
   "schema": "EMPIRE_AI_BRAIN_PROOF_V1",
-  "observed_at_utc": "2026-12-23T23:21:34.806643+00:00",
+  "observed_at_utc": "2026-12-23T23:41:18.322190+00:00",
   "question": "Reply with exactly one word: GREEN",
-  "latency_seconds": 21.95,
+  "latency_seconds": 34.64,
   "result": {
     "answered": true,
     "answer": "GREEN",
@@ -26,7 +26,7 @@
         "GEMINI_API_KEY",
         "GOOGLE_API_KEY"
       ],
-      "model": "gemini-3.5-flash-lite",
+      "model": "gemini-3.6-flash",
       "get_key_free": "https://aistudio.google.com/apikey"
     },
     {
@@ -87,6 +87,47 @@
       "get_key_free": "https://github.com/tashfeenahmed/freellmapi"
     }
   ],
+  "each_provider_live": [
+    {
+      "id": "gemini",
+      "state": "ANSWERED",
+      "model": "gemini-3.6-flash",
+      "latency_seconds": 12.27
+    },
+    {
+      "id": "groq",
+      "state": "FAILED",
+      "reason": "no_candidate_model_answered: openai/gpt-oss-120b: http_401:{\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n | openai/gpt-oss-20b: http_401:{\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n | qwen/qwen3.8-2",
+      "latency_seconds": 0.22
+    },
+    {
+      "id": "github_models",
+      "state": "FAILED",
+      "reason": "no_candidate_model_answered: openai/gpt-4o-mini: non_json_body:'OK\\r\\n'",
+      "latency_seconds": 0.15
+    },
+    {
+      "id": "huggingface",
+      "state": "FAILED",
+      "reason": "no_candidate_model_answered: HuggingFaceTB/SmolLM3-3B: http_400:{\"error\":{\"message\":\"The requested model 'HuggingFaceTB/SmolLM3-3B' is not supported by any provider you have enabled.\",\"type\":\"invalid_request_error\",\"param\":\"model\",\"code\":\"model_not_supported\"}} | google/gemma-2-2b-it: http_400:{\"err",
+      "latency_seconds": 0.64
+    },
+    {
+      "id": "qwen_local",
+      "state": "NO_KEY"
+    },
+    {
+      "id": "freellmapi",
+      "state": "NO_KEY"
+    }
+  ],
+  "failover": {
+    "answering": [
+      "gemini"
+    ],
+    "proven": false,
+    "takes_over": null
+  },
   "free_chain": [
     "github_models (GITHUB_TOKEN)",
     "gemini",
