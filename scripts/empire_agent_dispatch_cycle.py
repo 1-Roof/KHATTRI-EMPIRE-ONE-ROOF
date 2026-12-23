@@ -90,7 +90,8 @@ def validate_recommendation(text: str, roles: list[dict[str, Any]]) -> dict[str,
     try:
         obj = json.loads(text)
     except (TypeError, json.JSONDecodeError) as exc:
-        raise ValueError("model_response_not_json") from exc
+        raise ValueError(f"model_response_not_json fence={text.lstrip().startswith('```')} "
+                         f"closed={text.rstrip().endswith('```') or text.rstrip().endswith('}')} chars={len(text)}") from exc
     keys = {"role_id", "summary", "rationale", "next_step", "confidence", "owner_decision_required"}
     if not isinstance(obj, dict) or set(obj) != keys:
         raise ValueError("model_response_schema_invalid")
@@ -98,7 +99,7 @@ def validate_recommendation(text: str, roles: list[dict[str, Any]]) -> dict[str,
         raise ValueError("model_role_id_invalid")
     for field, maximum in (("summary", 180), ("rationale", 300), ("next_step", 240)):
         if not isinstance(obj[field], str) or not obj[field].strip() or len(obj[field]) > maximum:
-            raise ValueError("model_text_field_invalid")
+            raise ValueError(f"model_text_field_invalid {field}")
     if obj["confidence"] not in {"low", "medium", "high"} or type(obj["owner_decision_required"]) is not bool:
         raise ValueError("model_decision_fields_invalid")
     return obj
@@ -167,6 +168,7 @@ def main(argv: list[str] | None = None) -> int:
         role = report["recommendation"]["role_id"] if done else "none"
         print(f"::{'notice' if done else 'warning'} title=Empire triage::{report['cycle_state']} "
               f"role={role} provider={report['model']['provider']} "
+              f"reason={report['model'].get('validation_failure') or report['model'].get('reason') or 'none'} "
               f"lanes={report['dispatch']['lanes_ok']}/{report['dispatch']['lanes_total']}")
     return 0 if done else EXIT_NO_RECOMMENDATION
 
