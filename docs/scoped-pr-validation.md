@@ -540,3 +540,10 @@ Pinned to PR #823, branch `arena/748e6f39-khattri-empire-one-roof`, exact base
 `b5860185549914e8ee9dc92dcab1f5e18efc1d0f`. Bumps PyYAML in the secret scanner and in the test requirements.
 It adds 0 scoped path(s).
 No publish, protected-read or history authority is added.
+
+## Bootstrap #824 — Bump urllib3 from 2.8.0 to 2.8.1
+
+Pinned to PR #824, branch `arena/748e6f39-khattri-empire-one-roof`, exact base
+`3475f839b1c4eff007e47660dd6bb27705e38b2c`. Bumps urllib3 in the secret scanner's pinned requirements.
+It adds 0 scoped path(s).
+No publish, protected-read or history authority is added.
