@@ -1,0 +1,91 @@
+[
+ {
+  "rain": 1.6,
+  "lamp": [
+   0.857,
+   0.165
+  ],
+  "frame": "a1.jpg",
+  "hold": 3,
+  "caption": "POV: you are 26 and tired of being strong",
+  "steam": [
+   0.555,
+   0.585
+  ]
+ },
+ {
+  "rain": 1.6,
+  "lamp": [
+   0.857,
+   0.165
+  ],
+  "frame": "a2.jpg",
+  "hold": 2.4,
+  "xfade": 0.9,
+  "steam": [
+   0.555,
+   0.585
+  ]
+ },
+ {
+  "frame": "b1.jpg",
+  "ripple_top": 0.8,
+  "steam": null,
+  "rain": 0.9,
+  "hold": 2.8,
+  "caption": "Then you remember this boy",
+  "xfade": 0.07
+ },
+ {
+  "frame": "b2.jpg",
+  "ripple_top": 0.8,
+  "steam": null,
+  "rain": 0.9,
+  "hold": 2.2,
+  "xfade": 0,
+  "caption": "One paper boat was enough",
+  "caption_top": 0.07
+ },
+ {
+  "frame": "b4.jpg",
+  "ripple_top": 0.8,
+  "steam": null,
+  "rain": 0.9,
+  "hold": 0.3,
+  "xfade": 0,
+  "caption": "One paper boat was enough",
+  "caption_top": 0.07
+ },
+ {
+  "frame": "b3.jpg",
+  "ripple_top": 0.8,
+  "steam": null,
+  "rain": 0.9,
+  "hold": 1.7,
+  "xfade": 0.8,
+  "caption": "One paper boat was enough",
+  "caption_top": 0.07
+ },
+ {
+  "rain": 1.6,
+  "lamp": [
+   0.857,
+   0.165
+  ],
+  "frame": "a4.jpg",
+  "hold": 2.8,
+  "xfade": 0.5,
+  "steam": null
+ },
+ {
+  "rain": 1.6,
+  "lamp": [
+   0.857,
+   0.165
+  ],
+  "frame": "a3.jpg",
+  "hold": 4.2,
+  "caption": "He never left. When did you last float one?",
+  "steam": null
+ }
+]

@@ -358,9 +358,10 @@ class Ch2VideoAssemblerTests(unittest.TestCase):
         self.assertEqual(expanded["base_images_count"], 43)
         self.assertGreaterEqual(expanded["cut_count"], 100)
         self.assertTrue(expanded["meets_100_plus_cuts"])
-        self.assertGreaterEqual(expanded["total_duration_seconds"], 420.0)
-        self.assertLessEqual(expanded["total_duration_seconds"], 480.0)
-        self.assertTrue(expanded["within_7_to_8_min_target"])
+        self.assertGreaterEqual(expanded["total_duration_seconds"], 315.0)
+        self.assertLessEqual(expanded["total_duration_seconds"], 345.0)
+        self.assertTrue(expanded["within_target_window"])
+        self.assertEqual(expanded["lip_rig"]["missing_cues"], [])
 
         roles = {c["cut_role"] for c in expanded["cuts"]}
         self.assertTrue({"title_intro", "establish_parallax", "speaker_lipsync", "reaction_pause", "visual_action_push"}.issubset(roles))
@@ -415,6 +416,20 @@ class Ch2VideoAssemblerTests(unittest.TestCase):
             self.assertIsNotNone(aud)
             self.assertTrue(is_reh)
             self.assertEqual(kind, "rehearsal_tts_gtts_fallback")
+
+    def test_atmosphere_is_blended_and_never_paints_a_solid_disc(self):
+        """S01 once had an opaque orange disc over the table lantern."""
+        from PIL import Image
+        from scripts import ch2_2d_rig_engine as rig
+        for scene in ("S01", "S02", "S12"):
+            frame = Image.new("RGBA", (640, 360), (20, 20, 40, 255))
+            rig._apply_scene_atmosphere(frame, 640, 360, scene, f"{scene}-A", 1.0)
+            pixels = list(frame.convert("RGB").getdata())
+            changed = sum(px != (20, 20, 40) for px in pixels)
+            self.assertGreater(changed, 0, scene)
+            self.assertLess(changed / len(pixels), 0.05, scene)
+            self.assertLess(max(max(px) for px in pixels), 150, scene)
+            self.assertEqual(frame.getextrema()[3], (255, 255), scene)
 
     def test_every_shot_uses_its_own_existing_keyframe(self):
         """A shot must not collapse onto one fallback still.

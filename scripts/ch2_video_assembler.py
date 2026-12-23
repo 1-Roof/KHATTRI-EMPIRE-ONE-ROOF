@@ -47,6 +47,7 @@ if str(ROOT) not in sys.path:
 
 from scripts import ch2_2d_rig_engine as rig2d_engine  # noqa: E402
 from scripts import ch2_3d_blender_rig as rig3d_engine  # noqa: E402
+from scripts import ch2_mouth_rig  # noqa: E402
 from scripts import ch2_render_technical_qc as render_qc  # noqa: E402
 
 
@@ -143,9 +144,10 @@ DEFAULT_WIDTH = 1920
 DEFAULT_HEIGHT = 1080
 DEFAULT_FPS = 24
 SAMPLE_CLIP_MAX_SECONDS = 35
-FULL_EPISODE_TARGET_MIN_SECONDS = 420.0
-FULL_EPISODE_TARGET_MAX_SECONDS = 480.0
-FULL_EPISODE_TARGET_SECONDS = 450.0
+# Owner rule 2026-12-22: "Gap kam karke episode 5:30 ka karo, niyam badal do."
+FULL_EPISODE_TARGET_MIN_SECONDS = 315.0
+FULL_EPISODE_TARGET_MAX_SECONDS = 345.0
+FULL_EPISODE_TARGET_SECONDS = 330.0
 FULL_EPISODE_MIN_CUTS = 100
 VALID_ENGINES = ("auto", "rig2d", "blender3d", "blender_rig", "keyframes")
 
@@ -359,7 +361,7 @@ def _render_subtitle_overlay_png(
     overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
 
-    scrim_top = int(height * 0.83)
+    scrim_top = int(height * 0.76)
     scrim_h = height - scrim_top
     for row in range(scrim_h):
         alpha = int(155 * ((row / max(1, scrim_h - 1)) ** 1.5))
@@ -381,8 +383,8 @@ def _render_subtitle_overlay_png(
         except TypeError:
             return ImageFont.load_default()
 
-    font_speaker = _load_bold_font(max(20, int(height * 0.021)))
-    font_body = _load_bold_font(max(26, int(height * 0.028)))
+    font_speaker = _load_bold_font(max(20, int(height * 0.027)))
+    font_body = _load_bold_font(max(26, int(height * 0.042)))
 
     speaker_colors = {
         "ROCKY": (255, 209, 102, 255),
@@ -393,15 +395,15 @@ def _render_subtitle_overlay_png(
     spk_key = speaker.strip().upper()
     spk_color = speaker_colors.get(spk_key, (255, 212, 82, 255))
 
-    wrapped = textwrap.fill(dialogue.strip(), width=58)
+    wrapped = textwrap.fill(dialogue.strip(), width=46)
     lines = wrapped.splitlines()[:3]
-    line_step = max(32, int(height * 0.036))
+    line_step = max(32, int(height * 0.052))
     block_bottom = height - int(height * 0.042)
     first_y = block_bottom - len(lines) * line_step
 
     if spk_key and spk_key != "TOONBAAZI EP01":
         draw.text(
-            (width // 2, first_y - max(26, int(height * 0.027))),
+            (width // 2, first_y - max(26, int(height * 0.044))),
             spk_key,
             fill=spk_color,
             font=font_speaker,
@@ -716,7 +718,7 @@ def _calibrate_expanded_durations(
     max_total: float = FULL_EPISODE_TARGET_MAX_SECONDS,
 ) -> list[dict[str, Any]]:
     """Auto-pace non-dialogue establish & reaction cuts so total episode runtime
-    stays inside the 7-8 minute (420-480s) canon window without distorting dialogue."""
+    stays inside the 5:30 (315-345s) window without distorting dialogue."""
     fixed_dur = sum(
         float(u["duration_seconds"])
         for u in units
@@ -753,6 +755,17 @@ def _calibrate_expanded_durations(
     return units
 
 
+def _rig_image(rig: dict[str, Any], image: str, cue_id: str = "", shot_id: str = "") -> str:
+    """Swap in the keyframe that really shows the speaker (see mouth-rig.json)."""
+    key = (rig.get("cue_image") or {}).get(cue_id) or (rig.get("shot_image") or {}).get(shot_id)
+    if not key:
+        return image
+    swapped = str(Path(image).with_name(f"EP01_{key}_KEYFRAME.png"))
+    if not (ROOT / swapped).is_file():  # repaired stills are stored as JPG
+        swapped = str(Path(swapped).with_suffix(".jpg"))
+    return swapped if (ROOT / swapped).is_file() else image
+
+
 def plan_expanded_cuts(
     episode_dir: Path,
     *,
@@ -761,14 +774,16 @@ def plan_expanded_cuts(
     max_total: float = FULL_EPISODE_TARGET_MAX_SECONDS,
 ) -> dict[str, Any]:
     """Deterministically expand the 43 base images into 100+ dynamic camera/depth/lighting
-    cuts calibrated for a 7-8 minute (420-480s) full animated episode."""
+    cuts calibrated for a 5:30 (315-345s) full animated episode."""
     full_plan = build_render_plan(episode_dir, sample_clip=False)
     units: list[dict[str, Any]] = []
+    rig = ch2_mouth_rig.load_rig(episode_dir)
     pan_moves = ("parallax_pan_right", "parallax_pan_left")
     for s_idx, shot in enumerate(full_plan.get("shots") or []):
         sid = str(shot.get("shot_id") or "")
         scene = str(shot.get("scene") or "INTRO")
         mood = _lighting_mood_for_scene(scene)
+        shot = {**shot, "image": _rig_image(rig, str(shot["image"]), shot_id=sid)}
         depth = {"bg_z": 1.6, "mid_z": 0.0, "fg_table_z": -0.85, "dof_fstop": 4.0}
         if sid == "TITLE-CARD":
             units.append(
@@ -839,27 +854,32 @@ def plan_expanded_cuts(
             dialogue = str(line.get("dialogue") or "")
             spoken = _estimate_spoken_seconds(dialogue)
             listener = _listener_for_speaker(speaker, len(units))
+            seen = (rig.get("faces") or {}).get(ch2_mouth_rig.keyframe_key(str(shot["image"]))) or {}
+            if seen and listener not in seen:
+                listener = next((n for n in seen if n != speaker), next(iter(seen)))
 
-            # Cut 1: 2.5D establishing parallax drift
-            units.append(
-                {
-                    "shot_id": sid,
-                    "scene": scene,
-                    "cue_id": f"{cid}_EST",
-                    "base_cue_id": cid,
-                    "speaker": speaker,
-                    "focus_character": "CENTER",
-                    "dialogue": "",
-                    "image": shot["image"],
-                    "cut_role": "establish_parallax",
-                    "camera_shot": "CAM_WIDE",
-                    "camera_move": pan_moves[(s_idx + l_idx) % 2],
-                    "motion_effect": "pan_right" if (s_idx + l_idx) % 2 == 0 else "pan_left",
-                    "lighting_mood": mood,
-                    "depth_layers": depth,
-                    "duration_seconds": 2.4,
-                }
-            )
+            # Cut 1: 2.5D establishing parallax drift. Only when the picture is new:
+            # repeating it before every reply was half of the dead air between lines.
+            if l_idx == 0:
+                units.append(
+                    {
+                        "shot_id": sid,
+                        "scene": scene,
+                        "cue_id": f"{cid}_EST",
+                        "base_cue_id": cid,
+                        "speaker": speaker,
+                        "focus_character": "CENTER",
+                        "dialogue": "",
+                        "image": shot["image"],
+                        "cut_role": "establish_parallax",
+                        "camera_shot": "CAM_WIDE",
+                        "camera_move": pan_moves[(s_idx + l_idx) % 2],
+                        "motion_effect": "pan_right" if (s_idx + l_idx) % 2 == 0 else "pan_left",
+                        "lighting_mood": mood,
+                        "depth_layers": depth,
+                        "duration_seconds": 2.4,
+                    }
+                )
             # Cut 2: Tight speaker push-in + voice/lip-sync + rigged jaw/head
             cam_spk = f"CAM_{speaker}" if speaker in ("GOLU", "ROCKY", "KHATTRI") else "CAM_WIDE"
             units.append(
@@ -871,7 +891,7 @@ def plan_expanded_cuts(
                     "speaker": speaker,
                     "focus_character": speaker,
                     "dialogue": dialogue,
-                    "image": shot["image"],
+                    "image": _rig_image(rig, str(shot["image"]), cue_id=cid),
                     "cut_role": "speaker_lipsync",
                     "camera_shot": cam_spk,
                     "camera_move": "dolly_push_in",
@@ -932,9 +952,14 @@ def plan_expanded_cuts(
             "images_per_cut": images_per_cut,
             "reuse_suspected": bool(cut_count > 2 and images_per_cut < 0.5),
         },
+        "lip_rig": {
+            "active": bool(rig),
+            "missing_cues": ch2_mouth_rig.missing_cues(rig, units) if rig else [],
+            "offscreen_cues": sorted(rig.get("offscreen_cues") or {}),
+        },
         "meets_100_plus_cuts": len(units) >= FULL_EPISODE_MIN_CUTS,
         "total_duration_seconds": total_dur,
-        "within_7_to_8_min_target": min_total <= total_dur <= max_total,
+        "within_target_window": min_total <= total_dur <= max_total,
         "target_window_seconds": [min_total, max_total],
         "cuts": units,
         "honesty_boundaries": {
@@ -957,7 +982,7 @@ def _expand_render_units(
     """Expand blueprint shots into tightly-paced render units:
     - Sample mode: direct snappy per-cue preview capped at `sample_seconds`.
     - Full episode mode: 100+ dynamic multi-beat cuts (establish -> speaker lip-sync ->
-      listener reaction pause) calibrated to 7-8 minutes (420-480s).
+      listener reaction pause) calibrated to 5:30 (315-345s).
     """
     units: list[dict[str, Any]] = []
     if not sample_clip:
@@ -1645,7 +1670,7 @@ def main(argv: list[str] | None = None) -> int:
         help="Animation engine: auto, rig2d, blender3d, blender_rig, or keyframes",
     )
     parser.add_argument("--plan-only", action="store_true", help="Print deterministic render plan without ffmpeg")
-    parser.add_argument("--expanded", action="store_true", help="With --plan-only, print 100+ cut 7-8 min expanded episode flow")
+    parser.add_argument("--expanded", action="store_true", help="With --plan-only, print 100+ cut 5:30 expanded episode flow")
     parser.add_argument("--out", type=Path, help="Output MP4 path")
     args = parser.parse_args(argv)
 

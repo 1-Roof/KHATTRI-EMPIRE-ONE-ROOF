@@ -19,6 +19,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 PERSONA_STRATEGY_REL = Path("config/instagram-persona-strategy.json")
 TOPIC_BANK_REL = Path("config/instagram-topic-bank.json")
+IDENTITY_TOPICS_REL = Path("config/instagram-memory-flix-topics.json")
 PLAYBOOK_REL = Path("config/ig-reel-playbook.json")
 ROTATION_STATE_REL = Path("state/instagram-topic-rotation.json")
 DRAFTS_DIR_REL = Path("instagram/production/drafts")
@@ -90,6 +91,19 @@ def _sent_instagram_topic_ids(root: Path) -> set[str]:
     return out
 
 
+def _rotation_topics(topics: list[dict[str, Any]], root: Path) -> list[dict[str, Any]]:
+    """Topics the daily rotation may use: on-identity ones only.
+
+    The overlay retires the cancelled creator-tools topics and adds Memory
+    Flix ones. The bank itself is left as history. No overlay, no change.
+    """
+    overlay = _load_json(root / IDENTITY_TOPICS_REL)
+    overlay = overlay if isinstance(overlay, dict) else {}
+    retired = set(overlay.get("retired_topic_ids") or [])
+    pool = [*topics, *(overlay.get("topics") or [])]
+    return [t for t in pool if isinstance(t, dict) and t.get("id") not in retired]
+
+
 def _select_next_topic(
     topics: list[dict[str, Any]],
     rotation_state: dict[str, Any],
@@ -132,7 +146,10 @@ def build_daily_production_draft(
 
     bank = _load_json(root / TOPIC_BANK_REL)
     topics = bank.get("topics") if isinstance(bank, dict) else None
-    if not isinstance(topics, list) or not topics:
+    if not isinstance(topics, list):
+        return None
+    topics = _rotation_topics(topics, root)
+    if not topics:
         return None
 
     rotation = _load_json(root / ROTATION_STATE_REL) or {"used_topic_ids": []}

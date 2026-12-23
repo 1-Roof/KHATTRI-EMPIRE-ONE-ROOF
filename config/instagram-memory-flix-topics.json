@@ -1,0 +1,283 @@
+{
+  "schema": "INSTAGRAM_MEMORY_FLIX_TOPICS_V1",
+  "note": "Applied over config/instagram-topic-bank.json. Retired ids stay in the bank as history but never reach a daily draft.",
+  "retired_topic_ids": [
+    "ig-ai-workflow-01",
+    "ig-ai-workflow-02",
+    "ig-ai-workflow-03",
+    "ig-ai-workflow-04",
+    "ig-ai-workflow-05",
+    "ig-ai-workflow-06",
+    "ig-ai-workflow-07",
+    "ig-ai-workflow-08",
+    "ig-ai-workflow-09",
+    "ig-ai-workflow-10",
+    "ig-ai-workflow-11",
+    "ig-ai-workflow-12",
+    "ig-ai-workflow-13",
+    "ig-ai-workflow-14",
+    "ig-ai-workflow-15",
+    "ig-ai-workflow-16",
+    "ig-ai-workflow-17",
+    "ig-ai-workflow-18",
+    "ig-ai-workflow-19",
+    "ig-ai-workflow-20",
+    "ig-ai-workflow-21",
+    "ig-ai-workflow-22",
+    "ig-ai-workflow-23",
+    "ig-ai-workflow-24",
+    "ig-ai-workflow-25",
+    "ig-ai-workflow-26",
+    "ig-ai-workflow-27",
+    "ig-ai-workflow-28",
+    "ig-ai-workflow-29",
+    "ig-ai-workflow-30"
+  ],
+  "topics": [
+    {
+      "id": "ig-healing-paperboat-01",
+      "title": "The Paper Boat He Never Stopped Waiting For",
+      "visual_theme": "nostalgia_golden_hour",
+      "hook": "You are 26 and tired of being strong.",
+      "shots": [
+        {
+          "shot_id": "S1",
+          "beat": "hook",
+          "on_screen": "TIRED OF BEING STRONG",
+          "caption": "TIRED OF BEING STRONG",
+          "narration": "You are twenty-six and tired of being strong.",
+          "image_prompt": "Original cinematic animation: a tired young man on a rainy night balcony holding a steel glass of chai, a small paper boat on the wet floor"
+        },
+        {
+          "shot_id": "S2",
+          "beat": "scene",
+          "on_screen": "A SMALL PAPER BOAT",
+          "caption": "A SMALL PAPER BOAT",
+          "narration": "It was lying there the whole time.",
+          "image_prompt": "Original cinematic animation: the same man turns his head and notices the paper boat"
+        },
+        {
+          "shot_id": "S3",
+          "beat": "emotion",
+          "on_screen": "THIS BOY",
+          "caption": "THIS BOY",
+          "narration": "Then you remember this boy.",
+          "image_prompt": "Original cinematic animation: a small boy floating a paper boat in a golden rain-washed lane"
+        },
+        {
+          "shot_id": "S4",
+          "beat": "memory",
+          "on_screen": "ONE BOAT WAS ENOUGH",
+          "caption": "ONE BOAT WAS ENOUGH",
+          "narration": "One paper boat was enough for a whole day.",
+          "image_prompt": "Original cinematic animation: the boy jumping with joy as the boat floats away"
+        },
+        {
+          "shot_id": "S5",
+          "beat": "close",
+          "on_screen": "HE NEVER LEFT",
+          "caption": "HE NEVER LEFT",
+          "narration": "He never left. He was only waiting.",
+          "image_prompt": "Original cinematic animation: the man holding the paper boat to his chest, eyes closed, a small smile"
+        }
+      ],
+      "caption": "POV: You found a paper boat after all these years… ⛵\nBut the boy who floated it was still waiting. 💙\nMaybe he never left you. 🌧️\nWhen did you last float one? 👀\n#ai #nostalgia #pov #memories #monsoon #childhood"
+    },
+    {
+      "id": "ig-relation-lastseat-01",
+      "title": "The Window Seat You Always Fought For",
+      "visual_theme": "nostalgia_golden_hour",
+      "hook": "Nobody fights you for the window seat anymore.",
+      "shots": [
+        {
+          "shot_id": "S1",
+          "beat": "hook",
+          "on_screen": "THE WINDOW SEAT",
+          "caption": "THE WINDOW SEAT",
+          "narration": "Nobody fights you for it anymore.",
+          "image_prompt": "Original cinematic animation: a grown woman alone at the window of an old state bus at dusk"
+        },
+        {
+          "shot_id": "S2",
+          "beat": "scene",
+          "on_screen": "TWO KIDS, ONE SEAT",
+          "caption": "TWO KIDS, ONE SEAT",
+          "narration": "You used to push each other for it.",
+          "image_prompt": "Original cinematic animation: two siblings squeezed into one bus seat, laughing, warm sunlight"
+        },
+        {
+          "shot_id": "S3",
+          "beat": "emotion",
+          "on_screen": "HE LET YOU WIN",
+          "caption": "HE LET YOU WIN",
+          "narration": "He always gave up just before the last stop.",
+          "image_prompt": "Original cinematic animation: the older brother pretending to sleep while his sister looks out"
+        },
+        {
+          "shot_id": "S4",
+          "beat": "memory",
+          "on_screen": "DIFFERENT CITIES",
+          "caption": "DIFFERENT CITIES",
+          "narration": "Now you live in different cities.",
+          "image_prompt": "Original cinematic animation: an empty seat beside the woman, a school bag shadow on it"
+        },
+        {
+          "shot_id": "S5",
+          "beat": "close",
+          "on_screen": "CALL HIM",
+          "caption": "CALL HIM",
+          "narration": "He would still let you win.",
+          "image_prompt": "Original cinematic animation: the woman smiling at her phone, evening light over fields"
+        }
+      ],
+      "caption": "POV: You got the window seat after all these years… 🚌\nBut nobody was there to fight you for it. 💔\nMaybe the noise was the best part. 🍂\nWho did you always fight with? 👀\n#ai #nostalgia #pov #memories #siblings #childhood"
+    },
+    {
+      "id": "ig-nostalgia-powercut-01",
+      "title": "When The Lights Went Out And Everyone Came Out",
+      "visual_theme": "nostalgia_golden_hour",
+      "hook": "The best evenings started with a power cut.",
+      "shots": [
+        {
+          "shot_id": "S1",
+          "beat": "hook",
+          "on_screen": "LIGHTS OUT",
+          "caption": "LIGHTS OUT",
+          "narration": "The best evenings started with a power cut.",
+          "image_prompt": "Original cinematic animation: an old neighbourhood going dark at dusk, one candle in a window"
+        },
+        {
+          "shot_id": "S2",
+          "beat": "scene",
+          "on_screen": "EVERYONE CAME OUT",
+          "caption": "EVERYONE CAME OUT",
+          "narration": "The whole street came outside.",
+          "image_prompt": "Original cinematic animation: families on charpais in a lane under a starry sky"
+        },
+        {
+          "shot_id": "S3",
+          "beat": "emotion",
+          "on_screen": "ONE STORY EACH",
+          "caption": "ONE STORY EACH",
+          "narration": "Every elder had one ghost story.",
+          "image_prompt": "Original cinematic animation: a grandmother telling a story to wide-eyed children by candlelight"
+        },
+        {
+          "shot_id": "S4",
+          "beat": "memory",
+          "on_screen": "THEN THE CHEER",
+          "caption": "THEN THE CHEER",
+          "narration": "When the light came back, everybody cheered.",
+          "image_prompt": "Original cinematic animation: children jumping as warm bulbs light up along the lane"
+        },
+        {
+          "shot_id": "S5",
+          "beat": "close",
+          "on_screen": "TOO MUCH LIGHT",
+          "caption": "TOO MUCH LIGHT",
+          "narration": "Now the lights never go, and nobody comes out.",
+          "image_prompt": "Original cinematic animation: a man alone on a bright modern balcony looking at a quiet street"
+        }
+      ],
+      "caption": "POV: The lights went out after all these years… 🕯️\nBut nobody came out to the street. 💙\nMaybe we were closer in the dark. ✨\nWhat did your street do in a power cut? 👀\n#ai #nostalgia #pov #memories #90skids #childhood"
+    },
+    {
+      "id": "ig-dosti-cycle-01",
+      "title": "Three Friends And One Bicycle",
+      "visual_theme": "nostalgia_golden_hour",
+      "hook": "Three friends. One bicycle. No plan.",
+      "shots": [
+        {
+          "shot_id": "S1",
+          "beat": "hook",
+          "on_screen": "ONE BICYCLE",
+          "caption": "ONE BICYCLE",
+          "narration": "Three friends. One bicycle. No plan.",
+          "image_prompt": "Original cinematic animation: three boys balanced on one old bicycle in golden evening light"
+        },
+        {
+          "shot_id": "S2",
+          "beat": "scene",
+          "on_screen": "NOBODY HAD MONEY",
+          "caption": "NOBODY HAD MONEY",
+          "narration": "One ice lolly, three turns.",
+          "image_prompt": "Original cinematic animation: three boys sharing one orange ice lolly by a village wall"
+        },
+        {
+          "shot_id": "S3",
+          "beat": "emotion",
+          "on_screen": "THE FALL",
+          "caption": "THE FALL",
+          "narration": "You all fell. You all laughed.",
+          "image_prompt": "Original cinematic animation: the bicycle tipped in soft grass, three boys laughing on the ground"
+        },
+        {
+          "shot_id": "S4",
+          "beat": "memory",
+          "on_screen": "RUST",
+          "caption": "RUST",
+          "narration": "It still stands in the store room.",
+          "image_prompt": "Original cinematic animation: a grown man wiping dust from a rusted bicycle bell"
+        },
+        {
+          "shot_id": "S5",
+          "beat": "close",
+          "on_screen": "RING IT ONCE",
+          "caption": "RING IT ONCE",
+          "narration": "Ring it once. They will hear.",
+          "image_prompt": "Original cinematic animation: the man ringing the bell at sunset, two faint silhouettes on the road"
+        }
+      ],
+      "caption": "POV: You found the old bicycle after all these years… 🚲\nBut the other two seats were empty. 💔\nMaybe friendship needed less than we thought. 🌅\nTag the one who always sat in front. 👀\n#ai #nostalgia #pov #memories #dosti #childhood"
+    },
+    {
+      "id": "ig-dark-fathershoes-01",
+      "title": "The Shoes He Never Replaced",
+      "visual_theme": "nostalgia_golden_hour",
+      "hook": "He said his shoes were still fine.",
+      "shots": [
+        {
+          "shot_id": "S1",
+          "beat": "hook",
+          "on_screen": "HIS OLD SHOES",
+          "caption": "HIS OLD SHOES",
+          "narration": "He said they were still fine.",
+          "image_prompt": "Original cinematic animation: worn leather shoes by a front door at dawn, dim blue light"
+        },
+        {
+          "shot_id": "S2",
+          "beat": "scene",
+          "on_screen": "YOUR NEW ONES",
+          "caption": "YOUR NEW ONES",
+          "narration": "The same day he bought you new ones.",
+          "image_prompt": "Original cinematic animation: a father kneeling to tie his small son's new school shoes"
+        },
+        {
+          "shot_id": "S3",
+          "beat": "emotion",
+          "on_screen": "HE WALKED",
+          "caption": "HE WALKED",
+          "narration": "He walked, so you could take the bus.",
+          "image_prompt": "Original cinematic animation: a man walking along a rainy road as a school bus passes"
+        },
+        {
+          "shot_id": "S4",
+          "beat": "memory",
+          "on_screen": "SAME SIZE NOW",
+          "caption": "SAME SIZE NOW",
+          "narration": "Now his shoes fit you.",
+          "image_prompt": "Original cinematic animation: a grown son standing beside the old shoes, his feet the same size"
+        },
+        {
+          "shot_id": "S5",
+          "beat": "close",
+          "on_screen": "SAY IT TODAY",
+          "caption": "SAY IT TODAY",
+          "narration": "Say it while he can hear it.",
+          "image_prompt": "Original cinematic animation: the son placing a new shoebox beside the old shoes, warm morning light"
+        }
+      ],
+      "caption": "POV: You noticed your father's shoes after all these years… 👞\nBut he had always said they were fine. 💔\nMaybe love was the thing he never bought for himself. 🖤\nWhat did your father go without? 👀\n#ai #nostalgia #pov #memories #father #darkemotional"
+    }
+  ]
+}

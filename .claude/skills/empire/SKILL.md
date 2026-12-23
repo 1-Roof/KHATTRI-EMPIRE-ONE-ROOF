@@ -18,7 +18,7 @@ When the Owner types `/empire`:
    - Real-money trading orders strictly locked (requires separate explicit owner GO).
 5. **Verify Directives:**
    - CH1: Anime style allowed (MEMORIA chiaroscuro prompt locked).
-   - CH2: 7-8 minute (420s min) long-form animation (Toonbaazi S01E01).
+   - CH2: 5:30 minute (315-345s) long-form animation (Toonbaazi S01E01).
    - Growth: Auto-unlist poor performers / underperformers.
    - Quality: 100/100 PREMIUM_100 grade gate on all content.
 6. **Execute & Report:** Identify genuinely necessary missing tasks, safely handle within authorized scope, verify with tests, and provide a transparent, factual update.

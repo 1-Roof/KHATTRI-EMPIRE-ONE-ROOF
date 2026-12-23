@@ -14,8 +14,8 @@
     "primary": "long_form",
     "runtime_seconds": {
       "minimum": 300,
-      "target_minimum": 420,
-      "target_maximum": 510,
+      "target_minimum": 315,
+      "target_maximum": 345,
       "maximum": 600
     },
     "fps": 30,

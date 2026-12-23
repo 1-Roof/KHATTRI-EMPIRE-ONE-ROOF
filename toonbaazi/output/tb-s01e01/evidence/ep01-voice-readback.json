@@ -1,0 +1,287 @@
+{
+ "method": "Whisper small on the final mix, one clip per line; a machine reading, not a listening check",
+ "cues": [
+  {
+   "cue": "S01-001",
+   "speaker": "ROCKY",
+   "script": "Bhai, pehle ladki tujhe choose kar rahi thi. Ab tu poori café choose karega?",
+   "heard": "भाई, फेले लाग की तू हे, चूस खार रही थी, आप तू पोरी काफे, चूस खारेगा."
+  },
+  {
+   "cue": "S01-002",
+   "speaker": "GOLU",
+   "script": "Maine pyaar maanga tha. Democracy kisne on kar di?",
+   "heard": "में प्यार मांगा ता, दमोक्रासी किस ने उनकार दी?"
+  },
+  {
+   "cue": "S01-003",
+   "speaker": "KHATTRI",
+   "script": "Kisi ka naam mat dabana.",
+   "heard": "किसी का नाम मात डवाना."
+  },
+  {
+   "cue": "S02-001",
+   "speaker": "GOLU",
+   "script": "Bhai… usne teen baar signal diya.",
+   "heard": "बहाई उसने तीन बार सिगनाल दिया."
+  },
+  {
+   "cue": "S02-002",
+   "speaker": "ROCKY",
+   "script": "Kaun? Left wali ya right wali?",
+   "heard": "Kaun, left wali, yaar right wali."
+  },
+  {
+   "cue": "S02-003",
+   "speaker": "GOLU",
+   "script": "Upar wali.",
+   "heard": "उपर वली."
+  },
+  {
+   "cue": "S02-004",
+   "speaker": "ROCKY",
+   "script": "Ceiling fan?",
+   "heard": "।।।।।"
+  },
+  {
+   "cue": "S02-005",
+   "speaker": "KHATTRI",
+   "script": "Fan band hai. Iska bharam full speed pe.",
+   "heard": "वान बान्द हाई इसका भारम फूल स्पीट पेई"
+  },
+  {
+   "cue": "S03-001",
+   "speaker": "ROCKY",
+   "script": "Physique.",
+   "heard": "फिजीक."
+  },
+  {
+   "cue": "S03-002",
+   "speaker": "GOLU",
+   "script": "Meri?",
+   "heard": "मेदी?"
+  },
+  {
+   "cue": "S03-003",
+   "speaker": "ROCKY",
+   "script": "General suggestion tha.",
+   "heard": "जेनरल सजच्छिन्ता"
+  },
+  {
+   "cue": "S03-004",
+   "speaker": "KHATTRI",
+   "script": "Café ka login alag hai.",
+   "heard": "काफे का लोगिन अलाग है."
+  },
+  {
+   "cue": "S03-005",
+   "speaker": "GOLU",
+   "script": "Admirer independent hai. Green flag.",
+   "heard": "अदमीरल यन्टपन्दंट है, ग्रींप्लग."
+  },
+  {
+   "cue": "S04-001",
+   "speaker": "ROCKY",
+   "script": "System talent pehchanta hai.",
+   "heard": "शिस्टम् तेलिन्त पेशान्टा हाई"
+  },
+  {
+   "cue": "S04-002",
+   "speaker": "KHATTRI",
+   "script": "System tumhe kaam de raha hai. Talent ka case pending hai.",
+   "heard": "शिस्तम तुम हे काम दरहा है, तालन्ट काकास पेंटिंग है."
+  },
+  {
+   "cue": "S05-001",
+   "speaker": "PROFESSOR",
+   "script": "Network unstable hai.",
+   "heard": "NETWORK ON STABLE HIGH"
+  },
+  {
+   "cue": "S05-002",
+   "speaker": "KHATTRI",
+   "script": "Network stable hai. Log unstable ho rahe hain.",
+   "heard": "NETWORK STABLE HIGH. LOG UNSTABLE HO RAHA HING."
+  },
+  {
+   "cue": "S06-001",
+   "speaker": "ROCKY",
+   "script": "Pastel hoodie ke andar kya chal raha hai?",
+   "heard": "पास्टर हुरी का अंदर चाल राहा है"
+  },
+  {
+   "cue": "S06-002",
+   "speaker": "GOLU",
+   "script": "Prank hai toh bol de. Hurt main crowd ke baad ho jaunga.",
+   "heard": "प्रान्क हाई तो बोल्दे, हर्प में क्राउट कर बाद होड जाूंगा."
+  },
+  {
+   "cue": "S06-003",
+   "speaker": "KHATTRI",
+   "script": "Kal tum dono ki chhe chai ka bill dispute kar raha tha.",
+   "heard": "काल तुम दोनो की चे चाए का बिल दिस्पूट कार रहाता."
+  },
+  {
+   "cue": "S06-004",
+   "speaker": "ROCKY",
+   "script": "Privacy issue mein accounts mat la.",
+   "heard": "प्रवासी इश्व, माई अखाून्स मेटला"
+  },
+  {
+   "cue": "S07-001",
+   "speaker": "GOLU",
+   "script": "Main special nahi tha.",
+   "heard": "में स्विष्छिन नहींता."
+  },
+  {
+   "cue": "S07-002",
+   "speaker": "KHATTRI",
+   "script": "Message special nahi tha. Tera answer tha.",
+   "heard": "मेसिज श्पेशिन नाहीता. तेरा अन्सरता."
+  },
+  {
+   "cue": "S07-003",
+   "speaker": "GOLU",
+   "script": "Difference abhi motivational poster jaisa lag raha hai.",
+   "heard": "दिफरन्स आभी मोटिवेशिनल पोस्टर जाईसा लाग रहा है."
+  },
+  {
+   "cue": "S08-001",
+   "speaker": "ROCKY",
+   "script": "Ye bakchodi band kar. Villain chahiye toh mujhe banao.",
+   "heard": "ये बाखोरी बान्द कार. विलिंग चाही तोग मुषे बनाओ."
+  },
+  {
+   "cue": "S08-002",
+   "speaker": "KHATTRI",
+   "script": "Ye audition nahi hai.",
+   "heard": "ये अडिशन नहीं है."
+  },
+  {
+   "cue": "S08-003",
+   "speaker": "KHATTRI",
+   "script": "Daba de. Crowd ko ending mil jayegi.",
+   "heard": "दाबा दी क्राउट को एन्टिंग मील जाएगी."
+  },
+  {
+   "cue": "S09-001",
+   "speaker": "ROCKY",
+   "script": "Tujhe pata tha?",
+   "heard": "तुछे बादाता"
+  },
+  {
+   "cue": "S09-002",
+   "speaker": "GOLU",
+   "script": "Doubt tha. Par pehli baar room meri wajah se ruk raha tha.",
+   "heard": "दूट्ता आपर पर फेली बार रुम मेरी वाजा से रुक रहाता."
+  },
+  {
+   "cue": "S09-003",
+   "speaker": "KHATTRI",
+   "script": "Attention maang leta—",
+   "heard": "अटेन्श्यन मांगलीता"
+  },
+  {
+   "cue": "S09-004",
+   "speaker": "GOLU",
+   "script": "Maangta toh tu diagnose karta. Ye joke banata.",
+   "heard": "मांगता तो तो दियागनो से कारता, ये जोग बनाता."
+  },
+  {
+   "cue": "S10-001",
+   "speaker": "KHATTRI",
+   "script": "Isko password nahi chahiye. Performance chahiye.",
+   "heard": "इसको पास्वोर्द नहीं चाहिये, पफोरमन्स चाहिये."
+  },
+  {
+   "cue": "S10-002",
+   "speaker": "KHATTRI",
+   "script": "Phone todne ki zarurat nahi. Iski bakwaas script todni hai.",
+   "heard": "फों तोदने की जारूरत नाही, इसकी बाखवा स्क्रिप्त तोदनी हाई."
+  },
+  {
+   "cue": "S11-001",
+   "speaker": "GOLU",
+   "script": "Haan, mujhe laga koi mujhe choose kar raha hai. Phir pata chala sabko same line mili. Phir bhi main chalta raha.",
+   "heard": "हान, मुजहे लागा कोई मुझे चूज कार रहा है. फिर पतट चाला साप को साम लाईन मिली. फिर भी में चलता रहा."
+  },
+  {
+   "cue": "S11-002",
+   "speaker": "GOLU",
+   "script": "Sach bhi tere liye content hai? Bhaad mein ja.",
+   "heard": "शाख भी तेरे लिए कोंटें ताए बहाद मिन जाए."
+  },
+  {
+   "cue": "S11-003",
+   "speaker": "GOLU",
+   "script": "Tum log mujhe dekhne nahi aaye. Check karne aaye ki kisi aur ka secret tumhare secret se zyada embarrassing hai ya nahi.",
+   "heard": "तम्लोग मुजे देखने नाही आई यें चेक करने आई की किसी औल का सेक्रेद तम्हारे सेक्रेद से जियादा इंबारसिंग है या नाही?"
+  },
+  {
+   "cue": "S11-004",
+   "speaker": "ROCKY",
+   "script": "Meri bike nahi hai. Photo cousin ki hai.",
+   "heard": "मेरी पाएक नहीं है, फोटो कोजिन की है."
+  },
+  {
+   "cue": "S11-005",
+   "speaker": "KHATTRI",
+   "script": "Kal Staff se bola—Golu ko aur footage mat dena. Isse poocha nahi.",
+   "heard": "काल स्ताव से बोला गोलू को अव फुटेज मात देना, इसे पुच अनाही।"
+  },
+  {
+   "cue": "S11-006",
+   "speaker": "GOLU",
+   "script": "Protection tha ya control?",
+   "heard": "प्रटिक्षिन दे याखन चूल."
+  },
+  {
+   "cue": "S11-007",
+   "speaker": "KHATTRI",
+   "script": "Control. Protection bolke.",
+   "heard": "KONTROL, PROTECTION PULKEE"
+  },
+  {
+   "cue": "S11-008",
+   "speaker": "ROCKY",
+   "script": "Aur bill teen baar isne diya. Accounts confirmed.",
+   "heard": "आवूर बिल तीम बरिजनदिया अकाूंस कनफर्म्ट."
+  },
+  {
+   "cue": "S12-001",
+   "speaker": "ROCKY",
+   "script": "Ek second ke liye system recover kar raha tha.",
+   "heard": "एक सेकंकलाई सिस्तुम रिकवल कार राहा था."
+  },
+  {
+   "cue": "S13-001",
+   "speaker": "GOLU",
+   "script": "Bill.",
+   "heard": "बिल!"
+  },
+  {
+   "cue": "S13-002",
+   "speaker": "KHATTRI",
+   "script": "Correct answer.",
+   "heard": "कुरेक्त आन्सर."
+  },
+  {
+   "cue": "S14-001",
+   "speaker": "GOLU",
+   "script": "Progress?",
+   "heard": "प्रोग्लिस?"
+  },
+  {
+   "cue": "S14-002",
+   "speaker": "KHATTRI",
+   "script": "Loading.",
+   "heard": "लोडिं"
+  },
+  {
+   "cue": "S14-003",
+   "speaker": "ROCKY",
+   "script": "Kal exam hai.",
+   "heard": "काल अग्जाम है."
+  }
+ ]
+}

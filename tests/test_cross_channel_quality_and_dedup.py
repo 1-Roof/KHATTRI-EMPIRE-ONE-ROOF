@@ -410,15 +410,15 @@ class CrossChannelQualityAndDedupTests(unittest.TestCase):
             root = Path(tmp)
             (root / "config").mkdir()
             (root / "state").mkdir()
-            for fname in ("instagram-persona-strategy.json", "instagram-topic-bank.json"):
+            for fname in ("instagram-persona-strategy.json", "instagram-topic-bank.json", "ig-reel-playbook.json"):
                 (root / "config" / fname).write_text((ROOT / "config" / fname).read_text(encoding="utf-8"), encoding="utf-8")
             (root / "state" / "telegram-render-dedup.json").write_text(
-                json.dumps({"sent_renders": [{"channel": "instagram", "script_id": "ig-ai-workflow-01:abc"}]}),
+                json.dumps({"sent_renders": [{"channel": "instagram", "script_id": "ig-nostalgia-pov-01:abc"}]}),
                 encoding="utf-8",
             )
             res = instagram_content_pipeline.build_daily_production_draft(root, advance_rotation=False)
             self.assertIsNotNone(res)
-            self.assertNotEqual(res["topic_id"], "ig-ai-workflow-01")
+            self.assertNotEqual(res["topic_id"], "ig-nostalgia-pov-01")
 
     def test_workflows_enforce_dedup_and_media_qc_without_ignoring_failures(self) -> None:
         for wf_rel in (".github/workflows/ch3-daily-produce.yml", ".github/workflows/instagram-daily-produce.yml"):

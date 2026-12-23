@@ -344,7 +344,7 @@ test.
   inspect (don't name-limit):** Master Luxury Tier, God Tier / Ultimate
   Extreme God-Tier aur baaki standards = identify + verify wiring/enforcement,
   preserve useful parts, old scores ≠ working proof; old rules conflicting
-  with latest direction (zoom-pan/slideshow ban, CH2 7-8 min, holds, trading
+  with latest direction (zoom-pan/slideshow ban, CH2 5:30 min, holds, trading
   restrictions) lose to the latest direction without discarding the rest.
   **Scripts/storytelling bar (§7):** original valuable engaging ideas, strong
   beginning/flow/pacing/natural language; boring/repetitive/misleading scripts

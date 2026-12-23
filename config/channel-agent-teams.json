@@ -96,7 +96,7 @@
    ]
   },
   "CH2_TOONBAAZI": {
-   "channel_line": "Toonbaazi - premium smooth 2.5D animation and storytelling, 7-8 minute videos",
+   "channel_line": "Toonbaazi - premium smooth 2.5D animation and storytelling, 5:30 minute videos",
    "manager": {
     "id": "ch2_content_director",
     "duty": "Owns the CH2 pipeline: ingest -> table read -> rig/animate -> QC -> review board -> publish.",
@@ -108,7 +108,7 @@
    "workers": [
     {
      "id": "ch2_story_smith",
-     "duty": "7-8 minute story scripts with beats, comedic timing, and a strong cold open.",
+     "duty": "5:30 minute story scripts with beats, comedic timing, and a strong cold open.",
      "live_artifacts": [
       "scripts/ch2_automated_table_read.py"
      ]

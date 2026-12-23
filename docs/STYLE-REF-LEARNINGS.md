@@ -79,7 +79,7 @@ Dreamy desert gas-station sunset, VW van, glowing canopy.
 - **BANNED**: kisi bhi chhoti fixed drawings set (13 hi nahi, KOI bhi quantity) ko loop-bounce/repeat/stretch karke poori video ka duration bharna — CH1/CH2/CH3/IG/FB, saare formats + fallbacks.
 - Rain/steam/breathing/pixel-diffs/camera movement = genuine character animation ka proof NAHI.
 - Keyframes ALLOWED; story ke natural short holds + suitable repeated actions allowed — PAR ye poori video ki acting/story-progression/genuine-movement ka substitute NAHI.
-- **24FPS planning** (examples, universal minimum NAHI): display frames = seconds × 24. On-twos = ~12 unique drawings/sec/ANIMATED LAYER. IG 15-30s = 360-720 display frames ≈ **180-360 drawings per animated layer**. CH1/CH2/FB short 30-60s ≈ 360-720/layer; CH2 7-8min ≈ 5040-5760/layer; CH3 45-90s ≈ 540-1080/layer. Detailed action me aur chahiye; quiet shots/rigged/hybrid me count alag; layers separately plan; 24FPS force nahi.
+- **24FPS planning** (examples, universal minimum NAHI): display frames = seconds × 24. On-twos = ~12 unique drawings/sec/ANIMATED LAYER. IG 15-30s = 360-720 display frames ≈ **180-360 drawings per animated layer**. CH1/CH2/FB short 30-60s ≈ 360-720/layer; CH2 5:30 min ≈ 3780-4140/layer; CH3 45-90s ≈ 540-1080/layer. Detailed action me aur chahiye; quiet shots/rigged/hybrid me count alag; layers separately plan; 24FPS force nahi.
 - **Start-to-end matching**: face, body, hands, hair, clothes, identity, background, lighting, perspective, action, music, continuity shot-to-shot consistent. Flicker/broken anatomy/sudden changes/unnatural motion = fix + retest.
 - Video jitni der ki ho, utni duration ke liye suitable drawings plan — chhoti animation stretch karke long video NEVER.
 - **Review rounds rigor**: 5 categories ≠ 5 rounds. HAR round = alag reviewer, scope, evidence, result recorded. Issue → fix → affected reviews rerun.
@@ -141,7 +141,7 @@ Dreamy desert gas-station sunset, VW van, glowing canopy.
 | CH1 short 30-60s | 720-1,440 | 360-720 |
 | CH1 long 5-10min | 7,200-14,400 | 3,600-7,200 |
 | CH2 short 30-60s | 720-1,440 | 360-720 |
-| CH2 episode 7-8min | 10,080-11,520 | 5,040-5,760 |
+| CH2 episode 5:30 (315-345s) | 7,560-8,280 | 3,780-4,140 |
 | CH3 short 45-90s | 1,080-2,160 | 540-1,080 |
 | CH3 long 5-10min (IF established) | 7,200-14,400 | 3,600-7,200 |
 | IG reel 15-30s | 360-720 | 180-360 |
