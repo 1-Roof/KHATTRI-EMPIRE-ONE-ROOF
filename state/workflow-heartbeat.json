@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-12-23T02:36:08+00:00",
+  "generated_at_utc": "2026-12-23T05:25:40+00:00",
   "lanes": [
     {
-      "age_hours": 0.5,
+      "age_hours": 3.3,
       "evidence": "state/premium-audit.json",
       "fresh": true,
       "lane": "CH1",
@@ -12,7 +12,7 @@
       "workflow": ".github/workflows/ch1-daily-produce.yml"
     },
     {
-      "age_hours": 6.8,
+      "age_hours": 9.6,
       "evidence": "state/ch1-publish-approvals.json",
       "fresh": true,
       "lane": "CH1-publish",
@@ -22,7 +22,7 @@
       "workflow": ".github/workflows/ch1-publish-approved.yml"
     },
     {
-      "age_hours": 395.9,
+      "age_hours": 398.7,
       "evidence": "state/ch2-autopilot-state.json",
       "fresh": false,
       "lane": "CH2",
@@ -32,7 +32,7 @@
       "workflow": ".github/workflows/ch2-daily-produce.yml"
     },
     {
-      "age_hours": 28.9,
+      "age_hours": 31.7,
       "evidence": "state/ch3-topic-rotation.json",
       "fresh": false,
       "lane": "CH3",
@@ -42,7 +42,7 @@
       "workflow": ".github/workflows/ch3-daily-produce.yml"
     },
     {
-      "age_hours": 28.8,
+      "age_hours": 31.6,
       "evidence": "state/instagram-topic-rotation.json",
       "fresh": false,
       "lane": "INSTAGRAM",
@@ -52,7 +52,7 @@
       "workflow": ".github/workflows/instagram-daily-produce.yml"
     },
     {
-      "age_hours": 2.7,
+      "age_hours": 5.6,
       "evidence": "state/facebook-autopilot-state.json",
       "fresh": true,
       "lane": "FACEBOOK",
@@ -62,7 +62,7 @@
       "workflow": ".github/workflows/facebook-daily-produce.yml"
     },
     {
-      "age_hours": 2.1,
+      "age_hours": 5.0,
       "evidence": "state/telegram-event-dedup.json",
       "fresh": true,
       "lane": "TELEGRAM",
@@ -102,7 +102,7 @@
       "workflow": ".github/workflows/empire-24x7-watchdog.yml"
     },
     {
-      "age_hours": 7.0,
+      "age_hours": 9.8,
       "evidence": "state/token-lifecycle-status.json",
       "fresh": true,
       "lane": "TOKEN",
@@ -112,7 +112,7 @@
       "workflow": ".github/workflows/empire-token-lifecycle.yml"
     },
     {
-      "age_hours": 3.0,
+      "age_hours": 5.8,
       "evidence": "state/empire-auto-update.json",
       "fresh": true,
       "lane": "AUTOUPDATE",
