@@ -9,16 +9,19 @@ unless the provider returned the uploaded size back.
 Usage:
   one_roof_cloud_sync.py --file PATH [--drive] [--dropbox] [--json]
 Env:
-  DROPBOX_TOKEN            JSON {"app_key", "app_secret", "refresh_token"}, or a
-                           plain access token (Dropbox expires those in hours)
+  DROPBOX_TOKEN            JSON {"app_key", "refresh_token"}, plus "app_secret"
+                           if the login was made with one, or a plain access
+                           token (Dropbox expires those in hours)
   GOOGLE_DRIVE_SA_JSON     JSON {"type": "authorized_user", "client_id",
                            "client_secret", "refresh_token"}, or a
                            service-account key
-  GOOGLE_DRIVE_FOLDER_ID   destination folder id
+  GOOGLE_DRIVE_FOLDER_ID   destination folder id; an authorized_user login may
+                           leave it out and gets its own folder
 
 A service account has no storage of its own, so Google refuses its uploads to a
 personal My Drive folder. It only works with a Workspace shared drive; use the
-authorized_user form otherwise. scripts/cloud_sync_setup.py creates all three.
+authorized_user form otherwise. scripts/cloud_sync_setup.py makes both logins
+from a phone.
 """
 from __future__ import annotations
 
@@ -38,6 +41,8 @@ DROPBOX_TOKEN_URL = "https://api.dropbox.com/oauth2/token"
 DROPBOX_ROOT = "/KHATTRI-EMPIRE-ONE-ROOF"
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 DRIVE_FILES = "https://www.googleapis.com/drive/v3/files"
+DRIVE_FOLDER = "KHATTRI-EMPIRE-ONE-ROOF-AUTO-SYNC"
+FOLDER_TYPE = "application/vnd.google-apps.folder"
 DRIVE_UPLOAD = ("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart"
                 "&supportsAllDrives=true&fields=id,name,size,parents,md5Checksum")
 
@@ -74,7 +79,9 @@ def _dropbox_token(secret: str) -> tuple[str | None, dict]:
     try:
         doc = json.loads(secret)
         form = {"grant_type": "refresh_token", "refresh_token": doc["refresh_token"],
-                "client_id": doc["app_key"], "client_secret": doc["app_secret"]}
+                "client_id": doc["app_key"]}
+        if doc.get("app_secret"):
+            form["client_secret"] = doc["app_secret"]
     except (ValueError, KeyError):
         return None, {"reason": "DROPBOX_TOKEN is not valid refresh-token JSON"}
     return _refresh(DROPBOX_TOKEN_URL, form)
@@ -133,6 +140,36 @@ def _service_account_token(sa: dict) -> tuple[str | None, dict]:
     return _refresh(TOKEN_URL, {
         "grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer",
         "assertion": assertion})
+
+
+def _drive_folder(token: str) -> tuple[str | None, dict]:
+    """Find this login's own folder, or create it. A refused lookup never creates one."""
+    headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+    query = urllib.parse.urlencode({
+        "q": f"name = '{DRIVE_FOLDER}' and mimeType = '{FOLDER_TYPE}' and trashed = false",
+        "orderBy": "createdTime", "fields": "files(id)"})
+    try:
+        req = urllib.request.Request(f"{DRIVE_FILES}?{query}", headers=headers)
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            found = json.loads(resp.read()).get("files") or []
+    except urllib.error.HTTPError as exc:
+        return None, {"status": exc.code, "reason": exc.read().decode("utf-8", "replace")}
+    except (OSError, ValueError) as exc:
+        return None, {"reason": f"folder lookup failed {type(exc).__name__}"}
+    if found:
+        return found[0]["id"], {}
+    status, body = _post(f"{DRIVE_FILES}?fields=id", json.dumps(
+        {"name": DRIVE_FOLDER, "mimeType": FOLDER_TYPE}).encode(), headers)
+    if status != 200:
+        return None, {"status": status, "reason": body.decode("utf-8", "replace")}
+    return json.loads(body)["id"], {}
+
+
+def _drive_makes_own_folder(secret: str) -> bool:
+    try:
+        return json.loads(secret).get("type") == "authorized_user"
+    except (ValueError, AttributeError):
+        return False
 
 
 def _drive_existing(path: Path, token: str, folder_id: str) -> dict | None:
@@ -232,12 +269,14 @@ def main() -> int:
     if want_all or args.drive:
         sa = os.environ.get("GOOGLE_DRIVE_SA_JSON", "").strip()
         folder = os.environ.get("GOOGLE_DRIVE_FOLDER_ID", "").strip()
-        if not (sa and folder):
+        if not (sa and (folder or _drive_makes_own_folder(sa))):
             results.append({"provider": "google_drive", "ok": True, "state": "NOT_CONFIGURED",
                             "reason": "GOOGLE_DRIVE_SA_JSON or GOOGLE_DRIVE_FOLDER_ID absent"})
         else:
             token, why = _drive_token(sa)
-            results.append(drive_sync(path, token, folder) if token else
+            if token and not folder:
+                folder, why = _drive_folder(token)
+            results.append(drive_sync(path, token, folder) if token and folder else
                            {"provider": "google_drive", "ok": False, **why})
 
     failed = [r for r in results if r.get("ok") is False]

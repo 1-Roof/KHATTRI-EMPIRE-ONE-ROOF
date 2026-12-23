@@ -1,13 +1,19 @@
 name: One Roof — drive cloud sync
 
 # Pushes every tracked release render to drive from the runner, with no chat
-# session and no laptop. The run fails when the login secret is absent, because
-# nothing was uploaded. To add it: python scripts/cloud_sync_setup.py drive
+# session and no laptop. The run fails when there is no working login, because
+# nothing was uploaded, and its summary then shows the link that fixes it from a
+# phone. Paste what that link gives into "Run workflow" (scripts/cloud_sync_setup.py).
 
 on:
   schedule:
     - cron: "15 */6 * * *"
   workflow_dispatch:
+    inputs:
+      code:
+        description: "Allow ke baad address bar ka poora address (sirf login banate waqt)"
+        required: false
+        type: string
   push:
     paths:
       - "toonbaazi/output/**/*-RELEASE.mp4"
@@ -16,6 +22,7 @@ on:
 
 permissions:
   contents: read
+  actions: write # start the real sync after a login was saved
 
 concurrency:
   group: one-roof-drive-sync
@@ -38,7 +45,23 @@ jobs:
           python-version: "3.11"
       - name: Install the signing library
         run: python3 -m pip install --quiet "cryptography>=42"
+      - name: Install PyNaCl for the encrypted secret write
+        if: ${{ inputs.code != '' }}
+        run: |
+          python3 -m pip install --quiet --only-binary=:all: PyNaCl==1.5.0
+      - name: Check the login, or make one from the phone
+        id: login
+        env:
+          GH_SECRETS_SYNC_TOKEN: ${{ secrets.GH_SECRETS_SYNC_TOKEN }}
+          YT_CREDENTIALS: ${{ secrets.YT_CREDENTIALS }}
+        run: python3 -B scripts/cloud_sync_setup.py drive
+      - name: Start the sync with the login that was just saved
+        if: ${{ steps.login.outputs.saved == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run one-roof-drive-sync.yml --ref "$GITHUB_REF_NAME"
       - name: Sync every release render
+        if: ${{ steps.login.outputs.saved != 'true' }}
         run: |
           set -uo pipefail
           found=0

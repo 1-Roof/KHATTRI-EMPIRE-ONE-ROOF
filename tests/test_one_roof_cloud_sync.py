@@ -137,6 +137,12 @@ class TokenTests(unittest.TestCase):
                 self.assertEqual(form["grant_type"], ["refresh_token"])
                 self.assertEqual(form["refresh_token"], ["r-secret"])
 
+    def test_phone_made_dropbox_login_needs_no_app_secret(self):
+        with mock.patch.object(cs, "_post", return_value=(200, b'{"access_token": "fresh"}')) as post:
+            self.assertEqual(cs._dropbox_token('{"app_key": "k", "refresh_token": "r"}'), ("fresh", {}))
+        self.assertEqual(urllib.parse.parse_qs(post.call_args.args[1].decode()),
+                         {"grant_type": ["refresh_token"], "refresh_token": ["r"], "client_id": ["k"]})
+
     def test_plain_dropbox_token_still_works_without_an_exchange(self):
         with mock.patch.object(cs, "_post") as post:
             self.assertEqual(cs._dropbox_token("sl.abc"), ("sl.abc", {}))
