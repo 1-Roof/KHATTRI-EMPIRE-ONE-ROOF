@@ -1,42 +1,42 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "0e44baed4225",
-  "edition_index": 81,
-  "title": "NASA Looks Ahead to Moon Base Mission Control #Shorts",
-  "source_headline": "NASA Looks Ahead to Moon Base Mission Control",
+  "topic_id": "bc091505f69a",
+  "edition_index": 82,
+  "title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage #Shorts",
+  "source_headline": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage",
   "source_domain": "NASA.GOV",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-21T21:42:50+00:00",
+  "generated_at": "2026-12-23T00:24:11+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What would you verify first in NASA Looks Ahead to Moon Base Mission Control?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA Breaking on: NASA Looks Ahead to Moon Base Mission Control. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What would you verify first in NASA Looks Ahead to Moon Base Mission Control?\n\nNASA leaders and Apollo flight director Gene Kranz came together at Johnson Space Center to share the agency’s vision for Moon Base Mission Control.\n\nSource: https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What does NASA's report actually tell you: NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA on: NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What does NASA's report actually tell you: NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage?\n\nNASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch System) rocket rolls to Launch Pad 39B to undergo a tanking test at the agency’s Kennedy Space Center in Florida. The agency is targeting no earlier than 6 a.m. EST Monday, Dec. 28, to begin the multi-hour, approximately 4-mile […]\n\nSource: https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "NASA Looks Ahead to Moon Base Mission Control #Shorts",
-    "hook": "What would you verify first in NASA Looks Ahead to Moon Base Mission Control?",
-    "caption": "What would you verify first in NASA Looks Ahead to Moon Base Mission Control?\n\nNASA leaders and Apollo flight director Gene Kranz came together at Johnson Space Center to share the agency’s vision for Moon Base Mission Control.\n\nSource: https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "seo_title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage #Shorts",
+    "hook": "What does NASA's report actually tell you: NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage?",
+    "caption": "What does NASA's report actually tell you: NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage?\n\nNASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch System) rocket rolls to Launch Pad 39B to undergo a tanking test at the agency’s Kennedy Space Center in Florida. The agency is targeting no earlier than 6 a.m. EST Monday, Dec. 28, to begin the multi-hour, approximately 4-mile […]\n\nSource: https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
     "primary_keyword": "NASA",
     "search_terms": [
       "NASA",
-      "Moon",
-      "Base",
-      "Mission",
-      "Control",
-      "Looks",
-      "Ahead",
-      "verify",
-      "first",
-      "leaders",
-      "Apollo",
-      "flight"
+      "Artemis",
+      "III",
+      "Tanking",
+      "Test",
+      "Space",
+      "Launch",
+      "Sets",
+      "Stack",
+      "Rollout",
+      "Coverage",
+      "NASA's"
     ],
     "hashtags": [
       "#Shorts",
@@ -46,7 +46,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "a9addfec3bfea0c2422da1c23d63feaf53ce485282d56b0aeec7a07cf519fb5e",
+    "source_sha256": "d0fc2645431e0841ec494ba79411bb020b4facb2fe4b413b256224beafee7327",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -66,47 +66,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "NASA LOOKS AHEAD TO MOON BASE MISSION CONTROL",
-      "caption": "What would you verify first in NASA Looks Ahead to Moon Base Mission Control?",
-      "narration": "What would you verify first in NASA Looks Ahead to Moon Base Mission Control?",
-      "image_prompt": "Dramatic documentary opening shot visualizing NASA Looks Ahead to Moon Base Mission Control, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "NASA Looks Ahead to Moon Base Mission Control"
+      "on_screen": "NASA SETS ARTEMIS III SHORT STACK ROLLOUT, TANKING TEST COVERAGE",
+      "caption": "What does NASA's report actually tell you: NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage?",
+      "narration": "What does NASA's report actually tell you: NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage?",
+      "image_prompt": "Dramatic documentary opening shot visualizing NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "NASA LEADERS AND APOLLO",
-      "caption": "NASA leaders and Apollo flight director Gene Kranz came together at Johnson Space Center to share the agency’s vision for Moon Base Mission",
-      "narration": "NASA leaders and Apollo flight director Gene Kranz came together at Johnson Space Center to share the agency’s vision for Moon Base Mission",
-      "image_prompt": "Close-up visual scene depicting NASA leaders and Apollo flight director Gene Kranz came together at Johnson Space Center to share the agency’s vision for Moon Base Mission, crisp modern science and technology documentary photography",
-      "editorial_query": "NASA Looks Ahead to Moon Base Mission Control NASA leaders and Apollo flight director Gene Kranz came together at Johnson Space Center to share the agency’s vision for Moon Base Mission"
+      "on_screen": "NASA IS PREPARING FOR ANOTHER STEP",
+      "caption": "NASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch System) rocket rolls to Launch Pad 39B to undergo a tanking test at the agency’s Kennedy Space Center in",
+      "narration": "NASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch System) rocket rolls to Launch Pad 39B to undergo a tanking test at the agency’s Kennedy Space Center in",
+      "image_prompt": "Close-up visual scene depicting NASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch System) rocket rolls to Launch Pad 39B to undergo a tanking test at the agency’s Kennedy Space Center in, crisp modern science and technology documentary photography",
+      "editorial_query": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage NASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch System) rocket rolls to Launch Pad 39B to undergo a tanking test at the agency’s Kennedy Space Center in"
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "RESEARCHERS AT NASA BREAKING",
-      "caption": "Researchers at NASA Breaking just published the full findings.",
-      "narration": "Researchers at NASA Breaking just published the full findings.",
-      "image_prompt": "Wide atmospheric documentary frame showing Researchers at NASA Breaking just published the full findings., high contrast natural lighting, 8k",
-      "editorial_query": "NASA Looks Ahead to Moon Base Mission Control Researchers at NASA Breaking just published the full findings."
+      "on_screen": "THE AGENCY IS TARGETING NO EARLIER",
+      "caption": "The agency is targeting no earlier than 6 a.m. EST Monday, Dec. 28, to begin the multi-hour, approximately 4-mile […]",
+      "narration": "The agency is targeting no earlier than 6 a.m. EST Monday, Dec. 28, to begin the multi-hour, approximately 4-mile […]",
+      "image_prompt": "Wide atmospheric documentary frame showing The agency is targeting no earlier than 6 a.m. EST Monday, Dec. 28, to begin the multi-hour, approximately 4-mile […], high contrast natural lighting, 8k",
+      "editorial_query": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage The agency is targeting no earlier than 6 a.m. EST Monday, Dec. 28, to begin the multi-hour, approximately 4-mile […]"
     },
     {
       "shot_id": 4,
       "beat": "impact",
-      "on_screen": "THAT DISCOVERY SHIFTS HOW",
-      "caption": "That discovery shifts how experts look at nasa looks ahead to moon base mission control.",
-      "narration": "That discovery shifts how experts look at nasa looks ahead to moon base mission control.",
-      "image_prompt": "Futuristic cinematic perspective on NASA Looks Ahead to Moon Base Mission Control, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "NASA Looks Ahead to Moon Base Mission Control That discovery shifts how experts look at nasa looks ahead to moon base mission control."
+      "on_screen": "SOURCE LINKED BELOW",
+      "caption": "This comes from NASA. The original is linked in the description.",
+      "narration": "This comes from NASA. The original is linked in the description.",
+      "image_prompt": "Futuristic cinematic perspective on NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage This comes from NASA. The original is linked in the description."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "WATCH HOW NASA BREAKING",
-      "caption": "Watch how NASA Breaking connects the key evidence behind this.",
-      "narration": "Watch how NASA Breaking connects the key evidence behind this.",
-      "image_prompt": "Detailed macro analytical lens on NASA Looks Ahead to Moon Base Mission Control, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "NASA Looks Ahead to Moon Base Mission Control Watch how NASA Breaking connects the key evidence behind this."
+      "on_screen": "NO GUESSING",
+      "caption": "That is all the source text we read says. Anything more would be a guess.",
+      "narration": "That is all the source text we read says. Anything more would be a guess.",
+      "image_prompt": "Detailed macro analytical lens on NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage That is all the source text we read says. Anything more would be a guess."
     },
     {
       "shot_id": 6,
@@ -114,8 +114,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing NASA Looks Ahead to Moon Base Mission Control, cinematic 9:16",
-      "editorial_query": "NASA Looks Ahead to Moon Base Mission Control What would you verify first in NASA Looks Ahead to Moon Base Mission Control?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage, cinematic 9:16",
+      "editorial_query": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage What does NASA's report actually tell you: NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage?"
     }
   ],
   "voice_roles": [
@@ -128,22 +128,22 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "NASA Looks Ahead to Moon Base Mission Control",
-        "url": "https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/",
-        "captured_at_utc": "2026-12-21T21:42:50+00:00",
-        "snapshot_text": "NASA Looks Ahead to Moon Base Mission Control — NASA leaders and Apollo flight director Gene Kranz came together at Johnson Space Center to share the agency’s vision for Moon Base Mission Control. (Reported via NASA Breaking: https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/)",
-        "content_sha256": "0e44baed422546862463ec75f3eb2259a9060de79c75ac6c6ecdf9319afe8c7e"
+        "title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage",
+        "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
+        "captured_at_utc": "2026-12-23T00:24:11+00:00",
+        "snapshot_text": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage — NASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch System) rocket rolls to Launch Pad 39B to undergo a tanking test at the agency’s Kennedy Space Center in Florida. The agency is targeting no earlier than 6 a.m. EST Monday, Dec. 28, to begin the multi-hour, approximately 4-mile […] (Reported via NASA Breaking: https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/)",
+        "content_sha256": "bc091505f69a041ccffea0b33dd76fdfa30cc4a1fa1e2250eea8d41bfabf9bdf"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "NASA leaders and Apollo flight director Gene Kranz came together at Johnson Space Center to share the agency’s vision for Moon Base Mission Control.",
+        "text": "NASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch System) rocket rolls to Launch Pad 39B to undergo a tanking test at the agency’s Kennedy Space Center in Florida. The agency is targeting no earlier than 6 a.m. EST Monday, Dec. 28, to begin the multi-hour, approximately 4-mile […]",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
   },
-  "lead_image_url": "https://www.nasa.gov/wp-content/uploads/2026/12/jsc2026e434193.jpg"
+  "lead_image_url": "https://images-assets.nasa.gov/image/KSC-20261026-PH-FMX01_0018/KSC-20261026-PH-FMX01_0018~large.jpg"
 }
