@@ -1,42 +1,42 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "560ab6739853",
-  "edition_index": 84,
-  "title": "Watch the biggest full moon of the year today with this free supermoon #Shorts",
-  "source_headline": "Watch the biggest full moon of the year today with this free supermoon livestream",
+  "topic_id": "ae442ab05cd1",
+  "edition_index": 85,
+  "title": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026 #Shorts",
+  "source_headline": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026",
   "source_domain": "SPACE.COM",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-23T14:25:17+00:00",
+  "generated_at": "2026-12-23T18:59:16+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "How much of this can you verify: Watch the biggest full moon of the year today with this free?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: Watch the biggest full moon of the year today with this free supermoon. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "How much of this can you verify: Watch the biggest full moon of the year today with this free?\n\nThe biggest full moon of 2026 is almost here, and you can catch a close-up view of the celestial spectacle from the comfort of home.\n\nSource: https://www.space.com/stargazing/watch-the-biggest-full-moon-of-the-year-today-with-this-free-supermoon-livestream\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What does Space.com's report actually tell you: NASA's X-59 jet makes its 50th flight | Space photo of the day for?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What does Space.com's report actually tell you: NASA's X-59 jet makes its 50th flight | Space photo of the day for?\n\nNASA’s X-59 quiet supersonic research aircraft took to the air for the 50th time on Dec. 15, 2026, lifting off from NASA’s Armstrong Flight Research Center in Edwards, California.\n\nSource: https://www.space.com/astronomy/earth/nasas-x-59-jet-makes-its-50th-flight-space-photo-of-the-day-for-dec-23-2026\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "Watch the biggest full moon of the year today with this free supermoon #Shorts",
-    "hook": "How much of this can you verify: Watch the biggest full moon of the year today with this free?",
-    "caption": "How much of this can you verify: Watch the biggest full moon of the year today with this free?\n\nThe biggest full moon of 2026 is almost here, and you can catch a close-up view of the celestial spectacle from the comfort of home.\n\nSource: https://www.space.com/stargazing/watch-the-biggest-full-moon-of-the-year-today-with-this-free-supermoon-livestream\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "biggest",
+    "seo_title": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026 #Shorts",
+    "hook": "What does Space.com's report actually tell you: NASA's X-59 jet makes its 50th flight | Space photo of the day for?",
+    "caption": "What does Space.com's report actually tell you: NASA's X-59 jet makes its 50th flight | Space photo of the day for?\n\nNASA’s X-59 quiet supersonic research aircraft took to the air for the 50th time on Dec. 15, 2026, lifting off from NASA’s Armstrong Flight Research Center in Edwards, California.\n\nSource: https://www.space.com/astronomy/earth/nasas-x-59-jet-makes-its-50th-flight-space-photo-of-the-day-for-dec-23-2026\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Space",
     "search_terms": [
-      "biggest",
-      "full",
-      "moon",
-      "Watch",
-      "year",
-      "free",
-      "verify",
-      "almost",
-      "catch",
-      "close-up",
-      "view",
-      "celestial"
+      "Space",
+      "flight",
+      "NASA’s",
+      "research",
+      "NASA's",
+      "jet",
+      "makes",
+      "photo",
+      "day",
+      "Dec",
+      "com's",
+      "report"
     ],
     "hashtags": [
       "#Shorts",
@@ -46,7 +46,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "17e596b8f1820a14c356b8107645c6e922da603d3925908b834c668f96e3fe4e",
+    "source_sha256": "796c77e84826ea3c8b737a18ec9d060d4d6b04d74cd40e54ab50f2169fcc1c9c",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -66,20 +66,20 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "WATCH THE BIGGEST FULL MOON OF THE YEAR TODAY WITH THIS FREE",
-      "caption": "How much of this can you verify: Watch the biggest full moon of the year today with this free?",
-      "narration": "How much of this can you verify: Watch the biggest full moon of the year today with this free?",
-      "image_prompt": "Dramatic documentary opening shot visualizing Watch the biggest full moon of the year today with this free supermoon, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "Watch the biggest full moon of the year today with this free supermoon"
+      "on_screen": "NASA'S X-59 JET MAKES ITS 50TH FLIGHT | SPACE PHOTO OF THE DAY FOR",
+      "caption": "What does Space.com's report actually tell you: NASA's X-59 jet makes its 50th flight | Space photo of the day for?",
+      "narration": "What does Space.com's report actually tell you: NASA's X-59 jet makes its 50th flight | Space photo of the day for?",
+      "image_prompt": "Dramatic documentary opening shot visualizing NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "THE BIGGEST FULL MOON OF 2026",
-      "caption": "The biggest full moon of 2026 is almost here, and you can catch a close-up view of the celestial spectacle from the comfort of home.",
-      "narration": "The biggest full moon of 2026 is almost here, and you can catch a close-up view of the celestial spectacle from the comfort of home.",
-      "image_prompt": "Close-up visual scene depicting The biggest full moon of 2026 is almost here, and you can catch a close-up view of the celestial spectacle from the comfort of home., crisp modern science and technology documentary photography",
-      "editorial_query": "Watch the biggest full moon of the year today with this free supermoon The biggest full moon of 2026 is almost here, and you can catch a close-up view of the celestial spectacle from the comfort of home."
+      "on_screen": "NASA’S X-59 QUIET SUPERSONIC RESEARCH AIRCRAFT",
+      "caption": "NASA’s X-59 quiet supersonic research aircraft took to the air for the 50th time on Dec. 15, 2026, lifting off from NASA’s Armstrong Flight Research Center in Edwards, California.",
+      "narration": "NASA’s X-59 quiet supersonic research aircraft took to the air for the 50th time on Dec. 15, 2026, lifting off from NASA’s Armstrong Flight Research Center in Edwards, California.",
+      "image_prompt": "Close-up visual scene depicting NASA’s X-59 quiet supersonic research aircraft took to the air for the 50th time on Dec. 15, 2026, lifting off from NASA’s Armstrong Flight Research Center in Edwards, California., crisp modern science and technology documentary photography",
+      "editorial_query": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026 NASA’s X-59 quiet supersonic research aircraft took to the air for the 50th time on Dec. 15, 2026, lifting off from NASA’s Armstrong Flight Research Center in Edwards, California."
     },
     {
       "shot_id": 3,
@@ -88,7 +88,7 @@
       "caption": "This comes from Space.com. The original is linked in the description.",
       "narration": "This comes from Space.com. The original is linked in the description.",
       "image_prompt": "Wide atmospheric documentary frame showing This comes from Space.com. The original is linked in the description., high contrast natural lighting, 8k",
-      "editorial_query": "Watch the biggest full moon of the year today with this free supermoon This comes from Space.com. The original is linked in the description."
+      "editorial_query": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026 This comes from Space.com. The original is linked in the description."
     },
     {
       "shot_id": 4,
@@ -96,8 +96,8 @@
       "on_screen": "NO GUESSING",
       "caption": "That is all the source text we read says. Anything more would be a guess.",
       "narration": "That is all the source text we read says. Anything more would be a guess.",
-      "image_prompt": "Futuristic cinematic perspective on Watch the biggest full moon of the year today with this free supermoon, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "Watch the biggest full moon of the year today with this free supermoon That is all the source text we read says. Anything more would be a guess."
+      "image_prompt": "Futuristic cinematic perspective on NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026 That is all the source text we read says. Anything more would be a guess."
     },
     {
       "shot_id": 5,
@@ -105,8 +105,8 @@
       "on_screen": "READ THE ORIGINAL",
       "caption": "This video has not been independently fact-checked, so read the original before you share it.",
       "narration": "This video has not been independently fact-checked, so read the original before you share it.",
-      "image_prompt": "Detailed macro analytical lens on Watch the biggest full moon of the year today with this free supermoon, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "Watch the biggest full moon of the year today with this free supermoon This video has not been independently fact-checked, so read the original before you share it."
+      "image_prompt": "Detailed macro analytical lens on NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026 This video has not been independently fact-checked, so read the original before you share it."
     },
     {
       "shot_id": 6,
@@ -114,8 +114,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Watch the biggest full moon of the year today with this free supermoon, cinematic 9:16",
-      "editorial_query": "Watch the biggest full moon of the year today with this free supermoon How much of this can you verify: Watch the biggest full moon of the year today with this free?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026, cinematic 9:16",
+      "editorial_query": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026 What does Space.com's report actually tell you: NASA's X-59 jet makes its 50th flight | Space photo of the day for?"
     }
   ],
   "voice_roles": [
@@ -128,17 +128,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "Watch the biggest full moon of the year today with this free supermoon",
-        "url": "https://www.space.com/stargazing/watch-the-biggest-full-moon-of-the-year-today-with-this-free-supermoon-livestream",
-        "captured_at_utc": "2026-12-23T14:25:17+00:00",
-        "snapshot_text": "Watch the biggest full moon of the year today with this free supermoon livestream — The biggest full moon of 2026 is almost here, and you can catch a close-up view of the celestial spectacle from the comfort of home. (Reported via Space.com: https://www.space.com/stargazing/watch-the-biggest-full-moon-of-the-year-today-with-this-free-supermoon-livestream)",
-        "content_sha256": "560ab67398533b43d2152df335d88403e12cd0a46fdb21fc586b2d9f5bb9ac01"
+        "title": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026",
+        "url": "https://www.space.com/astronomy/earth/nasas-x-59-jet-makes-its-50th-flight-space-photo-of-the-day-for-dec-23-2026",
+        "captured_at_utc": "2026-12-23T18:59:16+00:00",
+        "snapshot_text": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026 — NASA’s X-59 quiet supersonic research aircraft took to the air for the 50th time on Dec. 15, 2026, lifting off from NASA’s Armstrong Flight Research Center in Edwards, California. (Reported via Space.com: https://www.space.com/astronomy/earth/nasas-x-59-jet-makes-its-50th-flight-space-photo-of-the-day-for-dec-23-2026)",
+        "content_sha256": "ae442ab05cd14155655669e8c5fd3a91e5e677f7159ad9540475c26d67a8b3a0"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "The biggest full moon of 2026 is almost here, and you can catch a close-up view of the celestial spectacle from the comfort of home.",
+        "text": "NASA’s X-59 quiet supersonic research aircraft took to the air for the 50th time on Dec. 15, 2026, lifting off from NASA’s Armstrong Flight Research Center in Edwards, California.",
         "source_ids": [
           "SRC-LIVE-001"
         ]

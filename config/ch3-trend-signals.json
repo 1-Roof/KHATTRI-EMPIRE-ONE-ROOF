@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "560ab6739853-1",
-      "topic": "Watch the biggest full moon of the year today with this free supermoon #Shorts",
-      "observed_at_utc": "2026-12-23T14:25:17+00:00",
-      "source_url": "https://www.space.com/stargazing/watch-the-biggest-full-moon-of-the-year-today-with-this-free-supermoon-livestream",
+      "signal_id": "ae442ab05cd1-1",
+      "topic": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026 #Shorts",
+      "observed_at_utc": "2026-12-23T18:59:16+00:00",
+      "source_url": "https://www.space.com/astronomy/earth/nasas-x-59-jet-makes-its-50th-flight-space-photo-of-the-day-for-dec-23-2026",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "560ab67398533b43d2152df335d88403e12cd0a46fdb21fc586b2d9f5bb9ac01",
+      "snapshot_sha256": "ae442ab05cd14155655669e8c5fd3a91e5e677f7159ad9540475c26d67a8b3a0",
       "evidence_state": "hash_bound_snapshot"
     },
     {
