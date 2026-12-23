@@ -618,6 +618,44 @@ class PaintedReelRoutingTests(unittest.TestCase):
         self.assertEqual(res["reason"], "media_qc_failed")
 
 
+class DialogueMixTests(unittest.TestCase):
+    def test_scene_voice_clip_is_mixed_into_the_reel(self):
+        import importlib.util
+        import math
+        import struct
+        import wave
+
+        from PIL import Image
+
+        from scripts import instagram_asset_render_engine
+        from scripts.ig_framebyframe_engine import render
+
+        if instagram_asset_render_engine._ffmpeg_exe() is None:
+            self.skipTest("ffmpeg is unavailable")
+        if importlib.util.find_spec("scipy") is None:
+            self.skipTest("scipy is unavailable (rain synth needs it)")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            frames = []
+            for name, color in (("a.jpg", (120, 80, 40)), ("b.jpg", (40, 60, 120))):
+                path = root / name
+                Image.new("RGB", (270, 480), color).save(path)
+                frames.append(path)
+            # A real tone, not silence: the engine measures the finished mix
+            # and refuses to guess loudness for a silent one.
+            voice = root / "v.wav"
+            samples = [int(9000 * math.sin(2 * math.pi * 220 * i / 48000))
+                       for i in range(48000 // 2)]
+            with wave.open(str(voice), "wb") as fh:
+                fh.setnchannels(1)
+                fh.setsampwidth(2)
+                fh.setframerate(48000)
+                fh.writeframes(struct.pack("<%dh" % len(samples), *samples))
+            out = root / "out.mp4"
+            render(frames, [1.0, 1.0], False, out, [{"voice": "v.wav"}, {}])
+            self.assertTrue(out.is_file() and out.stat().st_size > 50_000)
+
+
 def ig_engine():
     from scripts import instagram_asset_render_engine
     return instagram_asset_render_engine

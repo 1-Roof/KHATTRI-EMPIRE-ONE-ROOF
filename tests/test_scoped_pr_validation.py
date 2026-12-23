@@ -1217,6 +1217,16 @@ class ScopedMetadataTests(unittest.TestCase):
             'tests/test_empire_agent_cycle.py',
             'tests/test_empire_mistake_ledger.py',
         }
+        expected_changes |= {
+            # Bootstrap #815: in-scene dialogue clips for the painted
+            # window-seat and power-cut Instagram topics.
+            'instagram/production/keyframes/ig-nostalgia-powercut-01/d1.mp3',
+            'instagram/production/keyframes/ig-nostalgia-powercut-01/d2.mp3',
+            'instagram/production/keyframes/ig-nostalgia-powercut-01/d3.mp3',
+            'instagram/production/keyframes/ig-relation-lastseat-01/d1.mp3',
+            'instagram/production/keyframes/ig-relation-lastseat-01/d2.mp3',
+            'instagram/production/keyframes/ig-relation-lastseat-01/d3.mp3',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.
