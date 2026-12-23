@@ -2,10 +2,11 @@
 """CH3 (DeepTrace) live primary-source RSS/API fetcher & daily Short draft builder.
 
 Honesty constraint:
-  - Fetches real live entries from trusted public feeds (NASA Breaking,
-    BBC Tech, Hacker News frontpage, Ars Technica, Nature News) when
-    network is available. AI-topic feeds and AI-topic titles are excluded
-    by owner direction (2026-12-14); space-theme items are preferred.
+  - Fetches real live entries from trusted public feeds (Space.com,
+    Phys.org Space, ESA, BBC Tech, Hacker News frontpage, Ars Technica,
+    Nature News) when network is available. NASA stories are banned
+    (owner 2026-12-23). AI-topic feeds and AI-topic titles are excluded by
+    owner direction (2026-12-14); space-theme items are preferred.
   - Preserves exact fetched `snapshot_text`, `content_sha256`, `url`, and UTC
     `captured_at_utc` in `CH3_SOURCE_EVIDENCE_V1` so `ch3_fact_check_gate.py`
     verifies real source attribution without inventing a single statistic.
@@ -46,16 +47,19 @@ SIGNAL_ROWS_MAX = 30
 # CH3's topic -- space missions, discoveries, astronomy/astrophysics and
 # real science behind sci-fi, told as cinematic anime-style motivational
 # storytelling (Space Between Stars reference bar, 80/20 creative mix).
-# Owner 2026-12-18: "space/sci-fi ✅ and nasa ❌" -- NASA is at most a
-# rights-cleared FACT SOURCE with honest attribution, never the channel
-# identity or branding. The channel NAME is the owner's own pick (pending).
+# Owner 2026-12-23: "NASA wala hissa hatao, ban hai" -- stricter than the
+# 2026-12-18 "fact source only" rule it replaces. No NASA feed, and any story
+# whose title, summary or address names NASA is dropped before a draft exists.
+# Lifting it needs the lead agent's written decision.
+# The channel NAME is the owner's own pick.
 # Unrelated anime-motivation stories stay excluded as a topic (anime is a
 # VISUAL style option, never a topic). AI-topic stories stay banned
 # outright (_ai_topic_title), and pick_unseen_item() requires space/sci-fi
 # theme eligibility with a fail-closed hold when nothing themed is left.
 LIVE_FEEDS: tuple[tuple[str, str], ...] = (
-    ("NASA Breaking", "https://www.nasa.gov/rss/dyn/breaking_news.rss"),
     ("Space.com", "https://www.space.com/feeds/all"),
+    ("Phys.org Space", "https://phys.org/rss-feed/space-news/"),
+    ("ESA Science", "https://www.esa.int/rssfeed/Our_Activities/Space_Science"),
     ("BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml"),
     ("Hacker News", "https://hnrss.org/frontpage?points=150"),
     ("Ars Technica", "https://feeds.arstechnica.com/arstechnica/technology-lab"),
@@ -66,6 +70,8 @@ LIVE_FEEDS: tuple[tuple[str, str], ...] = (
 # as if the feed were an institute (edition 81, 2026-12-21).
 SPOKEN_SOURCE = {
     "NASA Breaking": "NASA",
+    "Phys.org Space": "Phys.org",
+    "ESA Science": "ESA",
     "BBC Technology": "the BBC",
     "Nature News": "Nature",
 }
@@ -707,9 +713,17 @@ def _ai_topic_title(title: str) -> bool:
     return bool(_AI_TOPIC_TITLE_RE.search(title or ""))
 
 
+_BANNED_AGENCY_RE = re.compile(r"(?i)(?<![a-z])nasa(?![a-z])")
+
+
+def _banned_agency(value: Any) -> bool:
+    """True when a feed item, or a finished draft, names NASA anywhere."""
+    return bool(_BANNED_AGENCY_RE.search(json.dumps(value, ensure_ascii=False)))
+
+
 def _space_theme_item(item: dict[str, str]) -> bool:
     src = str(item.get("source_name") or "").strip().casefold()
-    if src in ("nasa breaking", "nasa"):
+    if src in ("phys.org space", "esa science"):  # space-only feeds
         return True
     return bool(_SPACE_THEME_TITLE_RE.search(str(item.get("title") or "")))
 
@@ -769,6 +783,7 @@ def pick_unseen_item(
         it
         for it in items
         if not _ai_topic_title(str(it.get("title") or ""))
+        and not _banned_agency(it)
         and _theme_of(it) == "space"
     ]
     if not eligible:
@@ -907,6 +922,8 @@ def run_live(
             chosen = fetch_article_item(source_url)
         except Exception as exc:  # noqa: BLE001 - the failure is the finding
             return {"ok": False, "reason": "override_fetch_failed", "error": type(exc).__name__}
+        if _banned_agency(chosen):
+            return {"ok": False, "reason": "banned_agency_nasa"}
         if _ai_topic_title(chosen.get("title") or "") or _theme_of(chosen) != "space":
             # Space-only topic (owner2026-12-15): anime-motivation and
             # general stories are off-niche even under an explicit URL.
@@ -925,18 +942,10 @@ def run_live(
         chosen = pick_unseen_item(feed_items, root=root, advance_rotation=advance_rotation)
         if chosen is None:
             return {"ok": False, "reason": "no_unseen_live_feed_items"}
-        if _nasa_host(chosen.get("url") or ""):
-            # NASA story: attach its own og:image as the lead visual so the
-            # APOD/story picture itself becomes shot1 (best-effort -- a page
-            # fetch failure never blocks the run, the normal legs cover it).
-            try:
-                og = _extract_og_image(_fetch_page_html(chosen["url"]))
-                if og:
-                    chosen["image_url"] = og
-            except Exception:  # noqa: BLE001
-                pass
 
     draft = build_ch3_draft_from_item(chosen, root=root)
+    if _banned_agency(draft):
+        return {"ok": False, "reason": "banned_agency_nasa"}
     fc = ch3_fact_check_gate.evaluate_asset(draft)
     voice_identity = None
     vpath = root / VOICE_IDENTITY_REL

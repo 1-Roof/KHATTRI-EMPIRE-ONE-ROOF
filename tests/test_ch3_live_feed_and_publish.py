@@ -20,15 +20,15 @@ from scripts import (
 ROOT = Path(__file__).resolve().parents[1]
 
 SAMPLE_RSS = b"""<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>NASA Breaking</title>
+<rss version="2.0"><channel><title>Phys.org Space</title>
 <item>
   <title>Artemis II Telemetry Milestone Completed Ahead of Orbit Test</title>
-  <link>https://www.nasa.gov/missions/artemis/artemis-ii-telemetry-milestone</link>
+  <link>https://phys.org/news/artemis/artemis-ii-telemetry-milestone</link>
   <description>Engineers completed full end-to-end telemetry verification across deep space relay stations. Next integration step begins this month.</description>
 </item>
 <item>
   <title>James Webb Captures Deep Atmospheric Spectrum</title>
-  <link>https://www.nasa.gov/missions/webb/deep-spectrum-2026</link>
+  <link>https://phys.org/news/webb/deep-spectrum-2026</link>
   <description>Spectroscopy confirmed distinct carbon molecules in an exoplanet upper atmosphere.</description>
 </item>
 </channel></rss>
@@ -50,7 +50,7 @@ def _owner_open():
 
 class Ch3LiveFeedAndPublishTests(unittest.TestCase):
     def test_parse_rss_and_build_gate_passing_draft_with_rotation(self) -> None:
-        items = ch3_live_feed.parse_rss_items(SAMPLE_RSS, "NASA Breaking")
+        items = ch3_live_feed.parse_rss_items(SAMPLE_RSS, "Phys.org Space")
         self.assertEqual(len(items), 2)
 
         with tempfile.TemporaryDirectory() as tmp:
@@ -121,7 +121,7 @@ class Ch3LiveFeedAndPublishTests(unittest.TestCase):
         self.assertEqual([m["title"] for m in mixed], ["N1", "B1", "H1", "N2"])
 
     def test_ch3_youtube_publish_preflight_passes_with_loaded_voice_identity(self) -> None:
-        items = ch3_live_feed.parse_rss_items(SAMPLE_RSS, "NASA Breaking")
+        items = ch3_live_feed.parse_rss_items(SAMPLE_RSS, "Phys.org Space")
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "config").mkdir()
@@ -275,7 +275,7 @@ class Ch3LiveFeedAndPublishTests(unittest.TestCase):
             def __exit__(self, *args):
                 return False
 
-        items = ch3_live_feed.parse_rss_items(SAMPLE_RSS, "NASA Breaking")
+        items = ch3_live_feed.parse_rss_items(SAMPLE_RSS, "Phys.org Space")
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "config").mkdir()

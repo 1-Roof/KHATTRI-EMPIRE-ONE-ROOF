@@ -87,14 +87,24 @@ def _dropbox_token(secret: str) -> tuple[str | None, dict]:
     return _refresh(DROPBOX_TOKEN_URL, form)
 
 
-def dropbox_sync(path: Path, token: str) -> dict:
-    dest = f"{DROPBOX_ROOT}/{path.name}"
-    arg = json.dumps({"path": dest, "mode": "overwrite", "autorename": False,
+def _dropbox_add(name: str, data: bytes, token: str) -> tuple[int, bytes]:
+    # "add" never replaces a file. Identical bytes at the same path are not a
+    # conflict, so a repeated run changes nothing.
+    arg = json.dumps({"path": f"{DROPBOX_ROOT}/{name}", "mode": "add", "autorename": False,
                       "mute": False, "strict_conflict": False})
-    status, body = _post(DROPBOX_UPLOAD, path.read_bytes(),
-                         {"Authorization": f"Bearer {token}",
-                          "Dropbox-API-Arg": arg,
-                          "Content-Type": "application/octet-stream"})
+    return _post(DROPBOX_UPLOAD, data, {"Authorization": f"Bearer {token}",
+                                        "Dropbox-API-Arg": arg,
+                                        "Content-Type": "application/octet-stream"})
+
+
+def dropbox_sync(path: Path, token: str) -> dict:
+    data = path.read_bytes()
+    status, body = _dropbox_add(path.name, data, token)
+    if status == 409 and b"conflict" in body:
+        # A different version holds this name. Keep it, and store this one next
+        # to it under its own content hash.
+        digest = hashlib.sha256(data).hexdigest()[:12]
+        status, body = _dropbox_add(f"{path.stem}-{digest}{path.suffix}", data, token)
     if status != 200:
         return {"provider": "dropbox", "ok": False, "status": status,
                 "reason": body.decode("utf-8", "replace")}
@@ -173,7 +183,10 @@ def _drive_makes_own_folder(secret: str) -> bool:
 
 
 def _drive_existing(path: Path, token: str, folder_id: str) -> dict | None:
-    """Return the identical copy already in the folder, if there is one."""
+    """Return the identical copy already in the folder, if there is one.
+
+    A failed lookup raises: treating it as "not there" uploaded a second copy.
+    """
     name = path.name.replace("\\", "\\\\").replace("'", "\\'")
     query = urllib.parse.urlencode({
         "q": f"name = '{name}' and '{folder_id}' in parents and trashed = false",
@@ -181,11 +194,8 @@ def _drive_existing(path: Path, token: str, folder_id: str) -> dict | None:
         "supportsAllDrives": "true", "includeItemsFromAllDrives": "true"})
     req = urllib.request.Request(f"{DRIVE_FILES}?{query}",
                                  headers={"Authorization": f"Bearer {token}"})
-    try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            files = json.loads(resp.read()).get("files", [])
-    except (OSError, ValueError):
-        return None
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        files = json.loads(resp.read()).get("files", [])
     digest = hashlib.md5(path.read_bytes(), usedforsecurity=False).hexdigest()
     return next((f for f in files if f.get("md5Checksum") == digest), None)
 
@@ -193,7 +203,11 @@ def _drive_existing(path: Path, token: str, folder_id: str) -> dict | None:
 def drive_sync(path: Path, token: str, folder_id: str) -> dict:
     # Drive keeps every upload as a separate file, so a six-hourly job would
     # fill the folder with identical copies. Same bytes there already: done.
-    found = _drive_existing(path, token, folder_id)
+    try:
+        found = _drive_existing(path, token, folder_id)
+    except (OSError, ValueError) as exc:
+        return {"provider": "google_drive", "ok": False, "status": getattr(exc, "code", "none"),
+                "reason": f"duplicate check failed {type(exc).__name__}; nothing was uploaded"}
     if found:
         return {"provider": "google_drive", "ok": True, "state": "ALREADY_SYNCED",
                 "id": found.get("id"), "name": found.get("name"),
