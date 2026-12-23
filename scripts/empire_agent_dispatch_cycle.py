@@ -87,11 +87,12 @@ def validate_dispatch(receipt: Any) -> dict[str, Any]:
 
 
 def validate_recommendation(text: str, roles: list[dict[str, Any]]) -> dict[str, Any]:
+    # Gemini wraps correct JSON in one Markdown code fence, whatever the prompt says.
+    fenced = re.fullmatch(r"\s*```(?:json)?\s*\n(.*?)\n\s*```\s*", text, re.DOTALL)
     try:
-        obj = json.loads(text)
-    except (TypeError, json.JSONDecodeError) as exc:
-        raise ValueError(f"model_response_not_json fence={text.lstrip().startswith('```')} "
-                         f"closed={text.rstrip().endswith('```') or text.rstrip().endswith('}')} chars={len(text)}") from exc
+        obj = json.loads(fenced.group(1) if fenced else text)
+    except json.JSONDecodeError as exc:
+        raise ValueError("model_response_not_json") from exc
     keys = {"role_id", "summary", "rationale", "next_step", "confidence", "owner_decision_required"}
     if not isinstance(obj, dict) or set(obj) != keys:
         raise ValueError("model_response_schema_invalid")
@@ -99,7 +100,7 @@ def validate_recommendation(text: str, roles: list[dict[str, Any]]) -> dict[str,
         raise ValueError("model_role_id_invalid")
     for field, maximum in (("summary", 180), ("rationale", 300), ("next_step", 240)):
         if not isinstance(obj[field], str) or not obj[field].strip() or len(obj[field]) > maximum:
-            raise ValueError(f"model_text_field_invalid {field}")
+            raise ValueError(f"model_text_field_invalid_{field}")
     if obj["confidence"] not in {"low", "medium", "high"} or type(obj["owner_decision_required"]) is not bool:
         raise ValueError("model_decision_fields_invalid")
     return obj
