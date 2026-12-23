@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-22T23:36:59+00:00",
+  "updated_at_utc": "2026-12-23T06:08:22+00:00",
   "ok": false,
   "repository_ok": false,
   "cloud_host": {
@@ -14,7 +14,7 @@
     "overall_pct": 96,
     "overall_level": "L4 AUTO-PRO"
   },
-  "view_only_summary": "96% L4 AUTO-PRO \u2022 339 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
+  "view_only_summary": "96% L4 AUTO-PRO \u2022 343 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
   "render_probe": {
     "ok": true,
     "skipped": false,
@@ -30,7 +30,7 @@
   "auto_test": {
     "ok": false,
     "skipped": false,
-    "tests_ran": 339,
+    "tests_ran": 343,
     "returncode": 1
   },
   "ci_contract_audit": {
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-22T23:36:56.407738+00:00",
+    "generated_at_utc": "2026-12-23T06:08:05.431108+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -82,13 +82,13 @@
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
     "tracked_videos": 43,
-    "total_video_views": 2581
+    "total_video_views": 2583
   },
   "live_signal_count": 7,
   "top_live_signals": [
     {
       "source": "NASA Breaking",
-      "title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage"
+      "title": "APOD: 2026 December 23 \u2013 The Missing Corpse in SNR G156.2+5.7"
     },
     {
       "source": "Space.com",
@@ -96,11 +96,11 @@
     },
     {
       "source": "BBC Technology",
-      "title": "Major Xbox outage resolved after gamers were unable to log in and play games"
+      "title": "Why TV prices are beating inflation"
     },
     {
       "source": "Hacker News",
-      "title": "AI is worse for the climate than previously known"
+      "title": "Clint Eastwood has died"
     },
     {
       "source": "Ars Technica",
@@ -108,7 +108,7 @@
     },
     {
       "source": "NASA Breaking",
-      "title": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module"
+      "title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage"
     },
     {
       "source": "Space.com",
