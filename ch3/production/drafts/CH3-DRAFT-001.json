@@ -1,42 +1,42 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "aea5c16e6268",
-  "edition_index": 86,
-  "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL #Shorts",
-  "source_headline": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
-  "source_domain": "NASA.GOV",
+  "topic_id": "12bac9750785",
+  "edition_index": 87,
+  "title": "How did a secret dust help blindly test BepiColombo’s instruments? #Shorts",
+  "source_headline": "How did a secret dust help blindly test BepiColombo’s instruments?",
+  "source_domain": "ESA.INT",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-23T20:55:56+00:00",
+  "generated_at": "2026-12-23T21:35:05+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What should you know about this: NASA’s MoonFall Lunar Drones Taking Shape at JPL?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from NASA on: NASA’s MoonFall Lunar Drones Taking Shape at JPL. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What should you know about this: NASA’s MoonFall Lunar Drones Taking Shape at JPL?\n\nThe mission, MoonFall, is part of Phase 1 of Moon Base, humanity’s […]\n\nSource: https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "How much of this can you verify: How did a secret dust help blindly test BepiColombo’s instruments??",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from ESA on: How did a secret dust help blindly test BepiColombo’s instruments?. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "How much of this can you verify: How did a secret dust help blindly test BepiColombo’s instruments??\n\nMeet Mercury Y, a secret dust created in Germany and posted to laboratories around the world for testing. Did they succeed in identifying the content? How does that result translate to instruments 155 million km away from us?\n\nSource: https://www.esa.int/articles/about-us/directorates/science/bepicolombo/how-did-a-secret-dust-help-blindly-test-bepicolombo-s-instruments\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL #Shorts",
-    "hook": "What should you know about this: NASA’s MoonFall Lunar Drones Taking Shape at JPL?",
-    "caption": "What should you know about this: NASA’s MoonFall Lunar Drones Taking Shape at JPL?\n\nThe mission, MoonFall, is part of Phase 1 of Moon Base, humanity’s […]\n\nSource: https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "MoonFall",
+    "seo_title": "How did a secret dust help blindly test BepiColombo’s instruments? #Shorts",
+    "hook": "How much of this can you verify: How did a secret dust help blindly test BepiColombo’s instruments??",
+    "caption": "How much of this can you verify: How did a secret dust help blindly test BepiColombo’s instruments??\n\nMeet Mercury Y, a secret dust created in Germany and posted to laboratories around the world for testing. Did they succeed in identifying the content? How does that result translate to instruments 155 million km away from us?\n\nSource: https://www.esa.int/articles/about-us/directorates/science/bepicolombo/how-did-a-secret-dust-help-blindly-test-bepicolombo-s-instruments\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "secret",
     "search_terms": [
-      "MoonFall",
-      "NASA’s",
-      "Lunar",
-      "Drones",
-      "Taking",
-      "Shape",
-      "JPL",
-      "know",
-      "mission",
-      "part",
-      "Phase",
-      "Moon"
+      "secret",
+      "dust",
+      "instruments",
+      "help",
+      "blindly",
+      "test",
+      "BepiColombo’s",
+      "verify",
+      "Meet",
+      "Mercury",
+      "Germany",
+      "posted"
     ],
     "hashtags": [
       "#Shorts",
@@ -46,7 +46,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "ceeac8a05316b7ee219cbb6e735431f55a44e2342f062449c8d4969d9a96c7d6",
+    "source_sha256": "defb2a01112dae05b3a78e3da574a17651b48e0d044003dc6d918e59acea25d1",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -66,47 +66,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "NASA’S MOONFALL LUNAR DRONES TAKING SHAPE AT JPL",
-      "caption": "What should you know about this: NASA’s MoonFall Lunar Drones Taking Shape at JPL?",
-      "narration": "What should you know about this: NASA’s MoonFall Lunar Drones Taking Shape at JPL?",
-      "image_prompt": "Dramatic documentary opening shot visualizing NASA’s MoonFall Lunar Drones Taking Shape at JPL, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "NASA’s MoonFall Lunar Drones Taking Shape at JPL"
+      "on_screen": "HOW DID A SECRET DUST HELP BLINDLY TEST BEPICOLOMBO’S INSTRUMENTS?",
+      "caption": "How much of this can you verify: How did a secret dust help blindly test BepiColombo’s instruments??",
+      "narration": "How much of this can you verify: How did a secret dust help blindly test BepiColombo’s instruments??",
+      "image_prompt": "Dramatic documentary opening shot visualizing How did a secret dust help blindly test BepiColombo’s instruments?, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "How did a secret dust help blindly test BepiColombo’s instruments?"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "NASA’S MOONFALL LUNAR DRONES TAKING SHAPE",
-      "caption": "NASA reports: NASA’s MoonFall Lunar Drones Taking Shape at JPL.",
-      "narration": "NASA reports: NASA’s MoonFall Lunar Drones Taking Shape at JPL.",
-      "image_prompt": "Close-up visual scene depicting NASA reports: NASA’s MoonFall Lunar Drones Taking Shape at JPL., crisp modern science and technology documentary photography",
-      "editorial_query": "NASA’s MoonFall Lunar Drones Taking Shape at JPL NASA reports: NASA’s MoonFall Lunar Drones Taking Shape at JPL."
+      "on_screen": "MEET MERCURY Y A SECRET DUST",
+      "caption": "Meet Mercury Y, a secret dust created in Germany and posted to laboratories around the world for testing.",
+      "narration": "Meet Mercury Y, a secret dust created in Germany and posted to laboratories around the world for testing.",
+      "image_prompt": "Close-up visual scene depicting Meet Mercury Y, a secret dust created in Germany and posted to laboratories around the world for testing., crisp modern science and technology documentary photography",
+      "editorial_query": "How did a secret dust help blindly test BepiColombo’s instruments? Meet Mercury Y, a secret dust created in Germany and posted to laboratories around the world for testing."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "SOURCE LINKED BELOW",
-      "caption": "This comes from NASA. The original is linked in the description.",
-      "narration": "This comes from NASA. The original is linked in the description.",
-      "image_prompt": "Wide atmospheric documentary frame showing This comes from NASA. The original is linked in the description., high contrast natural lighting, 8k",
-      "editorial_query": "NASA’s MoonFall Lunar Drones Taking Shape at JPL This comes from NASA. The original is linked in the description."
+      "on_screen": "DID THEY SUCCEED IN IDENTIFYING",
+      "caption": "Did they succeed in identifying the content?",
+      "narration": "Did they succeed in identifying the content?",
+      "image_prompt": "Wide atmospheric documentary frame showing Did they succeed in identifying the content?, high contrast natural lighting, 8k",
+      "editorial_query": "How did a secret dust help blindly test BepiColombo’s instruments? Did they succeed in identifying the content?"
     },
     {
       "shot_id": 4,
       "beat": "impact",
-      "on_screen": "NO GUESSING",
-      "caption": "That is all the source text we read says. Anything more would be a guess.",
-      "narration": "That is all the source text we read says. Anything more would be a guess.",
-      "image_prompt": "Futuristic cinematic perspective on NASA’s MoonFall Lunar Drones Taking Shape at JPL, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "NASA’s MoonFall Lunar Drones Taking Shape at JPL That is all the source text we read says. Anything more would be a guess."
+      "on_screen": "HOW DOES THAT RESULT TRANSLATE",
+      "caption": "How does that result translate to instruments 155 million km away from us?",
+      "narration": "How does that result translate to instruments 155 million km away from us?",
+      "image_prompt": "Futuristic cinematic perspective on How did a secret dust help blindly test BepiColombo’s instruments?, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "How did a secret dust help blindly test BepiColombo’s instruments? How does that result translate to instruments 155 million km away from us?"
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "READ THE ORIGINAL",
-      "caption": "This video has not been independently fact-checked, so read the original before you share it.",
-      "narration": "This video has not been independently fact-checked, so read the original before you share it.",
-      "image_prompt": "Detailed macro analytical lens on NASA’s MoonFall Lunar Drones Taking Shape at JPL, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "NASA’s MoonFall Lunar Drones Taking Shape at JPL This video has not been independently fact-checked, so read the original before you share it."
+      "on_screen": "SOURCE LINKED BELOW",
+      "caption": "This comes from ESA. The original is linked in the description.",
+      "narration": "This comes from ESA. The original is linked in the description.",
+      "image_prompt": "Detailed macro analytical lens on How did a secret dust help blindly test BepiColombo’s instruments?, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "How did a secret dust help blindly test BepiColombo’s instruments? This comes from ESA. The original is linked in the description."
     },
     {
       "shot_id": 6,
@@ -114,8 +114,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing NASA’s MoonFall Lunar Drones Taking Shape at JPL, cinematic 9:16",
-      "editorial_query": "NASA’s MoonFall Lunar Drones Taking Shape at JPL What should you know about this: NASA’s MoonFall Lunar Drones Taking Shape at JPL?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing How did a secret dust help blindly test BepiColombo’s instruments?, cinematic 9:16",
+      "editorial_query": "How did a secret dust help blindly test BepiColombo’s instruments? How much of this can you verify: How did a secret dust help blindly test BepiColombo’s instruments??"
     }
   ],
   "voice_roles": [
@@ -128,22 +128,21 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
-        "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
-        "captured_at_utc": "2026-12-23T20:55:56+00:00",
-        "snapshot_text": "NASA’s MoonFall Lunar Drones Taking Shape at JPL — The mission, MoonFall, is part of Phase 1 of Moon Base, humanity’s […] (Reported via NASA Breaking: https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/)",
-        "content_sha256": "aea5c16e62686d45c430bf7cebc7ecef347ddc91a14da0d4a1d7ad6eec26cf61"
+        "title": "How did a secret dust help blindly test BepiColombo’s instruments?",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/how-did-a-secret-dust-help-blindly-test-bepicolombo-s-instruments",
+        "captured_at_utc": "2026-12-23T21:35:05+00:00",
+        "snapshot_text": "How did a secret dust help blindly test BepiColombo’s instruments? — Meet Mercury Y, a secret dust created in Germany and posted to laboratories around the world for testing. Did they succeed in identifying the content? How does that result translate to instruments 155 million km away from us? (Reported via ESA Science: https://www.esa.int/articles/about-us/directorates/science/bepicolombo/how-did-a-secret-dust-help-blindly-test-bepicolombo-s-instruments)",
+        "content_sha256": "12bac975078534b5dab2a6b9bc5e9f5ef3038521c7173902ddcfc5cb30a14926"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "The mission, MoonFall, is part of Phase 1 of Moon Base, humanity’s […]",
+        "text": "Meet Mercury Y, a secret dust created in Germany and posted to laboratories around the world for testing. Did they succeed in identifying the content? How does that result translate to instruments 155 million km away from us?",
         "source_ids": [
           "SRC-LIVE-001"
         ]
       }
     ]
-  },
-  "lead_image_url": "https://www.nasa.gov/wp-content/uploads/2026/12/1-pia26786-moonfall-artwork-scouting.jpg"
+  }
 }
