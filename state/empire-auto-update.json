@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-23T13:56:29+00:00",
+  "updated_at_utc": "2026-12-23T14:25:54+00:00",
   "ok": true,
   "repository_ok": true,
   "cloud_host": {
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-23T13:56:06.854682+00:00",
+    "generated_at_utc": "2026-12-23T14:25:39.853038+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -87,24 +87,20 @@
   "live_signal_count": 7,
   "top_live_signals": [
     {
-      "source": "NASA Breaking",
-      "title": "APOD: 2026 December 23 \u2013 The Missing Corpse in SNR G156.2+5.7"
-    },
-    {
       "source": "Space.com",
       "title": "Watch the biggest full moon of the year today with this free supermoon livestream"
     },
     {
       "source": "BBC Technology",
-      "title": "Anthropic AI agents could lie, cheat and bypass safety controls, says independent report"
+      "title": "Anthropic's internal AI agents could cheat safety controls, report says"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?"
     },
     {
       "source": "Ars Technica",
       "title": "PBS station learned \u201cimportant lessons\u201d after losing access to 50TB of data"
-    },
-    {
-      "source": "NASA Breaking",
-      "title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage"
     },
     {
       "source": "Space.com",
@@ -113,6 +109,10 @@
     {
       "source": "BBC Technology",
       "title": "Why new US chip controls will be all but impossible to enforce"
+    },
+    {
+      "source": "Hacker News",
+      "title": "Tell HN: Claude Is Stopping My Everything"
     }
   ],
   "honesty_boundaries": {
