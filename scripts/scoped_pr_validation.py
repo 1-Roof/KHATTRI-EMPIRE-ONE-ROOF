@@ -45,17 +45,17 @@ CONTROL_PATHS = frozenset({
 # Single-use bootstrap. Only this exact pull_request identity may update scoped
 # controls and the identity-bearing files listed below.
 #
-# Re-pinned for PR #823: Bumps PyYAML in the secret scanner and in the test requirements.
+# Re-pinned for PR #824: Bumps urllib3 in the secret scanner's pinned requirements.
 # No control loosening; publishing stays LOCKED by the owner file.
-BOOTSTRAP_PR = 823
+BOOTSTRAP_PR = 824
 BOOTSTRAP_BRANCH = 'arena/748e6f39-khattri-empire-one-roof'
-BOOTSTRAP_BASE = 'b5860185549914e8ee9dc92dcab1f5e18efc1d0f'
+BOOTSTRAP_BASE = '3475f839b1c4eff007e47660dd6bb27705e38b2c'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', '3cb390e65a301317b4663867971cd6b29e5a4001'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '5e5965290042ed1a5e483b1e1f06ca46cbf330d8'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', '2bcb612e8e6f2c8dc7105d8042bfe6a15d92f073'),
-    'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', '33cd926ee1efb6df3f6076cce6f69b96017b0821'),
+    'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '3ce6f6318ad7e06c86d6ea9f5f6bb07b511f3be1'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'config/channel-kit-registry.json',
