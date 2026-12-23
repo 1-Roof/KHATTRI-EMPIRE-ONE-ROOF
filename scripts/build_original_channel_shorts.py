@@ -93,86 +93,130 @@ def split_windows(speech_wav: Path, n_shots: int) -> list[tuple[float, float]]:
     return [(bounds[i], bounds[i + 1]) for i in range(n_shots)]
 
 
+def _glow(d: ImageDraw.ImageDraw, cx: int, cy: int, r: int,
+          color: tuple[int, int, int], steps: int = 7) -> None:
+    """Soft painterly practical-light halo (no photographic asset)."""
+    for s in range(steps, 0, -1):
+        rr = int(r * s / steps)
+        k = 0.08 + 0.1 * (steps - s) / steps
+        c = tuple(min(255, int(color[i] * k + (12, 14, 24)[i] * (1 - k))) for i in range(3))
+        d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=c)
+
+
+def _figure(d: ImageDraw.ImageDraw, cx: int, cy: int, scale: float,
+            coat: tuple[int, int, int], hair: tuple[int, int, int],
+            accent: tuple[int, int, int], facing: int = 1) -> None:
+    """Original 2.5D silhouetted figure: hair, neck, shoulders, rim light."""
+    s = scale
+    d.ellipse((cx - 86 * s, cy - 110 * s, cx + 86 * s, cy + 62 * s), fill=hair)
+    d.ellipse((cx - 68 * s + 8 * facing * s, cy - 82 * s,
+               cx + 68 * s + 8 * facing * s, cy + 66 * s), fill=(214, 168, 132))
+    d.pieslice((cx - 78 * s, cy - 118 * s, cx + 78 * s, cy + 20 * s), 180, 360, fill=hair)
+    d.ellipse((cx + 14 * facing * s - 7 * s, cy - 18 * s,
+               cx + 14 * facing * s + 7 * s, cy - 4 * s), fill=(30, 32, 42))
+    d.rectangle((cx - 24 * s, cy + 48 * s, cx + 24 * s, cy + 118 * s), fill=(196, 150, 118))
+    d.pieslice((cx - 150 * s, cy + 82 * s, cx + 150 * s, cy + 370 * s), 180, 360, fill=coat)
+    d.arc((cx - 148 * s, cy + 82 * s, cx + 148 * s, cy + 370 * s), 185, 330, fill=accent, width=max(3, int(7 * s)))
+
+
 def paint(shot_i: int, kind: str, t: float, local_p: float, headline: str,
           caption: str, brand: str, accent: tuple[int, int, int],
           cool: tuple[int, int, int]) -> bytes:
-    """Original procedural 2.5D plate + in-scene motion + safe captions."""
+    """Original painterly 2.5D plate + in-scene motion + safe captions."""
     img = Image.new("RGB", (W, H), (10, 13, 24))
     d = ImageDraw.Draw(img)
-    # Vertical sky/room gradient
-    for y in range(0, H, 8):
+    for y in range(0, H, 6):
         u = y / H
-        col = tuple(int(cool[k] * (1 - u) + (8, 10, 18)[k] * u) for k in range(3))
-        d.rectangle((0, y, W, y + 8), fill=col)
+        col = tuple(int(cool[k] * (1 - u) + (10, 12, 20)[k] * u) for k in range(3))
+        d.rectangle((0, y, W, y + 6), fill=col)
     if kind.startswith("bus"):
-        # Bus window frame + dusk fields + warm interior practical
-        d.rectangle((90, 340, W - 90, 1260), outline=(190, 145, 92), width=22)
-        for y in range(360, 1240, 10):
-            u = (y - 360) / 880
-            sky = (int(220 - 90 * u), int(140 - 60 * u), int(95 - 20 * u))
-            d.rectangle((110, y, W - 110, y + 10), fill=sky)
-        # Passing horizon lights (in-scene motion, no camera move)
-        for j in range(14):
-            x = int((W + 200) - ((t * 130 + j * 137) % (W + 300)))
-            d.ellipse((x, 1010 - (j % 3) * 45, x + 9, 1019 - (j % 3) * 45),
-                      fill=(255, 205, 120))
+        _glow(d, 820, 430, 260, (250, 170, 96))
+        d.rounded_rectangle((80, 330, W - 80, 1260), radius=30,
+                            fill=(26, 30, 46), outline=(196, 150, 96), width=22)
+        for y in range(355, 1235, 6):
+            u = (y - 355) / 880
+            sky = (int(232 - 105 * u), int(152 - 72 * u), int(98 - 24 * u))
+            d.rectangle((104, y, W - 104, y + 6), fill=sky)
+        # Distant hills + passing roadside lamps (in-scene motion)
+        d.polygon([(104, 1040), (290, 950), (520, 1030), (760, 940), (976, 1020), (976, 1235), (104, 1235)],
+                  fill=(78, 62, 74))
+        for j in range(12):
+            x = int((W + 180) - ((t * 145 + j * 151) % (W + 320)))
+            d.line((x, 880, x, 1080), fill=(60, 52, 58), width=5)
+            d.ellipse((x - 9, 862, x + 9, 880), fill=(255, 214, 140))
         if kind == "bus_two":
-            d.ellipse((250, 900, 490, 1140), fill=(40, 55, 78), outline=accent, width=6)
-            d.ellipse((590, 880, 830, 1120), fill=(52, 68, 92), outline=accent, width=6)
+            _figure(d, 330, 900, 1.05, (42, 74, 106), (26, 24, 30), accent, 1)
+            _figure(d, 740, 890, 1.0, (86, 58, 72), (34, 26, 28), accent, -1)
         else:
-            d.ellipse((430, 830, 650, 1050), fill=(36, 48, 70), outline=accent, width=6)
+            _figure(d, 540, 870, 1.15, (42, 74, 106), (26, 24, 30), accent, 1)
             if kind == "bus_stop":
-                d.rectangle((650, 1120, 900, 1180), fill=(26, 32, 48))
-        d.rounded_rectangle((120, 1280, W - 120, 1380), radius=20, fill=(28, 34, 50))
+                d.rounded_rectangle((700, 1130, 940, 1190), radius=10, fill=(30, 36, 52))
+        d.polygon([(0, 1260), (W, 1260), (W, 1390), (0, 1390)], fill=(28, 34, 50))
+        d.line((0, 1260, W, 1260), fill=(190, 145, 92), width=6)
     elif kind == "city_night":
-        for j in range(8):
-            bx = 70 + j * 125
-            bh = 260 + (j * 97) % 340
-            d.rectangle((bx, 1200 - bh, bx + 105, 1200), fill=(22, 30, 48))
-            for wy in range(1220 - bh, 1180, 55):
-                for wx in range(bx + 18, bx + 90, 32):
-                    if (j + wy // 55 + wx // 32) % 3 == 0:
-                        glow = 160 + int(50 * math.sin(t * 2 + wx))
-                        d.rectangle((wx, wy, wx + 12, wy + 20), fill=(glow, int(glow * 0.75), 90))
-        d.ellipse((780, 320, 920, 460), fill=(235, 225, 190))
+        _glow(d, 840, 380, 230, (230, 220, 180))
+        d.ellipse((790, 330, 890, 430), fill=(238, 230, 196))
+        for layer, shade in ((0, (32, 42, 66)), (1, (20, 28, 46))):
+            for j in range(9):
+                bx = -30 + j * 135 + layer * 55
+                bh = (220 + (j * 97 + layer * 61) % 360) - layer * 40
+                d.rectangle((bx, 1230 - bh, bx + 115, 1230), fill=shade)
+                for wy in range(1250 - bh, 1190, 52):
+                    for wx in range(bx + 16, bx + 100, 30):
+                        if (j + wy // 52 + wx // 30 + layer) % 3 == 0:
+                            glow = 155 + int(55 * math.sin(t * 2 + wx))
+                            d.rectangle((wx, wy, wx + 12, wy + 20), fill=(glow, int(glow * 0.75), 92))
+        d.rectangle((0, 1230, W, 1390), fill=(16, 22, 36))
     elif kind == "phone_warm":
-        cx, cy = W // 2, 920
-        d.rounded_rectangle((cx - 150, cy - 270, cx + 150, cy + 270), radius=42,
-                            fill=(22, 26, 40), outline=accent, width=8)
-        d.rounded_rectangle((cx - 120, cy - 220, cx + 120, cy + 210), radius=20, fill=(235, 210, 165))
-        d.ellipse((cx - 55, cy - 70, cx + 55, cy + 40), fill=(60, 70, 95))
+        cx, cy = W // 2, 900
+        _glow(d, cx, cy, 330, (240, 190, 120))
+        d.rounded_rectangle((cx - 160, cy - 290, cx + 160, cy + 290), radius=48,
+                            fill=(18, 22, 36), outline=(205, 165, 105), width=10)
+        d.rounded_rectangle((cx - 128, cy - 240, cx + 128, cy + 230), radius=22, fill=(232, 204, 158))
+        _figure(d, cx, cy - 10, 0.72, (48, 76, 104), (28, 24, 28), accent, 1)
+        d.pieslice((cx - 140, cy + 260, cx + 140, cy + 450), 180, 360, fill=(206, 158, 122))
     elif kind == "board":
-        d.rounded_rectangle((110, 360, W - 110, 1320), radius=18,
-                            fill=(38, 44, 58), outline=(185, 150, 95), width=14)
+        _glow(d, 800, 460, 240, (210, 170, 110))
+        d.rounded_rectangle((96, 350, W - 96, 1320), radius=20,
+                            fill=(54, 52, 54), outline=(190, 148, 92), width=18)
         for row in range(5):
-            y = 460 + row * 145
-            d.line((180, y, W - 180, y), fill=(150, 145, 135), width=5)
-            d.rectangle((190, y + 22, 500 + (row % 2) * 120, y + 48), fill=(195, 185, 160))
-        d.ellipse((690, 1060, 830, 1200), fill=(158, 92, 58), outline=(235, 180, 110), width=8)
-        d.line((700, 980, 830, 1070), fill=(120, 200, 140), width=16)
+            y = 430 + row * 165
+            d.polygon([(160, y), (690 + (row % 2) * 90, y - 8),
+                       (690 + (row % 2) * 90, y + 110), (160, y + 116)], fill=(222, 212, 190))
+            d.ellipse((410, y + 2, 430, y + 22), fill=(170, 70, 58))
+            d.line((195, y + 40, 590 + (row % 2) * 70, y + 36), fill=(96, 92, 92), width=7)
+            d.line((195, y + 70, 480 + (row % 3) * 90, y + 66), fill=(120, 114, 110), width=6)
+        d.ellipse((690, 1070, 840, 1220), fill=(162, 92, 58), outline=(235, 180, 110), width=8)
+        d.line((715, 980, 845, 1075), fill=(120, 200, 140), width=16)
     elif kind == "table":
-        d.polygon([(80, 1100), (W - 80, 1100), (W, H), (0, H)], fill=(58, 46, 38))
+        d.polygon([(0, 1140), (W, 1140), (W, H), (0, H)], fill=(68, 52, 42))
         for j in range(3):
-            x = 220 + j * 320
-            d.rounded_rectangle((x, 720, x + 220, 900), radius=12,
-                                fill=(225, 214, 190), outline=(120, 110, 95), width=4)
-        d.ellipse((470, 560, 610, 700), fill=(70, 84, 108), outline=accent, width=6)
+            x = 180 + j * 310
+            d.rounded_rectangle((x, 700, x + 230, 900), radius=12,
+                                fill=(226, 216, 192), outline=(130, 118, 100), width=5)
+            d.line((x + 26, 750, x + 190, 750), fill=(110, 104, 98), width=6)
+            d.line((x + 26, 790, x + 150, 790), fill=(130, 124, 116), width=5)
+        _figure(d, 540, 560, 0.95, (52, 72, 96), (28, 26, 30), accent, 1)
     elif kind == "pot":
+        _glow(d, 560, 700, 260, (190, 150, 100))
         d.polygon([(0, 1180), (W, 1180), (W, H), (0, H)], fill=(66, 54, 44))
+        d.ellipse((420, 1170, 700, 1210), fill=(36, 30, 28))
         d.polygon([(430, 820), (680, 790), (650, 1180), (460, 1180)],
                   fill=(172, 98, 62), outline=(235, 180, 110), width=8)
-        d.line((520, 820, 560, 620), fill=(120, 195, 135), width=18)
-        d.line((590, 810, 700, 660), fill=(105, 175, 125), width=14)
+        for dx, dy in ((0, -220), (60, -170), (-55, -140)):
+            d.line((545 + dx // 3, 820, 545 + dx, 820 + dy), fill=(110, 185, 128), width=14)
+            d.ellipse((525 + dx, 790 + dy, 585 + dx, 835 + dy), fill=(126, 204, 142))
     else:  # question
-        for i in range(6):
-            a = int((t * 40 + i * 60) % 360)
-            d.ellipse((100 + i * 150, 500 + int(80 * math.sin(math.radians(a))),
-                       130 + i * 150, 530 + int(80 * math.sin(math.radians(a)))), fill=accent)
+        for i in range(8):
+            a = int((t * 40 + i * 45) % 360)
+            y = 560 + int(110 * math.sin(math.radians(a)))
+            _glow(d, 110 + i * 120, y, 32, accent, 3)
+            d.ellipse((100 + i * 120, y - 12, 124 + i * 120, y + 12), fill=accent)
 
     # In-scene drifting motes / rain (guarantees genuine per-frame motion)
-    for j in range(36):
-        x = int((j * 197 + t * (40 + (j % 5) * 18)) % W)
-        y = int((j * 271 + t * (60 + (j % 7) * 22)) % 1500)
+    for j in range(48):
+        x = int((j * 197 + t * (45 + (j % 5) * 19)) % W)
+        y = int((j * 271 + t * (65 + (j % 7) * 24)) % 1450)
         r = 2 + (j % 3)
         d.ellipse((x, y, x + r, y + r), fill=(190, 195, 210) if j % 2 else accent)
 
