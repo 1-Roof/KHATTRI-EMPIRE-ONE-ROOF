@@ -18,7 +18,7 @@ Do not hand-edit; `--verify` fails closed on drift.
 | Orchestrator | State | Implementations |
 |---|---|---|
 | `master_control_orchestrator` | LIVE | `scripts/empire_24x7_watchdog.py`, `.github/workflows/empire-24x7-watchdog.yml`, `scripts/one_roof_live_snapshot.py` |
-| `content_pipeline_orchestrator` | LIVE | `.github/workflows/ch1-daily-produce.yml`, `.github/workflows/ch2-daily-produce.yml`, `.github/workflows/ch3-daily-produce.yml`, `.github/workflows/instagram-daily-produce.yml`, `.github/workflows/facebook-daily-produce.yml`, `scripts/empire_analytics_sync.py`, `scripts/ghatiya_auto_unlist_agent.py` |
+| `content_pipeline_orchestrator` | LIVE | `.github/workflows/ch1-daily-produce.yml`, `.github/workflows/ch2-daily-produce.yml`, `.github/workflows/ch3-daily-produce.yml`, `.github/workflows/instagram-daily-produce.yml`, `.github/workflows/facebook-daily-produce.yml`, `scripts/empire_analytics_sync.py`, `scripts/ghatiya_auto_unlist_agent.py`, `scripts/library_media_fetch.py` |
 | `trading_paper_orchestrator` | LIVE_PAPER_ONLY | `scripts/trading_paper_desk.py`, `scripts/offline_backtest_engine.py` |
 | `engineering_security_orchestrator` | LIVE | `scripts/scoped_pr_validation.py`, `.github/workflows/control-plane.yml`, `scripts/ci_artifact_secret_gate.py`, `scripts/public_surface_scan.py`, `scripts/hygiene_gate.py` |
 | `sovereign_council` | LIVE | `scripts/empire_direction_validator.py`, `scripts/empire_growth_self_repair_loop.py`, `scripts/ch3_independent_review_handoff.py`, `tests/test_fail_closed_regressions.py`, `tests/test_one_roof_cloud_sync.py` |
