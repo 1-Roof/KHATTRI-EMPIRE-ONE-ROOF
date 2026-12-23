@@ -1182,7 +1182,7 @@ class ScopedMetadataTests(unittest.TestCase):
             'toonbaazi/output/tb-s01e01/evidence/ep01-viewing.json',
             'toonbaazi/output/tb-s01e01/evidence/ep01-voice-readback.json',
             'toonbaazi/output/tb-s01e01/evidence/ep01-voiced-timeline.json',
-            'toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S04_A_FIX1_KEYFRAME.png',
+            'toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S04_A_FIX1_KEYFRAME.jpg',
             'toonbaazi/production/episodes/tb-s01e01/mouth-rig.json',
             'toonbaazi/production/fb-packaging-spec.md',
             'toonbaazi/series-canon.json',
