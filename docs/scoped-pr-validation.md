@@ -533,3 +533,10 @@ Pinned to PR #822, branch `arena/748e6f39-khattri-empire-one-roof`, exact base
 `b85fbc7f0fcec4d22ef0f8d2fd2ef34390316233`. CH1 tap-only approval, the NASA ban on CH3, a sync that never overwrites, and the work of PR #821.
 It adds 7 scoped path(s): `docs/EMPIRE-AUDIT-STATUS.md`, `docs/OVERALL-EMPIRE-PENDING-EVIDENCE-2026-12-23.md`, `scripts/build_original_channel_shorts.py`, `scripts/ch3_nasa_ban_gate.py`, `state/av-five-round-review-20261223.json`, `state/overall-empire-continuation-20261223.json`, `tests/test_brain_chain_proof.py`.
 No publish, protected-read or history authority is added.
+
+## Bootstrap #823 — Bump pyyaml from 6.0.4 to 6.0.5
+
+Pinned to PR #823, branch `arena/748e6f39-khattri-empire-one-roof`, exact base
+`b5860185549914e8ee9dc92dcab1f5e18efc1d0f`. Bumps PyYAML in the secret scanner and in the test requirements.
+It adds 0 scoped path(s).
+No publish, protected-read or history authority is added.
