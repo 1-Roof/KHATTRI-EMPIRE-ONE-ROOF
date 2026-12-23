@@ -210,7 +210,12 @@ jobs:
               break
             fi
             cat runtime/instagram-autopilot/render.json || true
-            [ "$attempt" -eq 2 ] && exit 1
+            if [ "$attempt" -eq 2 ]; then
+              # Job logs are not readable through the API; without this line a
+              # refusal showed up as a bare exit 1 with nothing to act on.
+              echo "::error::IG render refused: $(python3 -c 'import json;d=json.load(open("runtime/instagram-autopilot/render.json"));e=d.get("render_error") or {};print(d.get("reason"), e.get("reason") or "", (d.get("media_qc") or {}).get("failures") or d.get("qc_failures") or "")' 2>/dev/null | head -c 700 || echo 'render.json unreadable')"
+              exit 1
+            fi
             sleep 4
           done
           cat runtime/instagram-autopilot/render.json
@@ -233,9 +238,16 @@ jobs:
           IG_GRAPH_ACCESS_TOKEN: ${{ secrets.IG_GRAPH_ACCESS_TOKEN }}
           IG_BUSINESS_ACCOUNT_ID: ${{ secrets.IG_BUSINESS_ACCOUNT_ID }}
           IG_VIDEO_PUBLIC_URL: ${{ vars.IG_VIDEO_PUBLIC_URL }}
+          OWNER_LOCK_OPEN: ${{ steps.owner_lock.outputs.authorized }}
         run: |
           python3 scripts/instagram_posting_automation.py > runtime/instagram-autopilot/posting.json
-          python3 scripts/instagram_graph_publish.py --draft "$DRAFT_PATH" --video "$VIDEO_PATH" --dry-run --verify-creds > runtime/instagram-autopilot/publish-preflight.json
+          python3 scripts/instagram_graph_publish.py --draft "$DRAFT_PATH" --video "$VIDEO_PATH" --dry-run --verify-creds > runtime/instagram-autopilot/publish-preflight.json || {
+            # A login problem only matters once the owner opens publishing.
+            # While the lock is closed it is reported and the review copy stands.
+            cat runtime/instagram-autopilot/publish-preflight.json || true
+            [ "$OWNER_LOCK_OPEN" = "true" ] && exit 1
+            echo "::warning::Instagram login check failed; the review copy is ready and publishing is locked."
+          }
           cat runtime/instagram-autopilot/posting.json
           cat runtime/instagram-autopilot/publish-preflight.json
 
@@ -383,10 +395,19 @@ jobs:
           python-version: "3.12"
 
       - name: Read-only IG Graph inventory (safe 404 fix via official API)
-        run: python3 -B scripts/ig_graph_inventory.py
+        id: inventory
+        run: |
+          set -euo pipefail
+          if python3 -B scripts/ig_graph_inventory.py; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          elif python3 scripts/owner_publish_lock.py instagram > /dev/null; then
+            exit 1
+          else
+            echo "::warning::Instagram login refused by Meta (token needs renewal). Review copies do not need it; publishing is locked."
+          fi
 
       - name: Persist inventory snapshot
-        if: success()
+        if: steps.inventory.outputs.ok == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: >-

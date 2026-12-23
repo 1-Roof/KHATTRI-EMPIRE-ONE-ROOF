@@ -576,6 +576,53 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class PaintedReelRoutingTests(unittest.TestCase):
+    TOPIC = "ig-healing-paperboat-01"
+
+    def test_only_topics_with_painted_stills_reach_the_rotation(self):
+        bank = json.loads((ROOT / "config" / "instagram-topic-bank.json").read_text(encoding="utf-8"))
+        ids = [t["id"] for t in instagram_content_pipeline._rotation_topics(bank["topics"], ROOT)]
+        self.assertIn(self.TOPIC, ids)
+        for tid in ids:
+            self.assertIsNotNone(ig_engine().painted_scenes_path(ROOT, tid), tid)
+
+    def test_missing_still_or_odd_topic_id_is_not_ready(self):
+        engine = ig_engine()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / "instagram" / "production" / "keyframes" / "t1"
+            folder.mkdir(parents=True)
+            (folder / "scenes.json").write_text('[{"frame": "a.jpg", "hold": 1}]', encoding="utf-8")
+            self.assertIsNone(engine.painted_scenes_path(root, "t1"))
+            (folder / "a.jpg").write_bytes(b"x")
+            self.assertIsNotNone(engine.painted_scenes_path(root, "t1"))
+            self.assertIsNone(engine.painted_scenes_path(root, "../t1"))
+
+    def test_painted_topic_uses_the_painted_engine_and_is_still_gated(self):
+        from unittest import mock
+
+        engine = ig_engine()
+        draft = ROOT / "instagram" / "production" / "drafts" / "IG-DRAFT-001.json"
+        with tempfile.TemporaryDirectory() as tmp:
+            qc = mock.Mock()
+            qc.evaluate_channel_media_qc.return_value = {"ok": False, "failures": ["x"]}
+            gate = mock.Mock()
+            gate.evaluate_asset.return_value = {"ok": True}
+            pick = {"instagram_quality_gate.py": gate, "ch2_render_technical_qc.py": qc}
+            with mock.patch.object(engine, "_load_sibling", side_effect=pick.__getitem__), \
+                    mock.patch.object(engine, "render_painted_reel", return_value={"ok": True}) as painted, \
+                    mock.patch.object(engine, "render_cinema_reel") as cinema:
+                res = engine.produce_cinema_post(draft, out_video=Path(tmp) / "o.mp4", enable_tts=False)
+        painted.assert_called_once()
+        cinema.assert_not_called()
+        self.assertEqual(res["reason"], "media_qc_failed")
+
+
+def ig_engine():
+    from scripts import instagram_asset_render_engine
+    return instagram_asset_render_engine
+
+
 class PatternLanguagePolicyPins(unittest.TestCase):
     """Owner's content-direction locks (2026-12-18): mixed pattern + smooth
     country-wise language policy."""

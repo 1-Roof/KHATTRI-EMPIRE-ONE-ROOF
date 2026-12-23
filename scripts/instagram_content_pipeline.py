@@ -96,12 +96,19 @@ def _rotation_topics(topics: list[dict[str, Any]], root: Path) -> list[dict[str,
 
     The overlay retires the cancelled creator-tools topics and adds Memory
     Flix ones. The bank itself is left as history. No overlay, no change.
+
+    When any topic has its painted stills in the repo, only such topics are
+    used: without stills every scene renders on the same empty backdrop and
+    the picture-variety gate refuses the reel.
     """
     overlay = _load_json(root / IDENTITY_TOPICS_REL)
     overlay = overlay if isinstance(overlay, dict) else {}
     retired = set(overlay.get("retired_topic_ids") or [])
     pool = [*topics, *(overlay.get("topics") or [])]
-    return [t for t in pool if isinstance(t, dict) and t.get("id") not in retired]
+    pool = [t for t in pool if isinstance(t, dict) and t.get("id") not in retired]
+    stills = root / "instagram" / "production" / "keyframes"
+    painted = [t for t in pool if (stills / str(t.get("id")) / "scenes.json").is_file()]
+    return painted or pool
 
 
 def _select_next_topic(
@@ -148,7 +155,11 @@ def build_daily_production_draft(
     topics = bank.get("topics") if isinstance(bank, dict) else None
     if not isinstance(topics, list):
         return None
-    topics = _rotation_topics(topics, root)
+    if topic_id is None:
+        topics = _rotation_topics(topics, root)
+    else:  # an exact request may name any topic, painted or not
+        overlay = _load_json(root / IDENTITY_TOPICS_REL)
+        topics = [*topics, *((overlay or {}).get("topics") or [])]
     if not topics:
         return None
 
