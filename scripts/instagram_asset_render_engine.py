@@ -1365,6 +1365,46 @@ def produce_first_post(
     return {"ok": True, "manifest_written": True, "manifest_path": str(manifest_path), "render": render}
 
 
+def painted_scenes_path(root: Path, topic_id: Any) -> Path | None:
+    """scenes.json of a topic whose painted stills are all in the repo."""
+    name = str(topic_id or "")
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
+        return None
+    spec = Path(root) / "instagram" / "production" / "keyframes" / name / "scenes.json"
+    try:
+        scenes = json.loads(spec.read_text(encoding="utf-8"))
+        ready = bool(scenes) and all((spec.parent / s["frame"]).is_file() for s in scenes)
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return spec if ready else None
+
+
+def render_painted_reel(spec: Path, out_path: Path) -> dict[str, Any]:
+    """Play a topic's painted poses with the frame-by-frame engine.
+
+    Text and rain/piano sound only: this path has no voice-over.
+    """
+    import importlib
+
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    scenes = json.loads(spec.read_text(encoding="utf-8"))
+    out_path = Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        engine = importlib.import_module("scripts.ig_framebyframe_engine")
+        holds = [float(s["hold"]) for s in scenes]
+        engine.render([spec.parent / s["frame"] for s in scenes], holds, False, out_path, scenes)
+    except Exception as exc:  # noqa: BLE001 - reported, never degraded to a slideshow
+        return {"ok": False, "reason": f"painted_reel_failed:{type(exc).__name__}:{exc}"[:400]}
+    return {
+        "ok": True, "video_path": str(out_path), "bytes": out_path.stat().st_size,
+        "fps": engine.FPS, "duration_seconds": round(sum(holds), 3), "used_tts": False,
+        "tts_provider": "none", "visual_sources": ["painted_pose"] * len(scenes),
+        "layout_mode": "painted_frame_by_frame", "authorizes_publish": False,
+    }
+
+
 def produce_cinema_post(
     draft_path: Path,
     *,
@@ -1386,10 +1426,14 @@ def produce_cinema_post(
 
     slot_id = str(draft.get("slot_id") or "IG-DAILY-LATEST")
     target = out_video or (root / "instagram" / "production" / "rendered" / f"{slot_id}.mp4")
-    render = render_cinema_reel(draft, target, root=root, enable_tts=enable_tts)
+    painted = painted_scenes_path(root, draft.get("topic_id"))
+    if painted is not None:
+        render = render_painted_reel(painted, target)
+    else:
+        render = render_cinema_reel(draft, target, root=root, enable_tts=enable_tts)
     if not render.get("ok"):
         return {"ok": False, "reason": "render_failed", "render_error": render}
-    if enable_tts:
+    if enable_tts or painted is not None:
         media_qc_mod = _load_sibling("ch2_render_technical_qc.py")
         media_qc = media_qc_mod.evaluate_channel_media_qc(
             target, orientation="vertical", min_duration_sec=10.0, max_duration_sec=180.0
