@@ -168,17 +168,6 @@ class GitPersistStateTests(unittest.TestCase):
                 self.assertEqual(_git(["log", "-1", "--format=%s", "main"], root / "remote.git"),
                                  "Watchdog [skip ci] [skip render]")
 
-    def test_no_workflow_commits_without_skipping_the_render_build(self) -> None:
-        workflows = Path(__file__).resolve().parents[1] / ".github" / "workflows"
-        commits = [
-            (path.name, line.strip())
-            for path in sorted(workflows.glob("*.yml"))
-            for line in path.read_text(encoding="utf-8").splitlines()
-            if line.strip().startswith("git commit ")
-        ]
-        self.assertTrue(commits)
-        self.assertEqual([c for c in commits if "[skip render]" not in c[1]], [])
-
     def test_all_persist_workflows_use_conflict_safe_persister(self) -> None:
         repo_root = Path(__file__).resolve().parents[1]
         workflows = [

@@ -169,6 +169,19 @@ class AutoMergeRefusalTests(unittest.TestCase):
         self.assertTrue(all(isinstance(r, str) for r in reasons))
 
 
+class AutomationCommitTests(unittest.TestCase):
+    def test_no_workflow_commit_starts_a_render_build(self) -> None:
+        """Render builds on every push to main unless the message says to skip."""
+        commits = [
+            (path.name, line.strip())
+            for path in sorted((ROOT / ".github" / "workflows").glob("*.yml"))
+            for line in path.read_text(encoding="utf-8").splitlines()
+            if line.strip().startswith("git commit ")
+        ]
+        self.assertTrue(commits)
+        self.assertEqual([c for c in commits if "[skip render]" not in c[1]], [])
+
+
 class AutoMergeMainTests(unittest.TestCase):
     """main() against a fake GitHub: no network, and every call is recorded."""
 
