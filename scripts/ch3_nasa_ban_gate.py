@@ -45,7 +45,10 @@ def main() -> int:
     for rel in DRAFTS:
         p = ROOT / rel
         if not p.is_file():
-            rows.append({"path": rel, "present": False, "hits": 0, "ok": False})
+            # runtime/ is git-ignored, so a clean checkout has no candidate. A
+            # missing committed draft is a fault.
+            rows.append({"path": rel, "present": False, "content_hits": 0,
+                         "ok": rel.startswith("runtime/")})
             continue
         hits = scan(json.loads(p.read_text(encoding="utf-8")))
         rows.append({"path": rel, "present": True, "content_hits": hits, "ok": hits == 0})

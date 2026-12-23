@@ -87,6 +87,23 @@ class HopTests(unittest.TestCase):
             doc = b.probe_hop(self._provider(), network=False)
         self.assertNotIn("super-secret-value", repr(doc))
 
+    def test_only_a_recent_real_answer_counts_as_a_proven_provider(self):
+        import datetime as dt
+        now = dt.datetime.now(dt.timezone.utc)
+
+        def seen(days, answered=True):
+            record = {"observed_at_utc": (now - dt.timedelta(days=days)).isoformat(),
+                      "result": {"answered": answered, "provider": "gemini"}}
+            with mock.patch.object(b, "_load", return_value=record):
+                return b._provider_that_answered()
+
+        self.assertEqual(seen(1), "gemini")
+        self.assertIsNone(seen(3))
+        self.assertIsNone(seen(-1))
+        self.assertIsNone(seen(1, answered=False))
+        with mock.patch.object(b, "_load", side_effect=OSError):
+            self.assertIsNone(b._provider_that_answered())
+
     def test_the_timeout_is_short(self):
         self.assertLessEqual(b.PROBE_TIMEOUT, 30.0)
 

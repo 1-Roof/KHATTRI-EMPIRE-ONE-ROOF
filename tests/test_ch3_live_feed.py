@@ -889,3 +889,34 @@ class LanguageReasonGateTests(unittest.TestCase):
     def test_empty_text_fails_closed(self):
         g = self._g()
         self.assertEqual(g.evaluate_field("CH1", "title", "   ")["decision"], "FAIL")
+
+
+class NasaBanGateTests(unittest.TestCase):
+    """Owner 2026-12-23: "NASA wala hissa hatao, ban hai." """
+
+    def test_gate_refuses_a_nasa_or_missing_draft_and_accepts_a_clean_one(self):
+        import contextlib
+        import io
+        from unittest import mock
+
+        from scripts import ch3_nasa_ban_gate as gate
+
+        def run() -> int:
+            with contextlib.redirect_stdout(io.StringIO()):
+                return gate.main()
+
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(gate, "ROOT", Path(td)):
+            for rel in gate.DRAFTS[:2]:
+                (Path(td) / rel).parent.mkdir(parents=True, exist_ok=True)
+                (Path(td) / rel).write_text(json.dumps({"title": "A comet returns"}))
+            self.assertEqual(run(), 0)
+            draft = Path(td) / gate.DRAFTS[1]
+            draft.write_text(json.dumps({"title": "A NASA comet returns"}))
+            self.assertEqual(run(), 1)
+            draft.unlink()
+            self.assertEqual(run(), 1)
+
+    def test_the_daily_workflow_runs_the_gate_before_it_renders(self):
+        text = (ROOT / ".github/workflows/ch3-daily-produce.yml").read_text(encoding="utf-8")
+        self.assertLess(text.index("scripts/ch3_nasa_ban_gate.py"),
+                        text.index("scripts/ch3_asset_render_engine.py --cinema"))

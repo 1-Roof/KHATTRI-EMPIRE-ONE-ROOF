@@ -230,6 +230,9 @@ then update the `YT_TOKENS_MAIN` secret with the new refresh token.
 
 ### The four bugs that hid it (all fixed this pass, all lane-side)
 
+Update 2026-12-23: the auto-approve switch named in rows 1 and 3 is removed (RULE 40).
+Only the owner's tap approves a CH1 video.
+
 | # | bug | effect |
 |---|---|---|
 1 | `produce()` always called `request_approval()` before the auto-approve branch | auto mode waited for a button that Telegram rejects; no record written |

@@ -40,6 +40,7 @@ import subprocess
 import sys
 import urllib.error
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -238,6 +239,17 @@ def _check_pipelines() -> list[dict[str, str]]:
     return out
 
 
+def _provider_that_answered(max_age_days: float = 2) -> str | None:
+    """The AI provider whose real answer is on record and still recent, or None."""
+    try:
+        proof = _load("state/ai-brain-proof.json")
+        seen = datetime.fromisoformat(proof["observed_at_utc"])
+        fresh = timedelta(0) <= datetime.now(timezone.utc) - seen <= timedelta(days=max_age_days)
+        return proof["result"]["provider"] if fresh and proof["result"]["answered"] is True else None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
 def _check_gates() -> list[dict[str, str]]:
     out = [_finding("publish", "FAIL", f"{lane} publishing is NOT locked") for lane in LANES
            if _run_json("scripts/owner_publish_lock.py", lane)[0] == 0]
@@ -248,8 +260,10 @@ def _check_gates() -> list[dict[str, str]]:
         code, doc = _run_json(script)
         if code or doc.get("ok") is not True:
             out.append(_finding(area, "FAIL", f"{script} exit={code} ok={doc.get('ok')}"))
+    answered = _provider_that_answered()
     for chain in _load("state/free-tool-fallback-chains.json")["chains"]:
-        live = [h["id"] for h in chain["hops"] if h["state"] == "AVAILABLE"]
+        # The chain record is made without keys. A dated answer from a provider is proof too.
+        live = [h["id"] for h in chain["hops"] if h["state"] == "AVAILABLE" or h["id"] == answered]
         if len(live) < 2:
             out.append(_finding("fallback", "WARN", f"{chain['chain']}: only {live or 'no hop'} "
                                 "recorded as available, so there is no proven second route"))

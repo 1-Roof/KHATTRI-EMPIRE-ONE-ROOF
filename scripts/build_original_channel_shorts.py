@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Build original, non-publishable IG and FB vertical shorts (24fps + real audio).
+"""Build the original, non-publishable FB vertical short (24fps + real audio).
 
 Owner 2026-12-23: "Har channel parallel, reference dekh-sun seekho, khud ka
 banao. Bars, gates, tiers, premium gate har cheez par lagao. Publish band rakho."
 
-- IG: "THE WINDOW SEAT" (own daily draft, Memory Flix identity, dusk bus window)
 - FB: "MINUTES ITEM 3" (own society notice-board cut, distinct from CH2 video)
+
+Instagram is not built here: Memory Flix allows no narration, only dialogue
+inside the scene plus music (owner 2026-12-23), and this builder narrates.
 
 Original procedural 2.5D painted frames + in-scene motion only (no Ken Burns /
 keyframe zoom-pan, owner ban). Own-synth bed + session studio narration. Never
@@ -26,14 +28,6 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 W, H, FPS = 1080, 1920, 24
 
-IG_SHOTS = [
-    ("THE WINDOW SEAT", "Nobody fights you for the window seat anymore.", "bus_dusk"),
-    ("TWO KIDS, ONE SEAT", "You used to push each other for it.", "bus_two"),
-    ("HE LET YOU WIN", "He always gave up just before the last stop.", "bus_stop"),
-    ("DIFFERENT CITIES", "Now you live in different cities.", "city_night"),
-    ("CALL HIM", "He would still let you win.", "phone_warm"),
-    ("SAVE THIS", "Save this for someone you used to fight with.", "bus_dusk"),
-]
 FB_SHOTS = [
     ("MINUTES ITEM 3", "Item three: one crooked flower pot on the society notice board.", "board"),
     ("ONE RULE", "The committee has passed a rule about symmetry.", "table"),
@@ -129,53 +123,7 @@ def paint(shot_i: int, kind: str, t: float, local_p: float, headline: str,
         u = y / H
         col = tuple(int(cool[k] * (1 - u) + (10, 12, 20)[k] * u) for k in range(3))
         d.rectangle((0, y, W, y + 6), fill=col)
-    if kind.startswith("bus"):
-        _glow(d, 820, 430, 260, (250, 170, 96))
-        d.rounded_rectangle((80, 330, W - 80, 1260), radius=30,
-                            fill=(26, 30, 46), outline=(196, 150, 96), width=22)
-        for y in range(355, 1235, 6):
-            u = (y - 355) / 880
-            sky = (int(232 - 105 * u), int(152 - 72 * u), int(98 - 24 * u))
-            d.rectangle((104, y, W - 104, y + 6), fill=sky)
-        # Distant hills + passing roadside lamps (in-scene motion)
-        d.polygon([(104, 1040), (290, 950), (520, 1030), (760, 940), (976, 1020), (976, 1235), (104, 1235)],
-                  fill=(78, 62, 74))
-        for j in range(12):
-            x = int((W + 180) - ((t * 145 + j * 151) % (W + 320)))
-            d.line((x, 880, x, 1080), fill=(60, 52, 58), width=5)
-            d.ellipse((x - 9, 862, x + 9, 880), fill=(255, 214, 140))
-        if kind == "bus_two":
-            _figure(d, 330, 900, 1.05, (42, 74, 106), (26, 24, 30), accent, 1)
-            _figure(d, 740, 890, 1.0, (86, 58, 72), (34, 26, 28), accent, -1)
-        else:
-            _figure(d, 540, 870, 1.15, (42, 74, 106), (26, 24, 30), accent, 1)
-            if kind == "bus_stop":
-                d.rounded_rectangle((700, 1130, 940, 1190), radius=10, fill=(30, 36, 52))
-        d.polygon([(0, 1260), (W, 1260), (W, 1390), (0, 1390)], fill=(28, 34, 50))
-        d.line((0, 1260, W, 1260), fill=(190, 145, 92), width=6)
-    elif kind == "city_night":
-        _glow(d, 840, 380, 230, (230, 220, 180))
-        d.ellipse((790, 330, 890, 430), fill=(238, 230, 196))
-        for layer, shade in ((0, (32, 42, 66)), (1, (20, 28, 46))):
-            for j in range(9):
-                bx = -30 + j * 135 + layer * 55
-                bh = (220 + (j * 97 + layer * 61) % 360) - layer * 40
-                d.rectangle((bx, 1230 - bh, bx + 115, 1230), fill=shade)
-                for wy in range(1250 - bh, 1190, 52):
-                    for wx in range(bx + 16, bx + 100, 30):
-                        if (j + wy // 52 + wx // 30 + layer) % 3 == 0:
-                            glow = 155 + int(55 * math.sin(t * 2 + wx))
-                            d.rectangle((wx, wy, wx + 12, wy + 20), fill=(glow, int(glow * 0.75), 92))
-        d.rectangle((0, 1230, W, 1390), fill=(16, 22, 36))
-    elif kind == "phone_warm":
-        cx, cy = W // 2, 900
-        _glow(d, cx, cy, 330, (240, 190, 120))
-        d.rounded_rectangle((cx - 160, cy - 290, cx + 160, cy + 290), radius=48,
-                            fill=(18, 22, 36), outline=(205, 165, 105), width=10)
-        d.rounded_rectangle((cx - 128, cy - 240, cx + 128, cy + 230), radius=22, fill=(232, 204, 158))
-        _figure(d, cx, cy - 10, 0.72, (48, 76, 104), (28, 24, 28), accent, 1)
-        d.pieslice((cx - 140, cy + 260, cx + 140, cy + 450), 180, 360, fill=(206, 158, 122))
-    elif kind == "board":
+    if kind == "board":
         _glow(d, 800, 460, 240, (210, 170, 110))
         d.rounded_rectangle((96, 350, W - 96, 1320), radius=20,
                             fill=(54, 52, 54), outline=(190, 148, 92), width=18)
@@ -300,15 +248,12 @@ def build(channel: str, speech_mp3: Path, shots: list[tuple[str, str, str]],
 
 def main() -> int:
     results = [
-        build("instagram", ROOT / "runtime/ig-av-fix/narration/ig-full.mp3", IG_SHOTS,
-              "MEMORY FLIX", (245, 185, 110), (58, 66, 104),
-              ROOT / "runtime/ig-av-fix/IG-DAILY-LATEST-GATE-FIXED.mp4"),
         build("facebook", ROOT / "runtime/fb-av-fix/narration/fb-full.mp3", FB_SHOTS,
               "SOCIETY DESK", (110, 205, 160), (44, 66, 88),
               ROOT / "runtime/fb-av-fix/FB-DAILY-LATEST-ORIGINAL.mp4"),
     ]
     print(json.dumps({"ok": True, "candidates": results,
-                      "truth": "Original procedural 2.5D shorts with own-synth bed and studio narration; no reference frames/songs copied; no zoom-pan; non-publishable review copies; canonical originals untouched."}, indent=2))
+                      "truth": "Original procedural 2.5D short with own-synth bed and studio narration; no reference frames/songs copied; no zoom-pan; non-publishable review copies; canonical originals untouched."}, indent=2))
     return 0
 
 
