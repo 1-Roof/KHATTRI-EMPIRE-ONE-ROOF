@@ -1,0 +1,182 @@
+{
+  "schema": "ONE_ROOF_OVERALL_PENDING_EVIDENCE_V1",
+  "generated_at_utc": "2026-12-23T10:10:00Z",
+  "owner_order": "Overall Empire ka saara pending kaam karo, ek-ek karke. Har channel parallel, reference dekh-sun seekho, khud ka banao. Bars, gates, tiers, premium gate har cheez par lagao. A/V review 5 baar, fail ho toh theek karke dobara check karo. Publish band rakho, trading paper par, saboot do.",
+  "merged_pr_814": {
+    "state": "MERGED",
+    "merge_commit": "44f4a87dbbf161f1212d63b6dd20a73b0624e9ea"
+  },
+  "nasa_ban_enforcement": {
+    "owner_order": "NASA wala hissa hatao, ban hai.",
+    "script": "scripts/sanitize_ch3_nasa_ban.py",
+    "backups_git_ignored": [
+      "runtime/ch3-av-fix/backups/CH3-DAILY-LATEST.json.orig",
+      "runtime/ch3-av-fix/backups/CH3-DRAFT-001.json.orig"
+    ],
+    "original_sha256": "86a31acea255c5111ab33aa292f8f71c23c141928c7ecfc426cb66f06c21e80c",
+    "sanitized_sha256": "1422eed11617aeda776db847ac65897f178d3adbb685fd08898ab9c268c314a8",
+    "files": [
+      "ch3/production/daily/CH3-DAILY-LATEST.json",
+      "ch3/production/drafts/CH3-DRAFT-001.json"
+    ],
+    "nasa_mentions_after": 0,
+    "canonical_video_preserved": {
+      "path": "ch3/production/rendered/CH3-DAILY-LATEST.mp4",
+      "sha256": "16bfaea1125552cf5969fef5a945c052681878e5dac11c31eb9ae9352946ff80"
+    },
+    "nasa_free_video_builder": "scripts/build_ch3_nasa_free.py",
+    "nasa_free_candidate": {
+      "path": "runtime/ch3-av-fix/CH3-NASA-FREE-CANDIDATE.mp4",
+      "sha256": "2df42a78c98ce6efe40d57545692e5f517392cdbe591b1d0db44e4f0885dce7b",
+      "bytes": 3710387,
+      "seconds": 36.63,
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 24.0,
+      "lufs": -14.4,
+      "true_peak_db": -2.3,
+      "machine_failures": [],
+      "badge": "DEEPTRACE (no agency domain)",
+      "nasa_in_viewed_56_frames": 0,
+      "narration": "Original session-studio voice-00, 6 NASA-free lines, no downloaded audio"
+    }
+  },
+  "channel_candidates_and_av": {
+    "CH3": {
+      "lane": "ch3",
+      "video": "runtime/ch3-av-fix/CH3-NASA-FREE-CANDIDATE.mp4",
+      "sha256": "2df42a78c98ce6efe40d57545692e5f517392cdbe591b1d0db44e4f0885dce7b",
+      "initial_failures_resolved": "canonical 540x960 -> 1080x1920 native CH3 frame composer; NASA badge/captions/narration removed",
+      "five_round_machine_clean": true,
+      "premium_gate_score": 45,
+      "premium_failed_criteria": [
+        "base_quality_gate_pass",
+        "source_citations_present"
+      ],
+      "honest_gap": "Citation coverage and rights blocked after NASA source removal; fresh permitted non-NASA source and human A/V required."
+    },
+    "Instagram": {
+      "lane": "instagram",
+      "canonical_placeholder_preserved": {
+        "path": "instagram/production/rendered/IG-DAILY-LATEST.mp4",
+        "sha256": "7fde3b37c2aab18db0c34be8d9c3cd54247a70ba08ccf075d5025a095e84b367"
+      },
+      "initial_failures": [
+        "fps_12.0_below_24",
+        "no_audio_track",
+        "frozen_0.0-6.0s_over_1.5s"
+      ],
+      "initial_evidence": "runtime/ig-av-check/initial/evidence.json",
+      "video": "runtime/ig-av-fix/IG-DAILY-LATEST-GATE-FIXED.mp4",
+      "sha256": "ae88051452a29f5a991119dc461ac412d8a40603416cf0b346490a3a2ab6e193",
+      "bytes": 565306,
+      "seconds": 16.28,
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 24.0,
+      "lufs": -15.0,
+      "true_peak_db": -2.6,
+      "machine_failures": [],
+      "five_round_machine_clean": true,
+      "premium_gate_score": 100,
+      "premium_failed_criteria": [],
+      "honest_gap": "Procedural 2.5D art is minimal/flat (below premium visual feel bar); needs richer painted/character art and human A/V; no copied reference frames or songs."
+    },
+    "Facebook": {
+      "lane": "facebook",
+      "canonical_draft_placeholder_preserved": "facebook/production/drafts/FB-DRAFT-001.json (still placeholder, no rights-cleared CH2 source)",
+      "video": "runtime/fb-av-fix/FB-DAILY-LATEST-ORIGINAL.mp4",
+      "sha256": "0d335277abe40cc7c34d4eeb7f69fe6dd1e8fc2e8e5d2de6882728b1be00081e",
+      "bytes": 490118,
+      "seconds": 16.24,
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 24.0,
+      "lufs": -14.1,
+      "true_peak_db": -2.9,
+      "machine_failures": [],
+      "five_round_machine_clean": true,
+      "premium_gate_score": 10,
+      "premium_failed_criteria": [
+        "base_quality_gate_pass",
+        "muted_autoplay_hook_text",
+        "source_rights_cleared",
+        "ai_disclosure_present"
+      ],
+      "honest_gap": "Original standalone MINUTES ITEM 3 cut is gate-clean on A/V but FB channel gate still requires a rights-cleared CH2 source; visual art minimal; publish blocked."
+    }
+  },
+  "five_round_av_review": {
+    "script": "scripts/av_five_round_review.py",
+    "evidence": "state/av-five-round-review-20261223.json",
+    "rounds_per_channel": 5,
+    "all_five_rounds_clean": true,
+    "honesty": "5 real full-decode + 56-frame dense-sheet + full-spectrogram agent rounds per candidate; repeated deterministic evidence, NOT five independent human viewers or continuous human watch/listen. five_view_review_template remains PENDING."
+  },
+  "bars_gates_tiers_premium": {
+    "hygiene_gate": "ok:true",
+    "snapshot_budget_gate": "ok:true",
+    "rights_clearance_gate": "ok:true, state:PENDING (authorizes_publish:false)",
+    "quality_mandate_check": "6/8 mechanical-structural PASS; T5 rights UNVERIFIED; T8 song-audio-sync BLOCKED; no enforcement proof",
+    "instagram_quality_gate": "ok:true on IG draft, authorizes_publish:false",
+    "facebook_quality_gate": "placeholder draft fail-closed, authorizes_publish:false",
+    "ch3_quality_gate": "ok:false (citation coverage + rights_cleared) after NASA ban",
+    "premium_grade_gate": {
+      "CH3": 45,
+      "Instagram": 100,
+      "Facebook": 10,
+      "authorizes_publish": false,
+      "bar_unchanged": "100/100 premium required; none forged"
+    },
+    "overall_empire_score": {
+      "overall_percent": 47.9,
+      "content_percent": 50.0,
+      "platform_percent": 42.9,
+      "channel_scores": {
+        "CH1": 71.4,
+        "CH2": 71.4,
+        "CH3": 57.1,
+        "Instagram": 57.1,
+        "Facebook": 28.6,
+        "Trading": 14.3
+      },
+      "platform_detail": {
+        "tests_green": false,
+        "gate_pass_rate": 78.4,
+        "watchdog_healthy": false,
+        "secrets_present": false
+      },
+      "note": "Score fell from 49.5% to 47.9% honestly because CH3 citation/rights cell went fail-closed when banned-agency sources were removed."
+    },
+    "bounded_pytest": "52 passed, 40 subtests passed (av gate + ch3/ig/fb quality gates); full 2500+ suite not run (pytest absent in base env, installed to git-ignored /tmp/av_agent_deps)"
+  },
+  "reference_learning_and_originality": {
+    "source_doc": "docs/PER-CHANNEL-ORIGINAL-CRAFT-2026-12-23.md",
+    "source_state": "state/per-channel-reference-learning-20261223.json (ok:true, 991 words, 0 shared 6-grams vs 4 SHA-locked transcripts)",
+    "current_recheck": "BLOCKED on git-ignored runtime/reference-study/20261223/ transcripts missing in this checkout; passing PR #808 state restored untouched, no fabricated recheck.",
+    "new_work_originality": "CH3/IG/FB new lines, plates and synth beds are original; no reference frame, character, logo or downloaded song copied; no Ken Burns/keyframe zoom-pan."
+  },
+  "locks_and_trading": {
+    "state/one-roof-live.json:publish_authorized": false,
+    "config/toonbaazi-channel-lock.json:external_publish_authorized": false,
+    "state/ch3-publish-latest.json:published": false,
+    "trading": "LOCKED_CANON, paper-only; no live order, credential or exchange action",
+    "cloud_mutation": false,
+    "publish_or_upload_tools_called": false
+  },
+  "still_pending": [
+    "Continuous human A/V watch/listen and 5 genuinely independent human/outsider review rounds for every final (not dense sheets/spectrograms)",
+    "Fresh permitted non-NASA citation coverage + rights receipt for CH3",
+    "Rights-cleared CH2 source before Facebook can use its normal cross-post gate",
+    "Richer painted/character art for IG and FB procedural review copies",
+    "Owner-only clicks (cloud image refresh, Google consent screen, repo rename) and Owner GO",
+    "Full repository pytest suite not executed (bounded 52-test gate subset green only)"
+  ],
+  "truth": "Pending work executed item-by-item: PR #814 merged, NASA removed from CH3 drafts + new NASA-free 1080p CH3 short, IG 3 failures fixed with original 1080p 24fps audio short, new original FB short built, 5 real A/V agent rounds clean on all three, bars/gates/tiers/premium applied and recorded honestly. Publish OFF, trading paper-only, canonical originals untouched, no cloud mutation."
+}

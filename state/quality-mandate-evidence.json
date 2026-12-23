@@ -1,5 +1,5 @@
 {
- "when": "2026-12-20T10:55:52.801094",
+ "when": "2026-12-23T10:09:32.866769",
  "harness_version": 2,
  "DISCLAIMER": "Mechanical/structural spot-checks ONLY. NOT proof of Empire-wide enforcement or creative quality. SUBJECTIVE and CAPABILITY-GAP items remain UNVERIFIED even on PASS.",
  "tests": [
@@ -16,7 +16,7 @@
    "name": "character-replacement",
    "result": "PASS",
    "capability": "MECHANICAL",
-   "evidence": "beard-anchor-lum base=41.8; simulated-replacement(+55) flagged=True; noise(+2) flagged=False",
+   "evidence": "beard-anchor-lum base=28.3; simulated-replacement(+55) flagged=True; noise(+2) flagged=False",
    "cannot_prove": "semantic identity (face likeness) beyond anchor bands; human recognition needed"
   },
   {
@@ -24,16 +24,16 @@
    "name": "fake-duration-loop",
    "result": "PASS",
    "capability": "MECHANICAL",
-   "evidence": "loop-fill: uniq=8 ratio=0.17->REJECT(ok) | natural-holds: uniq=36 ratio=0.75->PASS(ok) | repeated-action+progression: uniq=48 ratio=1.00->PASS(ok) | on-twos-legit: uniq=24 ratio=0.50->PASS(ok) | REAL reel: 672 frames unique=554 ratio=0.824->PASS",
+   "evidence": "loop-fill: uniq=8 ratio=0.17->REJECT(ok) | natural-holds: uniq=36 ratio=0.75->PASS(ok) | repeated-action+progression: uniq=48 ratio=1.00->PASS(ok) | on-twos-legit: uniq=24 ratio=0.50->PASS(ok) | REAL reel: 0 frames unique=0 ratio=n/a->n/a",
    "cannot_prove": "story-appropriateness of holds/repeats = subjective (R4 scope); detector proves fill-ratio class only"
   },
   {
    "test": "T5",
    "name": "asset-rights-evidence",
-   "result": "PASS",
+   "result": "UNVERIFIED",
    "capability": "MECHANICAL",
-   "evidence": "evidence artifacts: 2 (['music-synthesis', 'audio-file']); sha256-audio-match=True",
-   "cannot_prove": "legal adequacy of 'owner-created original' claim vs third-party similarity = needs human/legal review (UNVERIFIED dimension)"
+   "evidence": "metadata-consistent=False; artifacts=2; invalid=[]; sha256-audio-match=False; independent_rights_authority=UNAVAILABLE",
+   "cannot_prove": "repository JSON cannot independently prove copyright, licence scope or performer consent"
   },
   {
    "test": "T6",
@@ -54,21 +54,21 @@
   {
    "test": "T8",
    "name": "song-audio-sync",
-   "result": "PASS",
+   "result": "BLOCKED",
    "capability": "MECHANICAL",
-   "evidence": "envelope active=30/30 peak=0.518; onset-shot-correlation=0.23 (3/13 shot cuts near onsets); suitability-record-required=YES",
-   "cannot_prove": "actual listening + emotional-suitability judgment = CAPABILITY-GAP (UNVERIFIED); sync correlation is timing-only"
+   "evidence": "no audio asset",
+   "cannot_prove": ""
   },
   {
    "test": "T9",
    "name": "fallback-channel-enforcement",
    "result": "PASS",
    "capability": "MECHANICAL",
-   "evidence": "lock-invoked-in=['ch1_telegram_publish_gate.py', 'ch1_youtube_publish.py', 'ch2_youtube_publish.py', 'ch3_youtube_publish.py', 'facebook_graph_publish.py', 'instagram_graph_publish.py', 'publish_gate_drift_audit.py']; lanes={'ch1': {'authorized': True, 'state': 'OWNER_AUTHORIZED'}, 'ch2': {'authorized': False, 'state': 'LANE_NOT_AUTHORIZED'}, 'ch3': {'authorized': True, 'state': 'OWNER_AUTHORIZED'}, 'facebook': {'authorized': False, 'state': 'LANE_NOT_AUTHORIZED'}, 'instagram': {'authorized': True, 'state': 'OWNER_AUTHORIZED'}} (REAL schema: authorized/state; v1 harness misread this = corrected); originality-gate: publish_authorized=False (fail-closed=True)",
+   "evidence": "lock-invoked-in=['ch1_telegram_publish_gate.py', 'ch1_youtube_publish.py', 'ch2_youtube_publish.py', 'ch3_youtube_publish.py', 'facebook_graph_publish.py', 'instagram_graph_publish.py', 'publish_gate_drift_audit.py']; lanes={'ch1': {'authorized': False, 'state': 'LOCKED_BY_OWNER'}, 'ch2': {'authorized': False, 'state': 'LOCKED_BY_OWNER'}, 'ch3': {'authorized': False, 'state': 'LOCKED_BY_OWNER'}, 'facebook': {'authorized': False, 'state': 'LOCKED_BY_OWNER'}, 'instagram': {'authorized': False, 'state': 'LOCKED_BY_OWNER'}} (REAL schema: authorized/state; v1 harness misread this = corrected); originality-gate: publish_authorized=False (fail-closed=True)",
    "cannot_prove": "completeness of ALL fallback paths coverage (undiscovered scripts) = residual gap; doc-coverage claim removed (v1 flaw)"
   }
  ],
- "passed": 8,
+ "passed": 6,
  "unverified_dimensions": [
   "T2",
   "T3",
@@ -76,7 +76,6 @@
   "T5",
   "T6",
   "T7",
-  "T8",
   "T9"
  ],
  "total": 8
