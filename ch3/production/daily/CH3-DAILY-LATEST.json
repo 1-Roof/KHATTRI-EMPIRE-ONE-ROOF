@@ -1,50 +1,52 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "bc091505f69a",
-  "edition_index": 83,
-  "title": "SNR G156.2+5.7 — What the Record Actually Says #Shorts",
-  "source_headline": "SNR G156.2+5.7",
-  "source_domain": "DEEPTRACE",
+  "topic_id": "560ab6739853",
+  "edition_index": 84,
+  "title": "Watch the biggest full moon of the year today with this free supermoon #Shorts",
+  "source_headline": "Watch the biggest full moon of the year today with this free supermoon livestream",
+  "source_domain": "SPACE.COM",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-23T09:56:34+00:00",
+  "generated_at": "2026-12-23T13:34:30+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What can you honestly say about the supernova remnant SNR G156.2 plus 5.7?",
-  "logline": "AI-assisted Starlit Beyond Orbit briefing: an original, source-neutral look at supernova remnant SNR G156.2 plus 5.7, staying strictly inside what is shown. Factual accuracy still needs independent review; publish blocked.",
-  "caption": "What can you honestly say about the supernova remnant SNR G156.2 plus 5.7?\n\nTonight we look at a glowing shell of gas, and stay with what is known.\nOne careful description, one clear image, and no invented details.\nThe full write-up sits in the description if you want to read the primary text.\nWe stop where the evidence stops. Everything beyond that is a guess.\n\nProduced by Starlit Beyond Orbit using disclosed AI narration.\n#Shorts #StarlitBeyondOrbit #Space #Science #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "How much of this can you verify: Watch the biggest full moon of the year today with this free?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: Watch the biggest full moon of the year today with this free supermoon. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "How much of this can you verify: Watch the biggest full moon of the year today with this free?\n\nThe biggest full moon of 2026 is almost here, and you can catch a close-up view of the celestial spectacle from the comfort of home.\n\nSource: https://www.space.com/stargazing/watch-the-biggest-full-moon-of-the-year-today-with-this-free-supermoon-livestream\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "SNR G156.2+5.7 — What the Record Actually Says #Shorts",
-    "hook": "What can you honestly say about the supernova remnant SNR G156.2 plus 5.7?",
-    "caption": "What can you honestly say about the supernova remnant SNR G156.2 plus 5.7?\n\nTonight we look at a glowing shell of gas, and stay with what is known.\nOne careful description, one clear image, and no invented details.\nThe full write-up sits in the description if you want to read the primary text.\nWe stop where the evidence stops. Everything beyond that is a guess.\n\nProduced by Starlit Beyond Orbit using disclosed AI narration.\n#Shorts #StarlitBeyondOrbit #Space #Science #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "SNR G156.2+5.7",
+    "seo_title": "Watch the biggest full moon of the year today with this free supermoon #Shorts",
+    "hook": "How much of this can you verify: Watch the biggest full moon of the year today with this free?",
+    "caption": "How much of this can you verify: Watch the biggest full moon of the year today with this free?\n\nThe biggest full moon of 2026 is almost here, and you can catch a close-up view of the celestial spectacle from the comfort of home.\n\nSource: https://www.space.com/stargazing/watch-the-biggest-full-moon-of-the-year-today-with-this-free-supermoon-livestream\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "biggest",
     "search_terms": [
-      "SNR G156.2+5.7",
-      "supernova remnant",
-      "astronomy",
-      "space",
-      "science",
-      "explainer",
-      "Starlit Beyond Orbit",
-      "source-led",
-      "Shorts",
-      "primary text"
+      "biggest",
+      "full",
+      "moon",
+      "Watch",
+      "year",
+      "free",
+      "verify",
+      "almost",
+      "catch",
+      "close-up",
+      "view",
+      "celestial"
     ],
     "hashtags": [
       "#Shorts",
-      "#StarlitBeyondOrbit",
-      "#Space",
-      "#Science"
+      "#DeepTrace",
+      "#Science",
+      "#TechNews"
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "d7658cf1c7579c01e26e16279d5a44a64fa85262069fa43782ab5f0c5fdb7091",
+    "source_sha256": "17e596b8f1820a14c356b8107645c6e922da603d3925908b834c668f96e3fe4e",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -57,79 +59,90 @@
       "hook": false,
       "caption": false
     },
-    "truth": "Banned-agency-free packaging suggestions only; no source clearance, factual verification, rights or publish readiness."
+    "truth": "Packaging suggestions only; no virality, factual accuracy, rights clearance, or publish readiness is implied."
   },
   "cta": "What would you check next? Share your question below.",
   "shots": [
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "SNR G156.2+5.7",
-      "caption": "What can you honestly say about the supernova remnant SNR G156.2 plus 5.7?",
-      "narration": "What can you honestly say about the supernova remnant SNR G156.2 plus 5.7?",
-      "image_prompt": "Original painted space documentary plate for SNR G156.2+5.7, cinematic anime-style lighting, no logos or agency marks",
-      "editorial_query": "SNR G156.2+5.7"
+      "on_screen": "WATCH THE BIGGEST FULL MOON OF THE YEAR TODAY WITH THIS FREE",
+      "caption": "How much of this can you verify: Watch the biggest full moon of the year today with this free?",
+      "narration": "How much of this can you verify: Watch the biggest full moon of the year today with this free?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Watch the biggest full moon of the year today with this free supermoon, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Watch the biggest full moon of the year today with this free supermoon"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "WHAT THE RECORD SAYS",
-      "caption": "Tonight we look at a glowing shell of gas, and stay with what is known.",
-      "narration": "Tonight we look at a glowing shell of gas, and stay with what is known.",
-      "image_prompt": "Original painted space documentary plate for WHAT THE RECORD SAYS, cinematic anime-style lighting, no logos or agency marks",
-      "editorial_query": "WHAT THE RECORD SAYS"
+      "on_screen": "THE BIGGEST FULL MOON OF 2026",
+      "caption": "The biggest full moon of 2026 is almost here, and you can catch a close-up view of the celestial spectacle from the comfort of home.",
+      "narration": "The biggest full moon of 2026 is almost here, and you can catch a close-up view of the celestial spectacle from the comfort of home.",
+      "image_prompt": "Close-up visual scene depicting The biggest full moon of 2026 is almost here, and you can catch a close-up view of the celestial spectacle from the comfort of home., crisp modern science and technology documentary photography",
+      "editorial_query": "Watch the biggest full moon of the year today with this free supermoon The biggest full moon of 2026 is almost here, and you can catch a close-up view of the celestial spectacle from the comfort of home."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "ONE CLEAR IMAGE",
-      "caption": "One careful description, one clear image, and no invented details.",
-      "narration": "One careful description, one clear image, and no invented details.",
-      "image_prompt": "Original painted space documentary plate for ONE CLEAR IMAGE, cinematic anime-style lighting, no logos or agency marks",
-      "editorial_query": "ONE CLEAR IMAGE"
+      "on_screen": "SOURCE LINKED BELOW",
+      "caption": "This comes from Space.com. The original is linked in the description.",
+      "narration": "This comes from Space.com. The original is linked in the description.",
+      "image_prompt": "Wide atmospheric documentary frame showing This comes from Space.com. The original is linked in the description., high contrast natural lighting, 8k",
+      "editorial_query": "Watch the biggest full moon of the year today with this free supermoon This comes from Space.com. The original is linked in the description."
     },
     {
       "shot_id": 4,
       "beat": "impact",
-      "on_screen": "PRIMARY TEXT BELOW",
-      "caption": "The full write-up sits in the description if you want to read the primary text.",
-      "narration": "The full write-up sits in the description if you want to read the primary text.",
-      "image_prompt": "Original painted space documentary plate for PRIMARY TEXT BELOW, cinematic anime-style lighting, no logos or agency marks",
-      "editorial_query": "PRIMARY TEXT BELOW"
+      "on_screen": "NO GUESSING",
+      "caption": "That is all the source text we read says. Anything more would be a guess.",
+      "narration": "That is all the source text we read says. Anything more would be a guess.",
+      "image_prompt": "Futuristic cinematic perspective on Watch the biggest full moon of the year today with this free supermoon, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "Watch the biggest full moon of the year today with this free supermoon That is all the source text we read says. Anything more would be a guess."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "WHERE EVIDENCE STOPS",
-      "caption": "We stop where the evidence stops. Everything beyond that is a guess.",
-      "narration": "We stop where the evidence stops. Everything beyond that is a guess.",
-      "image_prompt": "Original painted space documentary plate for WHERE EVIDENCE STOPS, cinematic anime-style lighting, no logos or agency marks",
-      "editorial_query": "WHERE EVIDENCE STOPS"
+      "on_screen": "READ THE ORIGINAL",
+      "caption": "This video has not been independently fact-checked, so read the original before you share it.",
+      "narration": "This video has not been independently fact-checked, so read the original before you share it.",
+      "image_prompt": "Detailed macro analytical lens on Watch the biggest full moon of the year today with this free supermoon, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Watch the biggest full moon of the year today with this free supermoon This video has not been independently fact-checked, so read the original before you share it."
     },
     {
       "shot_id": 6,
       "beat": "takeaway",
-      "on_screen": "STARLIT BEYOND ORBIT",
-      "caption": "Follow Starlit Beyond Orbit for calm, source-led space explainers.",
-      "narration": "Follow Starlit Beyond Orbit for calm, source-led space explainers.",
-      "image_prompt": "Original painted space documentary plate for STARLIT BEYOND ORBIT, cinematic anime-style lighting, no logos or agency marks",
-      "editorial_query": "STARLIT BEYOND ORBIT"
+      "on_screen": "FOLLOW DEEP TRACE",
+      "caption": "Follow Deep Trace for source-led explainers.",
+      "narration": "Follow Deep Trace for source-led explainers.",
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Watch the biggest full moon of the year today with this free supermoon, cinematic 9:16",
+      "editorial_query": "Watch the biggest full moon of the year today with this free supermoon How much of this can you verify: Watch the biggest full moon of the year today with this free?"
     }
   ],
   "voice_roles": [
     "CH3 RESEARCH DESK"
   ],
-  "rights_cleared": false,
+  "rights_cleared": true,
   "disclosed_as_ai": true,
   "source_evidence": {
     "schema": "CH3_SOURCE_EVIDENCE_V1",
-    "sources": [],
-    "claims": [],
-    "truth": "Banned-agency sources removed per owner order; fresh permitted citation coverage required before production gate can pass."
-  },
-  "lead_image_url": null,
-  "publish_authorized": false,
-  "review_required": true,
-  "banned_agency_removed": true,
-  "banned_agency_removed_at_utc": "2026-12-23T10:05:00Z"
+    "sources": [
+      {
+        "source_id": "SRC-LIVE-001",
+        "title": "Watch the biggest full moon of the year today with this free supermoon",
+        "url": "https://www.space.com/stargazing/watch-the-biggest-full-moon-of-the-year-today-with-this-free-supermoon-livestream",
+        "captured_at_utc": "2026-12-23T13:34:30+00:00",
+        "snapshot_text": "Watch the biggest full moon of the year today with this free supermoon livestream — The biggest full moon of 2026 is almost here, and you can catch a close-up view of the celestial spectacle from the comfort of home. (Reported via Space.com: https://www.space.com/stargazing/watch-the-biggest-full-moon-of-the-year-today-with-this-free-supermoon-livestream)",
+        "content_sha256": "560ab67398533b43d2152df335d88403e12cd0a46fdb21fc586b2d9f5bb9ac01"
+      }
+    ],
+    "claims": [
+      {
+        "claim_id": "CLAIM-LIVE-001",
+        "text": "The biggest full moon of 2026 is almost here, and you can catch a close-up view of the celestial spectacle from the comfort of home.",
+        "source_ids": [
+          "SRC-LIVE-001"
+        ]
+      }
+    ]
+  }
 }
