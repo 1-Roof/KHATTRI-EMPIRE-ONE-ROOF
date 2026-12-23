@@ -4,7 +4,8 @@
   "failed_workflows": [
     "ch2-daily-produce.yml",
     "ch3-daily-produce.yml",
-    "facebook-daily-produce.yml"
+    "facebook-daily-produce.yml",
+    "instagram-daily-produce.yml"
   ],
-  "last_heartbeat_utc": "2026-12-23T00:27:19+00:00"
+  "last_heartbeat_utc": "2026-12-23T00:27:55+00:00"
 }
