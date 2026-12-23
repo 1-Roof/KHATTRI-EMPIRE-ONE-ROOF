@@ -37,6 +37,24 @@ on:
       - "CH3 Shorts daily autopilot (fail-closed)"
       - "Instagram Reels daily autopilot (fail-closed)"
       - "Facebook Native daily autopilot (fail-closed)"
+      # Each lane alone goes silent for 5-25 h, but across the whole repository
+      # some schedule lands at least every two hours (measured 2026-12-22/23).
+      # So every lane that lands wakes the check for all the others.
+      # The watchdog is left out on purpose: this workflow already wakes it, and
+      # listing it here would make the two wake each other.
+      - "Empire bounded autonomous triage (best-effort 30m)"
+      - "One Roof — cloud keepalive"
+      - "One Roof live truth snapshot"
+      - "Khattri Empire — auto-fix, auto-merge, auto-deploy"
+      - "Khattri Empire 24x7 Lifetime Token Auto-Renew & Health"
+      - "One Roof — drive cloud sync"
+      - "One Roof — dropbox cloud sync"
+      - "Empire — Khattri Brain proof (no new secret)"
+      - "Empire — secret presence attestation"
+      - "Empire — every gate and A/V sweep"
+      - "CH1 publish-on-approval poller (owner opt-in, gated per video)"
+      - "Live channel readiness notifier (owner opt-in, read-only)"
+      - "Market warehouse sync — real Delta candles, dedup, OOS progress"
     types:
       - completed
 
@@ -44,7 +62,9 @@ permissions:
   contents: write
 
 concurrency:
-  group: empire-auto-update
+  # The short check has its own queue: a pending wake-up may not cancel a
+  # pending full update.
+  group: empire-auto-update-${{ github.event_name == 'workflow_run' && 'catch-up' || 'full' }}
   cancel-in-progress: false
 
 jobs:
@@ -183,6 +203,12 @@ jobs:
           try:
               mon = pathlib.Path("state/trading-paper-monitor.json")
               flag = pathlib.Path("state/trading-go-ping.json")
+              # Owner direction 2026-12-23: one GO only, and it is not mentioned
+              # to him until the whole setup is proven ready.
+              ready = pathlib.Path("state/owner-go-readiness.json")
+              if not (ready.is_file() and json.loads(ready.read_text()).get("may_ask_owner") is True):
+                  print("setup not proven ready - owner is not asked for a GO")
+                  raise SystemExit(0)
               if not mon.is_file():
                   print("no monitor state yet - no GO ping")
                   raise SystemExit(0)
@@ -207,8 +233,8 @@ jobs:
               # channel that actually works).
               summary = (
                   "Trading paper system LIVE: GSPC %s bars to %s, last close %s. "
-                  "Paper-only, koi order nahi. Real-money switch = owner ka SEPARATE "
-                  "explicit GO (A9): jab tak GO nahi, sab paper hi chalega."
+                  "Paper-only, koi order nahi. Real-money switch = owner ka ek GO, "
+                  "uski likhi limit ke andar: jab tak GO nahi, sab paper hi chalega."
               ) % (doc.get("bars"), doc.get("last_date"), doc.get("last_close"))
               assert not any(ch in summary for ch in "_*`[") , "markdown specials in summary"
               proc = subprocess.run(

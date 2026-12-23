@@ -1,0 +1,106 @@
+name: Empire — every gate and A/V sweep
+
+# Runs every gate in the repository, then five A/V reviews and five quality
+# gates on the newest finished video of each lane, then answers one question:
+# may the owner be asked for his one-time GO yet? Publishes nothing.
+on:
+  schedule:
+    - cron: "35 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: empire-gate-sweep
+  cancel-in-progress: false
+
+jobs:
+  sweep:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          # Two gates read old commits. Without file contents this stays small.
+          fetch-depth: 0
+          filter: blob:none
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+
+      - name: Install checkers
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet --disable-pip-version-check -r requirements-render.txt -r requirements-test.txt
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
+
+      - name: Run every gate (no secrets)
+        run: |
+          set -euo pipefail
+          # The canon gate reads every old version of this file; fetch them first.
+          git log -p --full-history -- config/canon-continuity-registry.json > /dev/null
+          SNAPSHOT_BASE="$GITHUB_SHA" python3 scripts/empire_gate_sweep.py | tee "$RUNNER_TEMP/gates.txt"
+          { echo '### Every gate'; echo '```'; cat "$RUNNER_TEMP/gates.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=GATES::$(head -1 "$RUNNER_TEMP/gates.txt")"
+
+      - name: Fetch the newest finished video of each lane
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -uo pipefail
+          for lane in ch1 ch3 instagram facebook; do
+            run=$(gh api "repos/$GH_REPO/actions/workflows/$lane-daily-produce.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id // empty')
+            mkdir -p "$RUNNER_TEMP/av/$lane"
+            [ -n "$run" ] && gh run download "$run" -D "$RUNNER_TEMP/av/$lane" \
+              || echo "::warning title=AV::$lane has no finished run to review"
+          done
+          find "$RUNNER_TEMP/av" -type f \( -name '*.mp4' -o -name '*.json' \) -printf '%s %P\n' | sort -k2 | head -80
+
+      - name: Five A/V reviews and five quality gates per lane
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -uo pipefail
+          av() { timeout 900 python3 scripts/av_auto_review.py "$@" || echo "::warning title=AV::$* did not finish"; }
+          {
+            av "$RUNNER_TEMP/av/ch3" --lane ch3 --draft ch3/production/daily/CH3-DAILY-LATEST.json
+            av "$RUNNER_TEMP/av/instagram" --lane instagram --draft instagram/production/drafts/IG-DRAFT-001.json
+            av "$RUNNER_TEMP/av/ch1" --lane ch1
+            av "$RUNNER_TEMP/av/facebook" --lane facebook
+            av toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4 --lane ch2
+          } | tee "$RUNNER_TEMP/av.txt"
+          { echo '### A/V'; echo '```'; cat "$RUNNER_TEMP/av.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: May the owner be asked for his one GO?
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          python3 scripts/empire_live_truth.py >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/owner_one_time_go.py --notify | tee "$RUNNER_TEMP/go.txt"
+          { echo '### One-time GO'; echo '```'; cat "$RUNNER_TEMP/go.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=GO-READINESS::$(head -1 "$RUNNER_TEMP/go.txt")"
+
+      - name: Save the evidence
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          files=()
+          for f in state/empire-gate-sweep.json state/av-auto-review.json state/owner-go-readiness.json; do
+            [ -f "$f" ] && files+=("$f")
+          done
+          [ "${#files[@]}" -gt 0 ] || exit 0
+          python3 scripts/git_persist_state.py --branch main \
+            --message "Gate and A/V sweep evidence [skip ci] [skip render]" --files "${files[@]}"

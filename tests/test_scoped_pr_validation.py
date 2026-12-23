@@ -1251,6 +1251,20 @@ class ScopedMetadataTests(unittest.TestCase):
             'tests/test_brain_chain_proof.py',
             'tests/test_git_persist_state.py',
         }
+        expected_changes |= {
+            # Bootstrap #826: every gate, five A/V reviews and honest 24/7 evidence.
+            '.github/workflows/empire-gate-sweep.yml',
+            'config/empire-gate-sweep.json',
+            'config/owner-one-time-go.json',
+            'scripts/av_auto_review.py',
+            'scripts/empire_ai_brain_proof.py',
+            'scripts/empire_coverage_verifier.py',
+            'scripts/empire_gate_sweep.py',
+            'scripts/empire_live_truth.py',
+            'scripts/go_readiness_alert.py',
+            'scripts/owner_one_time_go.py',
+            'tests/test_empire_24x7_completion.py',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.

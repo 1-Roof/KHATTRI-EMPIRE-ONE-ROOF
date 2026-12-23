@@ -487,7 +487,27 @@ CATCH_UP_CADENCE_HOURS: dict[str, float] = {
     "facebook-daily-produce.yml": 6.0,   # 50 */6 + 20 1,7,13,19
     "empire-auto-update.yml": 6.0,       # 20 */6 + 50 */6
     "non-ch1-channel-kit-operations.yml": 6.0,  # 0 */6
+    # The always-on lanes. GitHub drops most of their half-hour ticks (measured
+    # 2026-12-23: 5-25 h of silence per lane), so an hour is the honest target.
+    "empire-agent-dispatch.yml": 1.0,
+    "empire-24x7-watchdog.yml": 1.0,
+    "one-roof-cloud-keepalive.yml": 1.0,
+    "one-roof-live-snapshot.yml": 1.0,
+    "empire-auto-ops.yml": 1.0,
+    "one-roof-drive-sync.yml": 6.0,
+    "one-roof-dropbox-sync.yml": 6.0,
+    "empire-ai-brain-proof.yml": 6.0,
+    "empire-gate-sweep.yml": 6.0,
+    "empire-token-lifecycle.yml": 12.0,
 }
+# A caught-up tick must stay as quiet as the cron tick it replaces.
+CATCH_UP_INPUTS: dict[str, dict[str, str]] = {
+    "empire-24x7-watchdog.yml": {"send_hud": "false"},
+    "empire-auto-update.yml": {"notify_summary": "false"},
+}
+# This check runs inside the auto-update workflow, so that workflow's newest run
+# is always the check itself. Only its full runs count, or it never looks stale.
+_CATCH_UP_SELF = "empire-auto-update.yml"
 # Slack on top of the cadence before a lane counts as dropped: 1.5x the
 # window plus half an hour absorbs late-but-landing runs without storming.
 _CATCH_UP_MAX_AGE_FACTOR = 1.5
@@ -544,12 +564,16 @@ def catch_up_stale_lanes(
     for wf, cadence_hours in CATCH_UP_CADENCE_HOURS.items():
         max_age_hours = cadence_hours * _CATCH_UP_MAX_AGE_FACTOR + _CATCH_UP_MAX_AGE_SLACK_HOURS
         try:
-            status, raw = _request(
-                f"https://api.github.com/repos/{repo}/actions/workflows/{wf}/runs?branch=main&per_page=1"
-            )
-            if status != 200:
-                raise RuntimeError(f"runs HTTP {status}")
-            runs = (json.loads(raw.decode("utf-8")) or {}).get("workflow_runs") or []
+            runs = []
+            for event in (("schedule", "workflow_dispatch") if wf == _CATCH_UP_SELF else ("",)):
+                query = "branch=main&per_page=1" + (f"&event={event}" if event else "")
+                status, raw = _request(
+                    f"https://api.github.com/repos/{repo}/actions/workflows/{wf}/runs?{query}"
+                )
+                if status != 200:
+                    raise RuntimeError(f"runs HTTP {status}")
+                runs += (json.loads(raw.decode("utf-8")) or {}).get("workflow_runs") or []
+            runs.sort(key=lambda row: str(row.get("created_at")), reverse=True)
             if not runs:
                 report["stale"].append(wf)
             else:
@@ -566,7 +590,9 @@ def catch_up_stale_lanes(
                 report["stale"].append(wf)
             d_status, _ = _request(
                 f"https://api.github.com/repos/{repo}/actions/workflows/{wf}/dispatches",
-                payload=json.dumps({"ref": "main"}).encode("utf-8"),
+                payload=json.dumps(
+                    {"ref": "main", **({"inputs": CATCH_UP_INPUTS[wf]} if wf in CATCH_UP_INPUTS else {})}
+                ).encode("utf-8"),
             )
             if d_status in (200, 201, 204):
                 report["dispatched"].append(wf)

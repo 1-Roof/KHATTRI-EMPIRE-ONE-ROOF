@@ -244,6 +244,12 @@ def build(root: Path = ROOT, *, generated_at: str | None = None) -> dict[str, An
     live_pct = live.get("no_laptop_24x7_percent")
     if not isinstance(live_pct, (int, float)):
         live_pct = no_laptop.get("percent") if isinstance(no_laptop.get("percent"), (int, float)) else None
+    # The container probe only says the web service answers. Once the heartbeat has
+    # looked at how each lane's last run ended, that share is the 24/7 number.
+    beat = _load(root / "state" / "workflow-heartbeat.json")
+    container_pct = live_pct
+    if beat.get("run_history_checked_at_utc") and isinstance(beat.get("percent"), (int, float)):
+        live_pct = beat["percent"]
 
     integrity = ultimate.get("system_integrity_score")
     mission = ultimate.get("mission_completion_score")
@@ -285,12 +291,13 @@ def build(root: Path = ROOT, *, generated_at: str | None = None) -> dict[str, An
             "mission_percent": mission,
         },
         "meaning": {
-            "live_24x7": "Is the cloud system running the right image and able to work without a laptop?",
+            "live_24x7": "How many lanes ran without a laptop and ended in success? Free schedule, not guaranteed 24/7.",
             "build": "Is the code, gates and test suite healthy?",
             "mission": "Is the business goal actually achieved (published, released, paid)?",
         },
         "cloud": {
             "endpoint": live.get("endpoint"),
+            "container_checkpoints_percent": container_pct,
             "container_live": live.get("container_live"),
             "contracts_valid": live.get("contracts_valid"),
             "state": live.get("one_roof_state"),
@@ -345,7 +352,7 @@ def render_markdown(score: dict[str, Any]) -> str:
         "|---|---|---|",
         f"| 🏗️ Build health | **{_fmt(numbers['build_percent'])}** | code, gates, tests theek hain? |",
         f"| 🎯 Mission | **{_fmt(numbers['mission_percent'])}** | business goal pura hua? |",
-        f"| ⚡ Live 24/7 | **{_fmt(numbers['live_24x7_percent'])}** | cloud bina laptop ke chalta hai? |",
+        f"| ⚡ Live 24/7 | **{_fmt(numbers['live_24x7_percent'])}** | kitni lanes bina laptop chali aur pass hui? (free schedule, guarantee nahi) |",
         "",
         "Numbers alag hain kyunki sawaal alag hain. Koi bhi number doosre ko replace nahi karta.",
         "",

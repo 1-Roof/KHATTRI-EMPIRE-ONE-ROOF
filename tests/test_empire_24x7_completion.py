@@ -1,0 +1,311 @@
+"""The 24/7 system must report what happened, not what was planned."""
+from __future__ import annotations
+
+import json
+import re
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts import av_auto_review as review  # noqa: E402
+from scripts import empire_24x7_watchdog as watchdog  # noqa: E402
+from scripts import empire_agent_dispatch_cycle as cycle  # noqa: E402
+from scripts import empire_ai_brain_proof as brain  # noqa: E402
+from scripts import empire_auto_updater as updater  # noqa: E402
+from scripts import empire_gate_sweep as sweep  # noqa: E402
+from scripts import empire_live_truth as truth  # noqa: E402
+from scripts import owner_one_time_go as go  # noqa: E402
+from scripts import production_scoreboard as scoreboard  # noqa: E402
+
+NOW = datetime(2026, 12, 23, 12, tzinfo=timezone.utc)
+WORKFLOWS = ROOT / ".github/workflows"
+
+
+def run(hours_ago: float, conclusion: str | None = "success") -> dict:
+    stamp = (NOW - timedelta(hours=hours_ago)).isoformat().replace("+00:00", "Z")
+    return {"created_at": stamp, "conclusion": conclusion, "html_url": "https://example.test/run"}
+
+
+class LiveTruthTests(unittest.TestCase):
+    def doc(self, fresh=True):
+        return {"lanes": [{"lane": "X", "workflow": ".github/workflows/x.yml", "fresh": fresh,
+                           "status": "LIVE" if fresh else "WIRED-IDLE", "state_hint": "", "wired": True}]}
+
+    def status(self, runs, fresh=True):
+        with mock.patch.object(truth, "EXTRA", {}):
+            return truth.amend(self.doc(fresh), lambda _wf: runs, NOW)["lanes"][0]
+
+    def test_a_failed_last_run_is_never_live(self):
+        self.assertEqual(self.status([run(1, "failure"), run(5)])["status"], "FAILING")
+
+    def test_success_with_fresh_evidence_is_live_and_a_running_job_does_not_hide_it(self):
+        self.assertEqual(self.status([run(0, None), run(1)])["status"], "LIVE")
+        self.assertEqual(self.status([run(1)], fresh=False)["status"], "WIRED-IDLE")
+
+    def test_unreadable_history_is_unconfirmed_not_live(self):
+        def broken(_wf):
+            raise OSError("down")
+        with mock.patch.object(truth, "EXTRA", {}):
+            doc = truth.amend(self.doc(), broken, NOW)
+        self.assertEqual((doc["lanes"][0]["status"], doc["lanes_passed"]), ("UNCONFIRMED", 0))
+
+    def test_silence_counts_from_the_last_real_run_and_ignores_cancelled_ones(self):
+        row = self.status([run(1), run(9, "cancelled"), run(20), run(30)])
+        self.assertEqual(row["longest_silence_24h_hours"], 19.0)
+
+    def test_extra_lanes_point_at_real_scheduled_workflows(self):
+        for name in truth.EXTRA.values():
+            self.assertIn("cron:", (WORKFLOWS / name).read_text(encoding="utf-8"), name)
+
+
+class CatchUpTests(unittest.TestCase):
+    def test_every_lane_exists_and_can_be_dispatched_with_its_inputs(self):
+        for name in updater.CATCH_UP_CADENCE_HOURS:
+            doc = yaml.safe_load((WORKFLOWS / name).read_text(encoding="utf-8"))
+            triggers = doc.get("on") or doc.get(True)
+            self.assertIn("workflow_dispatch", triggers, name)
+            known = set(((triggers["workflow_dispatch"] or {}).get("inputs") or {}))
+            self.assertLessEqual(set(updater.CATCH_UP_INPUTS.get(name, {})), known, name)
+
+    def test_no_publish_workflow_is_ever_caught_up(self):
+        self.assertNotIn("ch1-publish-approved.yml", updater.CATCH_UP_CADENCE_HOURS)
+        self.assertNotIn("ch2-master-release.yml", updater.CATCH_UP_CADENCE_HOURS)
+
+    def test_wake_up_names_match_real_workflows_and_never_loop_with_the_watchdog(self):
+        doc = yaml.safe_load((WORKFLOWS / "empire-auto-update.yml").read_text(encoding="utf-8"))
+        woken_by = (doc.get("on") or doc[True])["workflow_run"]["workflows"]
+        names = {yaml.safe_load(p.read_text(encoding="utf-8")).get("name") for p in WORKFLOWS.glob("*.yml")}
+        self.assertLessEqual(set(woken_by), names)
+        watchdog_name = yaml.safe_load((WORKFLOWS / "empire-24x7-watchdog.yml").read_text(encoding="utf-8"))["name"]
+        self.assertNotIn(watchdog_name, woken_by)
+        self.assertNotIn(doc["name"], woken_by)
+
+    def test_own_lane_is_judged_by_its_full_runs_and_caught_up_quietly(self):
+        sent, asked = {}, []
+
+        class Reply:
+            def __init__(self, status, body=b""):
+                self.status, self.body = status, body
+
+            def read(self):
+                return self.body
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_):
+                return False
+
+        def fake(req, timeout=None):
+            name = req.full_url.split("/workflows/")[1].split("/")[0]
+            if req.get_method() == "POST":
+                sent[name] = json.loads(req.data)
+                return Reply(204)
+            asked.append(req.full_url)
+            age = 30 if name == "empire-auto-update.yml" else 0.1
+            return Reply(200, json.dumps({"workflow_runs": [dict(run(age), status="completed")]}).encode())
+
+        with mock.patch("urllib.request.urlopen", side_effect=fake):
+            updater.catch_up_stale_lanes(token="t", now=NOW)
+        self.assertEqual(sent, {"empire-auto-update.yml": {"ref": "main", "inputs": {"notify_summary": "false"}}})
+        own = [u for u in asked if "empire-auto-update.yml" in u]
+        self.assertTrue(all("event=" in u for u in own) and len(own) == 2)
+
+
+class WatchdogTests(unittest.TestCase):
+    def test_not_being_able_to_look_is_not_healthy(self):
+        with mock.patch("urllib.request.urlopen", side_effect=OSError("down")):
+            res = watchdog.check_github_workflows(auto_heal=False)
+        self.assertFalse(res["ok"])
+        self.assertEqual(len(res["unverified"]), len(watchdog.WATCHED_WORKFLOWS))
+        self.assertEqual(res["healthy_count"], 0)
+
+    def test_a_skipped_check_claims_nothing(self):
+        flow = watchdog.collect_snapshot(skip_network=True)["workflows"]
+        self.assertIsNone(flow["ok"])
+        self.assertEqual(flow["healthy_count"], 0)
+
+    def test_every_watched_workflow_exists(self):
+        for name in watchdog.WATCHED_WORKFLOWS:
+            self.assertTrue((WORKFLOWS / name).is_file(), name)
+
+
+class FallbackTests(unittest.TestCase):
+    def test_each_provider_is_asked_and_the_key_never_leaks(self):
+        def dead(_p, key, *_):
+            raise OSError(f"http_401 for {key}")
+        callers = dict.fromkeys(brain.adapter.CALLERS, dead)
+        callers["groq"] = lambda *_: "GREEN"
+        env = {"GEMINI_API_KEY": "gem-key", "GROQ_API_KEY": "groq-key"}
+        with mock.patch.dict("os.environ", env, clear=True), mock.patch.object(brain.adapter, "CALLERS", callers):
+            rows = brain.probe_each()
+        state = {r["id"]: r["state"] for r in rows}
+        self.assertEqual((state["gemini"], state["groq"], state["huggingface"]), ("FAILED", "ANSWERED", "NO_KEY"))
+        self.assertNotIn("gem-key", json.dumps(rows))
+        self.assertFalse(brain.failover(rows)["proven"], "one answer is not a fallback")
+
+
+class GateSweepTests(unittest.TestCase):
+    def test_no_rule_points_at_a_missing_script_and_every_skip_says_why(self):
+        self.assertLessEqual(set(sweep.load_rules()), set(sweep.discover()))
+
+    def test_every_gate_file_is_found(self):
+        gates = {p.stem for p in (ROOT / "scripts").glob("*gate*.py")} - {"empire_gate_sweep"}
+        self.assertLessEqual(gates, set(sweep.discover()))
+        self.assertGreater(len(gates), 60)
+
+    def test_maker_and_checker_are_different_agents(self):
+        for lane in {lane for _, lane in sweep.LANES} | {"SHARED_ONE_ROOF"}:
+            who = sweep.desk(lane)
+            self.assertNotEqual(who["maker"], who["checker"], lane)
+
+    def test_ok_false_with_exit_zero_is_a_fail(self):
+        done = mock.Mock(returncode=0, stdout='{"ok": false, "state": "IN_PROGRESS"}', stderr="")
+        with mock.patch.object(sweep.subprocess, "run", return_value=done):
+            self.assertEqual(sweep.run_one("facebook_readiness_gate", {})["verdict"], "FAIL")
+
+    def test_publish_lock_passes_only_while_it_refuses(self):
+        rule = sweep.load_rules()["owner_publish_lock"]
+        self.assertEqual(sweep.run_one("owner_publish_lock", rule)["verdict"], "PASS")
+        opened = mock.Mock(returncode=0, stdout='{"authorized": true}', stderr="")
+        with mock.patch.object(sweep.subprocess, "run", return_value=opened):
+            self.assertEqual(sweep.run_one("owner_publish_lock", rule)["verdict"], "FAIL")
+
+    def test_a_red_gate_reaches_the_orchestrator_with_maker_and_checker(self):
+        rows = [{"gate": "a_gate", "verdict": "FAIL", "maker": "m", "checker": "c"}, {"gate": "b", "verdict": "PASS"}]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sweep.json"
+            path.write_text(json.dumps({"rows": rows}), encoding="utf-8")
+            self.assertEqual(cycle.red_gates(path), [{"gate": "a_gate", "maker": "m", "checker": "c"}])
+            self.assertEqual(cycle.red_gates(Path(tmp) / "none.json"), [])
+
+    def test_gates_never_see_a_secret(self):
+        seen = {}
+
+        def fake(_cmd, **kw):
+            seen.update(kw["env"])
+            return mock.Mock(returncode=0, stdout="{}", stderr="")
+        with mock.patch.dict("os.environ", {"GH_TOKEN": "x", "GEMINI_API_KEY": "y"}), \
+                mock.patch.object(sweep.subprocess, "run", side_effect=fake):
+            sweep.run_one("hygiene_gate", {})
+        self.assertFalse({"GH_TOKEN", "GEMINI_API_KEY"} & set(seen))
+
+
+class ReviewTests(unittest.TestCase):
+    GOOD = {"verdict": "pass", "sure": True, "finding": "The voice says hello and the picture moves.", "timestamps": [2]}
+
+    def views(self, ask):
+        with mock.patch.object(review, "control_clip", side_effect=lambda _v, out: out), \
+                mock.patch.object(review, "small_copy", side_effect=lambda _v, out: out):
+            return review.five_views(Path("x.mp4"), "ch3", 30.0, ask)
+
+    def test_a_reviewer_that_passes_the_bad_control_clip_is_thrown_out(self):
+        self.assertEqual(self.views(lambda *_: self.GOOD)["state"], "REVIEWER_NOT_TRUSTED")
+
+    def test_five_blind_calls_after_the_control(self):
+        asked = []
+
+        def ask(clip, question, _seconds):
+            asked.append(question)
+            return {"verdict": "fail"} if clip.name == "control.mp4" else dict(self.GOOD)
+        result = self.views(ask)
+        self.assertEqual(result["state"], "DONE")
+        self.assertEqual(tuple(result["views"]), review.av.VIEWS)
+        self.assertFalse([q for q in asked if re.search(r"score|maker|agent", q, re.I)])
+
+    def test_a_guess_or_a_moment_outside_the_video_is_not_a_pass(self):
+        self.assertEqual(review.clean_view(dict(self.GOOD, sure=False), 30)["verdict"], "unsure")
+        self.assertEqual(review.clean_view(dict(self.GOOD, timestamps=[99]), 30)["verdict"], "unsure")
+        self.assertEqual(review.clean_view(dict(self.GOOD), 30)["verdict"], "pass")
+
+    def test_a_dead_model_is_not_a_pass(self):
+        def ask(clip, *_):
+            if clip.name == "control.mp4":
+                return {"verdict": "fail"}
+            raise RuntimeError("quota")
+        result = self.views(ask)
+        self.assertEqual(result["state"], "INCOMPLETE")
+        self.assertTrue(review.av.review_failures({"video_sha256": "a", "views": result["views"]}, "a"))
+
+    def test_every_lane_has_a_brief_and_a_machine_rule(self):
+        self.assertEqual(set(review.CHANNEL), set(review.BRIEF))
+        self.assertLessEqual(set(review.CHANNEL), set(review.av.LANES))
+
+
+class ScoreboardTests(unittest.TestCase):
+    def test_24x7_number_is_the_run_history_not_the_web_page(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "state").mkdir()
+            (root / "state/one-roof-live.json").write_text('{"no_laptop_24x7_percent": 100.0}', encoding="utf-8")
+            (root / "state/workflow-heartbeat.json").write_text(
+                '{"run_history_checked_at_utc": "x", "percent": 73.7}', encoding="utf-8")
+            with mock.patch.object(scoreboard, "_run_ultimate", return_value={}):
+                score = scoreboard.build(root)
+        self.assertEqual(score["numbers"]["live_24x7_percent"], 73.7)
+        self.assertEqual(score["cloud"]["container_checkpoints_percent"], 100.0)
+
+
+class OneTimeGoTests(unittest.TestCase):
+    def test_the_real_record_is_empty_and_the_owner_is_not_asked(self):
+        record = json.loads((ROOT / go.RECORD).read_text(encoding="utf-8"))
+        self.assertEqual(go.record_state(record), "NOT_GIVEN")
+        self.assertIn("Owner direction", record["source"])
+
+    def test_a_go_without_limits_date_and_words_is_invalid(self):
+        record = json.loads((ROOT / go.RECORD).read_text(encoding="utf-8"))
+        self.assertEqual(go.record_state(dict(record, status="GIVEN")), "INVALID")
+        full = dict(record, status="GIVEN", given_at_utc="2027-01-01T00:00:00Z", owner_words="GO",
+                    limits={"publish": "CH1", "money": "none", "delete": "none"})
+        self.assertEqual(go.record_state(full), "GIVEN")
+
+    def test_no_evidence_means_not_ready(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report = go.evaluate(Path(tmp), NOW)
+        self.assertFalse(report["ready"] or report["may_ask_owner"])
+        self.assertEqual(report["passed"], 0)
+
+    def ready_tree(self, root: Path):
+        stamp = NOW.isoformat()
+        lanes = [{"lane": n, "status": "LIVE", "longest_silence_24h_hours": 1.0} for n in go.ALWAYS_ON]
+        files = {
+            "state/workflow-heartbeat.json": {"run_history_checked_at_utc": stamp, "lanes": lanes},
+            "state/empire-gate-sweep.json": {"generated_at_utc": stamp, "all_pass": True, "rows": []},
+            "state/av-auto-review.json": {"latest": {n: {"views_passed": 5, "gates_passed": 5} for n in go.VIDEO_LANES}},
+            "state/ai-brain-proof.json": {"observed_at_utc": stamp, "failover": {"proven": True}},
+            "state/token-lifecycle-status.json": {"configured_count": 6, "healthy_count": 6},
+            "config/owner-publish-lock.json": {"state": "LOCKED"},
+            go.RECORD: json.loads((ROOT / go.RECORD).read_text(encoding="utf-8")),
+        }
+        for rel, doc in files.items():
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).write_text(json.dumps(doc), encoding="utf-8")
+
+    def test_one_missing_proof_keeps_the_question_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.ready_tree(root)
+            self.assertTrue(go.evaluate(root, NOW)["may_ask_owner"])
+            self.assertFalse(go.evaluate(root, NOW + timedelta(days=3))["ready"], "old proof is no proof")
+            beat = json.loads((root / "state/workflow-heartbeat.json").read_text())
+            beat["lanes"][0]["longest_silence_24h_hours"] = 6.1
+            (root / "state/workflow-heartbeat.json").write_text(json.dumps(beat))
+            self.assertFalse(go.evaluate(root, NOW)["may_ask_owner"])
+
+    def test_trading_messages_wait_for_the_same_answer(self):
+        text = (WORKFLOWS / "empire-auto-update.yml").read_text(encoding="utf-8")
+        self.assertIn("owner-go-readiness.json", text)
+        self.assertIn("owner_may_be_asked()", (ROOT / "scripts/go_readiness_alert.py").read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()
