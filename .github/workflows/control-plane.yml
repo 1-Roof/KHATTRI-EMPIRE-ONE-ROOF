@@ -355,17 +355,17 @@ jobs:
           # Single-use bootstrap. Only this exact pull_request identity may update scoped
           # controls and the identity-bearing files listed below.
           #
-          # Re-pinned for PR #812: let the triage accept a model answer wrapped in one code
-          # fence. No path is added; it does not loosen authorization, publishing,
+          # Re-pinned for PR #820: fix the tests that already failed on main. The bootstrap
+          # only adds one test path; it does not loosen authorization, publishing,
           # protected-read, or history gates.
-          BOOTSTRAP_PR = 812
-          BOOTSTRAP_BRANCH = 'arena/35da034f-khattri-empire-one-roof'
-          BOOTSTRAP_BASE = '142497f647d62eb251ea90b5b91d36c0b8c53fe8'
+          BOOTSTRAP_PR = 820
+          BOOTSTRAP_BRANCH = 'arena/db7c6669-khattri-empire-one-roof'
+          BOOTSTRAP_BASE = '6206a2fa497885949c3cf672ac22bb6a9000d813'
           BOOTSTRAP_BASE_CONTROL_BLOBS = {
-              '.github/workflows/control-plane.yml': ('100644', 'blob', 'f175c9ab004dc24c53d808448ba3fd0e3eb45c60'),
+              '.github/workflows/control-plane.yml': ('100644', 'blob', '546c4fa6bda02f5edd2ed7b0d1e69a8d934a54fc'),
               '.github/workflows/envcheck.yml': ('100644', 'blob', '075e1810ad5a3846fec69e3b1c6732a5b2716273'),
               '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-              'scripts/scoped_pr_validation.py': ('100644', 'blob', 'ccd22f6ab6663b3c4712905cc273a706012cb1a2'),
+              'scripts/scoped_pr_validation.py': ('100644', 'blob', 'f119c80775909fc191a8b42ef0f1567c4238ede1'),
               'config/ci-secret-scan-requirements.txt': ('100644', 'blob', 'a52ccaa094792b15a3957f6ce4d991f47abf17cf'),
           }
           BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -805,6 +805,9 @@ jobs:
               'scripts/empire_agent_dispatch_cycle.py',
               'tests/test_empire_agent_cycle.py',
               'tests/test_empire_mistake_ledger.py',
+              # Bootstrap #820: tests that already failed on main.
+              'tests/test_empire_agent_dispatch.py',
+              'tests/test_pre_ch2_line_gate.py',
           })
           
           # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
@@ -1495,6 +1498,8 @@ jobs:
               '.github/workflows/market-warehouse-sync.yml',
               # Bootstrap #811: triage reads the agent teams and no longer hides a crash.
               'tests/test_empire_mistake_ledger.py',
+              # Bootstrap #820: tests that already failed on main.
+              'tests/test_pre_ch2_line_gate.py',
           })
           # Names are used only for tree metadata and absence/alias checks, not for blob
           # reads. Unknown historical aliases cannot be ruled out by this list.
@@ -3439,6 +3444,7 @@ jobs:
                                           '.github/workflows/daily-review-report.yml',
                                           '.github/workflows/market-warehouse-sync.yml',
                                           'tests/test_empire_mistake_ledger.py',
+                                          'tests/test_pre_ch2_line_gate.py',
                                           'scripts/cloud_sync_setup.py',
                                           'scripts/pr_full_tests.py',
                                           'tests/test_cloud_sync_setup.py',

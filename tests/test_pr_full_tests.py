@@ -62,6 +62,7 @@ class GateTests(unittest.TestCase):
                                   "--workers", "1", "--summary", str(summary)])
         finally:
             os.chdir(here)
+        self.printed = out.getvalue()
         return code, (summary.read_text() if summary.exists() else out.getvalue())
 
     def test_all_green_passes(self):
@@ -73,6 +74,8 @@ class GateTests(unittest.TestCase):
         code, report = self.check({"tests/test_a.py": BAD}, {"tests/test_a.py": BAD})
         self.assertEqual(code, 0)
         self.assertIn("Already broken on the base (does not block): 1", report)
+        self.assertIn("::warning title=Already broken on main::tests/test_a.py::test_a", self.printed)
+        self.assertIn("::notice title=Full test suite::1 passed, 1 failed, 0 skipped", self.printed)
         self.assertIn("tests/test_a.py::test_a", report)
 
     def test_test_that_the_change_breaks_blocks(self):
@@ -101,6 +104,10 @@ class GateTests(unittest.TestCase):
                                   {"tests/test_a.py": text.format("1")})
         self.assertEqual(code, 1)
         self.assertIn("tests/test_a.py::T::test_s", report)
+
+    def test_the_workflow_fetches_the_history_that_tests_check(self):
+        text = (Path(gate.__file__).parents[1] / ".github/workflows/pr-full-tests.yml").read_text()
+        self.assertIn("fetch-depth: 0\n", text)
 
     def test_suite_that_cannot_run_is_a_failure(self):
         for name, files in (("broken conftest", {"tests/conftest.py": "import nope_nope\n"}),

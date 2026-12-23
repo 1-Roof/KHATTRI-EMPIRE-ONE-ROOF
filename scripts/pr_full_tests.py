@@ -170,6 +170,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.summary:
         with args.summary.open("a", encoding="utf-8") as out:
             out.write(report)
+    # Annotations are the only part of a run that can be read without its log.
+    print(f"::notice title=Full test suite::{full['passed']} passed, {len(full['bad'])} failed, "
+          f"{full['skipped']} skipped")
+    for name in groups["old"]:
+        print(f"::warning title=Already broken on main::{name}")
     for name in groups["new"]:
         print(f"::error title=Broken by this pull request::{name}")
     return 1 if groups["new"] else 0

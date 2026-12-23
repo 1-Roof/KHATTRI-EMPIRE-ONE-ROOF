@@ -515,3 +515,12 @@ Pinned to PR #812, branch `arena/35da034f-khattri-empire-one-roof`, exact base
 `142497f647d62eb251ea90b5b91d36c0b8c53fe8`. It adds no path. It changes
 `scripts/empire_agent_dispatch_cycle.py` and its test, which ordinary PRs may not
 change. No publish, protected-read or history authority is added.
+
+## Bootstrap #820 — the tests that already failed on main
+
+Pinned to PR #820, branch `arena/db7c6669-khattri-empire-one-roof`, exact base
+`6206a2fa497885949c3cf672ac22bb6a9000d813`. It adds one scoped path,
+`tests/test_pre_ch2_line_gate.py`. One file of the one-PR exception for #790,
+`tests/test_empire_agent_dispatch.py`, may also change in this PR; ordinary PRs still may
+not change it. The scoped regression list does not change; `full-tests` runs every test
+file. No publish, protected-read or history authority is added.
