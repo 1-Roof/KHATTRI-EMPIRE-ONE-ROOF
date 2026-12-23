@@ -13,7 +13,8 @@
    ],
    "flow": [],
    "sha256": "6f24589683888403142751fede291978bb7be677cd08a5090bd60ccf8eb866ec",
-   "family": "space"
+   "family": "space",
+   "family_fill": true
   },
   "moon_base": {
    "tags": [

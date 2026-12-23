@@ -225,6 +225,9 @@ jobs:
           python3 scripts/telegram_render_dedup.py --check --channel instagram --video "$VIDEO_PATH" --draft "$DRAFT_PATH" > runtime/instagram-autopilot/dedup.json
           DEDUP_RC=$?
           set -e
+          # The persist step below restores the tracked file over the fresh
+          # reel, so the owner's copy is kept where the artifact picks it up.
+          cp "$VIDEO_PATH" runtime/instagram-autopilot/review-copy.mp4
           cat runtime/instagram-autopilot/dedup.json
           if [ "$DEDUP_RC" -eq 0 ]; then
             echo "eligible=true" >> "$GITHUB_OUTPUT"
@@ -373,7 +376,6 @@ jobs:
           name: instagram-autopilot-produce-${{ github.run_id }}
           path: |
             runtime/instagram-autopilot/
-            instagram/production/rendered/
           retention-days: 14
           if-no-files-found: ignore
 
