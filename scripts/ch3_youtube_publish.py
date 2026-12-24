@@ -234,7 +234,7 @@ def _publish_video_core(
         access_token = _refresh_access_token(client_id, client_secret, refresh_token)
         expected_ch = publish_guard.require_youtube_channel(access_token, "CH3_EXPECTED_CHANNEL_ID")
         caption_seo = draft["caption_seo"]
-        title = str(caption_seo.get("seo_title") or draft.get("title") or "Deep Trace Short")[:100]
+        title = str(caption_seo.get("seo_title") or draft.get("title") or "Starlit Beyond Orbit Short")[:100]
         description = str(caption_seo["caption"])[:5000]
         tags = [str(term) for term in caption_seo["search_terms"]]
         metadata = {
@@ -308,7 +308,7 @@ def _publish_video_core(
         except Exception as exc:
             thumb_note = f"thumbnail:failed:{type(exc).__name__}"
             print(f"::warning::thumbnail step skipped: {type(exc).__name__}: {exc}")
-        _send_telegram_fyi(f"📡 Deep Trace uploaded: https://youtu.be/{video_id} ({privacy})")
+        _send_telegram_fyi(f"📡 Starlit Beyond Orbit uploaded: https://youtu.be/{video_id} ({privacy})")
         return {
             "schema": "CH3_YOUTUBE_PUBLISH_RESULT_V1",
             "ok": True,

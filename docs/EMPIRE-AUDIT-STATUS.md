@@ -100,7 +100,7 @@ Laal gates jo sach mein laal hain: CH2 review adhura; CH2, CH3, Instagram, Faceb
 | 8 | Overall % file | Yahi file, Section 6 | `docs/EMPIRE-AUDIT-STATUS.md` | — | — | Done | 100 |
 | 9 | Policy vs code takraav | CH1 auto-approve hataya. NASA feed, plan aur render se pehle ka gate theek. "Not Your Type" reference hata | `scripts/ch3_live_feed.py`, `.github/workflows/ch3-daily-produce.yml`, `config/platform-plan-mapping.json` | CH2 gate EP01 accept ke baad har episode khud approve karta hai (owner ka likha grant), publish lock use rokta hai. `toonbaazi/reference-registry.json` mein purane naam record ke roop mein | — | Done | 100 |
 | 10 | Dependabot #816/#817/#818 | #816 aur #817 ka update main par (#823, #824), dono par 5346 test pass. #818 nahi kiya: naya scipy Python 3.12 maangta hai, tests 3.11 par chalte hain | PR #816, #817, #818 | #818: pehle test ka Python badalna hoga. Channel render 3.12 par hain, unhe naya scipy pehle se milta hai | — | Partial | 0 |
-| 11 | Login/token | 6 mein 4 theek. Owner ke Allow ke baad 17:55 UTC par 6/6 theek the. 19:09 UTC par Facebook ne khud session band kiya: "password badla ya security wajah" (code 190/460). Isse Instagram bhi toota | Theek: [51638737611](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51638737611). Toota: [51650071181](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51650071181), [51656736322](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51656736322) | Owner ko ek baar phir Allow karna hai, aur uske baad Facebook ka password na badle | — | Partial | 0 |
+| 11 | Login/token | 6 mein 6 theek (24 Dec 21:30 UTC). Owner ne naya login diya, uske baad do alag jaanch pass. Facebook aur Instagram ka login khud expire nahi hota; password badla toh tootega | [51669563105](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51669563105), [51664650556](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51664650556) (pehle toota tha), `state/` ka token snapshot `4ace8e2` | Facebook ka password na badle | — | Done | 100 |
 
 ## 2. Channels
 
@@ -111,8 +111,8 @@ Laal gates jo sach mein laal hain: CH2 review adhura; CH2, CH3, Instagram, Faceb
 | CH1 Unfortunately Human | MEMORIA feel (likha hai, A/V naap nahi) | Engine hai | Engine hai | 3D chalte scene, 12 drawing/s, 24 fps par. Asli 60 fps Missing | Drive par EP01 A/B/C | Publish band; har video par owner tap | `scripts/ch1_daily_autopilot.py` | Asli 60 fps, aaj ki poori A/V review | — | Partial | 0 |
 | CH2 Toonbaazi | Hard Toonz (config theek) | EP01 hai | EP01 mein hai | Missing (24 fps, 449 s) | Drive par drafts | Nahi: pre-render gate rokta hai (run 51335568884) | `toonbaazi/output/tb-s01e01/` | Asli 60 fps, agla episode | PROFESSOR voice 2 copy | Partial | 0 |
 | CH3 Starlit Beyond Orbit | Space Between Stars | ESA ki khabar, NASA ka naam 0 baar | Hai | Missing (24 fps, 32.7 s) | To verify | NASA gate pass. Publish band | `python scripts/ch3_nasa_ban_gate.py`, run 51443426821 | Asli 60 fps, rights record. `config/channel-agent-teams.json` mein purana naam "Starlit Beyond Star" | Draft 2 copy (workflow khud banata hai) | Partial | 0 |
-| Instagram Memory Flix | 66 owner photos, 2 pilot videos | Hai | Scene dialogue + music, narration nahi | 30 fps file, 24.4 s; asli 60 fps Missing | To verify | Login dobara toota. Publish band | `instagram/production/rendered/IG-DAILY-LATEST.mp4` | Asli 60 fps, pehli post ka naya manifest, login | — | Partial | 0 |
-| Facebook Toonbaazi | CH2 se alag | Notice-board script hai | Review copy | Missing | Missing | Nahi: CH2 ka cleared clip chahiye. Login dobara toota | `scripts/build_original_channel_shorts.py` | Page binding, owner GO, cleared clip, login | — | Partial | 0 |
+| Instagram Memory Flix | 66 owner photos, 2 pilot videos | Hai | Scene dialogue + music, narration nahi | 30 fps file, 24.4 s; asli 60 fps Missing | To verify | Login theek. Publish band | `instagram/production/rendered/IG-DAILY-LATEST.mp4` | Asli 60 fps, pehli post ka naya manifest | — | Partial | 0 |
+| Facebook Toonbaazi | CH2 se alag | Notice-board script hai | Review copy | Missing | Missing | Nahi: CH2 ka cleared clip chahiye. Login theek | `scripts/build_original_channel_shorts.py` | Page binding, owner GO, cleared clip | — | Partial | 0 |
 | Trading (paper-only) | — | — | — | — | — | Paper-only; asli order ka raasta nahi | `state/trading-paper-monitor.json`, `state/trading-paper-ledger.jsonl` (5 entries) | Lambi paper history | — | Done | 100 |
 
 ## 3. Agents / Hierarchy
@@ -155,7 +155,7 @@ Owner → AI brain / assistant → orchestrator → agents.
 | Nemotron 3 Ultra, Alphenex reel, VEOaifree (screenshot) | Haan | Teeno jaanche, koi nahi juda. Nemotron: OpenCode ne muft copy hata di, aur naye 3.5 ko hamari free machine par "Free usage limit reached" bola. Alphenex reel mein dikhne wali app Infinall AI lagti hai: card nahi maangti, par sirf browser + account, API nahi. VEOaifree: API nahi, terms bot mana karti hain | [51639472697](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51639472697), [51642828576](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51642828576), `config/empire-tools.json` | Free, bina key, agent se chalne wala raasta | Missing | 0 |
 | GitHub security alerts | Haan | CodeQL: main par khule alert 36 se 0, bina kisi alert ko chhupaye (PR #839). Pillow 13.0.0. GitHub push par bolta hai ki main par 2 (moderate) Dependabot alert abhi khule hain (24 Dec, 16:55 UTC); hamara token unka naam nahi padh sakta, Pillow hone ka andaaza hai | Sweep [51623289810](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51623289810), `state/security-settings-sweep.json` | Pillow ki ek kami (CVE-2026-137940) ka ilaaj 13.1.0 mein aayega, abhi nikla nahi. Hamara code us hisse ko use nahi karta | Partial | 0 |
 | Licence | Haan | PolyForm Strict 1.0.0, asli text bina badlaav. Kamai, aage baantna, badalna mana. Akela bina-kamai istemal aur GitHub ke andar fork ab bhi ho sakta hai | `LICENSE`, `README.md` | — | Done | 100 |
-| Code private, GitHub minimal | Haan | Repo public hi hai: private karne par free runner minute khatam ho jate. Khaali wiki band karne se GitHub ne token ko roka (403). Bekaar files ki list aur unka backup verified (Section 5) | `docs/PUBLIC-REPO-SECURITY-POSTURE.md` rule 8 | Files hatana = delete GO. Owner ka Gmail 946 public commits mein hai; hamare naye merge ab chhupa email lagate hain, purane waise hi | Partial | 0 |
+| Repo public (owner ka faisla), GitHub minimal | Haan | Repo public hi rahega. CH3 ka preview har run ki jagah din mein ek baar commit hota hai (21 Dec se 23 version, 63.9 MB bane the). Khaali wiki band karne se GitHub ne token ko roka (403). Bekaar files ki list aur unka backup verified (Section 5) | `docs/PUBLIC-REPO-SECURITY-POSTURE.md` rule 8 | Files hatana = delete GO. Owner ka Gmail 946 public commits mein hai; owner ne email private kar diya, naye commits mein nahi aayega; purane waise hi | Partial | 0 |
 | jcode | Haan | Free (MIT), bina key. Asli test: toota program khud theek kiya, 13.2 s, test pass, usage data band. Rozana ke agents ise use nahi karte: free model repo badalne layak bharosemand nahi | [51662061823](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51662061823), `config/empire-tools.json` | Rozana ke kaam mein istemal | Partial | 0 |
 | ChatGPT Pro form (Codex for Open Source) | Haan | Free, card nahi. Par sirf chalte hue open source projects ke liye: hamare 0 star, 0 fork, aur PolyForm Strict open source nahi hai. Form nahi bhara: jhooth likhna padta | [OpenAI form](https://openai.com/form/codex-for-oss/) | Alag open source project, owner ka asli naam aur ChatGPT email | Missing | 0 |
 
@@ -198,13 +198,13 @@ Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
 
 | Area | Total | Done (asli) | Partial | Sirf likha | Missing | % (asli) | % (likha hua) |
 |---|---|---|---|---|---|---|---|
-| Kamiyan (Priority) | 11 | 6 | 5 | 0 | 0 | 54.5 | 100.0 |
+| Kamiyan (Priority) | 11 | 7 | 4 | 0 | 0 | 63.6 | 100.0 |
 | Channels | 6 | 1 | 5 | 0 | 0 | 16.7 | 100.0 |
 | Agents / Hierarchy | 12 | 5 | 4 | 2 | 1 | 41.7 | 91.7 |
 | Tooling / Infra | 20 | 3 | 12 | 0 | 5 | 15.0 | 75.0 |
-| **Total** | 49 | 15 | 26 | 2 | 6 | **30.6** | **87.8** |
+| **Total** | 49 | 16 | 25 | 2 | 6 | **32.7** | **87.8** |
 
-24 December ko 4 aur rows judi (licence, private/minimal, jcode, ChatGPT form): 1 Done, 2 Partial, 1 Missing. Isliye asli % 31.1 se 30.6 aur likha hua % 88.9 se 87.8.
+24 December ko 4 aur rows judi (licence, private/minimal, jcode, ChatGPT form): 1 Done, 2 Partial, 1 Missing. Isliye asli % 31.1 se 30.6 aur likha hua % 88.9 se 87.8. Uske baad login theek hua: asli % 32.7, likha hua % wahi.
 
 - `% (asli) = Done ÷ Total × 100`
 - `% (likha hua) = (Done + Partial + Sirf likha) ÷ Total × 100`
@@ -232,15 +232,17 @@ Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
 | 18 | Facebook + Instagram login abhi bhi band | 20:49 UTC, wahi 190/460 ([51664650556](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51664650556)). Owner ka "Allow" system tak nahi pahuncha: address kabhi paste nahi hua. Code wala login parkha: Facebook use sirf owner ke client token se deta hai | 2026-12-24 |
 | 19 | Licence asli hai | sha256 `9eb48619…c56e`, official `polyformproject/polyform-licenses` se barabar | 2026-12-24 |
 | 20 | Delete list ka backup | 10 files aur 2 repo duplicates ka git blob = backup wale commit `069fe82b` ka; us backup ki tree `1359d8f7…d720` restore test mein pass | 2026-12-24 |
+| 21 | Facebook + Instagram login chalu | Owner ka run [51669563105](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51669563105) pass; uske baad ki jaanch: 6/6. Kuch post nahi hua | 2026-12-24 |
+| 22 | Security | Code scanning alerts 0 ([51670051678](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51670051678)). Secret scan: 1705 files, asli secret 0; ek hit test ka naqli token hai. Sirf aaj ki files dekhi, git history nahi. Dependabot aur secret-scanning ki list hamare token ko nahi dikhti | 2026-12-24 |
+| 23 | PyNaCl ki kami (CVE-2025-69277) | 4 workflows mein 1.5.0 se 1.6.2. Pillow 13.0.0 (CVE-2026-137940) ka theek version abhi aaya nahi | 2026-12-24 |
+| 24 | CH3 naam + andaaz, Instagram narration text | CH3 mein ab Starlit Beyond Orbit, aasman ki kahani pehle, policy ki khabar baad mein. Instagram mein sirf bola hua dialogue likha aata hai. Tests: `tests/test_ch3_live_feed.py`, `tests/test_instagram_cinema_and_resumable.py` | 2026-12-24 |
 | 11 | #818 fail hota hai | run 51446082456; pip: Python 3.11 ke liye scipy 1.18.1 nahi hai | 2026-12-23 |
 
 ## 8. Rukavat — sirf owner kar sakta hai
 
 | # | Rukavat | Ek step |
 |---|---|---|
-| 1 | Instagram + Facebook login | Ek baar phir Allow. Link aur chaar step run [51664650556](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51664650556) mein likhe hain. Sirf Allow kaafi nahi: khulne wale page ka poora address wapas paste karna zaroori hai. Password badalna ho toh Allow se pehle badlo |
 | 2 | Duplicates delete | Section 5 dekhkar "delete GO" kehna |
-| 5 | Gmail public commits mein | GitHub app → Settings → Emails → "Keep my email addresses private" on |
 | 3 | CodeRabbit | GitHub par app ko Allow karna (chahiye toh) |
 | 4 | Groq free key invalid (401) | groq.com par nayi free key, GitHub Secret `GROQ_API_KEY` mein (chahiye toh) |
 
@@ -248,11 +250,10 @@ Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
 
 | # | Action | Kaun | Kab |
 |---|---|---|---|
-| 1 | Facebook par login karke Allow (dobara) | Owner | Jab time ho |
 | 2 | Duplicates: GO ke baad 30 din quarantine | Owner GO, phir agent | GO par |
 | 3 | Render deploy ki jaanch | Agent | 1 January ke baad |
 | 4 | CH2 ka pre-render gate theek | Agent | Agla kaam |
-| 6 | CH3 ka andaaz aur naam Starlit Beyond Orbit ke hisaab se | Agent | Agla kaam |
+| 6 | CH3 ka andaaz aur naam Starlit Beyond Orbit ke hisaab se | Agent | Ho gaya, A/V review baaki |
 | 8 | CH1 mein doosre ka naam/watermark | Agent | Ho gaya: CH1 ab koi tasveer download nahi karta (#836) |
 | 7 | CH1 chalti tasveer; Instagram scene mein dialogue | Agent | Ho gaya, bade model ki A/V review baaki (#836, #837) |
 | 5 | Asli 60 fps frame-by-frame pilot | Agent | Agla kaam |

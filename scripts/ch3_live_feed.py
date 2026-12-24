@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CH3 (DeepTrace) live primary-source RSS/API fetcher & daily Short draft builder.
+"""CH3 (Starlit Beyond Orbit) live primary-source RSS/API fetcher & daily Short draft builder.
 
 Honesty constraint:
   - Fetches real live entries from trusted public feeds (Space.com,
@@ -419,7 +419,7 @@ def build_ch3_draft_from_item(
     # source runs out of facts, say so instead.
     honest_fill = (
         (f"This comes from {spoken}. The original is linked in the description.", "SOURCE LINKED BELOW"),
-        ("That is all the source text we read says. Anything more would be a guess.", "NO GUESSING"),
+        ("Beyond this, the source we read falls silent. Anything more would be a guess.", "NO GUESSING"),
         ("This video has not been independently fact-checked, so read the original before you share it.",
          "READ THE ORIGINAL"),
     )
@@ -458,9 +458,9 @@ def build_ch3_draft_from_item(
     # instead of a dangling fragment ("...growing a").
     clean_detail = _smart_cut(fact_1, 140)
     hook_cores = (
-        f"What does {clean_source_short}'s report actually tell you: {clean_title_short}?",
-        f"What should you know about this: {clean_title_short}?",
-        f"How much of this can you verify: {clean_title_short}?",
+        f"What is the dark sky telling you: {clean_title_short}?",
+        f"Have you ever looked up and wondered: {clean_title_short}?",
+        f"If you could drift past Earth, would you see: {clean_title_short}?",
     )
     hook_tails = (
         clean_detail,
@@ -551,12 +551,12 @@ def build_ch3_draft_from_item(
         {
             "shot_id": 6,
             "beat": "takeaway",
-            # Owner (2026-12-14): the in-video channel name is Deep Trace,
-            # never "CH3 Research Desk" -- this CTA shot is the channel's
-            # on-screen signature and its spoken sign-off.
-            "on_screen": "FOLLOW DEEP TRACE",
-            "caption": "Follow Deep Trace for source-led explainers.",
-            "narration": "Follow Deep Trace for source-led explainers.",
+            # The channel name is Starlit Beyond Orbit (owner 2026-12-18 and
+            # docs/OWNER-MASTER-DIRECTION.md); it replaces Deep Trace. This
+            # shot is the on-screen signature and the spoken sign-off.
+            "on_screen": "STARLIT BEYOND ORBIT",
+            "caption": "Keep looking up. Follow Starlit Beyond Orbit for the next story from the dark.",
+            "narration": "Keep looking up. Follow Starlit Beyond Orbit for the next story from the dark.",
             "image_prompt": f"Minimalist dark research desk overlooking glowing starfield or skyline representing {title}, cinematic 9:16",
             # Not source_name: a two-word source query ("NASA Breaking")
             # is too short for the subject gate to judge and once let an
@@ -572,11 +572,11 @@ def build_ch3_draft_from_item(
         f"{hook}\n\n"
         f"{summary}\n\n"
         f"Source: {url}\n"
-        "Produced by Deep Trace using disclosed AI narration and automated source logging.\n"
-        "#Shorts #DeepTrace #Science #TechNews #Explainer"
+        "Produced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n"
+        "#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos"
     )
     logline = (
-        f"AI-assisted Deep Trace briefing summarizing primary-source reporting "
+        f"AI-assisted Starlit Beyond Orbit story based on primary-source reporting "
         f"from {spoken} on: {title}. Source coverage is provided; factual accuracy still needs independent review."
     )
     caption_seo = viral_caption_seo_framework.build_caption_seo(
@@ -721,6 +721,24 @@ def _space_theme_item(item: dict[str, str]) -> bool:
     return bool(_SPACE_THEME_TITLE_RE.search(str(item.get("title") or "")))
 
 
+_WONDER_RE = re.compile(
+    r"(?i)\b(?:stars?|starlight|galax(?:y|ies)|nebulae?|black holes?|planets?|exoplanets?|"
+    r"moons?|lunar|comets?|asteroids?|meteors?|auroras?|cosmic|cosmos|universe|milky way|"
+    r"supernovae?|quasars?|pulsars?|dark matter|dark energy|sun|solar|eclipse|"
+    r"mercury|venus|mars|jupiter|saturn|uranus|neptune|pluto|alien|sci-fi|science fiction)\b"
+)
+_BUSINESS_RE = re.compile(
+    r"(?i)\b(?:budget|funding|contract|investors?|stocks?|shares|lawsuit|congress|senate|"
+    r"policy|autonomy|tariffs?|deal|sale|discount|review|military|defen[cs]e|classified|"
+    r"space force|geopolitic\w*)\b"
+)
+
+
+def _wonder_title(title: str) -> bool:
+    """A headline that can carry a dreamy space story, not trade or policy news."""
+    return bool(_WONDER_RE.search(title)) and not _BUSINESS_RE.search(title)
+
+
 def _anime_motivation_item(item: dict[str, str]) -> bool:
     src = str(item.get("source_name") or "").strip().casefold()
     if "anime news network" in src:
@@ -788,6 +806,8 @@ def pick_unseen_item(
         if it["url"] not in used
         and hashlib.sha256(it["url"].encode("utf-8")).hexdigest()[:12] not in sent_topics
     ]
+    # A story about the sky before a story about budgets and agencies.
+    unseen.sort(key=lambda it: not _wonder_title(str(it.get("title") or "")))
     can_repeat = (not advance_rotation) if allow_repeat is None else allow_repeat
     if not unseen:
         if not can_repeat:
@@ -969,7 +989,7 @@ def run_live(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="CH3 DeepTrace live primary-source feed builder")
+    parser = argparse.ArgumentParser(description="CH3 Starlit Beyond Orbit live primary-source feed builder")
     parser.add_argument("--out", default=str(ROOT / DAILY_DRAFT_REL))
     parser.add_argument("--no-rotate", action="store_true")
     parser.add_argument(

@@ -767,6 +767,15 @@ class DialogueMixTests(unittest.TestCase):
                 self.assertGreaterEqual(len(spoken), 3)
                 self.assertTrue(all(s.get("caption") for s in spoken), "a spoken line needs its caption")
 
+    def test_no_text_tells_the_story_that_nobody_speaks(self):
+        # Owner: no narration on Instagram. Written narration is narration too.
+        for plan in sorted((ROOT / "instagram/production/keyframes").glob("*/scenes.json")):
+            said = None
+            for scene in json.loads(plan.read_text(encoding="utf-8")):
+                said = scene["caption"] if scene.get("voice") else said
+                with self.subTest(plan.parent.name, caption=scene.get("caption")):
+                    self.assertIn(scene.get("caption"), (None, said))
+
 
 def ig_engine():
     from scripts import instagram_asset_render_engine

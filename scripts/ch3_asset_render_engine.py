@@ -1861,8 +1861,10 @@ def _ch3_cinema_frame(
     draw.rectangle((0, 0, max(4, int(width * global_progress)), bar_h), fill=(*emerald, 255))
 
     # Clean, minimal brand + source pill (zero fake hacker/case-number clutter)
-    clean_src = (source_domain or "DEEPTRACE").replace(".COM", "").replace(".ORG", "").replace(".GOV", "").strip().upper()
-    pill_txt = f"DEEPTRACE  •  {clean_src}" if clean_src and clean_src != "DEEPTRACE" else "DEEPTRACE"
+    clean_src = (source_domain or "").replace(".COM", "").replace(".ORG", "").replace(".GOV", "").strip().upper()
+    pill_txt = "STARLIT BEYOND ORBIT"
+    if clean_src and clean_src != "DEEPTRACE":  # old drafts carry the former name here
+        pill_txt += f"  •  {clean_src}"
     pill_y = max(26, int(height * 0.048))
     pill_h = max(28, int(height * 0.032))
     try:
@@ -1974,7 +1976,7 @@ def render_ch3_cinema_short(
     must_have_tts = enable_tts if require_tts is None else bool(require_tts)
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    source_domain = str(draft.get("source_domain") or "DEEPTRACE")
+    source_domain = str(draft.get("source_domain") or "")
     topic_id = str(draft.get("topic_id") or "ch3-topic").strip() or "ch3-topic"
     try:
         edition_index = max(1, int(draft.get("edition_index") or 1))
@@ -2507,7 +2509,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(result, indent=2))
         return 0 if result.get("ok") else 1
 
-    parser = argparse.ArgumentParser(description="CH3 DeepTrace asset render engine")
+    parser = argparse.ArgumentParser(description="CH3 Starlit Beyond Orbit asset render engine")
     parser.add_argument("draft_path", nargs="?", default=str(ROOT / "ch3" / "production" / "drafts" / "CH3-DRAFT-001.json"))
     parser.add_argument("--cinema", action="store_true")
     parser.add_argument("--out", default=None)

@@ -52,7 +52,7 @@ jobs:
       - name: Install PyNaCl for the encrypted secret write
         if: ${{ inputs.code != '' }}
         run: |
-          python3 -m pip install --quiet --only-binary=:all: PyNaCl==1.5.0
+          python3 -m pip install --quiet --only-binary=:all: PyNaCl==1.6.2
       - name: Check the login, or make one from the phone
         id: login
         env:
