@@ -587,12 +587,16 @@ def prove_nemotron(work: Path) -> dict:
     answers = {}
     for name in offered:
         try:
-            said = run(*clean, "run", "--pure", "--format", "json", "-m", name,
+            said = run(*clean, "run", "--pure", "--print-logs", "--format", "json", "-m", name,
                        "Reply with exactly one word: GREEN", cwd=work, timeout=240)
             events = [json.loads(line) for line in said.splitlines() if line.startswith("{")]
             answers[name] = "".join(e["part"]["text"] for e in events if e.get("type") == "text").strip()[:40]
-        except (RuntimeError, subprocess.TimeoutExpired) as exc:
-            answers[name] = f"no answer: {str(exc)[-160:]}"
+        except RuntimeError as exc:
+            answers[name] = f"no answer: {str(exc)[-300:]}"
+        except subprocess.TimeoutExpired as exc:
+            # The program keeps trying in silence; only its log says what the server told it.
+            log = (exc.stderr or b"").decode("utf-8", "replace").splitlines()
+            answers[name] = "no answer in 4 minutes: " + ([line for line in log if "rror" in line] or log or ["empty log"])[-1][-300:]
     need(any(text.lower().strip(". ") == "green" for text in answers.values()), f"no free Nemotron answered: {answers}")
     return {"answers": answers, "nemotron_3_ultra_free_here": any("3-ultra" in name for name in offered), "keys_used": 0}
 
