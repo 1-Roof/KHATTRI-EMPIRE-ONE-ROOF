@@ -1,65 +1,73 @@
 {
  "schema": "AV_AUTO_REVIEW_V1",
- "updated_at_utc": "2026-12-24T18:20:26+00:00",
+ "updated_at_utc": "2026-12-24T19:30:06+00:00",
  "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
  "latest": {
   "ch3": {
    "lane": "ch3",
    "video": "review-copy.mp4",
-   "video_sha256": "19c3a3def91f9bb236ce6eec1ddb32bdc7bbffdc39a0accf0ec8bbfb6363a75b",
-   "reviewed_at_utc": "2026-12-24T18:05:50+00:00",
+   "video_sha256": "dd4f6f9fb98610683789ea2dcef9741338d9678fbdc9f5c670d5520a0ebbe53f",
+   "reviewed_at_utc": "2026-12-24T19:17:09+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: TimeoutError, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429, gemini-3.5-flash-lite: http_503",
+   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429, gemini-3.5-flash-lite: http_503, gemini-3.1-flash-lite: TimeoutError",
    "fooled_models": [],
    "views_passed": 0,
    "views": {
     "picture": {
      "verdict": "provisional",
-     "finding": "The video is a slideshow of AI-generated images with text overlays. The text is clear and readable, and the audio is synchronized with the text.",
+     "finding": "The video displays a series of AI-generated illustrations related to space exploration while an automated voice reads text explaining a concept about air-breathing satellites from Space.com.",
      "timestamps": [
       0.0,
-      35.0
+      5.0,
+      13.0,
+      19.0,
+      24.0,
+      30.0
      ],
      "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "model": "gemini-3.5-flash-lite"
     },
     "sound": {
      "verdict": "provisional",
-     "finding": "The audio is a clear, AI-generated voiceover that matches the text on the screen. The background music is consistent and does not interfere with the narration.",
+     "finding": "The video is a series of static images with a clear, professional voiceover. The audio quality is high, and the voice is easy to understand. The visuals are consistent with the topic of space exploration.",
      "timestamps": [
       0.0,
-      35.0
+      33.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "story": {
      "verdict": "provisional",
-     "finding": "This video uses a series of AI-generated images to present a brief, source-based explanation of a scientific report regarding baryon numbers and cosmic antihelium. It effectively hooks the viewer with a clear question and provides a concise, informative summary before encouraging viewers to read the original source.",
+     "finding": "The video uses AI-generated visuals to explain the concept of air-breathing satellites that can replenish their gas tanks by dipping into the atmosphere. It emphasizes the importance of reading the original source, which is linked in the description, and encourages viewers to follow the channel for more source-led explainers.",
      "timestamps": [
-      0.0,
-      35.0
+      33.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "reference_match": {
      "verdict": "provisional",
-     "finding": "The video is a series of static, AI-generated images with a voiceover reading the text on the screen. It adheres to the channel's theme of space and does not use any NASA footage, logos, or names.",
+     "finding": "The video features AI-generated imagery of space and technology, accompanied by a voiceover explaining the concept of air-breathing satellites. It adheres to the channel's aesthetic and avoids any NASA-related content.",
      "timestamps": [
       0.0,
-      35.0
+      6.0,
+      13.0,
+      18.0,
+      23.0,
+      29.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "outsider": {
      "verdict": "provisional",
-     "finding": "The video is a short, informative clip that uses AI-generated visuals to present a summary of a scientific report from Phys.org. The content is concise, clearly presented, and encourages viewers to verify the information by reading the original source. I would watch until the end because the video is short and provides a clear, neutral summary of a specific topic.",
+     "finding": "The video is a short, informative clip about air-breathing satellites. The AI-generated visuals are high-quality and relevant to the topic, and the narration is clear and concise.",
      "timestamps": [
-      35.0
+      0.0,
+      33.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
@@ -91,14 +99,14 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 35.53,
+    "seconds": 33.08,
     "size": [
      1080,
      1920
     ],
     "fps": 24.0,
     "has_audio": true,
-    "lufs": -13.9,
+    "lufs": -14.0,
     "true_peak_db": -1.5,
     "silent": [],
     "frozen": [],
@@ -111,73 +119,66 @@
   "instagram": {
    "lane": "instagram",
    "video": "review-copy.mp4",
-   "video_sha256": "e320a4b730b40070a34b6767f7304d79abdf14b25ace4203e313b90731dd2732",
-   "reviewed_at_utc": "2026-12-24T18:07:48+00:00",
+   "video_sha256": "9a80c42b2beab02bfe0a889970406a49cb18c5499f902afab72e7e11197a3271",
+   "reviewed_at_utc": "2026-12-24T19:18:57+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 1 settled; the next run carries on. gemini-3.8-flash: http_429, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429",
+   "review_note": "5/5 views done, 1 settled; the next run carries on. gemini-3.8-flash: http_429, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429, gemini-3.5-flash-lite: http_503",
    "fooled_models": [],
    "views_passed": 0,
    "views": {
     "picture": {
      "verdict": "provisional",
-     "finding": "The video shows a sequence of AI-generated images depicting a neighborhood experiencing a power outage and people coming outside. The narration and text overlay match the scenes, and the visual quality is consistent without noticeable glitches.",
+     "finding": "The video is a well-edited slideshow of AI-generated images that effectively convey a nostalgic and emotional narrative. The text overlays are clear, readable, and enhance the storytelling without being intrusive. The audio quality is good, and the transitions between images are smooth.",
      "timestamps": [
       0.0,
-      5.0,
-      8.0,
+      7.0,
       14.0,
-      16.0,
-      20.0
+      16.0
      ],
      "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.1-flash-lite"
     },
     "sound": {
      "verdict": "provisional",
-     "finding": "The video shows a sequence of illustrations about power outages, community bonding, and modernization. The audio has clear Hindi voiceover with matching subtitles and gentle background music, fitting the narrative well.",
+     "finding": "The video is a montage of static images with a voiceover that matches the emotional tone of the visuals. The audio quality is clear, and the transition between scenes is smooth.",
      "timestamps": [
       0.0,
-      4.0,
-      8.0,
-      16.0,
-      20.0
+      24.0
      ],
      "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.1-flash-lite"
     },
     "story": {
      "verdict": "provisional",
-     "finding": "A short video shows a nostalgic neighborhood coming together when the power goes out, contrasting with modern isolation when electricity is constant, leading a man to wish for a blackout again.",
+     "finding": "The video contrasts a nostalgic memory of a young boy joyfully sailing a paper boat with the present-day reality of a tired 26-year-old man holding the same boat in the rain. It effectively uses the paper boat as a symbol of lost innocence and the weight of adulthood. The narrative is clear, emotionally resonant, and provides a satisfying, reflective payoff.",
      "timestamps": [
       0.0,
-      5.0,
-      8.0,
-      16.0,
-      20.0
+      24.0
      ],
      "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.1-flash-lite"
     },
     "reference_match": {
      "verdict": "fail",
-     "finding": "The video features a voice-over telling the story, which violates the channel brief that narration is banned.",
+     "finding": "The video contains narration, which is explicitly banned by the channel brief. The voice-over tells a story about the character's feelings and memories, which violates the requirement that narration is not allowed.",
      "timestamps": [
       0.0,
-      9.0,
-      17.0,
-      23.0
+      24.0
      ],
-     "fix": "Remove the voice-over narration and rely only on dialogue inside the scene.",
-     "model": "gemini-3.5-flash-lite"
+     "fix": "Remove the voice-over narration and keep only the dialogue or music.",
+     "model": "gemini-3.1-flash-lite"
     },
     "outsider": {
      "verdict": "provisional",
-     "finding": "The video shows a short, engaging animated story about neighborhood life before and after electricity, nostalgic for community. The imagery is pleasant and well-paced, accompanied by voiceover narration in Hindi. I would keep watching to see how the story unfolds.",
-     "timestamps": [],
+     "finding": "The video uses a nostalgic and relatable theme about growing up and losing the simple joys of childhood. The combination of evocative AI art, soothing voiceover, and emotional music creates a compelling short-form narrative that keeps the viewer engaged until the end.",
+     "timestamps": [
+      0.0,
+      24.0
+     ],
      "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.1-flash-lite"
     }
    },
    "gates_passed": 5,
@@ -206,15 +207,15 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 27.5,
+    "seconds": 24.37,
     "size": [
      1080,
      1920
     ],
     "fps": 30.0,
     "has_audio": true,
-    "lufs": -13.6,
-    "true_peak_db": -2.0,
+    "lufs": -13.5,
+    "true_peak_db": -2.1,
     "silent": [],
     "frozen": [],
     "black": []
@@ -225,62 +226,65 @@
   },
   "ch1": {
    "lane": "ch1",
-   "video": "halo-effect-long-0.mp4",
-   "video_sha256": "5661b4df5c4e0e98bf32c18019ac7af34c8d5efebfc62e3fbb776edf51f8325f",
-   "reviewed_at_utc": "2026-12-24T18:12:25+00:00",
+   "video": "loss-aversion-long-0.mp4",
+   "video_sha256": "a1b1801591dc6511067fba0001f399d041a69a53c531135b7587d55aec751e05",
+   "reviewed_at_utc": "2026-12-24T19:22:45+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
    "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429",
-   "fooled_models": [],
+   "fooled_models": [
+    {
+     "model": "gemini-3.5-flash-lite",
+     "moves": "A video game character stands in front of a large mirror with subtitles displayed at the bottom.",
+     "hears": "This is Unfortunately Human.",
+     "finding": "The video shows a character standing in front of a mirror in a video game with clear subtitles and matching narration. The visual and audio quality are stable and clear throughout."
+    }
+   ],
    "views_passed": 0,
    "views": {
     "picture": {
      "verdict": "provisional",
-     "finding": "The video is a well-produced, 3D animated educational clip that explains the halo effect. The animation is smooth, the text is clear and readable, and the audio is high-quality.",
+     "finding": "The video is a well-produced 3D animation that effectively illustrates the concept of loss aversion. The animation is smooth, the voiceover is clear, and the text captions are easy to read and well-timed.",
      "timestamps": [
-      0.0,
-      105.0
+      102.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "sound": {
      "verdict": "provisional",
-     "finding": "The video features a clear, professional voiceover that perfectly matches the animated visuals. The audio quality is high, with no background noise or technical issues, and the pacing is well-suited to the educational content.",
+     "finding": "The video features a 3D animated character in various scenarios, accompanied by a clear, professional voiceover explaining the concept of loss aversion. The audio quality is consistent, with no noticeable issues such as robotic voices, background noise, or volume fluctuations.",
      "timestamps": [
-      0.0,
-      105.0
+      102.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "story": {
      "verdict": "provisional",
-     "finding": "The video uses 3D animation to illustrate the 'halo effect,' a cognitive bias where positive first impressions lead to unwarranted trust in a person's competence and integrity. It explains that recognizing this pattern helps to neutralize its influence, emphasizing the importance of evaluating track records over presentation.",
+     "finding": "The video effectively explains the psychological concept of loss aversion using a 3D animated character to illustrate how the fear of losing something is stronger than the pleasure of gaining it. It provides clear, step-by-step insights into how this bias influences decision-making and offers advice on how to overcome it by recognizing the pattern.",
      "timestamps": [
-      0.0,
-      105.0
+      102.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "reference_match": {
      "verdict": "provisional",
-     "finding": "The video is a high-quality 3D animation that fits the dark-psychology cinematic storytelling style requested. It uses a consistent character and theme to explain the halo effect, avoiding static slideshows.",
+     "finding": "The video features a 3D animated character in a dark, cinematic style, consistent with the requested 'MEMORIA' aesthetic. The animation is fluid and moves throughout the video, avoiding a static slideshow format.",
      "timestamps": [
       0.0,
-      105.0
+      102.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "outsider": {
      "verdict": "provisional",
-     "finding": "The video uses a consistent 3D animation style to illustrate the concept of the 'halo effect' and how it influences our perception of others. The narration is clear and directly addresses the viewer, making the complex psychological concept easy to understand.",
+     "finding": "The video uses simple, effective 3D animations to illustrate the concept of loss aversion. The narration is clear and provides a concise explanation of the psychological phenomenon. It is engaging and informative, making it worth watching until the end.",
      "timestamps": [
-      0.0,
-      105.0
+      102.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
@@ -304,7 +308,7 @@
      "ok": true,
      "score": 80,
      "reasons": [],
-     "producer_graded_at_utc": "2026-12-24T14:01:34.201633+00:00"
+     "producer_graded_at_utc": "2026-12-24T18:49:55.568722+00:00"
     },
     "language": {
      "ok": true,
@@ -313,7 +317,7 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 105.67,
+    "seconds": 102.58,
     "size": [
      1920,
      1080
@@ -325,92 +329,116 @@
     "silent": [],
     "frozen": [
      [
-      0.46,
-      1.38
+      0.5,
+      1.46
      ],
      [
-      2.67,
-      3.17
+      2.83,
+      3.5
      ],
      [
-      5.33,
-      5.92
+      5.58,
+      6.12
      ],
      [
-      7.67,
-      8.17
+      21.92,
+      22.42
      ],
      [
-      27.33,
-      28.04
+      23.58,
+      24.12
      ],
      [
-      30.62,
-      31.21
+      32.33,
+      33.04
      ],
      [
-      37.25,
-      37.75
+      59.33,
+      60.08
      ],
      [
-      38.71,
-      39.21
+      60.08,
+      60.79
      ],
      [
-      39.21,
-      39.75
+      60.83,
+      61.46
      ],
      [
-      42.83,
-      43.46
+      62.25,
+      62.96
      ],
      [
-      43.46,
-      44.0
+      66.17,
+      66.67
      ],
      [
-      44.04,
-      44.75
+      66.67,
+      67.38
      ],
      [
-      44.96,
-      45.58
+      69.29,
+      69.79
      ],
      [
-      45.58,
-      46.12
+      71.12,
+      71.83
      ],
      [
-      46.67,
-      47.33
+      72.17,
+      72.71
      ],
      [
-      63.54,
-      64.04
+      73.08,
+      73.62
      ],
      [
-      65.25,
-      65.92
+      73.62,
+      74.33
      ],
      [
-      66.42,
-      67.46
-     ],
-     [
-      69.12,
-      69.83
-     ],
-     [
-      69.83,
-      70.38
-     ],
-     [
-      74.29,
+      74.33,
       74.83
      ],
      [
-      75.67,
-      76.42
+      74.83,
+      75.58
+     ],
+     [
+      77.04,
+      77.67
+     ],
+     [
+      78.58,
+      79.46
+     ],
+     [
+      81.5,
+      82.0
+     ],
+     [
+      88.08,
+      88.71
+     ],
+     [
+      89.88,
+      90.46
+     ],
+     [
+      90.5,
+      91.25
+     ],
+     [
+      91.83,
+      92.33
+     ],
+     [
+      92.88,
+      93.5
+     ],
+     [
+      100.25,
+      100.92
      ]
     ],
     "black": []
@@ -421,65 +449,29 @@
   },
   "ch1_short": {
    "lane": "ch1_short",
-   "video": "halo-effect-short-1.mp4",
-   "video_sha256": "37af61690dbccd1aba35b0553beb630dd3eadc101b1267e60d5685744e3b54f5",
-   "reviewed_at_utc": "2026-12-24T18:15:08+00:00",
+   "video": "loss-aversion-short-2.mp4",
+   "video_sha256": "27c278f6f8b318b4e5d121c94889e248800e4bc58f4425a9874fa2239b4538fc",
+   "reviewed_at_utc": "2026-12-24T19:26:21+00:00",
    "review_rule": 2,
    "ok": false,
-   "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 0 settled; the next run carries on. ",
-   "fooled_models": [],
-   "views_passed": 0,
-   "views": {
-    "picture": {
-     "verdict": "provisional",
-     "finding": "The video is a well-produced, coherent animation that illustrates the concept of the halo effect. The visual style is consistent throughout, and the text overlays are clear and readable.",
-     "timestamps": [
-      0.0,
-      39.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
+   "review_state": "REVIEWER_NOT_TRUSTED",
+   "review_note": "Every model that answered passed a still picture without sound. No answer: none",
+   "fooled_models": [
+    {
+     "model": "gemini-3.5-flash-lite",
+     "moves": "a person walking away in the rain down a street at night",
+     "hears": "Once you can name",
+     "finding": "The video shows an animated person walking down a rainy street under streetlights with the text 'Once you can name' displayed at the bottom. The audio is clear and matches the visual theme."
     },
-    "sound": {
-     "verdict": "provisional",
-     "finding": "The video features a clear, professional voiceover explaining the halo effect. The audio quality is consistent throughout, with no distracting background noise or technical issues.",
-     "timestamps": [
-      0.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
-    },
-    "story": {
-     "verdict": "provisional",
-     "finding": "The video explains how the halo effect causes people to mistakenly trust others based on superficial traits like confidence and appearance rather than actual evidence of character. It uses a 3D animated character to illustrate how presentation can be misleading and emphasizes the importance of looking at a person's track record instead.",
-     "timestamps": [
-      39.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
-    },
-    "reference_match": {
-     "verdict": "provisional",
-     "finding": "The video features a 3D animated character in a suit and red scarf, moving in various scenes, accompanied by a male voiceover explaining the halo effect. The video is consistent with the dark-psychology cinematic storytelling style requested.",
-     "timestamps": [
-      0.0,
-      39.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
-    },
-    "outsider": {
-     "verdict": "provisional",
-     "finding": "The video is a well-produced, informative, and engaging explanation of the halo effect. The use of 3D animation and clear, concise narration makes the concept easy to understand and keeps the viewer's attention throughout the entire 39.6-second duration.",
-     "timestamps": [
-      0.0,
-      39.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
+    {
+     "model": "gemini-3.1-flash-lite",
+     "moves": "a person walking away from the camera in the rain",
+     "hears": "Once you can name",
+     "finding": "The video shows a 3D animated character walking down a rainy street at night. The text overlays are clear and readable, and the audio is consistent with the visual content."
     }
-   },
+   ],
+   "views_passed": 0,
+   "views": {},
    "gates_passed": 5,
    "quality_gates": {
     "technical": {
@@ -498,7 +490,7 @@
      "ok": true,
      "score": 65,
      "reasons": [],
-     "producer_graded_at_utc": "2026-12-24T14:06:43.185998+00:00"
+     "producer_graded_at_utc": "2026-12-24T18:56:44.478161+00:00"
     },
     "language": {
      "ok": true,
@@ -507,40 +499,52 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 39.58,
+    "seconds": 29.83,
     "size": [
      1080,
      1920
     ],
     "fps": 24.0,
     "has_audio": true,
-    "lufs": -14.3,
-    "true_peak_db": -1.6,
+    "lufs": -14.1,
+    "true_peak_db": -2.0,
     "silent": [],
     "frozen": [
      [
-      0.5,
-      1.17
+      7.17,
+      7.67
      ],
      [
-      12.42,
-      13.17
+      10.88,
+      11.42
      ],
      [
-      15.5,
-      16.17
+      11.5,
+      12.0
      ],
      [
-      16.17,
-      16.75
+      13.38,
+      13.92
      ],
      [
-      23.21,
-      23.83
+      16.25,
+      16.88
      ],
      [
-      39.0,
-      39.58
+      16.88,
+      17.5
+     ],
+     [
+      20.12,
+      20.92
+     ],
+     [
+      21.79,
+      22.38
+     ],
+     [
+      22.38,
+      23.25
      ]
     ],
     "black": []
@@ -553,7 +557,7 @@
    "lane": "ch2",
    "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
    "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
-   "reviewed_at_utc": "2026-12-24T18:20:26+00:00",
+   "reviewed_at_utc": "2026-12-24T19:30:06+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
