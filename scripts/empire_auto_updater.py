@@ -201,7 +201,8 @@ def audit_ci_and_state_contracts(root: Path = ROOT) -> dict[str, Any]:
         checked_workflows += 1
         text = wf_path.read_text(encoding="utf-8")
         for ref in _USES_PIN_RE.findall(text):
-            if not _SHA40_RE.search(ref):
+            # An action inside this repository is pinned by the commit itself.
+            if not ref.startswith("./") and not _SHA40_RE.search(ref):
                 unpinned_actions.append(f"{wf}:{ref}")
         if wf in REBASE_PUSH_WORKFLOWS and "git pull --rebase" not in text:
             missing_rebase_loops.append(wf)

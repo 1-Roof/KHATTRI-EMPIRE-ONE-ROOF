@@ -234,13 +234,13 @@ class OperatorCommandGateTests(unittest.TestCase):
         self.assertIs(doc["authorizes_actions"], False)
         file_url = f"https://drive.google.com/file/d/{doc['drive_file_id']}/view"
         folder_url = f"https://drive.google.com/drive/folders/{doc['drive_folder_id']}"
-        for name in ("README.md", index["parity"]["repo_doc"],
+        for name in (index["parity"]["repo_doc"],
                      "kit-source-v11.23/README-START-HERE-V11.txt"):
             with self.subTest(name=name):
                 text = (ROOT / name).read_text(encoding="utf-8")
                 self.assertEqual(text.count(file_url), 1)
                 self.assertEqual(text.count(folder_url), 1)
-        for name in ("AGENTS.md", "CLAUDE.md", "README.md", "START-HERE.md", index["parity"]["repo_doc"],
+        for name in ("AGENTS.md", "CLAUDE.md", "START-HERE.md", index["parity"]["repo_doc"],
                      "kit-source-v11.23/README-START-HERE-V11.txt", "kit-source-v11.23/1-TAP-START-HERE.md"):
             with self.subTest(name=name):
                 text = (ROOT / name).read_text(encoding="utf-8")

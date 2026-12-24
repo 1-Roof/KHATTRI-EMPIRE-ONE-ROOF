@@ -1,0 +1,84 @@
+name: Private workspace
+
+# Stores the working files in the owner's private Drive, proves that they can be
+# restored, and proves that a job can work on them without the public copy.
+
+on:
+  schedule:
+    - cron: "40 3 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: private-workspace
+  cancel-in-progress: false
+
+jobs:
+  store:
+    name: Store and restore test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/private-workspace
+        with:
+          mode: pack
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
+
+  work:
+    name: Work only on the private files (${{ matrix.job }})
+    needs: store
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [first, second]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/actions
+      - uses: ./.github/actions/private-workspace
+        with:
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
+          media: ${{ matrix.job == 'first' }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install --quiet -r requirements-test.txt
+      - name: Run real gates and tests from the private files
+        run: |
+          python3 scripts/owner_publish_lock.py ch3 && exit 1
+          python3 scripts/ch3_nasa_ban_gate.py
+          python3 scripts/public_surface_scan.py
+          python3 -m pytest -q tests/test_ch3_live_feed.py tests/test_owner_publish_lock.py tests/test_git_persist_state.py
+      - name: Save a result, as the producing jobs do
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB: ${{ matrix.job }}
+        run: |
+          echo "{\"run\": \"$GITHUB_RUN_ID\"}" > "state/private-workspace-$JOB.json"
+          python3 scripts/git_persist_state.py --message "Private workspace: $JOB" --files "state/private-workspace-$JOB.json"
+
+  check:
+    name: Both results are there
+    needs: work
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/actions
+      - uses: ./.github/actions/private-workspace
+        with:
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
+      - run: |
+          grep -q "$GITHUB_RUN_ID" state/private-workspace-first.json
+          grep -q "$GITHUB_RUN_ID" state/private-workspace-second.json
+          echo "::notice title=Private workspace::two jobs saved at once and both results are kept; the public repository was not written"

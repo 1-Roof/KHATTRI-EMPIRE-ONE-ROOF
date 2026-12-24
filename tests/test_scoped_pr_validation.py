@@ -1316,6 +1316,21 @@ class ScopedMetadataTests(unittest.TestCase):
             # Bootstrap #844: the licence file.
             'LICENSE',
         }
+        expected_changes |= {
+            # Bootstrap #847: the private workspace.
+            '.github/actions/private-workspace/action.yml',
+            '.github/actions/private-workspace/main.js',
+            '.github/actions/private-workspace/post.js',
+            '.github/actions/private-workspace/workspace.py',
+            '.github/workflows/private-workspace.yml',
+            'SECURITY.md',
+            'docs/THIRD-PARTY-NOTICES.md',
+            'scripts/build_public_skeleton.py',
+            'scripts/git_persist_state.py',
+            'tests/test_command_gate.py',
+            'tests/test_private_workspace.py',
+            'tests/test_repository_hygiene.py',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.

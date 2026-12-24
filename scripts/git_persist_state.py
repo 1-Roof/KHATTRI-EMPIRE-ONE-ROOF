@@ -268,6 +268,8 @@ def persist_state(
 
 
 def _resolve_remote_from_env() -> str:
+    if os.environ.get("PRIVATE_WORKSPACE_ORIGIN"):
+        return "origin"  # loaded from private storage: never push that to the public repository
     token = os.environ.get("GH_TOKEN", "").strip()
     repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
     if token and repo:

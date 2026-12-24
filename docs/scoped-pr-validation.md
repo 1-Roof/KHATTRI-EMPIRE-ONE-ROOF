@@ -577,3 +577,10 @@ Pinned to PR #844, branch `arena/d436ed1d-khattri-empire-one-roof`, exact base
 `f7355621bf2ffd7a76412e6eb389046ca03c2258`. Adds the owner-chosen PolyForm Strict licence file, jcode with its proof, and the recounted status file.
 It adds 1 scoped path(s): `LICENSE`.
 No publish, protected-read or history authority is added.
+
+## Bootstrap #847 — the private workspace
+
+Pinned to PR #847, branch `arena/d436ed1d-khattri-empire-one-roof`, exact base
+`795b125ab1c4cfadb48a1ade477969e001c4e099`. Keeps the working files in private storage with a restore test, and shortens the public texts.
+It adds 10 scoped path(s): `.github/actions/private-workspace/action.yml`, `.github/actions/private-workspace/main.js`, `.github/actions/private-workspace/post.js`, `.github/actions/private-workspace/workspace.py`, `.github/workflows/private-workspace.yml`, `SECURITY.md`, `docs/THIRD-PARTY-NOTICES.md`, `scripts/build_public_skeleton.py`, `tests/test_private_workspace.py`, `tests/test_repository_hygiene.py`.
+No publish, protected-read or history authority is added.
