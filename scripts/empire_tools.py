@@ -46,7 +46,8 @@ def run(*command: object, cwd: Path | None = None, timeout: int = 900, env: dict
     done = subprocess.run([str(part) for part in command], cwd=cwd, timeout=timeout, check=False,
                           capture_output=True, text=True, env={**os.environ, **QUIET, **(env or {})})
     if done.returncode:
-        raise RuntimeError(f"{Path(str(command[0])).name}: " + (done.stderr + done.stdout).strip()[-600:])
+        said = (done.stderr + done.stdout).strip()
+        raise RuntimeError(f"{Path(str(command[0])).name}: " + (said if len(said) < 600 else f"{said[:300]} ... {said[-300:]}"))
     return done.stdout
 
 
@@ -356,14 +357,14 @@ def prove_motion(work: Path) -> dict:
 def prove_remotion(work: Path) -> dict:
     pin = catalog()["remotion"]["pin"]
     npm(work, f"remotion@{pin}", f"@remotion/cli@{pin}", "react@19.3.1", "react-dom@19.3.1")
-    (work / "index.js").write_text("""import { createElement as h } from "react";
+    (work / "index.mjs").write_text("""import { createElement as h } from "react";
 import { AbsoluteFill, Composition, interpolate, registerRoot, useCurrentFrame } from "remotion";
 const Shot = () => h(AbsoluteFill, { style: { background: "#101018" } }, h("div", { style: { position: "absolute",
   width: 90, height: 90, background: "#d4a017", top: 135, left: interpolate(useCurrentFrame(), [0, 47], [20, 530]) } }));
 registerRoot(() => h(Composition, { id: "Shot", component: Shot, durationInFrames: 48, fps: 24, width: 640, height: 360 }));
 """, encoding="utf-8")
     chrome = os.environ.get("CHROME_BIN")
-    run("npx", "remotion", "render", "index.js", "Shot", "out.mp4", "--log=error",
+    run("npx", "remotion", "render", "index.mjs", "Shot", "out.mp4", "--log=error",
         *([f"--browser-executable={chrome}"] if chrome else []), cwd=work)
     facts = video(work / "out.mp4")
     need(facts["frames"] == 48 and facts["different_frames"] > 40, f"the square did not move: {facts}")
