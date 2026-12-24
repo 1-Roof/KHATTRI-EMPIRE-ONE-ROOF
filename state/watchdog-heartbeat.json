@@ -2,7 +2,8 @@
   "schema": "WATCHDOG_HEARTBEAT_V1",
   "fingerprint": "ae46a15e792d",
   "failed_workflows": [
-    "ch2-daily-produce.yml"
+    "ch2-daily-produce.yml",
+    "empire-token-lifecycle.yml"
   ],
-  "last_heartbeat_utc": "2026-12-24T16:12:24+00:00"
+  "last_heartbeat_utc": "2026-12-24T16:13:09+00:00"
 }
