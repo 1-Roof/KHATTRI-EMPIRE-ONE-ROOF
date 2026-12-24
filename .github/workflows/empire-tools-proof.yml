@@ -29,6 +29,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: ./.github/actions/private-workspace
+        with:
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
+
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.11"
@@ -58,11 +62,12 @@ jobs:
         run: python3 -B scripts/empire_tools.py --prove "$TOOL" --write "proof/$TOOL.json"
       - name: Keep the result
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        uses: ./.github/actions/private-workspace
         with:
+          mode: keep
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
           name: tool-proof-${{ matrix.tool }}
           path: proof/
-          retention-days: 30
 
   record:
     name: Record which tools work
@@ -77,8 +82,14 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+      - uses: ./.github/actions/private-workspace
         with:
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
+
+      - uses: ./.github/actions/private-workspace
+        with:
+          mode: fetch
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
           pattern: tool-proof-*
           path: proof
       - name: Write the record

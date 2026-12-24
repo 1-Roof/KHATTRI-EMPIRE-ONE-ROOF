@@ -1,3 +1,0 @@
-# Deny-all guard for accidental builds using this directory as context.
-# The repository-root worker build uses Dockerfile.dockerignore, the sole allowlist.
-*

@@ -49,6 +49,11 @@ jobs:
       # enforced here: the publisher re-checks the same file at the last moment,
       # and failing this step would just be a red run on every schedule while
       # the owner has publishing locked.
+      - uses: ./.github/actions/private-workspace
+        with:
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
+          media: true
+
       - name: Report the owner publish lock for facebook
         id: owner_lock
         run: |
@@ -214,7 +219,7 @@ jobs:
           NOTIFYCHK
 
       - name: Persist Facebook cross-run state memory & Telegram dedup
-        if: ${{ always() && github.ref_name == 'main' }}
+        if: ${{ always() && github.ref_name == 'arena/d436ed1d-khattri-empire-one-roof' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -227,11 +232,11 @@ jobs:
 
       - name: Upload Facebook autopilot artifacts
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        uses: ./.github/actions/private-workspace
         with:
+          mode: keep
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
           name: facebook-autopilot-produce-${{ github.run_id }}
           path: |
             runtime/facebook-autopilot/
             facebook/production/variants/
-          retention-days: 14
-          if-no-files-found: ignore

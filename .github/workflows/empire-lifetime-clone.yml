@@ -66,6 +66,10 @@ jobs:
           git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
           git fetch --no-tags --depth=1 origin "$GITHUB_SHA" >/dev/null 2>&1
           git checkout --force --detach "$GITHUB_SHA" >/dev/null 2>&1
+      - uses: ./.github/actions/private-workspace
+        with:
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
+          media: true
 
       - name: Print the clone plan (zero network, zero writes)
         run: |

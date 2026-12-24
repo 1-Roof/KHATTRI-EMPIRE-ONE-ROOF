@@ -70,6 +70,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: ./.github/actions/private-workspace
+        with:
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
@@ -96,6 +99,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: ./.github/actions/private-workspace
+        with:
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
@@ -430,14 +436,14 @@ jobs:
 
       - name: Upload rendered videos as a workflow artifact (owner review copy)
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        uses: ./.github/actions/private-workspace
         with:
+          mode: keep
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
           name: ch1-autopilot-produce-${{ github.run_id }}
           path: |
             runtime/ch1-autopilot/
             state/voice-theme-heal-log.json
-          retention-days: 14
-          if-no-files-found: ignore
 
       # Independent visual QC evidence. Automated scores are NOT quality
       # proof: every produced video gets a six-frame strip (evenly spaced
@@ -509,7 +515,7 @@ jobs:
       # every dispatched run records gate scores locally and loses them, so the
       # HUD premium row never fills for CH1.
       - name: Persist premium audit (always, incl. dry-run dispatches)
-        if: ${{ always() && github.ref_name == 'main' }}
+        if: ${{ always() && github.ref_name == 'arena/d436ed1d-khattri-empire-one-roof' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
