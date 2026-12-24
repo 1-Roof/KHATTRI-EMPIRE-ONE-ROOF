@@ -1,6 +1,6 @@
 {
  "schema": "OWNER_GO_READINESS_V1",
- "checked_at_utc": "2026-12-24T00:02:44+00:00",
+ "checked_at_utc": "2026-12-24T00:54:52+00:00",
  "go_record": "NOT_GIVEN",
  "ready": false,
  "may_ask_owner": false,
@@ -12,13 +12,14 @@
    "open": [
     "CH2=FAILING",
     "TOKEN=FAILING",
-    "GATE-SWEEP=UNCONFIRMED"
+    "GATE-SWEEP=FAILING"
    ]
   },
   "always_on_lanes_silent_under_3h": {
    "ok": false,
    "open": [
     "ORCHESTRATOR=6.1h",
+    "WATCHDOG=4.9h",
     "SNAPSHOT=3.9h",
     "KEEPALIVE=7.5h",
     "AUTO-OPS=6.1h"
@@ -26,7 +27,7 @@
   },
   "two_free_ai_providers_answered": {
    "ok": false,
-   "open": "answering: not measured"
+   "open": "answering: ['qwen_local']"
   },
   "every_gate_passes": {
    "ok": false,
@@ -49,7 +50,7 @@
     "ch1=4",
     "ch1_short=4",
     "ch2=4",
-    "ch3=3",
+    "ch3=0",
     "instagram=4",
     "facebook=no review"
    ]
@@ -57,10 +58,7 @@
   "five_quality_gates_pass_on_every_lane": {
    "ok": false,
    "open": [
-    "ch1=4",
-    "ch1_short=4",
     "ch2=1",
-    "instagram=3",
     "facebook=no review"
    ]
   },

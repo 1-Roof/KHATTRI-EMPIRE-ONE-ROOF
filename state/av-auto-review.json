@@ -1,61 +1,18 @@
 {
  "schema": "AV_AUTO_REVIEW_V1",
- "updated_at_utc": "2026-12-24T00:02:19+00:00",
+ "updated_at_utc": "2026-12-24T00:54:23+00:00",
  "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
  "latest": {
   "ch3": {
    "lane": "ch3",
    "video": "review-copy.mp4",
-   "video_sha256": "db4c14d9e5ff9a9c22f4e3edee475c5a8f3a90b3837288de6d2f93c029707eed",
-   "reviewed_at_utc": "2026-12-23T23:49:21+00:00",
+   "video_sha256": "dbaf5e345938e7009fc9326d1f9f01767c078a2efb87adb7d9387522174e9719",
+   "reviewed_at_utc": "2026-12-24T00:41:57+00:00",
    "ok": false,
-   "review_state": "DONE",
-   "review_note": null,
-   "views_passed": 3,
-   "views": {
-    "picture": {
-     "verdict": "pass",
-     "finding": "The video shows animated scenes and text explaining a scientific topic about space exploration and instruments. The animation flows smoothly with relevant captions and a professional narrator voiceover. No visual artifacts, broken faces, or text issues were found.",
-     "timestamps": [],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
-    },
-    "sound": {
-     "verdict": "pass",
-     "finding": "The video starts with the words 'How much' at the very beginning and features clear, intelligible narration throughout with balanced audio levels.",
-     "timestamps": [
-      0.0
-     ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
-    },
-    "story": {
-     "verdict": "fail",
-     "finding": "The video sets up a premise about a secret dust named 'Mercury Y' sent to test BepiColombo's instruments, but it fails to provide any payoff as it abruptly ends with a call to action after only asking rhetorical questions. There is no explanation of whether the scientists succeeded or what the test results were.",
-     "timestamps": [
-      14.0,
-      24.0
-     ],
-     "fix": "Answer the questions posed in the video by explaining the results of the blind test rather than ending on unanswered teaser questions.",
-     "model": "gemini-3.8-flash"
-    },
-    "reference_match": {
-     "verdict": "pass",
-     "finding": "The video presents a cinematic, dreamy, and mysterious space story about ESA's BepiColombo instruments and secret dust testing. It successfully adheres to all channel guidelines and avoids any mention of NASA name, logo, or footage.",
-     "timestamps": [],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
-    },
-    "outsider": {
-     "verdict": "fail",
-     "finding": "The video sets up a teaser about 'Mercury Y' secret dust testing BepiColombo's instruments, but it only asks questions and ends without delivering any answers or explanation, referring viewers to a link. An ordinary viewer would leave around 0:24 when it becomes clear the video is merely an advertisement/teaser rather than an informative explainer.",
-     "timestamps": [
-      24.0
-     ],
-     "fix": "Provide the actual answers to how Mercury Y was tested and what the results were, rather than just teasing the topic and directing viewers to a link.",
-     "model": "gemini-3.6-flash"
-    }
-   },
+   "review_state": "REVIEWER_NOT_TRUSTED",
+   "review_note": "It passed a still picture without sound.",
+   "views_passed": 0,
+   "views": {},
    "gates_passed": 5,
    "quality_gates": {
     "technical": {
@@ -82,7 +39,7 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 32.71,
+    "seconds": 30.83,
     "size": [
      1080,
      1920
@@ -90,23 +47,25 @@
     "fps": 24.0,
     "has_audio": true,
     "lufs": -14.0,
-    "true_peak_db": -1.5,
+    "true_peak_db": -1.4,
     "silent": [],
     "frozen": [
      [
-      16.08,
-      16.83
+      30.12,
+      30.62
      ]
     ],
     "black": []
    },
+   "maker": "ch3_content_director",
+   "checker": "ch3_independent_reviewer",
    "publish_authorized": false
   },
   "instagram": {
    "lane": "instagram",
    "video": "review-copy.mp4",
    "video_sha256": "ad4f09e56f405487b4435d89cca7dd5562f2e64c4c9bc193e7c3c00b4a5ad080",
-   "reviewed_at_utc": "2026-12-23T23:51:10+00:00",
+   "reviewed_at_utc": "2026-12-24T00:43:26+00:00",
    "ok": false,
    "review_state": "DONE",
    "review_note": null,
@@ -154,7 +113,7 @@
      "model": "gemini-3.5-flash-lite"
     }
    },
-   "gates_passed": 3,
+   "gates_passed": 5,
    "quality_gates": {
     "technical": {
      "ok": true,
@@ -169,19 +128,13 @@
      "reasons": []
     },
     "premium": {
-     "ok": false,
-     "score": 80,
-     "reasons": [
-      "vertical_reel_format"
-     ]
+     "ok": true,
+     "score": 100,
+     "reasons": []
     },
     "language": {
-     "ok": false,
-     "reasons": [
-      "IG per-story language not declared (story_language en|hi|hinglish required — 'kyun hai'?)",
-      "IG per-story language not declared (story_language en|hi|hinglish required — 'kyun hai'?)",
-      "IG per-story language not declared (story_language en|hi|hinglish required — 'kyun hai'?)"
-     ]
+     "ok": true,
+     "reasons": []
     }
    },
    "measured": {
@@ -199,13 +152,16 @@
     "frozen": [],
     "black": []
    },
-   "publish_authorized": false
+   "maker": "ig_content_director",
+   "checker": "ig_reviewer",
+   "publish_authorized": false,
+   "views_reviewed_at_utc": "2026-12-23T23:51:10+00:00"
   },
   "ch1": {
    "lane": "ch1",
    "video": "guilt-tripping-long-0.mp4",
    "video_sha256": "d5a38a9933222bda8d4cf7d0fc9499de01fca4ace9ff2e64765558d97f8e6e23",
-   "reviewed_at_utc": "2026-12-23T23:55:19+00:00",
+   "reviewed_at_utc": "2026-12-24T00:47:43+00:00",
    "ok": false,
    "review_state": "DONE",
    "review_note": null,
@@ -266,7 +222,7 @@
      "model": "gemini-3.5-flash-lite"
     }
    },
-   "gates_passed": 4,
+   "gates_passed": 5,
    "quality_gates": {
     "technical": {
      "ok": true,
@@ -281,14 +237,10 @@
      "reasons": []
     },
     "premium": {
-     "ok": false,
-     "score": 45,
-     "reasons": [
-      "noir_theme_visual_metaphor",
-      "dark_psychology_script_structure",
-      "packaging_promise_complete",
-      "word_timed_captions"
-     ]
+     "ok": true,
+     "score": 80,
+     "reasons": [],
+     "producer_graded_at_utc": "2026-12-23T22:50:51.056739+00:00"
     },
     "language": {
      "ok": true,
@@ -375,13 +327,16 @@
     ],
     "black": []
    },
-   "publish_authorized": false
+   "maker": "ch1_content_director",
+   "checker": "ch1_qc_gatekeeper",
+   "publish_authorized": false,
+   "views_reviewed_at_utc": "2026-12-23T23:55:19+00:00"
   },
   "ch1_short": {
    "lane": "ch1_short",
    "video": "guilt-tripping-short-1.mp4",
    "video_sha256": "4ce79dbf40b214bf5488def29526ff4428d5de776cd53d368eff92e00c6b4f29",
-   "reviewed_at_utc": "2026-12-23T23:57:43+00:00",
+   "reviewed_at_utc": "2026-12-24T00:50:21+00:00",
    "ok": false,
    "review_state": "DONE",
    "review_note": null,
@@ -434,7 +389,7 @@
      "model": "gemini-3.5-flash-lite"
     }
    },
-   "gates_passed": 4,
+   "gates_passed": 5,
    "quality_gates": {
     "technical": {
      "ok": true,
@@ -449,15 +404,10 @@
      "reasons": []
     },
     "premium": {
-     "ok": false,
-     "score": 15,
-     "reasons": [
-      "technical_render_qc",
-      "noir_theme_visual_metaphor",
-      "dark_psychology_script_structure",
-      "packaging_promise_complete",
-      "word_timed_captions"
-     ]
+     "ok": true,
+     "score": 65,
+     "reasons": [],
+     "producer_graded_at_utc": "2026-12-23T22:54:36.464901+00:00"
     },
     "language": {
      "ok": true,
@@ -516,13 +466,16 @@
     ],
     "black": []
    },
-   "publish_authorized": false
+   "maker": "ch1_content_director",
+   "checker": "ch1_qc_gatekeeper",
+   "publish_authorized": false,
+   "views_reviewed_at_utc": "2026-12-23T23:57:43+00:00"
   },
   "ch2": {
    "lane": "ch2",
    "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
    "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
-   "reviewed_at_utc": "2026-12-24T00:02:19+00:00",
+   "reviewed_at_utc": "2026-12-24T00:54:23+00:00",
    "ok": false,
    "review_state": "DONE",
    "review_note": null,
@@ -702,7 +655,10 @@
     "frozen": [],
     "black": []
    },
-   "publish_authorized": false
+   "maker": "ch2_content_director",
+   "checker": "ch2_review_board",
+   "publish_authorized": false,
+   "views_reviewed_at_utc": "2026-12-24T00:02:19+00:00"
   }
  }
 }
