@@ -154,6 +154,10 @@ Owner → AI brain / assistant → orchestrator → agents.
 | 20 free repos + DaVinci + VoiceStudio (screenshot) | Haan | 20 mein se 17 ne asli kaam kiya. DaVinci Resolve MCP (file wala hissa) aur VoiceStudio bhi chale. Kisi channel ke video mein abhi nahi laga | [51634458229](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51634458229), `config/empire-tools.json` | LYGIA (kamai par paid), Remotion Skills (licence nahi), Claude Code (paid plan). Edit Room free nahi: kharidi hui key aur Apple computer chahiye. DaVinci mein asli editing ke liye computer par Resolve khula chahiye | Partial | 0 |
 | Nemotron 3 Ultra, Alphenex reel, VEOaifree (screenshot) | Haan | Teeno jaanche, koi nahi juda. Nemotron: OpenCode ne muft copy hata di, aur naye 3.5 ko hamari free machine par "Free usage limit reached" bola. Alphenex reel mein dikhne wali app Infinall AI lagti hai: card nahi maangti, par sirf browser + account, API nahi. VEOaifree: API nahi, terms bot mana karti hain | [51639472697](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51639472697), [51642828576](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51642828576), `config/empire-tools.json` | Free, bina key, agent se chalne wala raasta | Missing | 0 |
 | GitHub security alerts | Haan | CodeQL: main par khule alert 36 se 0, bina kisi alert ko chhupaye (PR #839). Pillow 13.0.0. GitHub push par bolta hai ki main par 2 (moderate) Dependabot alert abhi khule hain (24 Dec, 16:55 UTC); hamara token unka naam nahi padh sakta, Pillow hone ka andaaza hai | Sweep [51623289810](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51623289810), `state/security-settings-sweep.json` | Pillow ki ek kami (CVE-2026-137940) ka ilaaj 13.1.0 mein aayega, abhi nikla nahi. Hamara code us hisse ko use nahi karta | Partial | 0 |
+| Licence | Haan | PolyForm Strict 1.0.0, asli text bina badlaav. Kamai, aage baantna, badalna mana. Akela bina-kamai istemal aur GitHub ke andar fork ab bhi ho sakta hai | `LICENSE`, `README.md` | — | Done | 100 |
+| Code private, GitHub minimal | Haan | Repo public hi hai: private karne par free runner minute khatam ho jate. Khaali wiki band karne se GitHub ne token ko roka (403). Bekaar files ki list aur unka backup verified (Section 5) | `docs/PUBLIC-REPO-SECURITY-POSTURE.md` rule 8 | Files hatana = delete GO. Owner ka Gmail 946 public commits mein hai; hamare naye merge ab chhupa email lagate hain, purane waise hi | Partial | 0 |
+| jcode | Haan | Free (MIT), bina key. Asli test: toota program khud theek kiya, 13.2 s, test pass, usage data band. Rozana ke agents ise use nahi karte: free model repo badalne layak bharosemand nahi | [51662061823](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51662061823), `config/empire-tools.json` | Rozana ke kaam mein istemal | Partial | 0 |
+| ChatGPT Pro form (Codex for Open Source) | Haan | Free, card nahi. Par sirf chalte hue open source projects ke liye: hamare 0 star, 0 fork, aur PolyForm Strict open source nahi hai. Form nahi bhara: jhooth likhna padta | [OpenAI form](https://openai.com/form/codex-for-oss/) | Alag open source project, owner ka asli naam aur ChatGPT email | Missing | 0 |
 
 ## 5. Duplicate / Delete Gates
 
@@ -172,6 +176,22 @@ Kuch delete nahi hua. `AGENTS.md` = `CLAUDE.md` aur CH3 ke 2 draft jaan-boojh ka
 | 3 | Drive EP01 + 20 s sample | Drive folder `1ps0u7SJSpErgdK3UhVO7trSQ6H3bGS3v` | Drive sync folder `1uq4h_nQxzrhWU5opYs84MmPjQVOyVSyw` | Haan (repo tar mein) | Sync ne dobara banayi | Nahi | Nahi | Nahi | Pending |
 | 4 | Dropbox EP01 + 20 s sample | `/KHATTRI-EMPIRE-ONE-ROOF` | `/Apps/1-Roof/KHATTRI-EMPIRE-ONE-ROOF` | Haan (repo tar mein) | Sync ne dobara banayi | Nahi | Nahi | Nahi | Pending |
 
+### Teen list (2026-12-24)
+
+**Useful, mat chhuo:** `scripts/`, `config/`, `.github/`, `tests/`, `state/`, `kit-source-v11.23/`, channel folders. `AGENTS.md` = `CLAUDE.md`, kit ki mirror files, 3 `worker.py` aur CH3 ke 2 draft dikhte duplicate hain, par program ya test ko chahiye.
+
+**Duplicates:** upar ki 4 jodi.
+
+**Delete, sirf GO ke baad.** Kisi program, workflow ya test mein naam nahi. Backup: 23 Dec wala Drive tar, git blob hash barabar.
+
+| File | Size | Kyun |
+|---|---|---|
+| `proposed-dps/deeptrace-premium-dp.png` | 5.6 MB | Kahin use nahi |
+| `image-search/` ki 4 photo (`-2`, `-3`) | 0.33 MB | Doosron ki tasveer, use nahi. `-1` wali 2 abhi ek script mein likhi hain |
+| `toonbaazi/colab/meta_iphone_token.ipynb`, `agent_secret_setter.ipynb` | 17 KB | Purana token tareeka |
+| `OVERALL-AUTO-AUDIT-STATUS.md`, `EXACT-HEAD-CONTROL-REVIEW-ATTESTATION.md`, `PINNED-PATH-POLICY-REVIEW-VERIFIED-METADATA.md` | 23 KB | Purani report |
+| Git history ke 248 purane CH3 video | 1.26 GB | Repo 1.58 GB ka asli karan. Alag GO; is backup ka restore test pehle |
+
 ## 6. Overall % — Summary
 
 Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
@@ -181,10 +201,10 @@ Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
 | Kamiyan (Priority) | 11 | 6 | 5 | 0 | 0 | 54.5 | 100.0 |
 | Channels | 6 | 1 | 5 | 0 | 0 | 16.7 | 100.0 |
 | Agents / Hierarchy | 12 | 5 | 4 | 2 | 1 | 41.7 | 91.7 |
-| Tooling / Infra | 16 | 2 | 10 | 0 | 4 | 12.5 | 75.0 |
-| **Total** | 45 | 14 | 24 | 2 | 5 | **31.1** | **88.9** |
+| Tooling / Infra | 20 | 3 | 12 | 0 | 5 | 15.0 | 75.0 |
+| **Total** | 49 | 15 | 26 | 2 | 6 | **30.6** | **87.8** |
 
-24 December ko 6 nayi rows judi (tools, router, alerts, 20 repos, Nemotron). Nemotron row Missing hai, isliye asli % 31.8 se 31.1 aur likha hua % 90.9 se 88.9.
+24 December ko 4 aur rows judi (licence, private/minimal, jcode, ChatGPT form): 1 Done, 2 Partial, 1 Missing. Isliye asli % 31.1 se 30.6 aur likha hua % 88.9 se 87.8.
 
 - `% (asli) = Done ÷ Total × 100`
 - `% (likha hua) = (Done + Partial + Sirf likha) ÷ Total × 100`
@@ -209,14 +229,18 @@ Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
 | 15 | Facebook + Instagram login | 17:55 UTC: 6/6 ([51638737611](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51638737611)). 19:09 UTC: 4/6, Facebook ne session band kiya ([51650071181](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51650071181)). Kuch post nahi hua | 2026-12-24 |
 | 16 | Publish taala har upload raaste par | `main.py` ka laptop wala raasta sirf signed consent maangta tha, taala nahi padhta tha; ab padhta hai. `tests/test_owner_publish_lock.py`. Purani kit (`kit-source-v11.23`) ka apna uploader abhi bhi sirf signed consent dekhta hai | 2026-12-24 |
 | 17 | CH3 mein ek jaisi tasveerein | Gate ka naap: `rocket_launch` aur `science_lab` ka farak 22.8, zaroorat 26 se upar. Retry wahi jodi chunta tha. Ab ek jaisi dikhne wali do tasveer ek video mein nahi aati; gate nahi badla. `tests/test_ch3_asset_render_engine.py` | 2026-12-24 |
+| 18 | Facebook + Instagram login abhi bhi band | 20:49 UTC, wahi 190/460 ([51664650556](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51664650556)). Owner ka "Allow" system tak nahi pahuncha: address kabhi paste nahi hua. Code wala login parkha: Facebook use sirf owner ke client token se deta hai | 2026-12-24 |
+| 19 | Licence asli hai | sha256 `9eb48619…c56e`, official `polyformproject/polyform-licenses` se barabar | 2026-12-24 |
+| 20 | Delete list ka backup | 10 files aur 2 repo duplicates ka git blob = backup wale commit `069fe82b` ka; us backup ki tree `1359d8f7…d720` restore test mein pass | 2026-12-24 |
 | 11 | #818 fail hota hai | run 51446082456; pip: Python 3.11 ke liye scipy 1.18.1 nahi hai | 2026-12-23 |
 
 ## 8. Rukavat — sirf owner kar sakta hai
 
 | # | Rukavat | Ek step |
 |---|---|---|
-| 1 | Instagram + Facebook login | Ek baar phir Allow. Link aur chaar step run [51656736322](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51656736322) mein likhe hain. Password badalna ho toh Allow se pehle badlo |
+| 1 | Instagram + Facebook login | Ek baar phir Allow. Link aur chaar step run [51664650556](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51664650556) mein likhe hain. Sirf Allow kaafi nahi: khulne wale page ka poora address wapas paste karna zaroori hai. Password badalna ho toh Allow se pehle badlo |
 | 2 | Duplicates delete | Section 5 dekhkar "delete GO" kehna |
+| 5 | Gmail public commits mein | GitHub app → Settings → Emails → "Keep my email addresses private" on |
 | 3 | CodeRabbit | GitHub par app ko Allow karna (chahiye toh) |
 | 4 | Groq free key invalid (401) | groq.com par nayi free key, GitHub Secret `GROQ_API_KEY` mein (chahiye toh) |
 

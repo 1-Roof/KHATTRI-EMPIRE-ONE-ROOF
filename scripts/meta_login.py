@@ -160,30 +160,6 @@ def main() -> int:
         _say("error", "Facebook login: key refused",
              (str(exc), f"META_APP_SECRET app {_app_id()} ka hona chahiye"))
         return 1
-    if os.environ.get("GITHUB_REF_NAME") != "main":  # probe
-        import re
-        app = f"{_app_id()}|{_env('META_APP_SECRET')}"
-        def say(name, exc):
-            e = json.loads(exc.read()).get("error") or {}
-            print("::warning title=probe::", name, exc.code, e.get("code"), re.sub("[0-9a-f]{16,}", "x", str(e.get("message")))[:300])
-        token = ""
-        for name in ("client_token", "sdk_client_token", "id,name,category"):
-            try:
-                got = json.loads(urllib.request.urlopen(f"{GRAPH}/{_app_id()}?" + urllib.parse.urlencode({"fields": name, "access_token": app}), timeout=20).read())
-                print("::notice title=probe::", name, sorted(got))
-                token = token or got.get("client_token") or got.get("sdk_client_token") or ""
-            except urllib.error.HTTPError as exc:
-                say(name, exc)
-        if token:
-            print("::add-mask::" + token)
-        for label, value in (("real", token), ("made up", "0" * 32)):
-            body = urllib.parse.urlencode({"access_token": f"{_app_id()}|{value}", "scope": ",".join(SCOPES)}).encode()
-            try:
-                got = json.loads(urllib.request.urlopen(f"{GRAPH}/device/login", body, timeout=20).read())
-                print("::notice title=probe:: device", label, sorted(got), got.get("expires_in"))
-            except urllib.error.HTTPError as exc:
-                say("device " + label, exc)
-        return 0
     text = _pasted()
     if not text:
         problem = working_login()
@@ -208,9 +184,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    try:
-        raise SystemExit(main())
-    except Exception as exc:
-        import traceback
-        print("::error title=probe::", type(exc).__name__, [f.lineno for f in traceback.extract_tb(exc.__traceback__)])
-        raise SystemExit(1)
+    raise SystemExit(main())

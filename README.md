@@ -81,3 +81,9 @@ The safe-cycle endpoint additionally requires a fresh one-time envelope defined 
 ## Release boundary
 
 The GitHub YouTube workflow is dry-run only. Separately, repository-root `main.py` contains a guarded, network-capable resumable CH1 upload executor exposed by the `ch1-upload` CLI path. This is source capability only—not evidence of execution, authorization, valid Owner consent for a live slot, or live channel state. The CH1 gate pins a signing-key fingerprint in source; that is not live consent or proof of installation. The executor still requires an interactive Owner terminal. Committed publish/schedule flags remain false. Do not run, schedule, or enable publishing pending policy reconciliation, exact authorization and independent review. The legacy `scripts/release_gate.py` remains blocked even when its configuration and environment switches are enabled: it cannot independently verify exact final-media decode, QC, rights, and Owner approval. Generic file presence, flags, or a saved report are not that evidence.
+
+## Licence
+
+Copyright (c) 2026 1-Roof owner. [PolyForm Strict License 1.0.0](LICENSE): you may look at it and use it for noncommercial purposes only. Commercial use, copying it to others and changing it are not allowed without the owner's written permission. This is source you can see, not open source.
+
+The licence covers only what the owner made. `.claude/skills/humanizer/` and `.claude/skills/ponytail/` stay under the MIT licence in their folders, the pictures in `image-search/` belong to their creators, and the programs and models that workflows download keep their own licences.
