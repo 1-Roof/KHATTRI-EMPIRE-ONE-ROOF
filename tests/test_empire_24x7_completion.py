@@ -60,6 +60,14 @@ class LiveTruthTests(unittest.TestCase):
             doc = truth.amend(self.doc(), broken, NOW)
         self.assertEqual((doc["lanes"][0]["status"], doc["lanes_passed"]), ("UNCONFIRMED", 0))
 
+    def test_a_busy_lane_is_read_to_the_start_of_the_day(self):
+        now = datetime(2026, 12, 24, 2, tzinfo=timezone.utc)
+        runs = [{"created_at": (now - timedelta(minutes=10 * i)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                 "conclusion": "success"} for i in range(250)]
+        with mock.patch.object(truth, "_page", side_effect=lambda w, t, p: runs[100 * (p - 1):100 * p]) as page:
+            row = truth.summarise(truth.fetch_runs("x.yml", "t", now), now)
+        self.assertEqual((row["longest_silence_24h_hours"], page.call_count), (0.2, 2))
+
     def test_silence_counts_from_the_last_real_run_and_ignores_cancelled_ones(self):
         row = self.status([run(1), run(9, "cancelled"), run(20), run(30)])
         self.assertEqual(row["longest_silence_24h_hours"], 19.0)
