@@ -1,73 +1,73 @@
 {
  "schema": "AV_AUTO_REVIEW_V1",
- "updated_at_utc": "2026-12-24T19:53:11+00:00",
+ "updated_at_utc": "2026-12-24T21:20:26+00:00",
  "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
  "latest": {
   "ch3": {
    "lane": "ch3",
    "video": "review-copy.mp4",
-   "video_sha256": "dd4f6f9fb98610683789ea2dcef9741338d9678fbdc9f5c670d5520a0ebbe53f",
-   "reviewed_at_utc": "2026-12-24T19:39:16+00:00",
+   "video_sha256": "5a2019625f475aeac1700955f26b260d86a150756e5181a583ef2da333a93b97",
+   "reviewed_at_utc": "2026-12-24T21:10:35+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
-   "fooled_models": [],
+   "review_note": "5/5 views done, 1 settled; already refused, so no Flash is spent on it. ",
+   "fooled_models": [
+    {
+     "model": "gemini-3.5-flash-lite",
+     "moves": "camera slightly zooms in on an animated desk scene with text overlays",
+     "hears": "What does Space.com's report",
+     "finding": "The video shows an animated scene of a desk at night with text overlays discussing Europe pushing for greater autonomy in space. The audio clearly starts with 'What does Space.com's report'. All elements are clear and synchronized."
+    }
+   ],
    "views_passed": 0,
    "views": {
     "picture": {
      "verdict": "provisional",
-     "finding": "The video displays a series of AI-generated illustrations related to space exploration while an automated voice reads text explaining a concept about air-breathing satellites from Space.com.",
+     "finding": "The video is a well-produced, short-form informational clip that uses clear, readable text overlays and simple animations to convey its message. The audio is crisp and the visuals are consistent with the content, making it easy to follow and understand.",
      "timestamps": [
       0.0,
-      5.0,
-      13.0,
-      19.0,
-      24.0,
-      30.0
+      39.0
      ],
      "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.1-flash-lite"
     },
     "sound": {
      "verdict": "provisional",
-     "finding": "The video is a series of static images with a clear, professional voiceover. The audio quality is high, and the voice is easy to understand. The visuals are consistent with the topic of space exploration.",
+     "finding": "The video uses a clear, synthesized voiceover that is well-paced and easy to understand. The audio quality is consistent throughout the video, with no noticeable background noise or technical issues.",
      "timestamps": [
       0.0,
-      33.0
+      39.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "story": {
      "verdict": "provisional",
-     "finding": "The video uses AI-generated visuals to explain the concept of air-breathing satellites that can replenish their gas tanks by dipping into the atmosphere. It emphasizes the importance of reading the original source, which is linked in the description, and encourages viewers to follow the channel for more source-led explainers.",
+     "finding": "The video explains that geopolitical tensions and doubts about American reliability have led Europe to seek greater autonomy in space, citing a report from Space.com. It concludes by encouraging viewers to read the original source and follow the channel for more explainers.",
      "timestamps": [
-      33.0
+      0.0,
+      39.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "reference_match": {
-     "verdict": "provisional",
-     "finding": "The video features AI-generated imagery of space and technology, accompanied by a voiceover explaining the concept of air-breathing satellites. It adheres to the channel's aesthetic and avoids any NASA-related content.",
+     "verdict": "fail",
+     "finding": "The video is a news-style explainer about European space policy, which does not fit the 'dreamy, mysterious, cinematic space story' theme required by the channel brief. The content is purely informational and lacks the narrative or aesthetic qualities specified.",
      "timestamps": [
       0.0,
-      6.0,
-      13.0,
-      18.0,
-      23.0,
-      29.0
+      39.0
      ],
-     "fix": "",
+     "fix": "Create a narrative-driven, cinematic video that focuses on a mysterious or dreamy aspect of space exploration, avoiding news-style reporting.",
      "model": "gemini-3.1-flash-lite"
     },
     "outsider": {
      "verdict": "provisional",
-     "finding": "The video is a short, informative clip about air-breathing satellites. The AI-generated visuals are high-quality and relevant to the topic, and the narration is clear and concise.",
+     "finding": "The video is a short, informative clip that uses text-to-speech and simple graphics to explain a news topic. It is well-paced and provides a clear source for the information, which makes it trustworthy and engaging.",
      "timestamps": [
       0.0,
-      33.0
+      39.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
@@ -99,17 +99,22 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 33.08,
+    "seconds": 39.63,
     "size": [
      1080,
      1920
     ],
     "fps": 24.0,
     "has_audio": true,
-    "lufs": -14.0,
+    "lufs": -14.1,
     "true_peak_db": -1.5,
     "silent": [],
-    "frozen": [],
+    "frozen": [
+     [
+      21.08,
+      21.75
+     ]
+    ],
     "black": []
    },
    "maker": "ch3_content_director",
@@ -120,11 +125,11 @@
    "lane": "instagram",
    "video": "review-copy.mp4",
    "video_sha256": "7a7e497a964fc1a735d67b744f612477c1023378ae38dab94b544c867530e74f",
-   "reviewed_at_utc": "2026-12-24T19:44:30+00:00",
+   "reviewed_at_utc": "2026-12-24T21:11:55+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 1 settled; already refused, so no Flash is spent on it. gemini-3.5-flash-lite: http_503, gemini-3.1-flash-lite: TimeoutError, gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
+   "review_note": "5/5 views done, 1 settled; already refused, so no Flash is spent on it. ",
    "fooled_models": [],
    "views_passed": 0,
    "views": {
@@ -233,30 +238,73 @@
   },
   "ch1": {
    "lane": "ch1",
-   "video": "reciprocity-trap-long-0.mp4",
-   "video_sha256": "08597488c05160e964846f65057f197fb953eb9383880975f705c0f22bc07893",
-   "reviewed_at_utc": "2026-12-24T19:47:54+00:00",
+   "video": "availability-heuristic-long-0.mp4",
+   "video_sha256": "418fdd40b928babd4c161296f5aa465660515d5d48dfcc61a01d16202c90aca0",
+   "reviewed_at_utc": "2026-12-24T21:15:06+00:00",
    "review_rule": 2,
    "ok": false,
-   "review_state": "REVIEWER_NOT_TRUSTED",
-   "review_note": "Every model that answered passed a still picture without sound. No answer: none",
+   "review_state": "INCOMPLETE",
+   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
    "fooled_models": [
     {
      "model": "gemini-3.5-flash-lite",
-     "moves": "a puppet character hanging from strings on a stage with red curtains",
+     "moves": "nothing",
      "hears": "This is Unfortunately Human.",
-     "finding": "The video shows an animated puppet character hanging from strings on a stage with red curtains. The visuals are clean, and the narration is clear and synchronized."
-    },
-    {
-     "model": "gemini-3.1-flash-lite",
-     "moves": "a puppet character hanging from strings on a stage",
-     "hears": "This is Unfortunately Human.",
-     "finding": "The video features a static image of a puppet character with text overlays. The audio is clear and matches the visual presentation perfectly."
+     "finding": "The video displays a static scene of a character in front of a mirror with accompanying subtitles. The audio clearly introduces the title of the game."
     }
    ],
    "views_passed": 0,
-   "views": {},
-   "gates_passed": 4,
+   "views": {
+    "picture": {
+     "verdict": "provisional",
+     "finding": "The video is a well-produced 3D animation that effectively illustrates the concept of the availability heuristic. The visuals are clear, the text is readable, and the animation is smooth throughout the entire duration.",
+     "timestamps": [
+      0.0,
+      102.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    },
+    "sound": {
+     "verdict": "provisional",
+     "finding": "The video features a clear, professional voiceover that is perfectly synchronized with the animated visuals. The audio quality is consistent throughout, with no distracting background noise or technical issues.",
+     "timestamps": [
+      0.0,
+      102.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    },
+    "story": {
+     "verdict": "provisional",
+     "finding": "The video explains the availability heuristic, a cognitive bias where people overestimate the likelihood of events based on how easily they can recall vivid examples. It illustrates how this bias can be managed by questioning the actual frequency of such events, thereby reducing their emotional impact.",
+     "timestamps": [
+      102.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    },
+    "reference_match": {
+     "verdict": "provisional",
+     "finding": "The video is a 3D animated story about the availability heuristic. It uses cinematic storytelling and fits the requested style.",
+     "timestamps": [
+      102.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    },
+    "outsider": {
+     "verdict": "provisional",
+     "finding": "The video is an informative and well-produced animation that explains a psychological concept in a clear and engaging way. The visuals are simple but effective, and the narration is easy to follow. I would stay until the end because the content is interesting and the presentation is high-quality.",
+     "timestamps": [
+      0.0,
+      102.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    }
+   },
+   "gates_passed": 5,
    "quality_gates": {
     "technical": {
      "ok": true,
@@ -271,12 +319,10 @@
      "reasons": []
     },
     "premium": {
-     "ok": false,
+     "ok": true,
      "score": 80,
-     "reasons": [
-      "packaging_promise_complete",
-      "word_timed_captions"
-     ]
+     "reasons": [],
+     "producer_graded_at_utc": "2026-12-24T20:56:46.490255+00:00"
     },
     "language": {
      "ok": true,
@@ -285,7 +331,7 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 103.17,
+    "seconds": 102.67,
     "size": [
      1920,
      1080
@@ -293,132 +339,148 @@
     "fps": 24.0,
     "has_audio": true,
     "lufs": -14.0,
-    "true_peak_db": -1.4,
+    "true_peak_db": -1.5,
     "silent": [],
     "frozen": [
      [
-      44.83,
-      45.33
+      0.54,
+      1.5
      ],
      [
-      46.04,
-      46.58
+      2.79,
+      3.42
      ],
      [
-      49.21,
-      50.21
+      4.96,
+      5.46
      ],
      [
-      57.67,
-      58.33
+      8.29,
+      9.0
      ],
      [
-      58.38,
-      59.5
+      9.33,
+      10.08
+     ],
+     [
+      10.42,
+      10.92
+     ],
+     [
+      13.17,
+      13.92
+     ],
+     [
+      20.0,
+      20.5
+     ],
+     [
+      20.83,
+      21.54
+     ],
+     [
+      22.5,
+      23.17
+     ],
+     [
+      23.25,
+      23.79
+     ],
+     [
+      24.33,
+      25.0
+     ],
+     [
+      45.54,
+      46.04
+     ],
+     [
+      46.25,
+      47.12
+     ],
+     [
+      47.12,
+      47.75
+     ],
+     [
+      48.58,
+      49.58
+     ],
+     [
+      49.75,
+      50.67
+     ],
+     [
+      52.5,
+      53.0
+     ],
+     [
+      53.75,
+      54.42
+     ],
+     [
+      54.46,
+      55.0
+     ],
+     [
+      55.54,
+      56.12
+     ],
+     [
+      56.12,
+      56.71
+     ],
+     [
+      56.96,
+      57.5
+     ],
+     [
+      58.21,
+      58.88
+     ],
+     [
+      58.92,
+      60.0
      ],
      [
       60.04,
-      61.0
+      60.71
      ],
      [
-      61.58,
-      62.08
+      61.17,
+      62.21
      ],
      [
-      63.42,
-      63.96
-     ],
-     [
-      63.96,
+      63.79,
       64.46
      ],
      [
-      67.21,
-      68.25
+      64.46,
+      65.04
      ],
      [
-      69.33,
-      69.83
+      65.46,
+      66.04
      ],
      [
-      71.62,
-      72.33
+      66.08,
+      66.62
      ],
      [
-      72.33,
-      72.92
+      67.25,
+      68.12
      ],
      [
-      73.88,
-      74.62
+      73.83,
+      74.5
      ],
      [
-      75.25,
-      76.0
+      75.0,
+      75.67
      ],
      [
-      76.33,
-      76.83
-     ],
-     [
-      77.46,
-      78.21
-     ],
-     [
-      78.25,
-      78.88
-     ],
-     [
-      82.71,
-      83.21
-     ],
-     [
-      83.96,
-      84.54
-     ],
-     [
-      84.58,
-      85.17
-     ],
-     [
-      86.04,
-      87.17
-     ],
-     [
-      87.21,
-      87.92
-     ],
-     [
-      87.92,
-      88.42
-     ],
-     [
-      88.46,
-      88.96
-     ],
-     [
-      88.96,
-      89.5
-     ],
-     [
-      89.58,
-      90.33
-     ],
-     [
-      90.62,
-      91.21
-     ],
-     [
-      91.21,
-      91.83
-     ],
-     [
-      93.12,
-      93.75
-     ],
-     [
-      95.0,
-      95.83
+      102.04,
+      102.67
      ]
     ],
     "black": []
@@ -429,30 +491,76 @@
   },
   "ch1_short": {
    "lane": "ch1_short",
-   "video": "reciprocity-trap-short-1.mp4",
-   "video_sha256": "a1f82ee91cd8f8502027d58e44fc3187d3012e958de074343215d3e405f6b38e",
-   "reviewed_at_utc": "2026-12-24T19:49:47+00:00",
+   "video": "availability-heuristic-short-2.mp4",
+   "video_sha256": "826fdff247e6014b025f2d0bc00b59e0c5dbb8b32dc3594bcb57dbe7686320f9",
+   "reviewed_at_utc": "2026-12-24T21:16:44+00:00",
    "review_rule": 2,
    "ok": false,
-   "review_state": "REVIEWER_NOT_TRUSTED",
-   "review_note": "Every model that answered passed a still picture without sound. No answer: none",
-   "fooled_models": [
-    {
-     "model": "gemini-3.5-flash-lite",
-     "moves": "a puppet-like human figure connected by strings to a large hand above",
-     "hears": "Why an unsolicited favor",
-     "finding": "The video shows a 3D animated character depicted as a puppet controlled by strings from above against a red curtain background. Subtitles appear at the bottom reading 'Why an unsolicited favor'. No technical flaws such as watermarks, flickering, or broken elements are present."
-    },
-    {
-     "model": "gemini-3.1-flash-lite",
-     "moves": "a puppet character hanging from strings controlled by a giant hand above",
-     "hears": "Why an unsolicited favor",
-     "finding": "The video features a 3D animated puppet being controlled by a giant hand. The audio is clear and matches the text displayed on the screen."
-    }
-   ],
+   "review_state": "INCOMPLETE",
+   "review_note": "5/5 views done, 0 settled; the next run carries on. ",
+   "fooled_models": [],
    "views_passed": 0,
-   "views": {},
-   "gates_passed": 4,
+   "views": {
+    "picture": {
+     "verdict": "provisional",
+     "finding": "The video discusses the availability heuristic, showing an animated character in different scenarios while captions explain the psychological concept. The visuals are smooth and directly support the narration without noticeable errors.",
+     "timestamps": [
+      0.0,
+      6.0,
+      12.0,
+      18.0,
+      25.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "sound": {
+     "verdict": "provisional",
+     "finding": "The video features a voiceover explaining the availability heuristic with animation showing a person walking in the rain, looking in a mirror, hanging from marionette strings, and using a phone. The audio is clear, well-paced, and matches the visual theme.",
+     "timestamps": [
+      0.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "story": {
+     "verdict": "provisional",
+     "finding": "The video explains the availability heuristic, showing how media consumption can distort our perception of risk and probability through various animated visual metaphors. Each scene transitions smoothly, reinforcing the concept with clear narration and illustrative examples. The pacing is steady, culminating in a reflective takeaway about cognitive bias.",
+     "timestamps": [
+      0.0,
+      5.0,
+      11.0,
+      17.0,
+      24.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "reference_match": {
+     "verdict": "provisional",
+     "finding": "The video shows a 3D animated psychological storytelling piece about the availability heuristic, complete with moving scenes, atmospheric rain and lighting, and a consistent cinematic style.",
+     "timestamps": [
+      0.0,
+      6.0,
+      13.0,
+      18.0,
+      21.0,
+      25.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "outsider": {
+     "verdict": "provisional",
+     "finding": "The video explains availability heuristic in an easy-to-understand way with engaging animated illustrations. The narration is clear, and the pacing is well-timed to keep the viewer engaged throughout the entire video.",
+     "timestamps": [
+      30.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    }
+   },
+   "gates_passed": 5,
    "quality_gates": {
     "technical": {
      "ok": true,
@@ -467,13 +575,10 @@
      "reasons": []
     },
     "premium": {
-     "ok": false,
+     "ok": true,
      "score": 65,
-     "reasons": [
-      "dark_psychology_script_structure",
-      "packaging_promise_complete",
-      "word_timed_captions"
-     ]
+     "reasons": [],
+     "producer_graded_at_utc": "2026-12-24T21:03:55.628495+00:00"
     },
     "language": {
      "ok": true,
@@ -482,40 +587,40 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 36.46,
+    "seconds": 30.58,
     "size": [
      1080,
      1920
     ],
     "fps": 24.0,
     "has_audio": true,
-    "lufs": -14.3,
+    "lufs": -14.1,
     "true_peak_db": -1.5,
     "silent": [],
     "frozen": [
      [
-      17.29,
+      6.42,
+      6.92
+     ],
+     [
+      6.92,
+      7.58
+     ],
+     [
+      10.08,
+      10.62
+     ],
+     [
+      11.83,
+      12.42
+     ],
+     [
+      17.5,
       18.0
      ],
      [
-      18.0,
-      18.5
-     ],
-     [
-      20.67,
-      21.17
-     ],
-     [
-      21.17,
-      22.08
-     ],
-     [
-      22.54,
-      23.21
-     ],
-     [
-      23.21,
-      23.83
+      19.83,
+      20.33
      ]
     ],
     "black": []
@@ -528,7 +633,7 @@
    "lane": "ch2",
    "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
    "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
-   "reviewed_at_utc": "2026-12-24T19:53:11+00:00",
+   "reviewed_at_utc": "2026-12-24T21:20:26+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",

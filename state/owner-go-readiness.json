@@ -1,6 +1,6 @@
 {
  "schema": "OWNER_GO_READINESS_V1",
- "checked_at_utc": "2026-12-24T19:53:44+00:00",
+ "checked_at_utc": "2026-12-24T21:20:56+00:00",
  "go_record": "NOT_GIVEN",
  "ready": false,
  "may_ask_owner": false,
@@ -11,16 +11,14 @@
    "ok": false,
    "open": [
     "CH2=FAILING",
-    "CH3=FAILING",
     "TOKEN=FAILING"
    ]
   },
   "always_on_lanes_silent_under_3h": {
    "ok": false,
    "open": [
-    "ORCHESTRATOR=5.1h",
     "KEEPALIVE=4.9h",
-    "AUTO-OPS=5.2h"
+    "AUTO-OPS=3.2h"
    ]
   },
   "two_free_ai_providers_answered": {
@@ -55,8 +53,6 @@
   "five_quality_gates_pass_on_every_lane": {
    "ok": false,
    "open": [
-    "ch1=4",
-    "ch1_short=4",
     "ch2=1",
     "facebook=no review"
    ]
