@@ -1,7 +1,7 @@
 {
   "schema": "KHATTRI_EMPIRE_TOOLS_PROOF_V1",
-  "observed_at_utc": "2026-12-24T17:28:29+00:00",
-  "run_id": "51629762951",
+  "observed_at_utc": "2026-12-24T17:33:38+00:00",
+  "run_id": "51634458229",
   "working": [
     "router",
     "ffmpeg",
@@ -11,6 +11,7 @@
     "three",
     "whisperx",
     "chatterbox",
+    "blender_mcp",
     "comfyui",
     "scrapling",
     "ponytail",
@@ -33,9 +34,7 @@
     "resolve_mcp",
     "voicestudio"
   ],
-  "failed": [
-    "blender_mcp"
-  ],
+  "failed": [],
   "not_added": [
     "wan",
     "audiocraft",
@@ -61,10 +60,10 @@
         "ok": true,
         "facts": {
           "answer": "GREEN",
-          "seconds": 0.7,
+          "seconds": 5.2,
           "keys_used": 0
         },
-        "seconds": 18.7
+        "seconds": 23.0
       }
     },
     {
@@ -81,7 +80,7 @@
           "different_frames": 62,
           "packets_unchanged": 62
         },
-        "seconds": 1.2
+        "seconds": 0.8
       }
     },
     {
@@ -97,7 +96,7 @@
           "frames": 24,
           "different_frames": 24
         },
-        "seconds": 5.5
+        "seconds": 4.9
       }
     },
     {
@@ -113,7 +112,7 @@
           "frames": 30,
           "different_frames": 30
         },
-        "seconds": 32.3
+        "seconds": 30.8
       }
     },
     {
@@ -129,7 +128,7 @@
           "frames": 60,
           "different_frames": 60
         },
-        "seconds": 62.7
+        "seconds": 56.5
       }
     },
     {
@@ -145,7 +144,7 @@
           "frames": 60,
           "different_frames": 60
         },
-        "seconds": 62.7
+        "seconds": 56.5
       }
     },
     {
@@ -169,7 +168,7 @@
           ],
           "last_word_ends": 2.132
         },
-        "seconds": 137.4
+        "seconds": 170.6
       }
     },
     {
@@ -183,7 +182,7 @@
         "facts": {
           "speech_seconds": 2.08
         },
-        "seconds": 170.6
+        "seconds": 169.4
       }
     },
     {
@@ -192,8 +191,13 @@
       "status": "added",
       "why": "lets an agent drive an open Blender; its data collection is switched off",
       "proof": {
-        "ok": false,
-        "reason": "proof did not run"
+        "proof": "blender_mcp",
+        "ok": true,
+        "facts": {
+          "mcp_tools": 14,
+          "picture_bytes": 41185
+        },
+        "seconds": 17.5
       }
     },
     {
@@ -208,7 +212,7 @@
           "picture_bytes": 831,
           "gpu": false
         },
-        "seconds": 62.4
+        "seconds": 80.0
       }
     },
     {
@@ -223,7 +227,7 @@
           "read": "one,two",
           "websites_visited": 0
         },
-        "seconds": 3.1
+        "seconds": 3.4
       }
     },
     {
@@ -376,7 +380,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 8.4
+        "seconds": 12.4
       }
     },
     {
@@ -487,7 +491,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 8.4
+        "seconds": 12.4
       }
     },
     {
@@ -598,7 +602,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 8.4
+        "seconds": 12.4
       }
     },
     {
@@ -709,7 +713,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 8.4
+        "seconds": 12.4
       }
     },
     {
@@ -820,7 +824,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 8.4
+        "seconds": 12.4
       }
     },
     {
@@ -931,7 +935,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 8.4
+        "seconds": 12.4
       }
     },
     {
@@ -957,7 +961,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 23.1
+        "seconds": 16.0
       }
     },
     {
@@ -983,7 +987,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 23.1
+        "seconds": 16.0
       }
     },
     {
@@ -1009,7 +1013,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 23.1
+        "seconds": 16.0
       }
     },
     {
@@ -1035,7 +1039,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 23.1
+        "seconds": 16.0
       }
     },
     {
@@ -1061,7 +1065,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 23.1
+        "seconds": 16.0
       }
     },
     {
@@ -1087,7 +1091,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 23.1
+        "seconds": 16.0
       }
     },
     {
@@ -1103,7 +1107,7 @@
           "frames": 48,
           "different_frames": 48
         },
-        "seconds": 33.8
+        "seconds": 29.5
       }
     },
     {
@@ -1226,7 +1230,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 8.4
+        "seconds": 12.4
       }
     },
     {
@@ -1337,7 +1341,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 8.4
+        "seconds": 12.4
       }
     },
     {
@@ -1448,7 +1452,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 8.4
+        "seconds": 12.4
       }
     },
     {
@@ -1559,7 +1563,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 8.4
+        "seconds": 12.4
       }
     },
     {
@@ -1582,7 +1586,7 @@
           "colours_read_back": true,
           "resolve_was_open": false
         },
-        "seconds": 10.8
+        "seconds": 14.6
       }
     },
     {
@@ -1604,9 +1608,9 @@
           "voice": "KittenTTS",
           "heard_back": "The quiet mind sees every hidden door."
         },
-        "seconds": 162.0
+        "seconds": 234.7
       }
     }
   ],
-  "ok": false
+  "ok": true
 }
