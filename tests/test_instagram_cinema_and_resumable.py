@@ -623,6 +623,36 @@ class PaintedReelRoutingTests(unittest.TestCase):
 
 
 class DialogueMixTests(unittest.TestCase):
+    def test_every_painted_reel_moves_and_its_people_speak(self):
+        from scripts.ig_framebyframe_engine import SPEAKERS
+
+        for story in sorted((ROOT / "instagram/production/keyframes").glob("*/scenes.json")):
+            scenes = json.loads(story.read_text(encoding="utf-8"))
+            with self.subTest(story.parent.name):
+                lines = [s["voice"] for s in scenes if s.get("voice")]
+                self.assertGreaterEqual(len(lines), 2)
+                self.assertTrue(all(v["speaker"] in SPEAKERS for v in lines))
+                self.assertTrue(all(s.get("sway") for s in scenes), "a painting may not stand still")
+                self.assertTrue(all((story.parent / s["frame"]).is_file() for s in scenes))
+
+    def test_land_passes_the_window_and_the_people_stay(self):
+        import importlib.util
+
+        import numpy as np
+
+        from scripts.ig_framebyframe_engine import SIZE, _Ride
+
+        if importlib.util.find_spec("scipy") is None:
+            self.skipTest("scipy is unavailable")
+        frame = np.random.default_rng(1).uniform(0, 255, (SIZE[1], SIZE[0], 3)).astype(np.float32)
+        frame[:, :600] = 90
+        ride = _Ride({"panes": [[[700, 200], [1079, 200], [1079, 900], [700, 900]]],
+                      "bands": [[0, 0], [400, 60], [650, 240]]}, frame)
+        a, b = ride.paint(frame, 0), ride.paint(frame, 45)
+        self.assertLess(np.abs(a[:, :600] - b[:, :600]).max(), 1)
+        self.assertLess(np.abs(a[250:370, 720:1060] - b[250:370, 720:1060]).max(), 1, "the far sky stays")
+        self.assertGreater(np.abs(a[700:850, 720:1060] - b[700:850, 720:1060]).mean(), 5, "near land moves")
+
     def test_scene_voice_clip_is_mixed_into_the_reel(self):
         import importlib.util
         import math

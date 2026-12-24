@@ -180,11 +180,77 @@ class _Afloat:
         return np.asarray(canvas, dtype=np.float32)
 
 
+class _Ride:
+    """A moving bus or train: the land goes past the window while the cabin rattles.
+
+    Spec: {"panes": [[[x, y], ...], ...] in pixels of the finished frame, traced around the
+    people; "bands": [[y, speed], ...] from the far land to the near, speed in pixels a
+    second}. Near land passes faster than far land, so it is depth and not a sliding photo.
+    """
+
+    def __init__(self, spec: dict, frame: np.ndarray) -> None:
+        from PIL import ImageDraw, ImageFilter
+        from scipy.ndimage import uniform_filter1d
+
+        mask = Image.new("L", SIZE, 0)
+        for pane in spec["panes"]:
+            ImageDraw.Draw(mask).polygon([tuple(p) for p in pane], fill=255)
+        glass = np.asarray(mask) > 0
+        self.mask = np.asarray(mask.filter(ImageFilter.GaussianBlur(2)), dtype=np.float32) / 255
+        rows, cols = np.nonzero(glass)
+        self.y0, self.y1, self.x0 = int(rows.min()), int(rows.max()) + 1, int(cols.min())
+        land = frame[self.y0:self.y1, self.x0:].copy()
+        seen = glass[self.y0:self.y1, self.x0:]
+        for y in range(land.shape[0]):
+            # Behind the people and the bars the land goes on: mirror what is visible in this row.
+            xs = np.nonzero(seen[y])[0]
+            if len(xs) > 1:
+                at = np.abs((np.arange(land.shape[1]) - xs[-1])) % (2 * (len(xs) - 1))
+                land[y] = land[y][xs[len(xs) - 1 - np.minimum(at, 2 * (len(xs) - 1) - at)]]
+        filled = np.nonzero(seen.sum(1) > 1)[0]
+        for y in np.nonzero(seen.sum(1) <= 1)[0]:
+            land[y] = land[filled[np.argmin(np.abs(filled - y))]]
+        loop = np.concatenate([land, land[:, ::-1]], axis=1)
+        self.bands = []
+        ys = np.arange(self.y0, self.y1)
+        edges = [float(b[0]) for b in spec["bands"]] + [1e9]
+        for n, (_, speed) in enumerate(spec["bands"]):
+            near = np.clip((edges[n + 1] + 14 - ys) / 28, 0, 1)
+            far = np.ones(len(ys)) if n == 0 else np.clip((ys - edges[n] + 14) / 28, 0, 1)
+            blur = max(1, int(speed / FPS))
+            strip = uniform_filter1d(loop, blur, axis=1, mode="wrap") if blur > 1 else loop
+            self.bands.append((float(speed), strip, (near * far)[:, None, None].astype(np.float32)))
+
+    def paint(self, frame: np.ndarray, t: int) -> np.ndarray:
+        clock = t / FPS
+        jolt = 1.3 * np.sin(clock * 11) + 1.1 * np.sin(clock * 17.3 + 1) + 2.2 * max(0.0, np.sin(clock * 1.9)) ** 12 * np.sin(clock * 23)
+        up = int(np.floor(jolt))
+        part = jolt - up
+
+        def rattle(a: np.ndarray) -> np.ndarray:
+            rows = np.arange(a.shape[0])
+            return a[np.clip(rows + up, 0, len(rows) - 1)] * (1 - part) + a[np.clip(rows + up + 1, 0, len(rows) - 1)] * part
+
+        cabin, mask = rattle(frame), rattle(self.mask)[self.y0:self.y1, self.x0:, None]
+        width = cabin.shape[1] - self.x0
+        land = 0.0
+        for speed, strip, share in self.bands:
+            gone = speed * clock
+            first = int(gone)
+            at = (first + np.arange(width + 1)) % strip.shape[1]
+            piece = strip[:, at]
+            land = land + share * (piece[:, :-1] * (1 - gone + first) + piece[:, 1:] * (gone - first))
+        cabin[self.y0:self.y1, self.x0:] = cabin[self.y0:self.y1, self.x0:] * (1 - mask) + land * mask
+        return cabin.astype(np.float32)
+
+
 # Free neural voices for a line a character says inside the scene.
 SPEAKERS = {
     "man": ("hi-IN-MadhurNeural", "-8%", "-4Hz"),
     "boy": ("hi-IN-SwaraNeural", "+8%", "+38Hz"),
     "woman": ("hi-IN-SwaraNeural", "-4%", "+0Hz"),
+    "girl": ("hi-IN-SwaraNeural", "+6%", "+30Hz"),
+    "grandmother": ("hi-IN-SwaraNeural", "-16%", "-16Hz"),
 }
 
 
@@ -287,6 +353,7 @@ def render(frames: list[Path], holds: list[float], bounce: bool, out: Path,
     holds = [max(h, 8 / FPS + _seconds(clips[i]) + 0.35) if i in clips else h for i, h in enumerate(holds)]
     afloat = [_Afloat(sc["float"], p.parent, h) if sc.get("float") else None
               for sc, p, h in zip(scenes, frames, holds)]
+    rides = [_Ride(sc["ride"], cache[p]) if sc.get("ride") else None for sc, p in zip(scenes, frames)]
     counts = [max(1, round(h * FPS)) for h in holds]
     total = sum(counts)
     rain = _Rain(np.random.default_rng(7))
@@ -297,6 +364,8 @@ def render(frames: list[Path], holds: list[float], bounce: bool, out: Path,
         fr = cache[frames[i]].copy()
         if afloat[i]:
             fr = afloat[i].clear(fr)
+        if rides[i]:
+            fr = rides[i].paint(fr, t)
         if sc.get("sway"):
             fr = _sway(fr, t, sc["sway"])
         if sc.get("ripple_top") is not None:
