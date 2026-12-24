@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-24T13:59:33+00:00",
+  "updated_at_utc": "2026-12-24T14:27:55+00:00",
   "ok": true,
   "repository_ok": true,
   "cloud_host": {
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-24T13:59:25.336239+00:00",
+    "generated_at_utc": "2026-12-24T14:27:49.547488+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -82,13 +82,13 @@
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
     "tracked_videos": 43,
-    "total_video_views": 2584
+    "total_video_views": 2586
   },
   "live_signal_count": 7,
   "top_live_signals": [
     {
       "source": "Space.com",
-      "title": "On this day in space! Dec. 24, 1978: The Soviet Union's Venera 11 lands on Venus but took no pictures"
+      "title": "Emmy-winning puppeteer John Tartaglia on filming at the Kennedy Space Center for 'Fraggle Rock: A Holiday Gift"
     },
     {
       "source": "Phys.org Space",
@@ -112,7 +112,7 @@
     },
     {
       "source": "Space.com",
-      "title": "6 skywatching highlights that made 2026 unforgettable"
+      "title": "On this day in space! Dec. 24, 1978: The Soviet Union's Venera 11 lands on Venus but took no pictures"
     }
   ],
   "honesty_boundaries": {
