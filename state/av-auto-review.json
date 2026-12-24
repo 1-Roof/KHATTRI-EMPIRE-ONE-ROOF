@@ -1,17 +1,17 @@
 {
  "schema": "AV_AUTO_REVIEW_V1",
- "updated_at_utc": "2026-12-24T11:44:13+00:00",
+ "updated_at_utc": "2026-12-24T14:26:14+00:00",
  "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
  "latest": {
   "ch3": {
    "lane": "ch3",
    "video": "review-copy.mp4",
    "video_sha256": "724f2309dda7efc78c949ef8182f2a28b2b07130cc6105e4823525678f5ed5bd",
-   "reviewed_at_utc": "2026-12-24T11:32:20+00:00",
+   "reviewed_at_utc": "2026-12-24T14:15:02+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429, gemini-3.5-flash-lite: http_503, gemini-3.1-flash-lite: http_503",
+   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429",
    "fooled_models": [],
    "views_passed": 0,
    "views": {
@@ -135,64 +135,72 @@
   "instagram": {
    "lane": "instagram",
    "video": "review-copy.mp4",
-   "video_sha256": "481c5895029ce7a171e5c9ed09da41cb78d901564674e0df1557b1dd3709107e",
-   "reviewed_at_utc": "2026-12-24T11:33:56+00:00",
+   "video_sha256": "b0dfbbf9dcc3254178596f48f1de3bb4201c6be5a4dcc7163d9e5d2bca88c35b",
+   "reviewed_at_utc": "2026-12-24T14:16:44+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 1 settled; the next run carries on. gemini-3.8-flash: http_429, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429, gemini-3.5-flash-lite: http_503",
+   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429",
    "fooled_models": [],
    "views_passed": 0,
    "views": {
     "picture": {
-     "verdict": "fail",
-     "finding": "The video is a slideshow of static images rather than a dynamic video. It relies on simple animation effects over still pictures to create movement, which does not meet the criteria for a high-quality video.",
+     "verdict": "provisional",
+     "finding": "The video presents AI-generated anime-style images depicting a nostalgic story about a paper boat and childhood. The text and visuals remain stable throughout the short clip.",
      "timestamps": [
-      0.0,
-      19.0
+      3.0,
+      7.0,
+      10.0,
+      14.0,
+      16.0
      ],
-     "fix": "Use actual video footage or more sophisticated animation techniques to create a more engaging and dynamic visual experience.",
-     "model": "gemini-3.1-flash-lite"
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
     },
     "sound": {
      "verdict": "provisional",
-     "finding": "The video uses a consistent, calming piano soundtrack that perfectly matches the nostalgic and slightly melancholic tone of the visuals. The audio quality is clear and free of any distracting artifacts or volume inconsistencies.",
+     "finding": "The video features clear Hindi voiceover and background music that fits the nostalgic and melancholic tone.",
      "timestamps": [
-      0.0,
-      19.0
+      3.0
      ],
      "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "model": "gemini-3.5-flash-lite"
     },
     "story": {
      "verdict": "provisional",
-     "finding": "The video contrasts the weariness of adulthood with the simple joys of childhood by showing a man reflecting on his past while holding a paper boat. It effectively uses animation to evoke nostalgia and emotional depth, concluding with a poignant question about when the viewer last experienced such simple happiness.",
+     "finding": "The video tells a nostalgic story about a 26-year-old man reflecting on his childhood through a paper boat he finds in the rain. The narrative flows smoothly from the present scene to the flashback and back, delivering an emotional payoff about holding onto childhood innocence. The pacing and audio enhance the reflective mood effectively.",
      "timestamps": [
-      0.0,
-      19.0
+      3.0,
+      7.0,
+      10.0,
+      14.0,
+      16.0
      ],
      "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "model": "gemini-3.5-flash-lite"
     },
     "reference_match": {
      "verdict": "provisional",
-     "finding": "The video consists of animated scenes with text overlays and background music. There is no narration or voice-over present, adhering to the channel's guidelines.",
+     "finding": "The video shows animated scenes depicting an adult reflecting on childhood while sitting on a balcony in the rain. It includes in-scene dialogue and music without any narration, perfectly matching the channel brief.",
      "timestamps": [
-      0.0,
-      19.0
+      3.0,
+      10.0,
+      16.0
      ],
      "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "model": "gemini-3.5-flash-lite"
     },
     "outsider": {
      "verdict": "provisional",
-     "finding": "The video uses a nostalgic and reflective theme to connect with the viewer's childhood memories. The transition between the adult's current state and the child's past is smooth and emotionally resonant, making it engaging to watch until the end.",
+     "finding": "The video shows a melancholic nostalgic scene switching between an adult man and his childhood memories with a paper boat. The audio features gentle rain effects and spoken Hindi narration, creating an emotional atmosphere. The pacing and visuals are compelling enough to keep a viewer engaged until the end.",
      "timestamps": [
-      0.0,
-      19.0
+      3.0,
+      7.0,
+      14.0,
+      16.0
      ],
      "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "model": "gemini-3.5-flash-lite"
     }
    },
    "gates_passed": 5,
@@ -221,15 +229,15 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 19.4,
+    "seconds": 24.37,
     "size": [
      1080,
      1920
     ],
     "fps": 30.0,
     "has_audio": true,
-    "lufs": -14.1,
-    "true_peak_db": -3.2,
+    "lufs": -13.5,
+    "true_peak_db": -2.1,
     "silent": [],
     "frozen": [],
     "black": []
@@ -240,26 +248,19 @@
   },
   "ch1": {
    "lane": "ch1",
-   "video": "fundamental-attribution-error-long-0.mp4",
-   "video_sha256": "26bdf3b73b9cefe26d693d7870fd33ec1418eb8746e71b4f1bd3569b42fb8416",
-   "reviewed_at_utc": "2026-12-24T11:37:58+00:00",
+   "video": "halo-effect-long-0.mp4",
+   "video_sha256": "5661b4df5c4e0e98bf32c18019ac7af34c8d5efebfc62e3fbb776edf51f8325f",
+   "reviewed_at_utc": "2026-12-24T14:20:19+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 1 settled; the next run carries on. gemini-3.8-flash: http_429, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429",
-   "fooled_models": [
-    {
-     "model": "gemini-3.5-flash-lite",
-     "moves": "nothing",
-     "hears": "This is Unfortunately Human.",
-     "finding": "The video displays a static image of a dead tree against a cloudy sky with the text 'This is Unfortunately Human.' The audio clearly matches the spoken text without issues."
-    }
-   ],
+   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429, gemini-3.5-flash-lite: http_503",
+   "fooled_models": [],
    "views_passed": 0,
    "views": {
     "picture": {
      "verdict": "provisional",
-     "finding": "The video is a well-produced, informative slideshow that uses static images to illustrate the concept of the fundamental attribution error. The narration is clear and the text overlays are easy to read and well-timed.",
+     "finding": "The video is a well-produced, 3D animated educational clip that explains the halo effect. The animation is smooth, the text is clear and readable, and the audio is high-quality.",
      "timestamps": [
       0.0,
       105.0
@@ -269,7 +270,7 @@
     },
     "sound": {
      "verdict": "provisional",
-     "finding": "The video is a series of still images with a voiceover explaining the fundamental attribution error. The audio is clear and consistent throughout the video, and the images are relevant to the topic being discussed.",
+     "finding": "The video features a clear, professional voiceover that perfectly matches the animated visuals. The audio quality is high, with no background noise or technical issues, and the pacing is well-suited to the educational content.",
      "timestamps": [
       0.0,
       105.0
@@ -279,27 +280,29 @@
     },
     "story": {
      "verdict": "provisional",
-     "finding": "The video explains the fundamental attribution error, which is the tendency to overemphasize personality traits when judging others' behavior while underestimating situational factors. It uses various static images to illustrate this concept and suggests that recognizing this bias can help us be more understanding of others. The video is well-structured and provides a clear explanation of the topic.",
+     "finding": "The video uses 3D animation to illustrate the 'halo effect,' a cognitive bias where positive first impressions lead to unwarranted trust in a person's competence and integrity. It explains that recognizing this pattern helps to neutralize its influence, emphasizing the importance of evaluating track records over presentation.",
      "timestamps": [
+      0.0,
       105.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "reference_match": {
-     "verdict": "fail",
-     "finding": "The video consists entirely of static images with text overlays, which violates the requirement for cinematic storytelling with moving pictures. It functions more like a presentation or slideshow than a video.",
+     "verdict": "provisional",
+     "finding": "The video is a high-quality 3D animation that fits the dark-psychology cinematic storytelling style requested. It uses a consistent character and theme to explain the halo effect, avoiding static slideshows.",
      "timestamps": [
       0.0,
       105.0
      ],
-     "fix": "Replace the static images with dynamic, cinematic footage that illustrates the concepts being discussed.",
+     "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "outsider": {
      "verdict": "provisional",
-     "finding": "The video provides a clear and concise explanation of a psychological concept, using relevant imagery to illustrate the points. The pacing is steady, and the audio is easy to understand, making it an engaging and informative watch.",
+     "finding": "The video uses a consistent 3D animation style to illustrate the concept of the 'halo effect' and how it influences our perception of others. The narration is clear and directly addresses the viewer, making the complex psychological concept easy to understand.",
      "timestamps": [
+      0.0,
       105.0
      ],
      "fix": "",
@@ -324,7 +327,7 @@
      "ok": true,
      "score": 80,
      "reasons": [],
-     "producer_graded_at_utc": "2026-12-24T11:11:33.050255+00:00"
+     "producer_graded_at_utc": "2026-12-24T14:01:34.201633+00:00"
     },
     "language": {
      "ok": true,
@@ -333,7 +336,7 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 105.42,
+    "seconds": 105.67,
     "size": [
      1920,
      1080
@@ -345,28 +348,92 @@
     "silent": [],
     "frozen": [
      [
-      0.88,
-      1.46
+      0.46,
+      1.38
      ],
      [
-      1.54,
-      2.25
+      2.67,
+      3.17
      ],
      [
-      7.12,
-      7.62
+      5.33,
+      5.92
      ],
      [
-      77.29,
-      77.96
+      7.67,
+      8.17
      ],
      [
-      86.67,
-      87.17
+      27.33,
+      28.04
      ],
      [
-      90.0,
-      90.5
+      30.62,
+      31.21
+     ],
+     [
+      37.25,
+      37.75
+     ],
+     [
+      38.71,
+      39.21
+     ],
+     [
+      39.21,
+      39.75
+     ],
+     [
+      42.83,
+      43.46
+     ],
+     [
+      43.46,
+      44.0
+     ],
+     [
+      44.04,
+      44.75
+     ],
+     [
+      44.96,
+      45.58
+     ],
+     [
+      45.58,
+      46.12
+     ],
+     [
+      46.67,
+      47.33
+     ],
+     [
+      63.54,
+      64.04
+     ],
+     [
+      65.25,
+      65.92
+     ],
+     [
+      66.42,
+      67.46
+     ],
+     [
+      69.12,
+      69.83
+     ],
+     [
+      69.83,
+      70.38
+     ],
+     [
+      74.29,
+      74.83
+     ],
+     [
+      75.67,
+      76.42
      ]
     ],
     "black": []
@@ -377,37 +444,45 @@
   },
   "ch1_short": {
    "lane": "ch1_short",
-   "video": "fundamental-attribution-error-short-1.mp4",
-   "video_sha256": "2c0eb6a0b4c344542bba75e52aa4807a35b4a0810e2f8c0739b9bd24dabc57bf",
-   "reviewed_at_utc": "2026-12-24T11:40:28+00:00",
+   "video": "halo-effect-short-1.mp4",
+   "video_sha256": "37af61690dbccd1aba35b0553beb630dd3eadc101b1267e60d5685744e3b54f5",
+   "reviewed_at_utc": "2026-12-24T14:22:27+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.5-flash-lite: http_503",
-   "fooled_models": [],
+   "review_note": "5/5 views done, 0 settled; the next run carries on. ",
+   "fooled_models": [
+    {
+     "model": "gemini-3.5-flash-lite",
+     "moves": "a person in a coat standing in front of a mirror",
+     "hears": "How one impressive trait",
+     "finding": "The video shows a 3D animated character standing in front of a mirror with captions at the bottom. The audio is clear and starts with the phrase 'How one impressive trait'."
+    }
+   ],
    "views_passed": 0,
    "views": {
     "picture": {
      "verdict": "provisional",
-     "finding": "The video presents an educational topic with moving text overlays on various still background images.",
+     "finding": "The video is a well-produced, coherent animation that illustrates the concept of the halo effect. The visual style is consistent throughout, and the text overlays are clear and readable.",
      "timestamps": [
-      0.0
+      0.0,
+      39.0
      ],
      "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.1-flash-lite"
     },
     "sound": {
      "verdict": "provisional",
-     "finding": "The video features a clear, calm narration discussing the fundamental attribution error. The sound quality is balanced with no noticeable flaws.",
+     "finding": "The video features a clear, professional voiceover explaining the halo effect. The audio quality is consistent throughout, with no distracting background noise or technical issues.",
      "timestamps": [
       0.0
      ],
      "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.1-flash-lite"
     },
     "story": {
      "verdict": "provisional",
-     "finding": "The video effectively explains the fundamental attribution error by contrasting how we judge others' mistakes versus our own. It uses a series of simple, relevant visuals to illustrate the concept, making it easy to understand. The narration is clear and the message is concise, providing a thoughtful and engaging explanation of this psychological phenomenon.",
+     "finding": "The video explains how the halo effect causes people to mistakenly trust others based on superficial traits like confidence and appearance rather than actual evidence of character. It uses a 3D animated character to illustrate how presentation can be misleading and emphasizes the importance of looking at a person's track record instead.",
      "timestamps": [
       39.0
      ],
@@ -416,21 +491,19 @@
     },
     "reference_match": {
      "verdict": "provisional",
-     "finding": "The video effectively uses cinematic, animated visuals to illustrate the psychological concept of the fundamental attribution error. The narration is clear and directly relates to the dark psychology theme, maintaining a consistent tone throughout the 39.6-second duration.",
+     "finding": "The video features a 3D animated character in a suit and red scarf, moving in various scenes, accompanied by a male voiceover explaining the halo effect. The video is consistent with the dark-psychology cinematic storytelling style requested.",
      "timestamps": [
       0.0,
-      7.0,
-      15.0,
-      21.0,
-      27.0
+      39.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "outsider": {
      "verdict": "provisional",
-     "finding": "The video is a well-produced, informative piece that explains a psychological concept clearly. The combination of relevant visuals and narration makes the content engaging and easy to follow. I would watch it to the end because it provides valuable insight into human behavior.",
+     "finding": "The video is a well-produced, informative, and engaging explanation of the halo effect. The use of 3D animation and clear, concise narration makes the concept easy to understand and keeps the viewer's attention throughout the entire 39.6-second duration.",
      "timestamps": [
+      0.0,
       39.0
      ],
      "fix": "",
@@ -455,7 +528,7 @@
      "ok": true,
      "score": 65,
      "reasons": [],
-     "producer_graded_at_utc": "2026-12-24T11:14:45.136720+00:00"
+     "producer_graded_at_utc": "2026-12-24T14:06:43.185998+00:00"
     },
     "language": {
      "ok": true,
@@ -464,7 +537,7 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 39.63,
+    "seconds": 39.58,
     "size": [
      1080,
      1920
@@ -472,36 +545,32 @@
     "fps": 24.0,
     "has_audio": true,
     "lufs": -14.3,
-    "true_peak_db": -1.5,
+    "true_peak_db": -1.6,
     "silent": [],
     "frozen": [
      [
-      18.04,
-      18.67
+      0.5,
+      1.17
      ],
      [
-      24.33,
-      25.0
+      12.42,
+      13.17
      ],
      [
-      25.58,
-      26.12
+      15.5,
+      16.17
      ],
      [
-      26.79,
-      27.33
+      16.17,
+      16.75
      ],
      [
-      30.83,
-      31.38
+      23.21,
+      23.83
      ],
      [
-      31.67,
-      32.21
-     ],
-     [
-      35.79,
-      36.29
+      39.0,
+      39.58
      ]
     ],
     "black": []
@@ -514,7 +583,7 @@
    "lane": "ch2",
    "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
    "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
-   "reviewed_at_utc": "2026-12-24T11:44:13+00:00",
+   "reviewed_at_utc": "2026-12-24T14:26:14+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",

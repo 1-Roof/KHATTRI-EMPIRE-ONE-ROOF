@@ -1,6 +1,6 @@
 {
  "schema": "EMPIRE_GATE_SWEEP_V1",
- "generated_at_utc": "2026-12-24T11:26:56+00:00",
+ "generated_at_utc": "2026-12-24T14:13:26+00:00",
  "found": 120,
  "counts": {
   "PASS": 80,
@@ -105,7 +105,7 @@
   {
    "gate": "ch1_control_gate",
    "lane": "CH1_UNFORTUNATELY_HUMAN",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -141,7 +141,7 @@
   {
    "gate": "ch1_v10_package_gate",
    "lane": "CH1_UNFORTUNATELY_HUMAN",
-   "seconds": 0.2,
+   "seconds": 0.3,
    "verdict": "PASS"
   },
   {
@@ -320,7 +320,7 @@
   {
    "gate": "empire_capability_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 9.4,
+   "seconds": 10.4,
    "verdict": "PASS"
   },
   {
@@ -410,7 +410,7 @@
   {
    "gate": "free_local_preflight",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 24.1,
+   "seconds": 25.1,
    "verdict": "PASS"
   },
   {
@@ -485,7 +485,7 @@
   {
    "gate": "mobile_ui_safe_zone_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -497,7 +497,7 @@
   {
    "gate": "overall_empire_score",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 30.3,
+   "seconds": 32.6,
    "verdict": "PASS"
   },
   {
@@ -573,7 +573,7 @@
   {
    "gate": "publish_gate_drift_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 2.2,
+   "seconds": 2.3,
    "verdict": "PASS"
   },
   {
@@ -591,7 +591,7 @@
   {
    "gate": "recovery_delta_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
@@ -609,7 +609,7 @@
   {
    "gate": "resume_ledger_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.5,
+   "seconds": 0.4,
    "verdict": "PASS"
   },
   {
@@ -669,7 +669,7 @@
   {
    "gate": "snapshot_budget_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.2,
+   "seconds": 1.2,
    "verdict": "PASS"
   },
   {
@@ -687,7 +687,7 @@
   {
    "gate": "strict_line_progression_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.8,
    "verdict": "FAIL",
    "reason": "exit=1: contract Golu identity drift; Golu identity differs from owner casting lock; Golu exact take was silently selected",
    "maker": "one_roof_core",
@@ -726,7 +726,7 @@
   {
    "gate": "ultimate_workboard_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 1.6,
+   "seconds": 1.5,
    "verdict": "PASS"
   },
   {
