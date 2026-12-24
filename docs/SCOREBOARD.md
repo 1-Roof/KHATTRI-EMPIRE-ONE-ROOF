@@ -1,6 +1,6 @@
 # Scoreboard — one page, no black boxes
 
-Generated: `2026-12-24T19:54:37+00:00`
+Generated: `2026-12-24T21:07:08+00:00`
 
 ## Three numbers, three different questions
 
@@ -8,7 +8,7 @@ Generated: `2026-12-24T19:54:37+00:00`
 |---|---|---|
 | 🏗️ Build health | **100%** | code, gates, tests theek hain? |
 | 🎯 Mission | **48%** | business goal pura hua? |
-| ⚡ Live 24/7 | **89.5%** | kitni lanes bina laptop chali aur pass hui? (free schedule, guarantee nahi) |
+| ⚡ Live 24/7 | **78.9%** | kitni lanes bina laptop chali aur pass hui? (free schedule, guarantee nahi) |
 
 Numbers alag hain kyunki sawaal alag hain. Koi bhi number doosre ko replace nahi karta.
 
@@ -36,7 +36,7 @@ CH2 review: **8/15** checks pass · master videos in repo: **0**
 - container live: `True`
 - contracts valid: `True`
 - state: `ONE_ROOF_CONTRACTS_VALID_NOT_LIVE`
-- observed: `2026-12-24T19:54:36.288391Z`
+- observed: `2026-12-24T21:07:06.993586Z`
 - no-laptop checkpoints: `10/10`
 
 ## Channels
