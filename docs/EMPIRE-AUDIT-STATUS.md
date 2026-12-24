@@ -39,28 +39,28 @@ Owner ek hi GO dega, tab jab setup ready aur chalta hua saabit ho. Usse pehle ko
 | 5 A/V review + 5 quality gates | Sirf hisaab lagane wala code | Video koi khud nahi dekhta tha | Free Gemini 5 alag blind baar; pehle kharab clip pakadni hoti hai |
 | Trading GO message | Band shart ke bina GO ki baat karta tha | One-time rule ke khilaf | `may_ask_owner` true hone tak chup |
 
-### Main par asli run (2026-12-24, 10:50 UTC tak)
+### Main par asli run (2026-12-24, 14:26 UTC tak)
 
 | Cheez | Asli nateeja | Saboot |
 |---|---|---|
-| Lanes | 16/19 live. Fail: CH2 (pre-render gate), TOKEN (Meta login). CH1-publish band hai | `docs/WORKFLOW-HEARTBEAT.md`, 10:28 UTC |
+| Lanes | 16/19 live. Fail: CH2 (pre-render gate), TOKEN (Meta login). CH1-publish band hai | `docs/WORKFLOW-HEARTBEAT.md`, 13:06 UTC |
 | Catch-up | 3 ruki hui lanes khud chalayi | [51465684032](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51465684032) |
 | Orchestrator | 7/7 lanes. Sirf jaanch aur sujhav; fix khud execute nahi karta | [51474825694](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51474825694) |
 | Free fallback | Saabit: Gemini aur bina key wala brain, dono ne jawab diya; Gemini band ho toh doosra sambhalta hai. Orchestrator ke andar yeh badlaav abhi live nahi dekha: To verify | [51527128300](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51527128300) |
-| Gates | 120 mile: 80 PASS, 8 FAIL, 1 unwired; 31 video/tool/purane | [51565522636](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51565522636) |
+| Gates | 120 mile: 80 PASS, 8 FAIL, 1 unwired; 31 video/tool/purane | [51601875225](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51601875225) |
 | Gate sweep ka schedule | Apne cron se chala, saabit | [51528357753](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51528357753) |
 | Apna schedule | Free tier par GitHub kai baar chhod deta hai: orchestrator 24 h mein 6.1 h tak chup raha, plan 30 min ka hai | `docs/WORKFLOW-HEARTBEAT.md` |
 | GO | 2/8 sharten poori (publish band, do free AI). `may_ask_owner` false | `state/owner-go-readiness.json` |
 
-A/V review ka nateeja har 6 ghante badalta hai, live file: `state/av-auto-review.json`. Sweep [51565522636](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51565522636) mein paanchon videos poori dekhi gayi:
+A/V review ka nateeja har 6 ghante badalta hai, live file: `state/av-auto-review.json`. Sweep [51601875225](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51601875225) mein, naye CH1 aur Instagram ke saath, paanchon videos poori dekhi gayi:
 
 | Video | 5 A/V view | 5 quality gate | Kya pakda |
 |---|---|---|---|
-| CH1 long | 4, kachcha | 5 | Photo slideshow. Bade model ne pehli tasveer par "© Rahul Dutta" ka naam bhi dekha tha |
-| CH1 short | 4, kachcha | 5 | Photo slideshow |
+| CH1 long | 5, kachcha | 5 | Photo hati, 3D chalte scene (#836, #837). Run [51596137219](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51596137219): luxury gate 5.1 tasveer/min (zaroorat 2.0). Pehle run [51587917529](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51587917529) ko isi gate ne 1.7 par roka tha |
+| CH1 short | 5, kachcha | 5 | Wahi run: 2 short, 10.6 aur 13.7 tasveer/min (zaroorat 4.0) |
 | CH2 EP01 | 4, kachcha | 1 | Hilna-dulna kam; 449 s ki jagah 315-345 s, 720p, awaaz dheemi. Bade model ne 1:58 par AI kharabi, 5:32 par galat speaker tag dekha |
-| CH3 | 3, kachcha | 5 | Awaaz robotic, dreamy space story jaisa nahi |
-| Instagram | 5, kachcha | 5 | Isi file par bade model ne pehle bola tha: scene mein dialogue nahi. Isliye pass nahi maana |
+| CH3 | 5, kachcha | 5 | Purani file, badli nahi. Pichhle sweep mein isi par robotic awaaz ki shikayat thi, isliye pass nahi maana |
+| Instagram | 5, kachcha | 5 | Kaagaz ki naav wali nayi reel: scene mein 3 dialogue, pani par chalti naav (run [51587922600](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51587922600)) |
 | Facebook | — | — | Koi video nahi mila |
 
 **Kachcha** = chhote free model (Lite) ka pass. Woh pass tab tak nahi gina jata jab tak bada free model (Flash) bhi pass na kare. Flash ki roz ki limit chhoti hai, isliye pakka nateeja aane mein kuch sweep lag sakte hain.
@@ -106,10 +106,10 @@ Laal gates jo sach mein laal hain: CH2 review adhura; CH2, CH3, Instagram, Faceb
 
 | Channel | Reference | Script | Awaaz / Audio | Video 60 FPS | Thumbnail | Gates pass | Saboot | Missing | Duplicates | Status | % (asli) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| CH1 Unfortunately Human | MEMORIA feel (likha hai, A/V naap nahi) | Engine hai | Engine hai | Missing (24 fps engine) | Drive par EP01 A/B/C | Publish band; har video par owner tap | `scripts/ch1_daily_autopilot.py` | Asli 60 fps, aaj ki poori A/V review | — | Partial | 0 |
+| CH1 Unfortunately Human | MEMORIA feel (likha hai, A/V naap nahi) | Engine hai | Engine hai | 3D chalte scene, 12 drawing/s, 24 fps par. Asli 60 fps Missing | Drive par EP01 A/B/C | Publish band; har video par owner tap | `scripts/ch1_daily_autopilot.py` | Asli 60 fps, aaj ki poori A/V review | — | Partial | 0 |
 | CH2 Toonbaazi | Hard Toonz (config theek) | EP01 hai | EP01 mein hai | Missing (24 fps, 449 s) | Drive par drafts | Nahi: pre-render gate rokta hai (run 51335568884) | `toonbaazi/output/tb-s01e01/` | Asli 60 fps, agla episode | PROFESSOR voice 2 copy | Partial | 0 |
 | CH3 Starlit Beyond Orbit | Space Between Stars | ESA ki khabar, NASA ka naam 0 baar | Hai | Missing (24 fps, 32.7 s) | To verify | NASA gate pass. Publish band | `python scripts/ch3_nasa_ban_gate.py`, run 51443426821 | Asli 60 fps, rights record. `config/channel-agent-teams.json` mein purana naam "Starlit Beyond Star" | Draft 2 copy (workflow khud banata hai) | Partial | 0 |
-| Instagram Memory Flix | 66 owner photos, 2 pilot videos | Hai | Scene dialogue + music clips | Missing (12 fps, 6.0 s) | To verify | Login toota | `instagram/production/rendered/IG-DAILY-LATEST.mp4` | Asli 60 fps, login | — | Partial | 0 |
+| Instagram Memory Flix | 66 owner photos, 2 pilot videos | Hai | Scene dialogue + music, narration nahi | 30 fps file, 24.4 s; asli 60 fps Missing | To verify | Login toota | `instagram/production/rendered/IG-DAILY-LATEST.mp4` | Asli 60 fps, login | — | Partial | 0 |
 | Facebook Toonbaazi | CH2 se alag | Notice-board script hai | Review copy | Missing | Missing | Nahi: login (run 51362000941) | `scripts/build_original_channel_shorts.py` | Page binding, owner GO, login | — | Partial | 0 |
 | Trading (paper-only) | — | — | — | — | — | Paper-only; asli order ka raasta nahi | `state/trading-paper-monitor.json`, `state/trading-paper-ledger.jsonl` (5 entries) | Lambi paper history | — | Done | 100 |
 
@@ -193,6 +193,7 @@ Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
 | 8 | Sync ne na overwrite kiya, na nayi copy banayi | Drive aur Dropbox folder: wahi 2 file, wahi id aur time | 2026-12-23 |
 | 9 | Delete-fail test (sirf test file) | Asli sync script, nakli cloud: 6 step, DELETE request 0, pehli file jaisi ki taisi | 2026-12-23 |
 | 10 | Dependabot #816, #817 | Merge #823, #824; hash PyPI se barabar | 2026-12-23 |
+| 12 | CH1 photo hata, Instagram mein dialogue | #836 (5404 test pass), #837; runs 51596137219, 51587922600 | 2026-12-24 |
 | 11 | #818 fail hota hai | run 51446082456; pip: Python 3.11 ke liye scipy 1.18.1 nahi hai | 2026-12-23 |
 
 ## 8. Rukavat — sirf owner kar sakta hai
@@ -213,6 +214,6 @@ Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
 | 3 | Render deploy ki jaanch | Agent | 1 January ke baad |
 | 4 | CH2 ka pre-render gate theek | Agent | Agla kaam |
 | 6 | CH3 ka andaaz aur naam Starlit Beyond Orbit ke hisaab se | Agent | Agla kaam |
-| 8 | CH1 tasveer par doosre ka naam/watermark ho toh pehle hi hatao | Agent | Agla kaam |
-| 7 | CH1 static photo ki jagah chalti tasveer; Instagram scene mein dialogue | Agent | Agla kaam |
+| 8 | CH1 mein doosre ka naam/watermark | Agent | Ho gaya: CH1 ab koi tasveer download nahi karta (#836) |
+| 7 | CH1 chalti tasveer; Instagram scene mein dialogue | Agent | Ho gaya, bade model ki A/V review baaki (#836, #837) |
 | 5 | Asli 60 fps frame-by-frame pilot | Agent | Agla kaam |

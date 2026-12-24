@@ -1,60 +1,8 @@
 [
- {
-  "frame": "s1.jpg",
-  "hold": 3.2,
-  "caption": "Nobody fights you for it anymore",
-  "rain": 0,
-  "steam": null,
-  "lamp": [
-   0.78,
-   0.18
-  ]
- },
- {
-  "frame": "s2.jpg",
-  "hold": 3.6,
-  "caption": "Ye window seat meri hai!",
-  "rain": 0,
-  "steam": null,
-  "lamp": [
-   0.85,
-   0.15
-  ],
-  "voice": "d1.mp3"
- },
- {
-  "frame": "s3.jpg",
-  "hold": 3.6,
-  "caption": "He always let you win",
-  "rain": 0,
-  "steam": null,
-  "lamp": [
-   0.88,
-   0.18
-  ]
- },
- {
-  "frame": "s4.jpg",
-  "hold": 3.8,
-  "caption": "Shehar alag sahi, seat teri hi hai.",
-  "rain": 0,
-  "steam": null,
-  "lamp": [
-   0.8,
-   0.2
-  ],
-  "voice": "d2.mp3"
- },
- {
-  "frame": "s5.jpg",
-  "hold": 4.4,
-  "caption": "Call kar lena, main ab bhi haar jaunga.",
-  "rain": 0,
-  "steam": null,
-  "lamp": [
-   0.8,
-   0.25
-  ],
-  "voice": "d3.mp3"
- }
+ {"frame": "s1.jpg", "hold": 3.4, "caption": "Nobody fights you for it anymore", "rain": 0, "steam": null, "ride": {"panes": [[[755, 470], [1080, 470], [1080, 975], [765, 815], [750, 715], [752, 612]]], "bands": [[0, 0], [585, 26], [680, 85], [790, 230]]}, "sway": [[0.47, 0.52, 0.13, 0, 3, 3.4], [0.4, 0.3, 0.07, 1.8, 0.8, 2.7]], "caption_top": 0.74},
+ {"frame": "s2.jpg", "hold": 3.2, "caption": "Ye window seat meri hai!", "rain": 0, "steam": null, "ride": {"panes": [[[785, 215], [1080, 95], [1080, 530], [785, 478]], [[800, 545], [1080, 600], [1080, 895], [968, 828], [978, 760], [958, 680], [900, 618], [830, 585]]], "bands": [[0, 8], [455, 34], [570, 90], [690, 250]]}, "sway": [[0.24, 0.36, 0.13, 3.5, 4, 1.3], [0.62, 0.42, 0.12, -3.5, 5, 1.1], [0.1, 0.6, 0.1, 0, 3, 2.2]], "voice": {"line": "ये विंडो सीट मेरी है!", "speaker": "girl"}, "caption_top": 0.74},
+ {"frame": "s3.jpg", "hold": 3.6, "caption": "He always let you win", "rain": 0, "steam": null, "ride": {"panes": [[[870, 208], [1080, 128], [1080, 925], [930, 862], [897, 800], [890, 740], [928, 650], [918, 560], [908, 490], [868, 425]]], "bands": [[0, 8], [455, 34], [570, 90], [690, 250]]}, "sway": [[0.3, 0.36, 0.13, 1.5, 3.5, 3.6], [0.62, 0.56, 0.12, 0, 3, 2.6], [0.66, 0.34, 0.1, 1.8, 2, 2.1]], "caption_top": 0.74},
+ {"frame": "s4.jpg", "hold": 3.4, "caption": "Different cities now. The seat stays empty.", "rain": 0, "steam": null, "ride": {"panes": [[[818, 400], [1080, 400], [1080, 812], [968, 772], [928, 700], [852, 618], [818, 545]]], "bands": [[0, 0], [505, 26], [590, 85], [690, 230]]}, "sway": [[0.62, 0.5, 0.12, 0, 3, 3.6], [0.52, 0.38, 0.06, 2, 1, 2.6]], "caption_top": 0.74},
+ {"frame": "s5.jpg", "hold": 2.6, "caption": "Bhaiya... window seat mil gayi.", "rain": 0, "steam": null, "ride": {"panes": [[[792, 430], [1080, 430], [1080, 712], [792, 638]], [[797, 702], [1080, 778], [1080, 985], [800, 850]]], "bands": [[0, 0], [555, 26], [660, 85], [790, 230]]}, "sway": [[0.42, 0.52, 0.13, 0, 3.2, 3.0], [0.45, 0.24, 0.09, 1.6, 2, 2.8]], "voice": {"line": "भैया... विंडो सीट मिल गई।", "speaker": "woman"}, "caption_top": 0.74},
+ {"frame": "s5.jpg", "hold": 4.0, "caption": "Woh seat hamesha teri thi, pagli.", "rain": 0, "steam": null, "ride": {"panes": [[[792, 430], [1080, 430], [1080, 712], [792, 638]], [[797, 702], [1080, 778], [1080, 985], [800, 850]]], "bands": [[0, 0], [555, 26], [660, 85], [790, 230]]}, "sway": [[0.42, 0.52, 0.13, 0, 3.2, 3.0], [0.45, 0.24, 0.09, 1.6, 2, 2.8]], "voice": {"line": "वो सीट हमेशा तेरी थी, पगली।", "speaker": "man"}, "caption_top": 0.74}
 ]
