@@ -1,7 +1,7 @@
 {
   "schema": "KHATTRI_EMPIRE_TOOLS_PROOF_V1",
-  "observed_at_utc": "2026-12-24T15:45:15+00:00",
-  "run_id": "51616777337",
+  "observed_at_utc": "2026-12-24T15:59:33+00:00",
+  "run_id": "51619342667",
   "working": [
     "router",
     "ffmpeg",
@@ -43,10 +43,10 @@
         "ok": true,
         "facts": {
           "answer": "GREEN",
-          "seconds": 1.3,
+          "seconds": 6.5,
           "keys_used": 0
         },
-        "seconds": 17.1
+        "seconds": 24.9
       }
     },
     {
@@ -63,7 +63,7 @@
           "different_frames": 62,
           "packets_unchanged": 62
         },
-        "seconds": 0.8
+        "seconds": 0.5
       }
     },
     {
@@ -79,7 +79,7 @@
           "frames": 24,
           "different_frames": 24
         },
-        "seconds": 7.1
+        "seconds": 5.9
       }
     },
     {
@@ -95,7 +95,7 @@
           "frames": 30,
           "different_frames": 30
         },
-        "seconds": 29.1
+        "seconds": 30.1
       }
     },
     {
@@ -111,7 +111,7 @@
           "frames": 60,
           "different_frames": 60
         },
-        "seconds": 60.8
+        "seconds": 60.5
       }
     },
     {
@@ -127,7 +127,7 @@
           "frames": 60,
           "different_frames": 60
         },
-        "seconds": 60.8
+        "seconds": 60.5
       }
     },
     {
@@ -151,7 +151,7 @@
           ],
           "last_word_ends": 2.132
         },
-        "seconds": 156.7
+        "seconds": 164.7
       }
     },
     {
@@ -163,9 +163,9 @@
         "proof": "chatterbox",
         "ok": true,
         "facts": {
-          "speech_seconds": 2.0
+          "speech_seconds": 2.4
         },
-        "seconds": 171.1
+        "seconds": 175.8
       }
     },
     {
@@ -180,7 +180,7 @@
           "mcp_tools": 14,
           "picture_bytes": 41185
         },
-        "seconds": 22.9
+        "seconds": 18.3
       }
     },
     {
@@ -195,7 +195,7 @@
           "picture_bytes": 831,
           "gpu": false
         },
-        "seconds": 83.7
+        "seconds": 70.3
       }
     },
     {
@@ -210,7 +210,7 @@
           "read": "one,two",
           "websites_visited": 0
         },
-        "seconds": 2.0
+        "seconds": 1.6
       }
     },
     {
@@ -298,7 +298,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 6.6
+        "seconds": 5.5
       }
     },
     {
@@ -344,7 +344,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 6.6
+        "seconds": 5.5
       }
     },
     {
@@ -390,7 +390,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 6.6
+        "seconds": 5.5
       }
     },
     {
@@ -436,7 +436,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 6.6
+        "seconds": 5.5
       }
     },
     {
@@ -482,7 +482,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 6.6
+        "seconds": 5.5
       }
     },
     {
@@ -528,7 +528,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 6.6
+        "seconds": 5.5
       }
     }
   ],
