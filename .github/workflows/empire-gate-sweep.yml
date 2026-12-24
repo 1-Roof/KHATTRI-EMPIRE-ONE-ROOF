@@ -48,7 +48,7 @@ jobs:
           set -euo pipefail
           # The canon gate reads every old version of this file; fetch them first.
           git log -p --full-history -- config/canon-continuity-registry.json > /dev/null
-          SNAPSHOT_BASE="$GITHUB_SHA" python3 scripts/empire_gate_sweep.py | tee "$RUNNER_TEMP/gates.txt"
+          SNAPSHOT_BASE="$(git rev-parse HEAD)" python3 scripts/empire_gate_sweep.py | tee "$RUNNER_TEMP/gates.txt"
           { echo '### Every gate'; echo '```'; cat "$RUNNER_TEMP/gates.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           echo "::notice title=GATES::$(head -1 "$RUNNER_TEMP/gates.txt")"
           # The preflight only says "tests failed"; name them so an agent can fix them.

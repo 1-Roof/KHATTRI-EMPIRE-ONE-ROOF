@@ -43,6 +43,8 @@ def convert(text: str, media: bool = False, branch: str = "") -> tuple[str, list
             block = re.sub(r"^( +)sparse-checkout: \|\n(?:\1 +.*\n)+", "", block, flags=re.M)
             block = re.sub(r"^ +sparse-checkout-cone-mode:.*\n", "", block, flags=re.M)
             load = f"{pad}- uses: {ACTION_USE}\n{pad}  with:\n{pad}    {LOGIN}\n" + f"{pad}    media: true\n" * media
+            load += f"{pad}    history: true\n" * ("fetch-depth: 0" in block)
+            block = re.sub(r"^ +(?:fetch-depth: 0|filter: blob:none|# Two gates read old commits.*)\n", "", block, flags=re.M)
             return block.rstrip("\n") + "\n" + load + "\n"
         for name, mode in (("upload", "keep"), ("download", "fetch")):
             if f"uses: actions/{name}-artifact@" in block:
@@ -62,8 +64,6 @@ def convert(text: str, media: bool = False, branch: str = "") -> tuple[str, list
     if branch:  # a rehearsal on another branch must take the same paths as main
         text = text.replace("github.ref_name == 'main'", f"github.ref_name == '{branch}'")
         text = text.replace("github.ref == 'refs/heads/main'", f"github.ref == 'refs/heads/{branch}'")
-    if "fetch-depth: 0" in text:
-        notes.append("reads git history, which the private files do not carry")
     if re.search(r"actions/(?:up|down)load-artifact@", text):
         notes.append("uses a public artifact")
     return text, notes

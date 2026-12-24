@@ -10,6 +10,9 @@ inputs:
   media:
     description: "true also loads the large media files"
     default: "false"
+  history:
+    description: "true also loads the old commits (or stores them, with pack)"
+    default: "false"
   name:
     description: Name of the kept result (keep)
   path:

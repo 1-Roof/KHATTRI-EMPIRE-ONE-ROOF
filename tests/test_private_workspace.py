@@ -153,6 +153,27 @@ class PrivateWorkspaceTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "shared"):
             ws.pack(self.drive, self.public)
 
+    def test_old_commits_come_along_when_asked(self):
+        first = ws.git("rev-parse", "HEAD", cwd=self.public).strip()
+        (self.public / "a.txt").write_text("two")
+        ws.git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qam", "y", cwd=self.public)
+        ws.git("config", "uploadpack.allowFilter", "true", cwd=self.public)
+        for _ in range(2):
+            ws.pack_history(self.drive, self.public.as_uri())
+        self.assertEqual(len(self.drive.kind("history")), 1)
+        ws.pack(self.drive, self.public)
+        temp, root = self.tmp / "h", self.tmp / "h/work"
+        root.mkdir(parents=True)
+        env = {"RUNNER_TEMP": str(temp), "GITHUB_ENV": str(temp / "env"), "GITHUB_RUN_ID": "h"}
+        with mock.patch.dict(os.environ, env):
+            ws.load(self.drive, root, False, True)
+        ws.git("merge-base", "--is-ancestor", first, "HEAD", cwd=root)
+        self.assertEqual(ws.git("show", f"{first}:a.txt", cwd=root), "one")
+        (root / "new.json").write_text("{}")
+        self.persist(root, env, "new.json")
+        self.save(env)
+        self.assertTrue((self.runner("after")[0] / "new.json").exists())
+
     def test_kept_results_come_back_with_the_layout_of_an_artifact(self):
         for name in ("run/out/a.mp4", "run/out/deep/b.json", "state/log.json"):
             (self.tmp / name).parent.mkdir(parents=True, exist_ok=True)

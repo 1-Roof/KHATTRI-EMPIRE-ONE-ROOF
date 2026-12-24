@@ -32,7 +32,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 API = "https://www.googleapis.com/drive/v3/files"
@@ -43,6 +43,10 @@ MEDIA_FROM = 2_500_000  # bytes; larger files travel in the media archive
 MIN_FILES = 500  # a skeleton checkout must never replace the real files
 MERGER = "scripts/git_persist_state.py"
 CHANGES = ".workspace-change.json"
+
+
+HISTORY_BLOBS = "400k"  # older versions of larger files stay out of the history archive
+HISTORY_DAYS = 28
 
 
 def git(*args: str, cwd: Path) -> str:
@@ -215,7 +219,8 @@ def pack(drive: Drive, root: Path, asof: str = "") -> None:
         raise SystemExit(f"only {len(rows)} files here: this is not the full workspace, nothing stored")
     if git("status", "--porcelain", cwd=root).strip():
         raise SystemExit("the checkout has changes; nothing stored")
-    big = [(meta, name) for meta, name in rows if (root / name).lstat().st_size >= MEDIA_FROM]
+    big = [(meta, name) for meta, name in rows  # a package is evidence for the hygiene gate, so it travels with the code
+           if (root / name).lstat().st_size >= MEDIA_FROM and not name.endswith(".zip")]
     names = {name for _, name in big}
     small = [name for _, name in rows if name not in names]
     tree = git("rev-parse", "HEAD^{tree}", cwd=root).strip()
@@ -246,7 +251,39 @@ def pack(drive: Drive, root: Path, asof: str = "") -> None:
     report(f"restore test passed: {len(rows)} files, tree {tree[:12]} equal; access: owner only; {drive.room()}")
 
 
-def load(drive: Drive, root: Path, media: bool) -> str:
+def pack_history(drive: Drive, source: str) -> None:
+    """Every commit of main with its small files, for the gates that check old commits."""
+    if any(h["createdTime"] > (datetime.now(timezone.utc) - timedelta(days=HISTORY_DAYS)).isoformat() for h in drive.kind("history")):
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        repo = Path(tmp) / "history"
+        git("clone", "-q", "--bare", "--single-branch", "--branch", "main", f"--filter=blob:limit={HISTORY_BLOBS}", source,
+            str(repo), cwd=Path(tmp))
+        tip, count = (git(*q, cwd=repo).strip() for q in (("rev-parse", "main"), ("rev-list", "--count", "main")))
+        git("remote", "remove", "origin", cwd=repo)
+        for mark in (repo / "objects/pack").glob("*.promisor"):
+            mark.unlink()
+        path = Path(tmp) / "history.tgz"
+        write_tar(path, repo, sorted(str(p.relative_to(repo)) for p in repo.rglob("*") if p.is_file() and "hooks" not in p.parts))
+        drive.put(path, f"history-{tip[:12]}.tar.gz", kind="history", tip=tip)
+        report(f"stored the history: {count} commits, {path.stat().st_size / 1e6:.1f} MB")
+
+
+def start_repository(drive: Drive, root: Path, history: bool) -> None:
+    if history:
+        item = drive.kind("history")[-1]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = drive.get(item, Path(tmp) / "history.tgz")
+            (root / ".git").mkdir()
+            unpack(path, root / ".git")
+        for folder in ("refs/heads", "refs/tags", "objects/info"):
+            (root / ".git" / folder).mkdir(parents=True, exist_ok=True)
+        git("config", "core.bare", "false", cwd=root)
+        git("config", "gc.auto", "0", cwd=root)  # tidying up would miss the files left out
+    git("init", "-q", "-b", "main", cwd=root)
+
+
+def load(drive: Drive, root: Path, media: bool, history: bool = False) -> str:
     temp = Path(os.environ["RUNNER_TEMP"])
     with tempfile.TemporaryDirectory(dir=temp) as tmp:
         item, changes = fetch(drive, Path(tmp), media)
@@ -254,11 +291,11 @@ def load(drive: Drive, root: Path, media: bool) -> str:
             shutil.rmtree(old) if old.is_dir() and not old.is_symlink() else old.unlink()
         for new in Path(tmp).iterdir():
             shutil.move(new, root / new.name)
-    git("init", "-q", "-b", "main", cwd=root)
+    start_repository(drive, root, history)
     git("config", "user.name", "github-actions[bot]", cwd=root)
     git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com", cwd=root)
     git("add", "-A", "-f", cwd=root)
-    git("commit", "-q", "-m", "Private workspace", cwd=root)
+    git("commit", "-q", "--allow-empty", "-m", "Private workspace", cwd=root)
     origin = temp / "private-origin.git"
     shutil.rmtree(origin, ignore_errors=True)
     git("clone", "-q", "--bare", str(root), str(origin), cwd=temp)
@@ -340,9 +377,11 @@ def main() -> int:
         drive, asof = Drive(login), ""
         if not (root / MERGER).is_file():  # only the skeleton here: join the stored changes into a new archive
             asof = load(drive, root, True)
+        elif os.environ.get("INPUT_HISTORY") == "true":
+            pack_history(drive, f"https://github.com/{os.environ['GITHUB_REPOSITORY']}.git")
         pack(drive, root, asof)
     elif mode == "load":
-        load(Drive(login), root, os.environ.get("INPUT_MEDIA") == "true")
+        load(Drive(login), root, os.environ.get("INPUT_MEDIA") == "true", os.environ.get("INPUT_HISTORY") == "true")
     elif mode == "keep":
         keep(Drive(login), root, os.environ["INPUT_NAME"], os.environ["INPUT_PATH"])
     elif mode == "fetch":
