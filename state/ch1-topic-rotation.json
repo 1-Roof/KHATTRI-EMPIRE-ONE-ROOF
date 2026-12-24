@@ -1,6 +1,5 @@
 {
   "used_topic_ids": [
-    "silent-treatment",
     "bystander-effect",
     "fundamental-attribution-error",
     "halo-effect",
@@ -82,6 +81,7 @@
     "cognitive-dissonance",
     "social-proof",
     "door-in-the-face",
-    "guilt-tripping"
+    "guilt-tripping",
+    "silent-treatment"
   ]
 }
