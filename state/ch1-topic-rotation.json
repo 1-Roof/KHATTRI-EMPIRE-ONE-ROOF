@@ -1,6 +1,5 @@
 {
   "used_topic_ids": [
-    "fundamental-attribution-error",
     "halo-effect",
     "spotlight-effect",
     "loss-aversion",
@@ -82,6 +81,7 @@
     "door-in-the-face",
     "guilt-tripping",
     "silent-treatment",
-    "bystander-effect"
+    "bystander-effect",
+    "fundamental-attribution-error"
   ]
 }
