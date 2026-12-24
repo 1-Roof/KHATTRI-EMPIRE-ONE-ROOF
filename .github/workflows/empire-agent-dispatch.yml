@@ -46,7 +46,13 @@ jobs:
           # 3 = the checks ran but no free model gave a usable answer (shown as a
           # warning). Anything else that is not 0 is a crash and must stay red.
           if [ "$rc" -eq 3 ]; then
-            # No hosted brain answered: start the keyless one here and ask again.
+            # No hosted brain answered: ask again through the free router (no key).
+            rc=0
+            python3 -B scripts/free_router.py \
+              python3 -B scripts/empire_agent_dispatch_cycle.py --write state/empire-agent-cycle.json || rc=$?
+          fi
+          if [ "$rc" -eq 3 ]; then
+            # Still nothing: start the keyless model on this runner and ask again.
             if python3 -B scripts/runner_brain.py > "$RUNNER_TEMP/brain.env"; then
               while IFS='=' read -r name value; do export "$name=$value"; done < "$RUNNER_TEMP/brain.env"
               rc=0

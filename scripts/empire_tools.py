@@ -156,14 +156,14 @@ def prove_hyperframes(work: Path) -> dict:
         f"three@{tools['three']['pin']}", cwd=work)
     scene = work / "scene"
     scene.mkdir()
-    for name in ("three.module.min.js", "three.core.min.js"):
+    for name in ("three.module.js", "three.core.js"):
         shutil.copy(work / "node_modules/three/build" / name, scene / name)
     (scene / "index.html").write_text("""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=640, height=360"><style>html,body{margin:0;background:#101018}</style></head>
 <body><div id="root" data-composition-id="main" data-start="0" data-duration="2" data-width="640" data-height="360">
 <canvas id="view" class="clip" data-start="0" data-duration="2" data-track-index="0" width="640" height="360"></canvas></div>
 <script type="module">
-import * as THREE from "./three.module.min.js";
+import * as THREE from "./three.module.js";
 const renderer = new THREE.WebGLRenderer({canvas: document.getElementById("view"), preserveDrawingBuffer: true});
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 640 / 360, 0.1, 20);
 camera.position.z = 4;
@@ -307,16 +307,17 @@ def prove_scrapling(work: Path) -> dict:
 
 
 def prove_router(work: Path) -> dict:
-    lines = run(sys.executable, "-B", ROOT / "scripts/free_router.py").splitlines()
-    os.environ.update(line.split("=", 1) for line in lines)
-    sys.path.insert(0, str(ROOT))
-    from scripts import free_llm_adapter as adapter  # noqa: PLC0415
-    hop = next(p for p in adapter.PROVIDERS if p["id"] == "freellmapi")
-    begun = time.time()
-    text = adapter.CALLERS["freellmapi"](hop, os.environ["FREELLMAPI_URL"],
-                                         "Reply with exactly one word: GREEN", "Answer in one word.").strip()
-    need("green" in text.lower(), f"answered {text[:80]!r}")
-    return {"answer": text[:40], "seconds": round(time.time() - begun, 1), "keys_used": 0}
+    (work / "job.py").write_text(
+        f"import json, os, sys, time\nsys.path.insert(0, {str(ROOT)!r})\n"
+        "from scripts import free_llm_adapter as adapter\n"
+        "hop = next(p for p in adapter.PROVIDERS if p['id'] == 'freellmapi')\nbegun = time.time()\n"
+        "text = adapter.CALLERS['freellmapi'](hop, os.environ['FREELLMAPI_URL'],"
+        " 'Reply with exactly one word: GREEN', 'Answer in one word.')\n"
+        "print(json.dumps({'answer': text.strip()[:40], 'seconds': round(time.time() - begun, 1), 'keys_used': 0}))\n",
+        encoding="utf-8")
+    facts = json.loads(run(sys.executable, "-B", ROOT / "scripts/free_router.py", sys.executable, "-B", work / "job.py"))
+    need("green" in facts["answer"].lower(), f"answered {facts['answer']!r}")
+    return facts
 
 
 PROOFS = {name[6:]: value for name, value in list(globals().items()) if name.startswith("prove_")}
