@@ -1,7 +1,7 @@
 {
   "schema": "KHATTRI_EMPIRE_TOOLS_PROOF_V1",
-  "observed_at_utc": "2026-12-24T16:56:06+00:00",
-  "run_id": "51626895942",
+  "observed_at_utc": "2026-12-24T17:33:38+00:00",
+  "run_id": "51634458229",
   "working": [
     "router",
     "ffmpeg",
@@ -26,6 +26,7 @@
     "tone",
     "gsap",
     "r3f",
+    "remotion",
     "motion-design",
     "iart-motion",
     "blender-skills",
@@ -33,9 +34,7 @@
     "resolve_mcp",
     "voicestudio"
   ],
-  "failed": [
-    "remotion"
-  ],
+  "failed": [],
   "not_added": [
     "wan",
     "audiocraft",
@@ -61,10 +60,10 @@
         "ok": true,
         "facts": {
           "answer": "GREEN",
-          "seconds": 2.3,
+          "seconds": 5.2,
           "keys_used": 0
         },
-        "seconds": 18.7
+        "seconds": 23.0
       }
     },
     {
@@ -97,7 +96,7 @@
           "frames": 24,
           "different_frames": 24
         },
-        "seconds": 7.2
+        "seconds": 4.9
       }
     },
     {
@@ -113,7 +112,7 @@
           "frames": 30,
           "different_frames": 30
         },
-        "seconds": 27.7
+        "seconds": 30.8
       }
     },
     {
@@ -129,7 +128,7 @@
           "frames": 60,
           "different_frames": 60
         },
-        "seconds": 58.0
+        "seconds": 56.5
       }
     },
     {
@@ -145,7 +144,7 @@
           "frames": 60,
           "different_frames": 60
         },
-        "seconds": 58.0
+        "seconds": 56.5
       }
     },
     {
@@ -169,7 +168,7 @@
           ],
           "last_word_ends": 2.132
         },
-        "seconds": 139.7
+        "seconds": 170.6
       }
     },
     {
@@ -183,7 +182,7 @@
         "facts": {
           "speech_seconds": 2.08
         },
-        "seconds": 189.6
+        "seconds": 169.4
       }
     },
     {
@@ -198,7 +197,7 @@
           "mcp_tools": 14,
           "picture_bytes": 41185
         },
-        "seconds": 11.9
+        "seconds": 17.5
       }
     },
     {
@@ -213,7 +212,7 @@
           "picture_bytes": 831,
           "gpu": false
         },
-        "seconds": 84.2
+        "seconds": 80.0
       }
     },
     {
@@ -228,7 +227,7 @@
           "read": "one,two",
           "websites_visited": 0
         },
-        "seconds": 2.3
+        "seconds": 3.4
       }
     },
     {
@@ -381,7 +380,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 9.1
+        "seconds": 12.4
       }
     },
     {
@@ -492,7 +491,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 9.1
+        "seconds": 12.4
       }
     },
     {
@@ -603,7 +602,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 9.1
+        "seconds": 12.4
       }
     },
     {
@@ -714,7 +713,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 9.1
+        "seconds": 12.4
       }
     },
     {
@@ -825,7 +824,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 9.1
+        "seconds": 12.4
       }
     },
     {
@@ -936,7 +935,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 9.1
+        "seconds": 12.4
       }
     },
     {
@@ -962,7 +961,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 20.0
+        "seconds": 16.0
       }
     },
     {
@@ -988,7 +987,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 20.0
+        "seconds": 16.0
       }
     },
     {
@@ -1014,7 +1013,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 20.0
+        "seconds": 16.0
       }
     },
     {
@@ -1040,7 +1039,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 20.0
+        "seconds": 16.0
       }
     },
     {
@@ -1066,7 +1065,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 20.0
+        "seconds": 16.0
       }
     },
     {
@@ -1092,7 +1091,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 20.0
+        "seconds": 16.0
       }
     },
     {
@@ -1102,9 +1101,13 @@
       "why": "works, but it is free only for a person or a company of up to 3 people; HyperFrames does the same work without that limit",
       "proof": {
         "proof": "remotion",
-        "ok": false,
-        "reason": "npx: ist/setup-cache.js:153:21)\u001b[39m \u001b[31m at async bundleOnCliOrTakeServeUrl (/tmp/tool-proof-n6gv8y_r/node_modules/@remotion/cli/dist/setup-cache.js:34:21)\u001b[39m \u001b[31m at async renderVideoFlow (/tmp/tool-proof-n6gv8y_r/node_modules/@remotion/cli/dist/render-flows/render.js:185:53)\u001b[39m \u001b[31m at async render (/tmp/tool-proof-n6gv8y_r/node_modules/@remotion/cli/dist/render.js:133:5)\u001b[39m \u001b[31m at async runCli (/tmp/tool-proof-n6gv8y_r/node_modules/@remotion/cli/dist/index.js:108:13)\u001b[39m \u001b[31m at async cli (/tmp/tool-proof-n6gv8y_r/node_modules/@remotion/cli/dist/index.js:227:18)\u001b[39m",
-        "seconds": 21.3
+        "ok": true,
+        "facts": {
+          "size": "640x360",
+          "frames": 48,
+          "different_frames": 48
+        },
+        "seconds": 29.5
       }
     },
     {
@@ -1227,7 +1230,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 9.1
+        "seconds": 12.4
       }
     },
     {
@@ -1338,7 +1341,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 9.1
+        "seconds": 12.4
       }
     },
     {
@@ -1449,7 +1452,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 9.1
+        "seconds": 12.4
       }
     },
     {
@@ -1560,7 +1563,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 9.1
+        "seconds": 12.4
       }
     },
     {
@@ -1579,11 +1582,11 @@
         "ok": true,
         "facts": {
           "mcp_tools": 18,
-          "grade_bytes": 1511,
+          "grade_bytes": 1513,
           "colours_read_back": true,
           "resolve_was_open": false
         },
-        "seconds": 15.2
+        "seconds": 14.6
       }
     },
     {
@@ -1605,9 +1608,9 @@
           "voice": "KittenTTS",
           "heard_back": "The quiet mind sees every hidden door."
         },
-        "seconds": 214.8
+        "seconds": 234.7
       }
     }
   ],
-  "ok": false
+  "ok": true
 }
