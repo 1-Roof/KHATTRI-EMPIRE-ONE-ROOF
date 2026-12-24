@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "9cfe310f6079-1",
-      "topic": "Latest updates: BepiColombo's arrival at Mercury #Shorts",
-      "observed_at_utc": "2026-12-24T01:29:13+00:00",
-      "source_url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+      "signal_id": "46e349b23d35-1",
+      "topic": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use #Shorts",
+      "observed_at_utc": "2026-12-24T01:58:35+00:00",
+      "source_url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "9cfe310f6079392034cfb5323cfa971cf633f6e606cf07d41745b2eb8fe4012c",
+      "snapshot_sha256": "46e349b23d359ab4e157c5403e6e2aa60a2aa8e06689a5692a66f281c4ecb53d",
       "evidence_state": "hash_bound_snapshot"
     },
     {

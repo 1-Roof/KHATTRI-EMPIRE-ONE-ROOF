@@ -1,42 +1,42 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "9cfe310f6079",
-  "edition_index": 87,
-  "title": "Latest updates: BepiColombo's arrival at Mercury #Shorts",
-  "source_headline": "Latest updates: BepiColombo's arrival at Mercury",
-  "source_domain": "ESA.INT",
+  "topic_id": "46e349b23d35",
+  "edition_index": 88,
+  "title": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use #Shorts",
+  "source_headline": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
+  "source_domain": "BBC.CO.UK",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-24T01:29:13+00:00",
+  "generated_at": "2026-12-24T01:58:35+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "How much of this can you verify: Latest updates: BepiColombo's arrival at Mercury?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from ESA on: Latest updates: BepiColombo's arrival at Mercury. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "How much of this can you verify: Latest updates: BepiColombo's arrival at Mercury?\n\nAfter eight years of travelling through the inner Solar System, BepiColombo is arriving at Mercury. This page will show the latest updates throughout the mission's arrival.\n\nSource: https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What does the BBC's report actually tell you: Musk's SpaceX says it restricted Starlink in Ukraine over drone use?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from the BBC on: Musk's SpaceX says it restricted Starlink in Ukraine over drone use. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What does the BBC's report actually tell you: Musk's SpaceX says it restricted Starlink in Ukraine over drone use?\n\nIn a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity.\n\nSource: https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "Latest updates: BepiColombo's arrival at Mercury #Shorts",
-    "hook": "How much of this can you verify: Latest updates: BepiColombo's arrival at Mercury?",
-    "caption": "How much of this can you verify: Latest updates: BepiColombo's arrival at Mercury?\n\nAfter eight years of travelling through the inner Solar System, BepiColombo is arriving at Mercury. This page will show the latest updates throughout the mission's arrival.\n\nSource: https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "Latest",
+    "seo_title": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use #Shorts",
+    "hook": "What does the BBC's report actually tell you: Musk's SpaceX says it restricted Starlink in Ukraine over drone use?",
+    "caption": "What does the BBC's report actually tell you: Musk's SpaceX says it restricted Starlink in Ukraine over drone use?\n\nIn a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity.\n\nSource: https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Ukraine",
     "search_terms": [
-      "Latest",
-      "updates",
-      "arrival",
-      "Mercury",
-      "BepiColombo's",
-      "BepiColombo",
-      "verify",
-      "eight",
-      "years",
-      "travelling",
-      "inner",
-      "Solar"
+      "Ukraine",
+      "drone",
+      "Musk's",
+      "SpaceX",
+      "says",
+      "restricted",
+      "Starlink",
+      "BBC's",
+      "report",
+      "actually",
+      "tell",
+      "statement"
     ],
     "hashtags": [
       "#Shorts",
@@ -46,7 +46,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "ef7837015ef045a758d7ff997dd96d2e797d22b25798f9e0bdd98a790a3bfc0b",
+    "source_sha256": "4b9068b08ecdaefa44b1fa65db72d63e592f5462ee2e771e3029af31b82c11fb",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -66,47 +66,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "LATEST UPDATES: BEPICOLOMBO'S ARRIVAL AT MERCURY",
-      "caption": "How much of this can you verify: Latest updates: BepiColombo's arrival at Mercury?",
-      "narration": "How much of this can you verify: Latest updates: BepiColombo's arrival at Mercury?",
-      "image_prompt": "Dramatic documentary opening shot visualizing Latest updates: BepiColombo's arrival at Mercury, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "Latest updates: BepiColombo's arrival at Mercury"
+      "on_screen": "MUSK'S SPACEX SAYS IT RESTRICTED STARLINK IN UKRAINE OVER DRONE USE",
+      "caption": "What does the BBC's report actually tell you: Musk's SpaceX says it restricted Starlink in Ukraine over drone use?",
+      "narration": "What does the BBC's report actually tell you: Musk's SpaceX says it restricted Starlink in Ukraine over drone use?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Musk's SpaceX says it restricted Starlink in Ukraine over drone use, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "AFTER EIGHT YEARS OF TRAVELLING THROUGH",
-      "caption": "After eight years of travelling through the inner Solar System, BepiColombo is arriving at Mercury.",
-      "narration": "After eight years of travelling through the inner Solar System, BepiColombo is arriving at Mercury.",
-      "image_prompt": "Close-up visual scene depicting After eight years of travelling through the inner Solar System, BepiColombo is arriving at Mercury., crisp modern science and technology documentary photography",
-      "editorial_query": "Latest updates: BepiColombo's arrival at Mercury After eight years of travelling through the inner Solar System, BepiColombo is arriving at Mercury."
+      "on_screen": "IN A STATEMENT THE COMPANY JUSTIFIED",
+      "caption": "In a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity.",
+      "narration": "In a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity.",
+      "image_prompt": "Close-up visual scene depicting In a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity., crisp modern science and technology documentary photography",
+      "editorial_query": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use In a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "THIS PAGE WILL SHOW THE LATEST",
-      "caption": "This page will show the latest updates throughout the mission's arrival.",
-      "narration": "This page will show the latest updates throughout the mission's arrival.",
-      "image_prompt": "Wide atmospheric documentary frame showing This page will show the latest updates throughout the mission's arrival., high contrast natural lighting, 8k",
-      "editorial_query": "Latest updates: BepiColombo's arrival at Mercury This page will show the latest updates throughout the mission's arrival."
+      "on_screen": "SOURCE LINKED BELOW",
+      "caption": "This comes from the BBC. The original is linked in the description.",
+      "narration": "This comes from the BBC. The original is linked in the description.",
+      "image_prompt": "Wide atmospheric documentary frame showing This comes from the BBC. The original is linked in the description., high contrast natural lighting, 8k",
+      "editorial_query": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use This comes from the BBC. The original is linked in the description."
     },
     {
       "shot_id": 4,
       "beat": "impact",
-      "on_screen": "SOURCE LINKED BELOW",
-      "caption": "This comes from ESA. The original is linked in the description.",
-      "narration": "This comes from ESA. The original is linked in the description.",
-      "image_prompt": "Futuristic cinematic perspective on Latest updates: BepiColombo's arrival at Mercury, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "Latest updates: BepiColombo's arrival at Mercury This comes from ESA. The original is linked in the description."
+      "on_screen": "NO GUESSING",
+      "caption": "That is all the source text we read says. Anything more would be a guess.",
+      "narration": "That is all the source text we read says. Anything more would be a guess.",
+      "image_prompt": "Futuristic cinematic perspective on Musk's SpaceX says it restricted Starlink in Ukraine over drone use, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use That is all the source text we read says. Anything more would be a guess."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "NO GUESSING",
-      "caption": "That is all the source text we read says. Anything more would be a guess.",
-      "narration": "That is all the source text we read says. Anything more would be a guess.",
-      "image_prompt": "Detailed macro analytical lens on Latest updates: BepiColombo's arrival at Mercury, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "Latest updates: BepiColombo's arrival at Mercury That is all the source text we read says. Anything more would be a guess."
+      "on_screen": "READ THE ORIGINAL",
+      "caption": "This video has not been independently fact-checked, so read the original before you share it.",
+      "narration": "This video has not been independently fact-checked, so read the original before you share it.",
+      "image_prompt": "Detailed macro analytical lens on Musk's SpaceX says it restricted Starlink in Ukraine over drone use, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use This video has not been independently fact-checked, so read the original before you share it."
     },
     {
       "shot_id": 6,
@@ -114,8 +114,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Latest updates: BepiColombo's arrival at Mercury, cinematic 9:16",
-      "editorial_query": "Latest updates: BepiColombo's arrival at Mercury How much of this can you verify: Latest updates: BepiColombo's arrival at Mercury?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Musk's SpaceX says it restricted Starlink in Ukraine over drone use, cinematic 9:16",
+      "editorial_query": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use What does the BBC's report actually tell you: Musk's SpaceX says it restricted Starlink in Ukraine over drone use?"
     }
   ],
   "voice_roles": [
@@ -128,17 +128,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "Latest updates: BepiColombo's arrival at Mercury",
-        "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
-        "captured_at_utc": "2026-12-24T01:29:13+00:00",
-        "snapshot_text": "Latest updates: BepiColombo's arrival at Mercury — After eight years of travelling through the inner Solar System, BepiColombo is arriving at Mercury. This page will show the latest updates throughout the mission's arrival. (Reported via ESA Science: https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury)",
-        "content_sha256": "9cfe310f6079392034cfb5323cfa971cf633f6e606cf07d41745b2eb8fe4012c"
+        "title": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
+        "url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+        "captured_at_utc": "2026-12-24T01:58:35+00:00",
+        "snapshot_text": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use — In a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity. (Reported via BBC Technology: https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss)",
+        "content_sha256": "46e349b23d359ab4e157c5403e6e2aa60a2aa8e06689a5692a66f281c4ecb53d"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "After eight years of travelling through the inner Solar System, BepiColombo is arriving at Mercury. This page will show the latest updates throughout the mission's arrival.",
+        "text": "In a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity.",
         "source_ids": [
           "SRC-LIVE-001"
         ]
