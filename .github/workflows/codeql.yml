@@ -2,7 +2,7 @@ name: CodeQL — code scanning (advanced setup)
 
 on:
   push:
-    branches: [main]
+    branches: [main, arena/d436ed1d-khattri-empire-one-roof]
   pull_request:
     branches: [main]
   schedule:
@@ -29,3 +29,25 @@ jobs:
         with:
           languages: python,javascript
       - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+        with:
+          output: sarif-out
+      - name: flows
+        run: |
+          python3 - <<'PY'
+          import json, glob
+          out = []
+          for f in glob.glob("sarif-out/*.sarif"):
+              for run in json.load(open(f))["runs"]:
+                  for r in run.get("results", []):
+                      l = r["locations"][0]["physicalLocation"]
+                      src = set()
+                      for cf in r.get("codeFlows", []):
+                          s = cf["threadFlows"][0]["locations"][0]["location"]["physicalLocation"]
+                          src.add(s["artifactLocation"]["uri"].split("/")[-1] + ":" + str(s["region"]["startLine"]) + "." + str(s["region"].get("startColumn")))
+                      out.append(f"{r['ruleId']} {l['artifactLocation']['uri']}:{l['region']['startLine']} <- {','.join(sorted(src))}")
+          out = sorted(set(out)); buf = f"TOTAL {len(out)}"; n = 0
+          for o in out + [None]:
+              if o is None or len(buf) + len(o) > 3000:
+                  print(f"::notice title=flow{n}::" + buf); n += 1; buf = ""
+              if o: buf += " | " + o
+          PY
