@@ -1,6 +1,6 @@
 {
  "schema": "OWNER_GO_READINESS_V1",
- "checked_at_utc": "2026-12-24T00:54:52+00:00",
+ "checked_at_utc": "2026-12-24T02:12:43+00:00",
  "go_record": "NOT_GIVEN",
  "ready": false,
  "may_ask_owner": false,
@@ -11,15 +11,14 @@
    "ok": false,
    "open": [
     "CH2=FAILING",
-    "TOKEN=FAILING",
-    "GATE-SWEEP=FAILING"
+    "TOKEN=FAILING"
    ]
   },
   "always_on_lanes_silent_under_3h": {
    "ok": false,
    "open": [
     "ORCHESTRATOR=6.1h",
-    "WATCHDOG=4.9h",
+    "WATCHDOG=8.7h",
     "SNAPSHOT=3.9h",
     "KEEPALIVE=7.5h",
     "AUTO-OPS=6.1h"
@@ -38,7 +37,6 @@
     "dp_banner_gate",
     "facebook_quality_gate",
     "facebook_readiness_gate",
-    "free_local_preflight",
     "instagram_readiness_gate",
     "pre_ch2_line_gate",
     "strict_line_progression_gate"
@@ -50,7 +48,7 @@
     "ch1=4",
     "ch1_short=4",
     "ch2=4",
-    "ch3=0",
+    "ch3=3",
     "instagram=4",
     "facebook=no review"
    ]
