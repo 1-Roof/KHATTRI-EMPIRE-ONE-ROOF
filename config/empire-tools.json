@@ -150,11 +150,11 @@
       "proof": false
     },
     {
-      "id": "taste",
-      "name": "Taste Skill",
+      "id": "onyx",
+      "name": "Onyx",
       "status": "refused",
-      "why": "121 MB for work that Hallmark and Impeccable already do",
-      "licence": "MIT",
+      "why": "needs its own server with a database, on day and night; the empire has no free one that large, and the small edition cannot search documents",
+      "licence": "MIT, with paid parts",
       "proof": false
     },
     {
@@ -240,6 +240,202 @@
       },
       "proof": true,
       "proved_by": "skills"
+    },
+    {
+      "id": "rapier",
+      "name": "Rapier",
+      "status": "added",
+      "why": "objects fall, hit and bounce by real physics",
+      "licence": "Apache-2.0",
+      "pin": "0.21.0",
+      "proof": true,
+      "proved_by": "motion"
+    },
+    {
+      "id": "theatre",
+      "name": "Theatre.js",
+      "status": "added",
+      "why": "camera and object moves kept as keyframe data",
+      "licence": "Apache-2.0",
+      "pin": "0.7.2",
+      "proof": true,
+      "proved_by": "motion"
+    },
+    {
+      "id": "postprocessing",
+      "name": "Postprocessing",
+      "status": "added",
+      "why": "glow and film effects on 3D scenes; needs Three.js below 0.188, so it is proved with 0.187.0",
+      "licence": "Zlib",
+      "pin": "6.39.6",
+      "proof": true,
+      "proved_by": "motion"
+    },
+    {
+      "id": "tone",
+      "name": "Tone.js",
+      "status": "added",
+      "why": "composes sound and simple music by code, so no music rights are needed",
+      "licence": "MIT",
+      "pin": "15.1.22",
+      "proof": true,
+      "proved_by": "motion"
+    },
+    {
+      "id": "gsap",
+      "name": "GSAP",
+      "status": "added",
+      "why": "exact timing for text and shape motion",
+      "licence": "GSAP standard licence, no charge",
+      "pin": "3.15.1",
+      "proof": true,
+      "proved_by": "motion"
+    },
+    {
+      "id": "r3f",
+      "name": "React Three Fiber",
+      "status": "added",
+      "why": "builds Three.js scenes from parts",
+      "licence": "MIT",
+      "pin": "9.8.2",
+      "proof": true,
+      "proved_by": "motion"
+    },
+    {
+      "id": "remotion",
+      "name": "Remotion",
+      "status": "available",
+      "why": "works, but it is free only for a person or a company of up to 3 people; HyperFrames does the same work without that limit",
+      "licence": "Remotion licence",
+      "pin": "4.0.551",
+      "proof": true
+    },
+    {
+      "id": "remotion_skills",
+      "name": "Remotion Skills",
+      "status": "refused",
+      "why": "the repository has no licence, so nothing permits copying it",
+      "licence": "none stated",
+      "proof": false
+    },
+    {
+      "id": "lygia",
+      "name": "LYGIA",
+      "status": "refused",
+      "why": "free only for non-commercial use, and the channels are meant to earn; Postprocessing covers the effects",
+      "licence": "Prosperity 3.0.0",
+      "proof": false
+    },
+    {
+      "id": "motion-design",
+      "name": "LottieFiles motion skill",
+      "status": "added",
+      "why": "timing and easing rules for motion; its online LottieFiles service is not used",
+      "licence": "MIT",
+      "pin": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+      "skill": {
+        "repo": "LottieFiles/motion-design-skill",
+        "path": "skills/motion-design"
+      },
+      "proof": true,
+      "proved_by": "skills"
+    },
+    {
+      "id": "iart-motion",
+      "name": "iART motion skills",
+      "status": "added",
+      "why": "natural movement, motion direction and drawing every frame by code: the 3 of its 10 skills that fit the channels",
+      "licence": "MIT",
+      "pin": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "skill": {
+        "repo": "iart-ai/motion-skills",
+        "path": "skills",
+        "only": [
+          "animation-principles",
+          "motion-art-direction",
+          "javascript-animation"
+        ]
+      },
+      "proof": true,
+      "proved_by": "skills"
+    },
+    {
+      "id": "blender-skills",
+      "name": "Blender skills",
+      "status": "added",
+      "why": "7 of its 94 skills: planning, animation, camera, light, rigging, cartoon and noir looks",
+      "licence": "MIT",
+      "pin": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+      "skill": {
+        "repo": "arjun988/blender-skills",
+        "path": ".claude/skills",
+        "only": [
+          "blender-director",
+          "animation",
+          "camera-cinematography",
+          "lighting",
+          "rigging",
+          "cartoon-style",
+          "noir-style"
+        ],
+        "shared": [
+          "references"
+        ]
+      },
+      "proof": true,
+      "proved_by": "skills"
+    },
+    {
+      "id": "claude-skills",
+      "name": "Claude skills",
+      "status": "added",
+      "why": "2 of its 19 skills: testing the phone pages and writing new skills",
+      "licence": "Apache-2.0",
+      "pin": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "skill": {
+        "repo": "anthropics/skills",
+        "path": "skills",
+        "only": [
+          "webapp-testing",
+          "skill-creator"
+        ]
+      },
+      "proof": true,
+      "proved_by": "skills"
+    },
+    {
+      "id": "claude_code",
+      "name": "Claude Code",
+      "status": "refused",
+      "why": "the program is free to download, but it needs a paid plan or a paid key to answer",
+      "licence": "Anthropic commercial terms",
+      "proof": false
+    },
+    {
+      "id": "resolve_mcp",
+      "name": "DaVinci Resolve MCP",
+      "status": "available",
+      "why": "writes colour grades and timelines as Resolve files without Resolve; editing inside Resolve needs the program open on a computer, and FFmpeg already finishes the videos",
+      "licence": "MIT",
+      "pin": "11.11.3",
+      "proof": true
+    },
+    {
+      "id": "editroom",
+      "name": "Edit Room",
+      "status": "refused",
+      "why": "not free: it needs a bought licence key and an Apple computer",
+      "licence": "proprietary",
+      "proof": false
+    },
+    {
+      "id": "voicestudio",
+      "name": "VoiceStudio",
+      "status": "available",
+      "why": "works without a GPU with its small voice (Apache-2.0); its default cloning voice is for non-commercial use only, and Chatterbox already clones",
+      "licence": "AGPL-3.0",
+      "pin": "0.6.3",
+      "proof": true
     }
   ]
 }

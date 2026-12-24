@@ -14,15 +14,18 @@ proof its own machine, so no tool can disturb the video setup or another tool.
 from __future__ import annotations
 
 import argparse
+import array
 import asyncio
 import hashlib
 import json
 import os
+import secrets
 import shutil
 import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -77,6 +80,7 @@ def need(condition: object, what: str) -> None:
 # ---- skills --------------------------------------------------------------------
 
 def install_skills(target: Path) -> list[dict]:
+    """One folder per skill. A repository with many skills gives only those the catalog names."""
     rows = []
     for tool in catalog().values():
         skill = tool.get("skill")
@@ -84,19 +88,23 @@ def install_skills(target: Path) -> list[dict]:
             continue
         with tempfile.TemporaryDirectory() as tmp:
             source = fetch(skill["repo"], tool["pin"], Path(tmp, "repo"))
-            folder = source / skill["path"]
-            need((folder / "SKILL.md").is_file(), f"{tool['id']}: no SKILL.md at the fixed commit")
-            files = sorted(p for p in folder.rglob("*") if p.is_file() and not p.is_symlink())
-            digest = hashlib.sha256()
-            for path in files:
-                digest.update(path.relative_to(folder).as_posix().encode() + b"\0" + path.read_bytes())
-            place = target / tool["id"]
-            if place.exists():
-                shutil.rmtree(place)
-            shutil.copytree(folder, place, symlinks=True)
-            for licence in source.glob("LICEN*"):
-                shutil.copy(licence, place / licence.name)
-        rows.append({"id": tool["id"], "files": len(files), "sha256": digest.hexdigest()})
+            many = [*skill.get("only", []), *skill.get("shared", [])]
+            folders = {name: source / skill["path"] / name for name in many} or {tool["id"]: source / skill["path"]}
+            for name, folder in folders.items():
+                shared = name in skill.get("shared", [])
+                need(folder.is_dir() and (shared or (folder / "SKILL.md").is_file()), f"{name}: no SKILL.md at the fixed commit")
+                files = sorted(p for p in folder.rglob("*") if p.is_file() and not p.is_symlink())
+                digest = hashlib.sha256()
+                for path in files:
+                    digest.update(path.relative_to(folder).as_posix().encode() + b"\0" + path.read_bytes())
+                place = target / name
+                if place.exists():
+                    shutil.rmtree(place)
+                shutil.copytree(folder, place, symlinks=True)
+                for licence in source.glob("LICEN*"):
+                    shutil.copy(licence, place / licence.name)
+                if not shared:
+                    rows.append({"id": name, "files": len(files), "sha256": digest.hexdigest()})
     return rows
 
 
@@ -182,6 +190,186 @@ draw(0);
     return facts
 
 
+MOTION_SCENE = '''\
+// Rapier drops the ball, Theatre.js moves the camera, GSAP moves the title, React Three
+// Fiber builds the scene, Three.js draws it, Postprocessing adds the glow, Tone.js the sound.
+import * as THREE from "three";
+import RAPIER from "@dimforge/rapier3d-compat";
+import { getProject } from "@theatre/core";
+import { BlendFunction, BloomEffect, EffectComposer, EffectPass, RenderPass } from "postprocessing";
+import { createRoot, extend } from "@react-three/fiber";
+import { createElement as h } from "react";
+import gsap from "gsap";
+import * as Tone from "tone";
+
+extend(THREE);
+const FPS = 24, WIDTH = 640, HEIGHT = 360;
+
+// Theatre.js: a camera move saved as data, the way its editor exports it.
+const key = (id, position, value) => ({ id, position, value, connectedRight: true, handles: [0.5, 1, 0.5, 0], type: "bezier" });
+const cameraMove = {
+  sheetsById: { Shot: {
+    staticOverrides: { byObject: {} },
+    sequence: { type: "PositionalSequence", length: 2, subUnitsPerUnit: 30, tracksByObject: { Camera: {
+      trackIdByPropPath: { '["x"]': "track" },
+      trackData: { track: { type: "BasicKeyframedTrack", __debugName: "x", keyframes: [key("a", 0, -3), key("b", 2, 3)] } },
+    } } },
+  } },
+  definitionVersion: "0.4.0", revisionHistory: ["proof"],
+};
+
+function glow(canvas) {
+  const picture = document.createElement("canvas");
+  picture.width = WIDTH; picture.height = HEIGHT;
+  const pen = picture.getContext("2d");
+  pen.drawImage(canvas, 0, 0);
+  const pixels = pen.getImageData(0, 0, WIDTH, HEIGHT).data;
+  let light = 0;
+  for (let i = 0; i < pixels.length; i += 4) light += pixels[i] + pixels[i + 1] + pixels[i + 2];
+  return light / (WIDTH * HEIGHT * 3);
+}
+
+async function sound() {
+  const buffer = await Tone.Offline(() => {
+    const voice = new Tone.Synth().toDestination();
+    ["C3", "E3", "G3", "C4"].forEach((note, step) => voice.triggerAttackRelease(note, 0.3, step * 0.5));
+  }, 2, 1, 24000);
+  const samples = buffer.getChannelData(0), bytes = new Uint8Array(samples.length * 2), view = new DataView(bytes.buffer);
+  samples.forEach((value, i) => view.setInt16(i * 2, Math.max(-1, Math.min(1, value)) * 32767, true));
+  let text = "";
+  for (let i = 0; i < bytes.length; i += 8192) text += String.fromCharCode(...bytes.subarray(i, i + 8192));
+  return btoa(text);
+}
+
+window.prepare = async () => {
+  await RAPIER.init();
+  const world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
+  world.timestep = 1 / FPS;
+  world.createCollider(RAPIER.ColliderDesc.cuboid(5, 0.1, 5).setRestitution(0.6));
+  const body = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(0, 2.6, 0));
+  world.createCollider(RAPIER.ColliderDesc.ball(0.5).setRestitution(0.6), body);
+
+  const project = getProject("Empire", { state: cameraMove });
+  await project.ready;
+  const sheet = project.sheet("Shot"), camera = sheet.object("Camera", { x: 0 });
+  camera.onValuesChange(() => {});  // keeps the value live while we step through time by hand
+
+  const title = document.getElementById("title");
+  const line = gsap.timeline({ paused: true }).to(title, { x: 300, duration: 2, ease: "power2.inOut" });
+
+  const canvas = document.getElementById("view");
+  const renderer = new THREE.WebGLRenderer({ canvas, preserveDrawingBuffer: true });
+  const root = createRoot(canvas);
+  await root.configure({ gl: renderer, frameloop: "never", size: { width: WIDTH, height: HEIGHT, top: 0, left: 0 }, dpr: 1 });
+  const store = root.render(h("group", null,
+    h("ambientLight", { intensity: 0.4 }),
+    h("directionalLight", { position: [2, 4, 3], intensity: 2 }),
+    h("mesh", { name: "ball" }, h("sphereGeometry", { args: [0.5, 32, 32] }),
+      h("meshStandardMaterial", { color: "#d4a017", emissive: "#ff9a20", emissiveIntensity: 2 })),
+    h("mesh", { name: "floor" }, h("boxGeometry", { args: [10, 0.2, 10] }), h("meshStandardMaterial", { color: "#303050" }))));
+  for (let i = 0; i < 100 && !store.getState().scene.getObjectByName("ball"); i++) await new Promise((r) => setTimeout(r, 20));
+  const { scene, camera: eye } = store.getState(), ball = scene.getObjectByName("ball");
+
+  const composer = new EffectComposer(renderer, { frameBufferType: THREE.HalfFloatType });
+  composer.setSize(WIDTH, HEIGHT);
+  composer.addPass(new RenderPass(scene, eye));
+  const bloom = new EffectPass(eye, new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 3, luminanceThreshold: 0.4, mipmapBlur: true }));
+  composer.addPass(bloom);
+
+  window.draw = (frame) => {
+    if (frame) world.step();
+    ball.position.y = body.translation().y;
+    sheet.sequence.position = frame / FPS;
+    eye.position.set(camera.value.x, 1.8, 5);
+    eye.lookAt(0, 1, 0);
+    eye.updateMatrixWorld();
+    line.time(frame / FPS);
+    composer.render(1 / FPS);
+    return { ball: ball.position.y, camera: eye.position.x, title: gsap.getProperty(title, "x") };
+  };
+  window.draw(0);
+  const withGlow = glow(canvas);
+  renderer.setRenderTarget(null);
+  renderer.render(scene, eye);
+  return { objects: scene.children[0].children.length, light: { with_glow: withGlow, without: glow(canvas) }, sound: await sound() };
+};
+'''
+
+MOTION_FILM = '''\
+const fs = require("fs"), puppeteer = require("puppeteer-core");
+(async () => {
+  const browser = await puppeteer.launch({ executablePath: process.argv[2], headless: true,
+    args: ["--no-sandbox", "--enable-unsafe-swiftshader", "--use-gl=angle", "--use-angle=swiftshader"] });
+  const page = await browser.newPage(), path = [];
+  await page.setViewport({ width: 640, height: 360 });
+  await page.setContent('<style>body{margin:0}#title{position:absolute;left:20px;top:16px;color:#fff;font:700 28px sans-serif}</style>' +
+    '<canvas id="view" width="640" height="360"></canvas><div id="title">EMPIRE</div>');
+  await page.addScriptTag({ path: "scene.js" });
+  const facts = await page.evaluate("window.prepare()");
+  fs.writeFileSync("sound.raw", Buffer.from(facts.sound, "base64"));
+  for (let frame = 0; frame < 48; frame++) {
+    path.push(await page.evaluate(`window.draw(${frame})`));
+    await page.screenshot({ path: `${String(frame).padStart(3, "0")}.png` });
+  }
+  await browser.close();
+  console.log(JSON.stringify({ objects: facts.objects, light: facts.light, path }));
+})().catch((error) => { console.error(error); process.exit(1); });
+'''
+
+
+def npm(work: Path, *packages: str) -> None:
+    run("npm", "init", "-y", cwd=work)
+    # No package may run its own code while it is being installed, and all versions are exact.
+    run("npm", "install", "--no-audit", "--no-fund", "--ignore-scripts", "--save-exact", *packages, cwd=work)
+
+
+def prove_motion(work: Path) -> dict:
+    """One shot in which each of seven browser libraries has to do its own part."""
+    pins = {name: catalog()[name]["pin"] for name in ("rapier", "theatre", "postprocessing", "tone", "gsap", "r3f")}
+    npm(work, "three@0.187.0", f"@dimforge/rapier3d-compat@{pins['rapier']}", f"@theatre/core@{pins['theatre']}",
+        f"postprocessing@{pins['postprocessing']}", f"tone@{pins['tone']}", f"gsap@{pins['gsap']}",
+        f"@react-three/fiber@{pins['r3f']}", "react@19.3.1", "react-dom@19.3.1", "esbuild@0.28.2", "puppeteer-core@26.3.0")
+    (work / "scene.mjs").write_text(MOTION_SCENE, encoding="utf-8")
+    (work / "film.cjs").write_text(MOTION_FILM, encoding="utf-8")
+    run("npx", "esbuild", "scene.mjs", "--bundle", "--format=iife", "--outfile=scene.js", "--log-level=error", cwd=work)
+    chrome = os.environ.get("CHROME_BIN") or shutil.which("google-chrome") or shutil.which("chromium")
+    need(chrome, "no Chrome on this machine")
+    facts = json.loads(run("node", "film.cjs", chrome, cwd=work).strip().splitlines()[-1])
+    path, light = facts["path"], facts["light"]
+    fall = [step["ball"] for step in path]
+    low = fall.index(min(fall))
+    need(fall[0] > 2.5 and 0.4 < fall[low] < 0.7 and max(fall[low:]) > fall[low] + 0.2, "Rapier: the ball did not fall and bounce")
+    need(path[0]["camera"] < -2.9 and path[-1]["camera"] > 2.9, "Theatre.js: the camera did not move")
+    need(path[0]["title"] == 0 and path[-1]["title"] > 299, "GSAP: the title did not move")
+    need(facts["objects"] == 4, "React Three Fiber: the scene is not complete")
+    need(light["with_glow"] > light["without"] * 1.1, "Postprocessing: no glow")
+    run("ffmpeg", "-v", "error", "-framerate", "24", "-i", "%03d.png", "-f", "s16le", "-ar", "24000", "-ac", "1",
+        "-i", "sound.raw", "-pix_fmt", "yuv420p", "out.mp4", cwd=work)
+    sound = array.array("h", (work / "sound.raw").read_bytes())
+    need(len(sound) == 48000 and max(sound) > 3000, "Tone.js: no sound")
+    made = video(work / "out.mp4")
+    need(made["frames"] == 48 and made["different_frames"] > 40, f"the shot did not move: {made}")
+    return {**made, "ball_from_to": [round(fall[0], 2), round(fall[low], 2)], "glow": round(light["with_glow"] / light["without"], 2),
+            "camera_from_to": [round(path[0]["camera"], 2), round(path[-1]["camera"], 2)], "loudest_sample": max(sound)}
+
+
+def prove_remotion(work: Path) -> dict:
+    pin = catalog()["remotion"]["pin"]
+    npm(work, f"remotion@{pin}", f"@remotion/cli@{pin}", "react@19.3.1", "react-dom@19.3.1")
+    (work / "index.js").write_text("""import { createElement as h } from "react";
+import { AbsoluteFill, Composition, interpolate, registerRoot, useCurrentFrame } from "remotion";
+const Shot = () => h(AbsoluteFill, { style: { background: "#101018" } }, h("div", { style: { position: "absolute",
+  width: 90, height: 90, background: "#d4a017", top: 135, left: interpolate(useCurrentFrame(), [0, 47], [20, 530]) } }));
+registerRoot(() => h(Composition, { id: "Shot", component: Shot, durationInFrames: 48, fps: 24, width: 640, height: 360 }));
+""", encoding="utf-8")
+    chrome = os.environ.get("CHROME_BIN")
+    run("npx", "remotion", "render", "index.js", "Shot", "out.mp4", "--log=error",
+        *([f"--browser-executable={chrome}"] if chrome else []), cwd=work)
+    facts = video(work / "out.mp4")
+    need(facts["frames"] == 48 and facts["different_frames"] > 40, f"the square did not move: {facts}")
+    return facts
+
+
 def _speech(work: Path, text: str) -> Path:
     pip("edge-tts==7.4.2")
     run(sys.executable, "-m", "edge_tts", "--voice", "en-US-GuyNeural", "--text", text, "--write-media", work / "in.mp3")
@@ -261,6 +449,67 @@ def prove_blender_mcp(work: Path) -> dict:
     finally:
         os.killpg(blender.pid, 15)
     return {"mcp_tools": tools, "picture_bytes": picture.stat().st_size}
+
+
+def prove_resolve_mcp(work: Path) -> dict:
+    """The half that writes Resolve files. The other half needs Resolve itself, open on a computer."""
+    npm(work, "davinci-resolve-mcp@" + catalog()["resolve_mcp"]["pin"])
+    pip("mcp==1.30.0")
+    program = work / "node_modules/davinci-resolve-mcp/bin/davinci-resolve-advanced-mcp.mjs"
+    grade = work / "warm.drx"
+
+    async def drive() -> tuple[int, dict, str]:
+        from mcp import ClientSession, StdioServerParameters  # noqa: PLC0415
+        from mcp.client.stdio import stdio_client  # noqa: PLC0415
+        server = StdioServerParameters(command="node", args=[str(program)],
+                                       env={**os.environ, **QUIET, "DAVINCI_RESOLVE_MCP_OUTPUT_DIR": str(work)})
+        async with stdio_client(server) as (read, write), ClientSession(read, write) as session:
+            await session.initialize()
+
+            async def ask(action: str, **args: object) -> str:
+                result = await session.call_tool("drx", {"action": action, "args": args})
+                return " ".join(getattr(part, "text", "") for part in result.content)
+            tools = len((await session.list_tools()).tools)
+            await ask("generate", gradeParams={"gain": {"r": 1.08, "g": 1, "b": 0.92, "master": 1}, "saturation": 60}, outputPath=str(grade))
+            return tools, json.loads(await ask("parse", drxPath=str(grade))), await ask("export_cdl", drxPath=str(grade))
+    tools, parsed, cdl = asyncio.run(asyncio.wait_for(drive(), 300))
+    need(grade.is_file() and "error" not in parsed, f"no readable grade file: {str(parsed)[:300]}")
+    need("1.08" in cdl and "0.92" in cdl, f"the grade lost its colours: {cdl[:300]}")
+    return {"mcp_tools": tools, "grade_bytes": grade.stat().st_size, "colours_read_back": True, "resolve_was_open": False}
+
+
+def prove_voicestudio(work: Path) -> dict:
+    image = "ghcr.io/debpalash/voicestudio:" + catalog()["voicestudio"]["pin"]
+    key = secrets.token_hex(24)
+    run("docker", "pull", "-q", image, timeout=1200)
+    run("docker", "run", "-d", "--name", "voice", "-p", "127.0.0.1:3900:3900", "-e", "OMNIVOICE_API_KEY",
+        "-e", "OMNIVOICE_ANALYTICS_DISABLED=1", image, env={"OMNIVOICE_API_KEY": key})
+    try:
+        for attempt in range(80):
+            try:
+                urllib.request.urlopen("http://127.0.0.1:3900/health", timeout=5).read()
+                break
+            except OSError:
+                need(attempt < 79, "VoiceStudio did not start")
+                time.sleep(5)
+        order = {"model": "kittentts", "voice": "expr-voice-3-m", "response_format": "wav",
+                 "input": "The quiet mind sees every hidden door."}
+        request = urllib.request.Request("http://127.0.0.1:3900/v1/audio/speech", data=json.dumps(order).encode(),
+                                         headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
+        try:
+            (work / "out.wav").write_bytes(urllib.request.urlopen(request, timeout=600).read())
+        except urllib.error.HTTPError as exc:
+            raise RuntimeError(f"VoiceStudio refused: {exc.code} {exc.read()[:400]!r}") from exc
+    finally:
+        subprocess.run(["docker", "rm", "-f", "voice"], check=False, capture_output=True)
+    pip("faster-whisper==1.2.1")
+    (work / "job.py").write_text("from faster_whisper import WhisperModel\n"
+                                 "parts, _ = WhisperModel('tiny.en', device='cpu', compute_type='int8').transcribe('out.wav')\n"
+                                 "print(' '.join(part.text for part in parts))\n", encoding="utf-8")
+    heard = run(sys.executable, "job.py", cwd=work).strip()
+    hits = sorted({word.strip(".,").lower() for word in heard.split()} & set("the quiet mind sees every hidden door".split()))
+    need(len(hits) >= 5, f"another listener heard only {heard!r}")
+    return {"gpu": False, "voice": "KittenTTS", "heard_back": heard}
 
 
 def prove_comfyui(work: Path) -> dict:

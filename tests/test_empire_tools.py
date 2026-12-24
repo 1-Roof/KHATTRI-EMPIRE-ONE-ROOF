@@ -45,6 +45,26 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("router", result["failed"])
         self.assertIn("audiocraft", result["not_added"])
 
+    def test_a_big_repository_gives_only_the_skills_the_catalog_names(self):
+        def fetch(repo, commit, folder):
+            for name in ("lighting", "unwanted"):
+                (folder / "all" / name).mkdir(parents=True)
+                (folder / "all" / name / "SKILL.md").write_text("---\nname: x\ndescription: y\n---\n")
+            (folder / "all" / "references").mkdir()
+            (folder / "LICENSE").write_text("MIT")
+            return folder
+        tool = {"id": "many", "pin": "a" * 40, "skill": {"repo": "o/r", "path": "all", "only": ["lighting"], "shared": ["references"]}}
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(empire_tools, "fetch", fetch), \
+                mock.patch.object(empire_tools, "catalog", return_value={"many": tool}):
+            rows = empire_tools.install_skills(Path(tmp))
+            placed = sorted(p.name for p in Path(tmp).iterdir())
+            self.assertTrue(Path(tmp, "lighting", "LICENSE").is_file())
+        self.assertEqual(([row["id"] for row in rows], placed), (["lighting"], ["lighting", "references"]))
+
+    def test_a_tool_that_costs_money_or_has_no_licence_is_never_added(self):
+        for name in ("editroom", "claude_code", "lygia", "remotion_skills", "onyx"):
+            self.assertEqual(empire_tools.catalog()[name]["status"], "refused")
+
     def test_a_crashing_tool_is_reported_not_raised(self):
         with mock.patch.dict(empire_tools.PROOFS, {"ffmpeg": mock.Mock(side_effect=RuntimeError("broken"))}):
             row = empire_tools.prove("ffmpeg")
