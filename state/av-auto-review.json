@@ -1,73 +1,76 @@
 {
  "schema": "AV_AUTO_REVIEW_V1",
- "updated_at_utc": "2026-12-24T21:20:26+00:00",
+ "updated_at_utc": "2026-12-24T22:08:20+00:00",
  "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
  "latest": {
   "ch3": {
    "lane": "ch3",
    "video": "review-copy.mp4",
-   "video_sha256": "5a2019625f475aeac1700955f26b260d86a150756e5181a583ef2da333a93b97",
-   "reviewed_at_utc": "2026-12-24T21:10:35+00:00",
+   "video_sha256": "5caffb096c8908cab73601f9c117ebe464bf6018a44cd3aa48af2e814b474b6b",
+   "reviewed_at_utc": "2026-12-24T21:57:08+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 1 settled; already refused, so no Flash is spent on it. ",
+   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
    "fooled_models": [
     {
      "model": "gemini-3.5-flash-lite",
-     "moves": "camera slightly zooms in on an animated desk scene with text overlays",
-     "hears": "What does Space.com's report",
-     "finding": "The video shows an animated scene of a desk at night with text overlays discussing Europe pushing for greater autonomy in space. The audio clearly starts with 'What does Space.com's report'. All elements are clear and synchronized."
+     "moves": "a static image of a control room with monitors showing the moon",
+     "hears": "JWST spots The Bazaar",
+     "finding": "The video shows a static image of people in a control room looking at large screens displaying the moon, accompanied by clear voiceover discussing JWST discoveries."
     }
    ],
    "views_passed": 0,
    "views": {
     "picture": {
      "verdict": "provisional",
-     "finding": "The video is a well-produced, short-form informational clip that uses clear, readable text overlays and simple animations to convey its message. The audio is crisp and the visuals are consistent with the content, making it easy to follow and understand.",
+     "finding": "The video is a well-produced, informative slideshow about the 'Bazaar' galaxy cluster. The AI-generated images are consistent with the topic, and the text is clear and readable throughout.",
      "timestamps": [
       0.0,
-      39.0
+      8.0,
+      25.0,
+      31.0,
+      36.0,
+      43.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "sound": {
      "verdict": "provisional",
-     "finding": "The video uses a clear, synthesized voiceover that is well-paced and easy to understand. The audio quality is consistent throughout the video, with no noticeable background noise or technical issues.",
+     "finding": "The video features a clear, consistent, and professional AI-generated voiceover that matches the content of the images. The audio quality is high, with no noticeable background noise or technical issues.",
      "timestamps": [
       0.0,
-      39.0
+      48.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "story": {
      "verdict": "provisional",
-     "finding": "The video explains that geopolitical tensions and doubts about American reliability have led Europe to seek greater autonomy in space, citing a report from Space.com. It concludes by encouraging viewers to read the original source and follow the channel for more explainers.",
+     "finding": "The video reports on the discovery of a compact group of five galaxies, nicknamed 'The Bazaar,' by the James Webb Space Telescope. It explains that this group, located 1.7 billion years after the Big Bang, is likely forming a brightest cluster galaxy.",
      "timestamps": [
       0.0,
-      39.0
+      48.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "reference_match": {
-     "verdict": "fail",
-     "finding": "The video is a news-style explainer about European space policy, which does not fit the 'dreamy, mysterious, cinematic space story' theme required by the channel brief. The content is purely informational and lacks the narrative or aesthetic qualities specified.",
+     "verdict": "provisional",
+     "finding": "The video adheres to the channel's aesthetic of dreamy, mysterious, and cinematic space storytelling. It does not contain any NASA logos, names, or footage.",
      "timestamps": [
       0.0,
-      39.0
+      48.0
      ],
-     "fix": "Create a narrative-driven, cinematic video that focuses on a mysterious or dreamy aspect of space exploration, avoiding news-style reporting.",
+     "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "outsider": {
      "verdict": "provisional",
-     "finding": "The video is a short, informative clip that uses text-to-speech and simple graphics to explain a news topic. It is well-paced and provides a clear source for the information, which makes it trustworthy and engaging.",
+     "finding": "The video presents information about a group of early galaxies nicknamed 'The Bazaar' using AI-generated imagery. The narration is clear and the content is informative, though it explicitly states it is not fact-checked. I would watch until the end because the content is engaging and the video is short.",
      "timestamps": [
-      0.0,
-      39.0
+      48.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
@@ -99,22 +102,17 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 39.63,
+    "seconds": 48.79,
     "size": [
      1080,
      1920
     ],
     "fps": 24.0,
     "has_audio": true,
-    "lufs": -14.1,
+    "lufs": -13.9,
     "true_peak_db": -1.5,
     "silent": [],
-    "frozen": [
-     [
-      21.08,
-      21.75
-     ]
-    ],
+    "frozen": [],
     "black": []
    },
    "maker": "ch3_content_director",
@@ -124,73 +122,65 @@
   "instagram": {
    "lane": "instagram",
    "video": "review-copy.mp4",
-   "video_sha256": "7a7e497a964fc1a735d67b744f612477c1023378ae38dab94b544c867530e74f",
-   "reviewed_at_utc": "2026-12-24T21:11:55+00:00",
+   "video_sha256": "c93e8b270a122fcfa6c4ef6453be963e2f387b7b06519b75c14c8eff00c9a890",
+   "reviewed_at_utc": "2026-12-24T21:58:47+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 1 settled; already refused, so no Flash is spent on it. ",
+   "review_note": "5/5 views done, 1 settled; already refused, so no Flash is spent on it. gemini-3.5-flash-lite: http_503",
    "fooled_models": [],
    "views_passed": 0,
    "views": {
     "picture": {
-     "verdict": "provisional",
-     "finding": "The video is a well-edited slideshow of AI-generated images that tell a nostalgic story about growing up. The text is clear, readable, and enhances the emotional narrative without being intrusive. The animation effects are subtle and appropriate for the mood of the video.",
+     "verdict": "fail",
+     "finding": "The video is a slideshow of AI-generated or animated illustrations depicting scenes of a power outage in a neighborhood. It relies heavily on static images with panning and zooming, and includes overlaid text captions matching the voiceover.",
      "timestamps": [
       0.0,
-      24.0
+      5.0,
+      9.0,
+      16.0,
+      20.0
      ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "fix": "Ensure videos contain actual motion and video footage rather than a slideshow of still illustrations.",
+     "model": "gemini-3.5-flash-lite"
     },
     "sound": {
      "verdict": "provisional",
-     "finding": "The audio is a clear voiceover speaking in Hindi that matches the emotional tone of the anime visuals. The dialogue begins immediately with 'Arre.. ye kaagaz ki naav?', and the sound quality is crisp without background noise issues.",
+     "finding": "The video features clear voice acting accompanying animated illustrations that tell a cohesive story. The sound is high quality, well-synced, and free from any noticeable defects.",
      "timestamps": [
-      0.0,
-      3.0
+      0.0
      ],
      "fix": "",
      "model": "gemini-3.5-flash-lite"
     },
     "story": {
      "verdict": "provisional",
-     "finding": "A young man sitting alone in the rain finds a paper boat, sparking a nostalgic flashback of his childhood self playing happily in the street, reminding him that his inner child never left.",
+     "finding": "The video depicts a nostalgic contrast between a community enjoying a power outage together and a modern, isolated individual who longs for the same experience. It effectively uses voiceover and changing scenes to tell a story about the loss of human connection in the modern world.",
      "timestamps": [
       0.0,
-      7.0,
-      14.0,
-      16.0
+      27.0
      ],
      "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.1-flash-lite"
     },
     "reference_match": {
-     "verdict": "fail",
-     "finding": "The video features dialogue spoken by a character within the scene, accompanied by background music. However, it violates the negative constraint of the channel brief by including English text overlays that act as a voice-over narration telling the story.",
+     "verdict": "provisional",
+     "finding": "The video consists of a series of still images with dialogue from the characters in the scenes, accompanied by background music. There is no narration or voice-over telling the story, which complies with the channel brief.",
      "timestamps": [
       0.0,
-      3.0,
-      7.0,
-      10.0,
-      14.0,
-      16.0,
-      20.0
+      27.0
      ],
-     "fix": "Remove the English text overlays that narrate the story to comply with the ban on narration.",
-     "model": "gemini-3.5-flash-lite"
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
     },
     "outsider": {
      "verdict": "provisional",
-     "finding": "The video presents an emotional narrative about nostalgia and growing up, utilizing engaging anime-style visuals and evocative voiceover. The pacing and storytelling keep the viewer hooked until the end.",
+     "finding": "The video uses a series of evocative, AI-generated illustrations to tell a short, relatable story about the nostalgia of power outages and the sense of community they once fostered. The contrast between the lively, candlelit scenes of the past and the lonely, modern apartment setting effectively conveys the message.",
      "timestamps": [
-      0.0,
-      7.0,
-      14.0,
-      16.0
+      27.0
      ],
      "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.1-flash-lite"
     }
    },
    "gates_passed": 5,
@@ -219,7 +209,7 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 24.37,
+    "seconds": 27.5,
     "size": [
      1080,
      1920
@@ -240,19 +230,12 @@
    "lane": "ch1",
    "video": "availability-heuristic-long-0.mp4",
    "video_sha256": "418fdd40b928babd4c161296f5aa465660515d5d48dfcc61a01d16202c90aca0",
-   "reviewed_at_utc": "2026-12-24T21:15:06+00:00",
+   "reviewed_at_utc": "2026-12-24T22:02:25+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
    "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
-   "fooled_models": [
-    {
-     "model": "gemini-3.5-flash-lite",
-     "moves": "nothing",
-     "hears": "This is Unfortunately Human.",
-     "finding": "The video displays a static scene of a character in front of a mirror with accompanying subtitles. The audio clearly introduces the title of the game."
-    }
-   ],
+   "fooled_models": [],
    "views_passed": 0,
    "views": {
     "picture": {
@@ -493,7 +476,7 @@
    "lane": "ch1_short",
    "video": "availability-heuristic-short-2.mp4",
    "video_sha256": "826fdff247e6014b025f2d0bc00b59e0c5dbb8b32dc3594bcb57dbe7686320f9",
-   "reviewed_at_utc": "2026-12-24T21:16:44+00:00",
+   "reviewed_at_utc": "2026-12-24T22:04:05+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
@@ -633,7 +616,7 @@
    "lane": "ch2",
    "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
    "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
-   "reviewed_at_utc": "2026-12-24T21:20:26+00:00",
+   "reviewed_at_utc": "2026-12-24T22:08:20+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
