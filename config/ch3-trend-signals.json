@@ -6,7 +6,7 @@
     {
       "signal_id": "9cfe310f6079-1",
       "topic": "Latest updates: BepiColombo's arrival at Mercury #Shorts",
-      "observed_at_utc": "2026-12-24T00:16:42+00:00",
+      "observed_at_utc": "2026-12-24T01:29:13+00:00",
       "source_url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "9cfe310f6079392034cfb5323cfa971cf633f6e606cf07d41745b2eb8fe4012c",
@@ -91,7 +91,7 @@
       "source_url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-aborts-starship-flight-16-launch-due-to-pad-fuel-leak-video",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "6caebc3cbccac4f8912739176ad8a6db9f19207db92427bc3e8c5ef252cc5984",
-      "evidence_state": "hash_bound_snapshot"
+      "evidence_state": "stale_freshness_window_passed"
     },
     {
       "signal_id": "32d963c86717-1",
