@@ -1,52 +1,52 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "f9a5b27b07d9",
+  "topic_id": "bcad6205ce95",
   "edition_index": 94,
-  "title": "'A historic decision': Europe pushing for greater autonomy in space, less #Shorts",
-  "source_headline": "'A historic decision': Europe pushing for greater autonomy in space, less reliance on the US",
-  "source_domain": "SPACE.COM",
+  "title": "JWST spots 'The Bazaar,' a group of early galaxies taking shape as a galaxy #Shorts",
+  "source_headline": "JWST spots 'The Bazaar,' a group of early galaxies taking shape as a galaxy cluster core",
+  "source_domain": "PHYS.ORG",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-24T20:09:22+00:00",
+  "generated_at": "2026-12-24T21:44:29+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What does Space.com's report actually tell you: 'A historic decision': Europe pushing for greater autonomy in space?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: 'A historic decision': Europe pushing for greater autonomy in space, less. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What does Space.com's report actually tell you: 'A historic decision': Europe pushing for greater autonomy in space?\n\nGrowing geopolitical tensions, Russia's invasion of Ukraine and doubts about America's reliability have convinced Europe that it needs greater autonomy in space.\n\nSource: https://www.space.com/space-exploration/a-historic-decision-europe-pushing-for-greater-autonomy-in-space-less-reliance-on-the-us\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What is the dark sky telling you: JWST spots 'The Bazaar,' a group of early galaxies taking shape as a?",
+  "logline": "AI-assisted Starlit Beyond Orbit story based on primary-source reporting from Phys.org on: JWST spots 'The Bazaar,' a group of early galaxies taking shape as a galaxy. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What is the dark sky telling you: JWST spots 'The Bazaar,' a group of early galaxies taking shape as a?\n\nAstronomers have found a compact group of five galaxies at redshift 3.74, nicknamed \"The Bazaar.\" Just 1.7 billion years after the Big Bang, this group appears to be assembling into a brightest cluster galaxy (BCG). Observed with the James Webb Space Telescope (JWST), the system contains a massive central galaxy and several close companio\n\nSource: https://phys.org/news/2026-12-jwst-bazaar-group-early-galaxies.html\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "'A historic decision': Europe pushing for greater autonomy in space, less #Shorts",
-    "hook": "What does Space.com's report actually tell you: 'A historic decision': Europe pushing for greater autonomy in space?",
-    "caption": "What does Space.com's report actually tell you: 'A historic decision': Europe pushing for greater autonomy in space?\n\nGrowing geopolitical tensions, Russia's invasion of Ukraine and doubts about America's reliability have convinced Europe that it needs greater autonomy in space.\n\nSource: https://www.space.com/space-exploration/a-historic-decision-europe-pushing-for-greater-autonomy-in-space-less-reliance-on-the-us\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "space",
+    "seo_title": "JWST spots 'The Bazaar,' a group of early galaxies taking shape as a galaxy #Shorts",
+    "hook": "What is the dark sky telling you: JWST spots 'The Bazaar,' a group of early galaxies taking shape as a?",
+    "caption": "What is the dark sky telling you: JWST spots 'The Bazaar,' a group of early galaxies taking shape as a?\n\nAstronomers have found a compact group of five galaxies at redshift 3.74, nicknamed \"The Bazaar.\" Just 1.7 billion years after the Big Bang, this group appears to be assembling into a brightest cluster galaxy (BCG). Observed with the James Webb Space Telescope (JWST), the system contains a massive central galaxy and several close companio\n\nSource: https://phys.org/news/2026-12-jwst-bazaar-group-early-galaxies.html\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "group",
     "search_terms": [
-      "space",
-      "Europe",
-      "greater",
-      "autonomy",
-      "historic",
-      "decision",
-      "pushing",
-      "com's",
-      "report",
-      "actually",
-      "tell",
-      "Growing"
+      "group",
+      "JWST",
+      "Bazaar",
+      "galaxies",
+      "galaxy",
+      "spots",
+      "early",
+      "taking",
+      "shape",
+      "Space",
+      "dark",
+      "sky"
     ],
     "hashtags": [
       "#Shorts",
-      "#DeepTrace",
-      "#Science",
-      "#TechNews"
+      "#StarlitBeyondOrbit",
+      "#Space",
+      "#Science"
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "0b80c612ddb873e1917971d1dccde1a7844a9f6946da24aafbd981fd08411040",
+    "source_sha256": "a3bc749fba6c2b19a416f7c72842716f51babe9214af56b05e1163813b58a20e",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -66,38 +66,38 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "'A HISTORIC DECISION': EUROPE PUSHING FOR GREATER AUTONOMY IN SPACE",
-      "caption": "What does Space.com's report actually tell you: 'A historic decision': Europe pushing for greater autonomy in space?",
-      "narration": "What does Space.com's report actually tell you: 'A historic decision': Europe pushing for greater autonomy in space?",
-      "image_prompt": "Dramatic documentary opening shot visualizing 'A historic decision': Europe pushing for greater autonomy in space, less, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "'A historic decision': Europe pushing for greater autonomy in space, less"
+      "on_screen": "JWST SPOTS 'THE BAZAAR,' A GROUP OF EARLY GALAXIES TAKING SHAPE AS A",
+      "caption": "What is the dark sky telling you: JWST spots 'The Bazaar,' a group of early galaxies taking shape as a?",
+      "narration": "What is the dark sky telling you: JWST spots 'The Bazaar,' a group of early galaxies taking shape as a?",
+      "image_prompt": "Dramatic documentary opening shot visualizing JWST spots 'The Bazaar,' a group of early galaxies taking shape as a galaxy, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "JWST spots 'The Bazaar,' a group of early galaxies taking shape as a galaxy"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "GROWING GEOPOLITICAL TENSIONS RUSSIA'S INVASION",
-      "caption": "Growing geopolitical tensions, Russia's invasion of Ukraine and doubts about America's reliability have convinced Europe that it needs greater autonomy in space.",
-      "narration": "Growing geopolitical tensions, Russia's invasion of Ukraine and doubts about America's reliability have convinced Europe that it needs greater autonomy in space.",
-      "image_prompt": "Close-up visual scene depicting Growing geopolitical tensions, Russia's invasion of Ukraine and doubts about America's reliability have convinced Europe that it needs greater autonomy in space., crisp modern science and technology documentary photography",
-      "editorial_query": "'A historic decision': Europe pushing for greater autonomy in space, less Growing geopolitical tensions, Russia's invasion of Ukraine and doubts about America's reliability have convinced Europe that it needs greater autonomy in space."
+      "on_screen": "ASTRONOMERS HAVE FOUND A COMPACT GROUP",
+      "caption": "Astronomers have found a compact group of five galaxies at redshift 3.74, nicknamed \"The Bazaar.\" Just 1.7 billion years after the Big Bang, this group appears to be assembling into a brightest cluster galaxy (BCG).",
+      "narration": "Astronomers have found a compact group of five galaxies at redshift 3.74, nicknamed \"The Bazaar.\" Just 1.7 billion years after the Big Bang, this group appears to be assembling into a brightest cluster galaxy (BCG).",
+      "image_prompt": "Close-up visual scene depicting Astronomers have found a compact group of five galaxies at redshift 3.74, nicknamed \"The Bazaar.\" Just 1.7 billion years after the Big Bang, this group appears to be assembling into a brightest cluster galaxy (BCG)., crisp modern science and technology documentary photography",
+      "editorial_query": "JWST spots 'The Bazaar,' a group of early galaxies taking shape as a galaxy Astronomers have found a compact group of five galaxies at redshift 3.74, nicknamed \"The Bazaar.\" Just 1.7 billion years after the Big Bang, this group appears to be assembling into a brightest cluster galaxy (BCG)."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
       "on_screen": "SOURCE LINKED BELOW",
-      "caption": "This comes from Space.com. The original is linked in the description.",
-      "narration": "This comes from Space.com. The original is linked in the description.",
-      "image_prompt": "Wide atmospheric documentary frame showing This comes from Space.com. The original is linked in the description., high contrast natural lighting, 8k",
-      "editorial_query": "'A historic decision': Europe pushing for greater autonomy in space, less This comes from Space.com. The original is linked in the description."
+      "caption": "This comes from Phys.org. The original is linked in the description.",
+      "narration": "This comes from Phys.org. The original is linked in the description.",
+      "image_prompt": "Wide atmospheric documentary frame showing This comes from Phys.org. The original is linked in the description., high contrast natural lighting, 8k",
+      "editorial_query": "JWST spots 'The Bazaar,' a group of early galaxies taking shape as a galaxy This comes from Phys.org. The original is linked in the description."
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "NO GUESSING",
-      "caption": "That is all the source text we read says. Anything more would be a guess.",
-      "narration": "That is all the source text we read says. Anything more would be a guess.",
-      "image_prompt": "Futuristic cinematic perspective on 'A historic decision': Europe pushing for greater autonomy in space, less, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "'A historic decision': Europe pushing for greater autonomy in space, less That is all the source text we read says. Anything more would be a guess."
+      "caption": "Beyond this, the source we read falls silent. Anything more would be a guess.",
+      "narration": "Beyond this, the source we read falls silent. Anything more would be a guess.",
+      "image_prompt": "Futuristic cinematic perspective on JWST spots 'The Bazaar,' a group of early galaxies taking shape as a galaxy, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "JWST spots 'The Bazaar,' a group of early galaxies taking shape as a galaxy Beyond this, the source we read falls silent. Anything more would be a guess."
     },
     {
       "shot_id": 5,
@@ -105,17 +105,17 @@
       "on_screen": "READ THE ORIGINAL",
       "caption": "This video has not been independently fact-checked, so read the original before you share it.",
       "narration": "This video has not been independently fact-checked, so read the original before you share it.",
-      "image_prompt": "Detailed macro analytical lens on 'A historic decision': Europe pushing for greater autonomy in space, less, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "'A historic decision': Europe pushing for greater autonomy in space, less This video has not been independently fact-checked, so read the original before you share it."
+      "image_prompt": "Detailed macro analytical lens on JWST spots 'The Bazaar,' a group of early galaxies taking shape as a galaxy, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "JWST spots 'The Bazaar,' a group of early galaxies taking shape as a galaxy This video has not been independently fact-checked, so read the original before you share it."
     },
     {
       "shot_id": 6,
       "beat": "takeaway",
-      "on_screen": "FOLLOW DEEP TRACE",
-      "caption": "Follow Deep Trace for source-led explainers.",
-      "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing 'A historic decision': Europe pushing for greater autonomy in space, less, cinematic 9:16",
-      "editorial_query": "'A historic decision': Europe pushing for greater autonomy in space, less What does Space.com's report actually tell you: 'A historic decision': Europe pushing for greater autonomy in space?"
+      "on_screen": "STARLIT BEYOND ORBIT",
+      "caption": "Keep looking up. Follow Starlit Beyond Orbit for the next story from the dark.",
+      "narration": "Keep looking up. Follow Starlit Beyond Orbit for the next story from the dark.",
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing JWST spots 'The Bazaar,' a group of early galaxies taking shape as a galaxy, cinematic 9:16",
+      "editorial_query": "JWST spots 'The Bazaar,' a group of early galaxies taking shape as a galaxy What is the dark sky telling you: JWST spots 'The Bazaar,' a group of early galaxies taking shape as a?"
     }
   ],
   "voice_roles": [
@@ -128,17 +128,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "'A historic decision': Europe pushing for greater autonomy in space, less",
-        "url": "https://www.space.com/space-exploration/a-historic-decision-europe-pushing-for-greater-autonomy-in-space-less-reliance-on-the-us",
-        "captured_at_utc": "2026-12-24T20:09:22+00:00",
-        "snapshot_text": "'A historic decision': Europe pushing for greater autonomy in space, less reliance on the US — Growing geopolitical tensions, Russia's invasion of Ukraine and doubts about America's reliability have convinced Europe that it needs greater autonomy in space. (Reported via Space.com: https://www.space.com/space-exploration/a-historic-decision-europe-pushing-for-greater-autonomy-in-space-less-reliance-on-the-us)",
-        "content_sha256": "f9a5b27b07d90c88bd41b490fde269d4e26bea8a5f9398d1fba0cea7f9ba05bc"
+        "title": "JWST spots 'The Bazaar,' a group of early galaxies taking shape as a galaxy",
+        "url": "https://phys.org/news/2026-12-jwst-bazaar-group-early-galaxies.html",
+        "captured_at_utc": "2026-12-24T21:44:29+00:00",
+        "snapshot_text": "JWST spots 'The Bazaar,' a group of early galaxies taking shape as a galaxy cluster core — Astronomers have found a compact group of five galaxies at redshift 3.74, nicknamed \"The Bazaar.\" Just 1.7 billion years after the Big Bang, this group appears to be assembling into a brightest cluster galaxy (BCG). Observed with the James Webb Space Telescope (JWST), the system contains a massive central galaxy and several close companio (Reported via Phys.org Space: https://phys.org/news/2026-12-jwst-bazaar-group-early-galaxies.html)",
+        "content_sha256": "bcad6205ce95fe1122fcda0f0f391eaaf0ee7a94a266c49a13ce51a47d42f2d3"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "Growing geopolitical tensions, Russia's invasion of Ukraine and doubts about America's reliability have convinced Europe that it needs greater autonomy in space.",
+        "text": "Astronomers have found a compact group of five galaxies at redshift 3.74, nicknamed \"The Bazaar.\" Just 1.7 billion years after the Big Bang, this group appears to be assembling into a brightest cluster galaxy (BCG). Observed with the James Webb Space Telescope (JWST), the system contains a massive central galaxy and several close companio",
         "source_ids": [
           "SRC-LIVE-001"
         ]

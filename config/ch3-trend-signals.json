@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "f9a5b27b07d9-1",
-      "topic": "'A historic decision': Europe pushing for greater autonomy in space, less #Shorts",
-      "observed_at_utc": "2026-12-24T20:09:22+00:00",
-      "source_url": "https://www.space.com/space-exploration/a-historic-decision-europe-pushing-for-greater-autonomy-in-space-less-reliance-on-the-us",
+      "signal_id": "bcad6205ce95-1",
+      "topic": "JWST spots 'The Bazaar,' a group of early galaxies taking shape as a galaxy #Shorts",
+      "observed_at_utc": "2026-12-24T21:44:29+00:00",
+      "source_url": "https://phys.org/news/2026-12-jwst-bazaar-group-early-galaxies.html",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "f9a5b27b07d90c88bd41b490fde269d4e26bea8a5f9398d1fba0cea7f9ba05bc",
+      "snapshot_sha256": "bcad6205ce95fe1122fcda0f0f391eaaf0ee7a94a266c49a13ce51a47d42f2d3",
       "evidence_state": "hash_bound_snapshot"
     },
     {
@@ -37,7 +37,7 @@
       "source_url": "https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "0e44baed422546862463ec75f3eb2259a9060de79c75ac6c6ecdf9319afe8c7e",
-      "evidence_state": "hash_bound_snapshot"
+      "evidence_state": "stale_freshness_window_passed"
     },
     {
       "signal_id": "a14e623f7b7e-1",
