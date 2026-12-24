@@ -1,6 +1,6 @@
 {
  "schema": "OWNER_GO_READINESS_V1",
- "checked_at_utc": "2026-12-24T06:58:49+00:00",
+ "checked_at_utc": "2026-12-24T09:06:36+00:00",
  "go_record": "NOT_GIVEN",
  "ready": false,
  "may_ask_owner": false,
@@ -20,7 +20,7 @@
     "ORCHESTRATOR=6.1h",
     "SNAPSHOT=3.9h",
     "KEEPALIVE=7.5h",
-    "AUTO-OPS=6.1h"
+    "AUTO-OPS=5.2h"
    ]
   },
   "two_free_ai_providers_answered": {
@@ -44,10 +44,10 @@
   "five_av_reviews_pass_on_every_lane": {
    "ok": false,
    "open": [
-    "ch1=0",
+    "ch1=1",
     "ch1_short=0",
     "ch2=4",
-    "ch3=0",
+    "ch3=3",
     "instagram=0",
     "facebook=no review"
    ]
