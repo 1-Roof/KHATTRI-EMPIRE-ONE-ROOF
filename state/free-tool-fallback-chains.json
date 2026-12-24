@@ -1,9 +1,7 @@
 {
   "chains": [
     {
-      "backup": [
-        "github_models"
-      ],
+      "backup": [],
       "chain": "brain_script_writer",
       "hops": [
         {
@@ -28,13 +26,6 @@
           "state": "WIRED_NO_KEY"
         },
         {
-          "adapter": "scripts/free_llm_adapter.py",
-          "id": "github_models",
-          "label": "GitHub Models",
-          "note": "token is host-pinned; refused off models.github.ai",
-          "state": "AVAILABLE"
-        },
-        {
           "adapter": "scripts/qwen_local_brain.py",
           "id": "qwen_local",
           "label": "Qwen on free Kaggle/Colab T4 (own tunnel)",
@@ -51,9 +42,9 @@
       ],
       "live": "local_topic_bank",
       "purpose": "turn a topic into narration text",
-      "status": "PROVEN",
+      "status": "WIRED_SINGLE",
       "test_kind": "adapter-and-env resolution (offline, no provider call)",
-      "tested": true
+      "tested": false
     },
     {
       "backup": [
@@ -166,12 +157,12 @@
       "tested": true
     }
   ],
-  "chains_failover_tested": 4,
+  "chains_failover_tested": 3,
   "chains_total": 4,
   "chains_with_live_hop": 4,
-  "generated_at_utc": "2026-12-23T23:46:33+00:00",
+  "generated_at_utc": "2026-12-24T01:50:33+00:00",
   "paid_service_used": false,
-  "percent": 100.0,
+  "percent": 75.0,
   "publish_authorized": false,
   "readonly": true,
   "schema": "FREE_TOOL_FALLBACK_CHAINS_V1",
