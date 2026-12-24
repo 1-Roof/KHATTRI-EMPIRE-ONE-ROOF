@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "788defc3689f-1",
-      "topic": "Baryon number may be the missing piece in the cosmic antihelium puzzle, dark #Shorts",
-      "observed_at_utc": "2026-12-24T16:12:39+00:00",
-      "source_url": "https://phys.org/news/2026-12-baryon-piece-cosmic-antihelium-puzzle.html",
+      "signal_id": "57237e4b8d4f-1",
+      "topic": "'What we're doing is truly revolutionary': Air-breathing, low-orbiting #Shorts",
+      "observed_at_utc": "2026-12-24T18:44:00+00:00",
+      "source_url": "https://www.space.com/space-exploration/satellites/what-were-doing-is-truly-revolutionary-air-breathing-low-orbiting-satellites-could-help-solve-spaces-sustainability-crisis",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "788defc3689f87d7946ad6bbbedb248c5c400c5c50e38f34cdaed5e180398a9d",
+      "snapshot_sha256": "57237e4b8d4f49574c47be64f17bcb71784d422eca74ef62d97744b02ef4acf2",
       "evidence_state": "hash_bound_snapshot"
     },
     {
@@ -46,7 +46,7 @@
       "source_url": "https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "a14e623f7b7ef1066b71b37ab77b03c6ea4cdfba7c1a5e8c8b1002e3ba05a4d9",
-      "evidence_state": "hash_bound_snapshot"
+      "evidence_state": "stale_freshness_window_passed"
     },
     {
       "signal_id": "dec96d63d86e-1",
