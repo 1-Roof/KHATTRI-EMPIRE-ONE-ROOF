@@ -1521,6 +1521,29 @@ def _ch3_plate_library(root: Path) -> dict[str, dict[str, Any]]:
         return {}
 
 
+def _ch3_plate_twins(library: dict[str, dict[str, Any]]) -> dict[str, set[str]]:
+    """Plates the final picture count would take for one and the same.
+
+    ch2_render_technical_qc.count_distinct_pictures shrinks a frame to 8x8 grey
+    and needs a mean difference above 26. On 2026-12-24 a rocket launch and a
+    science lab measured 22.8, so a finished video was refused, and the retry
+    picked the same two again. 30 leaves room for encoding and captions.
+    """
+    from PIL import Image
+
+    looks: dict[str, bytes] = {}
+    for name, meta in library.items():
+        try:
+            with Image.open(meta["path"]) as img:
+                plate = _ch3_static_plate(img.convert("RGB"), width=270, height=480,
+                                          darken_top=0.0, darken_bottom=0.0)
+            looks[name] = plate.convert("L").resize((8, 8), Image.Resampling.BOX).tobytes()
+        except (OSError, KeyError):  # nothing to compare
+            continue
+    return {a: {b for b in looks if b != a
+                and sum(abs(x - y) for x, y in zip(looks[a], looks[b])) / 64 <= 30.0} for a in looks}
+
+
 def _ch3_plate_score(meta: dict[str, Any], text: str) -> int:
     """How many of the plate's subjects the text names, as whole words."""
     import re
@@ -1538,9 +1561,10 @@ def _ch3_choose_plates(
 
     Only subjects the source headline or the narration names are eligible, so
     a chip story never gets a Mars rover. Leftover beats take general scenes of
-    the same field and then the neutral desk. A plate is used once per video, and a beat with no honest
-    match keeps the drawn backdrop.
+    the same field and then the neutral desk. A plate is used once per video, never together with one that
+    looks the same, and a beat with no honest match keeps the drawn backdrop.
     """
+    twins = _ch3_plate_twins(library)
     shots = [s if isinstance(s, dict) else {} for s in draft.get("shots") or []]
     lines = [f"{s.get('on_screen') or ''} {s.get('narration') or ''}" for s in shots]
     story = " ".join([str(draft.get("source_headline") or draft.get("title") or ""), *lines])
@@ -1556,7 +1580,7 @@ def _ch3_choose_plates(
     for line_score, _story, neg_i, name in pairs:
         if line_score and chosen[-neg_i] is None and name in free:
             chosen[-neg_i] = name
-            free.remove(name)
+            free = [n for n in free if n != name and n not in twins.get(name, ())]
     free.sort(key=lambda n: -story_score[n])
     # Then general scenes from the same field: an orbit view suits any space
     # story, but a Mars rover is only for a story that names Mars.
@@ -1565,6 +1589,7 @@ def _ch3_choose_plates(
              and m.get("family") in fields and not story_score[n]]
     free += [n for n, m in library.items() if m.get("neutral")]
     for i in range(len(chosen)):
+        free = [n for n in free if not twins.get(n, set()) & set(chosen)]
         if chosen[i] is None and free:
             chosen[i] = free.pop(0)
     return chosen

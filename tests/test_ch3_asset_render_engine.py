@@ -1016,6 +1016,18 @@ class PaintedPlateLibraryTests(unittest.TestCase):
         picked = self._pick("Ocean satellite tracks storms", ["The satellite passes over", "The ocean warms"])
         self.assertEqual(picked, ["earth_orbit", "climate_ocean"])
 
+    def test_two_plates_that_look_the_same_never_share_a_video(self):
+        # The story whose finished video was refused on 2026-12-24 with five pictures out of six.
+        twins = self.engine._ch3_plate_twins(self.library)
+        self.assertIn("rocket_launch", twins["science_lab"])
+        picked = self._pick("Astronauts make spacewalk to replace station cooling pump",
+                            ["A rocket launch carried the pump", "The laboratory on the station", "Mission control watched",
+                             "a", "b", "c"])
+        self.assertEqual(len(set(picked)), 6)
+        self.assertNotIn(None, picked)
+        for name in picked:
+            self.assertFalse(twins[name] & set(picked), name)
+
     def test_unrelated_story_never_gets_space_art(self):
         picked = self._pick("Why people said yes", ["They paid for it", "Nothing else is known", "x"])
         self.assertEqual([p for p in picked if p], ["data_desk"])
