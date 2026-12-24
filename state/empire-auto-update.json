@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-24T14:27:55+00:00",
+  "updated_at_utc": "2026-12-24T23:00:28+00:00",
   "ok": true,
   "repository_ok": true,
   "cloud_host": {
@@ -10,11 +10,11 @@
   },
   "empire_progress": {
     "production_avg_pct": 87,
-    "infra_pct": 84,
-    "overall_pct": 86,
+    "infra_pct": 100,
+    "overall_pct": 94,
     "overall_level": "L4 AUTO-PRO"
   },
-  "view_only_summary": "86% L4 AUTO-PRO \u2022 351 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
+  "view_only_summary": "94% L4 AUTO-PRO \u2022 354 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
   "render_probe": {
     "ok": true,
     "skipped": false,
@@ -30,7 +30,7 @@
   "auto_test": {
     "ok": true,
     "skipped": false,
-    "tests_ran": 351,
+    "tests_ran": 354,
     "returncode": 0
   },
   "ci_contract_audit": {
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-24T14:27:49.547488+00:00",
+    "generated_at_utc": "2026-12-24T23:00:23.274334+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -75,24 +75,24 @@
   "ch3_feed_count": 7,
   "free_gpu_mode": "CACHED_GPU_KEYFRAMES",
   "token_lifecycle": {
-    "ok": false,
-    "healthy_count": 4,
+    "ok": true,
+    "healthy_count": 6,
     "configured_count": 6
   },
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
-    "tracked_videos": 43,
+    "tracked_videos": 51,
     "total_video_views": 2586
   },
   "live_signal_count": 7,
   "top_live_signals": [
     {
       "source": "Space.com",
-      "title": "Emmy-winning puppeteer John Tartaglia on filming at the Kennedy Space Center for 'Fraggle Rock: A Holiday Gift"
+      "title": "Astronauts on Christmas Eve spacewalk begin ISS cooling system fix but are thwarted by stuck fluid line"
     },
     {
       "source": "Phys.org Space",
-      "title": "MoonFall drones take shape ahead of a 2028 mission to scout the lunar south pole"
+      "title": "JWST spots 'The Bazaar,' a group of early galaxies taking shape as a galaxy cluster core"
     },
     {
       "source": "ESA Science",
@@ -100,11 +100,11 @@
     },
     {
       "source": "BBC Technology",
-      "title": "Musk's SpaceX says it restricted satellite speeds in Ukraine over drone warfare"
+      "title": "Sale of Meta smart glasses banned in Netherlands"
     },
     {
       "source": "Hacker News",
-      "title": "Meta Glasses Banned in the Netherlands"
+      "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code"
     },
     {
       "source": "Ars Technica",
@@ -112,7 +112,7 @@
     },
     {
       "source": "Space.com",
-      "title": "On this day in space! Dec. 24, 1978: The Soviet Union's Venera 11 lands on Venus but took no pictures"
+      "title": "'A historic decision': Europe pushing for greater autonomy in space, less reliance on the US"
     }
   ],
   "honesty_boundaries": {
