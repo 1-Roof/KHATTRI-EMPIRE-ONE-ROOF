@@ -105,6 +105,132 @@ def _lamp(frame: np.ndarray, t: int, x: float, y: float) -> np.ndarray:
     return np.clip(frame, 0, 255)
 
 
+def _sway(frame: np.ndarray, t: int, spots: list[list[float]]) -> np.ndarray:
+    """Let parts of the drawing move on their own: a breath, hair, leaves in the wind.
+
+    Each spot is [x, y, radius, move_x, move_y, seconds]: centre and radius as fractions
+    of the width/height, the movement in pixels, and how long one swing takes. The rest of
+    the picture stays where it is, so this is not a camera move.
+    """
+    from scipy.ndimage import map_coordinates
+
+    H, W = frame.shape[:2]
+    out = frame.copy()
+    for n, (x, y, radius, move_x, move_y, seconds) in enumerate(spots):
+        cx, cy, r = W * x, H * y, W * radius
+        y0, y1 = max(0, int(cy - 2.4 * r)), min(H, int(cy + 2.4 * r))
+        x0, x1 = max(0, int(cx - 2.4 * r)), min(W, int(cx + 2.4 * r))
+        yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+        k = np.exp(-((xx - cx) ** 2 + (yy - cy) ** 2) / (r * r))
+        edge = np.minimum(np.minimum(xx - x0, x1 - 1 - xx), np.minimum(yy - y0, y1 - 1 - yy)) / 12
+        clock = 2 * np.pi * t / FPS / seconds + n * 1.7
+        k *= np.clip(edge, 0, 1) * (np.sin(clock) + 0.3 * np.sin(clock * 2.3 + 1))
+        at = [yy - k * move_y, xx - k * move_x]
+        for c in range(3):
+            out[y0:y1, x0:x1, c] = map_coordinates(frame[..., c], at, order=1, mode="nearest")
+    return out
+
+
+class _Afloat:
+    """A drawn thing (the paper boat) cut from its pose and carried by the water.
+
+    Spec: {"from": pose, "outline": [[x, y], ...], "anchor": [x, y] at the waterline,
+    "clean": [[pose, x0, y0, x1, y1], ...] where the water without it is taken from,
+    "start"/"end": [x, y, scale]}. All in pixels of the finished frame.
+    """
+
+    def __init__(self, spec: dict, folder: Path, seconds: float) -> None:
+        from PIL import ImageDraw, ImageFilter
+
+        self.spec, self.seconds = spec, seconds
+        mask = Image.new("L", SIZE, 0)
+        ImageDraw.Draw(mask).polygon([tuple(p) for p in spec["outline"]], fill=255)
+        cut = _load(folder / spec["from"]).convert("RGBA")
+        cut.putalpha(mask.filter(ImageFilter.GaussianBlur(1.2)))
+        ax, ay = spec["anchor"]
+        self.sprite = cut.crop((ax - 160, ay - 160, ax + 160, ay + 160))
+        self.patches = []
+        for pose, x0, y0, x1, y1 in spec.get("clean", []):
+            soft = Image.new("L", (x1 - x0, y1 - y0), 0)
+            ImageDraw.Draw(soft).rectangle((14, 14, x1 - x0 - 15, y1 - y0 - 15), fill=255)
+            soft = np.asarray(soft.filter(ImageFilter.GaussianBlur(7)), dtype=np.float32)[..., None] / 255
+            water = np.asarray(_load(folder / pose).crop((x0, y0, x1, y1)), dtype=np.float32)
+            self.patches.append((x0, y0, x1, y1, soft, water))
+
+    def clear(self, frame: np.ndarray) -> np.ndarray:
+        for x0, y0, x1, y1, soft, water in self.patches:
+            frame[y0:y1, x0:x1] = frame[y0:y1, x0:x1] * (1 - soft) + water * soft
+        return frame
+
+    def draw(self, frame: np.ndarray, local: int, t: int) -> np.ndarray:
+        k = min(1.0, local / FPS / self.seconds)
+        (x0, y0, s0), (x1, y1, s1) = self.spec["start"], self.spec["end"]
+        size = s0 + (s1 - s0) * k
+        clock = t / FPS
+        x = x0 + (x1 - x0) * k + 5 * size * np.sin(clock * 1.7)
+        y = y0 + (y1 - y0) * k + 3.5 * size * np.sin(clock * 3.1)
+        side = round(320 * size)
+        boat = self.sprite.rotate(4.5 * np.sin(clock * 2.3), resample=Image.BICUBIC).resize((side, side), Image.LANCZOS)
+        mirror = boat.transpose(Image.FLIP_TOP_BOTTOM)
+        mirror.putalpha(mirror.getchannel("A").point(lambda a: int(a * 0.26)))
+        canvas = Image.fromarray(np.clip(frame, 0, 255).astype(np.uint8))
+        corner = (round(x - side / 2), round(y - side / 2))
+        canvas.paste(mirror, corner, mirror)
+        canvas.paste(boat, corner, boat)
+        return np.asarray(canvas, dtype=np.float32)
+
+
+# Free neural voices for a line a character says inside the scene.
+SPEAKERS = {
+    "man": ("hi-IN-MadhurNeural", "-8%", "-4Hz"),
+    "boy": ("hi-IN-SwaraNeural", "+8%", "+38Hz"),
+    "woman": ("hi-IN-SwaraNeural", "-4%", "+0Hz"),
+}
+
+
+def _speak(line: str, speaker: str, out: Path) -> str:
+    """Record one spoken line. Raises when no free voice answers: a scene never goes out mute."""
+    import asyncio
+
+    voice, rate, pitch = SPEAKERS[speaker]
+    for _ in range(3):
+        try:
+            import edge_tts
+
+            asyncio.run(edge_tts.Communicate(line, voice, rate=rate, pitch=pitch).save(str(out)))
+            if out.is_file() and out.stat().st_size > 2000:
+                return f"edge_tts:{voice}"
+        except Exception as exc:  # noqa: BLE001 - try again, then say so
+            print(f"[ig_framebyframe] voice {voice} failed: {type(exc).__name__}", file=sys.stderr)
+    raise RuntimeError(f"dialogue voice unavailable: {speaker}")
+
+
+def _seconds(clip: Path) -> float:
+    probe = subprocess.run([_ffmpeg(), "-i", str(clip)], capture_output=True, timeout=60)
+    m = re.search(rb"Duration: (\d+):(\d+):([\d.]+)", probe.stderr)
+    if m is None:
+        raise RuntimeError(f"unreadable dialogue clip: {clip.name}")
+    return int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3])
+
+
+def _dialogue(scenes: list[dict], folders: list[Path], work: Path) -> tuple[dict[int, Path], list[str]]:
+    """Clip for every scene that speaks: a recorded file, or {"line", "speaker"} spoken now."""
+    clips, providers = {}, []
+    for i, sc in enumerate(scenes):
+        voice = sc.get("voice")
+        if not voice:
+            continue
+        if isinstance(voice, dict):
+            clips[i] = work / f"_line{i}.mp3"
+            providers.append(_speak(str(voice["line"]), str(voice["speaker"]), clips[i]))
+        else:
+            clips[i] = folders[i] / str(voice)
+            if not clips[i].is_file():
+                raise RuntimeError(f"dialogue clip missing: {clips[i]}")
+            providers.append("recorded")
+    return clips, providers
+
+
 def _caption_layer(text: str, top: float = 0.20) -> np.ndarray:
     """RGBA caption inside the reels safe zone, wrapped to the frame width."""
     from PIL import ImageDraw, ImageFont
@@ -143,9 +269,10 @@ def _steam_sprite(size: int = 260) -> np.ndarray:
 
 
 def render(frames: list[Path], holds: list[float], bounce: bool, out: Path,
-           scenes: list[dict] | None = None) -> None:
+           scenes: list[dict] | None = None) -> dict:
     """Render the poses. `scenes` optionally gives one dict per pose with
-    caption, caption_top, xfade, rain, ripple_top, lamp [x, y] and steam [x, y]."""
+    caption, caption_top, xfade, rain, ripple_top, lamp [x, y], steam [x, y],
+    sway, float (see _Afloat) and voice."""
     scenes = list(scenes or [{} for _ in frames])
     if not len(frames) == len(holds) == len(scenes):
         raise ValueError("frames, holds and scenes must have the same length")
@@ -154,18 +281,30 @@ def render(frames: list[Path], holds: list[float], bounce: bool, out: Path,
         holds = holds + holds[-2::-1]
         scenes = scenes + scenes[-2::-1]
     cache = {p: np.asarray(_load(p), dtype=np.float32) for p in set(frames)}
+    out.parent.mkdir(parents=True, exist_ok=True)
+    clips, providers = _dialogue(scenes, [p.parent for p in frames], out.parent)
+    # A pose stays until its line has been spoken.
+    holds = [max(h, 8 / FPS + _seconds(clips[i]) + 0.35) if i in clips else h for i, h in enumerate(holds)]
+    afloat = [_Afloat(sc["float"], p.parent, h) if sc.get("float") else None
+              for sc, p, h in zip(scenes, frames, holds)]
     counts = [max(1, round(h * FPS)) for h in holds]
     total = sum(counts)
     rain = _Rain(np.random.default_rng(7))
     steam = _steam_sprite()
 
-    def living(i: int, t: int) -> np.ndarray:
+    def living(i: int, t: int, local: int = 0) -> np.ndarray:
         sc = scenes[i]
         fr = cache[frames[i]].copy()
+        if afloat[i]:
+            fr = afloat[i].clear(fr)
+        if sc.get("sway"):
+            fr = _sway(fr, t, sc["sway"])
         if sc.get("ripple_top") is not None:
             fr = _ripple(fr, t, float(sc["ripple_top"]))
         if sc.get("lamp"):
             fr = _lamp(fr, t, *sc["lamp"])
+        if afloat[i]:
+            fr = afloat[i].draw(fr, local, t)
         spot = sc.get("steam", [0.42, 0.47])
         if spot:
             h, w = steam.shape
@@ -183,7 +322,6 @@ def render(frames: list[Path], holds: list[float], bounce: bool, out: Path,
         streaks = rain.layer(t, float(sc.get("rain", 1.0)))[..., None]
         return fr * (1 - streaks) + 255.0 * streaks
 
-    out.parent.mkdir(parents=True, exist_ok=True)
     silent = out.parent / f"_{out.stem}_silent.mp4"
     proc = subprocess.Popen(
         [_ffmpeg(), "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -198,7 +336,7 @@ def render(frames: list[Path], holds: list[float], bounce: bool, out: Path,
         same_after = i + 1 < len(counts) and scenes[i + 1].get("caption") == text
         xf = min(hold - 1, round(float(scenes[i].get("xfade", XFADE)) * FPS))
         for k in range(hold):
-            fr = living(i, t)
+            fr = living(i, t, k)
             # dissolve into the next pose at the end of the hold
             if i + 1 < len(counts) and k >= hold - xf:
                 a = (k - (hold - xf) + 1) / (xf + 1)
@@ -224,19 +362,15 @@ def render(frames: list[Path], holds: list[float], bounce: bool, out: Path,
     _synth_rain(rain_wav, dur)
 
     ff = _ffmpeg()
-    # Optional in-scene dialogue ("voice": "d1.mp3" on a scene): a character
+    # Optional in-scene dialogue ("voice" on a scene, see _dialogue): a character
     # speaks inside the scene over a ducked music bed, starting a few frames
     # after the pose lands. Scenes without it keep the plain bed+rain mix.
     voices: list[tuple[int, Path]] = []
     starts = [0]
     for c in counts:
         starts.append(starts[-1] + c)
-    for i, sc in enumerate(scenes):
-        if sc.get("voice"):
-            clip = frames[i].parent / str(sc["voice"])
-            if not clip.is_file():
-                raise RuntimeError(f"dialogue clip missing: {clip}")
-            voices.append((starts[i] + 8, clip))
+    for i, clip in clips.items():
+        voices.append((starts[i] + 8, clip))
     mix_wav: Path | None = None
     mix2_wav: Path | None = None
     if voices:
@@ -322,7 +456,10 @@ def render(frames: list[Path], holds: list[float], bounce: bool, out: Path,
         raise RuntimeError(proc.stderr.decode()[-600:])
     silent.unlink(missing_ok=True)
     rain_wav.unlink(missing_ok=True)
+    for clip in out.parent.glob("_line*.mp3"):
+        clip.unlink(missing_ok=True)
     _decode_verify(out)
+    return {"duration_seconds": round(dur, 3), "dialogue": providers}
 
 
 def _synth_rain(path: Path, dur: float) -> None:
@@ -373,7 +510,7 @@ def main() -> int:
     ap.add_argument("--frames", nargs="+", default=[])
     ap.add_argument("--holds", nargs="+", type=float, default=[])
     ap.add_argument("--scenes", help="JSON list, one dict per pose: frame, hold, "
-                    "caption, caption_top, xfade, rain, ripple_top, lamp, steam")
+                    "caption, caption_top, xfade, rain, ripple_top, lamp, steam, sway, float, voice")
     ap.add_argument("--loop-bounce", action="store_true")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()

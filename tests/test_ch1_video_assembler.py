@@ -13,6 +13,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 try:
@@ -279,82 +281,95 @@ class ProceduralNoirSceneTests(unittest.TestCase):
         self.assertNotEqual(topic_a.tobytes(), topic_b.tobytes())
 
 
-class TestCH1CameraLegsAreBannedAndMotionIsReal(unittest.TestCase):
-    """Enforce the zoom-pan/slideshow ban on CH1 and verify real scene motion."""
+class AnimatedSceneTests(unittest.TestCase):
+    """CH1 pictures are computed and move by themselves. Nothing is downloaded, nothing is a still."""
 
-    def test_static_plate_never_moves(self):
-        from PIL import Image
+    SIZE = (256, 144)
 
-        img = Image.new("RGB", (400, 400), (20, 24, 32))
-        a = assembler._static_plate(img, width=360, height=640)
-        b = assembler._static_plate(img, width=360, height=640)
-        self.assertEqual(a.size, (360, 640))
-        self.assertEqual(b.size, (360, 640))
-        self.assertEqual(a.tobytes(), b.tobytes())
+    def _body_track(self, name):
+        scene = assembler.Scene(name, self.SIZE, 12.0, seed=3)
+        return [np.array([list(p.hand.values()) + [p.head] for p in scene.act(t)[0]]) for t in (1.0, 4.0, 7.0)]
 
-        import inspect
+    def test_people_move_in_every_scene(self):
+        for name in assembler.SCENES:
+            with self.subTest(name):
+                a, b, c = self._body_track(name)
+                self.assertGreater(np.abs(a - b).max(), 0.03)
+                self.assertGreater(np.abs(b - c).max(), 0.03)
 
-        params = set(inspect.signature(assembler._static_plate).parameters)
-        for camera_param in ("progress", "zoom", "pan", "shot_index", "shot_progress"):
-            self.assertNotIn(camera_param, params)
+    def test_camera_does_not_move_inside_a_shot(self):
+        """A zoom or pan is not animation: only the people, lamps and air may change."""
+        scene = assembler.Scene("ring", self.SIZE, 12.0, seed=3)
+        eye, rays = scene.stage.eye.copy(), scene.stage.rays.copy()
+        first, last = (np.asarray(scene.frame(t), float) for t in (1.0, 9.0))
+        self.assertTrue(np.array_equal(eye, scene.stage.eye) and np.array_equal(rays, scene.stage.rays))
+        self.assertGreater(np.abs(first - last).max(), 40)
+        corner = np.abs(first - last)[:14, :20].mean()
+        self.assertLess(corner, 3.0, "the empty corner of the room must stay where it is")
 
-    def test_assemble_video_has_no_camera_legs(self):
-        """AST enforcement: the CH1 assembler never calls render_ken_burns_frame."""
-        import ast
-        import inspect
+    def test_neighbouring_drawings_differ(self):
+        for name in assembler.SCENES:
+            with self.subTest(name):
+                scene = assembler.Scene(name, self.SIZE, 12.0, seed=5, close=True)
+                a, b = (np.asarray(scene.frame(t), float) for t in (4.0, 4.0 + assembler.SECONDS_PER_DRAWING))
+                self.assertGreater(np.abs(a - b).max(), 4)
 
-        tree = ast.parse(inspect.getsource(assembler.assemble_video))
-        called = {
-            node.func.attr if isinstance(node.func, ast.Attribute)
-            else node.func.id if isinstance(node.func, ast.Name) else ""
-            for node in ast.walk(tree) if isinstance(node, ast.Call)
-        }
-        self.assertNotIn("render_ken_burns_frame", called)
+    def test_shadow_falls_away_from_the_lamp(self):
+        """Lamp on the left of a pole: the floor to its right is dark, to its left it is lit."""
+        pole = [(assembler.v(0, 0, 0), assembler.v(0, 1.8, 0), .15, .15, (0, 0, 0), True)]
+        floor = np.array([[.8, 0, 0], [-.8, 0, 0]], dtype=np.float32)
+        right, left = assembler._shadow(floor, assembler.v(-2, 3, 0), pole, .05)
+        self.assertLess(right, .1)
+        self.assertGreater(left, .9)
 
-    def test_scene_motion_layer_clears_the_qc_floor_without_a_camera(self):
-        """Honest motion contract: pairs 0.45s apart through the real
-        noir scene motion layer must clear the media-QC floor (0.75) and
-        the strict floor (1.25) on MAX pair delta, from scene motion alone."""
-        from PIL import Image, ImageDraw
+    def test_walking_feet_do_not_slide(self):
+        """While a foot carries weight it stays on one spot of the ground."""
+        planted = []
+        for t in np.arange(0, 1.2, 1 / 24):
+            p = assembler.walker(0, 0, 90, 1.1, float(t))
+            planted.append([(p.foot[i][0], p.foot[i][1]) for i in (-1, 1)])
+        track = np.array(planted)
+        for i in range(2):
+            down = track[:, i, 1] < .0701
+            both = down[1:] & down[:-1]
+            self.assertTrue(both.any())
+            self.assertLess(np.abs(np.diff(track[:, i, 0]))[both].max(), .012)
 
-        size = (360, 640)
+    def test_no_scene_twice_in_a_row_and_words_pick_the_scene(self):
+        texts = ["He pulls the strings and stays in control.", "Your phone shows no reply all night.",
+                 "She looks in the mirror at yourself.", "A crowd of strangers walks past."] * 5
+        picked = assembler.choose(texts, 11)
+        self.assertEqual(picked[:2], ["puppet", "phone"])
+        self.assertTrue(all(a != b for a, b in zip(picked, picked[1:])))
+        self.assertEqual(set(picked), set(assembler.SCENES))
+        self.assertEqual(picked, assembler.choose(texts, 11))
 
-        def canvas(t):
-            base = Image.new("RGBA", size, (12, 15, 20, 255))
-            layer = Image.new("RGBA", size, (0, 0, 0, 0))
-            assembler._draw_noir_scene_motion(
-                ImageDraw.Draw(layer, "RGBA"), width=size[0], height=size[1],
-                t=t, seed=42)
-            return Image.alpha_composite(base, layer).convert("L")
+    def test_long_passages_cut_to_a_closer_camera(self):
+        shots = assembler._plan_shots(["One two three.", "Four five six."], [(0.0, 20.0), (20.0, 24.0)])
+        self.assertEqual([s["close"] for s in shots], [False, True, False, True])
+        self.assertEqual(shots[0]["start"], 0.0)
+        self.assertEqual(shots[-1]["end"], 24.0)
+        for a, b in zip(shots, shots[1:]):
+            self.assertAlmostEqual(a["end"], b["start"])
+        self.assertTrue(all("noir" in s["prompt"] and "dark psychology visual metaphor" in s["prompt"] for s in shots))
 
-        deltas = []
-        for a, b in ((0.0, 0.45), (3.0, 3.45), (6.0, 6.45), (9.0, 9.45)):
-            pa, pb = canvas(a).tobytes(), canvas(b).tobytes()
-            deltas.append(sum(abs(x - y) for x, y in zip(pa, pb)) / len(pa))
-        self.assertGreaterEqual(max(deltas), 1.25, f"Max delta {max(deltas)} below strict floor 1.25")
-        self.assertGreaterEqual(sum(deltas) / len(deltas), 0.75, f"Mean delta {sum(deltas)/len(deltas)} below floor 0.75")
+    def test_assembler_cannot_download_a_picture(self):
+        source = Path(assembler.__file__).read_text(encoding="utf-8")
+        for word in ("fetch_cinematic", "fetch_video", "urllib", "requests.", "render_ken_burns"):
+            self.assertNotIn(word, source)
+
+    def test_every_shot_reports_its_origin(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            audio = Path(tmp) / "a.mp3"
+            _make_silent_audio(audio, seconds=4.0)
+            result = assembler.assemble_video(audio, "They control you. Then your phone stays silent.",
+                                              Path(tmp) / "v.mp4", size=(320, 180))
+        self.assertEqual(set(result["scene_image_sources"]), {assembler.SOURCE})
+        self.assertEqual(len(set(result["scene_image_sha256s"])), len(result["scene_image_sha256s"]))
+        self.assertTrue(all(len(h) == 64 for h in result["scene_image_sha256s"]))
 
 
 class TestCH1VisualPromptMemoriaStyling(unittest.TestCase):
-    def test_prepare_scenes_passes_memoria_noir_visual_style(self):
-        """CH1 scene preparation must pass visual_style='memoria_noir' to batch fetch."""
-        from unittest import mock
-        captured_specs = []
-
-        def _fake_batch(specs, **kwargs):
-            captured_specs.extend(specs)
-            return [{"ok": False} for _ in specs]
-
-        with tempfile.TemporaryDirectory() as tmp:
-            with mock.patch.object(assembler.studio, "fetch_cinematic_visuals_batch", side_effect=_fake_batch):
-                assembler._prepare_ch1_scenes(
-                    ["Scene one narration.", "Scene two narration."], (1080, 1920), Path(tmp)
-                )
-
-        self.assertEqual(len(captured_specs), 2)
-        for spec in captured_specs:
-            self.assertEqual(spec.get("visual_style"), "memoria_noir")
-
     def test_memoria_noir_style_tail_declared_in_studio_assets(self):
         """memoria_noir style tail must specify 3D cinematic CGI styling."""
         tail = assembler.studio._POLLINATIONS_STYLE_TAILS.get("memoria_noir", "")

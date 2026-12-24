@@ -1126,7 +1126,7 @@ class StudioVisualLegTests(unittest.TestCase):
         self.assertFalse(res["ok"])
         self.assertEqual(res["reason"], "wikimedia_banned_all_platforms")
         root = Path(__file__).resolve().parents[1]
-        for name in ("instagram_asset_render_engine.py", "ch1_video_assembler.py", "ch3_asset_render_engine.py"):
+        for name in ("instagram_asset_render_engine.py", "ch3_asset_render_engine.py"):  # CH1 downloads no picture at all
             src = (root / "scripts" / name).read_text(encoding="utf-8")
             self.assertIn("allow_wikimedia=False", src, name + " must carry the Wikimedia ban explicitly")
 

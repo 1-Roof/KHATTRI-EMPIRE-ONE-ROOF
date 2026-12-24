@@ -87,7 +87,9 @@ jobs:
     # premium grades, state persist and artifact upload and was still
     # cancelled at30m29s on the trailing steps -- the midnight quota-reset
     # cycle must not lose its review copies to the same margin.
-    timeout-minutes: 45
+    # 100, not45: every picture is now computed on the runner (3D scenes, 12
+    # drawings a second) instead of downloaded, and one self-heal retry must fit.
+    timeout-minutes: 100
     env:
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
@@ -101,91 +103,6 @@ jobs:
 
       - name: Install render dependencies
         run: pip install -r requirements-render.txt
-
-      # Whether the channel can fetch a real photograph is not something to
-      # guess at. When Pollinations, NASA and Wikimedia are all unreachable the
-      # renderer falls back to a procedural plate, and the fallback's plates all
-      # look alike -- measured 0.89-10.17 apart on an 8x8 luma scale against a
-      # 26.0 threshold, while hashing as distinct images. That is how a slideshow
-      # passes every evidence check. This records the actual reachability every
-      # cycle as an annotation, so a run that produced synthetic plates says so
-      # instead of leaving it to be inferred from a video nobody watched.
-      - name: Probe visual sources (evidence, never fatal)
-        continue-on-error: true
-        run: |
-          python - <<'PROBE'
-          import json, sys, urllib.request
-          sys.path.insert(0, ".")
-          results = {}
-          # Pollinations: report what actually came back. Reading the first
-          #4KB of any200-ish response called a PAYWALLED error page "ok"
-          # (the2026-12-13 runs saw http402 on every real fetch while this
-          # probe said "ok:4096b").
-          try:
-              req = urllib.request.Request(
-                  "https://image.pollinations.ai/prompt/noir%20alley?width=256&height=256",
-                  headers={"User-Agent": "KhattriEmpireProbe/1.0"},
-              )
-              with urllib.request.urlopen(req, timeout=25) as r:
-                  ctype = str(r.headers.get("Content-Type") or "")
-                  body = r.read(65536)
-                  if "image/" in ctype.lower() and len(body) > 8192:
-                      results["pollinations"] = f"ok:{len(body)}b"
-                  else:
-                      results["pollinations"] = (
-                          f"bad status:{getattr(r, 'status', '?')} ctype:{ctype[:30]} "
-                          f"bytes:{len(body)}"
-                      )
-          except urllib.error.HTTPError as exc:
-              results["pollinations"] = f"fail:http{exc.code}"
-          except Exception as exc:
-              results["pollinations"] = f"fail:{type(exc).__name__}"
-          # Wikimedia: the editorial fallback the studio now always tries.
-          try:
-              from scripts import empire_studio_assets as studio
-              phrase = studio._search_phrase_from_prompt(
-                  "lone silhouette under a streetlight in a rainy alley, noir"
-              )
-              data = studio._fetch_wikimedia_image(phrase)
-              results["wikimedia"] = f"ok:{len(data)//1024}kb" if data else "fail:empty"
-              results["wikimedia_phrase"] = phrase
-          except Exception as exc:
-              results["wikimedia"] = f"fail:{type(exc).__name__}"
-          print("::notice::visual_sources " + json.dumps(results))
-
-          # Whether a source answers is only half the question. A source can
-          # return bytes that the download validator then refuses, and the run
-          # looks identical either way from the outside. Run the real validator
-          # on a real download and say what it decided.
-          try:
-              from scripts import empire_studio_assets as studio
-              import tempfile, pathlib
-              phrase = studio._search_phrase_from_prompt(
-                  "lone silhouette under a streetlight in a rainy alley, noir"
-              )
-              raw = studio._fetch_wikimedia_image(phrase)
-              verdict = {"bytes": len(raw) if raw else 0}
-              if raw:
-                  target = pathlib.Path(tempfile.mkdtemp()) / "probe.png"
-                  verdict["accepted"] = studio._validate_and_fit_image(
-                      raw, target, 1920, 1080
-                  )
-                  verdict["out_bytes"] = (
-                      target.stat().st_size if target.is_file() else 0
-                  )
-                  if raw:
-                      import io
-                      from PIL import Image, ImageStat
-                      with Image.open(io.BytesIO(raw)) as im:
-                          rgb = im.convert("RGB")
-                          verdict["src_size"] = list(rgb.size)
-                          verdict["src_stddev"] = round(
-                              float(ImageStat.Stat(rgb.convert("L")).stddev[0]), 2
-                          )
-              print("::notice::visual_validate " + json.dumps(verdict))
-          except Exception as exc:
-              print("::notice::visual_validate fail:" + type(exc).__name__)
-          PROBE
 
       # The owner lock is consulted before anything is produced for publishing.
       # While config/owner-publish-lock.json says LOCKED, rendering still runs

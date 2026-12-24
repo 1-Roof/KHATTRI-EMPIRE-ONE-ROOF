@@ -794,22 +794,6 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
             studio._openverse_query_ladder("dark alley"), ["dark alley"],
         )
 
-    def test_ch1_scene_prep_never_requests_wikimedia(self):
-        """The CH1 assembler wires the ban into the batch call itself."""
-        from scripts import ch1_video_assembler as assembler_mod
-        captured = {}
-
-        def _fake_batch(specs, **kwargs):
-            captured.update(kwargs)
-            return [{"ok": False} for _ in specs]
-
-        with mock.patch.object(assembler_mod.studio, "fetch_cinematic_visuals_batch",
-                               side_effect=_fake_batch):
-            assembler_mod._prepare_ch1_scenes(
-                ["A dark room.", "A quiet street."], (1280, 720), self.tmp,
-            )
-        self.assertIs(captured.get("allow_wikimedia"), False)
-
     def test_ch1_style_calls_can_forbid_the_wikimedia_leg(self):
         """allow_wikimedia=False must not touch Commons even as a last resort."""
         with mock.patch.object(self.studio, "_fetch_pollinations_image", return_value=None), \
