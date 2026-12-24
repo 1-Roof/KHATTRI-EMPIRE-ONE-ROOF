@@ -34,12 +34,16 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           # requirements-render.txt needs numpy 2.5, which has no build for 3.11.
-          python-version: "3.12"
+          # The free preflight needs 3.11; the last version listed is the default.
+          python-version: |
+            3.11
+            3.12
 
       - name: Install checkers
         run: |
           set -euo pipefail
           python3 -m pip install --quiet --disable-pip-version-check -r requirements-render.txt -r requirements-test.txt
+          python3.11 -m pip install --quiet --disable-pip-version-check -r requirements-test.txt numpy==2.4.6
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
 
       - name: Run every gate (no secrets)
@@ -52,7 +56,7 @@ jobs:
           echo "::notice title=GATES::$(head -1 "$RUNNER_TEMP/gates.txt")"
           # The preflight only says "tests failed"; name them so an agent can fix them.
           if grep -q '^FAIL free_local_preflight' "$RUNNER_TEMP/gates.txt"; then
-            PYTHONPATH=. python3 - <<'PY' | cut -c1-300 | head -8 | sed 's/^/::warning title=PREFLIGHT::/'
+            PYTHONPATH=. python3.11 - <<'PY' | cut -c1-300 | head -8 | sed 's/^/::warning title=PREFLIGHT::/'
           import subprocess, sys
           from scripts import free_local_preflight as gate
           env = dict(gate._task_environment(), PYTHONPATH=".", PYTEST_DISABLE_PLUGIN_AUTOLOAD="1")

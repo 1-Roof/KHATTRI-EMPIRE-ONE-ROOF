@@ -39,7 +39,28 @@ Owner ek hi GO dega, tab jab setup ready aur chalta hua saabit ho. Usse pehle ko
 | 5 A/V review + 5 quality gates | Sirf hisaab lagane wala code | Video koi khud nahi dekhta tha | Free Gemini 5 alag blind baar; pehle kharab clip pakadni hoti hai |
 | Trading GO message | Band shart ke bina GO ki baat karta tha | One-time rule ke khilaf | `may_ask_owner` true hone tak chup |
 
-Pehla poora gate sweep: 120 mile, 80 PASS, 8 asli FAIL, 1 unwired; baaki 31 video/tool/purane hain aur har ek ki wajah `config/empire-gate-sweep.json` mein hai.
+### Main par asli run (2026-12-24, 00:57 UTC tak)
+
+| Cheez | Asli nateeja | Saboot |
+|---|---|---|
+| Lanes | 15/19 live. Fail: CH2 (pre-render gate), TOKEN (Meta login) | `docs/WORKFLOW-HEARTBEAT.md`, 23:46 UTC |
+| Catch-up | 3 ruki hui lanes khud chalayi | [51465684032](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51465684032) |
+| Orchestrator | 7/7 lanes. Sirf jaanch aur sujhav; fix khud execute nahi karta | [51474825694](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51474825694) |
+| Free fallback | Gemini 503 aur 429 de raha tha, tab bina key wale brain ne jawab diya. Orchestrator ke andar yeh badlaav abhi live nahi dekha: To verify | [51471349120](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51471349120), [51474821372](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51474821372) |
+| Gates | 120 mile: 79 PASS, 9 FAIL, 1 unwired; 31 video/tool/purane | [51474817306](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51474817306) |
+| Apna schedule | Orchestrator 24 h mein GitHub ne sirf 4 baar chalaya, plan 48 ka tha. Gate sweep apne cron se abhi nahi chala: To verify | Actions run history |
+| GO | 1/8 sharten poori, `may_ask_owner` false | `state/owner-go-readiness.json` |
+
+| Video | 5 A/V view | 5 quality gate | Kya pakda |
+|---|---|---|---|
+| CH1 long | 4 | 5 | Static photo slideshow; reviewer pakka nahi tha |
+| CH1 short | 4 | 5 | Static photo slideshow |
+| CH2 EP01 | 4 | 1 | 1:58 AI kharabi, 5:32 galat speaker tag; 449 s ki jagah 315-345 s, 720p, awaaz dheemi |
+| CH3 | 0 | 5 | Reviewer ne kharab clip ko pass bola, isliye uska jawab radd; agla sweep dobara dekhega |
+| Instagram | 4 | 5 | Scene mein dialogue nahi |
+| Facebook | — | — | Koi video nahi mila |
+
+Laal gates jo sach mein laal hain: CH2 review adhura; CH2, CH3, Instagram, Facebook lane ready nahi; CH2 aur Instagram ki profile picture par channel ka naam nahi; Facebook draft ke rights; CH1 score ka owner receipt; Golu ki awaaz (contract mein voice-46, baad ka owner lock voice-22). `free_local_preflight` sirf Python version ki wajah se laal tha, ab 3.11 par chalta hai.
 
 ## Padhne ke rules
 
@@ -176,6 +197,7 @@ Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
 | 1 | Instagram + Facebook login | Facebook par login karke app ko dobara Allow karna |
 | 2 | Duplicates delete | Section 5 dekhkar "delete GO" kehna |
 | 3 | CodeRabbit | GitHub par app ko Allow karna (chahiye toh) |
+| 4 | Groq free key invalid (401) | groq.com par nayi free key, GitHub Secret `GROQ_API_KEY` mein (chahiye toh) |
 
 ## 9. Next actions
 
@@ -185,4 +207,5 @@ Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
 | 2 | Duplicates: GO ke baad 30 din quarantine | Owner GO, phir agent | GO par |
 | 3 | Render deploy ki jaanch | Agent | 1 January ke baad |
 | 4 | CH2 ka pre-render gate theek | Agent | Agla kaam |
+| 6 | CH1 static photo ki jagah chalti tasveer; Instagram scene mein dialogue | Agent | Agla kaam |
 | 5 | Asli 60 fps frame-by-frame pilot | Agent | Agla kaam |
