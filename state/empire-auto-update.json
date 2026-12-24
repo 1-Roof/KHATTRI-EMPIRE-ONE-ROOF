@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-24T06:47:49+00:00",
+  "updated_at_utc": "2026-12-24T13:59:33+00:00",
   "ok": true,
   "repository_ok": true,
   "cloud_host": {
@@ -14,7 +14,7 @@
     "overall_pct": 86,
     "overall_level": "L4 AUTO-PRO"
   },
-  "view_only_summary": "86% L4 AUTO-PRO \u2022 346 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
+  "view_only_summary": "86% L4 AUTO-PRO \u2022 351 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
   "render_probe": {
     "ok": true,
     "skipped": false,
@@ -30,7 +30,7 @@
   "auto_test": {
     "ok": true,
     "skipped": false,
-    "tests_ran": 346,
+    "tests_ran": 351,
     "returncode": 0
   },
   "ci_contract_audit": {
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-24T06:47:45.838695+00:00",
+    "generated_at_utc": "2026-12-24T13:59:25.336239+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -88,7 +88,7 @@
   "top_live_signals": [
     {
       "source": "Space.com",
-      "title": "'Avengers: Doomsday' mid-credits and post-credits scenes explained"
+      "title": "On this day in space! Dec. 24, 1978: The Soviet Union's Venera 11 lands on Venus but took no pictures"
     },
     {
       "source": "Phys.org Space",
@@ -100,11 +100,11 @@
     },
     {
       "source": "BBC Technology",
-      "title": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use"
+      "title": "Musk's SpaceX says it restricted satellite speeds in Ukraine over drone warfare"
     },
     {
       "source": "Hacker News",
-      "title": "A sonnet for another machine"
+      "title": "Meta Glasses Banned in the Netherlands"
     },
     {
       "source": "Ars Technica",
@@ -112,7 +112,7 @@
     },
     {
       "source": "Space.com",
-      "title": "NASA's X-59 jet makes its 50th flight | Space photo of the day for Dec. 23, 2026"
+      "title": "6 skywatching highlights that made 2026 unforgettable"
     }
   ],
   "honesty_boundaries": {

@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_ANALYTICS_SUMMARY_V1",
-  "updated_at_utc": "2026-12-24T06:47:45+00:00",
+  "updated_at_utc": "2026-12-24T13:59:25+00:00",
   "ok": true,
   "mode": "LIVE_READONLY_SYNC",
   "tracked_videos": 43,
@@ -10,7 +10,7 @@
     "CH1": {
       "status": "OK",
       "tracked_videos": 15,
-      "channel_views": 5203,
+      "channel_views": 5204,
       "subscribers": 27,
       "top_video_title": "The Halo Effect: How one impressive trait quietly tricks your brain into trusting everythin… #shorts",
       "top_video_views": 906
@@ -26,7 +26,7 @@
     "CH3": {
       "status": "OK",
       "tracked_videos": 15,
-      "channel_views": 649,
+      "channel_views": 645,
       "subscribers": 0,
       "top_video_title": "SpaceX Starship Flight 16 live updates: Starship launch now set for Dec. 21 #Shorts",
       "top_video_views": 9
