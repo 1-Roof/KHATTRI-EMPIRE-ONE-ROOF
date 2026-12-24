@@ -51,3 +51,26 @@ jobs:
                   print(f"::notice title=flow{n}::" + buf); n += 1; buf = ""
               if o: buf += " | " + o
           PY
+      - name: fbprobe
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.parse, urllib.error, re
+          UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+          def get(u):
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA, "Accept-Language": "en-US", "Accept": "text/html"}), timeout=20)
+                  code, final, body = r.status, r.geturl(), r.read().decode("utf-8", "replace")
+              except urllib.error.HTTPError as e:
+                  code, final, body = e.code, e.geturl(), e.read().decode("utf-8", "replace")
+              except Exception as e:
+                  return type(e).__name__
+              text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(script|style).*?</\1>", " ", body)))
+              return f"{code} {urllib.parse.urlsplit(final).netloc}{urllib.parse.urlsplit(final).path} {text[:260]}"
+          import sys
+          sys.path.insert(0, ".")
+          from scripts import meta_login as m
+          for name, app in (("real", m.APP_ID), ("wrong", "28378125785197387")):
+              print(f"::notice title=fb-{name}::" + get(f"https://graph.facebook.com/{app}"))
+              print(f"::notice title=fbdialog-{name}::" + get(m.login_link().replace(m.APP_ID, app)))
+          PY

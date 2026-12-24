@@ -3,7 +3,7 @@
 
 "Run workflow" on empire-token-lifecycle.yml with facebook_login ticked runs this:
 
-  * the app keys are missing or wrong: it says which, and where they go;
+  * a key is missing or wrong: it says which, and where it goes;
   * the saved login works: nothing to do;
   * there is no working login: the run summary shows the Allow link;
   * the address the phone landed on was pasted back: the lasting Page login goes
@@ -16,8 +16,6 @@ runner has. No code, token or app secret is ever printed.
 """
 from __future__ import annotations
 
-import hashlib
-import hmac
 import json
 import os
 import sys
@@ -35,6 +33,11 @@ from scripts import ch1_youtube_consent_handoff as handoff  # noqa: E402
 VERSION = "v27.0"
 GRAPH = f"https://graph.facebook.com/{VERSION}"
 DIALOG = f"https://www.facebook.com/{VERSION}/dialog/oauth"
+# The owner's app "KhattriSocial". An app ID is public: every login link shows it.
+APP_ID = "28378125785197386"
+# Not a secret, only proof that the whole address was pasted. What stops a foreign
+# login is the check of the Page and the Instagram account in page_login().
+STATE = "khattri-empire"
 # Nothing listens here: the phone lands on a dead page whose address holds the code.
 REDIRECT = "http://localhost/"
 SCOPES = ("pages_show_list", "pages_read_engagement", "pages_manage_posts",
@@ -66,20 +69,20 @@ def _graph(path: str, **query: str) -> dict:
         raise LoginError(f"Facebook did not answer: {type(exc).__name__}") from None
 
 
-def _state() -> str:
-    return hmac.new(_env("META_APP_SECRET").encode(), b"meta-login", hashlib.sha256).hexdigest()[:32]
+def _app_id() -> str:
+    return _env("META_APP_ID") or APP_ID
 
 
 def login_link() -> str:
     return DIALOG + "?" + urllib.parse.urlencode({
-        "client_id": _env("META_APP_ID"), "redirect_uri": REDIRECT, "state": _state(),
+        "client_id": _app_id(), "redirect_uri": REDIRECT, "state": STATE,
         "response_type": "code", "scope": ",".join(SCOPES)})
 
 
 def pasted_code(text: str) -> str:
     """Take the code from the whole address the phone landed on."""
     query = urllib.parse.parse_qs(urllib.parse.urlsplit(text.strip()).query)
-    if not hmac.compare_digest(query.get("state", [""])[0].encode(), _state().encode()):
+    if query.get("state") != [STATE]:
         raise LoginError("paste the whole address, from http://localhost to the end")
     code = query.get("code", [""])[0]
     if not code:
@@ -102,7 +105,7 @@ def working_login() -> str | None:
 
 def page_login(code: str) -> str:
     """Trade the code for a Page login and prove it belongs to this empire."""
-    app = {"client_id": _env("META_APP_ID"), "client_secret": _env("META_APP_SECRET")}
+    app = {"client_id": _app_id(), "client_secret": _env("META_APP_SECRET")}
     short = _graph("oauth/access_token", redirect_uri=REDIRECT, code=code, **app)
     lasting = _graph("oauth/access_token", grant_type="fb_exchange_token",
                      fb_exchange_token=short["access_token"], **app)["access_token"]
@@ -142,20 +145,20 @@ def _pasted() -> str:
 
 def main() -> int:
     repo = _env("GITHUB_REPOSITORY")
-    missing = [n for n in ("META_APP_ID", "META_APP_SECRET", "FB_PAGE_ID",
+    missing = [n for n in ("META_APP_SECRET", "FB_PAGE_ID",
                            "IG_BUSINESS_ACCOUNT_ID", "GH_SECRETS_SYNC_TOKEN") if not _env(n)]
     if missing:
-        _say("error", "Facebook login: app keys missing", (
-            "https://developers.facebook.com/apps kholo, apni app, App settings, Basic",
+        _say("error", "Facebook login: key missing", (
+            f"https://developers.facebook.com/apps/{_app_id()}/settings/basic/ kholo, App secret ke paas Show dabao, copy karo",
             f"https://github.com/{repo}/settings/secrets/actions/new par ye naam se save karo: " + ", ".join(missing),
-            "Yahi workflow dobara Run karo, Allow link yahin aayega"))
+            "Yahi workflow dobara Run karo, facebook_login tick, Allow link yahin aayega"))
         return 1
     try:
-        _graph("oauth/access_token", client_id=_env("META_APP_ID"),
+        _graph("oauth/access_token", client_id=_app_id(),
                client_secret=_env("META_APP_SECRET"), grant_type="client_credentials")
     except LoginError as exc:
-        _say("error", "Facebook login: app keys refused",
-             (str(exc), "META_APP_ID aur META_APP_SECRET ek hi app ke hone chahiye"))
+        _say("error", "Facebook login: key refused",
+             (str(exc), f"META_APP_SECRET app {_app_id()} ka hona chahiye"))
         return 1
     text = _pasted()
     if not text:

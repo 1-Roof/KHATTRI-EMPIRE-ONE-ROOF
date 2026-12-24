@@ -59,13 +59,12 @@ class MetaLoginTests(unittest.TestCase):
         return rc, shown, save
 
     def address(self):
-        with mock.patch.dict(os.environ, ENV, clear=True):
-            return "http://localhost/?code=code-hidden&state=" + meta_login._state() + "#_=_"
+        return f"http://localhost/?code=code-hidden&state={meta_login.STATE}#_=_"
 
-    def test_missing_app_keys_give_no_link(self):
-        rc, shown, _ = self.run_main(META_APP_ID="", META_APP_SECRET="")
+    def test_a_missing_key_is_named_before_any_link(self):
+        rc, shown, _ = self.run_main(META_APP_SECRET="")
         self.assertEqual(rc, 1)
-        self.assertIn("META_APP_ID, META_APP_SECRET", shown)
+        self.assertIn("META_APP_SECRET", shown)
         self.assertNotIn("dialog/oauth", shown)
 
     def test_dead_login_gives_the_allow_link(self):
@@ -74,6 +73,10 @@ class MetaLoginTests(unittest.TestCase):
         self.assertIn("https://www.facebook.com/v27.0/dialog/oauth?client_id=111", shown)
         self.assertIn("pages_manage_posts", shown)
         save.assert_not_called()
+
+    def test_the_owner_app_is_used_when_no_app_id_is_saved(self):
+        _, shown, _ = self.run_main(META_APP_ID="")
+        self.assertIn("client_id=" + meta_login.APP_ID, shown)
 
     def test_allow_saves_the_lasting_page_login_for_both(self):
         rc, _, save = self.run_main(self.address())
