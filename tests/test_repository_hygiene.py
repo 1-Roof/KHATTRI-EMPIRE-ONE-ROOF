@@ -407,14 +407,12 @@ class RepositoryHygieneTests(unittest.TestCase):
         self.assertIn("never silently override the runtime gate",agents)
         self.assertIn("A quality pass is not an execution receipt or authorization",agents)
 
-    def test_readme_distinguishes_guarded_executor_from_dry_run_workflow(self):
+    def test_readme_makes_no_operating_claim(self):
         readme=(ROOT/"README.md").read_text(encoding="utf-8")
         main_source=(ROOT/"main.py").read_text(encoding="utf-8")
-        self.assertIn("GitHub YouTube workflow is dry-run only",readme)
-        self.assertIn("guarded, network-capable resumable CH1 upload executor",readme)
-        self.assertIn("not evidence of execution, authorization",readme)
+        for word in ("upload","publish","workflow","drive.google","docs.google"):
+            self.assertNotIn(word,readme.lower())
         self.assertIn("def execute_ch1_upload(",main_source)
-        self.assertNotIn("The CLI and YouTube workflow are dry-run only and do not upload",readme)
 
     def test_operator_publish_contract_matches_current_disabled_runtime(self):
         contract=json.loads((ROOT/"config/operator-command-contract.json").read_text(encoding="utf-8"))
