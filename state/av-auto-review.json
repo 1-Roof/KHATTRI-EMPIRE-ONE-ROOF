@@ -1,0 +1,708 @@
+{
+ "schema": "AV_AUTO_REVIEW_V1",
+ "updated_at_utc": "2026-12-24T00:02:19+00:00",
+ "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
+ "latest": {
+  "ch3": {
+   "lane": "ch3",
+   "video": "review-copy.mp4",
+   "video_sha256": "db4c14d9e5ff9a9c22f4e3edee475c5a8f3a90b3837288de6d2f93c029707eed",
+   "reviewed_at_utc": "2026-12-23T23:49:21+00:00",
+   "ok": false,
+   "review_state": "DONE",
+   "review_note": null,
+   "views_passed": 3,
+   "views": {
+    "picture": {
+     "verdict": "pass",
+     "finding": "The video shows animated scenes and text explaining a scientific topic about space exploration and instruments. The animation flows smoothly with relevant captions and a professional narrator voiceover. No visual artifacts, broken faces, or text issues were found.",
+     "timestamps": [],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "sound": {
+     "verdict": "pass",
+     "finding": "The video starts with the words 'How much' at the very beginning and features clear, intelligible narration throughout with balanced audio levels.",
+     "timestamps": [
+      0.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "story": {
+     "verdict": "fail",
+     "finding": "The video sets up a premise about a secret dust named 'Mercury Y' sent to test BepiColombo's instruments, but it fails to provide any payoff as it abruptly ends with a call to action after only asking rhetorical questions. There is no explanation of whether the scientists succeeded or what the test results were.",
+     "timestamps": [
+      14.0,
+      24.0
+     ],
+     "fix": "Answer the questions posed in the video by explaining the results of the blind test rather than ending on unanswered teaser questions.",
+     "model": "gemini-3.8-flash"
+    },
+    "reference_match": {
+     "verdict": "pass",
+     "finding": "The video presents a cinematic, dreamy, and mysterious space story about ESA's BepiColombo instruments and secret dust testing. It successfully adheres to all channel guidelines and avoids any mention of NASA name, logo, or footage.",
+     "timestamps": [],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "outsider": {
+     "verdict": "fail",
+     "finding": "The video sets up a teaser about 'Mercury Y' secret dust testing BepiColombo's instruments, but it only asks questions and ends without delivering any answers or explanation, referring viewers to a link. An ordinary viewer would leave around 0:24 when it becomes clear the video is merely an advertisement/teaser rather than an informative explainer.",
+     "timestamps": [
+      24.0
+     ],
+     "fix": "Provide the actual answers to how Mercury Y was tested and what the results were, rather than just teasing the topic and directing viewers to a link.",
+     "model": "gemini-3.6-flash"
+    }
+   },
+   "gates_passed": 5,
+   "quality_gates": {
+    "technical": {
+     "ok": true,
+     "reasons": []
+    },
+    "audio": {
+     "ok": true,
+     "reasons": []
+    },
+    "checklist": {
+     "ok": true,
+     "reasons": []
+    },
+    "premium": {
+     "ok": true,
+     "score": 100,
+     "reasons": []
+    },
+    "language": {
+     "ok": true,
+     "reasons": []
+    }
+   },
+   "measured": {
+    "decoded": true,
+    "seconds": 32.71,
+    "size": [
+     1080,
+     1920
+    ],
+    "fps": 24.0,
+    "has_audio": true,
+    "lufs": -14.0,
+    "true_peak_db": -1.5,
+    "silent": [],
+    "frozen": [
+     [
+      16.08,
+      16.83
+     ]
+    ],
+    "black": []
+   },
+   "publish_authorized": false
+  },
+  "instagram": {
+   "lane": "instagram",
+   "video": "review-copy.mp4",
+   "video_sha256": "ad4f09e56f405487b4435d89cca7dd5562f2e64c4c9bc193e7c3c00b4a5ad080",
+   "reviewed_at_utc": "2026-12-23T23:51:10+00:00",
+   "ok": false,
+   "review_state": "DONE",
+   "review_note": null,
+   "views_passed": 4,
+   "views": {
+    "picture": {
+     "verdict": "pass",
+     "finding": "The video flows smoothly with anime-style animated illustrations and no visual anomalies like broken faces, flickering, or cut-off text.",
+     "timestamps": [],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "sound": {
+     "verdict": "pass",
+     "finding": "The video features ambient music and rain sounds throughout, matching the emotional tone and imagery without any audio defects.",
+     "timestamps": [],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "story": {
+     "verdict": "pass",
+     "finding": "The video starts with an exhausted adult sitting on a balcony in the rain, reminiscing about his childhood joy of playing with paper boats. It successfully creates a nostalgic and emotional narrative arc, showing how inner childhood innocence remains even when adulthood feels overwhelming. The pacing and visual transition between past and present are clear and engaging.",
+     "timestamps": [
+      0.0,
+      19.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "reference_match": {
+     "verdict": "fail",
+     "finding": "The video features ambient music and on-screen text, but it completely lacks any dialogue inside the scene, violating the channel brief requirement.",
+     "timestamps": [
+      0.0,
+      19.0
+     ],
+     "fix": "Add spoken dialogue inside the scene instead of relying solely on on-screen text.",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "outsider": {
+     "verdict": "pass",
+     "finding": "The video evokes a nostalgic and emotional atmosphere with consistent anime-style visuals and gentle music. The narrative about childhood memories and growing up is engaging and keeps the viewer invested until the end.",
+     "timestamps": [],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    }
+   },
+   "gates_passed": 3,
+   "quality_gates": {
+    "technical": {
+     "ok": true,
+     "reasons": []
+    },
+    "audio": {
+     "ok": true,
+     "reasons": []
+    },
+    "checklist": {
+     "ok": true,
+     "reasons": []
+    },
+    "premium": {
+     "ok": false,
+     "score": 80,
+     "reasons": [
+      "vertical_reel_format"
+     ]
+    },
+    "language": {
+     "ok": false,
+     "reasons": [
+      "IG per-story language not declared (story_language en|hi|hinglish required — 'kyun hai'?)",
+      "IG per-story language not declared (story_language en|hi|hinglish required — 'kyun hai'?)",
+      "IG per-story language not declared (story_language en|hi|hinglish required — 'kyun hai'?)"
+     ]
+    }
+   },
+   "measured": {
+    "decoded": true,
+    "seconds": 19.4,
+    "size": [
+     1080,
+     1920
+    ],
+    "fps": 30.0,
+    "has_audio": true,
+    "lufs": -14.1,
+    "true_peak_db": -3.2,
+    "silent": [],
+    "frozen": [],
+    "black": []
+   },
+   "publish_authorized": false
+  },
+  "ch1": {
+   "lane": "ch1",
+   "video": "guilt-tripping-long-0.mp4",
+   "video_sha256": "d5a38a9933222bda8d4cf7d0fc9499de01fca4ace9ff2e64765558d97f8e6e23",
+   "reviewed_at_utc": "2026-12-23T23:55:19+00:00",
+   "ok": false,
+   "review_state": "DONE",
+   "review_note": null,
+   "views_passed": 4,
+   "views": {
+    "picture": {
+     "verdict": "pass",
+     "finding": "The video is a well-edited slideshow with relevant imagery matching the narration about guilt-tripping and boundaries. The text overlays are clear and readable, and the pacing is consistent throughout.",
+     "timestamps": [
+      0.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "sound": {
+     "verdict": "pass",
+     "finding": "The video features clear narration that starts with 'This is Unfortunately Human' at 0:00. The audio quality remains high and consistent throughout without any noticeable errors.",
+     "timestamps": [
+      0.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "story": {
+     "verdict": "pass",
+     "finding": "The video discusses the psychological mechanism of guilt-tripping and how unearned guilt turns someone else's boundary problem into your responsibility, explaining how it works step-by-step. The opening hook grabs attention immediately, the steps of manipulation are clearly laid out, and the video concludes with an empowering takeaway about recognizing and breaking the cycle.",
+     "timestamps": [
+      0.0,
+      104.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "reference_match": {
+     "verdict": "unsure",
+     "finding": "Reviewer named a moment outside the video. The video consists almost entirely of static photos with text overlaid, rather than a moving picture storytelling style as required by the channel brief.",
+     "timestamps": [
+      0.0,
+      6.0,
+      23.0,
+      35.0,
+      47.0,
+      102.0,
+      119.0,
+      135.0
+     ],
+     "fix": "Replace the static image slideshow with actual moving video footage that fits the cinematic dark-psychology style.",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "outsider": {
+     "verdict": "pass",
+     "finding": "The video features a man with a clear, calm voice discussing how unearned guilt turns boundaries into responsibilities, accompanied by captivating imagery and easy-to-read subtitles. The presentation is engaging, thought-provoking, and well-paced, making it easy to stay tuned until the end.",
+     "timestamps": [
+      0.0,
+      104.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    }
+   },
+   "gates_passed": 4,
+   "quality_gates": {
+    "technical": {
+     "ok": true,
+     "reasons": []
+    },
+    "audio": {
+     "ok": true,
+     "reasons": []
+    },
+    "checklist": {
+     "ok": true,
+     "reasons": []
+    },
+    "premium": {
+     "ok": false,
+     "score": 45,
+     "reasons": [
+      "noir_theme_visual_metaphor",
+      "dark_psychology_script_structure",
+      "packaging_promise_complete",
+      "word_timed_captions"
+     ]
+    },
+    "language": {
+     "ok": true,
+     "reasons": []
+    }
+   },
+   "measured": {
+    "decoded": true,
+    "seconds": 104.5,
+    "size": [
+     1920,
+     1080
+    ],
+    "fps": 24.0,
+    "has_audio": true,
+    "lufs": -13.9,
+    "true_peak_db": -1.5,
+    "silent": [],
+    "frozen": [
+     [
+      23.67,
+      24.29
+     ],
+     [
+      24.42,
+      25.29
+     ],
+     [
+      26.42,
+      27.04
+     ],
+     [
+      27.25,
+      27.75
+     ],
+     [
+      28.17,
+      28.83
+     ],
+     [
+      29.04,
+      29.54
+     ],
+     [
+      31.25,
+      31.75
+     ],
+     [
+      33.46,
+      34.08
+     ],
+     [
+      38.29,
+      38.88
+     ],
+     [
+      42.62,
+      43.12
+     ],
+     [
+      43.79,
+      44.29
+     ],
+     [
+      49.46,
+      50.0
+     ],
+     [
+      51.88,
+      52.54
+     ],
+     [
+      64.38,
+      64.92
+     ],
+     [
+      89.62,
+      90.17
+     ],
+     [
+      102.08,
+      102.71
+     ]
+    ],
+    "black": []
+   },
+   "publish_authorized": false
+  },
+  "ch1_short": {
+   "lane": "ch1_short",
+   "video": "guilt-tripping-short-1.mp4",
+   "video_sha256": "4ce79dbf40b214bf5488def29526ff4428d5de776cd53d368eff92e00c6b4f29",
+   "reviewed_at_utc": "2026-12-23T23:57:43+00:00",
+   "ok": false,
+   "review_state": "DONE",
+   "review_note": null,
+   "views_passed": 4,
+   "views": {
+    "picture": {
+     "verdict": "pass",
+     "finding": "The video discusses unearned guilt and boundaries with dynamic visuals and clear, fully readable captions. No glitches, watermarks, or slideshow issues are present.",
+     "timestamps": [],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "sound": {
+     "verdict": "pass",
+     "finding": "The audio is clear and synchronized with the visual text. The voice narration is calm and easy to understand. The first words spoken are 'How unearned guilt quietly'.",
+     "timestamps": [
+      0.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "story": {
+     "verdict": "pass",
+     "finding": "The video discusses unearned guilt and how it turns someone else's boundary problem into your responsibility, illustrated with stock footage and on-screen text.",
+     "timestamps": [
+      0.0,
+      38.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "reference_match": {
+     "verdict": "fail",
+     "finding": "The video consists entirely of a slideshow of still images instead of moving picture storytelling.",
+     "timestamps": [
+      0.0,
+      5.0,
+      11.0,
+      20.0,
+      25.0
+     ],
+     "fix": "Use cinematic moving footage instead of a photo slideshow.",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "outsider": {
+     "verdict": "pass",
+     "finding": "The video discusses unearned guilt and boundaries with engaging text and visuals, maintaining high quality throughout. The pacing and narration kept me interested until the end.",
+     "timestamps": [],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    }
+   },
+   "gates_passed": 4,
+   "quality_gates": {
+    "technical": {
+     "ok": true,
+     "reasons": []
+    },
+    "audio": {
+     "ok": true,
+     "reasons": []
+    },
+    "checklist": {
+     "ok": true,
+     "reasons": []
+    },
+    "premium": {
+     "ok": false,
+     "score": 15,
+     "reasons": [
+      "technical_render_qc",
+      "noir_theme_visual_metaphor",
+      "dark_psychology_script_structure",
+      "packaging_promise_complete",
+      "word_timed_captions"
+     ]
+    },
+    "language": {
+     "ok": true,
+     "reasons": []
+    }
+   },
+   "measured": {
+    "decoded": true,
+    "seconds": 38.13,
+    "size": [
+     1080,
+     1920
+    ],
+    "fps": 24.0,
+    "has_audio": true,
+    "lufs": -14.2,
+    "true_peak_db": -1.7,
+    "silent": [],
+    "frozen": [
+     [
+      11.67,
+      12.17
+     ],
+     [
+      18.96,
+      19.46
+     ],
+     [
+      23.79,
+      24.29
+     ],
+     [
+      24.71,
+      25.21
+     ],
+     [
+      26.5,
+      27.21
+     ],
+     [
+      31.0,
+      31.58
+     ],
+     [
+      31.88,
+      32.42
+     ],
+     [
+      32.42,
+      32.96
+     ],
+     [
+      35.38,
+      35.88
+     ]
+    ],
+    "black": []
+   },
+   "publish_authorized": false
+  },
+  "ch2": {
+   "lane": "ch2",
+   "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
+   "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
+   "reviewed_at_utc": "2026-12-24T00:02:19+00:00",
+   "ok": false,
+   "review_state": "DONE",
+   "review_note": null,
+   "views_passed": 4,
+   "views": {
+    "picture": {
+     "verdict": "fail",
+     "finding": "The video contains noticeable AI generation defects and audio/visual mismatches. At 01:58-02:06, the spilled tea tumbler and liquid exhibit distorted AI artifacts. At 05:32-05:38, the subtitle speaker tag reads Golu while Rocky is the character depicted speaking. At 06:55-07:00, the character's raised hands feature malformed AI fingers.",
+     "timestamps": [
+      118.0,
+      332.0,
+      415.0
+     ],
+     "fix": "Fix AI rendering artifacts on hands and objects, and ensure subtitle speaker tags match the character performing the dialogue.",
+     "model": "gemini-3.6-flash"
+    },
+    "sound": {
+     "verdict": "pass",
+     "finding": "The audio matches the anime-style cafe video smoothly with clean, clear Hindi dialogue and ambient sounds that fit the scenes. No issues like robotic voices or volume jumps were detected.",
+     "timestamps": [
+      0.0,
+      449.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "story": {
+     "verdict": "pass",
+     "finding": "Three young friends sit in a cafe while it rains outside, discussing dating and messages on their phones. One friend acts as a witty commentator, helping them decode romantic signals and cafe quirks. The story unfolds clearly with humorous banter, culminating in a satisfying realization about their messaging habits.",
+     "timestamps": [
+      0.0,
+      449.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "reference_match": {
+     "verdict": "pass",
+     "finding": "The video features a Hindi/Hinglish comedy animation in the style of Hard Toonz, complete with natural character movement and accurate lip sync.",
+     "timestamps": [
+      0.0,
+      448.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "outsider": {
+     "verdict": "pass",
+     "finding": "The video is an engaging animated sketch about friends hanging out in a cafe during a power outage. The humor, voice acting, and relatable dating app jokes kept me hooked until the end.",
+     "timestamps": [],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    }
+   },
+   "gates_passed": 1,
+   "quality_gates": {
+    "technical": {
+     "ok": false,
+     "reasons": [
+      "length_449.04s_outside_315-345s",
+      "size_[1280, 720]_expected_[1920, 1080]",
+      "true_peak_-0.6_above_-0.9",
+      "silent_10.42-20.75s_over_2.5s",
+      "silent_20.75-34.18s_over_2.5s",
+      "silent_34.18-40.13s_over_2.5s",
+      "silent_40.13-51.38s_over_2.5s"
+     ]
+    },
+    "audio": {
+     "ok": false,
+     "reasons": [
+      "level_out_of_range_db:-27.9"
+     ]
+    },
+    "checklist": {
+     "ok": true,
+     "reasons": []
+    },
+    "premium": {
+     "ok": false,
+     "score": 30,
+     "reasons": [
+      "episode_cues_present",
+      "voice_cast_locked",
+      "rights_and_originality_clean",
+      "packaging_promise_complete"
+     ]
+    },
+    "language": {
+     "ok": false,
+     "reasons": [
+      "no draft with title and words was found for this video"
+     ]
+    }
+   },
+   "measured": {
+    "decoded": true,
+    "seconds": 449.04,
+    "size": [
+     1280,
+     720
+    ],
+    "fps": 24.0,
+    "has_audio": true,
+    "lufs": -14.2,
+    "true_peak_db": -0.6,
+    "silent": [
+     [
+      10.42,
+      20.75
+     ],
+     [
+      20.75,
+      34.18
+     ],
+     [
+      34.18,
+      40.13
+     ],
+     [
+      40.13,
+      51.38
+     ],
+     [
+      51.98,
+      53.74
+     ],
+     [
+      57.65,
+      58.3
+     ],
+     [
+      59.02,
+      60.83
+     ],
+     [
+      74.07,
+      74.78
+     ],
+     [
+      75.3,
+      77.42
+     ],
+     [
+      103.55,
+      104.58
+     ],
+     [
+      106.74,
+      107.98
+     ],
+     [
+      224.23,
+      224.85
+     ],
+     [
+      228.17,
+      229.56
+     ],
+     [
+      309.34,
+      310.07
+     ],
+     [
+      316.93,
+      317.74
+     ],
+     [
+      331.69,
+      332.33
+     ],
+     [
+      339.9,
+      341.14
+     ]
+    ],
+    "frozen": [],
+    "black": []
+   },
+   "publish_authorized": false
+  }
+ }
+}

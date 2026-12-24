@@ -1,0 +1,78 @@
+{
+ "schema": "OWNER_GO_READINESS_V1",
+ "checked_at_utc": "2026-12-24T00:02:44+00:00",
+ "go_record": "NOT_GIVEN",
+ "ready": false,
+ "may_ask_owner": false,
+ "passed": 1,
+ "total": 8,
+ "checks": {
+  "orchestrator_and_every_lane_live": {
+   "ok": false,
+   "open": [
+    "CH2=FAILING",
+    "TOKEN=FAILING",
+    "GATE-SWEEP=UNCONFIRMED"
+   ]
+  },
+  "always_on_lanes_silent_under_3h": {
+   "ok": false,
+   "open": [
+    "ORCHESTRATOR=6.1h",
+    "SNAPSHOT=3.9h",
+    "KEEPALIVE=7.5h",
+    "AUTO-OPS=6.1h"
+   ]
+  },
+  "two_free_ai_providers_answered": {
+   "ok": false,
+   "open": "answering: not measured"
+  },
+  "every_gate_passes": {
+   "ok": false,
+   "open": [
+    "ch2_review_board",
+    "ch3_independent_review_handoff",
+    "channel_kit_lane_gate",
+    "dp_banner_gate",
+    "facebook_quality_gate",
+    "facebook_readiness_gate",
+    "free_local_preflight",
+    "instagram_readiness_gate",
+    "pre_ch2_line_gate",
+    "strict_line_progression_gate"
+   ]
+  },
+  "five_av_reviews_pass_on_every_lane": {
+   "ok": false,
+   "open": [
+    "ch1=4",
+    "ch1_short=4",
+    "ch2=4",
+    "ch3=3",
+    "instagram=4",
+    "facebook=no review"
+   ]
+  },
+  "five_quality_gates_pass_on_every_lane": {
+   "ok": false,
+   "open": [
+    "ch1=4",
+    "ch1_short=4",
+    "ch2=1",
+    "instagram=3",
+    "facebook=no review"
+   ]
+  },
+  "every_login_healthy": {
+   "ok": false,
+   "open": "4/6"
+  },
+  "publish_lock_still_closed": {
+   "ok": true,
+   "open": []
+  }
+ },
+ "truth": "Free runners are best-effort, so ready means schedule, heartbeat, catch-up and fallback were all seen working, not that an outage is impossible. This file opens no lock.",
+ "owner_told_at_utc": null
+}
