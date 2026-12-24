@@ -39,33 +39,31 @@ Owner ek hi GO dega, tab jab setup ready aur chalta hua saabit ho. Usse pehle ko
 | 5 A/V review + 5 quality gates | Sirf hisaab lagane wala code | Video koi khud nahi dekhta tha | Free Gemini 5 alag blind baar; pehle kharab clip pakadni hoti hai |
 | Trading GO message | Band shart ke bina GO ki baat karta tha | One-time rule ke khilaf | `may_ask_owner` true hone tak chup |
 
-### Main par asli run (2026-12-24, 09:06 UTC tak)
+### Main par asli run (2026-12-24, 10:50 UTC tak)
 
 | Cheez | Asli nateeja | Saboot |
 |---|---|---|
-| Lanes | 16/19 live. Fail: CH2 (pre-render gate), TOKEN (Meta login). CH1-publish band hai | `docs/WORKFLOW-HEARTBEAT.md`, 07:54 UTC |
+| Lanes | 16/19 live. Fail: CH2 (pre-render gate), TOKEN (Meta login). CH1-publish band hai | `docs/WORKFLOW-HEARTBEAT.md`, 10:28 UTC |
 | Catch-up | 3 ruki hui lanes khud chalayi | [51465684032](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51465684032) |
 | Orchestrator | 7/7 lanes. Sirf jaanch aur sujhav; fix khud execute nahi karta | [51474825694](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51474825694) |
 | Free fallback | Saabit: Gemini aur bina key wala brain, dono ne jawab diya; Gemini band ho toh doosra sambhalta hai. Orchestrator ke andar yeh badlaav abhi live nahi dekha: To verify | [51527128300](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51527128300) |
-| Gates | 120 mile: 80 PASS, 8 FAIL, 1 unwired; 31 video/tool/purane | [51545961523](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51545961523) |
+| Gates | 120 mile: 80 PASS, 8 FAIL, 1 unwired; 31 video/tool/purane | [51565522636](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51565522636) |
 | Gate sweep ka schedule | Apne cron se chala, saabit | [51528357753](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51528357753) |
 | Apna schedule | Free tier par GitHub kai baar chhod deta hai: orchestrator 24 h mein 6.1 h tak chup raha, plan 30 min ka hai | `docs/WORKFLOW-HEARTBEAT.md` |
 | GO | 2/8 sharten poori (publish band, do free AI). `may_ask_owner` false | `state/owner-go-readiness.json` |
 
-A/V review ka nateeja har 6 ghante badalta hai, live file: `state/av-auto-review.json`. 09:06 UTC ka hisaab:
+A/V review ka nateeja har 6 ghante badalta hai, live file: `state/av-auto-review.json`. Sweep [51565522636](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51565522636) mein paanchon videos poori dekhi gayi:
 
 | Video | 5 A/V view | 5 quality gate | Kya pakda |
 |---|---|---|---|
-| CH1 long | 1 | 5 | Photo slideshow; awaaz robotic; pehli tasveer par kisi aur ka naam "© Rahul Dutta" |
-| CH1 short | 0 | 5 | Review nahi hua (reviewer trap mein phansa) |
-| CH2 EP01 | 4 | 1 | 1:58 AI kharabi, 5:32 galat speaker tag; 449 s ki jagah 315-345 s, 720p, awaaz dheemi |
-| CH3 | 3 | 5 | 3 pass, 2 baaki: free AI jawab nahi de raha tha |
-| Instagram | 0 | 5 | Tasveerein hilti nahi; 4 view baaki |
+| CH1 long | 4, kachcha | 5 | Photo slideshow. Bade model ne pehli tasveer par "© Rahul Dutta" ka naam bhi dekha tha |
+| CH1 short | 4, kachcha | 5 | Photo slideshow |
+| CH2 EP01 | 4, kachcha | 1 | Hilna-dulna kam; 449 s ki jagah 315-345 s, 720p, awaaz dheemi. Bade model ne 1:58 par AI kharabi, 5:32 par galat speaker tag dekha |
+| CH3 | 3, kachcha | 5 | Awaaz robotic, dreamy space story jaisa nahi |
+| Instagram | 5, kachcha | 5 | Isi file par bade model ne pehle bola tha: scene mein dialogue nahi. Isliye pass nahi maana |
 | Facebook | — | — | Koi video nahi mila |
 
-A/V reviewer ki kami jo mili aur theek hui: chhota free model bina awaaz wali clip mein bhi awaaz "sun" leta tha. Ab har model ko pehle kharab clip pakadni padti hai, adhoora review agli baar wahin se chalta hai.
-
-10:13 UTC ka agla sweep (51553663497) mein ek bhi view poora nahi hua: free Gemini models 503/429 de rahe the aur band model ka intezaar poora samay kha gaya. Ab band model turant chhodkar agla pucha jata hai. Free quota roz ka hai, isliye kisi din review adhoora reh sakta hai; tab woh pass nahi gina jata.
+**Kachcha** = chhote free model (Lite) ka pass. Woh pass tab tak nahi gina jata jab tak bada free model (Flash) bhi pass na kare. Flash ki roz ki limit chhoti hai, isliye pakka nateeja aane mein kuch sweep lag sakte hain.
 
 Laal gates jo sach mein laal hain: CH2 review adhura; CH2, CH3, Instagram, Facebook lane ready nahi; CH2 aur Instagram ki profile picture par channel ka naam nahi; Facebook draft ke rights; CH1 score ka owner receipt; Golu ki awaaz (contract mein voice-46, baad ka owner lock voice-22). `free_local_preflight` sirf Python version ki wajah se laal tha, ab 3.11 par chalta hai.
 

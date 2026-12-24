@@ -10,6 +10,8 @@
 3. One control clip (a still picture without sound) goes in first. A model that
    passes it is not looking: it is dropped for this video and the next free
    model must catch the clip instead. Only a model that caught it may review.
+   A pass from a small Lite model stays "provisional" and does not count until
+   a full Flash model passes that view too; its fail counts at once.
 4. Five quality gates run on the same file: technical, audio, checklist,
    premium grade, language/draft.
 
@@ -52,6 +54,7 @@ MINUTES_PER_VIDEO = 7
 # models once "heard" a voice in a silent clip, so they come last.
 MODELS = ("gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash",
           "gemini-3.5-flash-lite", "gemini-3.1-flash-lite")
+FLASH = tuple(m for m in MODELS if "lite" not in m)
 MAX_BYTES = 13_000_000  # inline requests stop at 20 MB, base64 adds a third
 CHANNEL = {"ch1": "CH1", "ch1_short": "CH1", "ch2": "CH2", "ch3": "CH3",
            "instagram": "Instagram", "facebook": "Facebook"}
@@ -146,10 +149,19 @@ def clean_view(answer: dict[str, Any], seconds: float) -> dict[str, Any]:
     verdict = "pass" if answer.get("verdict") == "pass" else "fail"
     if verdict == "pass" and answer.get("sure") is not True:
         verdict, finding = "unsure", "Reviewer was not sure. " + finding
+    if verdict == "pass" and "lite" in str(answer.get("model")):
+        verdict = "provisional"  # on 2026-12-24 a Lite passed a video that a Flash had failed
     if any(t < 0 or t > seconds + 1 for t in stamps):
         verdict, finding = "unsure", "Reviewer named a moment outside the video. " + finding
     return {"verdict": verdict, "finding": finding[:900], "timestamps": stamps[:12],
             "fix": str(answer.get("fix") or "")[:400], "model": answer.get("model")}
+
+
+def settled(view: Any) -> bool:
+    """A verdict that needs no second look."""
+    view = view if isinstance(view, dict) else {}
+    return view.get("verdict") in ("fail", "unsure") or (
+        view.get("verdict") == "pass" and "lite" not in str(view.get("model")))
 
 
 RESTING: dict[str, float] = {}  # model -> when to try it again; shared by the videos of one run
@@ -177,9 +189,9 @@ def five_views(video: Path, lane: str, seconds: float,
                          "finding": str(answer.get("finding") or "")[:300]}
         return False
 
-    def answer_from_any(clip: Path, control: Path, question: str) -> dict[str, Any] | None:
-        for round_no in range(3):
-            for model in sorted(MODELS, key=lambda m: m not in trusted):
+    def answer_from_any(clip: Path, control: Path, question: str, models: tuple[str, ...]) -> dict[str, Any] | None:
+        for round_no in range(3 if models == MODELS else 1):
+            for model in sorted(models, key=lambda m: m not in trusted):
                 if time.monotonic() >= stop:
                     return None
                 if model in fooled or RESTING.get(model, 0) > time.monotonic():
@@ -191,7 +203,7 @@ def five_views(video: Path, lane: str, seconds: float,
                     silent[model] = str(exc)[:80]
                     gone = "http_404" in str(exc) or "http_429" in str(exc)
                     RESTING[model] = time.monotonic() + (1800 if gone else 90)
-            if round_no == 2 or not set(MODELS) - set(fooled) or time.monotonic() + 60 >= stop:
+            if round_no == 2 or models != MODELS or not set(MODELS) - set(fooled) or time.monotonic() + 60 >= stop:
                 return None
             time.sleep(60)
         return None
@@ -202,26 +214,32 @@ def five_views(video: Path, lane: str, seconds: float,
         views: dict[str, Any] = {}
         given_up = False
         for name in av.VIEWS:
-            if (known or {}).get(name, {}).get("verdict") in ("pass", "fail", "unsure"):
-                views[name] = known[name]
+            before = (known or {}).get(name) or {}
+            if settled(before):
+                views[name] = before
                 continue
             question = f"{QUESTIONS[name]} The video is {seconds:.1f} seconds long."
             if name == "reference_match":
                 question += " Channel brief: " + BRIEF[lane]
-            answer = None if given_up else answer_from_any(clip, control, question)
+            if before.get("verdict") in ("pass", "provisional"):  # only a Flash can settle it
+                answer = answer_from_any(clip, control, question, FLASH)
+                views[name] = clean_view(answer, seconds) if answer else dict(before, verdict="provisional")
+                continue
+            answer = None if given_up else answer_from_any(clip, control, question, MODELS)
             given_up = answer is None
             views[name] = clean_view(answer, seconds) if answer else {
                 "verdict": "not_done", "finding": ("No trusted free model answered. " + ", ".join(silent.values()))[:300]}
     finished = [n for n, v in views.items() if v["verdict"] != "not_done"]
+    final = [n for n in finished if settled(views[n])]
     row = {"fooled_models": list(fooled.values()), "views": views}
-    if len(finished) == len(av.VIEWS):
+    if len(final) == len(av.VIEWS):
         return {"state": "DONE", **row}
     if not finished and fooled and not trusted:
         return {**row, "state": "REVIEWER_NOT_TRUSTED", "views": {},
                 "why": "Every model that answered passed a still picture without sound. No answer: "
                        + (", ".join(silent.values()) or "none")}
     return {**row, "state": "INCOMPLETE",
-            "why": f"{len(finished)}/5 views done; the next run carries on. " + ", ".join(silent.values())}
+            "why": f"{len(finished)}/5 views done, {len(final)} settled; the next run carries on. " + ", ".join(silent.values())}
 
 
 def _script(args: list[str]) -> tuple[int, dict[str, Any]]:
@@ -309,7 +327,7 @@ def review(video: Path, lane: str, draft: Path | None = None,
     first = av.evaluate(video, lane)
     try:
         # The same bytes were already watched: keep those five answers, spend no quota.
-        if earlier and earlier.get("review_state", "DONE") == "DONE":
+        if earlier and all(settled((earlier.get("views") or {}).get(name)) for name in av.VIEWS):
             seen = {"state": "DONE", "views": earlier["views"], "fooled_models": earlier.get("fooled_models", [])}
         else:
             seen = five_views(video, lane, first["measured"]["seconds"], ask, (earlier or {}).get("views"))
@@ -384,11 +402,11 @@ def one(video: Path, lane: str, draft: Path | None, state_file: Path) -> None:
     state = json.loads(state_file.read_text(encoding="utf-8")) if state_file.is_file() else {}
     old = (state.get("latest") or {}).get(lane) or {}
     same = old.get("video_sha256") == av.sha256_file(video) and old.get("review_rule") == RULE
-    if same and old.get("review_state") == "DONE":
+    if same and all(settled((old.get("views") or {}).get(name)) for name in av.VIEWS):
         print(f"{lane}: this exact file was already watched; only the machine gates run again")
         row = review(video, lane, draft, earlier=old)
         row["views_reviewed_at_utc"] = old.get("views_reviewed_at_utc") or old["reviewed_at_utc"]
-    elif same and old.get("review_state") == "INCOMPLETE":
+    elif same and old.get("review_state") in ("DONE", "INCOMPLETE"):
         print(f"{lane}: carrying on with the views that were not done")
         row = review(video, lane, draft, earlier=old)
     else:
