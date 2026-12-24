@@ -263,10 +263,39 @@ class ReviewTests(unittest.TestCase):
     def test_a_reviewer_that_passes_the_bad_control_clip_is_thrown_out(self):
         self.assertEqual(self.views(lambda *_: self.GOOD)["state"], "REVIEWER_NOT_TRUSTED")
 
+    def test_only_a_model_that_catches_the_bad_clip_may_review(self):
+        first, second = review.models()[:2]
+
+        def ask(clip, _question, _seconds, model):
+            bad = clip.name == "control.mp4" and model != first
+            return dict(self.GOOD, model=model, verdict="fail" if bad else "pass")
+        result = self.views(ask)
+        self.assertEqual([f["model"] for f in result["fooled_models"]], [first])
+        self.assertEqual({v["model"] for v in result["views"].values()}, {second})
+
+    def test_a_stand_in_reviewer_must_catch_the_bad_clip_too(self):
+        first, second, third = review.models()[:3]
+        used = []
+
+        def ask(clip, _question, _seconds, model):
+            if clip.name == "control.mp4":
+                return {"verdict": "pass" if model == second else "fail"}
+            used.append(model)
+            if model == first and len(used) > 2:
+                raise RuntimeError(model + ": http_429")
+            return dict(self.GOOD, model=model)
+        result = self.views(ask)
+        self.assertEqual(result["state"], "DONE")
+        self.assertEqual([v["model"] for v in result["views"].values()], [first, first, third, third, third])
+
+    def test_no_answer_is_not_called_an_untrusted_reviewer(self):
+        with self.assertRaisesRegex(RuntimeError, "no_free_model_answered"):
+            self.views(mock.Mock(side_effect=RuntimeError("m: http_429")))
+
     def test_five_blind_calls_after_the_control(self):
         asked = []
 
-        def ask(clip, question, _seconds):
+        def ask(clip, question, _seconds, _model):
             asked.append(question)
             return {"verdict": "fail"} if clip.name == "control.mp4" else dict(self.GOOD)
         result = self.views(ask)
