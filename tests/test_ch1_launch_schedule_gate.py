@@ -260,7 +260,7 @@ class CH1LaunchScheduleGateTests(unittest.TestCase):
         import main as cli_main
 
         # 1) Exact least-privilege YouTube scopes pass
-        ok_scopes = cli_main.audit_youtube_oauth_scopes([
+        ok_scopes = cli_main.audit_youtube_scopes([
             "https://www.googleapis.com/auth/youtube.upload",
             "https://www.googleapis.com/auth/youtube.readonly",
         ])
@@ -279,7 +279,7 @@ class CH1LaunchScheduleGateTests(unittest.TestCase):
             "https://www.googleapis.com/auth/userinfo.email",
             "https://www.googleapis.com/auth/contacts.readonly",
         ):
-            res = cli_main.audit_youtube_oauth_scopes([
+            res = cli_main.audit_youtube_scopes([
                 "https://www.googleapis.com/auth/youtube.upload",
                 bad_scope,
             ])

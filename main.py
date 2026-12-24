@@ -55,7 +55,7 @@ def validate_slug(value: str) -> str:
     return value
 
 
-def audit_youtube_oauth_scopes(scopes: list[str] | tuple[str, ...]) -> dict[str, Any]:
+def audit_youtube_scopes(scopes: list[str] | tuple[str, ...]) -> dict[str, Any]:
     """Fail-closed least-privilege firewall for YouTube OAuth scopes.
 
     Allows ONLY youtube.upload and youtube.readonly so personal Google data
@@ -172,7 +172,7 @@ def load_oauth_session(vault: Path, root: Path = ROOT) -> dict[str, Any]:
             raise ValueError(f"oauth_session_missing_{key}")
     scope = session.get("scope")
     scopes = scope.split() if isinstance(scope, str) else list(scope or [])
-    audit = audit_youtube_oauth_scopes(scopes)
+    audit = audit_youtube_scopes(scopes)
     if not audit["ok"]:
         raise ValueError("oauth_session_scope_firewall_blocked:" + ",".join(audit["failures"]))
     return session
@@ -547,7 +547,7 @@ def exchange_refresh_token(session: dict[str, Any]) -> dict[str, Any]:
         raise UploadRefused("oauth_token_exchange_no_access_token")
     granted = document.get("scope")
     scopes = granted.split() if isinstance(granted, str) else []
-    audit = audit_youtube_oauth_scopes(scopes)
+    audit = audit_youtube_scopes(scopes)
     if not audit["ok"]:
         raise UploadRefused("oauth_granted_scope_firewall_blocked")
     if set(scopes) != YT_ALLOWED_SCOPES:
@@ -2137,7 +2137,7 @@ def build_legal_ch1_upload_plan(
     if expected_channel_id is not None and not CHANNEL_ID_PATTERN.fullmatch(expected_channel_id):
         raise ValueError("expected_channel_id must match YouTube channel ID format UC...")
 
-    scope_audit = audit_youtube_oauth_scopes(
+    scope_audit = audit_youtube_scopes(
         list(oauth_scopes)
         if oauth_scopes is not None
         else [
@@ -2147,9 +2147,6 @@ def build_legal_ch1_upload_plan(
     )
     if not scope_audit["ok"]:
         raise ValueError("oauth_scope_firewall_blocked:" + ",".join(scope_audit["failures"]))
-    # The plan names the pinned scopes, so it can never echo what the caller typed.
-    asked = scope_audit["verified_scopes"]
-    scope_audit = audit_youtube_oauth_scopes([scope for scope in sorted(YT_ALLOWED_SCOPES) if scope in asked])
 
     schedule_path = root / CH1_LAUNCH_SCHEDULE_REL
     if schedule_path.is_symlink() or not schedule_path.is_file():

@@ -263,7 +263,7 @@ Existing guarantees preserved: English-only (RULE 11), 30–35 s Shorts retentio
 OAuth **refresh token** lives only in the Owner's local encrypted vault via the
 existing `autopilot/secret_vault.py` + `scripts/vault_control.py` (OpenSSL AES-256 +
 HMAC, `0700`/`0600`, `O_NOFOLLOW`). Scopes stay exactly
-`youtube.upload` + `youtube.readonly` — `main.py:: audit_youtube_oauth_scopes` already
+`youtube.upload` + `youtube.readonly` — `main.py:: audit_youtube_scopes` already
 makes Gmail/Drive/Contacts/Photos and `force-ssl` (delete-capable) *mathematically*
 unreachable. Never in Git, never in Drive text, never in a container image, never
 echoed in logs.
