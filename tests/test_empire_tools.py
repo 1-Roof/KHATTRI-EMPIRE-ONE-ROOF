@@ -62,7 +62,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(([row["id"] for row in rows], placed), (["lighting"], ["lighting", "references"]))
 
     def test_a_tool_that_costs_money_or_has_no_licence_is_never_added(self):
-        for name in ("editroom", "claude_code", "lygia", "remotion_skills", "onyx"):
+        for name in ("editroom", "claude_code", "lygia", "remotion_skills", "onyx", "infinall", "veoaifree"):
             self.assertEqual(empire_tools.catalog()[name]["status"], "refused")
 
     def test_a_crashing_tool_is_reported_not_raised(self):
@@ -74,6 +74,27 @@ class CatalogTests(unittest.TestCase):
         text = (WORKFLOWS / "empire-tools-proof.yml").read_text(encoding="utf-8")
         self.assertNotIn("secrets.", text)
         self.assertNotIn("arena/", text)
+
+    def test_nemotron_is_asked_without_our_environment_and_may_use_no_tool(self):
+        calls = []
+
+        def run(*command, **_):
+            calls.append([str(part) for part in command])
+            if "models" in calls[-1]:
+                return "opencode/big-pickle\nopencode/nemotron-a-free\nopencode/nemotron-b-free\n"
+            if "opencode/nemotron-a-free" in calls[-1]:
+                raise RuntimeError("busy")
+            return json.dumps({"type": "text", "part": {"text": "GREEN"}}) + "\n"
+
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(empire_tools, "npm"), \
+                mock.patch.object(empire_tools, "run", run):
+            facts = empire_tools.prove_nemotron(Path(tmp))
+            settings = json.loads(Path(tmp, "opencode.json").read_text(encoding="utf-8"))
+        self.assertEqual(settings["permission"], {"*": "deny"})
+        self.assertTrue(all(call[:2] == ["env", "-i"] for call in calls))
+        self.assertEqual(facts["answers"]["opencode/nemotron-b-free"], "GREEN")
+        self.assertIn("busy", facts["answers"]["opencode/nemotron-a-free"])
+        self.assertFalse(facts["nemotron_3_ultra_free_here"])
 
     def test_the_two_kept_skills_carry_their_licence(self):
         for name in ("ponytail", "humanizer"):

@@ -44,7 +44,8 @@ def catalog() -> dict[str, dict]:
 
 def run(*command: object, cwd: Path | None = None, timeout: int = 900, env: dict | None = None) -> str:
     done = subprocess.run([str(part) for part in command], cwd=cwd, timeout=timeout, check=False,
-                          capture_output=True, text=True, env={**os.environ, **QUIET, **(env or {})})
+                          stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                          env={**os.environ, **QUIET, **(env or {})})
     if done.returncode:
         said = (done.stderr + done.stdout).strip()
         raise RuntimeError(f"{Path(str(command[0])).name}: " + (said if len(said) < 600 else f"{said[:300]} ... {said[-300:]}"))
@@ -568,6 +569,32 @@ def prove_router(work: Path) -> dict:
     facts = json.loads(run(sys.executable, "-B", ROOT / "scripts/free_router.py", sys.executable, "-B", work / "job.py"))
     need("green" in facts["answer"].lower(), f"answered {facts['answer']!r}")
     return facts
+
+
+def prove_nemotron(work: Path) -> dict:
+    """Ask NVIDIA's free models through OpenCode's own program: no key, no card, no account.
+
+    NVIDIA logs what is asked and allows this for testing only, so the program gets an
+    empty environment, may use no tool, and only ever hears one harmless question.
+    """
+    npm(work, f"opencode-ai@{catalog()['nemotron']['pin']}")
+    (work / "opencode.json").write_text(json.dumps(
+        {"share": "disabled", "autoupdate": False, "permission": {"*": "deny"}}), encoding="utf-8")
+    clean = ("env", "-i", f"PATH={os.environ['PATH']}", f"HOME={work}",
+             work / "node_modules/opencode-linux-x64/bin/opencode")
+    offered = [name for name in run(*clean, "models", "opencode", cwd=work, timeout=120).split()
+               if "nemotron" in name and name.endswith("-free")]
+    answers = {}
+    for name in offered:
+        try:
+            said = run(*clean, "run", "--pure", "--format", "json", "-m", name,
+                       "Reply with exactly one word: GREEN", cwd=work, timeout=240)
+            events = [json.loads(line) for line in said.splitlines() if line.startswith("{")]
+            answers[name] = "".join(e["part"]["text"] for e in events if e.get("type") == "text").strip()[:40]
+        except (RuntimeError, subprocess.TimeoutExpired) as exc:
+            answers[name] = f"no answer: {str(exc)[-160:]}"
+    need(any(text.lower().strip(". ") == "green" for text in answers.values()), f"no free Nemotron answered: {answers}")
+    return {"answers": answers, "nemotron_3_ultra_free_here": any("3-ultra" in name for name in offered), "keys_used": 0}
 
 
 PROOFS = {name[6:]: value for name, value in list(globals().items()) if name.startswith("prove_")}
