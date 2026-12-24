@@ -570,3 +570,10 @@ It adds 32 scoped path(s): `.claude/skills/humanizer/LICENSE`, `.claude/skills/h
 8 of them leave the read-only catalog, because the alerts live in them. They are named in
 `CONTROL_PATHS` instead, so an ordinary PR still cannot change them.
 No publish, protected-read or history authority is added.
+
+## Bootstrap #844 — the licence file
+
+Pinned to PR #844, branch `arena/d436ed1d-khattri-empire-one-roof`, exact base
+`f7355621bf2ffd7a76412e6eb389046ca03c2258`. Adds the owner-chosen PolyForm Strict licence file, jcode with its proof, and the recounted status file.
+It adds 1 scoped path(s): `LICENSE`.
+No publish, protected-read or history authority is added.

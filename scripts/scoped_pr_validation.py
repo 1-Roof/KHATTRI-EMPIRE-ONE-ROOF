@@ -54,26 +54,18 @@ CONTROL_PATHS = frozenset({
 # Single-use bootstrap. Only this exact pull_request identity may update scoped
 # controls and the identity-bearing files listed below.
 #
-# Re-pinned for PR #839: Repairs the 36 code scanning alerts at their cause and adds the free router, proven tools and the phone login for Facebook.
+# Re-pinned for PR #844: Adds the owner-chosen PolyForm Strict licence file, jcode with its proof, and the recounted status file.
 # No control loosening; publishing stays LOCKED by the owner file.
-BOOTSTRAP_PR = 839
+BOOTSTRAP_PR = 844
 BOOTSTRAP_BRANCH = 'arena/d436ed1d-khattri-empire-one-roof'
-BOOTSTRAP_BASE = '9700639366ebeed99582425ae0d50cfda11a0ae1'
+BOOTSTRAP_BASE = 'f7355621bf2ffd7a76412e6eb389046ca03c2258'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', '19e29aa846ba7f7ff98ad9d42d8c542e10fdc9b5'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '3e9e0fa5a2302443325160093bc785e03332c957'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'ab830f50c8e2a1a8394a64242fea38638d3cd61c'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'd117cd8c10ac2e26fcbf3765eb8b8c81460aa0ce'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '42c89b162f3f0134a9c963af5b886845e36c8fe1'),
-    'config/scoped-pr-test-support.json': ('100644', 'blob', 'fe22c979adfecaa53235414cc36e644a9499f53d'),
-    'config/ch1-secrets-dropbox.json': ('100644', 'blob', '78d433ece73c882d24da0ab45bb783dc62d3c18a'),
-    'kit-source-v11.23/VERSION.json': ('100644', 'blob', 'f1771ef916353bb16b818f4c68c66f9973955166'),
-    'kit-source-v11.23/app/deployment/ch1_ch2_worker/worker.py': ('100644', 'blob', '5141bcfef36958be66142859be0fa17f13155fee'),
-    'kit-source-v11.23/app/scripts/boot_preflight.py': ('100644', 'blob', '4fd3653f815e5f8c7ca7e7fa78d60fa87f534e7f'),
-    'kit-source-v11.23/app/scripts/laptop_24x7_worker.py': ('100644', 'blob', '5141bcfef36958be66142859be0fa17f13155fee'),
-    'kit-source-v11.23/safe_cleanup.py': ('100644', 'blob', 'ad1c5b582dbac613004c3d4818a0ee656713ede2'),
-    'scripts/ch1_secrets_dropbox_sync.py': ('100644', 'blob', '60c7f525d494baad402c96ce76b2b3309b2f3a83'),
-    'scripts/pillar_owner_approval.py': ('100644', 'blob', '0284a41631c6e4cc28bd7b31cd6b1e1646eb81c2'),
+    'config/scoped-pr-test-support.json': ('100644', 'blob', 'b556f2a04b10fd3220bbd924f8d085065b7292e0'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'config/channel-kit-registry.json',
@@ -592,6 +584,8 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'tests/test_owner_pairing.py',
     'tests/test_pillar_owner_approval.py',
     'tests/test_secret_vault.py',
+    # Bootstrap #844: the licence file.
+    'LICENSE',
 })
 
 # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
@@ -1344,6 +1338,8 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'tests/test_meta_login.py',
     'tests/test_owner_pairing.py',
     'tests/test_pillar_owner_approval.py',
+    # Bootstrap #844: the licence file.
+    'LICENSE',
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.
