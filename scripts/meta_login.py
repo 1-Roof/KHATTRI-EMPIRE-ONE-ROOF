@@ -162,14 +162,27 @@ def main() -> int:
         return 1
     if os.environ.get("GITHUB_REF_NAME") != "main":  # probe
         import re
-        for who, scope in (("secret", ",".join(SCOPES)), ("secret", "")):
-            body = urllib.parse.urlencode({"access_token": f"{_app_id()}|{_env('META_APP_SECRET')}", "scope": scope}).encode()
+        app = f"{_app_id()}|{_env('META_APP_SECRET')}"
+        def say(name, exc):
+            e = json.loads(exc.read()).get("error") or {}
+            print("::warning title=probe::", name, exc.code, e.get("code"), re.sub(r"\\|?[0-9a-f]{16,}", "x", str(e.get("message")))[:300])
+        token = ""
+        for name in ("client_token", "sdk_client_token", "id,name,category"):
+            try:
+                got = json.loads(urllib.request.urlopen(f"{GRAPH}/{_app_id()}?" + urllib.parse.urlencode({"fields": name, "access_token": app}), timeout=20).read())
+                print("::notice title=probe::", name, sorted(got))
+                token = token or got.get("client_token") or got.get("sdk_client_token") or ""
+            except urllib.error.HTTPError as exc:
+                say(name, exc)
+        if token:
+            print("::add-mask::" + token)
+        for label, value in (("real", token), ("made up", "0" * 32)):
+            body = urllib.parse.urlencode({"access_token": f"{_app_id()}|{value}", "scope": ",".join(SCOPES)}).encode()
             try:
                 got = json.loads(urllib.request.urlopen(f"{GRAPH}/device/login", body, timeout=20).read())
-                print(f"::notice title=probe::scopes={bool(scope)} answer keys {sorted(got)} expires {got.get('expires_in')}")
+                print("::notice title=probe:: device", label, sorted(got), got.get("expires_in"))
             except urllib.error.HTTPError as exc:
-                e = json.loads(exc.read()).get("error") or {}
-                print("::warning title=probe::", bool(scope), exc.code, e.get("code"), e.get("error_subcode"), re.sub(r"\\|[0-9a-f]{16,}", "|x", str(e.get("message")))[:300])
+                say("device " + label, exc)
         return 0
     text = _pasted()
     if not text:
