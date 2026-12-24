@@ -44,6 +44,7 @@ def tls_handshake(host: str, timeout: int = 15) -> dict:
     parsed = host.replace("https://", "").split("/")[0]
     try:
         ctx = ssl.create_default_context()
+        ctx.minimum_version = ssl.TLSVersion.TLSv1_2
         with socket.create_connection((parsed, 443), timeout=timeout) as raw:
             with ctx.wrap_socket(raw, server_hostname=parsed) as tls:
                 return {"host": parsed, "ok": True,

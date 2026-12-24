@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-24",
   "scope": "all_channels",
   "goal": "Zero-paid-API, commercial-safe open-source video quality & animation stack wired across CH1, CH2, CH3, Instagram, and Facebook.",
   "channels": {
@@ -9,7 +9,7 @@
       "upgrades_wired": [
         "top_progress_bar",
         "cinematic_accent_frame",
-        "subtle_ken_burns_motion",
+        "drawn_3d_scenes_with_moving_people",
         "dark_ambient_audio_bed"
       ],
       "free_gpu_stack": [
@@ -21,7 +21,7 @@
     "CH2_toonbaazi": {
       "cpu_cloud_renderer": "scripts/ch2_video_assembler.py",
       "upgrades_wired": [
-        "owner_keyframe_ken_burns",
+        "rig2d_character_animation",
         "viseme_mouth_cue_badge",
         "burned_hinglish_subtitles",
         "title_card_intro",

@@ -245,9 +245,9 @@
       "sha256": "bd52b1075cdc542f2528b70c8c3caf3635708b0059d85b70810836162a3c534e"
     },
     "safe_cleanup.py": {
-      "bytes": 12441,
+      "bytes": 12433,
       "present": true,
-      "sha256": "ca253e73ea9a56bb08790e9e499770818fb202008af5cdc11198a966ae3f9db6"
+      "sha256": "0c78f35d0171bc0b4c553cd4ad8a331769605dd87e829270c3dbb37d047d3f22"
     }
   },
   "main_commit": "e27ad96517bae461565655d3db70a2cc311068af",

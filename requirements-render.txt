@@ -29,6 +29,6 @@ gTTS>=2.5.4
 # Python 3.12+, so 3.10/3.11 are outside the supported interpreter range
 # (the previous exact pin, numpy==2.4.6, already required 3.12+).
 numpy>=2.5.5,<3
-pillow>=10.0
+pillow>=13.0.0
 imageio-ffmpeg==0.8.2
 scipy>=1.15,<2

@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
+from urllib.parse import urlsplit
 
 from scripts import (
     ch1_daily_autopilot,
@@ -939,7 +940,7 @@ class StudioVisualLegTests(unittest.TestCase):
         def fake_urlopen(req, timeout=None):
             url = getattr(req, "full_url", None) or str(req)
             calls.append(url)
-            if "images-api.nasa.gov" in url:
+            if urlsplit(url).hostname == "images-api.nasa.gov":
                 return _Resp(payload)
             return _Resp(b"x" * 20_000)
 
@@ -1035,7 +1036,7 @@ class StudioVisualLegTests(unittest.TestCase):
 
         def fake_urlopen(req, timeout=None):
             url = getattr(req, "full_url", None) or str(req)
-            if "images-api.nasa.gov" in url:
+            if urlsplit(url).hostname == "images-api.nasa.gov":
                 api_calls.append(url)
                 if len(api_calls) == 1:
                     return _Resp(json.dumps({"collection": {"items": []}}).encode())

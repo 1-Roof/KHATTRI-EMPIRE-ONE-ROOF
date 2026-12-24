@@ -125,7 +125,14 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: python3 -B scripts/empire_ai_brain_proof.py --each --write state/ai-brain-proof.json
+        run: |
+          ask=(python3 -B scripts/empire_ai_brain_proof.py --each --write state/ai-brain-proof.json)
+          rc=0
+          # With the free router in reach, so its own answer is proved too.
+          python3 -B scripts/free_router.py "${ask[@]}" || rc=$?
+          # 3 = the router did not start: the other brains are still asked.
+          if [ "$rc" -eq 3 ]; then rc=0; "${ask[@]}" || rc=$?; fi
+          exit "$rc"
       # Owner directive: when the main visual leg fails, agents must find or
       # make another suitable topic-matched visual -- "sirf plain ya ghatiya
       # background se kaam na chalayein". GitHub Models is the only free,

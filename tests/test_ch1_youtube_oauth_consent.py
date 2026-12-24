@@ -64,6 +64,23 @@ class PushToGithubTests(unittest.TestCase):
             self.assertIn("someone/else", call.args[0])
 
 
+class NothingShownTests(unittest.TestCase):
+    def test_values_travel_through_stdin_not_the_command_line(self):
+        ok = mock.Mock(returncode=0, stderr="")
+        with mock.patch("subprocess.run", return_value=ok) as run:
+            consent._push_to_github("gh", "owner/repo", "cred-value", "token-value", "")
+        for call in run.call_args_list:
+            self.assertNotIn("cred-value", call.args[0])
+            self.assertNotIn("token-value", call.args[0])
+        self.assertEqual([c.kwargs["input"] for c in run.call_args_list], ["cred-value", "token-value"])
+
+    def test_without_gh_it_stops_before_asking_for_a_login(self):
+        with mock.patch("shutil.which", return_value=None), \
+             mock.patch("builtins.input") as ask, mock.patch("builtins.print"):
+            self.assertEqual(consent.main(), 1)
+        ask.assert_not_called()
+
+
 class ModuleShapeTests(unittest.TestCase):
     def test_default_repo_matches_this_repository(self):
         self.assertEqual(consent.DEFAULT_REPO, "1-Roof/KHATTRI-EMPIRE-ONE-ROOF")

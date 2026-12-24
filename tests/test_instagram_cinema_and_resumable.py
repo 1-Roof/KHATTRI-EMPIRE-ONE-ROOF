@@ -10,7 +10,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, urlsplit
 
 from scripts import (
     instagram_content_pipeline,
@@ -429,7 +429,7 @@ class InstagramCinemaAndResumableTests(unittest.TestCase):
             self.assertEqual(res["upload_mode"], "resumable_binary")
             self.assertEqual(records[0]["state"], "SENDING")
             self.assertEqual((records[-1]["state"], records[-1]["provider_ref"]), ("SENT", "ig:media_777"))
-            self.assertTrue(any("rupload.facebook.com" in u for _, u in calls))
+            self.assertTrue(any(urlsplit(u).hostname == "rupload.facebook.com" for _, u in calls))
 
     def test_graph_publisher_refuses_drafts_without_the_caption_seo_package(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

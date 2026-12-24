@@ -2383,7 +2383,9 @@ class V1123KeepaliveTests(unittest.TestCase):
         # still zero literal network calls in this file's own source, still
         # never fatal to the nightly writer.
         "app/scripts/nightly_status.py": "972821b0631bb2a7ed93b400c37b52f4068282503b7450a54722ec27dbc78b3d",
-        "app/scripts/boot_preflight.py": "ce473c3255e62b202f67df98fd630349dfff2f13263b8613507e79a6eb215d81",
+        # Port probe asks the system for the every-interface address; same bind, no listen.
+        # Prior source pin: ce473c3255e62b202f67df98fd630349dfff2f13263b8613507e79a6eb215d81.
+        "app/scripts/boot_preflight.py": "f5f27ad41452577d93510252c92f60669111bf1760520bcd657ca6c3a3238791",
         # Explicit setup-and-watch shares the existing lease, preflight, tasks
         # and watch path; stable manifest/progress reads cannot accept malformed
         # JSON or linked/replaced observations as permission to start sidecars.

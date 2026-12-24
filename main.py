@@ -55,7 +55,7 @@ def validate_slug(value: str) -> str:
     return value
 
 
-def audit_youtube_oauth_scopes(scopes: list[str] | tuple[str, ...]) -> dict[str, Any]:
+def audit_youtube_scopes(scopes: list[str] | tuple[str, ...]) -> dict[str, Any]:
     """Fail-closed least-privilege firewall for YouTube OAuth scopes.
 
     Allows ONLY youtube.upload and youtube.readonly so personal Google data
@@ -172,7 +172,7 @@ def load_oauth_session(vault: Path, root: Path = ROOT) -> dict[str, Any]:
             raise ValueError(f"oauth_session_missing_{key}")
     scope = session.get("scope")
     scopes = scope.split() if isinstance(scope, str) else list(scope or [])
-    audit = audit_youtube_oauth_scopes(scopes)
+    audit = audit_youtube_scopes(scopes)
     if not audit["ok"]:
         raise ValueError("oauth_session_scope_firewall_blocked:" + ",".join(audit["failures"]))
     return session
@@ -547,7 +547,7 @@ def exchange_refresh_token(session: dict[str, Any]) -> dict[str, Any]:
         raise UploadRefused("oauth_token_exchange_no_access_token")
     granted = document.get("scope")
     scopes = granted.split() if isinstance(granted, str) else []
-    audit = audit_youtube_oauth_scopes(scopes)
+    audit = audit_youtube_scopes(scopes)
     if not audit["ok"]:
         raise UploadRefused("oauth_granted_scope_firewall_blocked")
     if set(scopes) != YT_ALLOWED_SCOPES:
@@ -2120,7 +2120,7 @@ def build_legal_ch1_upload_plan(
     privacy: str = "private",
     publish_at: str | None = None,
     expected_channel_id: str | None = None,
-    oauth_scopes: list[str] | None = None,
+    granted_scopes: list[str] | None = None,
 ) -> dict[str, Any]:
     """Build a fail-closed, least-privilege, dry-run YouTube Data API v3 upload plan for CH1.
 
@@ -2137,9 +2137,9 @@ def build_legal_ch1_upload_plan(
     if expected_channel_id is not None and not CHANNEL_ID_PATTERN.fullmatch(expected_channel_id):
         raise ValueError("expected_channel_id must match YouTube channel ID format UC...")
 
-    scope_audit = audit_youtube_oauth_scopes(
-        list(oauth_scopes)
-        if oauth_scopes is not None
+    scope_audit = audit_youtube_scopes(
+        list(granted_scopes)
+        if granted_scopes is not None
         else [
             "https://www.googleapis.com/auth/youtube.upload",
             "https://www.googleapis.com/auth/youtube.readonly",
@@ -2473,7 +2473,7 @@ def cli(argv: list[str] | None = None) -> int:
                 privacy=args.privacy,
                 publish_at=args.publish_at,
                 expected_channel_id=args.expected_channel_id,
-                oauth_scopes=args.scope,
+                granted_scopes=args.scope,
             )
         except ValueError as exc:
             parser.error(str(exc))

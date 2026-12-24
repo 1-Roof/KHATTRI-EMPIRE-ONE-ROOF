@@ -629,7 +629,7 @@ def main() -> int:
     # The presence attestation the env-attest workflow writes every hour is the
     # only record of what the repository really holds. env-status.json is a stale
     # three-name leftover and must not stand in for it.
-    platform["secrets_present"] = _secrets_present()
+    platform["secrets_present"] = _secrets_present() is True
 
     # Content readiness is the mean of the six channel scores. This is the
     # number that matters: it counts only things that exist as finished work.

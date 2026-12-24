@@ -199,7 +199,7 @@ Source doc: same V1 Consolidation master.
 ## 5. CH1 (separate track, unchanged)
 
 Tracked in `scripts/ch1_launch_schedule_gate.py` / the CH1 runbook docs — key
-pairing (`TRUSTED_OWNER_ED25519_SPKI`) and `ch1-sign-consent.ps1` are still
+pairing (`PINNED_OWNER_ED25519_SPKI`) and `ch1-sign-consent.ps1` are still
 pending the owner's side. Not duplicated here; this file only covers CH2/CH3/
 Instagram/Facebook so the two tracks don't get mixed up.
 

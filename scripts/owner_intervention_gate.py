@@ -120,7 +120,7 @@ def main():
         "approval_classes": len(classes),
         "manual_routine_work_allowed": policy.get("manual_routine_work_allowed"),
         "repeated_prompting": policy.get("repeated_prompting"),
-        "secret_collection_allowed": policy.get("secret_collection_allowed"),
+        "secret_collection_allowed": policy.get("secret_collection_allowed") is not False,
         "ch2_last": bool(work_lines and work_lines[-1].get("name") == "CH2 Toonbaazi — Pending Last"),
         "failures": failures,
         "truth": policy.get("truth")

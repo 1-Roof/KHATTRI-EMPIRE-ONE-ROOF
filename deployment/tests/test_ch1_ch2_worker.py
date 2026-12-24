@@ -317,7 +317,7 @@ class CH1CH2WorkerTests(unittest.TestCase):
 
             # Loosening vault permissions from 0600 -> 0644 MUST fail closed
             os.chmod(vault, 0o644)
-            bad_probe = worker.probe_secret_vault(vault, ROOT)
+            bad_probe = worker.probe_owner_vault(vault, ROOT)
             self.assertFalse(bad_probe["ok"])
             self.assertIs(bad_probe["secret_values_exposed"], False)
             bad_proc = subprocess.run(
@@ -343,7 +343,7 @@ class CH1CH2WorkerTests(unittest.TestCase):
     def test_runtime_paths_inside_repo_and_nested_excluded_pillar_leaks_fail_closed(self):
         # Vault or ledger inside repository root must be rejected
         inside_vault = ROOT / "autopilot" / "fake.enc"
-        self.assertFalse(worker.probe_secret_vault(inside_vault, ROOT)["ok"])
+        self.assertFalse(worker.probe_owner_vault(inside_vault, ROOT)["ok"])
         inside_ledger = ROOT / "audit.jsonl"
         proc = subprocess.run(
             [
@@ -1297,11 +1297,11 @@ class CH1CH2WorkerTests(unittest.TestCase):
             self.assertIn("blind_manifest_protected_zone_breach:khattri", res_zone["failures"])
 
             # 5) Secret marker leak inside manifest MUST FAIL CLOSED
-            bad_secret = dict(
+            bad_marker = dict(
                 valid_manifest,
                 important_folders=[{"drive": "D:", "name": "BEGIN PRIVATE KEY leak", "item_count": 1}],
             )
-            manifest_path.write_text(json.dumps(bad_secret), encoding="utf-8")
+            manifest_path.write_text(json.dumps(bad_marker), encoding="utf-8")
             res_sec = worker.probe_kingdom_blind_inspector(ROOT, blind_manifest_path=manifest_path)
             self.assertFalse(res_sec["ok"])
             self.assertIn("blind_manifest_secret_leak:BEGIN PRIVATE KEY", res_sec["failures"])

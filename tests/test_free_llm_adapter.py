@@ -522,7 +522,7 @@ class FreeLlmApiHopTests(unittest.TestCase):
         provider = self._provider()
         seen: dict = {}
 
-        def fake_post(url, payload, headers):
+        def fake_post(url, payload, headers, timeout):
             seen.update(url=url, payload=payload, headers=headers)
             return {"choices": [{"message": {"content": "routed"}}]}
 
@@ -537,7 +537,7 @@ class FreeLlmApiHopTests(unittest.TestCase):
     def test_no_unified_key_means_no_authorization_header(self):
         seen: dict = {}
 
-        def fake_post(url, payload, headers):
+        def fake_post(url, payload, headers, timeout):
             seen.update(headers=headers)
             return {"choices": [{"message": {"content": "ok"}}]}
 
@@ -554,7 +554,7 @@ class FreeLlmApiHopTests(unittest.TestCase):
         }
         captured: dict = {}
 
-        def fake_post(url, payload, headers):
+        def fake_post(url, payload, headers, timeout):
             captured.update(url=url, payload=payload, headers=headers)
             return {"choices": [{"message": {"content": "ok"}}]}
 

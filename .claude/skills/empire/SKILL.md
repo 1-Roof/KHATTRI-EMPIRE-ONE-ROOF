@@ -11,6 +11,7 @@ When the Owner types `/empire`:
 1. **Retrieve Direction:** Read `docs/EMPIRE-DIRECTION.md` and verify all 15 master pillars via `scripts/empire_direction_validator.py`.
 2. **Retrieve Architecture:** Verify 4-level hierarchy (Owner -> One Roof -> Orchestrators -> Specialists) and 322 target roles breakdown in `config/empire-322-agent-target-architecture.json`.
 3. **Audit Multi-Platform Status:** Check live token lifecycle (`state/token-lifecycle-status.json`), GitHub Actions runs (`gh run list`), connected clouds (Google Drive, Dropbox, HF), and One Roof lane gates (`scripts/one_roof_lane_status.py`).
+   Added tools: `config/empire-tools.json` says which one fits; design work first runs `python3 scripts/empire_tools.py --skills`. Use only what `state/empire-tools-proof.json` lists under `working`.
 4. **Enforce Universal Bans:**
    - Wikimedia banned across ALL 5 content platforms (CH1, CH2, CH3, IG, FB) — both primary and fallback.
    - Ken Burns / zoom-pan / slideshow banned across all visual channels.

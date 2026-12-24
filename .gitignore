@@ -79,6 +79,8 @@ live-readiness.json
 !.claude/skills/empire-status-sweep/
 !.claude/skills/council-five-views/
 !.claude/skills/empire/
+!.claude/skills/ponytail/
+!.claude/skills/humanizer/
 
 # Session-scratch and local-only material: investigation notes, the
 # owner-actions tracker, regenerable render keyframes, sample pulls and
