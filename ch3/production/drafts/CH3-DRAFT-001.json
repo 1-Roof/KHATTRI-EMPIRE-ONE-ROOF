@@ -6,7 +6,7 @@
   "source_headline": "Astronauts make Christmas Eve spacewalk to replace ISS cooling pump",
   "source_domain": "PHYS.ORG",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-24T19:16:55+00:00",
+  "generated_at": "2026-12-24T19:25:27+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
@@ -130,7 +130,7 @@
         "source_id": "SRC-LIVE-001",
         "title": "Astronauts make Christmas Eve spacewalk to replace ISS cooling pump",
         "url": "https://phys.org/news/2026-12-astronauts-christmas-eve-spacewalk-iss.html",
-        "captured_at_utc": "2026-12-24T19:16:55+00:00",
+        "captured_at_utc": "2026-12-24T19:25:27+00:00",
         "snapshot_text": "Astronauts make Christmas Eve spacewalk to replace ISS cooling pump — Two astronauts aboard the International Space Station (ISS) were making a Christmas Eve spacewalk on Thursday to replace a failed cooling pump on the orbiting laboratory. (Reported via Phys.org Space: https://phys.org/news/2026-12-astronauts-christmas-eve-spacewalk-iss.html)",
         "content_sha256": "4e0465c9e4aab6741ba3f9536a93f9525dfcc3c6b6c43af705ddea7f4a7286bf"
       }
