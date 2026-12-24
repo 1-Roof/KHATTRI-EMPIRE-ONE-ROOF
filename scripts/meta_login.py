@@ -208,4 +208,9 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except Exception as exc:
+        import traceback
+        print("::error title=probe::", type(exc).__name__, [f.lineno for f in traceback.extract_tb(exc.__traceback__)])
+        raise SystemExit(1)
