@@ -246,3 +246,21 @@ every agent, tool, and future session can follow it without interpretation.
   reason and an acknowledgment.
 - Agents must not weaken the scan, the allowlist rules, or the tests that
   guard them.
+
+### 8. Licence and what "private" can mean here (2026-12-24)
+
+- [`LICENSE`](../LICENSE) is the unchanged text of PolyForm Strict 1.0.0
+  (sha256 `9eb48619fbc193ab7bb327b090cfcc703000265b83e670f81f231d0b1c43c56e`,
+  from `polyformproject/polyform-licenses`). It forbids commercial use, passing
+  the code on and changing it. It still allows noncommercial use, and GitHub's
+  own terms still let users view and fork a public repository inside GitHub.
+- A licence hides nothing. What must be secret has to leave the tree; the rest
+  is protected by the licence only. Private is not possible while rule 5 holds.
+- Files that no program, workflow or test needs are listed in
+  `docs/EMPIRE-AUDIT-STATUS.md` with their verified private copy. They leave
+  this tree only after the owner's delete GO.
+- Correction to section 2: merges on GitHub's website put the account's public
+  email address into new commits as well, so that exposure was not closed. Merge
+  with `gh pr merge --author-email <id>+1-Roof@users.noreply.github.com` until the
+  owner turns on "Keep my email addresses private". Old commits keep it.
+- The wiki is empty but on. Our token may not change that setting; the owner can.

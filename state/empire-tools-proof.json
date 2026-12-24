@@ -1,7 +1,7 @@
 {
   "schema": "KHATTRI_EMPIRE_TOOLS_PROOF_V1",
-  "observed_at_utc": "2026-12-24T17:33:38+00:00",
-  "run_id": "51634458229",
+  "observed_at_utc": "2026-12-24T20:47:53+00:00",
+  "run_id": "51662061823",
   "working": [
     "router",
     "ffmpeg",
@@ -32,7 +32,8 @@
     "blender-skills",
     "claude-skills",
     "resolve_mcp",
-    "voicestudio"
+    "voicestudio",
+    "jcode"
   ],
   "failed": [],
   "not_added": [
@@ -46,7 +47,10 @@
     "remotion_skills",
     "lygia",
     "claude_code",
-    "editroom"
+    "editroom",
+    "nemotron",
+    "infinall",
+    "veoaifree"
   ],
   "paid": false,
   "tools": [
@@ -60,10 +64,10 @@
         "ok": true,
         "facts": {
           "answer": "GREEN",
-          "seconds": 5.2,
+          "seconds": 0.9,
           "keys_used": 0
         },
-        "seconds": 23.0
+        "seconds": 19.0
       }
     },
     {
@@ -80,7 +84,7 @@
           "different_frames": 62,
           "packets_unchanged": 62
         },
-        "seconds": 0.8
+        "seconds": 0.9
       }
     },
     {
@@ -96,7 +100,7 @@
           "frames": 24,
           "different_frames": 24
         },
-        "seconds": 4.9
+        "seconds": 5.8
       }
     },
     {
@@ -112,7 +116,7 @@
           "frames": 30,
           "different_frames": 30
         },
-        "seconds": 30.8
+        "seconds": 29.3
       }
     },
     {
@@ -128,7 +132,7 @@
           "frames": 60,
           "different_frames": 60
         },
-        "seconds": 56.5
+        "seconds": 61.5
       }
     },
     {
@@ -144,7 +148,7 @@
           "frames": 60,
           "different_frames": 60
         },
-        "seconds": 56.5
+        "seconds": 61.5
       }
     },
     {
@@ -166,9 +170,9 @@
             "sees",
             "the"
           ],
-          "last_word_ends": 2.132
+          "last_word_ends": 2.147
         },
-        "seconds": 170.6
+        "seconds": 134.3
       }
     },
     {
@@ -180,9 +184,9 @@
         "proof": "chatterbox",
         "ok": true,
         "facts": {
-          "speech_seconds": 2.08
+          "speech_seconds": 2.16
         },
-        "seconds": 169.4
+        "seconds": 181.7
       }
     },
     {
@@ -197,7 +201,7 @@
           "mcp_tools": 14,
           "picture_bytes": 41185
         },
-        "seconds": 17.5
+        "seconds": 17.0
       }
     },
     {
@@ -212,7 +216,7 @@
           "picture_bytes": 831,
           "gpu": false
         },
-        "seconds": 80.0
+        "seconds": 82.6
       }
     },
     {
@@ -227,7 +231,7 @@
           "read": "one,two",
           "websites_visited": 0
         },
-        "seconds": 3.4
+        "seconds": 1.2
       }
     },
     {
@@ -380,7 +384,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.4
+        "seconds": 12.0
       }
     },
     {
@@ -491,7 +495,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.4
+        "seconds": 12.0
       }
     },
     {
@@ -602,7 +606,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.4
+        "seconds": 12.0
       }
     },
     {
@@ -713,7 +717,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.4
+        "seconds": 12.0
       }
     },
     {
@@ -824,7 +828,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.4
+        "seconds": 12.0
       }
     },
     {
@@ -935,7 +939,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.4
+        "seconds": 12.0
       }
     },
     {
@@ -961,7 +965,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 16.0
+        "seconds": 30.3
       }
     },
     {
@@ -987,7 +991,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 16.0
+        "seconds": 30.3
       }
     },
     {
@@ -1013,7 +1017,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 16.0
+        "seconds": 30.3
       }
     },
     {
@@ -1039,7 +1043,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 16.0
+        "seconds": 30.3
       }
     },
     {
@@ -1065,7 +1069,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 16.0
+        "seconds": 30.3
       }
     },
     {
@@ -1091,7 +1095,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 16.0
+        "seconds": 30.3
       }
     },
     {
@@ -1107,7 +1111,7 @@
           "frames": 48,
           "different_frames": 48
         },
-        "seconds": 29.5
+        "seconds": 31.6
       }
     },
     {
@@ -1230,7 +1234,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.4
+        "seconds": 12.0
       }
     },
     {
@@ -1341,7 +1345,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.4
+        "seconds": 12.0
       }
     },
     {
@@ -1452,7 +1456,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.4
+        "seconds": 12.0
       }
     },
     {
@@ -1563,7 +1567,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.4
+        "seconds": 12.0
       }
     },
     {
@@ -1586,7 +1590,7 @@
           "colours_read_back": true,
           "resolve_was_open": false
         },
-        "seconds": 14.6
+        "seconds": 10.2
       }
     },
     {
@@ -1608,7 +1612,42 @@
           "voice": "KittenTTS",
           "heard_back": "The quiet mind sees every hidden door."
         },
-        "seconds": 234.7
+        "seconds": 157.4
+      }
+    },
+    {
+      "id": "nemotron",
+      "name": "NVIDIA Nemotron 3 Ultra",
+      "status": "refused",
+      "why": "OpenCode took its keyless copy away in autumn 2026, and refused the newer Nemotron 3.5 from our free machines with 'Free usage limit reached' (runs 51639472697, 51642828576); OpenRouter and NVIDIA need the owner's own free key, NVIDIA's free door is for testing only, and the 550B weights need several data centre GPUs"
+    },
+    {
+      "id": "infinall",
+      "name": "Infinall AI (the app in the Alphenex reel)",
+      "status": "refused",
+      "why": "free without a card for now, but only by hand in a browser with an account: its MCP door is not open yet, the offer has no end date, and its terms page does not say who owns what it makes"
+    },
+    {
+      "id": "veoaifree",
+      "name": "VEOaifree",
+      "status": "refused",
+      "why": "a website with no API whose terms forbid bots; it passes what is typed to third parties, and its claim of unlimited Claude Pro cannot be checked"
+    },
+    {
+      "id": "jcode",
+      "name": "jcode",
+      "status": "available",
+      "why": "a light coding agent; it works with our free router and no key. The empire's scheduled agents do not use it: free models are too weak and too slow to be trusted with changes to this repository",
+      "proof": {
+        "proof": "jcode",
+        "ok": true,
+        "facts": {
+          "turns": 1,
+          "seconds": 13.2,
+          "repaired": "def total(prices):\n    \"\"\"Return the sum of all numeric values in ``prices``.\n\n    The original implementation incorrectly omitted the first element by\n    slicing with ``prices[1:]``.  This caused th",
+          "keys_used": 0
+        },
+        "seconds": 27.4
       }
     }
   ],

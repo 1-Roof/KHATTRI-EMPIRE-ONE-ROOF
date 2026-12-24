@@ -460,6 +460,16 @@
       "why": "a website with no API whose terms forbid bots; it passes what is typed to third parties, and its claim of unlimited Claude Pro cannot be checked",
       "licence": "website terms",
       "proof": false
+    },
+    {
+      "id": "jcode",
+      "name": "jcode",
+      "status": "available",
+      "why": "a light coding agent; it works with our free router and no key. The empire's scheduled agents do not use it: free models are too weak and too slow to be trusted with changes to this repository",
+      "licence": "MIT",
+      "pin": "1.11.7",
+      "sha256": "b8188deb7f65b1297570bfff213e8e891538895ecf7719018e89810132c7372f",
+      "proof": true
     }
   ]
 }

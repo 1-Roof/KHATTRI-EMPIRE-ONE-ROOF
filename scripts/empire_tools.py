@@ -570,6 +570,56 @@ def prove_router(work: Path) -> dict:
     return facts
 
 
+JCODE_JOB = '''
+import json, os, pathlib, subprocess, sys, time
+program, repo = sys.argv[1:3]
+env = {"PATH": os.environ["PATH"], "HOME": str(pathlib.Path(repo).parent / "home"), "LANG": "C.UTF-8",
+       "DO_NOT_TRACK": "1", "JCODE_NO_TELEMETRY": "1", "JCODE_OPENAI_COMPAT_LOCAL_ENABLED": "1",
+       "JCODE_OPENAI_COMPAT_API_BASE": os.environ["FREELLMAPI_URL"] + "/v1",
+       "OPENAI_COMPAT_API_KEY": os.environ["FREELLMAPI_KEY"], "JCODE_OPENAI_COMPAT_DEFAULT_MODEL": "auto"}
+pathlib.Path(env["HOME"]).mkdir()
+said = ""
+for turn in range(1, 5):  # the free door takes few questions a minute
+    begun = time.time()
+    try:
+        done = subprocess.run([program, "--provider", "openai-compatible", "--model", "auto", "--no-update", "run", "--json",
+                               "test_total.py fails. Repair total.py, change no other file, then run python3 test_total.py."],
+                              cwd=repo, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=300)
+        said = (done.stderr + done.stdout)[-900:]
+    except subprocess.TimeoutExpired as exc:
+        said = "no end after 300 seconds: " + str(exc.stderr)[-600:]
+    if subprocess.run([sys.executable, "-B", "test_total.py"], cwd=repo, capture_output=True).returncode == 0:
+        print(json.dumps({"turns": turn, "seconds": round(time.time() - begun, 1)}))
+        sys.exit(0)
+    time.sleep(65)
+sys.exit("jcode did not repair the file: " + said.replace(os.environ["FREELLMAPI_KEY"], "[key]"))
+'''
+
+
+def prove_jcode(work: Path) -> dict:
+    """The agent repairs a broken program by itself, with a free model, no account and no usage data sent."""
+    tool = catalog()["jcode"]
+    packed = work / "jcode.tar.gz"
+    run("curl", "-fsSL", "--retry", "3", "-o", packed,
+        f"https://github.com/1jehuang/jcode/releases/download/v{tool['pin']}/jcode-linux-x86_64.tar.gz")
+    need(hashlib.sha256(packed.read_bytes()).hexdigest() == tool["sha256"], "the download is not the fixed file")
+    (work / "program").mkdir()
+    run("tar", "xzf", packed, "-C", work / "program", "--no-same-owner")
+    program = next(p for p in sorted((work / "program").rglob("jcode*")) if p.is_file() and os.access(p, os.X_OK))
+    repo = work / "repo"
+    repo.mkdir()
+    (repo / "total.py").write_text("def total(prices):\n    return sum(prices[1:])\n", encoding="utf-8")
+    test = "from total import total\nassert total([5, 7, 9]) == 21\nassert total([]) == 0\nprint('ok')\n"
+    (repo / "test_total.py").write_text(test, encoding="utf-8")
+    need(subprocess.run([sys.executable, "-B", "test_total.py"], cwd=repo, capture_output=True, check=False).returncode,
+         "the program was not broken to begin with")
+    (work / "job.py").write_text(JCODE_JOB, encoding="utf-8")
+    facts = json.loads(run(sys.executable, "-B", ROOT / "scripts/free_router.py", sys.executable, "-B",
+                           work / "job.py", program, repo, timeout=1800).splitlines()[-1])
+    need((repo / "test_total.py").read_text(encoding="utf-8") == test, "it changed the test instead of the program")
+    return {**facts, "repaired": (repo / "total.py").read_text(encoding="utf-8")[:200], "keys_used": 0}
+
+
 PROOFS = {name[6:]: value for name, value in list(globals().items()) if name.startswith("prove_")}
 
 
