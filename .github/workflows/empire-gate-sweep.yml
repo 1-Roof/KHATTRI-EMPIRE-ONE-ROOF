@@ -42,9 +42,11 @@ jobs:
       - name: Install checkers
         run: |
           set -euo pipefail
-          python3 -m pip install --quiet --disable-pip-version-check -r requirements-render.txt -r requirements-test.txt
-          python3.11 -m pip install --quiet --disable-pip-version-check -r requirements-test.txt numpy==2.4.6
-          command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
+          # On 2026-12-24 a stuck download held this step for 30 minutes.
+          twice() { timeout -k 10 240 "$@" || { echo "::warning title=INSTALL::retrying $1"; timeout -k 10 240 "$@"; }; }
+          twice python3 -m pip install --quiet --disable-pip-version-check -r requirements-render.txt -r requirements-test.txt
+          twice python3.11 -m pip install --quiet --disable-pip-version-check -r requirements-test.txt numpy==2.4.6
+          command -v ffmpeg >/dev/null || { twice sudo timeout -k 10 230 apt-get update -qq; twice sudo timeout -k 10 230 apt-get install -y -qq ffmpeg; }
 
       - name: Run every gate (no secrets)
         run: |
