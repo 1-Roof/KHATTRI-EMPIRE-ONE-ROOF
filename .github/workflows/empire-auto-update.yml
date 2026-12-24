@@ -79,6 +79,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: ./.github/actions/private-workspace
+        with:
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
@@ -120,7 +123,7 @@ jobs:
       # Every outcome (ok / fetch_failed / engine_failed) writes the state
       # file so the persist step below always has something truthful to ship.
       - name: Refresh trading paper monitor (offline engine, no orders)
-        if: ${{ github.ref_name == 'main' }}
+        if: ${{ github.ref_name == 'arena/d436ed1d-khattri-empire-one-roof' }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -192,7 +195,7 @@ jobs:
         # the system is live/paper-only and the real-money switch is HIS
         # separate GO (A9). Date-flagged (persisted below) so it never
         # spams; if the send is not confirmed the next6h cycle retries.
-        if: ${{ github.ref_name == 'main' }}
+        if: ${{ github.ref_name == 'arena/d436ed1d-khattri-empire-one-roof' }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -269,14 +272,14 @@ jobs:
       # 14-day paper-track counters reach track_ready; daily status pings are
       # separate. Reporting only -- nothing here unlocks real money.
       - name: Trading GO-readiness one-shot alert (report only)
-        if: ${{ github.ref_name == 'main' && inputs.dry_run != true }}
+        if: ${{ github.ref_name == 'arena/d436ed1d-khattri-empire-one-roof' && inputs.dry_run != true }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 scripts/go_readiness_alert.py --send
 
       - name: Persist secret-free auto-update & Telegram dedup snapshot
-        if: ${{ always() && github.ref_name == 'main' }}
+        if: ${{ always() && github.ref_name == 'arena/d436ed1d-khattri-empire-one-roof' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -316,14 +319,14 @@ jobs:
 
       - name: Upload auto-update snapshot artifact
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        uses: ./.github/actions/private-workspace
         with:
+          mode: keep
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
           name: empire-auto-update-${{ github.run_id }}
           path: |
             state/empire-auto-update.json
             state/trading-paper-monitor.json
-          retention-days: 7
-          if-no-files-found: ignore
 
   stale_lane_catch_up:
     # Light, cron-independent repair for GitHub's best-effort `schedule`
@@ -348,6 +351,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: ./.github/actions/private-workspace
+        with:
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:

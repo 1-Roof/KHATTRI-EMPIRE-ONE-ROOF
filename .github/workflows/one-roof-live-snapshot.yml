@@ -30,7 +30,7 @@ concurrency:
 
 jobs:
   snapshot:
-    if: ${{ github.ref == 'refs/heads/main' }}
+    if: ${{ github.ref == 'refs/heads/arena/d436ed1d-khattri-empire-one-roof' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     env:
@@ -40,6 +40,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: ./.github/actions/private-workspace
+        with:
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
 
       - name: Probe /one-roof and write the single truth file
         run: |

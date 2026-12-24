@@ -71,10 +71,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          sparse-checkout: |
-            config/owner-publish-lock.json
-            scripts/owner_publish_lock.py
-          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/private-workspace
+        with:
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
+
       - id: read
         run: |
           set -euo pipefail
@@ -102,6 +102,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: ./.github/actions/private-workspace
+        with:
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
@@ -134,13 +137,14 @@ jobs:
       - name: Restore that run's produced videos (best effort)
         if: steps.find-run.outputs.run_id != ''
         continue-on-error: true
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        uses: ./.github/actions/private-workspace
         with:
+          mode: fetch
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
           path: runtime/ch1-autopilot/
           pattern: ch1-autopilot-produce-*
           merge-multiple: true
           run-id: ${{ steps.find-run.outputs.run_id }}
-          github-token: ${{ github.token }}
       # Rebuild the gitignored CH1 owner-control files from repository secrets
       # (CH1_OWNER_RECEIPT_JSON / CH1_CHANNEL_PIN_JSON). Without them the
       # publisher refuses every upload, so this step fails the run visibly

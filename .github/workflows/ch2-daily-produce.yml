@@ -33,6 +33,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: ./.github/actions/private-workspace
+        with:
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
+          media: true
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
@@ -93,12 +97,12 @@ jobs:
 
       - name: Upload D14 run evidence
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        uses: ./.github/actions/private-workspace
         with:
+          mode: keep
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
           name: ch2-d14-render-${{ github.run_id }}
           path: runtime/ch2-autopilot/
-          retention-days: 14
-          if-no-files-found: ignore
 
       # Every other lane (CH1/CH3) persists a six-frame QC strip so the
       # output can be reviewed with human eyes -- the artifact's blob host
@@ -142,7 +146,7 @@ jobs:
           exit 0
 
       - name: Persist CH2 cross-run state (no publishing)
-        if: ${{ always() && github.event_name != 'pull_request' && github.ref_name == 'main' }}
+        if: ${{ always() && github.event_name != 'pull_request' && github.ref_name == 'arena/d436ed1d-khattri-empire-one-roof' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

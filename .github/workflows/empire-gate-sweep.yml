@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   sweep:
-    if: ${{ github.ref == 'refs/heads/main' }}
+    if: ${{ github.ref == 'refs/heads/arena/d436ed1d-khattri-empire-one-roof' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     env:
@@ -27,9 +27,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          # Two gates read old commits. Without file contents this stays small.
-          fetch-depth: 0
-          filter: blob:none
+      - uses: ./.github/actions/private-workspace
+        with:
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
+          media: true
+          history: true
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:

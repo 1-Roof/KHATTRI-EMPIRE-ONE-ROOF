@@ -78,7 +78,7 @@ concurrency:
 
 jobs:
   unlist:
-    if: ${{ github.ref == 'refs/heads/main' && (inputs.scope == 'ch1_video' || inputs.scope == '') }}
+    if: ${{ github.ref == 'refs/heads/arena/d436ed1d-khattri-empire-one-roof' && (inputs.scope == 'ch1_video' || inputs.scope == '') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -93,6 +93,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: ./.github/actions/private-workspace
+        with:
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
@@ -152,12 +155,12 @@ jobs:
 
       - name: Upload before/after privacy receipt
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        uses: ./.github/actions/private-workspace
         with:
+          mode: keep
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
           name: youtube-unlist-${{ inputs.video_id }}-${{ github.run_id }}
           path: state/youtube-unlist-receipts/${{ inputs.video_id }}-${{ github.run_id }}.json
-          retention-days: 90
-          if-no-files-found: ignore
 
       - name: Commit exact unlist state receipt
         if: success()
@@ -184,6 +187,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: ./.github/actions/private-workspace
+        with:
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
@@ -198,12 +204,12 @@ jobs:
 
       - name: Upload CH2 unlist receipts
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        uses: ./.github/actions/private-workspace
         with:
+          mode: keep
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
           name: ch2-owner-unlist-${{ github.run_id }}
           path: state/youtube-unlist-receipts/*-ch2owner-${{ github.run_id }}.json
-          retention-days: 90
-          if-no-files-found: ignore
 
       - name: Commit CH2 unlist receipts
         if: always()

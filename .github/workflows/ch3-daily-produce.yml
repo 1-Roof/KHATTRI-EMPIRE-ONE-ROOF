@@ -67,7 +67,6 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/private-workspace
-        if: ${{ inputs.private_workspace }}
         with:
           login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
 
@@ -166,7 +165,7 @@ jobs:
           cat runtime/ch3-autopilot/preflight.json
 
       - name: Record exact CH3 live-fetch and citation-coverage receipt
-        if: ${{ steps.draft.outputs.found == 'true' && steps.gates.outputs.ready == 'true' && github.ref_name == 'main' }}
+        if: ${{ steps.draft.outputs.found == 'true' && steps.gates.outputs.ready == 'true' && github.ref_name == 'arena/d436ed1d-khattri-empire-one-roof' }}
         run: |
           set -euo pipefail
           PYTHONPATH=. python3 scripts/ch3_live_fetch_receipt.py \
@@ -405,7 +404,7 @@ jobs:
       # the offered options), short description "Infinite space sci-fi
       # stories", pure-English content. Owner 2026-12-23: NASA banned.
       - name: "Sync CH3 content direction (owner 2026-12-18 name + space/sci-fi scope)"
-        if: ${{ always() && github.ref_name == 'main' }}
+        if: ${{ always() && github.ref_name == 'arena/d436ed1d-khattri-empire-one-roof' }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -464,7 +463,7 @@ jobs:
         # audit below: dry-run dispatches still produce real renders, so their
         # evidence must persist too. JSON files only change when content
         # changes, so this is a no-op push on runs with nothing new.
-        if: ${{ always() && github.ref_name == 'main' }}
+        if: ${{ always() && github.ref_name == 'arena/d436ed1d-khattri-empire-one-roof' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -526,7 +525,7 @@ jobs:
       # Premium audit entries MUST reach main even on dry-run dispatches; without
       # this the gate scores recorded by the preflight step die on the runner.
       - name: Persist premium audit (always, incl. dry-run dispatches)
-        if: ${{ always() && github.ref_name == 'main' }}
+        if: ${{ always() && github.ref_name == 'arena/d436ed1d-khattri-empire-one-roof' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -538,11 +537,11 @@ jobs:
 
       - name: Upload CH3 autopilot artifacts
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        uses: ./.github/actions/private-workspace
         with:
+          mode: keep
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
           name: ch3-autopilot-produce-${{ github.run_id }}
           path: |
             runtime/ch3-autopilot/
             state/voice-theme-heal-log.json
-          retention-days: 14
-          if-no-files-found: ignore
