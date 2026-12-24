@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "b23f28737b74-1",
-      "topic": "How to watch the last supermoon of the year #Shorts",
-      "observed_at_utc": "2026-12-24T10:19:08+00:00",
-      "source_url": "https://phys.org/news/2026-12-supermoon-year.html",
+      "signal_id": "ad1ef7e309a4-1",
+      "topic": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury #Shorts",
+      "observed_at_utc": "2026-12-24T10:57:49+00:00",
+      "source_url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "b23f28737b748c9d4952865178a81f56c427bf830942eeaeea8006043d7e885b",
+      "snapshot_sha256": "ad1ef7e309a4467b2052a854a9824c65be0e65bd7a43b632eddeb0dc25267963",
       "evidence_state": "hash_bound_snapshot"
     },
     {
