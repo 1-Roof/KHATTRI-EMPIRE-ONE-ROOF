@@ -7,8 +7,9 @@
 2. The whole video, picture and sound, is given to a free Gemini model five
    times: picture, sound, story, reference_match, outsider. Each call is blind:
    it is told neither the maker, the score, nor what the other calls said.
-3. One control clip (a still picture without sound) goes in first. A reviewer
-   that passes the control is not looking, and its whole review is thrown away.
+3. One control clip (a still picture without sound) goes in first. A model that
+   passes it is not looking: it is dropped for this video and the next free
+   model must catch the clip instead. Only a model that caught it may review.
 4. Five quality gates run on the same file: technical, audio, checklist,
    premium grade, language/draft.
 
@@ -70,8 +71,10 @@ QUESTIONS = {
                 "Name the exact moment you would leave, or why you would stay.",
 }
 SYSTEM = ("You are a strict reviewer. Watch and listen to the complete video. Most weak videos should fail. Never guess: "
-          "if you cannot see or hear something, say so and fail it. Answer with one JSON object only: "
-          '{"verdict":"pass"|"fail","sure":true|false,"finding":"2-4 sentences with what you saw or heard",'
+          "if you cannot see or hear something, say so and fail it. Answer with one JSON object only, first what "
+          "you observed, then the verdict: "
+          '{"moves":"what moves in the picture, or nothing","hears":"first sound or words you hear, or nothing",'
+          '"verdict":"pass"|"fail","sure":true|false,"finding":"2-4 sentences with what you saw or heard",'
           '"timestamps":[seconds],"fix":"most useful repair, or empty"}')
 
 
@@ -97,7 +100,11 @@ def control_clip(video: Path, out: Path) -> Path:
     return out
 
 
-def ask_gemini(clip: Path, question: str, seconds: float) -> dict[str, Any]:
+def models() -> tuple[str, ...]:
+    return next(p for p in free_llm_adapter.PROVIDERS if p["id"] == "gemini")["model_candidates"]
+
+
+def ask_gemini(clip: Path, question: str, seconds: float, model: str) -> dict[str, Any]:
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
         raise RuntimeError("GEMINI_API_KEY missing")
@@ -111,28 +118,29 @@ def ask_gemini(clip: Path, question: str, seconds: float) -> dict[str, Any]:
             {"text": question}]}],
         "generationConfig": config}).encode()
     provider = next(p for p in free_llm_adapter.PROVIDERS if p["id"] == "gemini")
-    tried: list[str] = []
+    problem = ""
     for round_no in range(2):
-        for model in provider["model_candidates"]:
-            request = urllib.request.Request(
-                provider["url"].format(model=model), data=body, method="POST",
-                headers={"Content-Type": "application/json", "x-goog-api-key": key})
-            try:
-                with urllib.request.urlopen(request, timeout=240) as response:
-                    text = free_llm_adapter._extract_gemini(json.loads(response.read().decode("utf-8")))
-                answer = json.loads(re.sub(r"^```(?:json)?|```$", "", text.strip()).strip())
-                if isinstance(answer, list) and answer:
-                    answer = answer[0]
-                if isinstance(answer, dict):
-                    return dict(answer, model=model)
-                tried.append(f"{model}: not an object")
-            except urllib.error.HTTPError as exc:
-                tried.append(f"{model}: http_{exc.code}")
-            except (OSError, ValueError) as exc:
-                tried.append(f"{model}: {type(exc).__name__}")
+        request = urllib.request.Request(
+            provider["url"].format(model=model), data=body, method="POST",
+            headers={"Content-Type": "application/json", "x-goog-api-key": key})
+        try:
+            with urllib.request.urlopen(request, timeout=240) as response:
+                text = free_llm_adapter._extract_gemini(json.loads(response.read().decode("utf-8")))
+            answer = json.loads(re.sub(r"^```(?:json)?|```$", "", text.strip()).strip())
+            if isinstance(answer, list) and answer:
+                answer = answer[0]
+            if isinstance(answer, dict):
+                return dict(answer, model=model)
+            problem = "not an object"
+        except urllib.error.HTTPError as exc:
+            problem = f"http_{exc.code}"
+            if exc.code in (400, 403, 404):
+                break  # waiting does not bring this model back
+        except (OSError, ValueError) as exc:
+            problem = type(exc).__name__
         if round_no == 0:
             time.sleep(45)  # free quota is counted per minute
-    raise RuntimeError("no_free_model_answered " + ", ".join(tried)[-300:])
+    raise RuntimeError(f"{model}: {problem}")
 
 
 def clean_view(answer: dict[str, Any], seconds: float) -> dict[str, Any]:
@@ -149,25 +157,53 @@ def clean_view(answer: dict[str, Any], seconds: float) -> dict[str, Any]:
 
 
 def five_views(video: Path, lane: str, seconds: float,
-               ask: Callable[[Path, str, float], dict[str, Any]] = ask_gemini) -> dict[str, Any]:
+               ask: Callable[[Path, str, float, str], dict[str, Any]] = ask_gemini) -> dict[str, Any]:
+    waiting = list(models())
+    fooled: list[dict[str, str]] = []
+    silent: list[str] = []
+
+    def next_trusted(control: Path) -> str | None:
+        """The next model that sees that the bad clip is bad. Nobody gets a second try."""
+        while waiting:
+            model = waiting.pop(0)
+            try:
+                answer = ask(control, f"{QUESTIONS['picture']} {QUESTIONS['sound']}", 8, model)
+            except RuntimeError as exc:
+                silent.append(str(exc)[:80])
+                continue
+            if answer.get("verdict") == "fail":
+                return model
+            fooled.append({"model": model, "moves": str(answer.get("moves") or "")[:200],
+                           "hears": str(answer.get("hears") or "")[:200],
+                           "finding": str(answer.get("finding") or "")[:300]})
+        return None
+
     with tempfile.TemporaryDirectory() as tmp:
-        control = ask(control_clip(video, Path(tmp) / "control.mp4"),
-                      f"{QUESTIONS['picture']} {QUESTIONS['sound']}", 8)
-        if control.get("verdict") != "fail":
-            return {"state": "REVIEWER_NOT_TRUSTED", "views": {},
-                    "why": "It passed a still picture without sound."}
+        control = control_clip(video, Path(tmp) / "control.mp4")
+        model = next_trusted(control)
+        if model is None:
+            if not fooled:
+                raise RuntimeError("no_free_model_answered " + ", ".join(silent)[-300:])
+            return {"state": "REVIEWER_NOT_TRUSTED", "views": {}, "fooled_models": fooled,
+                    "why": "Every model that answered passed a still picture without sound."
+                           + (" No answer: " + ", ".join(silent) if silent else "")}
         clip = small_copy(video, Path(tmp) / "clip.mp4")
         views: dict[str, Any] = {}
         for name in av.VIEWS:
             question = f"{QUESTIONS[name]} The video is {seconds:.1f} seconds long."
             if name == "reference_match":
                 question += " Channel brief: " + BRIEF[lane]
-            try:
-                views[name] = clean_view(ask(clip, question, seconds), seconds)
-            except RuntimeError as exc:
-                views[name] = {"verdict": "not_done", "finding": str(exc)[:300]}
+            while model and name not in views:
+                try:
+                    views[name] = clean_view(ask(clip, question, seconds, model), seconds)
+                except RuntimeError as exc:  # quota gone: the stand-in must catch the bad clip too
+                    silent.append(str(exc)[:80])
+                    model = next_trusted(control)
+            views.setdefault(name, {"verdict": "not_done",
+                                    "finding": ("No trusted free model was left. " + ", ".join(silent))[:300]})
     done = all(v["verdict"] != "not_done" for v in views.values())
-    return {"state": "DONE" if done else "INCOMPLETE", "views": views, "control_clip": "failed as it should"}
+    return {"state": "DONE" if done else "INCOMPLETE", "views": views, "fooled_models": fooled,
+            "why": None if done else "A trusted free model ran out before all five views."}
 
 
 def _script(args: list[str]) -> tuple[int, dict[str, Any]]:
@@ -250,7 +286,7 @@ def quality_gates(video: Path, lane: str, draft: Path | None, machine: list[str]
 
 
 def review(video: Path, lane: str, draft: Path | None = None,
-           ask: Callable[[Path, str, float], dict[str, Any]] = ask_gemini,
+           ask: Callable[[Path, str, float, str], dict[str, Any]] = ask_gemini,
            earlier: dict[str, Any] | None = None) -> dict[str, Any]:
     first = av.evaluate(video, lane)
     try:
@@ -266,6 +302,7 @@ def review(video: Path, lane: str, draft: Path | None = None,
         "lane": lane, "video": video.name, "video_sha256": first["video_sha256"],
         "reviewed_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "ok": ok, "review_state": seen["state"], "review_note": seen.get("why"),
+        "fooled_models": seen.get("fooled_models", []),
         "views_passed": passed_views, "views": seen["views"],
         "gates_passed": sum(g["ok"] for g in gates.values()), "quality_gates": gates,
         "measured": first["measured"], **desk(lane_of(lane)), "publish_authorized": False,
