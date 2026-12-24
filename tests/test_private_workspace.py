@@ -50,6 +50,9 @@ class FakeDrive(ws.Drive):
         shutil.copy(self.place / item["id"], path)
         return path
 
+    def room(self):
+        return "1 of 15 GB used"
+
     def shared_with(self, file_id):
         return self.people
 
@@ -150,6 +153,22 @@ class PrivateWorkspaceTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "shared"):
             ws.pack(self.drive, self.public)
 
+    def test_kept_results_come_back_with_the_layout_of_an_artifact(self):
+        for name in ("run/out/a.mp4", "run/out/deep/b.json", "state/log.json"):
+            (self.tmp / name).parent.mkdir(parents=True, exist_ok=True)
+            (self.tmp / name).write_text(name)
+        with mock.patch.dict(os.environ, {"GITHUB_RUN_ID": "7"}):
+            ws.keep(self.drive, self.tmp, "one-7", "run/out/\nstate/log.json\nmissing/")
+            ws.keep(self.drive, self.tmp, "two-7", "run/out/*.mp4")
+            ws.keep(self.drive, self.tmp, "none-7", "nothing/")
+        out = self.tmp / "back"
+        self.assertEqual(ws.bring(self.drive, "7", "*", out, False), 2)
+        self.assertEqual((out / "one-7/run/out/deep/b.json").read_text(), "run/out/deep/b.json")
+        self.assertTrue((out / "two-7/a.mp4").is_file())
+        self.assertEqual(ws.bring(self.drive, "8", "*", out, False), 0)
+        self.assertEqual(ws.bring(self.drive, "7", "one-*", self.tmp / "flat", True), 1)
+        self.assertTrue((self.tmp / "flat/state/log.json").is_file())
+
     def test_a_change_cannot_leave_the_workspace(self):
         for name in ("../x", "/etc/x", ".git/config", "a/../../x"):
             with self.subTest(name), self.assertRaises(SystemExit):
@@ -169,6 +188,7 @@ class PublicSkeletonTests(unittest.TestCase):
                 if path.is_file():
                     self.assertTrue(rel in allowed or rel.startswith(".github/workflows/"), rel)
             for path in (out / ".github/workflows").glob("*.yml"):
+                self.assertNotIn("load-artifact@", path.read_text(encoding="utf-8"), path.name)
                 for job in yaml.safe_load(path.read_text(encoding="utf-8"))["jobs"].values():
                     uses = [s.get("uses", "") for s in job.get("steps", [])]
                     for i, step in enumerate(uses):

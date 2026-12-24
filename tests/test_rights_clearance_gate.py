@@ -287,7 +287,7 @@ class RightsClearanceGateTests(unittest.TestCase):
                         "nan": b'"extra":NaN,',
                         "infinite": b'"extra":Infinity,',
                         "overflow": b'"extra":1e999,',
-                        "deep": b'"extra":' + b"[" * 1500 + b"0" + b"]" * 1500 + b",",
+                        "deep": b'"extra":' + b"[" * 20_000 + b"0" + b"]" * 20_000 + b",",
                     }[kind]
                     path.write_bytes(raw[:1] + payload + raw[1:])
                     if surface == "inventory":
@@ -430,9 +430,9 @@ class RightsClearanceGateTests(unittest.TestCase):
                     elif kind == "deep":
                         path.write_bytes(
                             b'{"extra":'
-                            + b"[" * 1500
+                            + b"[" * 20_000
                             + b"0"
-                            + b"]" * 1500
+                            + b"]" * 20_000
                             + b","
                             + raw[1:]
                         )

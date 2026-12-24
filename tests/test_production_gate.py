@@ -464,7 +464,7 @@ class ProductionGateTests(unittest.TestCase):
                     raw = b'{"extra":1e999,' + raw[1:]
                 elif kind == "deep":
                     raw = (
-                        b'{"extra":' + b"[" * 1500 + b"0" + b"]" * 1500 + b"," + raw[1:]
+                        b'{"extra":' + b"[" * 20_000 + b"0" + b"]" * 20_000 + b"," + raw[1:]
                     )
                 elif kind == "oversize":
                     raw += b" " * 2000001

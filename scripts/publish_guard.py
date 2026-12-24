@@ -123,6 +123,9 @@ def _now() -> str:
 
 
 def _github(method: str, path: str, body: dict[str, Any] | None = None) -> dict[str, Any] | None:
+    if os.environ.get("PRIVATE_WORKSPACE_ORIGIN"):
+        # The records are not in the public repository there, so "no record" proves nothing.
+        raise PublishRefused("publish records have no home in the private workspace yet; nothing was uploaded")
     token = os.environ.get("GH_TOKEN", "").strip()
     repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
     if not token or not repo:

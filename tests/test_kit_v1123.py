@@ -1028,9 +1028,9 @@ class WorkerSidecarReadSafetyTests(unittest.TestCase):
             path = Path(directory) / 'sidecar.json'
             for raw in (b'{"state":"ready","state":"failed"}',
                         b'{"state":NaN}', b'{"state":1e9999}', b'{"state":-1e9999}',
-                        b'{"state":' + b'[' * 1500 + b'0' + b']' * 1500 + b'}'):
+                        b'{"state":' + b'[' * 20_000 + b'0' + b']' * 20_000 + b'}'):
                 path.write_bytes(raw)
-                for reader in (lambda: W._read_bounded_json(path, 20000),
+                for reader in (lambda: W._read_bounded_json(path, 60_000),
                                lambda: W._read_ops_sidecar(path.with_name('ledger.json'), path.name)):
                     with self.subTest(raw_size=len(raw)):
                         self.assertIsNone(reader())
@@ -1191,7 +1191,7 @@ class V1123FutureTimestampTests(unittest.TestCase):
             path = Path(tmp) / 'report.json'
             for raw in (b'{"state":"critical","state":"normal"}',
                         b'{"nested":{"x":0,"x":1}}', b'{"x":NaN}',
-                        b'{"x":1e9999}', b'{"x":' + b'[' * 2000 + b'0' + b']' * 2000 + b'}'):
+                        b'{"x":1e9999}', b'{"x":' + b'[' * 20_000 + b'0' + b']' * 20_000 + b'}'):
                 with self.subTest(size=len(raw)):
                     path.write_bytes(raw)
                     doc, state = self.health._read_json(path)

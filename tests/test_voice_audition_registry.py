@@ -189,9 +189,9 @@ class VoiceAuditionRegistryTests(unittest.TestCase):
                     elif kind == "deep":
                         path.write_bytes(
                             b'{"extra":'
-                            + b"[" * 1500
+                            + b"[" * 20_000
                             + b"0"
-                            + b"]" * 1500
+                            + b"]" * 20_000
                             + b","
                             + raw[1:]
                         )

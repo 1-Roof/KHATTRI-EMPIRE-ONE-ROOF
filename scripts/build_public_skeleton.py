@@ -24,30 +24,54 @@ KEEP = ("README.md", "LICENSE", "SECURITY.md", ".github/dependabot.yml",
 # They check pull requests against the public files, which will not be there.
 RETIRED = {"control-plane.yml", "pr-full-tests.yml", "public-surface-gate.yml", "dependency-review-baseline.yml",
            "codeql.yml"}
-CHECKOUT = re.compile(r"^(?P<pad> +)- (?:name: .*\n(?P=pad)  )?uses: actions/checkout@.*\n(?:(?P=pad)  .*\n|\n(?=(?P=pad)  ))*", re.M)
-STEP = ("{pad}- uses: ./.github/actions/private-workspace\n{pad}  with:\n"
-        "{pad}    login: ${{{{ secrets.GOOGLE_DRIVE_SA_JSON }}}}\n{pad}    media: true\n")
+# Only these need the 200 MB of large media; the others stay quick without it.
+MEDIA = {"ch2-daily-produce.yml", "ch2-master-release.yml", "ch2-reference-learning.yml", "facebook-daily-produce.yml",
+         "empire-gate-sweep.yml", "empire-lifetime-clone.yml", "one-roof-drive-sync.yml", "one-roof-dropbox-sync.yml",
+         "channel-branding-generate.yml", "non-ch1-channel-kit-operations.yml"}
+ACTION_USE = "./.github/actions/private-workspace"
+LOGIN = "login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}"
+STEP = re.compile(r"^(?P<pad> +)- .*\n(?:(?P=pad) +.*\n|[ ]*\n|(?P=pad)#.*\n)*", re.M)
 
 
-def convert(text: str) -> tuple[str, list[str]]:
-    """The workflow with the loading step, and what still needs a person's eye."""
+def convert(text: str, media: bool = False, branch: str = "") -> tuple[str, list[str]]:
+    """The workflow working from private storage, and what still needs a person's eye."""
     notes = []
-    if "private-workspace" not in text:
-        text, count = CHECKOUT.subn(lambda m: m.group(0).rstrip("\n") + "\n" + STEP.format(pad=m["pad"]) + "\n", text)
-        if not count:
-            notes.append("has no checkout step")
+
+    def step(match: re.Match) -> str:
+        block, pad = match.group(0), match["pad"]
+        if "uses: actions/checkout@" in block or re.search(r"git fetch .*\$GITHUB_SHA", block):
+            block = re.sub(r"^( +)sparse-checkout: \|\n(?:\1 +.*\n)+", "", block, flags=re.M)
+            block = re.sub(r"^ +sparse-checkout-cone-mode:.*\n", "", block, flags=re.M)
+            load = f"{pad}- uses: {ACTION_USE}\n{pad}  with:\n{pad}    {LOGIN}\n" + f"{pad}    media: true\n" * media
+            return block.rstrip("\n") + "\n" + load + "\n"
+        for name, mode in (("upload", "keep"), ("download", "fetch")):
+            if f"uses: actions/{name}-artifact@" in block:
+                block = re.sub(rf"uses: actions/{name}-artifact@.*", f"uses: {ACTION_USE}", block)
+                block = re.sub(r"^ +(?:retention-days|if-no-files-found|github-token|compression-level|include-hidden-files|overwrite):.*\n", "",
+                               block, flags=re.M)
+                return re.sub(r"^( +)with:\n", rf"\1with:\n\1  mode: {mode}\n\1  {LOGIN}\n", block, flags=re.M)
+        return block
+
+    if ACTION_USE not in text:
+        text = STEP.sub(step, text)
+        if ACTION_USE not in text:
+            notes.append("works without the files")
     else:  # the switch falls away: the private files are the only files
         text = re.sub(r"^ +if: \$\{\{ inputs\.private_workspace \}\}\n", "", text, flags=re.M)
+        text = STEP.sub(lambda m: step(m) if "-artifact@" in m.group(0) else m.group(0), text)
+    # The private origin has one branch.
+    text = text.replace('--branch "${{ github.ref_name }}"', "--branch main").replace('--branch "$GITHUB_REF_NAME"', "--branch main")
+    if branch:  # a rehearsal on another branch must take the same paths as main
+        text = text.replace("github.ref_name == 'main'", f"github.ref_name == '{branch}'")
+        text = text.replace("github.ref == 'refs/heads/main'", f"github.ref == 'refs/heads/{branch}'")
     if "fetch-depth: 0" in text:
         notes.append("reads git history, which the private files do not carry")
-    if re.search(r"git fetch .*GITHUB_SHA", text):
-        notes.append("fetches its own commit")
-    if "actions/upload-artifact" in text:
-        notes.append("uploads an artifact, which anyone signed in to GitHub can download")
+    if re.search(r"actions/(?:up|down)load-artifact@", text):
+        notes.append("uses a public artifact")
     return text, notes
 
 
-def build(root: Path, out: Path) -> dict:
+def build(root: Path, out: Path, branch: str = "") -> dict:
     if out.exists() and any(out.iterdir()):
         raise SystemExit("the output folder is not empty")
     for name in KEEP:
@@ -58,7 +82,7 @@ def build(root: Path, out: Path) -> dict:
     for path in sorted((root / WORKFLOWS).glob("*.yml")):
         if path.name in RETIRED:
             continue
-        text, notes = convert(path.read_text(encoding="utf-8"))
+        text, notes = convert(path.read_text(encoding="utf-8"), path.name in MEDIA, branch)
         (out / WORKFLOWS / path.name).write_text(text, encoding="utf-8")
         if notes:
             open_points[path.name] = notes
@@ -70,7 +94,9 @@ def build(root: Path, out: Path) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
-    print(json.dumps(build(ROOT, parser.parse_args().out), indent=1))
+    parser.add_argument("--branch", default="", help="rehearsal: treat this branch as main")
+    args = parser.parse_args()
+    print(json.dumps(build(ROOT, args.out, args.branch), indent=1))
     return 0
 
 

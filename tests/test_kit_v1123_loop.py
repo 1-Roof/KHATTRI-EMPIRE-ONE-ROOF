@@ -4800,7 +4800,7 @@ class SystemSuiteVerdictTests(unittest.TestCase):
         for raw in (b'{"state":"critical","state":"healthy"}',
                     b'{"state":"healthy","nested":{"x":0,"x":1}}',
                     b'{"state":"healthy","x":NaN}', b'{"state":"healthy","x":1e9999}',
-                    b'{"state":"healthy","x":' + b'[' * 2000 + b'0' + b']' * 2000 + b'}'):
+                    b'{"state":"healthy","x":' + b'[' * 20_000 + b'0' + b']' * 20_000 + b'}'):
             with self.subTest(size=len(raw)), tempfile.TemporaryDirectory() as tmp:
                 runtime = Path(tmp); path = runtime / 'health.json'
                 def run(*args):

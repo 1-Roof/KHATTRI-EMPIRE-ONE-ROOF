@@ -448,7 +448,7 @@ class VisionPrepTests(unittest.TestCase):
 
     def test_deeply_nested_json_holds_without_uncaught_recursion(self):
         source = self.root / prep.SOURCES["episodes"]
-        source.write_text('{"unprojected":' + '[' * 5000 + '0' + ']' * 5000 + '}')
+        source.write_text('{"unprojected":' + '[' * 20_000 + '0' + ']' * 20_000 + '}')
         with self.assertRaisesRegex(prep.PrepHeld, "source unavailable or invalid"):
             prep.build_snapshot(self.root)
 

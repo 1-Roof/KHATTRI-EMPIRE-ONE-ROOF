@@ -7,15 +7,21 @@ load  puts the stored files, plus every change saved since, into the workspace. 
       local bare repository becomes `origin`, so steps that push keep working.
 save  stores what was pushed to that local origin as one small change file. Jobs
       only add change files, so two jobs at once cannot overwrite each other.
+keep  stores result files (videos, reports) as one archive, instead of a public
+      run artifact.
+fetch brings the results of one run back.
 
 Nothing here deletes or overwrites a stored file. Logs show counts and hashes only.
 """
 from __future__ import annotations
 
+import fnmatch
+import glob
 import hashlib
 import importlib.util
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -25,6 +31,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -117,6 +124,10 @@ class Drive:
     def item(self, file_id: str) -> dict:
         return json.loads(self._call(f"{API}/{file_id}?fields=id,name,size,createdTime,appProperties").read())
 
+    def room(self) -> str:
+        doc = json.loads(self._call("https://www.googleapis.com/drive/v3/about?fields=storageQuota").read())["storageQuota"]
+        return f"{int(doc['usage']) / 1e9:.1f} of {int(doc.get('limit', 0)) / 1e9:.1f} GB used"
+
     def shared_with(self, file_id: str) -> list[str]:
         doc = json.loads(self._call(f"{API}/{file_id}?fields=permissions(type,role)").read())
         return sorted(f"{p['type']}:{p['role']}" for p in doc.get("permissions", []))
@@ -190,8 +201,9 @@ def fetch(drive: Drive, folder: Path, media: bool) -> tuple[dict, list[dict]]:
             unpack(drive.get(item, Path(tmp) / "media.tgz"), folder)
         since = [d for d in drive.kind("change") if d["createdTime"] > pack["appProperties"]["asof"][:23] + "Z"]
         merge = merge_tool(folder)
-        for i, change in enumerate(since):
-            apply_change(drive.get(change, Path(tmp) / f"{i}.tgz"), folder, merge)
+        with ThreadPoolExecutor(8) as pool:
+            for path in pool.map(lambda c: drive.get(c, Path(tmp) / f"{c['id']}.change"), since):
+                apply_change(path, folder, merge)
     return pack, since
 
 
@@ -231,7 +243,7 @@ def pack(drive: Drive, root: Path, asof: str = "") -> None:
         people = {p for i in (drive.folder, code["id"], media["id"]) for p in drive.shared_with(i)}
     if people != {"user:owner"}:
         raise SystemExit(f"the stored files are shared: {sorted(people)}")
-    report(f"restore test passed: {len(rows)} files, tree {tree[:12]} equal; access: owner only")
+    report(f"restore test passed: {len(rows)} files, tree {tree[:12]} equal; access: owner only; {drive.room()}")
 
 
 def load(drive: Drive, root: Path, media: bool) -> str:
@@ -280,6 +292,38 @@ def save(login: str) -> None:
     report(f"saved to private storage: {len(info['changed'])} changed, {len(info['deleted'])} deleted")
 
 
+def keep(drive: Drive, root: Path, name: str, wanted: str) -> None:
+    """Same layout as a run artifact: names start below the paths' common folder."""
+    files, bases = set(), []
+    for line in filter(None, map(str.strip, wanted.splitlines())):
+        path = os.path.join(root, line)
+        head = path if not glob.has_magic(path) else path[:re.search(r"[*?[]", path).start()].rpartition("/")[0]
+        bases.append(head if os.path.isdir(head) else os.path.dirname(head))
+        for hit in glob.glob(path, recursive=True):
+            files |= {hit} if os.path.isfile(hit) else {str(p) for p in Path(hit).rglob("*") if p.is_file()}
+    if not files:
+        print(f"::warning title=Private workspace::no files for {name}")
+        return
+    base = Path(os.path.commonpath(bases))
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "result.tgz"
+        write_tar(path, base, sorted(os.path.relpath(f, base) for f in files))
+        drive.put(path, f"result-{name}.tar.gz", kind="result", run=os.environ["GITHUB_RUN_ID"], result=name[:90])
+        report(f"kept {len(files)} result files of {name} in private storage, {path.stat().st_size / 1e6:.1f} MB")
+
+
+def bring(drive: Drive, run: str, pattern: str, out: Path, flat: bool) -> int:
+    newest = {i["appProperties"]["result"]: i for i in drive.kind("result")
+              if i["appProperties"]["run"] == run and fnmatch.fnmatch(i["appProperties"]["result"], pattern)}
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, item in newest.items():
+            place = out if flat else out / name
+            place.mkdir(parents=True, exist_ok=True)
+            unpack(drive.get(item, Path(tmp) / "result.tgz"), place)
+    print(f"brought {len(newest)} results back")
+    return len(newest)
+
+
 def report(text: str) -> None:
     print(f"::notice title=Private workspace::{text}")
 
@@ -299,6 +343,13 @@ def main() -> int:
         pack(drive, root, asof)
     elif mode == "load":
         load(Drive(login), root, os.environ.get("INPUT_MEDIA") == "true")
+    elif mode == "keep":
+        keep(Drive(login), root, os.environ["INPUT_NAME"], os.environ["INPUT_PATH"])
+    elif mode == "fetch":
+        run = os.environ.get("INPUT_RUN-ID") or os.environ["GITHUB_RUN_ID"]
+        flat = os.environ.get("INPUT_MERGE-MULTIPLE") == "true"
+        if not bring(Drive(login), run, os.environ.get("INPUT_PATTERN") or "*", root / os.environ["INPUT_PATH"], flat):
+            raise SystemExit("no kept results for that run")
     else:
         raise SystemExit(f"unknown mode {mode}")
     return 0
