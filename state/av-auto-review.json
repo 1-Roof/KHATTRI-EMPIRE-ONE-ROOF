@@ -1,64 +1,65 @@
 {
  "schema": "AV_AUTO_REVIEW_V1",
- "updated_at_utc": "2026-12-24T14:26:14+00:00",
+ "updated_at_utc": "2026-12-24T18:20:26+00:00",
  "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
  "latest": {
   "ch3": {
    "lane": "ch3",
    "video": "review-copy.mp4",
-   "video_sha256": "724f2309dda7efc78c949ef8182f2a28b2b07130cc6105e4823525678f5ed5bd",
-   "reviewed_at_utc": "2026-12-24T14:15:02+00:00",
+   "video_sha256": "19c3a3def91f9bb236ce6eec1ddb32bdc7bbffdc39a0accf0ec8bbfb6363a75b",
+   "reviewed_at_utc": "2026-12-24T18:05:50+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429",
+   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: TimeoutError, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429, gemini-3.5-flash-lite: http_503",
    "fooled_models": [],
    "views_passed": 0,
    "views": {
     "picture": {
      "verdict": "provisional",
-     "finding": "The video is a well-produced, informative short about the BepiColombo mission. It uses clear, readable text overlays and relevant animations to explain the mission's details. The audio is clear and matches the text perfectly.",
+     "finding": "The video is a slideshow of AI-generated images with text overlays. The text is clear and readable, and the audio is synchronized with the text.",
      "timestamps": [
-      37.0
+      0.0,
+      35.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "sound": {
      "verdict": "provisional",
-     "finding": "The video is a short, informative clip about the BepiColombo mission. The audio is clear and consistent throughout, with no issues such as robotic voices, mumbling, or sound imbalances.",
+     "finding": "The audio is a clear, AI-generated voiceover that matches the text on the screen. The background music is consistent and does not interfere with the narration.",
      "timestamps": [
       0.0,
-      36.0
+      35.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "story": {
      "verdict": "provisional",
-     "finding": "The video provides a concise and informative overview of the BepiColombo mission, detailing its objective to study Mercury with two independent spacecraft after an eight-year journey. The clear narration and visual aids effectively communicate the mission's significance and the collaborative effort between ESA and JAXA.",
+     "finding": "This video uses a series of AI-generated images to present a brief, source-based explanation of a scientific report regarding baryon numbers and cosmic antihelium. It effectively hooks the viewer with a clear question and provides a concise, informative summary before encouraging viewers to read the original source.",
      "timestamps": [
       0.0,
-      36.0
+      35.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "reference_match": {
      "verdict": "provisional",
-     "finding": "The video is a short, informative clip about the BepiColombo mission to Mercury. It uses animated graphics and a voiceover to explain the mission, adhering to the requested style and avoiding any NASA-related content.",
+     "finding": "The video is a series of static, AI-generated images with a voiceover reading the text on the screen. It adheres to the channel's theme of space and does not use any NASA footage, logos, or names.",
      "timestamps": [
       0.0,
-      36.0
+      35.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "outsider": {
      "verdict": "provisional",
-     "finding": "The video is a short, informative clip about the BepiColombo mission to Mercury. It uses clear, concise text and simple animations to explain the mission's goal and status. The narration is easy to follow and the overall presentation is professional.",
+     "finding": "The video is a short, informative clip that uses AI-generated visuals to present a summary of a scientific report from Phys.org. The content is concise, clearly presented, and encourages viewers to verify the information by reading the original source. I would watch until the end because the video is short and provides a clear, neutral summary of a specific topic.",
      "timestamps": [
-      36.0
+      35.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
@@ -90,42 +91,17 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 36.75,
+    "seconds": 35.53,
     "size": [
      1080,
      1920
     ],
     "fps": 24.0,
     "has_audio": true,
-    "lufs": -14.0,
+    "lufs": -13.9,
     "true_peak_db": -1.5,
     "silent": [],
-    "frozen": [
-     [
-      11.88,
-      12.42
-     ],
-     [
-      12.71,
-      13.29
-     ],
-     [
-      15.62,
-      16.17
-     ],
-     [
-      16.17,
-      16.83
-     ],
-     [
-      19.5,
-      20.04
-     ],
-     [
-      21.92,
-      22.42
-     ]
-    ],
+    "frozen": [],
     "black": []
    },
    "maker": "ch3_content_director",
@@ -135,70 +111,71 @@
   "instagram": {
    "lane": "instagram",
    "video": "review-copy.mp4",
-   "video_sha256": "b0dfbbf9dcc3254178596f48f1de3bb4201c6be5a4dcc7163d9e5d2bca88c35b",
-   "reviewed_at_utc": "2026-12-24T14:16:44+00:00",
+   "video_sha256": "e320a4b730b40070a34b6767f7304d79abdf14b25ace4203e313b90731dd2732",
+   "reviewed_at_utc": "2026-12-24T18:07:48+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429",
+   "review_note": "5/5 views done, 1 settled; the next run carries on. gemini-3.8-flash: http_429, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429",
    "fooled_models": [],
    "views_passed": 0,
    "views": {
     "picture": {
      "verdict": "provisional",
-     "finding": "The video presents AI-generated anime-style images depicting a nostalgic story about a paper boat and childhood. The text and visuals remain stable throughout the short clip.",
+     "finding": "The video shows a sequence of AI-generated images depicting a neighborhood experiencing a power outage and people coming outside. The narration and text overlay match the scenes, and the visual quality is consistent without noticeable glitches.",
      "timestamps": [
-      3.0,
-      7.0,
-      10.0,
+      0.0,
+      5.0,
+      8.0,
       14.0,
-      16.0
+      16.0,
+      20.0
      ],
      "fix": "",
      "model": "gemini-3.5-flash-lite"
     },
     "sound": {
      "verdict": "provisional",
-     "finding": "The video features clear Hindi voiceover and background music that fits the nostalgic and melancholic tone.",
+     "finding": "The video shows a sequence of illustrations about power outages, community bonding, and modernization. The audio has clear Hindi voiceover with matching subtitles and gentle background music, fitting the narrative well.",
      "timestamps": [
-      3.0
+      0.0,
+      4.0,
+      8.0,
+      16.0,
+      20.0
      ],
      "fix": "",
      "model": "gemini-3.5-flash-lite"
     },
     "story": {
      "verdict": "provisional",
-     "finding": "The video tells a nostalgic story about a 26-year-old man reflecting on his childhood through a paper boat he finds in the rain. The narrative flows smoothly from the present scene to the flashback and back, delivering an emotional payoff about holding onto childhood innocence. The pacing and audio enhance the reflective mood effectively.",
+     "finding": "A short video shows a nostalgic neighborhood coming together when the power goes out, contrasting with modern isolation when electricity is constant, leading a man to wish for a blackout again.",
      "timestamps": [
-      3.0,
-      7.0,
-      10.0,
-      14.0,
-      16.0
+      0.0,
+      5.0,
+      8.0,
+      16.0,
+      20.0
      ],
      "fix": "",
      "model": "gemini-3.5-flash-lite"
     },
     "reference_match": {
-     "verdict": "provisional",
-     "finding": "The video shows animated scenes depicting an adult reflecting on childhood while sitting on a balcony in the rain. It includes in-scene dialogue and music without any narration, perfectly matching the channel brief.",
+     "verdict": "fail",
+     "finding": "The video features a voice-over telling the story, which violates the channel brief that narration is banned.",
      "timestamps": [
-      3.0,
-      10.0,
-      16.0
+      0.0,
+      9.0,
+      17.0,
+      23.0
      ],
-     "fix": "",
+     "fix": "Remove the voice-over narration and rely only on dialogue inside the scene.",
      "model": "gemini-3.5-flash-lite"
     },
     "outsider": {
      "verdict": "provisional",
-     "finding": "The video shows a melancholic nostalgic scene switching between an adult man and his childhood memories with a paper boat. The audio features gentle rain effects and spoken Hindi narration, creating an emotional atmosphere. The pacing and visuals are compelling enough to keep a viewer engaged until the end.",
-     "timestamps": [
-      3.0,
-      7.0,
-      14.0,
-      16.0
-     ],
+     "finding": "The video shows a short, engaging animated story about neighborhood life before and after electricity, nostalgic for community. The imagery is pleasant and well-paced, accompanied by voiceover narration in Hindi. I would keep watching to see how the story unfolds.",
+     "timestamps": [],
      "fix": "",
      "model": "gemini-3.5-flash-lite"
     }
@@ -229,15 +206,15 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 24.37,
+    "seconds": 27.5,
     "size": [
      1080,
      1920
     ],
     "fps": 30.0,
     "has_audio": true,
-    "lufs": -13.5,
-    "true_peak_db": -2.1,
+    "lufs": -13.6,
+    "true_peak_db": -2.0,
     "silent": [],
     "frozen": [],
     "black": []
@@ -250,11 +227,11 @@
    "lane": "ch1",
    "video": "halo-effect-long-0.mp4",
    "video_sha256": "5661b4df5c4e0e98bf32c18019ac7af34c8d5efebfc62e3fbb776edf51f8325f",
-   "reviewed_at_utc": "2026-12-24T14:20:19+00:00",
+   "reviewed_at_utc": "2026-12-24T18:12:25+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429, gemini-3.5-flash-lite: http_503",
+   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429",
    "fooled_models": [],
    "views_passed": 0,
    "views": {
@@ -446,19 +423,12 @@
    "lane": "ch1_short",
    "video": "halo-effect-short-1.mp4",
    "video_sha256": "37af61690dbccd1aba35b0553beb630dd3eadc101b1267e60d5685744e3b54f5",
-   "reviewed_at_utc": "2026-12-24T14:22:27+00:00",
+   "reviewed_at_utc": "2026-12-24T18:15:08+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
    "review_note": "5/5 views done, 0 settled; the next run carries on. ",
-   "fooled_models": [
-    {
-     "model": "gemini-3.5-flash-lite",
-     "moves": "a person in a coat standing in front of a mirror",
-     "hears": "How one impressive trait",
-     "finding": "The video shows a 3D animated character standing in front of a mirror with captions at the bottom. The audio is clear and starts with the phrase 'How one impressive trait'."
-    }
-   ],
+   "fooled_models": [],
    "views_passed": 0,
    "views": {
     "picture": {
@@ -583,7 +553,7 @@
    "lane": "ch2",
    "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
    "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
-   "reviewed_at_utc": "2026-12-24T14:26:14+00:00",
+   "reviewed_at_utc": "2026-12-24T18:20:26+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
