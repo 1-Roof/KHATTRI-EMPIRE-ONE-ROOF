@@ -1,65 +1,18 @@
 {
  "schema": "AV_AUTO_REVIEW_V1",
- "updated_at_utc": "2026-12-24T02:12:18+00:00",
+ "updated_at_utc": "2026-12-24T06:58:19+00:00",
  "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
  "latest": {
   "ch3": {
    "lane": "ch3",
    "video": "review-copy.mp4",
-   "video_sha256": "62f8eb7a59a8d148465d7cfb48f0c2d5b2bc06382a1faf085a1cdf3e7f30bf0c",
-   "reviewed_at_utc": "2026-12-24T01:59:36+00:00",
+   "video_sha256": "174df4093e742f2e16c4849f42bc5e5ee5b9c858236c5e84b2260635ef13cd76",
+   "reviewed_at_utc": "2026-12-24T06:41:34+00:00",
    "ok": false,
-   "review_state": "DONE",
-   "review_note": null,
-   "views_passed": 3,
-   "views": {
-    "picture": {
-     "verdict": "fail",
-     "finding": "The opening clip features an AI-generated image with distorted fingers holding photos. The remainder of the video relies on basic flat graphic animations.",
-     "timestamps": [
-      2.0
-     ],
-     "fix": "Replace the distorted AI artwork with clean illustration or footage.",
-     "model": "gemini-3.8-flash"
-    },
-    "sound": {
-     "verdict": "pass",
-     "finding": "The video starts with the words 'How much of this can you verify', and the audio is clear, well-paced, and properly balanced with no noticeable flaws throughout the recording.",
-     "timestamps": [
-      0.0
-     ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
-    },
-    "story": {
-     "verdict": "pass",
-     "finding": "The video starts with an engaging hook in the first three seconds, clearly explaining the BepiColombo spacecraft's arrival at Mercury from ESA sources. Each step of the update is easy to follow with a coherent payoff at the end, and there are no abrupt stops or contradictions.",
-     "timestamps": [
-      0.0,
-      30.0
-     ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
-    },
-    "reference_match": {
-     "verdict": "fail",
-     "finding": "The video does not fit the channel brief for 'Starlit Beyond Orbit: dreamy, mysterious, cinematic space story'. Instead, it is an analytical, source-verifying informational explainer by 'Deep Trace' discussing an ESA press release about BepiColombo. It lacks any dreamy, mysterious, or cinematic storytelling tone.",
-     "timestamps": [
-      0.0
-     ],
-     "fix": "Create a dreamy, mysterious, cinematic space story instead of a short-form fact-checking/news explainer.",
-     "model": "gemini-3.8-flash"
-    },
-    "outsider": {
-     "verdict": "pass",
-     "finding": "The video provides an engaging and concise update on BepiColombo's arrival at Mercury, backed by clear source citations. The pacing and visuals keep the viewer interested throughout the 30 seconds.",
-     "timestamps": [
-      30.0
-     ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
-    }
-   },
+   "review_state": "REVIEWER_NOT_TRUSTED",
+   "review_note": "It passed a still picture without sound.",
+   "views_passed": 0,
+   "views": {},
    "gates_passed": 5,
    "quality_gates": {
     "technical": {
@@ -86,20 +39,24 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 30.82,
+    "seconds": 28.21,
     "size": [
      1080,
      1920
     ],
     "fps": 24.0,
     "has_audio": true,
-    "lufs": -13.9,
-    "true_peak_db": -1.4,
+    "lufs": -14.0,
+    "true_peak_db": -1.5,
     "silent": [],
     "frozen": [
      [
-      30.12,
-      30.62
+      12.83,
+      13.62
+     ],
+     [
+      16.08,
+      16.62
      ]
     ],
     "black": []
@@ -111,55 +68,13 @@
   "instagram": {
    "lane": "instagram",
    "video": "review-copy.mp4",
-   "video_sha256": "ad4f09e56f405487b4435d89cca7dd5562f2e64c4c9bc193e7c3c00b4a5ad080",
-   "reviewed_at_utc": "2026-12-24T02:01:06+00:00",
+   "video_sha256": "481c5895029ce7a171e5c9ed09da41cb78d901564674e0df1557b1dd3709107e",
+   "reviewed_at_utc": "2026-12-24T06:46:48+00:00",
    "ok": false,
-   "review_state": "DONE",
-   "review_note": null,
-   "views_passed": 4,
-   "views": {
-    "picture": {
-     "verdict": "pass",
-     "finding": "The video flows smoothly with anime-style animated illustrations and no visual anomalies like broken faces, flickering, or cut-off text.",
-     "timestamps": [],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
-    },
-    "sound": {
-     "verdict": "pass",
-     "finding": "The video features ambient music and rain sounds throughout, matching the emotional tone and imagery without any audio defects.",
-     "timestamps": [],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
-    },
-    "story": {
-     "verdict": "pass",
-     "finding": "The video starts with an exhausted adult sitting on a balcony in the rain, reminiscing about his childhood joy of playing with paper boats. It successfully creates a nostalgic and emotional narrative arc, showing how inner childhood innocence remains even when adulthood feels overwhelming. The pacing and visual transition between past and present are clear and engaging.",
-     "timestamps": [
-      0.0,
-      19.0
-     ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
-    },
-    "reference_match": {
-     "verdict": "fail",
-     "finding": "The video features ambient music and on-screen text, but it completely lacks any dialogue inside the scene, violating the channel brief requirement.",
-     "timestamps": [
-      0.0,
-      19.0
-     ],
-     "fix": "Add spoken dialogue inside the scene instead of relying solely on on-screen text.",
-     "model": "gemini-3.5-flash-lite"
-    },
-    "outsider": {
-     "verdict": "pass",
-     "finding": "The video evokes a nostalgic and emotional atmosphere with consistent anime-style visuals and gentle music. The narrative about childhood memories and growing up is engaging and keeps the viewer invested until the end.",
-     "timestamps": [],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
-    }
-   },
+   "review_state": "REVIEWER_NOT_TRUSTED",
+   "review_note": "It passed a still picture without sound.",
+   "views_passed": 0,
+   "views": {},
    "gates_passed": 5,
    "quality_gates": {
     "technical": {
@@ -201,74 +116,18 @@
    },
    "maker": "ig_content_director",
    "checker": "ig_reviewer",
-   "publish_authorized": false,
-   "views_reviewed_at_utc": "2026-12-23T23:51:10+00:00"
+   "publish_authorized": false
   },
   "ch1": {
    "lane": "ch1",
-   "video": "guilt-tripping-long-0.mp4",
-   "video_sha256": "d5a38a9933222bda8d4cf7d0fc9499de01fca4ace9ff2e64765558d97f8e6e23",
-   "reviewed_at_utc": "2026-12-24T02:05:29+00:00",
+   "video": "bystander-effect-long-0.mp4",
+   "video_sha256": "104d66e9d554f920da2cbd4dd294c00d6696027c76f5f474441ea7be9b393be0",
+   "reviewed_at_utc": "2026-12-24T06:51:21+00:00",
    "ok": false,
-   "review_state": "DONE",
-   "review_note": null,
-   "views_passed": 4,
-   "views": {
-    "picture": {
-     "verdict": "pass",
-     "finding": "The video is a well-edited slideshow with relevant imagery matching the narration about guilt-tripping and boundaries. The text overlays are clear and readable, and the pacing is consistent throughout.",
-     "timestamps": [
-      0.0
-     ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
-    },
-    "sound": {
-     "verdict": "pass",
-     "finding": "The video features clear narration that starts with 'This is Unfortunately Human' at 0:00. The audio quality remains high and consistent throughout without any noticeable errors.",
-     "timestamps": [
-      0.0
-     ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
-    },
-    "story": {
-     "verdict": "pass",
-     "finding": "The video discusses the psychological mechanism of guilt-tripping and how unearned guilt turns someone else's boundary problem into your responsibility, explaining how it works step-by-step. The opening hook grabs attention immediately, the steps of manipulation are clearly laid out, and the video concludes with an empowering takeaway about recognizing and breaking the cycle.",
-     "timestamps": [
-      0.0,
-      104.0
-     ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
-    },
-    "reference_match": {
-     "verdict": "unsure",
-     "finding": "Reviewer named a moment outside the video. The video consists almost entirely of static photos with text overlaid, rather than a moving picture storytelling style as required by the channel brief.",
-     "timestamps": [
-      0.0,
-      6.0,
-      23.0,
-      35.0,
-      47.0,
-      102.0,
-      119.0,
-      135.0
-     ],
-     "fix": "Replace the static image slideshow with actual moving video footage that fits the cinematic dark-psychology style.",
-     "model": "gemini-3.5-flash-lite"
-    },
-    "outsider": {
-     "verdict": "pass",
-     "finding": "The video features a man with a clear, calm voice discussing how unearned guilt turns boundaries into responsibilities, accompanied by captivating imagery and easy-to-read subtitles. The presentation is engaging, thought-provoking, and well-paced, making it easy to stay tuned until the end.",
-     "timestamps": [
-      0.0,
-      104.0
-     ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
-    }
-   },
+   "review_state": "REVIEWER_NOT_TRUSTED",
+   "review_note": "It passed a still picture without sound.",
+   "views_passed": 0,
+   "views": {},
    "gates_passed": 5,
    "quality_gates": {
     "technical": {
@@ -287,7 +146,7 @@
      "ok": true,
      "score": 80,
      "reasons": [],
-     "producer_graded_at_utc": "2026-12-23T22:50:51.056739+00:00"
+     "producer_graded_at_utc": "2026-12-24T05:38:55.145282+00:00"
     },
     "language": {
      "ok": true,
@@ -296,7 +155,7 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 104.5,
+    "seconds": 106.96,
     "size": [
      1920,
      1080
@@ -308,134 +167,50 @@
     "silent": [],
     "frozen": [
      [
-      23.67,
-      24.29
+      1.67,
+      2.42
      ],
      [
-      24.42,
-      25.29
+      27.12,
+      27.62
      ],
      [
-      26.42,
-      27.04
+      37.25,
+      37.75
      ],
      [
-      27.25,
-      27.75
+      39.33,
+      39.88
      ],
      [
-      28.17,
-      28.83
+      64.54,
+      65.12
      ],
      [
-      29.04,
-      29.54
+      76.92,
+      77.46
      ],
      [
-      31.25,
-      31.75
-     ],
-     [
-      33.46,
-      34.08
-     ],
-     [
-      38.29,
-      38.88
-     ],
-     [
-      42.62,
-      43.12
-     ],
-     [
-      43.79,
-      44.29
-     ],
-     [
-      49.46,
-      50.0
-     ],
-     [
-      51.88,
-      52.54
-     ],
-     [
-      64.38,
-      64.92
-     ],
-     [
-      89.62,
-      90.17
-     ],
-     [
-      102.08,
-      102.71
+      86.71,
+      87.21
      ]
     ],
     "black": []
    },
    "maker": "ch1_content_director",
    "checker": "ch1_qc_gatekeeper",
-   "publish_authorized": false,
-   "views_reviewed_at_utc": "2026-12-23T23:55:19+00:00"
+   "publish_authorized": false
   },
   "ch1_short": {
    "lane": "ch1_short",
-   "video": "guilt-tripping-short-1.mp4",
-   "video_sha256": "4ce79dbf40b214bf5488def29526ff4428d5de776cd53d368eff92e00c6b4f29",
-   "reviewed_at_utc": "2026-12-24T02:08:10+00:00",
+   "video": "bystander-effect-short-1.mp4",
+   "video_sha256": "a882614c068490074ea35e866d0e3d643a31b5592eca147d559d5f7f9acc11d4",
+   "reviewed_at_utc": "2026-12-24T06:54:13+00:00",
    "ok": false,
-   "review_state": "DONE",
-   "review_note": null,
-   "views_passed": 4,
-   "views": {
-    "picture": {
-     "verdict": "pass",
-     "finding": "The video discusses unearned guilt and boundaries with dynamic visuals and clear, fully readable captions. No glitches, watermarks, or slideshow issues are present.",
-     "timestamps": [],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
-    },
-    "sound": {
-     "verdict": "pass",
-     "finding": "The audio is clear and synchronized with the visual text. The voice narration is calm and easy to understand. The first words spoken are 'How unearned guilt quietly'.",
-     "timestamps": [
-      0.0
-     ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
-    },
-    "story": {
-     "verdict": "pass",
-     "finding": "The video discusses unearned guilt and how it turns someone else's boundary problem into your responsibility, illustrated with stock footage and on-screen text.",
-     "timestamps": [
-      0.0,
-      38.0
-     ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
-    },
-    "reference_match": {
-     "verdict": "fail",
-     "finding": "The video consists entirely of a slideshow of still images instead of moving picture storytelling.",
-     "timestamps": [
-      0.0,
-      5.0,
-      11.0,
-      20.0,
-      25.0
-     ],
-     "fix": "Use cinematic moving footage instead of a photo slideshow.",
-     "model": "gemini-3.5-flash-lite"
-    },
-    "outsider": {
-     "verdict": "pass",
-     "finding": "The video discusses unearned guilt and boundaries with engaging text and visuals, maintaining high quality throughout. The pacing and narration kept me interested until the end.",
-     "timestamps": [],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
-    }
-   },
+   "review_state": "REVIEWER_NOT_TRUSTED",
+   "review_note": "It passed a still picture without sound.",
+   "views_passed": 0,
+   "views": {},
    "gates_passed": 5,
    "quality_gates": {
     "technical": {
@@ -454,7 +229,7 @@
      "ok": true,
      "score": 65,
      "reasons": [],
-     "producer_graded_at_utc": "2026-12-23T22:54:36.464901+00:00"
+     "producer_graded_at_utc": "2026-12-24T05:41:38.164092+00:00"
     },
     "language": {
      "ok": true,
@@ -463,7 +238,7 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 38.13,
+    "seconds": 41.04,
     "size": [
      1080,
      1920
@@ -471,58 +246,61 @@
     "fps": 24.0,
     "has_audio": true,
     "lufs": -14.2,
-    "true_peak_db": -1.7,
+    "true_peak_db": -1.5,
     "silent": [],
     "frozen": [
      [
-      11.67,
-      12.17
+      1.71,
+      2.38
      ],
      [
-      18.96,
-      19.46
+      14.67,
+      15.21
      ],
      [
-      23.79,
-      24.29
+      19.17,
+      19.71
+     ],
+     [
+      22.96,
+      23.46
+     ],
+     [
+      24.12,
+      24.71
      ],
      [
       24.71,
-      25.21
+      25.25
      ],
      [
-      26.5,
-      27.21
+      25.5,
+      26.08
      ],
      [
-      31.0,
-      31.58
+      26.67,
+      27.17
      ],
      [
-      31.88,
-      32.42
+      36.58,
+      37.12
      ],
      [
-      32.42,
-      32.96
-     ],
-     [
-      35.38,
-      35.88
+      37.46,
+      38.0
      ]
     ],
     "black": []
    },
    "maker": "ch1_content_director",
    "checker": "ch1_qc_gatekeeper",
-   "publish_authorized": false,
-   "views_reviewed_at_utc": "2026-12-23T23:57:43+00:00"
+   "publish_authorized": false
   },
   "ch2": {
    "lane": "ch2",
    "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
    "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
-   "reviewed_at_utc": "2026-12-24T02:12:18+00:00",
+   "reviewed_at_utc": "2026-12-24T06:58:19+00:00",
    "ok": false,
    "review_state": "DONE",
    "review_note": null,
