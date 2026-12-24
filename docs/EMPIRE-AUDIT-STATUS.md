@@ -39,18 +39,18 @@ Owner ek hi GO dega, tab jab setup ready aur chalta hua saabit ho. Usse pehle ko
 | 5 A/V review + 5 quality gates | Sirf hisaab lagane wala code | Video koi khud nahi dekhta tha | Free Gemini 5 alag blind baar; pehle kharab clip pakadni hoti hai |
 | Trading GO message | Band shart ke bina GO ki baat karta tha | One-time rule ke khilaf | `may_ask_owner` true hone tak chup |
 
-### Main par asli run (2026-12-24, 18:20 UTC tak)
+### Main par asli run (2026-12-24, 20:00 UTC tak)
 
 | Cheez | Asli nateeja | Saboot |
 |---|---|---|
-| Lanes | 17/19 live = 89.5%. Fail: CH2 (pre-render gate). CH1-publish jaan-boojh kar band. TOKEN ab live | `docs/WORKFLOW-HEARTBEAT.md`, 17:38 UTC |
+| Lanes | 17:38 UTC par 17/19 live. 19:53 UTC par teen fail: CH2 (pre-render gate), TOKEN (Facebook ne session band kiya), CH3 (ek video mein do ek jaisi tasveer, run [51651134797](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51651134797); chunne ka tareeka theek kiya). CH1-publish jaan-boojh kar band | `docs/WORKFLOW-HEARTBEAT.md`, `state/owner-go-readiness.json` |
 | Catch-up | 3 ruki hui lanes khud chalayi | [51465684032](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51465684032) |
 | Orchestrator | 7/7 lanes. Sirf jaanch aur sujhav; fix khud execute nahi karta | [51474825694](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51474825694) |
 | Free fallback | Saabit: Gemini aur bina key wala brain, dono ne jawab diya; Gemini band ho toh doosra sambhalta hai. Orchestrator ke andar yeh badlaav abhi live nahi dekha: To verify | [51527128300](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51527128300) |
-| Gates | 120 mile: 80 PASS, 8 FAIL, 1 unwired; 31 video/tool/purane | [51639525464](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51639525464) |
+| Gates | 120 mile: 80 PASS, 8 FAIL, 1 unwired; 31 video/tool/purane | [51654087106](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51654087106) |
 | Gate sweep ka schedule | Apne cron se chala, saabit | [51528357753](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51528357753) |
 | Apna schedule | Free tier par GitHub kai baar chhod deta hai: orchestrator 24 h mein 6.1 h tak chup raha, plan 30 min ka hai | `docs/WORKFLOW-HEARTBEAT.md` |
-| GO | 3/8 sharten poori (publish band, do free AI, saare login theek). `may_ask_owner` false | `state/owner-go-readiness.json`, 18:20 UTC |
+| GO | 2/8 sharten poori (publish band, do free AI). Login 17:55 UTC par theek tha, 19:09 par toota. `may_ask_owner` false | `state/owner-go-readiness.json`, 19:53 UTC |
 
 A/V review ka nateeja har 6 ghante badalta hai, live file: `state/av-auto-review.json`. Sweep [51601875225](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51601875225) mein, naye CH1 aur Instagram ke saath, paanchon videos poori dekhi gayi:
 
@@ -100,7 +100,7 @@ Laal gates jo sach mein laal hain: CH2 review adhura; CH2, CH3, Instagram, Faceb
 | 8 | Overall % file | Yahi file, Section 6 | `docs/EMPIRE-AUDIT-STATUS.md` | — | — | Done | 100 |
 | 9 | Policy vs code takraav | CH1 auto-approve hataya. NASA feed, plan aur render se pehle ka gate theek. "Not Your Type" reference hata | `scripts/ch3_live_feed.py`, `.github/workflows/ch3-daily-produce.yml`, `config/platform-plan-mapping.json` | CH2 gate EP01 accept ke baad har episode khud approve karta hai (owner ka likha grant), publish lock use rokta hai. `toonbaazi/reference-registry.json` mein purane naam record ke roop mein | — | Done | 100 |
 | 10 | Dependabot #816/#817/#818 | #816 aur #817 ka update main par (#823, #824), dono par 5346 test pass. #818 nahi kiya: naya scipy Python 3.12 maangta hai, tests 3.11 par chalte hain | PR #816, #817, #818 | #818: pehle test ka Python badalna hoga. Channel render 3.12 par hain, unhe naya scipy pehle se milta hai | — | Partial | 0 |
-| 11 | Login/token | 6 mein 6 theek. Owner ne Facebook par Allow kiya; Facebook aur Instagram ka lasting login save hua, phir alag run ne dobara jaancha | [51638670908](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51638670908), [51638737611](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51638737611), `state/token-lifecycle-status.json` | —. Facebook ka password badla toh dobara Allow karna hoga | — | Done | 100 |
+| 11 | Login/token | 6 mein 4 theek. Owner ke Allow ke baad 17:55 UTC par 6/6 theek the. 19:09 UTC par Facebook ne khud session band kiya: "password badla ya security wajah" (code 190/460). Isse Instagram bhi toota | Theek: [51638737611](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51638737611). Toota: [51650071181](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51650071181), [51656736322](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51656736322) | Owner ko ek baar phir Allow karna hai, aur uske baad Facebook ka password na badle | — | Partial | 0 |
 
 ## 2. Channels
 
@@ -111,8 +111,8 @@ Laal gates jo sach mein laal hain: CH2 review adhura; CH2, CH3, Instagram, Faceb
 | CH1 Unfortunately Human | MEMORIA feel (likha hai, A/V naap nahi) | Engine hai | Engine hai | 3D chalte scene, 12 drawing/s, 24 fps par. Asli 60 fps Missing | Drive par EP01 A/B/C | Publish band; har video par owner tap | `scripts/ch1_daily_autopilot.py` | Asli 60 fps, aaj ki poori A/V review | — | Partial | 0 |
 | CH2 Toonbaazi | Hard Toonz (config theek) | EP01 hai | EP01 mein hai | Missing (24 fps, 449 s) | Drive par drafts | Nahi: pre-render gate rokta hai (run 51335568884) | `toonbaazi/output/tb-s01e01/` | Asli 60 fps, agla episode | PROFESSOR voice 2 copy | Partial | 0 |
 | CH3 Starlit Beyond Orbit | Space Between Stars | ESA ki khabar, NASA ka naam 0 baar | Hai | Missing (24 fps, 32.7 s) | To verify | NASA gate pass. Publish band | `python scripts/ch3_nasa_ban_gate.py`, run 51443426821 | Asli 60 fps, rights record. `config/channel-agent-teams.json` mein purana naam "Starlit Beyond Star" | Draft 2 copy (workflow khud banata hai) | Partial | 0 |
-| Instagram Memory Flix | 66 owner photos, 2 pilot videos | Hai | Scene dialogue + music, narration nahi | 30 fps file, 24.4 s; asli 60 fps Missing | To verify | Login theek. Publish band | `instagram/production/rendered/IG-DAILY-LATEST.mp4` | Asli 60 fps, pehli post ka naya manifest | — | Partial | 0 |
-| Facebook Toonbaazi | CH2 se alag | Notice-board script hai | Review copy | Missing | Missing | Nahi: CH2 ka cleared clip chahiye. Login theek | `scripts/build_original_channel_shorts.py` | Page binding, owner GO, cleared clip | — | Partial | 0 |
+| Instagram Memory Flix | 66 owner photos, 2 pilot videos | Hai | Scene dialogue + music, narration nahi | 30 fps file, 24.4 s; asli 60 fps Missing | To verify | Login dobara toota. Publish band | `instagram/production/rendered/IG-DAILY-LATEST.mp4` | Asli 60 fps, pehli post ka naya manifest, login | — | Partial | 0 |
+| Facebook Toonbaazi | CH2 se alag | Notice-board script hai | Review copy | Missing | Missing | Nahi: CH2 ka cleared clip chahiye. Login dobara toota | `scripts/build_original_channel_shorts.py` | Page binding, owner GO, cleared clip, login | — | Partial | 0 |
 | Trading (paper-only) | — | — | — | — | — | Paper-only; asli order ka raasta nahi | `state/trading-paper-monitor.json`, `state/trading-paper-ledger.jsonl` (5 entries) | Lambi paper history | — | Done | 100 |
 
 ## 3. Agents / Hierarchy
@@ -178,13 +178,13 @@ Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
 
 | Area | Total | Done (asli) | Partial | Sirf likha | Missing | % (asli) | % (likha hua) |
 |---|---|---|---|---|---|---|---|
-| Kamiyan (Priority) | 11 | 7 | 4 | 0 | 0 | 63.6 | 100.0 |
+| Kamiyan (Priority) | 11 | 6 | 5 | 0 | 0 | 54.5 | 100.0 |
 | Channels | 6 | 1 | 5 | 0 | 0 | 16.7 | 100.0 |
 | Agents / Hierarchy | 12 | 5 | 4 | 2 | 1 | 41.7 | 91.7 |
 | Tooling / Infra | 16 | 2 | 10 | 0 | 4 | 12.5 | 75.0 |
-| **Total** | 45 | 15 | 23 | 2 | 5 | **33.3** | **88.9** |
+| **Total** | 45 | 14 | 24 | 2 | 5 | **31.1** | **88.9** |
 
-24 December ko 6 nayi rows judi (tools, router, alerts, 20 repos, Nemotron). Login row Partial se Done hui, isliye asli % 31.8 se 33.3; Nemotron row Missing hai, isliye likha hua % 90.9 se 88.9.
+24 December ko 6 nayi rows judi (tools, router, alerts, 20 repos, Nemotron). Nemotron row Missing hai, isliye asli % 31.8 se 31.1 aur likha hua % 90.9 se 88.9.
 
 - `% (asli) = Done ÷ Total × 100`
 - `% (likha hua) = (Done + Partial + Sirf likha) ÷ Total × 100`
@@ -206,15 +206,16 @@ Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
 | 12 | CH1 photo hata, Instagram mein dialogue | #836 (5404 test pass), #837; runs 51596137219, 51587922600 | 2026-12-24 |
 | 13 | Tools ka asli kaam | [51616777337](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51616777337): 11/11 proof pass | 2026-12-24 |
 | 14 | 20 repos, DaVinci MCP, VoiceStudio | [51634458229](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51634458229): 15/15 proof pass | 2026-12-24 |
-| 15 | Facebook + Instagram login | [51638737611](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51638737611): 6/6 login theek; kuch post nahi hua | 2026-12-24 |
+| 15 | Facebook + Instagram login | 17:55 UTC: 6/6 ([51638737611](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51638737611)). 19:09 UTC: 4/6, Facebook ne session band kiya ([51650071181](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51650071181)). Kuch post nahi hua | 2026-12-24 |
 | 16 | Publish taala har upload raaste par | `main.py` ka laptop wala raasta sirf signed consent maangta tha, taala nahi padhta tha; ab padhta hai. `tests/test_owner_publish_lock.py`. Purani kit (`kit-source-v11.23`) ka apna uploader abhi bhi sirf signed consent dekhta hai | 2026-12-24 |
+| 17 | CH3 mein ek jaisi tasveerein | Gate ka naap: `rocket_launch` aur `science_lab` ka farak 22.8, zaroorat 26 se upar. Retry wahi jodi chunta tha. Ab ek jaisi dikhne wali do tasveer ek video mein nahi aati; gate nahi badla. `tests/test_ch3_asset_render_engine.py` | 2026-12-24 |
 | 11 | #818 fail hota hai | run 51446082456; pip: Python 3.11 ke liye scipy 1.18.1 nahi hai | 2026-12-23 |
 
 ## 8. Rukavat — sirf owner kar sakta hai
 
 | # | Rukavat | Ek step |
 |---|---|---|
-| 1 | Instagram + Facebook login | Ho gaya, 24 Dec. Ab kuch nahi karna |
+| 1 | Instagram + Facebook login | Ek baar phir Allow. Link aur chaar step run [51656736322](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51656736322) mein likhe hain. Password badalna ho toh Allow se pehle badlo |
 | 2 | Duplicates delete | Section 5 dekhkar "delete GO" kehna |
 | 3 | CodeRabbit | GitHub par app ko Allow karna (chahiye toh) |
 | 4 | Groq free key invalid (401) | groq.com par nayi free key, GitHub Secret `GROQ_API_KEY` mein (chahiye toh) |
@@ -223,7 +224,7 @@ Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
 
 | # | Action | Kaun | Kab |
 |---|---|---|---|
-| 1 | Facebook par login karke Allow | Owner | Ho gaya, 24 Dec |
+| 1 | Facebook par login karke Allow (dobara) | Owner | Jab time ho |
 | 2 | Duplicates: GO ke baad 30 din quarantine | Owner GO, phir agent | GO par |
 | 3 | Render deploy ki jaanch | Agent | 1 January ke baad |
 | 4 | CH2 ka pre-render gate theek | Agent | Agla kaam |
