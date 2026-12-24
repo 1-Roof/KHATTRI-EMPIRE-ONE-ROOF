@@ -165,7 +165,7 @@ def main() -> int:
         app = f"{_app_id()}|{_env('META_APP_SECRET')}"
         def say(name, exc):
             e = json.loads(exc.read()).get("error") or {}
-            print("::warning title=probe::", name, exc.code, e.get("code"), re.sub(r"\\|?[0-9a-f]{16,}", "x", str(e.get("message")))[:300])
+            print("::warning title=probe::", name, exc.code, e.get("code"), re.sub("[0-9a-f]{16,}", "x", str(e.get("message")))[:300])
         token = ""
         for name in ("client_token", "sdk_client_token", "id,name,category"):
             try:
