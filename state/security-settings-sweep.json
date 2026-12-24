@@ -339,11 +339,11 @@
     "js/xss-through-dom": 2
   },
   "secret_scanning_open_alerts": "unavailable_to_workflow_token",
-  "code_scanning_analyses": 269,
+  "code_scanning_analyses": 305,
   "code_scanning_tools": [
     "CodeQL"
   ],
-  "latest_analysis_at": "2026-12-23T11:19:23Z",
+  "latest_analysis_at": "2026-12-24T11:19:34Z",
   "active_rulesets": [
     "main-protection"
   ],

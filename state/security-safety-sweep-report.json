@@ -1,6 +1,6 @@
 {
   "schema": "SECURITY_SAFETY_SWEEP_REPORT_V1",
-  "generated_at_utc": "2026-12-23T11:27:49.526465Z",
+  "generated_at_utc": "2026-12-24T11:27:32.214735Z",
   "steps": {
     "surface": "success",
     "hygiene": "success",
