@@ -1,42 +1,42 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "57237e4b8d4f",
-  "edition_index": 92,
-  "title": "'What we're doing is truly revolutionary': Air-breathing, low-orbiting #Shorts",
-  "source_headline": "'What we're doing is truly revolutionary': Air-breathing, low-orbiting satellites could help",
-  "source_domain": "SPACE.COM",
+  "topic_id": "4e0465c9e4aa",
+  "edition_index": 93,
+  "title": "Astronauts make Christmas Eve spacewalk to replace ISS cooling pump #Shorts",
+  "source_headline": "Astronauts make Christmas Eve spacewalk to replace ISS cooling pump",
+  "source_domain": "PHYS.ORG",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-24T18:44:00+00:00",
+  "generated_at": "2026-12-24T19:16:55+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What should you know about this: 'What we're doing is truly revolutionary': Air-breathing?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Space.com on: 'What we're doing is truly revolutionary': Air-breathing, low-orbiting. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What should you know about this: 'What we're doing is truly revolutionary': Air-breathing?\n\nForget orbital petrol stations: Future satellites could simply dip into the atmosphere to replenish their gas tank.\n\nSource: https://www.space.com/space-exploration/satellites/what-were-doing-is-truly-revolutionary-air-breathing-low-orbiting-satellites-could-help-solve-spaces-sustainability-crisis\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "How much of this can you verify: Astronauts make Christmas Eve spacewalk to replace ISS cooling pump?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Phys.org on: Astronauts make Christmas Eve spacewalk to replace ISS cooling pump. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "How much of this can you verify: Astronauts make Christmas Eve spacewalk to replace ISS cooling pump?\n\nTwo astronauts aboard the International Space Station (ISS) were making a Christmas Eve spacewalk on Thursday to replace a failed cooling pump on the orbiting laboratory.\n\nSource: https://phys.org/news/2026-12-astronauts-christmas-eve-spacewalk-iss.html\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "'What we're doing is truly revolutionary': Air-breathing, low-orbiting #Shorts",
-    "hook": "What should you know about this: 'What we're doing is truly revolutionary': Air-breathing?",
-    "caption": "What should you know about this: 'What we're doing is truly revolutionary': Air-breathing?\n\nForget orbital petrol stations: Future satellites could simply dip into the atmosphere to replenish their gas tank.\n\nSource: https://www.space.com/space-exploration/satellites/what-were-doing-is-truly-revolutionary-air-breathing-low-orbiting-satellites-could-help-solve-spaces-sustainability-crisis\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "we're",
+    "seo_title": "Astronauts make Christmas Eve spacewalk to replace ISS cooling pump #Shorts",
+    "hook": "How much of this can you verify: Astronauts make Christmas Eve spacewalk to replace ISS cooling pump?",
+    "caption": "How much of this can you verify: Astronauts make Christmas Eve spacewalk to replace ISS cooling pump?\n\nTwo astronauts aboard the International Space Station (ISS) were making a Christmas Eve spacewalk on Thursday to replace a failed cooling pump on the orbiting laboratory.\n\nSource: https://phys.org/news/2026-12-astronauts-christmas-eve-spacewalk-iss.html\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Astronauts",
     "search_terms": [
-      "we're",
-      "truly",
-      "revolutionary",
-      "Air-breathing",
-      "satellites",
-      "know",
-      "Forget",
-      "orbital",
-      "petrol",
-      "stations",
-      "Future",
-      "simply"
+      "Astronauts",
+      "Christmas",
+      "Eve",
+      "spacewalk",
+      "replace",
+      "ISS",
+      "cooling",
+      "pump",
+      "verify",
+      "Two",
+      "aboard",
+      "International"
     ],
     "hashtags": [
       "#Shorts",
@@ -46,7 +46,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "377192b8cd14e8d40a0b777d6c1fde40b99118f08b9b7bf6d5971eaa40a0528b",
+    "source_sha256": "301c22bea788b8aef3b17a9de91def89ca21a5d7186d934a526ff86c9b1932c0",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -66,29 +66,29 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "'WHAT WE'RE DOING IS TRULY REVOLUTIONARY': AIR-BREATHING",
-      "caption": "What should you know about this: 'What we're doing is truly revolutionary': Air-breathing?",
-      "narration": "What should you know about this: 'What we're doing is truly revolutionary': Air-breathing?",
-      "image_prompt": "Dramatic documentary opening shot visualizing 'What we're doing is truly revolutionary': Air-breathing, low-orbiting, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "'What we're doing is truly revolutionary': Air-breathing, low-orbiting"
+      "on_screen": "ASTRONAUTS MAKE CHRISTMAS EVE SPACEWALK TO REPLACE ISS COOLING PUMP",
+      "caption": "How much of this can you verify: Astronauts make Christmas Eve spacewalk to replace ISS cooling pump?",
+      "narration": "How much of this can you verify: Astronauts make Christmas Eve spacewalk to replace ISS cooling pump?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Astronauts make Christmas Eve spacewalk to replace ISS cooling pump, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Astronauts make Christmas Eve spacewalk to replace ISS cooling pump"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "FORGET ORBITAL PETROL STATIONS FUTURE SATELLITES",
-      "caption": "Forget orbital petrol stations: Future satellites could simply dip into the atmosphere to replenish their gas tank.",
-      "narration": "Forget orbital petrol stations: Future satellites could simply dip into the atmosphere to replenish their gas tank.",
-      "image_prompt": "Close-up visual scene depicting Forget orbital petrol stations: Future satellites could simply dip into the atmosphere to replenish their gas tank., crisp modern science and technology documentary photography",
-      "editorial_query": "'What we're doing is truly revolutionary': Air-breathing, low-orbiting Forget orbital petrol stations: Future satellites could simply dip into the atmosphere to replenish their gas tank."
+      "on_screen": "TWO ASTRONAUTS ABOARD THE INTERNATIONAL SPACE",
+      "caption": "Two astronauts aboard the International Space Station (ISS) were making a Christmas Eve spacewalk on Thursday to replace a failed cooling pump on the orbiting laboratory.",
+      "narration": "Two astronauts aboard the International Space Station (ISS) were making a Christmas Eve spacewalk on Thursday to replace a failed cooling pump on the orbiting laboratory.",
+      "image_prompt": "Close-up visual scene depicting Two astronauts aboard the International Space Station (ISS) were making a Christmas Eve spacewalk on Thursday to replace a failed cooling pump on the orbiting laboratory., crisp modern science and technology documentary photography",
+      "editorial_query": "Astronauts make Christmas Eve spacewalk to replace ISS cooling pump Two astronauts aboard the International Space Station (ISS) were making a Christmas Eve spacewalk on Thursday to replace a failed cooling pump on the orbiting laboratory."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
       "on_screen": "SOURCE LINKED BELOW",
-      "caption": "This comes from Space.com. The original is linked in the description.",
-      "narration": "This comes from Space.com. The original is linked in the description.",
-      "image_prompt": "Wide atmospheric documentary frame showing This comes from Space.com. The original is linked in the description., high contrast natural lighting, 8k",
-      "editorial_query": "'What we're doing is truly revolutionary': Air-breathing, low-orbiting This comes from Space.com. The original is linked in the description."
+      "caption": "This comes from Phys.org. The original is linked in the description.",
+      "narration": "This comes from Phys.org. The original is linked in the description.",
+      "image_prompt": "Wide atmospheric documentary frame showing This comes from Phys.org. The original is linked in the description., high contrast natural lighting, 8k",
+      "editorial_query": "Astronauts make Christmas Eve spacewalk to replace ISS cooling pump This comes from Phys.org. The original is linked in the description."
     },
     {
       "shot_id": 4,
@@ -96,8 +96,8 @@
       "on_screen": "NO GUESSING",
       "caption": "That is all the source text we read says. Anything more would be a guess.",
       "narration": "That is all the source text we read says. Anything more would be a guess.",
-      "image_prompt": "Futuristic cinematic perspective on 'What we're doing is truly revolutionary': Air-breathing, low-orbiting, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "'What we're doing is truly revolutionary': Air-breathing, low-orbiting That is all the source text we read says. Anything more would be a guess."
+      "image_prompt": "Futuristic cinematic perspective on Astronauts make Christmas Eve spacewalk to replace ISS cooling pump, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "Astronauts make Christmas Eve spacewalk to replace ISS cooling pump That is all the source text we read says. Anything more would be a guess."
     },
     {
       "shot_id": 5,
@@ -105,8 +105,8 @@
       "on_screen": "READ THE ORIGINAL",
       "caption": "This video has not been independently fact-checked, so read the original before you share it.",
       "narration": "This video has not been independently fact-checked, so read the original before you share it.",
-      "image_prompt": "Detailed macro analytical lens on 'What we're doing is truly revolutionary': Air-breathing, low-orbiting, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "'What we're doing is truly revolutionary': Air-breathing, low-orbiting This video has not been independently fact-checked, so read the original before you share it."
+      "image_prompt": "Detailed macro analytical lens on Astronauts make Christmas Eve spacewalk to replace ISS cooling pump, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Astronauts make Christmas Eve spacewalk to replace ISS cooling pump This video has not been independently fact-checked, so read the original before you share it."
     },
     {
       "shot_id": 6,
@@ -114,8 +114,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing 'What we're doing is truly revolutionary': Air-breathing, low-orbiting, cinematic 9:16",
-      "editorial_query": "'What we're doing is truly revolutionary': Air-breathing, low-orbiting What should you know about this: 'What we're doing is truly revolutionary': Air-breathing?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Astronauts make Christmas Eve spacewalk to replace ISS cooling pump, cinematic 9:16",
+      "editorial_query": "Astronauts make Christmas Eve spacewalk to replace ISS cooling pump How much of this can you verify: Astronauts make Christmas Eve spacewalk to replace ISS cooling pump?"
     }
   ],
   "voice_roles": [
@@ -128,17 +128,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "'What we're doing is truly revolutionary': Air-breathing, low-orbiting",
-        "url": "https://www.space.com/space-exploration/satellites/what-were-doing-is-truly-revolutionary-air-breathing-low-orbiting-satellites-could-help-solve-spaces-sustainability-crisis",
-        "captured_at_utc": "2026-12-24T18:44:00+00:00",
-        "snapshot_text": "'What we're doing is truly revolutionary': Air-breathing, low-orbiting satellites could help — Forget orbital petrol stations: Future satellites could simply dip into the atmosphere to replenish their gas tank. (Reported via Space.com: https://www.space.com/space-exploration/satellites/what-were-doing-is-truly-revolutionary-air-breathing-low-orbiting-satellites-could-help-solve-spaces-sustainability-crisis)",
-        "content_sha256": "57237e4b8d4f49574c47be64f17bcb71784d422eca74ef62d97744b02ef4acf2"
+        "title": "Astronauts make Christmas Eve spacewalk to replace ISS cooling pump",
+        "url": "https://phys.org/news/2026-12-astronauts-christmas-eve-spacewalk-iss.html",
+        "captured_at_utc": "2026-12-24T19:16:55+00:00",
+        "snapshot_text": "Astronauts make Christmas Eve spacewalk to replace ISS cooling pump — Two astronauts aboard the International Space Station (ISS) were making a Christmas Eve spacewalk on Thursday to replace a failed cooling pump on the orbiting laboratory. (Reported via Phys.org Space: https://phys.org/news/2026-12-astronauts-christmas-eve-spacewalk-iss.html)",
+        "content_sha256": "4e0465c9e4aab6741ba3f9536a93f9525dfcc3c6b6c43af705ddea7f4a7286bf"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "Forget orbital petrol stations: Future satellites could simply dip into the atmosphere to replenish their gas tank.",
+        "text": "Two astronauts aboard the International Space Station (ISS) were making a Christmas Eve spacewalk on Thursday to replace a failed cooling pump on the orbiting laboratory.",
         "source_ids": [
           "SRC-LIVE-001"
         ]
