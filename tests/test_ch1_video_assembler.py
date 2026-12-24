@@ -310,7 +310,7 @@ class AnimatedSceneTests(unittest.TestCase):
     def test_neighbouring_drawings_differ(self):
         for name in assembler.SCENES:
             with self.subTest(name):
-                scene = assembler.Scene(name, self.SIZE, 12.0, seed=5, close=True)
+                scene = assembler.Scene(name, self.SIZE, 12.0, seed=5, view="close")
                 a, b = (np.asarray(scene.frame(t), float) for t in (4.0, 4.0 + assembler.SECONDS_PER_DRAWING))
                 self.assertGreater(np.abs(a - b).max(), 4)
 
@@ -346,12 +346,29 @@ class AnimatedSceneTests(unittest.TestCase):
 
     def test_long_passages_cut_to_a_closer_camera(self):
         shots = assembler._plan_shots(["One two three.", "Four five six."], [(0.0, 20.0), (20.0, 24.0)])
-        self.assertEqual([s["close"] for s in shots], [False, True, False, True])
+        self.assertEqual([s["view"] for s in shots], ["wide", "close", "high", "close"])
         self.assertEqual(shots[0]["start"], 0.0)
         self.assertEqual(shots[-1]["end"], 24.0)
         for a, b in zip(shots, shots[1:]):
             self.assertAlmostEqual(a["end"], b["start"])
         self.assertTrue(all("noir" in s["prompt"] and "dark psychology visual metaphor" in s["prompt"] for s in shots))
+
+    def test_a_returning_place_comes_back_at_another_hour(self):
+        texts = [f"Passage number {i}." for i in range(24)]
+        shots = assembler._plan_shots(texts, [(i * 5.0, i * 5.0 + 5.0) for i in range(24)])
+        last = {}
+        for shot in shots:
+            self.assertNotEqual(shot["mood"], last.get(shot["scene"]))
+            last[shot["scene"]] = shot["mood"]
+        self.assertEqual({s["mood"] for s in shots}, set(assembler.MOODS))
+
+    def test_every_place_and_hour_can_be_drawn(self):
+        for name in assembler.SCENES:
+            for i, mood in enumerate(assembler.MOODS):
+                with self.subTest(f"{name}/{mood}"):
+                    view = list(assembler.VIEWS)[i % 3]
+                    frame = np.asarray(assembler.Scene(name, self.SIZE, 12.0, seed=i, view=view, mood=mood).frame(5.0), float)
+                    self.assertGreater(frame.std(), 8, "a flat picture shows nothing")
 
     def test_assembler_cannot_download_a_picture(self):
         source = Path(assembler.__file__).read_text(encoding="utf-8")
