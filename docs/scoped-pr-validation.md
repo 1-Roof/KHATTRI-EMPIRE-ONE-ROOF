@@ -561,3 +561,12 @@ Pinned to PR #827, branch `arena/7d4a0cd4-khattri-empire-one-roof`, exact base
 `930ca7b5703e7e44c960323e6fe072f41776728e`. Adds a keyless second brain, drops the closed GitHub Models service, and sends refused videos to the orchestrator.
 It adds 1 scoped path(s): `scripts/runner_brain.py`.
 No publish, protected-read or history authority is added.
+
+## Bootstrap #839 — alert repairs, the free router, proven tools and the phone login
+
+Pinned to PR #839, branch `arena/d436ed1d-khattri-empire-one-roof`, exact base
+`9700639366ebeed99582425ae0d50cfda11a0ae1`. Repairs the 36 code scanning alerts at their cause and adds the free router, proven tools and the phone login for Facebook.
+It adds 32 scoped path(s): `.claude/skills/humanizer/LICENSE`, `.claude/skills/humanizer/SKILL.md`, `.claude/skills/ponytail/LICENSE`, `.claude/skills/ponytail/SKILL.md`, `.github/workflows/empire-token-lifecycle.yml`, `.github/workflows/empire-tools-proof.yml`, `bridge/owner-pairing/bridge_pair.py`, `config/ch1-secrets-dropbox.json`, `config/empire-tools.json`, `config/free-empire-video-stack.json`, `dashboard/animatic-review-v1.html`, `docs/MULTI-CHANNEL-VOICE-CONTENT-ALIGNMENT.md`, `kit-source-v11.23/VERSION.json`, `kit-source-v11.23/app/deployment/ch1_ch2_worker/worker.py`, `kit-source-v11.23/app/scripts/boot_preflight.py`, `kit-source-v11.23/app/scripts/laptop_24x7_worker.py`, `kit-source-v11.23/safe_cleanup.py`, `scripts/build_animatic_review.py`, `scripts/ch1_secrets_dropbox_sync.py`, `scripts/empire_tools.py`, `scripts/free_router.py`, `scripts/meta_login.py`, `scripts/one_roof_keepalive.py`, `scripts/owner_intervention_gate.py`, `scripts/pillar_owner_approval.py`, `scripts/pillar_owner_approval_cli.py`, `state/empire-tools-proof.json`, `tests/test_ch1_secrets_dropbox_sync.py`, `tests/test_empire_tools.py`, `tests/test_meta_login.py`, `tests/test_owner_pairing.py`, `tests/test_pillar_owner_approval.py`.
+8 of them leave the read-only catalog, because the alerts live in them. They are named in
+`CONTROL_PATHS` instead, so an ordinary PR still cannot change them.
+No publish, protected-read or history authority is added.

@@ -41,21 +41,39 @@ CONTROL_PATHS = frozenset({
     VERIFIER,
     SCANNER_REQUIREMENTS,
     TEST_SUPPORT_CATALOG,
+    # Out of the read-only catalog since #839, still closed to an ordinary PR.
+    'config/ch1-secrets-dropbox.json',
+    'kit-source-v11.23/VERSION.json',
+    'kit-source-v11.23/app/deployment/ch1_ch2_worker/worker.py',
+    'kit-source-v11.23/app/scripts/boot_preflight.py',
+    'kit-source-v11.23/app/scripts/laptop_24x7_worker.py',
+    'kit-source-v11.23/safe_cleanup.py',
+    'scripts/ch1_secrets_dropbox_sync.py',
+    'scripts/pillar_owner_approval.py',
 })
 # Single-use bootstrap. Only this exact pull_request identity may update scoped
 # controls and the identity-bearing files listed below.
 #
-# Re-pinned for PR #827: Adds a keyless second brain, drops the closed GitHub Models service, and sends refused videos to the orchestrator.
+# Re-pinned for PR #839: Repairs the 36 code scanning alerts at their cause and adds the free router, proven tools and the phone login for Facebook.
 # No control loosening; publishing stays LOCKED by the owner file.
-BOOTSTRAP_PR = 827
-BOOTSTRAP_BRANCH = 'arena/7d4a0cd4-khattri-empire-one-roof'
-BOOTSTRAP_BASE = '930ca7b5703e7e44c960323e6fe072f41776728e'
+BOOTSTRAP_PR = 839
+BOOTSTRAP_BRANCH = 'arena/d436ed1d-khattri-empire-one-roof'
+BOOTSTRAP_BASE = '9700639366ebeed99582425ae0d50cfda11a0ae1'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', '6aa08c7633c27652b721c577ae9f4e09014a72a9'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '19e29aa846ba7f7ff98ad9d42d8c542e10fdc9b5'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', '81917f2320920ef249d6a828843fe9d39fad1bec'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'ab830f50c8e2a1a8394a64242fea38638d3cd61c'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '42c89b162f3f0134a9c963af5b886845e36c8fe1'),
+    'config/scoped-pr-test-support.json': ('100644', 'blob', 'fe22c979adfecaa53235414cc36e644a9499f53d'),
+    'config/ch1-secrets-dropbox.json': ('100644', 'blob', '78d433ece73c882d24da0ab45bb783dc62d3c18a'),
+    'kit-source-v11.23/VERSION.json': ('100644', 'blob', 'f1771ef916353bb16b818f4c68c66f9973955166'),
+    'kit-source-v11.23/app/deployment/ch1_ch2_worker/worker.py': ('100644', 'blob', '5141bcfef36958be66142859be0fa17f13155fee'),
+    'kit-source-v11.23/app/scripts/boot_preflight.py': ('100644', 'blob', '4fd3653f815e5f8c7ca7e7fa78d60fa87f534e7f'),
+    'kit-source-v11.23/app/scripts/laptop_24x7_worker.py': ('100644', 'blob', '5141bcfef36958be66142859be0fa17f13155fee'),
+    'kit-source-v11.23/safe_cleanup.py': ('100644', 'blob', 'ad1c5b582dbac613004c3d4818a0ee656713ede2'),
+    'scripts/ch1_secrets_dropbox_sync.py': ('100644', 'blob', '60c7f525d494baad402c96ce76b2b3309b2f3a83'),
+    'scripts/pillar_owner_approval.py': ('100644', 'blob', '0284a41631c6e4cc28bd7b31cd6b1e1646eb81c2'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'config/channel-kit-registry.json',
@@ -534,6 +552,46 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'tests/test_empire_24x7_completion.py',
     # Bootstrap #827: a keyless second brain and A/V faults for the orchestrator.
     'scripts/runner_brain.py',
+    # Bootstrap #839: alert repairs, the free router, proven tools and the phone login.
+    '.claude/skills/humanizer/LICENSE',
+    '.claude/skills/humanizer/SKILL.md',
+    '.claude/skills/ponytail/LICENSE',
+    '.claude/skills/ponytail/SKILL.md',
+    '.github/workflows/empire-token-lifecycle.yml',
+    '.github/workflows/empire-tools-proof.yml',
+    'bridge/owner-pairing/bridge_pair.py',
+    'config/ch1-secrets-dropbox.json',
+    'config/empire-tools.json',
+    'config/free-empire-video-stack.json',
+    'dashboard/animatic-review-v1.html',
+    'dashboard/animatic-review.html',
+    'deployment/ch1_ch2_worker/worker.py',
+    'docs/CONTINUE-HERE.md',
+    'docs/MULTI-CHANNEL-VOICE-CONTENT-ALIGNMENT.md',
+    'kit-source-v11.23/VERSION.json',
+    'kit-source-v11.23/app/deployment/ch1_ch2_worker/worker.py',
+    'kit-source-v11.23/app/scripts/boot_preflight.py',
+    'kit-source-v11.23/app/scripts/laptop_24x7_worker.py',
+    'kit-source-v11.23/safe_cleanup.py',
+    'main.py',
+    'scripts/build_active_animatic_review.py',
+    'scripts/build_animatic_review.py',
+    'scripts/ch1_secrets_dropbox_sync.py',
+    'scripts/empire_tools.py',
+    'scripts/free_router.py',
+    'scripts/meta_login.py',
+    'scripts/one_roof_keepalive.py',
+    'scripts/owner_intervention_gate.py',
+    'scripts/pillar_owner_approval.py',
+    'scripts/pillar_owner_approval_cli.py',
+    'state/empire-tools-proof.json',
+    'tests/test_ch1_secrets_dropbox_sync.py',
+    'tests/test_empire_tools.py',
+    'tests/test_kit_v1123.py',
+    'tests/test_meta_login.py',
+    'tests/test_owner_pairing.py',
+    'tests/test_pillar_owner_approval.py',
+    'tests/test_secret_vault.py',
 })
 
 # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
@@ -1253,6 +1311,39 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'tests/test_empire_24x7_completion.py',
     # Bootstrap #827: a keyless second brain and A/V faults for the orchestrator.
     'scripts/runner_brain.py',
+    # Bootstrap #839: alert repairs, the free router, proven tools and the phone login.
+    '.claude/skills/humanizer/LICENSE',
+    '.claude/skills/humanizer/SKILL.md',
+    '.claude/skills/ponytail/LICENSE',
+    '.claude/skills/ponytail/SKILL.md',
+    '.github/workflows/empire-token-lifecycle.yml',
+    '.github/workflows/empire-tools-proof.yml',
+    'bridge/owner-pairing/bridge_pair.py',
+    'config/ch1-secrets-dropbox.json',
+    'config/empire-tools.json',
+    'config/free-empire-video-stack.json',
+    'dashboard/animatic-review-v1.html',
+    'docs/MULTI-CHANNEL-VOICE-CONTENT-ALIGNMENT.md',
+    'kit-source-v11.23/VERSION.json',
+    'kit-source-v11.23/app/deployment/ch1_ch2_worker/worker.py',
+    'kit-source-v11.23/app/scripts/boot_preflight.py',
+    'kit-source-v11.23/app/scripts/laptop_24x7_worker.py',
+    'kit-source-v11.23/safe_cleanup.py',
+    'scripts/build_animatic_review.py',
+    'scripts/ch1_secrets_dropbox_sync.py',
+    'scripts/empire_tools.py',
+    'scripts/free_router.py',
+    'scripts/meta_login.py',
+    'scripts/one_roof_keepalive.py',
+    'scripts/owner_intervention_gate.py',
+    'scripts/pillar_owner_approval.py',
+    'scripts/pillar_owner_approval_cli.py',
+    'state/empire-tools-proof.json',
+    'tests/test_ch1_secrets_dropbox_sync.py',
+    'tests/test_empire_tools.py',
+    'tests/test_meta_login.py',
+    'tests/test_owner_pairing.py',
+    'tests/test_pillar_owner_approval.py',
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.

@@ -583,7 +583,8 @@ class ScopedMetadataTests(unittest.TestCase):
                                          lambda _p, _t, pl: copy.deepcopy(page2_bad[pl['variables']['after']]),
                                          allowed)
         # Dedicated bootstrap must reject changes outside BOOTSTRAP_ALLOWED_CHANGES
-        f_bad = {None: files_page(self.identity, [{'path': 'main.py', 'changeType': 'MODIFIED'}])}
+        outside = sorted(scoped.SCOPED_PATHS - scoped.CONTROL_PATHS - scoped.BOOTSTRAP_ALLOWED_CHANGES)[0]
+        f_bad = {None: files_page(self.identity, [{'path': outside, 'changeType': 'MODIFIED'}])}
         c_ok = {None: comments_page(self.identity, [owner_comment(self.identity)])}
         h_ok = {None: history_page(self.identity, [self.identity.head, self.identity.base])}
         router = make_router(self.identity, f_bad, c_ok, h_ok, self.head_tree, self.running_tree, self.base_tree)
@@ -1268,6 +1269,48 @@ class ScopedMetadataTests(unittest.TestCase):
         expected_changes |= {
             # Bootstrap #827: a keyless second brain and A/V faults for the orchestrator.
             'scripts/runner_brain.py',
+        }
+        expected_changes |= {
+            # Bootstrap #839: alert repairs, the free router, proven tools and the phone login.
+            '.claude/skills/humanizer/LICENSE',
+            '.claude/skills/humanizer/SKILL.md',
+            '.claude/skills/ponytail/LICENSE',
+            '.claude/skills/ponytail/SKILL.md',
+            '.github/workflows/empire-token-lifecycle.yml',
+            '.github/workflows/empire-tools-proof.yml',
+            'bridge/owner-pairing/bridge_pair.py',
+            'config/ch1-secrets-dropbox.json',
+            'config/empire-tools.json',
+            'config/free-empire-video-stack.json',
+            'dashboard/animatic-review-v1.html',
+            'dashboard/animatic-review.html',
+            'deployment/ch1_ch2_worker/worker.py',
+            'docs/CONTINUE-HERE.md',
+            'docs/MULTI-CHANNEL-VOICE-CONTENT-ALIGNMENT.md',
+            'kit-source-v11.23/VERSION.json',
+            'kit-source-v11.23/app/deployment/ch1_ch2_worker/worker.py',
+            'kit-source-v11.23/app/scripts/boot_preflight.py',
+            'kit-source-v11.23/app/scripts/laptop_24x7_worker.py',
+            'kit-source-v11.23/safe_cleanup.py',
+            'main.py',
+            'scripts/build_active_animatic_review.py',
+            'scripts/build_animatic_review.py',
+            'scripts/ch1_secrets_dropbox_sync.py',
+            'scripts/empire_tools.py',
+            'scripts/free_router.py',
+            'scripts/meta_login.py',
+            'scripts/one_roof_keepalive.py',
+            'scripts/owner_intervention_gate.py',
+            'scripts/pillar_owner_approval.py',
+            'scripts/pillar_owner_approval_cli.py',
+            'state/empire-tools-proof.json',
+            'tests/test_ch1_secrets_dropbox_sync.py',
+            'tests/test_empire_tools.py',
+            'tests/test_kit_v1123.py',
+            'tests/test_meta_login.py',
+            'tests/test_owner_pairing.py',
+            'tests/test_pillar_owner_approval.py',
+            'tests/test_secret_vault.py',
         }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
