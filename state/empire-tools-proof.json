@@ -1,11 +1,14 @@
 {
   "schema": "KHATTRI_EMPIRE_TOOLS_PROOF_V1",
-  "observed_at_utc": "2026-12-24T15:36:21+00:00",
-  "run_id": "51615093989",
+  "observed_at_utc": "2026-12-24T15:45:15+00:00",
+  "run_id": "51616777337",
   "working": [
+    "router",
     "ffmpeg",
     "moviepy",
     "manim",
+    "hyperframes",
+    "three",
     "whisperx",
     "chatterbox",
     "blender_mcp",
@@ -18,11 +21,7 @@
     "hallmark",
     "humanizer"
   ],
-  "failed": [
-    "router",
-    "hyperframes",
-    "three"
-  ],
+  "failed": [],
   "not_added": [
     "wan",
     "audiocraft",
@@ -41,9 +40,13 @@
       "why": "one address for many free providers; next brain when the hosted ones refuse",
       "proof": {
         "proof": "router",
-        "ok": false,
-        "reason": "http_400:{\"error\":{\"message\":\"No provider key is set up for any provider that has this model. Add keys from more providers in Keys.\",\"type\":\"invalid_request_error\",\"code\":\"no_providers_configured\"},\"execution_",
-        "seconds": 13.7
+        "ok": true,
+        "facts": {
+          "answer": "GREEN",
+          "seconds": 1.3,
+          "keys_used": 0
+        },
+        "seconds": 17.1
       }
     },
     {
@@ -76,7 +79,7 @@
           "frames": 24,
           "different_frames": 24
         },
-        "seconds": 5.5
+        "seconds": 7.1
       }
     },
     {
@@ -92,7 +95,7 @@
           "frames": 30,
           "different_frames": 30
         },
-        "seconds": 23.6
+        "seconds": 29.1
       }
     },
     {
@@ -102,9 +105,13 @@
       "why": "turns a web page into video, frame by frame",
       "proof": {
         "proof": "hyperframes",
-        "ok": false,
-        "reason": "[Errno 2] No such file or directory: '/tmp/tool-proof-paybgifz/node_modules/three/build/three.module.min.js'",
-        "seconds": 7.4
+        "ok": true,
+        "facts": {
+          "size": "640x360",
+          "frames": 60,
+          "different_frames": 60
+        },
+        "seconds": 60.8
       }
     },
     {
@@ -114,9 +121,13 @@
       "why": "3D scenes inside HyperFrames",
       "proof": {
         "proof": "hyperframes",
-        "ok": false,
-        "reason": "[Errno 2] No such file or directory: '/tmp/tool-proof-paybgifz/node_modules/three/build/three.module.min.js'",
-        "seconds": 7.4
+        "ok": true,
+        "facts": {
+          "size": "640x360",
+          "frames": 60,
+          "different_frames": 60
+        },
+        "seconds": 60.8
       }
     },
     {
@@ -140,7 +151,7 @@
           ],
           "last_word_ends": 2.132
         },
-        "seconds": 133.7
+        "seconds": 156.7
       }
     },
     {
@@ -152,9 +163,9 @@
         "proof": "chatterbox",
         "ok": true,
         "facts": {
-          "speech_seconds": 1.96
+          "speech_seconds": 2.0
         },
-        "seconds": 175.2
+        "seconds": 171.1
       }
     },
     {
@@ -169,7 +180,7 @@
           "mcp_tools": 14,
           "picture_bytes": 41185
         },
-        "seconds": 16.7
+        "seconds": 22.9
       }
     },
     {
@@ -184,7 +195,7 @@
           "picture_bytes": 831,
           "gpu": false
         },
-        "seconds": 62.6
+        "seconds": 83.7
       }
     },
     {
@@ -199,7 +210,7 @@
           "read": "one,two",
           "websites_visited": 0
         },
-        "seconds": 1.6
+        "seconds": 2.0
       }
     },
     {
@@ -287,7 +298,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 6.7
+        "seconds": 6.6
       }
     },
     {
@@ -333,7 +344,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 6.7
+        "seconds": 6.6
       }
     },
     {
@@ -379,7 +390,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 6.7
+        "seconds": 6.6
       }
     },
     {
@@ -425,7 +436,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 6.7
+        "seconds": 6.6
       }
     },
     {
@@ -471,7 +482,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 6.7
+        "seconds": 6.6
       }
     },
     {
@@ -517,9 +528,9 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 6.7
+        "seconds": 6.6
       }
     }
   ],
-  "ok": false
+  "ok": true
 }
