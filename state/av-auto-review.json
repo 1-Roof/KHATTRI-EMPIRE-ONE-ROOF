@@ -1,20 +1,70 @@
 {
  "schema": "AV_AUTO_REVIEW_V1",
- "updated_at_utc": "2026-12-24T10:13:24+00:00",
+ "updated_at_utc": "2026-12-24T10:49:47+00:00",
  "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
  "latest": {
   "ch3": {
    "lane": "ch3",
    "video": "review-copy.mp4",
-   "video_sha256": "174df4093e742f2e16c4849f42bc5e5ee5b9c858236c5e84b2260635ef13cd76",
-   "reviewed_at_utc": "2026-12-24T09:30:12+00:00",
+   "video_sha256": "16d535e1e89df2a9be400758c44e70d6f12deb28e2e4fb978ff664c41d8fb7b5",
+   "reviewed_at_utc": "2026-12-24T10:34:53+00:00",
    "review_rule": 2,
    "ok": false,
-   "review_state": "NOT_DONE",
-   "review_note": "no_free_model_answered gemini-3.8-flash: http_503, gemini-3.7-flash: TimeoutError",
+   "review_state": "DONE",
+   "review_note": null,
    "fooled_models": [],
-   "views_passed": 0,
-   "views": {},
+   "views_passed": 3,
+   "views": {
+    "picture": {
+     "verdict": "pass",
+     "finding": "The video starts with an AI-generated scene of a person looking at photos. It transitions to graphics showing text with a moon background. The audio and subtitles match throughout.",
+     "timestamps": [
+      0.0,
+      5.0,
+      9.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "sound": {
+     "verdict": "fail",
+     "finding": "The video features a clear synthetic text-to-speech voiceover throughout the narration. Synthetic or robotic voice narration does not meet quality standards.",
+     "timestamps": [
+      0.0,
+      28.0
+     ],
+     "fix": "Replace the synthetic AI voiceover with a natural human voice recording.",
+     "model": "gemini-3.5-flash"
+    },
+    "story": {
+     "verdict": "pass",
+     "finding": "The video provides a clear and concise guide on how to watch the last supermoon of the year, directing viewers to the original source for more information. It effectively uses animation to illustrate the topic and maintains a professional tone throughout.",
+     "timestamps": [
+      28.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    },
+    "reference_match": {
+     "verdict": "fail",
+     "finding": "The video uses AI-generated animations and a narrator to explain a news story about a supermoon. This style is informative and journalistic, which does not align with the 'dreamy, mysterious, cinematic space story' requirement of the channel brief.",
+     "timestamps": [
+      0.0,
+      28.0
+     ],
+     "fix": "Use cinematic, high-quality footage of space with a mysterious, ambient soundtrack instead of AI-generated animations and narration.",
+     "model": "gemini-3.1-flash-lite"
+    },
+    "outsider": {
+     "verdict": "pass",
+     "finding": "The video is a short, informative clip about a celestial event. The narrator provides clear instructions and cites the source of the information. I would stay until the end because the content is concise and helpful.",
+     "timestamps": [
+      28.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    }
+   },
    "gates_passed": 5,
    "quality_gates": {
     "technical": {
@@ -41,7 +91,7 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 28.21,
+    "seconds": 28.33,
     "size": [
      1080,
      1920
@@ -53,12 +103,12 @@
     "silent": [],
     "frozen": [
      [
-      12.83,
-      13.62
+      12.88,
+      13.67
      ],
      [
-      16.08,
-      16.62
+      16.12,
+      16.67
      ]
     ],
     "black": []
@@ -70,15 +120,64 @@
   "instagram": {
    "lane": "instagram",
    "video": "review-copy.mp4",
-   "video_sha256": "481c5895029ce7a171e5c9ed09da41cb78d901564674e0df1557b1dd3709107e",
-   "reviewed_at_utc": "2026-12-24T09:42:05+00:00",
+   "video_sha256": "ad4f09e56f405487b4435d89cca7dd5562f2e64c4c9bc193e7c3c00b4a5ad080",
+   "reviewed_at_utc": "2026-12-24T10:37:44+00:00",
    "review_rule": 2,
-   "ok": false,
-   "review_state": "NOT_DONE",
-   "review_note": "no_free_model_answered gemini-3.8-flash: TimeoutError, gemini-3.7-flash: http_503",
+   "ok": true,
+   "review_state": "DONE",
+   "review_note": null,
    "fooled_models": [],
-   "views_passed": 0,
-   "views": {},
+   "views_passed": 5,
+   "views": {
+    "picture": {
+     "verdict": "pass",
+     "finding": "The video features smooth anime-style animation depicting nostalgia through a paper boat motif. Visuals show continuous motion such as rain falling and water splashing, with clear text overlays and no anatomical or rendering errors.",
+     "timestamps": [
+      19.0
+     ],
+     "fix": "",
+     "model": "gemini-3.6-flash"
+    },
+    "sound": {
+     "verdict": "pass",
+     "finding": "The video shows animated scenes with rain and nostalgic text overlays, accompanied by calm background music. The audio is clear and fits the emotional tone of the imagery well without harsh artifacts.",
+     "timestamps": [
+      0.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "story": {
+     "verdict": "pass",
+     "finding": "The video shows a 26-year-old man sitting tiredly on a balcony in the rain, remembering his childhood when a simple paper boat was enough to make him happy. It tells a touching story about holding onto childhood innocence despite adult struggles.",
+     "timestamps": [
+      0.0,
+      5.0,
+      11.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "reference_match": {
+     "verdict": "pass",
+     "finding": "The video features a series of animated scenes depicting a man reflecting on his childhood, accompanied by a piano soundtrack. There is no narration or dialogue, only text overlays that convey the story. The content aligns with the channel's theme of nostalgic storytelling.",
+     "timestamps": [
+      0.0,
+      19.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    },
+    "outsider": {
+     "verdict": "pass",
+     "finding": "The video uses AI-generated imagery to tell a relatable, emotional story about the transition from childhood to adulthood. The visuals are consistent and the music complements the nostalgic tone perfectly.",
+     "timestamps": [
+      19.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    }
+   },
    "gates_passed": 5,
    "quality_gates": {
     "technical": {
@@ -126,33 +225,61 @@
    "lane": "ch1",
    "video": "bystander-effect-long-0.mp4",
    "video_sha256": "104d66e9d554f920da2cbd4dd294c00d6696027c76f5f474441ea7be9b393be0",
-   "reviewed_at_utc": "2026-12-24T09:52:35+00:00",
+   "reviewed_at_utc": "2026-12-24T10:42:42+00:00",
    "review_rule": 2,
    "ok": false,
-   "review_state": "INCOMPLETE",
-   "review_note": "A trusted free model ran out before all five views.",
+   "review_state": "DONE",
+   "review_note": null,
    "fooled_models": [],
-   "views_passed": 0,
+   "views_passed": 4,
    "views": {
     "picture": {
-     "verdict": "not_done",
-     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.7-flash: http_503, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429"
+     "verdict": "pass",
+     "finding": "The video is a well-produced educational piece about the bystander effect. It uses a series of static images with subtle motion effects to keep the viewer engaged while the voiceover explains the concept. The text overlays are clear and readable, and the audio quality is good.",
+     "timestamps": [
+      0.0,
+      107.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
     },
     "sound": {
-     "verdict": "not_done",
-     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.7-flash: http_503, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429"
+     "verdict": "pass",
+     "finding": "The video is a well-produced educational piece about the bystander effect. The audio is clear and consistent throughout, with a professional voiceover that is easy to understand. The visuals are engaging and relevant to the topic, and the pacing is appropriate for the content.",
+     "timestamps": [
+      0.0,
+      107.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
     },
     "story": {
-     "verdict": "not_done",
-     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.7-flash: http_503, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429"
+     "verdict": "pass",
+     "finding": "The video explains the bystander effect, a social-psychology phenomenon where individuals are less likely to offer help in an emergency when others are present due to diffused responsibility. It provides a clear, step-by-step breakdown of how this effect works and offers practical advice on how to overcome it by directing requests to specific individuals.",
+     "timestamps": [
+      107.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
     },
     "reference_match": {
-     "verdict": "not_done",
-     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.7-flash: http_503, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429"
+     "verdict": "fail",
+     "finding": "The video is a slideshow of static images with text, which violates the channel's requirement for cinematic storytelling with moving pictures. It does not meet the visual standards of the specified style.",
+     "timestamps": [
+      0.0,
+      107.0
+     ],
+     "fix": "Replace the static images with dynamic, cinematic video footage that aligns with the dark-psychology theme.",
+     "model": "gemini-3.1-flash-lite"
     },
     "outsider": {
-     "verdict": "not_done",
-     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.7-flash: http_503, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429"
+     "verdict": "pass",
+     "finding": "The video is an informative and well-produced educational piece that explains the bystander effect in a clear and concise manner. The use of still images and text overlays effectively supports the narration, making the content easy to follow and understand.",
+     "timestamps": [
+      107.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
     }
    },
    "gates_passed": 5,
@@ -232,33 +359,62 @@
    "lane": "ch1_short",
    "video": "bystander-effect-short-1.mp4",
    "video_sha256": "a882614c068490074ea35e866d0e3d643a31b5592eca147d559d5f7f9acc11d4",
-   "reviewed_at_utc": "2026-12-24T10:02:01+00:00",
+   "reviewed_at_utc": "2026-12-24T10:45:04+00:00",
    "review_rule": 2,
    "ok": false,
-   "review_state": "INCOMPLETE",
-   "review_note": "A trusted free model ran out before all five views.",
+   "review_state": "DONE",
+   "review_note": null,
    "fooled_models": [],
-   "views_passed": 0,
+   "views_passed": 4,
    "views": {
     "picture": {
-     "verdict": "not_done",
-     "finding": "No trusted free model was left. gemini-3.8-flash: TimeoutError"
+     "verdict": "pass",
+     "finding": "The video is a well-produced educational clip about the bystander effect. It uses static images and text overlays to illustrate the concept clearly. The audio is clear and the pacing is appropriate.",
+     "timestamps": [
+      0.0,
+      41.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
     },
     "sound": {
-     "verdict": "not_done",
-     "finding": "No trusted free model was left. gemini-3.8-flash: TimeoutError"
+     "verdict": "pass",
+     "finding": "The video uses a clear, professional voiceover that perfectly matches the educational content about the bystander effect. The audio quality is consistent throughout, with no background noise or technical issues.",
+     "timestamps": [
+      0.0,
+      41.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
     },
     "story": {
-     "verdict": "not_done",
-     "finding": "No trusted free model was left. gemini-3.8-flash: TimeoutError"
+     "verdict": "pass",
+     "finding": "The video explains the bystander effect, where the presence of others reduces individual responsibility to act in an emergency, and suggests that naming a specific person can help overcome this. The narrative is clear, informative, and provides a practical solution to the problem described.",
+     "timestamps": [
+      0.0,
+      41.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
     },
     "reference_match": {
-     "verdict": "not_done",
-     "finding": "No trusted free model was left. gemini-3.8-flash: TimeoutError"
+     "verdict": "fail",
+     "finding": "The video is a slideshow of static images with text, which violates the requirement for cinematic storytelling with moving pictures. It does not meet the specified format.",
+     "timestamps": [
+      0.0,
+      41.0
+     ],
+     "fix": "Use actual video footage or dynamic animations instead of static images to create a cinematic storytelling experience.",
+     "model": "gemini-3.1-flash-lite"
     },
     "outsider": {
-     "verdict": "not_done",
-     "finding": "No trusted free model was left. gemini-3.8-flash: TimeoutError"
+     "verdict": "pass",
+     "finding": "The video is a well-produced, informative, and engaging educational clip. It uses clear visuals and concise narration to explain a complex psychological concept, making it easy to understand and follow.",
+     "timestamps": [
+      41.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
     }
    },
    "gates_passed": 5,
@@ -350,33 +506,63 @@
    "lane": "ch2",
    "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
    "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
-   "reviewed_at_utc": "2026-12-24T10:13:24+00:00",
+   "reviewed_at_utc": "2026-12-24T10:49:47+00:00",
    "review_rule": 2,
    "ok": false,
-   "review_state": "INCOMPLETE",
-   "review_note": "A trusted free model ran out before all five views.",
+   "review_state": "DONE",
+   "review_note": null,
    "fooled_models": [],
-   "views_passed": 0,
+   "views_passed": 4,
    "views": {
     "picture": {
-     "verdict": "not_done",
-     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.7-flash: http_503, gemini-3.6-flash: http_503"
+     "verdict": "fail",
+     "finding": "The video is a slideshow of static images, which is not a dynamic video. The characters' movements are very limited and repetitive, and the overall quality is low.",
+     "timestamps": [
+      0.0,
+      449.0
+     ],
+     "fix": "The video should be a dynamic, fluid animation rather than a slideshow of static images.",
+     "model": "gemini-3.1-flash-lite"
     },
     "sound": {
-     "verdict": "not_done",
-     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.7-flash: http_503, gemini-3.6-flash: http_503"
+     "verdict": "pass",
+     "finding": "The audio is clear and consistent with the characters' dialogue throughout the video. The voices are well-integrated with the visual content, and there are no noticeable issues such as robotic sounds, mumbling, or sound-picture mismatches.",
+     "timestamps": [
+      0.0,
+      449.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
     },
     "story": {
-     "verdict": "not_done",
-     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.7-flash: http_503, gemini-3.6-flash: http_503"
+     "verdict": "pass",
+     "finding": "Three friends in a cafe discuss a girl and Wi-Fi issues, leading to a realization about a prank and a shared moment of camaraderie. The narrative is clear, and the visual style is consistent throughout the video.",
+     "timestamps": [
+      0.0,
+      449.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
     },
     "reference_match": {
-     "verdict": "not_done",
-     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.7-flash: http_503, gemini-3.6-flash: http_503"
+     "verdict": "pass",
+     "finding": "The video is an animated comedy in Hinglish that follows the style of Hard Toonz. The characters have realistic movements and lip-syncing, and the dialogue is humorous and engaging.",
+     "timestamps": [
+      0.0,
+      449.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
     },
     "outsider": {
-     "verdict": "not_done",
-     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.7-flash: http_503, gemini-3.6-flash: http_503"
+     "verdict": "pass",
+     "finding": "The video is a creative, narrative-driven piece that uses AI-generated visuals to tell a story about three friends in a cafe. The dialogue is engaging and the visual style is consistent, making it an interesting watch.",
+     "timestamps": [
+      0.0,
+      449.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
     }
    },
    "gates_passed": 1,
