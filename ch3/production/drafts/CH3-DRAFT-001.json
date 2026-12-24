@@ -1,42 +1,42 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "46e349b23d35",
-  "edition_index": 88,
-  "title": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use #Shorts",
-  "source_headline": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
-  "source_domain": "BBC.CO.UK",
+  "topic_id": "b23f28737b74",
+  "edition_index": 89,
+  "title": "How to watch the last supermoon of the year #Shorts",
+  "source_headline": "How to watch the last supermoon of the year",
+  "source_domain": "PHYS.ORG",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-24T01:58:35+00:00",
+  "generated_at": "2026-12-24T06:31:15+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What does the BBC's report actually tell you: Musk's SpaceX says it restricted Starlink in Ukraine over drone use?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from the BBC on: Musk's SpaceX says it restricted Starlink in Ukraine over drone use. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What does the BBC's report actually tell you: Musk's SpaceX says it restricted Starlink in Ukraine over drone use?\n\nIn a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity.\n\nSource: https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "What should you know about this: How to watch the last supermoon of the year?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Phys.org on: How to watch the last supermoon of the year. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What should you know about this: How to watch the last supermoon of the year?\n\nThe last supermoon of the year will rise Wednesday night.\n\nSource: https://phys.org/news/2026-12-supermoon-year.html\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use #Shorts",
-    "hook": "What does the BBC's report actually tell you: Musk's SpaceX says it restricted Starlink in Ukraine over drone use?",
-    "caption": "What does the BBC's report actually tell you: Musk's SpaceX says it restricted Starlink in Ukraine over drone use?\n\nIn a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity.\n\nSource: https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "Ukraine",
+    "seo_title": "How to watch the last supermoon of the year #Shorts",
+    "hook": "What should you know about this: How to watch the last supermoon of the year?",
+    "caption": "What should you know about this: How to watch the last supermoon of the year?\n\nThe last supermoon of the year will rise Wednesday night.\n\nSource: https://phys.org/news/2026-12-supermoon-year.html\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "last",
     "search_terms": [
-      "Ukraine",
-      "drone",
-      "Musk's",
-      "SpaceX",
-      "says",
-      "restricted",
-      "Starlink",
-      "BBC's",
-      "report",
-      "actually",
-      "tell",
-      "statement"
+      "last",
+      "supermoon",
+      "year",
+      "watch",
+      "know",
+      "will",
+      "rise",
+      "Wednesday",
+      "night",
+      "Source",
+      "https",
+      "phys"
     ],
     "hashtags": [
       "#Shorts",
@@ -46,7 +46,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "4b9068b08ecdaefa44b1fa65db72d63e592f5462ee2e771e3029af31b82c11fb",
+    "source_sha256": "d16d6ae66624ccecc0edaea6201eabd92b507e3e5bb77c32ce8d0a53ea774ae3",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -66,29 +66,29 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "MUSK'S SPACEX SAYS IT RESTRICTED STARLINK IN UKRAINE OVER DRONE USE",
-      "caption": "What does the BBC's report actually tell you: Musk's SpaceX says it restricted Starlink in Ukraine over drone use?",
-      "narration": "What does the BBC's report actually tell you: Musk's SpaceX says it restricted Starlink in Ukraine over drone use?",
-      "image_prompt": "Dramatic documentary opening shot visualizing Musk's SpaceX says it restricted Starlink in Ukraine over drone use, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use"
+      "on_screen": "HOW TO WATCH THE LAST SUPERMOON OF THE YEAR",
+      "caption": "What should you know about this: How to watch the last supermoon of the year?",
+      "narration": "What should you know about this: How to watch the last supermoon of the year?",
+      "image_prompt": "Dramatic documentary opening shot visualizing How to watch the last supermoon of the year, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "How to watch the last supermoon of the year"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "IN A STATEMENT THE COMPANY JUSTIFIED",
-      "caption": "In a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity.",
-      "narration": "In a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity.",
-      "image_prompt": "Close-up visual scene depicting In a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity., crisp modern science and technology documentary photography",
-      "editorial_query": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use In a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity."
+      "on_screen": "THE LAST SUPERMOON OF THE YEAR",
+      "caption": "The last supermoon of the year will rise Wednesday night.",
+      "narration": "The last supermoon of the year will rise Wednesday night.",
+      "image_prompt": "Close-up visual scene depicting The last supermoon of the year will rise Wednesday night., crisp modern science and technology documentary photography",
+      "editorial_query": "How to watch the last supermoon of the year The last supermoon of the year will rise Wednesday night."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
       "on_screen": "SOURCE LINKED BELOW",
-      "caption": "This comes from the BBC. The original is linked in the description.",
-      "narration": "This comes from the BBC. The original is linked in the description.",
-      "image_prompt": "Wide atmospheric documentary frame showing This comes from the BBC. The original is linked in the description., high contrast natural lighting, 8k",
-      "editorial_query": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use This comes from the BBC. The original is linked in the description."
+      "caption": "This comes from Phys.org. The original is linked in the description.",
+      "narration": "This comes from Phys.org. The original is linked in the description.",
+      "image_prompt": "Wide atmospheric documentary frame showing This comes from Phys.org. The original is linked in the description., high contrast natural lighting, 8k",
+      "editorial_query": "How to watch the last supermoon of the year This comes from Phys.org. The original is linked in the description."
     },
     {
       "shot_id": 4,
@@ -96,8 +96,8 @@
       "on_screen": "NO GUESSING",
       "caption": "That is all the source text we read says. Anything more would be a guess.",
       "narration": "That is all the source text we read says. Anything more would be a guess.",
-      "image_prompt": "Futuristic cinematic perspective on Musk's SpaceX says it restricted Starlink in Ukraine over drone use, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use That is all the source text we read says. Anything more would be a guess."
+      "image_prompt": "Futuristic cinematic perspective on How to watch the last supermoon of the year, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "How to watch the last supermoon of the year That is all the source text we read says. Anything more would be a guess."
     },
     {
       "shot_id": 5,
@@ -105,8 +105,8 @@
       "on_screen": "READ THE ORIGINAL",
       "caption": "This video has not been independently fact-checked, so read the original before you share it.",
       "narration": "This video has not been independently fact-checked, so read the original before you share it.",
-      "image_prompt": "Detailed macro analytical lens on Musk's SpaceX says it restricted Starlink in Ukraine over drone use, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use This video has not been independently fact-checked, so read the original before you share it."
+      "image_prompt": "Detailed macro analytical lens on How to watch the last supermoon of the year, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "How to watch the last supermoon of the year This video has not been independently fact-checked, so read the original before you share it."
     },
     {
       "shot_id": 6,
@@ -114,8 +114,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Musk's SpaceX says it restricted Starlink in Ukraine over drone use, cinematic 9:16",
-      "editorial_query": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use What does the BBC's report actually tell you: Musk's SpaceX says it restricted Starlink in Ukraine over drone use?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing How to watch the last supermoon of the year, cinematic 9:16",
+      "editorial_query": "How to watch the last supermoon of the year What should you know about this: How to watch the last supermoon of the year?"
     }
   ],
   "voice_roles": [
@@ -128,17 +128,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
-        "url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
-        "captured_at_utc": "2026-12-24T01:58:35+00:00",
-        "snapshot_text": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use — In a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity. (Reported via BBC Technology: https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss)",
-        "content_sha256": "46e349b23d359ab4e157c5403e6e2aa60a2aa8e06689a5692a66f281c4ecb53d"
+        "title": "How to watch the last supermoon of the year",
+        "url": "https://phys.org/news/2026-12-supermoon-year.html",
+        "captured_at_utc": "2026-12-24T06:31:15+00:00",
+        "snapshot_text": "How to watch the last supermoon of the year — The last supermoon of the year will rise Wednesday night. (Reported via Phys.org Space: https://phys.org/news/2026-12-supermoon-year.html)",
+        "content_sha256": "b23f28737b748c9d4952865178a81f56c427bf830942eeaeea8006043d7e885b"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "In a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity.",
+        "text": "The last supermoon of the year will rise Wednesday night.",
         "source_ids": [
           "SRC-LIVE-001"
         ]

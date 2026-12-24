@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "46e349b23d35-1",
-      "topic": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use #Shorts",
-      "observed_at_utc": "2026-12-24T01:58:35+00:00",
-      "source_url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+      "signal_id": "b23f28737b74-1",
+      "topic": "How to watch the last supermoon of the year #Shorts",
+      "observed_at_utc": "2026-12-24T06:31:15+00:00",
+      "source_url": "https://phys.org/news/2026-12-supermoon-year.html",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "46e349b23d359ab4e157c5403e6e2aa60a2aa8e06689a5692a66f281c4ecb53d",
+      "snapshot_sha256": "b23f28737b748c9d4952865178a81f56c427bf830942eeaeea8006043d7e885b",
       "evidence_state": "hash_bound_snapshot"
     },
     {
@@ -73,7 +73,7 @@
       "source_url": "https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "72dac262f8a6b3ef9e953a51fd3dbbf2bb32714e2e2741f6e7dd739a1e773278",
-      "evidence_state": "hash_bound_snapshot"
+      "evidence_state": "stale_freshness_window_passed"
     },
     {
       "signal_id": "2aceddeb2793-1",
@@ -82,7 +82,7 @@
       "source_url": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-20-2026-starship-launch-double-landing-attempt",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "2aceddeb27936a2cd95aaedb12a08686cef39feb62125eaa82d44cc88f312083",
-      "evidence_state": "hash_bound_snapshot"
+      "evidence_state": "stale_freshness_window_passed"
     },
     {
       "signal_id": "6caebc3cbcca-1",
