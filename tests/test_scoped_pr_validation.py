@@ -1331,6 +1331,12 @@ class ScopedMetadataTests(unittest.TestCase):
             'tests/test_private_workspace.py',
             'tests/test_repository_hygiene.py',
         }
+        expected_changes |= {
+            # Bootstrap #848: the Python 3.12 tests.
+            'tests/test_rights_clearance_gate.py',
+            'tests/test_v1_vision_prep.py',
+            'tests/test_voice_audition_registry.py',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.

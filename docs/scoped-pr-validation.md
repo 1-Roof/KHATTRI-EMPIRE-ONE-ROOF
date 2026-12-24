@@ -584,3 +584,10 @@ Pinned to PR #847, branch `arena/d436ed1d-khattri-empire-one-roof`, exact base
 `795b125ab1c4cfadb48a1ade477969e001c4e099`. Keeps the working files in private storage with a restore test, and shortens the public texts.
 It adds 10 scoped path(s): `.github/actions/private-workspace/action.yml`, `.github/actions/private-workspace/main.js`, `.github/actions/private-workspace/post.js`, `.github/actions/private-workspace/workspace.py`, `.github/workflows/private-workspace.yml`, `SECURITY.md`, `docs/THIRD-PARTY-NOTICES.md`, `scripts/build_public_skeleton.py`, `tests/test_private_workspace.py`, `tests/test_repository_hygiene.py`.
 No publish, protected-read or history authority is added.
+
+## Bootstrap #848 — the Python 3.12 tests
+
+Pinned to PR #848, branch `arena/d436ed1d-khattri-empire-one-roof`, exact base
+`f0b160485bc03d15d4b81298064645d096660214`. Keeps results and old commits in private storage, and makes the deep-JSON tests hold on Python 3.12.
+It adds 3 scoped path(s): `tests/test_rights_clearance_gate.py`, `tests/test_v1_vision_prep.py`, `tests/test_voice_audition_registry.py`.
+No publish, protected-read or history authority is added.

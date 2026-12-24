@@ -54,16 +54,16 @@ CONTROL_PATHS = frozenset({
 # Single-use bootstrap. Only this exact pull_request identity may update scoped
 # controls and the identity-bearing files listed below.
 #
-# Re-pinned for PR #847: Keeps the working files in private storage with a restore test, and shortens the public texts.
+# Re-pinned for PR #848: Keeps results and old commits in private storage, and makes the deep-JSON tests hold on Python 3.12.
 # No control loosening; publishing stays LOCKED by the owner file.
-BOOTSTRAP_PR = 847
+BOOTSTRAP_PR = 848
 BOOTSTRAP_BRANCH = 'arena/d436ed1d-khattri-empire-one-roof'
-BOOTSTRAP_BASE = '795b125ab1c4cfadb48a1ade477969e001c4e099'
+BOOTSTRAP_BASE = 'f0b160485bc03d15d4b81298064645d096660214'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', 'a83efdfc2dc173d4b6d3f0f24f6e401c3a1c16c2'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', 'cd4db19990a2de3b3ab9a0ff10d80fad42bc1969'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', '61e9d5c7cbe6cb5ca62663dd77d9650b60c72c81'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', '781fbfaa77f3e656667fbafb65644eb63dc4a937'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '42c89b162f3f0134a9c963af5b886845e36c8fe1'),
     'config/scoped-pr-test-support.json': ('100644', 'blob', 'b556f2a04b10fd3220bbd924f8d085065b7292e0'),
 }
@@ -599,6 +599,10 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'tests/test_command_gate.py',
     'tests/test_private_workspace.py',
     'tests/test_repository_hygiene.py',
+    # Bootstrap #848: the Python 3.12 tests.
+    'tests/test_rights_clearance_gate.py',
+    'tests/test_v1_vision_prep.py',
+    'tests/test_voice_audition_registry.py',
 })
 
 # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
@@ -1364,6 +1368,10 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'scripts/build_public_skeleton.py',
     'tests/test_private_workspace.py',
     'tests/test_repository_hygiene.py',
+    # Bootstrap #848: the Python 3.12 tests.
+    'tests/test_rights_clearance_gate.py',
+    'tests/test_v1_vision_prep.py',
+    'tests/test_voice_audition_registry.py',
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.
