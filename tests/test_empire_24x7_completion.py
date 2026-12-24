@@ -253,6 +253,12 @@ class GateSweepTests(unittest.TestCase):
 
 
 class ReviewTests(unittest.TestCase):
+    def setUp(self):
+        review.RESTING.clear()
+        nap = mock.patch.object(review.time, "sleep")
+        nap.start()
+        self.addCleanup(nap.stop)
+
     GOOD = {"verdict": "pass", "sure": True, "finding": "The voice says hello and the picture moves.", "timestamps": [2]}
 
     def views(self, ask):
@@ -288,6 +294,20 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(result["state"], "DONE")
         self.assertEqual([v["model"] for v in result["views"].values()], [first, first, third, third, third])
 
+    def test_busy_models_cost_no_waiting_while_another_one_works(self):
+        *busy, last = review.MODELS
+        asked = []
+
+        def ask(clip, _question, _seconds, model):
+            asked.append(model)
+            if model in busy:
+                raise RuntimeError(model + ": http_503")
+            return dict(self.GOOD, model=model, verdict="fail" if clip.name == "control.mp4" else "pass")
+        with mock.patch.object(review.time, "sleep", side_effect=AssertionError("waited")):
+            result = self.views(ask)
+        self.assertEqual({v["model"] for v in result["views"].values()}, {last})
+        self.assertEqual(len(asked), len(busy) + 6)  # each busy model once, then the clip and five views
+
     def test_an_interrupted_review_carries_on_where_it_stopped(self):
         kept = {"verdict": "pass", "finding": "seen in the earlier run", "timestamps": [], "model": "old"}
         asked = []
@@ -316,8 +336,9 @@ class ReviewTests(unittest.TestCase):
                 self.assertEqual("earlier" in run.call_args.kwargs, reused)
 
     def test_no_answer_is_not_called_an_untrusted_reviewer(self):
-        with self.assertRaisesRegex(RuntimeError, "no_free_model_answered"):
-            self.views(mock.Mock(side_effect=RuntimeError("m: http_429")))
+        result = self.views(mock.Mock(side_effect=RuntimeError("m: http_503")))
+        self.assertEqual(result["state"], "INCOMPLETE")
+        self.assertIn("http_503", result["why"])
 
     def test_five_blind_calls_after_the_control(self):
         asked = []
