@@ -1,6 +1,5 @@
 {
   "used_topic_ids": [
-    "loss-aversion",
     "reciprocity-trap",
     "availability-heuristic",
     "framing-effect",
@@ -82,6 +81,7 @@
     "bystander-effect",
     "fundamental-attribution-error",
     "halo-effect",
-    "spotlight-effect"
+    "spotlight-effect",
+    "loss-aversion"
   ]
 }
