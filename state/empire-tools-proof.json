@@ -1,7 +1,7 @@
 {
   "schema": "KHATTRI_EMPIRE_TOOLS_PROOF_V1",
-  "observed_at_utc": "2026-12-24T17:33:38+00:00",
-  "run_id": "51634458229",
+  "observed_at_utc": "2026-12-24T18:09:59+00:00",
+  "run_id": "51639472697",
   "working": [
     "router",
     "ffmpeg",
@@ -34,7 +34,9 @@
     "resolve_mcp",
     "voicestudio"
   ],
-  "failed": [],
+  "failed": [
+    "nemotron"
+  ],
   "not_added": [
     "wan",
     "audiocraft",
@@ -46,7 +48,10 @@
     "remotion_skills",
     "lygia",
     "claude_code",
-    "editroom"
+    "editroom",
+    "nemotron_ultra",
+    "infinall",
+    "veoaifree"
   ],
   "paid": false,
   "tools": [
@@ -60,10 +65,10 @@
         "ok": true,
         "facts": {
           "answer": "GREEN",
-          "seconds": 5.2,
+          "seconds": 3.5,
           "keys_used": 0
         },
-        "seconds": 23.0
+        "seconds": 15.8
       }
     },
     {
@@ -80,7 +85,7 @@
           "different_frames": 62,
           "packets_unchanged": 62
         },
-        "seconds": 0.8
+        "seconds": 0.6
       }
     },
     {
@@ -96,7 +101,7 @@
           "frames": 24,
           "different_frames": 24
         },
-        "seconds": 4.9
+        "seconds": 5.4
       }
     },
     {
@@ -112,7 +117,7 @@
           "frames": 30,
           "different_frames": 30
         },
-        "seconds": 30.8
+        "seconds": 29.2
       }
     },
     {
@@ -128,7 +133,7 @@
           "frames": 60,
           "different_frames": 60
         },
-        "seconds": 56.5
+        "seconds": 58.8
       }
     },
     {
@@ -144,7 +149,7 @@
           "frames": 60,
           "different_frames": 60
         },
-        "seconds": 56.5
+        "seconds": 58.8
       }
     },
     {
@@ -168,7 +173,7 @@
           ],
           "last_word_ends": 2.132
         },
-        "seconds": 170.6
+        "seconds": 141.1
       }
     },
     {
@@ -180,9 +185,9 @@
         "proof": "chatterbox",
         "ok": true,
         "facts": {
-          "speech_seconds": 2.08
+          "speech_seconds": 2.32
         },
-        "seconds": 169.4
+        "seconds": 177.3
       }
     },
     {
@@ -197,7 +202,7 @@
           "mcp_tools": 14,
           "picture_bytes": 41185
         },
-        "seconds": 17.5
+        "seconds": 17.0
       }
     },
     {
@@ -212,7 +217,7 @@
           "picture_bytes": 831,
           "gpu": false
         },
-        "seconds": 80.0
+        "seconds": 85.1
       }
     },
     {
@@ -227,7 +232,7 @@
           "read": "one,two",
           "websites_visited": 0
         },
-        "seconds": 3.4
+        "seconds": 3.2
       }
     },
     {
@@ -380,7 +385,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.4
+        "seconds": 8.2
       }
     },
     {
@@ -491,7 +496,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.4
+        "seconds": 8.2
       }
     },
     {
@@ -602,7 +607,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.4
+        "seconds": 8.2
       }
     },
     {
@@ -713,7 +718,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.4
+        "seconds": 8.2
       }
     },
     {
@@ -824,7 +829,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.4
+        "seconds": 8.2
       }
     },
     {
@@ -935,7 +940,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.4
+        "seconds": 8.2
       }
     },
     {
@@ -961,7 +966,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 16.0
+        "seconds": 13.7
       }
     },
     {
@@ -987,7 +992,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 16.0
+        "seconds": 13.7
       }
     },
     {
@@ -1013,7 +1018,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 16.0
+        "seconds": 13.7
       }
     },
     {
@@ -1039,7 +1044,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 16.0
+        "seconds": 13.7
       }
     },
     {
@@ -1065,7 +1070,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 16.0
+        "seconds": 13.7
       }
     },
     {
@@ -1091,7 +1096,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 16.0
+        "seconds": 13.7
       }
     },
     {
@@ -1107,7 +1112,7 @@
           "frames": 48,
           "different_frames": 48
         },
-        "seconds": 29.5
+        "seconds": 33.5
       }
     },
     {
@@ -1230,7 +1235,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.4
+        "seconds": 8.2
       }
     },
     {
@@ -1341,7 +1346,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.4
+        "seconds": 8.2
       }
     },
     {
@@ -1452,7 +1457,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.4
+        "seconds": 8.2
       }
     },
     {
@@ -1563,7 +1568,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.4
+        "seconds": 8.2
       }
     },
     {
@@ -1582,11 +1587,11 @@
         "ok": true,
         "facts": {
           "mcp_tools": 18,
-          "grade_bytes": 1513,
+          "grade_bytes": 1511,
           "colours_read_back": true,
           "resolve_was_open": false
         },
-        "seconds": 14.6
+        "seconds": 12.4
       }
     },
     {
@@ -1608,9 +1613,39 @@
           "voice": "KittenTTS",
           "heard_back": "The quiet mind sees every hidden door."
         },
-        "seconds": 234.7
+        "seconds": 209.5
       }
+    },
+    {
+      "id": "nemotron",
+      "name": "NVIDIA Nemotron 3.5 through OpenCode",
+      "status": "available",
+      "why": "answers without a key, card or account, but NVIDIA allows the free door for testing only and logs what is asked, so the daily work does not depend on it",
+      "proof": {
+        "proof": "nemotron",
+        "ok": false,
+        "reason": "no free Nemotron answered: {'opencode/nemotron-3.5-lightning-free': \"no answer: opencode', 'run', '--pure', '--format', 'json', '-m', 'opencode/nemotron-3.5-lightning-free', 'Reply with exactly one word: GREEN']' timed out after 240 seconds\", 'opencode/nemotron-3.5-super-vl-free': \"no answer: /opencode', 'run', '--pure', '--format', 'json', '-m', 'opencode/nemotron-3.5-super-vl-free', 'Reply with exactly one word: GREEN']' timed out after 240 seconds\"}",
+        "seconds": 489.6
+      }
+    },
+    {
+      "id": "nemotron_ultra",
+      "name": "NVIDIA Nemotron 3 Ultra",
+      "status": "refused",
+      "why": "OpenCode took its free copy away in autumn 2026; what is left (OpenRouter, NVIDIA) needs the owner's own free key, NVIDIA's free door is for testing only, and its 550B weights need several data centre GPUs"
+    },
+    {
+      "id": "infinall",
+      "name": "Infinall AI (the app in the Alphenex reel)",
+      "status": "refused",
+      "why": "free without a card for now, but only by hand in a browser with an account: its MCP door is not open yet, the offer has no end date, and its terms page does not say who owns what it makes"
+    },
+    {
+      "id": "veoaifree",
+      "name": "VEOaifree",
+      "status": "refused",
+      "why": "a website with no API whose terms forbid bots; it passes what is typed to third parties, and its claim of unlimited Claude Pro cannot be checked"
     }
   ],
-  "ok": true
+  "ok": false
 }
