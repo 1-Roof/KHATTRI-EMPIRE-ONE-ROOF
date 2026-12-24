@@ -1,6 +1,6 @@
 name: CH3 Shorts daily autopilot (fail-closed)
 
-# 24/7 end-to-end DeepTrace (CH3) Shorts pipeline:
+# 24/7 end-to-end Starlit Beyond Orbit (CH3) Shorts pipeline:
 #   1. ch3_live_feed.py (fetches real primary-source RSS item + SHA-256 snapshot evidence)
 #   2. ch3_readiness_gate.py + ch3_fact_check_gate.py + ch3_quality_gate.py
 #   3. ch3_asset_render_engine.py --cinema (1080x1920 24fps + exact owner-locked Kokoro narration)
@@ -187,7 +187,7 @@ jobs:
           python3 scripts/empire_free_gpu_bridge.py --prepare --channel ch3 --draft "$DRAFT_PATH" > runtime/ch3-autopilot/gpu-bridge.json
           cat runtime/ch3-autopilot/gpu-bridge.json
 
-      - name: Render 1080x1920 24fps DeepTrace Short with exact locked narration (self-heal retry + strict QC + dedup)
+      - name: Render 1080x1920 24fps Starlit Beyond Orbit Short with exact locked narration (self-heal retry + strict QC + dedup)
         id: render_dedup
         if: steps.gates.outputs.ready == 'true'
         run: |
@@ -268,7 +268,7 @@ jobs:
           cat runtime/ch3-autopilot/publish-result.json
           UPLOADED_VIDEO_PATH="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8")).get("uploaded_video_path") or sys.argv[2])' runtime/ch3-autopilot/publish-result.json "$VIDEO_PATH")"
           python3 scripts/telegram_render_dedup.py --record --channel ch3 --video "$UPLOADED_VIDEO_PATH" --draft "$DRAFT_PATH" --quality-verdict "PASS"
-          python3 scripts/empire_event_notifier.py --lane "CH3 (DeepTrace)" --event "24x7 Short Auto-Published" --summary "Bhai DeepTrace ka naya sourced Short auto-upload ho gaya!" --status OK | tee /tmp/notify.json
+          python3 scripts/empire_event_notifier.py --lane "CH3 (Starlit Beyond Orbit)" --event "24x7 Short Auto-Published" --summary "Bhai Starlit Beyond Orbit ka naya sourced Short auto-upload ho gaya!" --status OK | tee /tmp/notify.json
           # Delivery receipt: the notifier always exits 0, so telegram.sent is
           # the only honest signal (same idiom as the trading GO ping block).
           python3 - <<'NOTIFYCHK'
@@ -324,7 +324,7 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           GMAIL_RECIPIENT: ${{ secrets.GMAIL_RECIPIENT }}
         run: |
-          python3 scripts/empire_event_notifier.py --lane "CH3 (DeepTrace)" --event "Pipeline Error" --summary "Run ${{ github.run_id }} fail hua — Watchdog auto-heal check kar raha hai." --status ERROR | tee /tmp/notify.json
+          python3 scripts/empire_event_notifier.py --lane "CH3 (Starlit Beyond Orbit)" --event "Pipeline Error" --summary "Run ${{ github.run_id }} fail hua — Watchdog auto-heal check kar raha hai." --status ERROR | tee /tmp/notify.json
           python3 - <<'NOTIFYCHK'
           import json
           try:
@@ -477,11 +477,22 @@ jobs:
               -c:v libx264 -crf 31 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -movflags +faststart \
               runtime/preview.mp4
             mv runtime/preview.mp4 "$VIDEO_PATH"
-            EXTRA="state/ch3-frame-evidence/latest.jpg state/ch3-frame-evidence/source-first-frame.jpg ch3/production/rendered/CH3-DAILY-LATEST.mp4"
+            # One preview a day. It travels with its manifest and frame strips so
+            # the four always describe the same video; every run's full video
+            # stays in the run artifact.
+            AGE=$(git show HEAD:ch3/production/first-asset-manifest.json 2>/dev/null | python3 -c "
+          import datetime, json, sys
+          made = datetime.datetime.fromisoformat(json.load(sys.stdin)['produced_at_utc'].replace('Z', '+00:00'))
+          print(int((datetime.datetime.now(datetime.timezone.utc) - made).total_seconds() // 3600))" || echo 99)
+            if [ "$AGE" -ge 20 ]; then
+              EXTRA="state/ch3-frame-evidence/latest.jpg state/ch3-frame-evidence/source-first-frame.jpg ch3/production/first-asset-manifest.json ch3/production/rendered/CH3-DAILY-LATEST.mp4"
+            else
+              echo "::notice::CH3 preview in git is ${AGE}h old; this video stays in the run artifact only"
+            fi
           else
             echo "render outcome=${{ steps.render_dedup.outcome }}; skipping rendered-video & strip persist"
           fi
-          FILES="state/ch3-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json state/voice-theme-heal-log.json state/ch3-tts-last-error.json state/ch3-live-fetch-verification.json ch3/production/first-asset-manifest.json ch3/production/daily/CH3-DAILY-LATEST.json config/ch3-trend-signals.json ch3/production/drafts/CH3-DRAFT-001.json state/ch3-publish-latest.json config/ch3-content-direction.json"
+          FILES="state/ch3-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json state/voice-theme-heal-log.json state/ch3-tts-last-error.json state/ch3-live-fetch-verification.json ch3/production/daily/CH3-DAILY-LATEST.json config/ch3-trend-signals.json ch3/production/drafts/CH3-DRAFT-001.json state/ch3-publish-latest.json config/ch3-content-direction.json"
           # One precise exception to the always-persist rule: YouTube's daily
           # upload cap (uploadLimitExceeded, HTTP 400 -- observed 2026-12-14,
           # ten uploads deep) is external and resets within hours, so burning

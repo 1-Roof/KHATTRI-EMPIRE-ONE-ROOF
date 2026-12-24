@@ -71,7 +71,7 @@ class Ch3LiveFeedAndPublishTests(unittest.TestCase):
 
             draft1 = json.loads((root / res1["draft_path"]).read_text(encoding="utf-8"))
             self.assertEqual(draft1["caption"].splitlines()[0], draft1["hook"])
-            self.assertIn("report", draft1["hook"].casefold())
+            self.assertNotIn("report", draft1["hook"].casefold())  # a story, not a news desk
             self.assertIn("Artemis II", draft1["hook"])
             self.assertNotIn("you need to see", draft1["hook"].casefold())
             seo = draft1["caption_seo"]

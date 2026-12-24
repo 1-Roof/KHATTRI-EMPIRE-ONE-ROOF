@@ -464,11 +464,9 @@ class TopicDirectionTests(unittest.TestCase):
         self.assertNotIn("NASA Breaking", non_null)
         self.assertTrue(all(f"Participants will mine" not in q or i == 1 for i, q in enumerate(queries)))
 
-    def test_in_video_channel_name_is_deep_trace_not_research_desk(self):
-        # Owner (2026-12-14): "deep trace channel name, not ch3 research desk,
-        # in video". Every drawn/spoken shot string and the published
-        # description copy must carry Deep Trace; the retired brand must not
-        # survive anywhere a viewer can see or hear it.
+    def test_in_video_channel_name_is_starlit_beyond_orbit(self):
+        # Owner 2026-12-18 and the master direction: Starlit Beyond Orbit. The
+        # two retired names must not survive where a viewer can see or hear them.
         draft = feed.build_ch3_draft_from_item({
             "title": "NASA Data to Discovery Challenge",
             "url": "https://www.nasa.gov/news/data-to-discovery",
@@ -486,18 +484,29 @@ class TopicDirectionTests(unittest.TestCase):
                 self.assertNotIn("Research Desk", text, f"shot {shot.get('shot_id')} {field}: {text!r}")
                 self.assertNotIn("CH3 DESK", text.upper(), f"shot {shot.get('shot_id')} {field}: {text!r}")
         cta = draft["shots"][-1]
-        self.assertEqual(cta["on_screen"], "FOLLOW DEEP TRACE")
-        self.assertIn("Deep Trace", cta["narration"])
-        # Published description: Deep Trace brand, platform disclosure intact,
+        self.assertEqual(cta["on_screen"], "STARLIT BEYOND ORBIT")
+        self.assertIn("Starlit Beyond Orbit", cta["narration"])
+        # Published description: channel name, platform disclosure intact,
         # and the SEO bundle must not re-append the retired brand or its
         # hashtags (profile brand_name/hashtag rows are not in the scoped
         # allowlist, so the guard has to hold at composition time).
         published = str(draft["caption"])
-        self.assertIn("Produced by Deep Trace", published)
+        self.assertIn("Produced by Starlit Beyond Orbit", published)
         self.assertIn("disclosed AI", published)  # required platform disclosure
         self.assertNotIn("CH3 Research Desk", published)
         self.assertNotIn("#CH3ResearchDesk", published)
-        self.assertIn("#DeepTrace", published)
+        self.assertIn("#StarlitBeyondOrbit", published)
+        self.assertNotIn("deeptrace", json.dumps(draft).lower().replace(" ", ""))
+
+    def test_sky_stories_come_before_policy_news(self):
+        policy = {"title": "Europe pushing for greater autonomy in space", "url": "https://a.example/1",
+                  "source_name": "Space.com", "summary": "A decision."}
+        sky = {"title": "A dying star lights up its nebula", "url": "https://a.example/2",
+               "source_name": "Space.com", "summary": "The star shed its shell."}
+        with tempfile.TemporaryDirectory() as tmp:
+            first = feed.pick_unseen_item([policy, sky], Path(tmp))
+            second = feed.pick_unseen_item([policy, sky], Path(tmp))
+        self.assertEqual([first["url"], second["url"]], [sky["url"], policy["url"]])
 
 
 class SourceUrlOverrideTests(unittest.TestCase):
