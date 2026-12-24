@@ -335,6 +335,28 @@ class ReviewTests(unittest.TestCase):
                     review.one(video, "ch3", None, state)
                 self.assertEqual("earlier" in run.call_args.kwargs, reused)
 
+    def test_a_lite_pass_waits_for_a_flash(self):
+        lite = review.MODELS[-1]
+        kept = {n: {"verdict": "pass", "finding": "the lite model liked it", "model": lite} for n in review.av.VIEWS}
+        kept["story"] = {"verdict": "fail", "finding": "the lite model saw a fault", "model": lite}
+
+        def ask(clip, question, _seconds, model):
+            bad = clip.name == "control.mp4" or "channel brief" in question
+            return dict(self.GOOD, model=model, verdict="fail" if bad else "pass")
+
+        def run(answer):
+            with mock.patch.object(review, "control_clip", side_effect=lambda _v, out: out), \
+                    mock.patch.object(review, "small_copy", side_effect=lambda _v, out: out):
+                return review.five_views(Path("x.mp4"), "instagram", 30.0, answer, kept)
+        away = run(mock.Mock(side_effect=RuntimeError("m: http_429")))
+        self.assertEqual(away["state"], "INCOMPLETE")
+        self.assertEqual(sum(v["verdict"] == "pass" for v in away["views"].values()), 0)
+        review.RESTING.clear()
+        checked = run(ask)
+        self.assertEqual(checked["state"], "DONE")
+        self.assertEqual({n: v["verdict"] for n, v in checked["views"].items()},
+                         {"picture": "pass", "sound": "pass", "story": "fail", "reference_match": "fail", "outsider": "pass"})
+
     def test_no_answer_is_not_called_an_untrusted_reviewer(self):
         result = self.views(mock.Mock(side_effect=RuntimeError("m: http_503")))
         self.assertEqual(result["state"], "INCOMPLETE")
