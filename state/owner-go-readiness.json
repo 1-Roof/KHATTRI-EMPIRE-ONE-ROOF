@@ -1,25 +1,23 @@
 {
  "schema": "OWNER_GO_READINESS_V1",
- "checked_at_utc": "2026-12-24T14:26:46+00:00",
+ "checked_at_utc": "2026-12-24T18:20:54+00:00",
  "go_record": "NOT_GIVEN",
  "ready": false,
  "may_ask_owner": false,
- "passed": 2,
+ "passed": 3,
  "total": 8,
  "checks": {
   "orchestrator_and_every_lane_live": {
    "ok": false,
    "open": [
-    "CH2=FAILING",
-    "TOKEN=FAILING"
+    "CH2=FAILING"
    ]
   },
   "always_on_lanes_silent_under_3h": {
    "ok": false,
    "open": [
-    "ORCHESTRATOR=6.1h",
-    "SNAPSHOT=3.9h",
-    "KEEPALIVE=7.5h",
+    "ORCHESTRATOR=5.1h",
+    "KEEPALIVE=4.9h",
     "AUTO-OPS=5.2h"
    ]
   },
@@ -60,8 +58,8 @@
    ]
   },
   "every_login_healthy": {
-   "ok": false,
-   "open": "4/6"
+   "ok": true,
+   "open": []
   },
   "publish_lock_still_closed": {
    "ok": true,

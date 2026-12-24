@@ -1,10 +1,10 @@
 {
   "schema": "EMPIRE_TOKEN_LIFECYCLE_STATE_V1",
-  "checked_at_utc": "2026-12-24T06:38:55+00:00",
-  "ok": false,
+  "checked_at_utc": "2026-12-24T17:55:29+00:00",
+  "ok": true,
   "configured_count": 6,
-  "healthy_count": 4,
-  "failed_count": 2,
+  "healthy_count": 6,
+  "failed_count": 0,
   "expiring_count": 0,
   "lanes": {
     "CH1": {
@@ -23,16 +23,14 @@
       "mode": "ACTIVE_REFRESHED"
     },
     "Instagram": {
-      "ok": false,
+      "ok": true,
       "configured": true,
-      "mode": "PROFILE_VERIFY_FAILED_HTTP_400",
-      "detail": "{\"error\": \"{\\\"error\\\":{\\\"message\\\":\\\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\\\",\\\"code\\\":190,\\\"type\\\":\\\"OAuthException\\\",\\\"error_subcode\\\":460,\\\"fbtrace_id\\\":\\\"ADxGi_Q-n8-8HLOFfwB"
+      "mode": "PERMANENT_LIFETIME"
     },
     "Facebook": {
-      "ok": false,
+      "ok": true,
       "configured": true,
-      "mode": "PROFILE_VERIFY_FAILED_HTTP_400",
-      "detail": "{\"error\": \"{\\\"error\\\":{\\\"message\\\":\\\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\\\",\\\"type\\\":\\\"OAuthException\\\",\\\"code\\\":190,\\\"error_subcode\\\":460,\\\"fbtrace_id\\\":\\\"AjJo8GS7ZM3bM1Bg9XI"
+      "mode": "PERMANENT_LIFETIME"
     },
     "Telegram": {
       "ok": true,
