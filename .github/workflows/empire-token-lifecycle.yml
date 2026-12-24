@@ -12,7 +12,12 @@ name: Khattri Empire 24x7 Lifetime Token Auto-Renew & Health
 on:
   schedule:
     - cron: "30 */12 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      facebook_login:
+        description: "Sirf Facebook/Instagram login"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -22,7 +27,27 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  facebook_login:
+    if: ${{ inputs.facebook_login }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - env:
+          IG_GRAPH_ACCESS_TOKEN: ${{ secrets.IG_GRAPH_ACCESS_TOKEN }}
+          IG_BUSINESS_ACCOUNT_ID: ${{ secrets.IG_BUSINESS_ACCOUNT_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          META_CLIENT_TOKEN: ${{ secrets.META_CLIENT_TOKEN }}
+          GH_SECRETS_SYNC_TOKEN: ${{ secrets.GH_SECRETS_SYNC_TOKEN }}
+        run: python3 -B scripts/meta_login.py
+
   token_lifecycle:
+    if: ${{ !inputs.facebook_login }}
     name: Refresh & verify all 5 channel tokens (lifetime heartbeat)
     runs-on: ubuntu-latest
     timeout-minutes: 5

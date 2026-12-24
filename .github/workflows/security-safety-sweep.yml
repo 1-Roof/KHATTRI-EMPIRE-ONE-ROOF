@@ -206,7 +206,9 @@ jobs:
                               "tool": row.get("tool_name") or (row.get("tool") or {}).get("name"),
                               "state": row.get("state"),
                               "path": (inst.get("location") or {}).get("path"),
+                              "line": (inst.get("location") or {}).get("start_line"),
                           })
+                      print("::notice title=lines::" + "; ".join(f"{d['number']}={d['path']}:{d['line']}" for d in details))
                       state["code_scanning_alert_details"] = details
                       by_rule = {}
                       for d in details:
