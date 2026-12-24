@@ -21,6 +21,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: ./.github/actions/private-workspace
+        with:
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
@@ -62,7 +65,7 @@ jobs:
           PY
 
       - name: Persist report state on main [skip ci]
-        if: ${{ always() && github.ref_name == 'main' }}
+        if: ${{ always() && github.ref_name == 'arena/d436ed1d-khattri-empire-one-roof' }}
         run: |
           set -euo pipefail
           git config user.name "khattri-empire-bot"

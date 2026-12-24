@@ -37,8 +37,11 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: ./.github/actions/private-workspace
         with:
-          fetch-depth: 0
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
+          history: true
+
       - name: Restore notification governor state
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
@@ -65,7 +68,7 @@ jobs:
       # step below commits. A dead feed writes a feedless receipt and never
       # invents a price. Outside the session hour it skips cleanly.
       - name: Paper session receipt (paper mode only)
-        if: ${{ github.ref_name == 'main' && inputs.dry_run != true }}
+        if: ${{ github.ref_name == 'arena/d436ed1d-khattri-empire-one-roof' && inputs.dry_run != true }}
         run: |
           set -euo pipefail
           python3 - > /tmp/paper-session.json <<'PY'
@@ -174,7 +177,7 @@ jobs:
           cat /tmp/paper-session.json
 
       - name: Persist any repair on main
-        if: ${{ github.ref_name == 'main' }}
+        if: ${{ github.ref_name == 'arena/d436ed1d-khattri-empire-one-roof' }}
         run: |
           set -euo pipefail
           git add -A

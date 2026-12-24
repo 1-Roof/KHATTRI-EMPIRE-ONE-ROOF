@@ -22,7 +22,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 0
+      - uses: ./.github/actions/private-workspace
+        with:
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
+          history: true
 
       - name: Public surface scan (tracked tree, values never printed)
         id: surface
@@ -305,10 +308,11 @@ jobs:
 
       - name: Upload sweep report
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        uses: ./.github/actions/private-workspace
         with:
+          mode: keep
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
           name: security-safety-sweep-${{ github.run_id }}
           path: |
             state/security-safety-sweep-report.json
             state/security-settings-sweep.json
-          retention-days: 90

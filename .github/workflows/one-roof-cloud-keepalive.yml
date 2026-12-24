@@ -26,6 +26,9 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: ./.github/actions/private-workspace
+        with:
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
 
       - name: Probe and record
         run: |
@@ -33,7 +36,7 @@ jobs:
           python3 -B scripts/one_roof_keepalive.py --write state/one-roof-keepalive.json
 
       - name: Persist the probe record
-        if: ${{ always() && github.ref_name == 'main' }}
+        if: ${{ always() && github.ref_name == 'arena/d436ed1d-khattri-empire-one-roof' }}
         run: |
           set -euo pipefail
           python3 -B scripts/git_persist_state.py \
