@@ -2,7 +2,10 @@ from __future__ import annotations
 
 import base64
 import json
+import math
 import os
+import struct
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -655,6 +658,84 @@ class DialogueMixTests(unittest.TestCase):
             out = root / "out.mp4"
             render(frames, [1.0, 1.0], False, out, [{"voice": "v.wav"}, {}])
             self.assertTrue(out.is_file() and out.stat().st_size > 50_000)
+
+    def test_spoken_line_holds_the_pose_until_it_is_said(self):
+        """A {"line", "speaker"} voice is recorded at render time and the pose waits for it."""
+        import wave
+        from unittest import mock
+        from PIL import Image
+        from scripts import ig_framebyframe_engine as engine
+
+        said = []
+
+        def fake_voice(line, speaker, out):
+            said.append((line, speaker))
+            tone = b"".join(struct.pack("<h", int(9000 * math.sin(i / 35))) for i in range(48000 * 2))
+            with wave.open(str(out), "wb") as fh:
+                fh.setnchannels(1)
+                fh.setsampwidth(2)
+                fh.setframerate(48000)
+                fh.writeframes(tone)
+            return "edge_tts:test"
+
+        with tempfile.TemporaryDirectory() as tmp:
+            frame = Path(tmp) / "a.jpg"
+            Image.new("RGB", (270, 480), (120, 80, 40)).save(frame)
+            out = Path(tmp) / "out.mp4"
+            with mock.patch.object(engine, "_speak", side_effect=fake_voice):
+                made = engine.render([frame], [0.5], False, out, [{"voice": {"line": "Chal meri naav", "speaker": "boy"}}])
+            self.assertEqual(said, [("Chal meri naav", "boy")])
+            self.assertGreaterEqual(made["duration_seconds"], 2.4)
+            self.assertEqual(made["dialogue"], ["edge_tts:test"])
+            self.assertEqual(list(Path(tmp).glob("_line*")), [])
+
+    def test_no_voice_means_no_reel(self):
+        """The owner wants dialogue in the scene: a missing voice stops the render."""
+        from unittest import mock
+        from scripts import ig_framebyframe_engine as engine
+
+        class Dead:
+            def __init__(self, *args, **kwargs):
+                raise OSError("offline")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            with mock.patch.dict(sys.modules, {"edge_tts": mock.Mock(Communicate=Dead)}):
+                with self.assertRaises(RuntimeError):
+                    engine._speak("Arre", "man", Path(tmp) / "x.mp3")
+
+    def test_boat_leaves_clean_water_behind_and_travels(self):
+        import numpy as np
+        from scripts import ig_framebyframe_engine as engine
+
+        folder = ROOT / "instagram/production/keyframes/ig-healing-paperboat-01"
+        scene = next(s for s in json.loads((folder / "scenes.json").read_text(encoding="utf-8")) if s["frame"] == "b2.jpg")
+        boat = engine._Afloat(scene["float"], folder, scene["hold"])
+        pose = np.asarray(engine._load(folder / "b2.jpg"), dtype=np.float32)
+        clean = boat.clear(pose.copy())
+        middle = (slice(1465, 1505), slice(600, 660))
+        self.assertGreater(np.abs(clean[middle] - pose[middle]).mean(), 25, "the painted boat is still there")
+        start = np.abs(boat.draw(clean.copy(), 0, 0) - clean).sum(axis=(1, 2))
+        end = np.abs(boat.draw(clean.copy(), 10_000, 0) - clean).sum(axis=(1, 2))
+        self.assertGreater(end.argmax() - start.argmax(), 40, "the boat did not travel")
+
+    def test_sway_moves_one_spot_and_nothing_else(self):
+        import numpy as np
+        from scripts import ig_framebyframe_engine as engine
+
+        rng = np.random.default_rng(1)
+        frame = rng.uniform(0, 255, (engine.SIZE[1], engine.SIZE[0], 3)).astype(np.float32)
+        moved = engine._sway(frame, 20, [[0.5, 0.5, 0.05, 4, 4, 3.0]])
+        self.assertGreater(np.abs(moved - frame)[940:980, 520:560].mean(), 5)
+        self.assertEqual(np.abs(moved - frame)[:600].max(), 0)
+        self.assertEqual(np.abs(moved - frame)[:, :300].max(), 0)
+
+    def test_every_painted_topic_speaks_inside_the_scene(self):
+
+        for plan in sorted((ROOT / "instagram/production/keyframes").glob("*/scenes.json")):
+            with self.subTest(plan.parent.name):
+                spoken = [s for s in json.loads(plan.read_text(encoding="utf-8")) if s.get("voice")]
+                self.assertGreaterEqual(len(spoken), 3)
+                self.assertTrue(all(s.get("caption") for s in spoken), "a spoken line needs its caption")
 
 
 def ig_engine():

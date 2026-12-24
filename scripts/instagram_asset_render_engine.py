@@ -1382,7 +1382,8 @@ def painted_scenes_path(root: Path, topic_id: Any) -> Path | None:
 def render_painted_reel(spec: Path, out_path: Path) -> dict[str, Any]:
     """Play a topic's painted poses with the frame-by-frame engine.
 
-    Text and rain/piano sound only: this path has no voice-over.
+    No narrator. Characters may speak inside the scene (`voice` in scenes.json);
+    the rest is rain, piano and the captions.
     """
     import importlib
 
@@ -1394,13 +1395,14 @@ def render_painted_reel(spec: Path, out_path: Path) -> dict[str, Any]:
     try:
         engine = importlib.import_module("scripts.ig_framebyframe_engine")
         holds = [float(s["hold"]) for s in scenes]
-        engine.render([spec.parent / s["frame"] for s in scenes], holds, False, out_path, scenes)
+        made = engine.render([spec.parent / s["frame"] for s in scenes], holds, False, out_path, scenes)
     except Exception as exc:  # noqa: BLE001 - reported, never degraded to a slideshow
         return {"ok": False, "reason": f"painted_reel_failed:{type(exc).__name__}:{exc}"[:400]}
     return {
         "ok": True, "video_path": str(out_path), "bytes": out_path.stat().st_size,
-        "fps": engine.FPS, "duration_seconds": round(sum(holds), 3), "used_tts": False,
-        "tts_provider": "none", "visual_sources": ["painted_pose"] * len(scenes),
+        "fps": engine.FPS, "duration_seconds": made["duration_seconds"],
+        "used_tts": any(p != "recorded" for p in made["dialogue"]),
+        "tts_provider": ",".join(sorted(set(made["dialogue"]))) or "none", "dialogue_lines": len(made["dialogue"]), "visual_sources": ["painted_pose"] * len(scenes),
         "layout_mode": "painted_frame_by_frame", "authorizes_publish": False,
     }
 

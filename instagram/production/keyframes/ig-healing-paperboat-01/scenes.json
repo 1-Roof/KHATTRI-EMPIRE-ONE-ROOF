@@ -1,91 +1,10 @@
 [
- {
-  "rain": 1.6,
-  "lamp": [
-   0.857,
-   0.165
-  ],
-  "frame": "a1.jpg",
-  "hold": 3,
-  "caption": "POV: you are 26 and tired of being strong",
-  "steam": [
-   0.555,
-   0.585
-  ]
- },
- {
-  "rain": 1.6,
-  "lamp": [
-   0.857,
-   0.165
-  ],
-  "frame": "a2.jpg",
-  "hold": 2.4,
-  "xfade": 0.9,
-  "steam": [
-   0.555,
-   0.585
-  ]
- },
- {
-  "frame": "b1.jpg",
-  "ripple_top": 0.8,
-  "steam": null,
-  "rain": 0.9,
-  "hold": 2.8,
-  "caption": "Then you remember this boy",
-  "xfade": 0.07
- },
- {
-  "frame": "b2.jpg",
-  "ripple_top": 0.8,
-  "steam": null,
-  "rain": 0.9,
-  "hold": 2.2,
-  "xfade": 0,
-  "caption": "One paper boat was enough",
-  "caption_top": 0.07
- },
- {
-  "frame": "b4.jpg",
-  "ripple_top": 0.8,
-  "steam": null,
-  "rain": 0.9,
-  "hold": 0.3,
-  "xfade": 0,
-  "caption": "One paper boat was enough",
-  "caption_top": 0.07
- },
- {
-  "frame": "b3.jpg",
-  "ripple_top": 0.8,
-  "steam": null,
-  "rain": 0.9,
-  "hold": 1.7,
-  "xfade": 0.8,
-  "caption": "One paper boat was enough",
-  "caption_top": 0.07
- },
- {
-  "rain": 1.6,
-  "lamp": [
-   0.857,
-   0.165
-  ],
-  "frame": "a4.jpg",
-  "hold": 2.8,
-  "xfade": 0.5,
-  "steam": null
- },
- {
-  "rain": 1.6,
-  "lamp": [
-   0.857,
-   0.165
-  ],
-  "frame": "a3.jpg",
-  "hold": 4.2,
-  "caption": "He never left. When did you last float one?",
-  "steam": null
- }
+ {"rain": 1.6, "lamp": [0.857, 0.165], "frame": "a1.jpg", "hold": 3, "caption": "POV: you are 26 and tired of being strong", "steam": [0.555, 0.585], "sway": [[0.75, 0.6, 0.1, 0, 2.6, 3.6], [0.66, 0.47, 0.05, 2.2, 0.8, 2.7], [0.11, 0.64, 0.09, 4.5, 1.5, 3.1]], "xfade": 0.13},
+ {"rain": 1.6, "lamp": [0.857, 0.165], "frame": "a2.jpg", "hold": 2.4, "xfade": 0.9, "steam": [0.555, 0.585], "sway": [[0.75, 0.6, 0.1, 0, 2.6, 3.6], [0.66, 0.47, 0.05, 2.2, 0.8, 2.7], [0.11, 0.64, 0.09, 4.5, 1.5, 3.1]], "caption": "Arre... ye kaagaz ki naav?", "voice": {"line": "अरे... ये कागज़ की नाव?", "speaker": "man"}},
+ {"frame": "b1.jpg", "ripple_top": 0.76, "steam": null, "rain": 0.9, "hold": 2.4, "caption": "Then you remember this boy", "xfade": 0.07, "sway": [[0.27, 0.17, 0.07, 4, 1.5, 2.9], [0.24, 0.73, 0.07, 3.5, 1.2, 2.6]]},
+ {"frame": "b2.jpg", "ripple_top": 0.76, "steam": null, "rain": 0.9, "hold": 2.2, "xfade": 0, "caption": "Chal meri naav, samundar tak jaana!", "caption_top": 0.07, "sway": [[0.27, 0.17, 0.07, 4, 1.5, 2.9], [0.24, 0.73, 0.07, 3.5, 1.2, 2.6]], "voice": {"line": "चल मेरी नाव, समुंदर तक जाना!", "speaker": "boy"}, "float": {"from": "b2.jpg", "outline": [[552, 1431], [602, 1455], [618, 1431], [641, 1471], [697, 1451], [665, 1524], [600, 1519], [579, 1508]], "anchor": [630, 1522], "clean": [["b3.jpg", 530, 1415, 725, 1600]], "start": [630, 1522, 1.0], "end": [622, 1600, 1.18]}},
+ {"frame": "b4.jpg", "ripple_top": 0.76, "steam": null, "rain": 0.9, "hold": 0.3, "xfade": 0.07, "caption": "Chal meri naav, samundar tak jaana!", "caption_top": 0.07, "sway": [[0.27, 0.17, 0.07, 4, 1.5, 2.9], [0.24, 0.73, 0.07, 3.5, 1.2, 2.6]], "float": {"from": "b2.jpg", "outline": [[552, 1431], [602, 1455], [618, 1431], [641, 1471], [697, 1451], [665, 1524], [600, 1519], [579, 1508]], "anchor": [630, 1522], "clean": [["b3.jpg", 530, 1415, 725, 1600]], "start": [622, 1600, 1.18], "end": [621, 1612, 1.21]}},
+ {"frame": "b3.jpg", "ripple_top": 0.76, "steam": null, "rain": 0.9, "hold": 2.2, "xfade": 0.8, "caption": "One paper boat was enough", "caption_top": 0.07, "sway": [[0.27, 0.17, 0.07, 4, 1.5, 2.9], [0.24, 0.73, 0.07, 3.5, 1.2, 2.6]], "float": {"from": "b2.jpg", "outline": [[552, 1431], [602, 1455], [618, 1431], [641, 1471], [697, 1451], [665, 1524], [600, 1519], [579, 1508]], "anchor": [630, 1522], "clean": [["b2.jpg", 575, 1185, 690, 1255]], "start": [621, 1612, 1.21], "end": [600, 1735, 1.6]}},
+ {"rain": 1.6, "lamp": [0.857, 0.165], "frame": "a4.jpg", "hold": 2.8, "xfade": 0.13, "steam": null, "sway": [[0.75, 0.6, 0.1, 0, 2.6, 3.6], [0.66, 0.47, 0.05, 2.2, 0.8, 2.7], [0.11, 0.64, 0.09, 4.5, 1.5, 3.1]], "caption": "Tu ab bhi yahin hai, yaar.", "voice": {"line": "तू अब भी यहीं है, यार।", "speaker": "man"}},
+ {"rain": 1.6, "lamp": [0.857, 0.165], "frame": "a3.jpg", "hold": 4.2, "caption": "He never left. When did you last float one?", "steam": null, "sway": [[0.75, 0.6, 0.1, 0, 2.6, 3.6], [0.66, 0.47, 0.05, 2.2, 0.8, 2.7], [0.11, 0.64, 0.09, 4.5, 1.5, 3.1]]}
 ]
