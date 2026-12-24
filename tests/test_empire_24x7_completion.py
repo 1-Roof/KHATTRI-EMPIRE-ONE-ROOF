@@ -212,6 +212,17 @@ class GateSweepTests(unittest.TestCase):
             self.assertEqual(cycle.red_videos(path), [
                 {"video_of": "ch3", "failed": ["story", "audio_gate"], "maker": "m", "checker": "c"}])
 
+    def test_the_registry_tells_the_real_schedule(self):
+        registry = json.loads((ROOT / "config/pipeline-registry.json").read_text(encoding="utf-8"))
+        cron = r"[\d*,/-]+(?: [\d*,/-]+){4}"
+        checked = 0
+        for name, row in registry["current_workflows"].items():
+            if re.fullmatch(cron, str(row.get("schedule"))):
+                real = re.findall(rf"cron: [\"']({cron})[\"']", (WORKFLOWS / name).read_text(encoding="utf-8"))
+                self.assertIn(row["schedule"], real, name)
+                checked += 1
+        self.assertGreater(checked, 5)
+
     def test_gates_never_see_a_secret(self):
         seen = {}
 
