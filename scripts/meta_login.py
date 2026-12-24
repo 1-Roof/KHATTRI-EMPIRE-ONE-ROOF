@@ -160,6 +160,17 @@ def main() -> int:
         _say("error", "Facebook login: key refused",
              (str(exc), f"META_APP_SECRET app {_app_id()} ka hona chahiye"))
         return 1
+    if os.environ.get("GITHUB_REF_NAME") != "main":  # probe
+        import re
+        for who, scope in (("secret", ",".join(SCOPES)), ("secret", "")):
+            body = urllib.parse.urlencode({"access_token": f"{_app_id()}|{_env('META_APP_SECRET')}", "scope": scope}).encode()
+            try:
+                got = json.loads(urllib.request.urlopen(f"{GRAPH}/device/login", body, timeout=20).read())
+                print(f"::notice title=probe::scopes={bool(scope)} answer keys {sorted(got)} expires {got.get('expires_in')}")
+            except urllib.error.HTTPError as exc:
+                e = json.loads(exc.read()).get("error") or {}
+                print("::warning title=probe::", bool(scope), exc.code, e.get("code"), e.get("error_subcode"), re.sub(r"\\|[0-9a-f]{16,}", "|x", str(e.get("message")))[:300])
+        return 0
     text = _pasted()
     if not text:
         problem = working_login()
