@@ -1,65 +1,64 @@
 {
  "schema": "AV_AUTO_REVIEW_V1",
- "updated_at_utc": "2026-12-24T10:49:47+00:00",
+ "updated_at_utc": "2026-12-24T11:44:13+00:00",
  "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
  "latest": {
   "ch3": {
    "lane": "ch3",
    "video": "review-copy.mp4",
-   "video_sha256": "16d535e1e89df2a9be400758c44e70d6f12deb28e2e4fb978ff664c41d8fb7b5",
-   "reviewed_at_utc": "2026-12-24T10:34:53+00:00",
+   "video_sha256": "724f2309dda7efc78c949ef8182f2a28b2b07130cc6105e4823525678f5ed5bd",
+   "reviewed_at_utc": "2026-12-24T11:32:20+00:00",
    "review_rule": 2,
    "ok": false,
-   "review_state": "DONE",
-   "review_note": null,
+   "review_state": "INCOMPLETE",
+   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429, gemini-3.5-flash-lite: http_503, gemini-3.1-flash-lite: http_503",
    "fooled_models": [],
-   "views_passed": 3,
+   "views_passed": 0,
    "views": {
     "picture": {
-     "verdict": "pass",
-     "finding": "The video starts with an AI-generated scene of a person looking at photos. It transitions to graphics showing text with a moon background. The audio and subtitles match throughout.",
+     "verdict": "provisional",
+     "finding": "The video is a well-produced, informative short about the BepiColombo mission. It uses clear, readable text overlays and relevant animations to explain the mission's details. The audio is clear and matches the text perfectly.",
      "timestamps": [
-      0.0,
-      5.0,
-      9.0
+      37.0
      ],
      "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.1-flash-lite"
     },
     "sound": {
-     "verdict": "fail",
-     "finding": "The video features a clear synthetic text-to-speech voiceover throughout the narration. Synthetic or robotic voice narration does not meet quality standards.",
+     "verdict": "provisional",
+     "finding": "The video is a short, informative clip about the BepiColombo mission. The audio is clear and consistent throughout, with no issues such as robotic voices, mumbling, or sound imbalances.",
      "timestamps": [
       0.0,
-      28.0
+      36.0
      ],
-     "fix": "Replace the synthetic AI voiceover with a natural human voice recording.",
-     "model": "gemini-3.5-flash"
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
     },
     "story": {
-     "verdict": "pass",
-     "finding": "The video provides a clear and concise guide on how to watch the last supermoon of the year, directing viewers to the original source for more information. It effectively uses animation to illustrate the topic and maintains a professional tone throughout.",
+     "verdict": "provisional",
+     "finding": "The video provides a concise and informative overview of the BepiColombo mission, detailing its objective to study Mercury with two independent spacecraft after an eight-year journey. The clear narration and visual aids effectively communicate the mission's significance and the collaborative effort between ESA and JAXA.",
      "timestamps": [
-      28.0
+      0.0,
+      36.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "reference_match": {
-     "verdict": "fail",
-     "finding": "The video uses AI-generated animations and a narrator to explain a news story about a supermoon. This style is informative and journalistic, which does not align with the 'dreamy, mysterious, cinematic space story' requirement of the channel brief.",
+     "verdict": "provisional",
+     "finding": "The video is a short, informative clip about the BepiColombo mission to Mercury. It uses animated graphics and a voiceover to explain the mission, adhering to the requested style and avoiding any NASA-related content.",
      "timestamps": [
       0.0,
-      28.0
+      36.0
      ],
-     "fix": "Use cinematic, high-quality footage of space with a mysterious, ambient soundtrack instead of AI-generated animations and narration.",
+     "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "outsider": {
-     "verdict": "pass",
-     "finding": "The video is a short, informative clip about a celestial event. The narrator provides clear instructions and cites the source of the information. I would stay until the end because the content is concise and helpful.",
+     "verdict": "provisional",
+     "finding": "The video is a short, informative clip about the BepiColombo mission to Mercury. It uses clear, concise text and simple animations to explain the mission's goal and status. The narration is easy to follow and the overall presentation is professional.",
      "timestamps": [
-      28.0
+      36.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
@@ -91,7 +90,7 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 28.33,
+    "seconds": 36.75,
     "size": [
      1080,
      1920
@@ -103,12 +102,28 @@
     "silent": [],
     "frozen": [
      [
-      12.88,
-      13.67
+      11.88,
+      12.42
      ],
      [
-      16.12,
-      16.67
+      12.71,
+      13.29
+     ],
+     [
+      15.62,
+      16.17
+     ],
+     [
+      16.17,
+      16.83
+     ],
+     [
+      19.5,
+      20.04
+     ],
+     [
+      21.92,
+      22.42
      ]
     ],
     "black": []
@@ -120,47 +135,48 @@
   "instagram": {
    "lane": "instagram",
    "video": "review-copy.mp4",
-   "video_sha256": "ad4f09e56f405487b4435d89cca7dd5562f2e64c4c9bc193e7c3c00b4a5ad080",
-   "reviewed_at_utc": "2026-12-24T10:37:44+00:00",
+   "video_sha256": "481c5895029ce7a171e5c9ed09da41cb78d901564674e0df1557b1dd3709107e",
+   "reviewed_at_utc": "2026-12-24T11:33:56+00:00",
    "review_rule": 2,
-   "ok": true,
-   "review_state": "DONE",
-   "review_note": null,
+   "ok": false,
+   "review_state": "INCOMPLETE",
+   "review_note": "5/5 views done, 1 settled; the next run carries on. gemini-3.8-flash: http_429, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429, gemini-3.5-flash-lite: http_503",
    "fooled_models": [],
-   "views_passed": 5,
+   "views_passed": 0,
    "views": {
     "picture": {
-     "verdict": "pass",
-     "finding": "The video features smooth anime-style animation depicting nostalgia through a paper boat motif. Visuals show continuous motion such as rain falling and water splashing, with clear text overlays and no anatomical or rendering errors.",
+     "verdict": "fail",
+     "finding": "The video is a slideshow of static images rather than a dynamic video. It relies on simple animation effects over still pictures to create movement, which does not meet the criteria for a high-quality video.",
      "timestamps": [
+      0.0,
+      19.0
+     ],
+     "fix": "Use actual video footage or more sophisticated animation techniques to create a more engaging and dynamic visual experience.",
+     "model": "gemini-3.1-flash-lite"
+    },
+    "sound": {
+     "verdict": "provisional",
+     "finding": "The video uses a consistent, calming piano soundtrack that perfectly matches the nostalgic and slightly melancholic tone of the visuals. The audio quality is clear and free of any distracting artifacts or volume inconsistencies.",
+     "timestamps": [
+      0.0,
       19.0
      ],
      "fix": "",
-     "model": "gemini-3.6-flash"
-    },
-    "sound": {
-     "verdict": "pass",
-     "finding": "The video shows animated scenes with rain and nostalgic text overlays, accompanied by calm background music. The audio is clear and fits the emotional tone of the imagery well without harsh artifacts.",
-     "timestamps": [
-      0.0
-     ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.1-flash-lite"
     },
     "story": {
-     "verdict": "pass",
-     "finding": "The video shows a 26-year-old man sitting tiredly on a balcony in the rain, remembering his childhood when a simple paper boat was enough to make him happy. It tells a touching story about holding onto childhood innocence despite adult struggles.",
+     "verdict": "provisional",
+     "finding": "The video contrasts the weariness of adulthood with the simple joys of childhood by showing a man reflecting on his past while holding a paper boat. It effectively uses animation to evoke nostalgia and emotional depth, concluding with a poignant question about when the viewer last experienced such simple happiness.",
      "timestamps": [
       0.0,
-      5.0,
-      11.0
+      19.0
      ],
      "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.1-flash-lite"
     },
     "reference_match": {
-     "verdict": "pass",
-     "finding": "The video features a series of animated scenes depicting a man reflecting on his childhood, accompanied by a piano soundtrack. There is no narration or dialogue, only text overlays that convey the story. The content aligns with the channel's theme of nostalgic storytelling.",
+     "verdict": "provisional",
+     "finding": "The video consists of animated scenes with text overlays and background music. There is no narration or voice-over present, adhering to the channel's guidelines.",
      "timestamps": [
       0.0,
       19.0
@@ -169,9 +185,10 @@
      "model": "gemini-3.1-flash-lite"
     },
     "outsider": {
-     "verdict": "pass",
-     "finding": "The video uses AI-generated imagery to tell a relatable, emotional story about the transition from childhood to adulthood. The visuals are consistent and the music complements the nostalgic tone perfectly.",
+     "verdict": "provisional",
+     "finding": "The video uses a nostalgic and reflective theme to connect with the viewer's childhood memories. The transition between the adult's current state and the child's past is smooth and emotionally resonant, making it engaging to watch until the end.",
      "timestamps": [
+      0.0,
       19.0
      ],
      "fix": "",
@@ -223,60 +240,67 @@
   },
   "ch1": {
    "lane": "ch1",
-   "video": "bystander-effect-long-0.mp4",
-   "video_sha256": "104d66e9d554f920da2cbd4dd294c00d6696027c76f5f474441ea7be9b393be0",
-   "reviewed_at_utc": "2026-12-24T10:42:42+00:00",
+   "video": "fundamental-attribution-error-long-0.mp4",
+   "video_sha256": "26bdf3b73b9cefe26d693d7870fd33ec1418eb8746e71b4f1bd3569b42fb8416",
+   "reviewed_at_utc": "2026-12-24T11:37:58+00:00",
    "review_rule": 2,
    "ok": false,
-   "review_state": "DONE",
-   "review_note": null,
-   "fooled_models": [],
-   "views_passed": 4,
+   "review_state": "INCOMPLETE",
+   "review_note": "5/5 views done, 1 settled; the next run carries on. gemini-3.8-flash: http_429, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429",
+   "fooled_models": [
+    {
+     "model": "gemini-3.5-flash-lite",
+     "moves": "nothing",
+     "hears": "This is Unfortunately Human.",
+     "finding": "The video displays a static image of a dead tree against a cloudy sky with the text 'This is Unfortunately Human.' The audio clearly matches the spoken text without issues."
+    }
+   ],
+   "views_passed": 0,
    "views": {
     "picture": {
-     "verdict": "pass",
-     "finding": "The video is a well-produced educational piece about the bystander effect. It uses a series of static images with subtle motion effects to keep the viewer engaged while the voiceover explains the concept. The text overlays are clear and readable, and the audio quality is good.",
+     "verdict": "provisional",
+     "finding": "The video is a well-produced, informative slideshow that uses static images to illustrate the concept of the fundamental attribution error. The narration is clear and the text overlays are easy to read and well-timed.",
      "timestamps": [
       0.0,
-      107.0
+      105.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "sound": {
-     "verdict": "pass",
-     "finding": "The video is a well-produced educational piece about the bystander effect. The audio is clear and consistent throughout, with a professional voiceover that is easy to understand. The visuals are engaging and relevant to the topic, and the pacing is appropriate for the content.",
+     "verdict": "provisional",
+     "finding": "The video is a series of still images with a voiceover explaining the fundamental attribution error. The audio is clear and consistent throughout the video, and the images are relevant to the topic being discussed.",
      "timestamps": [
       0.0,
-      107.0
+      105.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "story": {
-     "verdict": "pass",
-     "finding": "The video explains the bystander effect, a social-psychology phenomenon where individuals are less likely to offer help in an emergency when others are present due to diffused responsibility. It provides a clear, step-by-step breakdown of how this effect works and offers practical advice on how to overcome it by directing requests to specific individuals.",
+     "verdict": "provisional",
+     "finding": "The video explains the fundamental attribution error, which is the tendency to overemphasize personality traits when judging others' behavior while underestimating situational factors. It uses various static images to illustrate this concept and suggests that recognizing this bias can help us be more understanding of others. The video is well-structured and provides a clear explanation of the topic.",
      "timestamps": [
-      107.0
+      105.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "reference_match": {
      "verdict": "fail",
-     "finding": "The video is a slideshow of static images with text, which violates the channel's requirement for cinematic storytelling with moving pictures. It does not meet the visual standards of the specified style.",
+     "finding": "The video consists entirely of static images with text overlays, which violates the requirement for cinematic storytelling with moving pictures. It functions more like a presentation or slideshow than a video.",
      "timestamps": [
       0.0,
-      107.0
+      105.0
      ],
-     "fix": "Replace the static images with dynamic, cinematic video footage that aligns with the dark-psychology theme.",
+     "fix": "Replace the static images with dynamic, cinematic footage that illustrates the concepts being discussed.",
      "model": "gemini-3.1-flash-lite"
     },
     "outsider": {
-     "verdict": "pass",
-     "finding": "The video is an informative and well-produced educational piece that explains the bystander effect in a clear and concise manner. The use of still images and text overlays effectively supports the narration, making the content easy to follow and understand.",
+     "verdict": "provisional",
+     "finding": "The video provides a clear and concise explanation of a psychological concept, using relevant imagery to illustrate the points. The pacing is steady, and the audio is easy to understand, making it an engaging and informative watch.",
      "timestamps": [
-      107.0
+      105.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
@@ -300,7 +324,7 @@
      "ok": true,
      "score": 80,
      "reasons": [],
-     "producer_graded_at_utc": "2026-12-24T05:38:55.145282+00:00"
+     "producer_graded_at_utc": "2026-12-24T11:11:33.050255+00:00"
     },
     "language": {
      "ok": true,
@@ -309,7 +333,7 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 106.96,
+    "seconds": 105.42,
     "size": [
      1920,
      1080
@@ -321,32 +345,28 @@
     "silent": [],
     "frozen": [
      [
-      1.67,
-      2.42
+      0.88,
+      1.46
      ],
      [
-      27.12,
-      27.62
+      1.54,
+      2.25
      ],
      [
-      37.25,
-      37.75
+      7.12,
+      7.62
      ],
      [
-      39.33,
-      39.88
+      77.29,
+      77.96
      ],
      [
-      64.54,
-      65.12
+      86.67,
+      87.17
      ],
      [
-      76.92,
-      77.46
-     ],
-     [
-      86.71,
-      87.21
+      90.0,
+      90.5
      ]
     ],
     "black": []
@@ -357,61 +377,61 @@
   },
   "ch1_short": {
    "lane": "ch1_short",
-   "video": "bystander-effect-short-1.mp4",
-   "video_sha256": "a882614c068490074ea35e866d0e3d643a31b5592eca147d559d5f7f9acc11d4",
-   "reviewed_at_utc": "2026-12-24T10:45:04+00:00",
+   "video": "fundamental-attribution-error-short-1.mp4",
+   "video_sha256": "2c0eb6a0b4c344542bba75e52aa4807a35b4a0810e2f8c0739b9bd24dabc57bf",
+   "reviewed_at_utc": "2026-12-24T11:40:28+00:00",
    "review_rule": 2,
    "ok": false,
-   "review_state": "DONE",
-   "review_note": null,
+   "review_state": "INCOMPLETE",
+   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.5-flash-lite: http_503",
    "fooled_models": [],
-   "views_passed": 4,
+   "views_passed": 0,
    "views": {
     "picture": {
-     "verdict": "pass",
-     "finding": "The video is a well-produced educational clip about the bystander effect. It uses static images and text overlays to illustrate the concept clearly. The audio is clear and the pacing is appropriate.",
+     "verdict": "provisional",
+     "finding": "The video presents an educational topic with moving text overlays on various still background images.",
      "timestamps": [
-      0.0,
-      41.0
+      0.0
      ],
      "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "model": "gemini-3.5-flash-lite"
     },
     "sound": {
-     "verdict": "pass",
-     "finding": "The video uses a clear, professional voiceover that perfectly matches the educational content about the bystander effect. The audio quality is consistent throughout, with no background noise or technical issues.",
+     "verdict": "provisional",
+     "finding": "The video features a clear, calm narration discussing the fundamental attribution error. The sound quality is balanced with no noticeable flaws.",
      "timestamps": [
-      0.0,
-      41.0
+      0.0
      ],
      "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "model": "gemini-3.5-flash-lite"
     },
     "story": {
-     "verdict": "pass",
-     "finding": "The video explains the bystander effect, where the presence of others reduces individual responsibility to act in an emergency, and suggests that naming a specific person can help overcome this. The narrative is clear, informative, and provides a practical solution to the problem described.",
+     "verdict": "provisional",
+     "finding": "The video effectively explains the fundamental attribution error by contrasting how we judge others' mistakes versus our own. It uses a series of simple, relevant visuals to illustrate the concept, making it easy to understand. The narration is clear and the message is concise, providing a thoughtful and engaging explanation of this psychological phenomenon.",
      "timestamps": [
-      0.0,
-      41.0
+      39.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "reference_match": {
-     "verdict": "fail",
-     "finding": "The video is a slideshow of static images with text, which violates the requirement for cinematic storytelling with moving pictures. It does not meet the specified format.",
+     "verdict": "provisional",
+     "finding": "The video effectively uses cinematic, animated visuals to illustrate the psychological concept of the fundamental attribution error. The narration is clear and directly relates to the dark psychology theme, maintaining a consistent tone throughout the 39.6-second duration.",
      "timestamps": [
       0.0,
-      41.0
+      7.0,
+      15.0,
+      21.0,
+      27.0
      ],
-     "fix": "Use actual video footage or dynamic animations instead of static images to create a cinematic storytelling experience.",
+     "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "outsider": {
-     "verdict": "pass",
-     "finding": "The video is a well-produced, informative, and engaging educational clip. It uses clear visuals and concise narration to explain a complex psychological concept, making it easy to understand and follow.",
+     "verdict": "provisional",
+     "finding": "The video is a well-produced, informative piece that explains a psychological concept clearly. The combination of relevant visuals and narration makes the content engaging and easy to follow. I would watch it to the end because it provides valuable insight into human behavior.",
      "timestamps": [
-      41.0
+      39.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
@@ -435,7 +455,7 @@
      "ok": true,
      "score": 65,
      "reasons": [],
-     "producer_graded_at_utc": "2026-12-24T05:41:38.164092+00:00"
+     "producer_graded_at_utc": "2026-12-24T11:14:45.136720+00:00"
     },
     "language": {
      "ok": true,
@@ -444,56 +464,44 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 41.04,
+    "seconds": 39.63,
     "size": [
      1080,
      1920
     ],
     "fps": 24.0,
     "has_audio": true,
-    "lufs": -14.2,
+    "lufs": -14.3,
     "true_peak_db": -1.5,
     "silent": [],
     "frozen": [
      [
-      1.71,
-      2.38
+      18.04,
+      18.67
      ],
      [
-      14.67,
-      15.21
+      24.33,
+      25.0
      ],
      [
-      19.17,
-      19.71
+      25.58,
+      26.12
      ],
      [
-      22.96,
-      23.46
+      26.79,
+      27.33
      ],
      [
-      24.12,
-      24.71
+      30.83,
+      31.38
      ],
      [
-      24.71,
-      25.25
+      31.67,
+      32.21
      ],
      [
-      25.5,
-      26.08
-     ],
-     [
-      26.67,
-      27.17
-     ],
-     [
-      36.58,
-      37.12
-     ],
-     [
-      37.46,
-      38.0
+      35.79,
+      36.29
      ]
     ],
     "black": []
@@ -506,13 +514,13 @@
    "lane": "ch2",
    "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
    "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
-   "reviewed_at_utc": "2026-12-24T10:49:47+00:00",
+   "reviewed_at_utc": "2026-12-24T11:44:13+00:00",
    "review_rule": 2,
    "ok": false,
-   "review_state": "DONE",
-   "review_note": null,
+   "review_state": "INCOMPLETE",
+   "review_note": "5/5 views done, 1 settled; the next run carries on. gemini-3.8-flash: http_429, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429",
    "fooled_models": [],
-   "views_passed": 4,
+   "views_passed": 0,
    "views": {
     "picture": {
      "verdict": "fail",
@@ -525,7 +533,7 @@
      "model": "gemini-3.1-flash-lite"
     },
     "sound": {
-     "verdict": "pass",
+     "verdict": "provisional",
      "finding": "The audio is clear and consistent with the characters' dialogue throughout the video. The voices are well-integrated with the visual content, and there are no noticeable issues such as robotic sounds, mumbling, or sound-picture mismatches.",
      "timestamps": [
       0.0,
@@ -535,7 +543,7 @@
      "model": "gemini-3.1-flash-lite"
     },
     "story": {
-     "verdict": "pass",
+     "verdict": "provisional",
      "finding": "Three friends in a cafe discuss a girl and Wi-Fi issues, leading to a realization about a prank and a shared moment of camaraderie. The narrative is clear, and the visual style is consistent throughout the video.",
      "timestamps": [
       0.0,
@@ -545,7 +553,7 @@
      "model": "gemini-3.1-flash-lite"
     },
     "reference_match": {
-     "verdict": "pass",
+     "verdict": "provisional",
      "finding": "The video is an animated comedy in Hinglish that follows the style of Hard Toonz. The characters have realistic movements and lip-syncing, and the dialogue is humorous and engaging.",
      "timestamps": [
       0.0,
@@ -555,7 +563,7 @@
      "model": "gemini-3.1-flash-lite"
     },
     "outsider": {
-     "verdict": "pass",
+     "verdict": "provisional",
      "finding": "The video is a creative, narrative-driven piece that uses AI-generated visuals to tell a story about three friends in a cafe. The dialogue is engaging and the visual style is consistent, making it an interesting watch.",
      "timestamps": [
       0.0,
