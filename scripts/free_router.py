@@ -18,6 +18,7 @@ from __future__ import annotations
 import json
 import os
 import secrets
+import socket
 import subprocess
 import sys
 import tempfile
@@ -30,7 +31,6 @@ SOURCE = "https://github.com/tashfeenahmed/freellmapi.git"
 COMMIT = "065ea94338edc4e84f9dd6c3c72fa118e2278d6c"
 PROVIDER = "ovh"
 MODELS = ("gpt-oss-120b", "Qwen3.5-397B-A17B", "Meta-Llama-3_3-70B-Instruct", "gpt-oss-20b")
-PORT = 3001
 
 
 def _run(folder: Path, *command: str) -> None:
@@ -40,9 +40,9 @@ def _run(folder: Path, *command: str) -> None:
         raise RuntimeError(f"{command[0]} {command[1]}: " + (done.stderr or done.stdout)[-300:])
 
 
-def _ask(path: str, body: dict | None = None, token: str = "") -> dict:
+def _ask(base: str, path: str, body: dict | None = None, token: str = "") -> dict:
     request = urllib.request.Request(
-        f"http://127.0.0.1:{PORT}{path}", data=None if body is None else json.dumps(body).encode(),
+        base + path, data=None if body is None else json.dumps(body).encode(),
         headers={"Content-Type": "application/json", **({"Authorization": f"Bearer {token}"} if token else {})})
     with urllib.request.urlopen(request, timeout=30) as response:
         return json.loads(response.read() or b"{}")
@@ -57,30 +57,34 @@ def start(folder: Path) -> tuple[subprocess.Popen, dict[str, str]]:
     _run(source, "git", "checkout", "-q", COMMIT)
     _run(source, "npm", "ci", "--no-audit", "--no-fund", "-w", "shared", "-w", "server")
     _run(source, "npm", "run", "build:server")
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1", 0))
+        port = probe.getsockname()[1]
+    base = f"http://127.0.0.1:{port}"
     log = (folder / "router.log").open("wb")
     child = subprocess.Popen(
         ["node", "server/dist/index.js"], cwd=source, stdin=subprocess.DEVNULL, stdout=log, stderr=log,
         start_new_session=True,
         env={"PATH": os.environ.get("PATH", ""), "HOME": str(folder), "NODE_ENV": "production",
-             "HOST": "127.0.0.1", "PORT": str(PORT), "ENCRYPTION_KEY": secrets.token_hex(32),
+             "HOST": "127.0.0.1", "PORT": str(port), "ENCRYPTION_KEY": secrets.token_hex(32),
              "FREEAPI_DB_PATH": str(folder / "router.db")})
     try:
         for _ in range(60):
             if child.poll() is not None:
                 raise RuntimeError("router stopped: " + (folder / "router.log").read_text(errors="replace")[-300:])
             try:
-                _ask("/api/ping")
+                _ask(base, "/api/ping")
                 break
             except OSError:
                 time.sleep(1)
         # The account exists only in this job's temporary database.
-        session = _ask("/api/auth/setup", {"email": "runner@example.com",
+        session = _ask(base, "/api/auth/setup", {"email": "runner@example.com",
                                            "password": secrets.token_urlsafe(24)})["token"]
-        _ask("/api/keys", {"platform": PROVIDER}, session)
+        _ask(base, "/api/keys", {"platform": PROVIDER}, session)
         for model in MODELS:
-            _ask("/api/models", {"platform": PROVIDER, "modelId": model, "rpmLimit": 2}, session)
-        return child, {"FREELLMAPI_URL": f"http://127.0.0.1:{PORT}", "FREELLMAPI_TIMEOUT": "120",
-                       "FREELLMAPI_KEY": _ask("/api/settings/api-key", token=session)["apiKey"]}
+            _ask(base, "/api/models", {"platform": PROVIDER, "modelId": model, "rpmLimit": 2}, session)
+        return child, {"FREELLMAPI_URL": base, "FREELLMAPI_TIMEOUT": "120",
+                       "FREELLMAPI_KEY": _ask(base, "/api/settings/api-key", token=session)["apiKey"]}
     except BaseException:
         child.kill()
         raise
