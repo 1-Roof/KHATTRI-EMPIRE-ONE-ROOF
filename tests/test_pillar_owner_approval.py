@@ -105,7 +105,7 @@ class PillarOwnerApprovalTests(unittest.TestCase):
             "expected_target_id": "tb-s01e01-release-17",
             "expected_artifact_sha256": "a" * 64,
             "expected_contract_sha256": "b" * 64,
-            "trusted_public_key_der": self.public_der,
+            "pinned_public_key_der": self.public_der,
             "trusted_fingerprint_sha256": self.fingerprint,
             "nonce_claim": self.store.claim,
             "now": NOW,
@@ -142,7 +142,7 @@ class PillarOwnerApprovalTests(unittest.TestCase):
                 self.assertEqual(len(list(self.nonce_dir.iterdir())), 0)
 
     def test_missing_or_mismatched_trust_root_holds(self):
-        missing = self._verify(trusted_public_key_der=None)
+        missing = self._verify(pinned_public_key_der=None)
         self.assertEqual(missing["reason_code"], "TRUST_ROOT_NOT_PROVISIONED")
         mismatch = self._verify(trusted_fingerprint_sha256="f" * 64)
         self.assertEqual(mismatch["reason_code"], "TRUST_ROOT_MISMATCH")

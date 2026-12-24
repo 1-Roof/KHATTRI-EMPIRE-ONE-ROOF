@@ -148,7 +148,7 @@ def _verify(args: argparse.Namespace) -> int:
             expected_target_id=args.target_id,
             expected_artifact_sha256=args.artifact_sha256,
             expected_contract_sha256=args.contract_sha256,
-            trusted_public_key_der=public_key_der,
+            pinned_public_key_der=public_key_der,
             trusted_fingerprint_sha256=args.trusted_fingerprint_sha256,
             nonce_claim=store.claim,
         )

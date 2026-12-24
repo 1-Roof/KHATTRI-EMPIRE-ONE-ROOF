@@ -87,7 +87,8 @@ def audit_youtube_oauth_scopes(scopes: list[str] | tuple[str, ...]) -> dict[str,
     return {
         "ok": ok,
         "state": "LEAST_PRIVILEGE_YT_SCOPES_VERIFIED" if ok else "OAUTH_SCOPE_FIREWALL_BLOCKED",
-        "verified_scopes": sorted(set(cleaned)) if ok else [],
+        # From the pinned list, so a plan can never echo what the caller typed.
+        "verified_scopes": [s for s in sorted(YT_ALLOWED_SCOPES) if s in cleaned] if ok else [],
         "allowed_scopes": sorted(YT_ALLOWED_SCOPES),
         "delete_video_possible": False,
         "personal_google_data_accessible": False,

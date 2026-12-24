@@ -175,7 +175,7 @@ def verify_owner_approval(
     expected_target_id: str,
     expected_artifact_sha256: str,
     expected_contract_sha256: str,
-    trusted_public_key_der: bytes | None,
+    pinned_public_key_der: bytes | None,
     trusted_fingerprint_sha256: str | None,
     nonce_claim: Callable[[str, str, str], bool] | None,
     now: datetime | None = None,
@@ -192,16 +192,16 @@ def verify_owner_approval(
         return _hold("PILLAR_OUT_OF_SCOPE")
     if nonce_claim is None or not callable(nonce_claim):
         return _hold("DURABLE_NONCE_STORE_REQUIRED", expected_pillar)
-    if trusted_public_key_der is None or trusted_fingerprint_sha256 is None:
+    if pinned_public_key_der is None or trusted_fingerprint_sha256 is None:
         return _hold("TRUST_ROOT_NOT_PROVISIONED", expected_pillar)
     if (
         type(trusted_fingerprint_sha256) is not str
         or not HEX64.fullmatch(trusted_fingerprint_sha256)
-        or type(trusted_public_key_der) is not bytes
-        or len(trusted_public_key_der) != len(ED25519_SPKI_HEADER) + 32
-        or not trusted_public_key_der.startswith(ED25519_SPKI_HEADER)
+        or type(pinned_public_key_der) is not bytes
+        or len(pinned_public_key_der) != len(ED25519_SPKI_HEADER) + 32
+        or not pinned_public_key_der.startswith(ED25519_SPKI_HEADER)
         or not hmac.compare_digest(
-            hashlib.sha256(trusted_public_key_der).hexdigest(), trusted_fingerprint_sha256
+            hashlib.sha256(pinned_public_key_der).hexdigest(), trusted_fingerprint_sha256
         )
     ):
         return _hold("TRUST_ROOT_MISMATCH", expected_pillar)
@@ -259,7 +259,7 @@ def verify_owner_approval(
         signature = base64.b64decode(encoded_signature, validate=True)
     except (ValueError, binascii.Error):
         return _hold("SIGNATURE_ENCODING_INVALID", expected_pillar)
-    if not _verify_ed25519(trusted_public_key_der, message, signature):
+    if not _verify_ed25519(pinned_public_key_der, message, signature):
         return _hold("SIGNATURE_INVALID_OR_CRYPTO_PROVIDER_UNAVAILABLE", expected_pillar)
 
     try:

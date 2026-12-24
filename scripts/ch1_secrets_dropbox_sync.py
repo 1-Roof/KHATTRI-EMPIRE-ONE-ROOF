@@ -41,8 +41,8 @@ def load_mapping(path: Path = MAPPING_PATH) -> list[dict[str, Any]]:
     if not isinstance(files, list):
         raise ValueError("ch1-secrets-dropbox.json: 'files' must be a list")
     for row in files:
-        if not isinstance(row, dict) or not row.get("drive_filename") or not row.get("github_secret"):
-            raise ValueError("ch1-secrets-dropbox.json: each file entry needs drive_filename + github_secret")
+        if not isinstance(row, dict) or not row.get("drive_filename") or not row.get("github_name"):
+            raise ValueError("ch1-secrets-dropbox.json: each file entry needs drive_filename + github_name")
     return files
 
 
@@ -67,13 +67,13 @@ def sync(local_dir: Path, *, repo: str = DEFAULT_REPO, gh_path: str | None = Non
             missing.append(row["drive_filename"])
             continue
         proc = subprocess.run(
-            [gh_path, "secret", "set", row["github_secret"], "--repo", repo, "--body", content],
-            capture_output=True, text=True,
+            [gh_path, "secret", "set", row["github_name"], "--repo", repo],
+            input=content, capture_output=True, text=True,
         )
         if proc.returncode != 0:
-            failed.append({"secret": row["github_secret"], "reason": proc.stderr.strip()})
+            failed.append({"secret": row["github_name"], "reason": proc.stderr.strip()})
             continue
-        pushed.append(row["github_secret"])
+        pushed.append(row["github_name"])
 
     return {"ok": not failed, "pushed": pushed, "missing": missing, "failed": failed}
 

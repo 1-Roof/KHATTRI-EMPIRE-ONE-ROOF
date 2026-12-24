@@ -16,7 +16,7 @@ from scripts import ch1_secrets_dropbox_sync as sync_mod
 class MappingFileTests(unittest.TestCase):
     def test_mapping_file_loads_and_covers_expected_secrets(self):
         rows = sync_mod.load_mapping()
-        secrets = {row["github_secret"] for row in rows}
+        secrets = {row["github_name"] for row in rows}
         self.assertEqual(
             secrets,
             {"YT_CREDENTIALS", "YT_TOKENS_MAIN", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "EXPECTED_CHANNEL_ID"},
@@ -42,8 +42,8 @@ class SyncTests(unittest.TestCase):
         self.addCleanup(self._tmp.cleanup)
         self.local_dir = Path(self._tmp.name)
         self.mapping = [
-            {"drive_filename": "a.txt", "github_secret": "SECRET_A"},
-            {"drive_filename": "b.txt", "github_secret": "SECRET_B"},
+            {"drive_filename": "a.txt", "github_name": "SECRET_A"},
+            {"drive_filename": "b.txt", "github_name": "SECRET_B"},
         ]
 
     def test_refuses_without_gh_installed(self):
@@ -67,8 +67,8 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(result["pushed"], ["SECRET_A"])
         self.assertEqual(result["missing"], ["b.txt"])
         run.assert_called_once_with(
-            ["gh", "secret", "set", "SECRET_A", "--repo", "owner/repo", "--body", "secret-value-a"],
-            capture_output=True, text=True,
+            ["gh", "secret", "set", "SECRET_A", "--repo", "owner/repo"],
+            input="secret-value-a", capture_output=True, text=True,
         )
 
     def test_gh_failure_is_reported_and_does_not_stop_other_files(self):

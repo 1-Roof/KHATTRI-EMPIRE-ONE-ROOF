@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
+from urllib.parse import urlsplit
 
 from scripts import ch2_2d_rig_engine as rig2d
 from scripts import ch2_3d_blender_rig as rig3d
@@ -878,7 +879,7 @@ class EditorialFallbackWithoutQueryTests(unittest.TestCase):
 
         def fake_urlopen(req, timeout=0):
             url = getattr(req, "full_url", str(req))
-            if "commons.wikimedia.org" in url:
+            if urlsplit(url).hostname == "commons.wikimedia.org":
                 api_calls["n"] += 1
                 if api_calls["n"] == 1:
                     return _Resp(_json.dumps({"query": {"pages": {}}}).encode("utf-8"))
@@ -1499,7 +1500,7 @@ class OpenverseFetchLadderTests(unittest.TestCase):
 
         def fake_urlopen(req, timeout=0):
             url = getattr(req, "full_url", str(req))
-            if "api.openverse.org" in url:
+            if urlsplit(url).hostname == "api.openverse.org":
                 searches.append(url)
                 if len(searches) == 1:
                     return _Resp(_json.dumps(
@@ -1584,7 +1585,7 @@ class OpenverseFetchLadderTests(unittest.TestCase):
 
         def fake_urlopen(req, timeout=0):
             url = getattr(req, "full_url", str(req))
-            if "api.openverse.org" in url:
+            if urlsplit(url).hostname == "api.openverse.org":
                 return _Resp(_json.dumps({
                     "results": [
                         {"url": "https://example.invalid/flag.jpg",
@@ -1720,7 +1721,7 @@ class OpenverseFetchLadderTests(unittest.TestCase):
 
         def fake_urlopen(req, timeout=0):
             url = getattr(req, "full_url", str(req))
-            if "api.openverse.org" in url:
+            if urlsplit(url).hostname == "api.openverse.org":
                 return _Resp(_json.dumps({
                     "results": [
                         {"url": "https://example.invalid/fashion.jpg",
@@ -1765,7 +1766,7 @@ class OpenverseFetchLadderTests(unittest.TestCase):
 
         def fake_urlopen(req, timeout=0):
             url = getattr(req, "full_url", str(req))
-            if "api.openverse.org" in url:
+            if urlsplit(url).hostname == "api.openverse.org":
                 return _Resp(_json.dumps({
                     "results": [{"url": "https://example.invalid/any.jpg",
                                  "title": "no overlap here"}],
@@ -1804,7 +1805,7 @@ class OpenverseFetchLadderTests(unittest.TestCase):
 
         def fake_urlopen(req, timeout=0):
             url = getattr(req, "full_url", str(req))
-            if "api.openverse.org" in url:
+            if urlsplit(url).hostname == "api.openverse.org":
                 return _Resp(_json.dumps({
                     "results": [
                         {"url": "https://example.invalid/incidental.jpg"},

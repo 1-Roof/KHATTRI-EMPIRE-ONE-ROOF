@@ -22,9 +22,10 @@ What it does:
      secrets for you -- the same "deliberately refuses an integration
      token, only a real logged-in owner can do this" restriction that
      applies to scripts/windows/SET-TELEGRAM-GITHUB-SECRETS.cmd. If "gh"
-     is missing or not logged in, it instead prints the two secret values
-     ONCE for you to paste into GitHub's Settings -> Secrets UI yourself.
-  Nothing is ever written to a file on this machine, logged, or sent
+     is missing, it stops before asking for anything: the login values are
+     never shown on screen. From a phone, use the ch1-consent-handoff
+     workflow instead.
+  Nothing is ever written to a file on this machine, printed, or sent
   anywhere except Google's own OAuth endpoint and (optionally) GitHub's
   own secret-store API.
 
@@ -88,6 +89,11 @@ class _CodeCatcher(BaseHTTPRequestHandler):
 
 def main() -> int:
     print(__doc__)
+    gh_path = shutil.which("gh")
+    if not gh_path:
+        print("BLOCKED=GitHub CLI (gh) not found; nothing requested. Install it and run")
+        print("gh auth login, or use the ch1-consent-handoff workflow from a phone.")
+        return 1
     client_id = input("Your OAuth client id: ").strip()
     client_secret = input("Your OAuth client secret: ").strip()
     if not client_id or not client_secret:
@@ -152,43 +158,24 @@ def main() -> int:
         "found in YouTube Studio -> Settings -> Channel -> Advanced; press Enter to skip): "
     ).strip()
 
-    gh_path = shutil.which("gh")
-    pushed = False
-    if gh_path:
-        answer = input(
-            f"\n'gh' found. Push these straight into GitHub secrets for "
-            f"{DEFAULT_REPO} now, using your own logged-in gh account? [y/N]: "
-        ).strip().lower()
-        if answer == "y":
-            pushed = _push_to_github(gh_path, DEFAULT_REPO, credentials_json, refresh_token, channel_id)
-
-    if not pushed:
-        print("\n" + "=" * 78)
-        print("DONE. Paste these into GitHub -> Settings -> Secrets and variables ->")
-        print("Actions -> New repository secret. They will not be shown again by this")
-        print("script, and this script has not sent them anywhere else.")
-        print("=" * 78)
-        print(f"YT_CREDENTIALS = {credentials_json}")
-        print(f"YT_TOKENS_MAIN = {refresh_token}")
-        if channel_id:
-            print(f"EXPECTED_CHANNEL_ID = {channel_id}")
-        print("=" * 78)
-    return 0
+    pushed = _push_to_github(gh_path, DEFAULT_REPO, credentials_json, refresh_token, channel_id)
+    return 0 if pushed else 1
 
 
 def _push_to_github(gh_path: str, repo: str, credentials_json: str,
                      refresh_token: str, channel_id: str) -> bool:
-    secrets_to_set = {"YT_CREDENTIALS": credentials_json, "YT_TOKENS_MAIN": refresh_token}
-    if channel_id:
-        secrets_to_set["EXPECTED_CHANNEL_ID"] = channel_id
-
-    for name, value in secrets_to_set.items():
+    values = {"YT_CREDENTIALS": credentials_json, "YT_TOKENS_MAIN": refresh_token,
+              "EXPECTED_CHANNEL_ID": channel_id}
+    for name in ("YT_CREDENTIALS", "YT_TOKENS_MAIN", "EXPECTED_CHANNEL_ID"):
+        if not values[name]:
+            continue
+        # Through stdin: a command line is readable by every program on the machine.
         proc = subprocess.run(
-            [gh_path, "secret", "set", name, "--repo", repo, "--body", value],
-            capture_output=True, text=True,
+            [gh_path, "secret", "set", name, "--repo", repo],
+            input=values[name], capture_output=True, text=True,
         )
         if proc.returncode != 0:
-            print(f"BLOCKED: could not set {name} on GitHub ({proc.stderr.strip()}).")
+            print(f"BLOCKED: could not set {name} on GitHub (gh exit code {proc.returncode}).")
             print("This usually means you are not logged into an admin/owner GitHub")
             print("account yet -- run: gh auth login   then run this script again.")
             return False

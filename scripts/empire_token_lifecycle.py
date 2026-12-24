@@ -229,7 +229,7 @@ def check_youtube_lane(lane: str, creds_env: str, tok_env: str) -> dict[str, Any
                 "creds_is_json_like": c_clean.startswith("{"),
                 "ends_with_brace": c_clean.endswith("}"),
                 "unclosed_braces": c_clean.count("{") - c_clean.count("}"),
-                "creds_looks_client_id": ".apps.googleusercontent.com" in creds_raw,
+                "creds_looks_client_id": re.search(r"\d[\w-]*\.apps\.googleusercontent\.com\b", creds_raw) is not None,
                 "has_client_secret_key": "client_secret" in c_clean,
                 "tok_len": len(tok_raw.strip()),
                 "tok_is_json_like": tok_raw.strip().startswith("{"),
@@ -409,7 +409,7 @@ def check_meta_lane(
                     if r_st == 200 and r_pl.get("access_token"):
                         new_tok = str(r_pl["access_token"]).strip()
                 if new_tok and gh_pat:
-                    renewed_synced = _sync_github_secret(repo, gh_pat, token_env, new_tok)
+                    renewed_synced = _sync_github_secret(repo, gh_pat, token_env, new_tok) is True
 
                 return {
                     "lane": lane,

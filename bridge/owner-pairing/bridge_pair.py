@@ -87,11 +87,11 @@ TOOL_VERSION = "1.0.0"
 # request is never authority; only this pin is.
 # --------------------------------------------------------------------------
 ED25519_SPKI_HEADER = bytes.fromhex("302a300506032b6570032100")
-TRUSTED_OWNER_ED25519_SPKI = ED25519_SPKI_HEADER + bytes.fromhex(
+PINNED_OWNER_ED25519_SPKI = ED25519_SPKI_HEADER + bytes.fromhex(
     "7e917cd3fc788e36360d4435c6b307ea"
     "b5dc856edab9ec9ca8f75d0a4a1e40f9"
 )
-TRUSTED_OWNER_FINGERPRINT_SHA256 = hashlib.sha256(TRUSTED_OWNER_ED25519_SPKI).hexdigest()
+TRUSTED_OWNER_FINGERPRINT_SHA256 = hashlib.sha256(PINNED_OWNER_ED25519_SPKI).hexdigest()
 
 # Exact contract the approval is bound to.  Drift = refuse (fail closed).
 PINNED_CONTRACT_NAME = "config/laptop-owner-approval-bridge-contract.json"
@@ -587,13 +587,13 @@ def cmd_approve(state: State, *, owner_priv: Path, owner_pub: Path | None,
     derived = owner_public_from_private(Path(owner_priv))
     if derived is None:
         raise Refused("owner private key could not be read by OpenSSL")
-    if derived != TRUSTED_OWNER_ED25519_SPKI:
+    if derived != PINNED_OWNER_ED25519_SPKI:
         raise Refused("owner key is not the pinned trust anchor (owner-pub.pem); refusing")
     if owner_pub is not None:
         given = Path(owner_pub)
         if given.is_symlink() or not given.is_file() or given.stat().st_size > 8 * 1024:
             raise Refused("--owner-pub is missing, linked or oversized")
-        if pem_public_ed25519_spki(given.read_bytes()) != TRUSTED_OWNER_ED25519_SPKI:
+        if pem_public_ed25519_spki(given.read_bytes()) != PINNED_OWNER_ED25519_SPKI:
             raise Refused("--owner-pub does not match the pinned trust anchor")
 
     issued = now_utc()
@@ -618,7 +618,7 @@ def cmd_approve(state: State, *, owner_priv: Path, owner_pub: Path | None,
     }
     body = canonical_json(payload)
     signature = sign_with_owner_key(Path(owner_priv), body)
-    if not verify_ed25519(TRUSTED_OWNER_ED25519_SPKI, body, signature):
+    if not verify_ed25519(PINNED_OWNER_ED25519_SPKI, body, signature):
         raise Refused("owner signature did not verify against the pinned trust anchor")
     approval = {
         "schema": SCHEMA_APPROVAL,
@@ -668,7 +668,7 @@ def cmd_confirm(state: State, *, approval_path: Path | None) -> dict:
         raise Refused("approval payload does not match its canonical bytes")
     if sha256_bytes(body) != approval.get("payload_sha256"):
         raise Refused("approval payload hash mismatch")
-    if not verify_ed25519(TRUSTED_OWNER_ED25519_SPKI, body, signature):
+    if not verify_ed25519(PINNED_OWNER_ED25519_SPKI, body, signature):
         raise Refused("owner signature invalid for the pinned trust anchor")
 
     # Field-by-field binding to THIS request, device and contract.

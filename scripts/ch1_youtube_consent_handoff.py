@@ -58,7 +58,7 @@ TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token"
 # running the browser simply lands on a dead page -- which is exactly what
 # lets the owner read the code out of the address bar.
 REDIRECT_URI = "http://127.0.0.1:8743/"
-SECRET_NAME = "YT_TOKENS_MAIN"
+STORED_AS = "YT_TOKENS_MAIN"
 
 
 def _redact(text: str, *secrets: str) -> str:
@@ -193,7 +193,7 @@ def exchange_code(code: str, creds_env: str = "YT_CREDENTIALS") -> tuple[str | N
     return str(token), {"mode": "OK"}
 
 
-def store_refresh_token(refresh_token: str, secret_name: str = SECRET_NAME) -> bool:
+def store_refresh_token(refresh_token: str, secret_name: str = STORED_AS) -> bool:
     """Write the token into Actions secrets using the existing sync PAT.
 
     Reuses `empire_token_lifecycle._sync_github_secret`, which already does the
@@ -243,7 +243,7 @@ def main(argv: list[str] | None = None) -> int:
     print(json.dumps({
         "ok": stored,
         "mode": "STORED" if stored else "EXCHANGED_BUT_NOT_STORED",
-        "secret": SECRET_NAME,
+        "secret": STORED_AS,
         "note": ("Refresh token written to Actions secrets."
                  if stored else
                  "Token obtained but the secret write failed; check GH_SECRETS_SYNC_TOKEN."),

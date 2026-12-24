@@ -56,10 +56,10 @@ class OwnerPairingTests(unittest.TestCase):
                        check=True, capture_output=True, timeout=20)
         subprocess.run([OPENSSL, "pkey", "-in", str(self.owner_priv), "-pubout", "-out", str(self.owner_pub)],
                        check=True, capture_output=True, timeout=20)
-        self._saved = (PAIR.TRUSTED_OWNER_ED25519_SPKI, PAIR.TRUSTED_OWNER_FINGERPRINT_SHA256)
+        self._saved = (PAIR.PINNED_OWNER_ED25519_SPKI, PAIR.TRUSTED_OWNER_FINGERPRINT_SHA256)
         der = PAIR.pem_public_ed25519_spki(self.owner_pub.read_bytes())
         assert der is not None
-        PAIR.TRUSTED_OWNER_ED25519_SPKI = der
+        PAIR.PINNED_OWNER_ED25519_SPKI = der
         PAIR.TRUSTED_OWNER_FINGERPRINT_SHA256 = hashlib.sha256(der).hexdigest()
         # An unrelated key that must never be accepted.
         self.other_priv = self.tmp / "other-priv.pem"
@@ -67,7 +67,7 @@ class OwnerPairingTests(unittest.TestCase):
                        check=True, capture_output=True, timeout=20)
 
     def tearDown(self):
-        PAIR.TRUSTED_OWNER_ED25519_SPKI, PAIR.TRUSTED_OWNER_FINGERPRINT_SHA256 = self._saved
+        PAIR.PINNED_OWNER_ED25519_SPKI, PAIR.TRUSTED_OWNER_FINGERPRINT_SHA256 = self._saved
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     # -- helpers -----------------------------------------------------------
@@ -127,7 +127,7 @@ class OwnerPairingTests(unittest.TestCase):
             with self.assertRaises(PAIR.Refused):
                 PAIR.owner_public_from_private(self.owner_priv)
             with self.assertRaises(PAIR.Refused):
-                PAIR.verify_ed25519(PAIR.TRUSTED_OWNER_ED25519_SPKI, b"{}", b"\0" * 64)
+                PAIR.verify_ed25519(PAIR.PINNED_OWNER_ED25519_SPKI, b"{}", b"\0" * 64)
         self.assertTrue(calls)
         for argv in calls:
             self.assertTrue(argv[0].endswith("openssl"), argv)

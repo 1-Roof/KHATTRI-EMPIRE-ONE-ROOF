@@ -203,7 +203,7 @@ BLIND_FORBIDDEN_ZONES = (
     "vault",
     "token-security",
 )
-BLIND_FORBIDDEN_SECRET_MARKERS = (
+BLIND_FORBIDDEN_CONTENT_MARKERS = (
     "BEGIN PRIVATE KEY",
     "BEGIN RSA PRIVATE KEY",
     "BEGIN EC PRIVATE KEY",
@@ -342,7 +342,7 @@ def _stream_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def probe_secret_vault(vault_path: Path | None, root: Path = ROOT) -> dict[str, Any]:
+def probe_owner_vault(vault_path: Path | None, root: Path = ROOT) -> dict[str, Any]:
     """Read-only native autopilot.secret_vault lock/permission probe (never decrypts secrets)."""
     if vault_path is None:
         return {
@@ -1443,7 +1443,7 @@ def audit_staging_assets(
     zero_byte_files = 0
     duplicate_hashes = 0
     unreadable_files = 0
-    secret_leaks = 0
+    blocked_names = 0
     symlink_violations = 0
     seen_digests: set[str] = set()
 
@@ -1464,7 +1464,7 @@ def audit_staging_assets(
                 symlink_violations += 1
                 continue
             if _is_forbidden_staging_filename(fname):
-                secret_leaks += 1
+                blocked_names += 1
                 continue
             scanned_files += 1
             try:
@@ -1482,8 +1482,8 @@ def audit_staging_assets(
 
     if symlink_violations:
         failures.append(f"staging_symlink_violations:{symlink_violations}")
-    if secret_leaks:
-        failures.append(f"staging_secret_leaks:{secret_leaks}")
+    if blocked_names:
+        failures.append(f"staging_secret_leaks:{blocked_names}")
     if zero_byte_files:
         failures.append(f"staging_zero_byte_files:{zero_byte_files}")
     if duplicate_hashes:
@@ -1501,7 +1501,7 @@ def audit_staging_assets(
         "zero_byte_files": zero_byte_files,
         "duplicate_hashes": duplicate_hashes,
         "unreadable_files": unreadable_files,
-        "secret_leaks": secret_leaks,
+        "secret_leaks": blocked_names,
         "symlink_violations": symlink_violations,
         "failures": failures,
     }
@@ -2608,7 +2608,7 @@ def probe_kingdom_blind_inspector(
         }
 
     raw_low = raw_text.casefold()
-    for marker in BLIND_FORBIDDEN_SECRET_MARKERS:
+    for marker in BLIND_FORBIDDEN_CONTENT_MARKERS:
         if marker.casefold() in raw_low:
             failures.append(f"blind_manifest_secret_leak:{marker}")
 
@@ -3653,7 +3653,7 @@ def evaluate_once(
     one_roof = probe_one_roof(root)
     contract_isolation = probe_contract_isolation(root)
     enclave = probe_hardware_enclave(root)
-    vault = probe_secret_vault(vault_path, root)
+    vault = probe_owner_vault(vault_path, root)
     if throttled:
         # Thermal throttle: skip the heavy per-cycle staging SHA-256 audit.
         # The stub keeps the ok/state keys every consumer reads; the gate

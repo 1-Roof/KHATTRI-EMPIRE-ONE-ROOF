@@ -41,7 +41,7 @@ SECRET_CONTENT_MARKERS = (
     (b"ya29.", None),                       # Google OAuth access token
     (b"AIza", None),                        # Google API key
 )
-SECRET_CONTENT_KINDS = (
+CONTENT_KIND_CODES = (
     "pem_armor", "openssh_key", "kdbx_magic", "aws_key", "github_token",
     "github_token", "slack_token", "google_oauth", "google_api_key",
 )
@@ -101,7 +101,7 @@ def _firewall_scan_bytes(head: bytes) -> list[str] | None:
         return None
 
 
-def sniff_secret_content(p: Path) -> str | None:
+def sniff_content_kind(p: Path) -> str | None:
     """Bounded head-byte sniff. Returns a kind CODE or None. Matched bytes
     never leave this function — callers only ever see the kind code."""
     try:
@@ -119,7 +119,7 @@ def sniff_secret_content(p: Path) -> str | None:
     if fw_kinds is None:
         for idx, (marker, extra) in enumerate(SECRET_CONTENT_MARKERS):
             if marker in head and (extra is None or extra in head):
-                return SECRET_CONTENT_KINDS[idx]
+                return CONTENT_KIND_CODES[idx]
     return None
 
 
@@ -167,7 +167,7 @@ def find_candidates(roots: list[Path], min_age_days: int, now: float) -> tuple[l
                         inner = f"{hit} inside {child.name}"
                         break
                     if f.is_file() and not f.is_symlink():
-                        kind = sniff_secret_content(f)
+                        kind = sniff_content_kind(f)
                         if kind:
                             inner = f"secret_content_suspected:{kind} inside {child.name}"
                             break

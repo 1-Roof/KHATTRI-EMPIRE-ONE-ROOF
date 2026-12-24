@@ -298,9 +298,13 @@ def system_directory() -> Path:
 def port_available(port: int) -> bool:
     """An exclusive bind probe. No connect, traffic, or process action."""
     try:
+        # The worker takes this port on every IPv4 interface, so the probe must
+        # reserve the same address. It never listens; the socket closes at once.
+        address = socket.getaddrinfo(None, port, socket.AF_INET, socket.SOCK_STREAM,
+                                     0, socket.AI_PASSIVE)[0][4]
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
             probe.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
-            probe.bind(("0.0.0.0", port))
+            probe.bind(address)
         return True
     except (OSError, AttributeError):
         return False
