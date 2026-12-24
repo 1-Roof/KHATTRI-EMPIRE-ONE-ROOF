@@ -482,6 +482,12 @@ def _engine_guard() -> None:
         raise UploadRefused("engine_requires_an_interactive_owner_terminal")
     if os.environ.get("KHATTRI_ENGINE_ALLOW") != "YES_I_AM_THE_OWNER":
         raise UploadRefused("engine_requires_explicit_owner_confirmation_env")
+    # The same reviewed switch every other publisher reads. Always this
+    # repository's own file, never one a caller could point somewhere else.
+    from scripts import owner_publish_lock
+
+    if owner_publish_lock.evaluate("ch1").get("authorized") is not True:
+        raise UploadRefused("engine_refuses_while_owner_publish_lock_is_closed")
 
 
 class _BlockYouTubeRedirects(HTTPRedirectHandler):

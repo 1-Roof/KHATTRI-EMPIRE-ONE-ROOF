@@ -62,7 +62,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(([row["id"] for row in rows], placed), (["lighting"], ["lighting", "references"]))
 
     def test_a_tool_that_costs_money_or_has_no_licence_is_never_added(self):
-        for name in ("editroom", "claude_code", "lygia", "remotion_skills", "onyx"):
+        for name in ("editroom", "claude_code", "lygia", "remotion_skills", "onyx", "nemotron", "infinall", "veoaifree"):
             self.assertEqual(empire_tools.catalog()[name]["status"], "refused")
 
     def test_a_crashing_tool_is_reported_not_raised(self):

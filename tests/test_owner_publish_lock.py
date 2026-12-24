@@ -228,6 +228,16 @@ class LiveRefusalTests(unittest.TestCase):
             pub.publish(Path("/does/not/exist.mp4"), title="t", description="d", tags=[])
         self.assertNotIn("owner publish lock", str(caught.exception))
 
+    def test_the_owner_terminal_uploader_in_main_refuses_too(self):
+        # An owner at a real terminal, with the confirmation set, still meets the lock.
+        import main as cli
+        with mock.patch.dict("os.environ", {"GITHUB_ACTIONS": "", "KHATTRI_ENGINE_ALLOW": "YES_I_AM_THE_OWNER"}), \
+                mock.patch.object(cli.sys, "stdin", mock.Mock(isatty=lambda: True)):
+            with self.assertRaisesRegex(cli.UploadRefused, "owner_publish_lock_is_closed"):
+                cli._engine_guard()
+            with mock.patch.object(lock, "evaluate", return_value={"authorized": True}):
+                cli._engine_guard()
+
     def test_ch2_publisher_refuses_with_the_shipped_lock(self):
         from scripts import ch2_youtube_publish as pub
 

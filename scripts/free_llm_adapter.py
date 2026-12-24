@@ -54,15 +54,15 @@ PROVIDERS: tuple[dict[str, Any], ...] = (
         "id": "gemini",
         "label": "Google AI Studio (Gemini free tier)",
         "env": ("GEMINI_API_KEY", "GOOGLE_API_KEY"),
-        # gemini-2.0-flash was shut down on 2026-06-01; a call to that ID now
-        # returns 404 regardless of tier. The candidates below are the current
-        # free-tier Flash line, newest first, so the hop survives the next rename.
+        # A Flash answers about 20 free calls a day, a Lite about 500. The video
+        # reviewers (scripts/av_auto_review.py) can only settle a pass with a Flash,
+        # so short text questions take the Lites and touch a Flash last.
         "model": os.environ.get("FREE_LLM_GEMINI_MODEL", ""),
         "model_candidates": (
-            "gemini-3.8-flash",
-            "gemini-3.6-flash",
             "gemini-3.5-flash-lite",
-            "gemini-2.5-flash",
+            "gemini-3.1-flash-lite",
+            "gemini-3.6-flash",
+            "gemini-3.8-flash",
         ),
         "use_candidates": True,
         "url": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",

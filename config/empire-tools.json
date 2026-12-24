@@ -436,6 +436,30 @@
       "licence": "AGPL-3.0",
       "pin": "0.6.3",
       "proof": true
+    },
+    {
+      "id": "nemotron",
+      "name": "NVIDIA Nemotron 3 Ultra",
+      "status": "refused",
+      "why": "OpenCode took its keyless copy away in autumn 2026, and refused the newer Nemotron 3.5 from our free machines with 'Free usage limit reached' (runs 51639472697, 51642828576); OpenRouter and NVIDIA need the owner's own free key, NVIDIA's free door is for testing only, and the 550B weights need several data centre GPUs",
+      "licence": "OpenMDW-1.1",
+      "proof": false
+    },
+    {
+      "id": "infinall",
+      "name": "Infinall AI (the app in the Alphenex reel)",
+      "status": "refused",
+      "why": "free without a card for now, but only by hand in a browser with an account: its MCP door is not open yet, the offer has no end date, and its terms page does not say who owns what it makes",
+      "licence": "no published terms",
+      "proof": false
+    },
+    {
+      "id": "veoaifree",
+      "name": "VEOaifree",
+      "status": "refused",
+      "why": "a website with no API whose terms forbid bots; it passes what is typed to third parties, and its claim of unlimited Claude Pro cannot be checked",
+      "licence": "website terms",
+      "proof": false
     }
   ]
 }

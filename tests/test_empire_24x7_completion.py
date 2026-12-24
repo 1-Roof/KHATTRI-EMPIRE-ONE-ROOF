@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 import io
+import io
 import json
 import re
 import sys
 import tempfile
 import unittest
+import urllib.error
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
@@ -270,29 +272,70 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(self.views(lambda *_: self.GOOD)["state"], "REVIEWER_NOT_TRUSTED")
 
     def test_only_a_model_that_catches_the_bad_clip_may_review(self):
-        first, second = review.MODELS[:2]
+        blind, good = review.FLASH
 
         def ask(clip, _question, _seconds, model):
-            bad = clip.name == "control.mp4" and model != first
+            bad = clip.name == "control.mp4" and model != blind
             return dict(self.GOOD, model=model, verdict="fail" if bad else "pass")
         result = self.views(ask)
-        self.assertEqual([f["model"] for f in result["fooled_models"]], [first])
-        self.assertEqual({v["model"] for v in result["views"].values()}, {second})
+        self.assertEqual([f["model"] for f in result["fooled_models"]], [blind])
+        self.assertEqual({v["model"] for v in result["views"].values()}, {good})
 
     def test_a_stand_in_reviewer_must_catch_the_bad_clip_too(self):
-        first, second, third = review.MODELS[:3]
+        first, second = review.FLASH
         used = []
 
         def ask(clip, _question, _seconds, model):
             if clip.name == "control.mp4":
-                return {"verdict": "pass" if model == second else "fail"}
+                return {"verdict": "fail"}
             used.append(model)
-            if model == first and len(used) > 2:
-                raise RuntimeError(model + ": http_429")
+            if model == first and used.count(first) > 2:
+                raise RuntimeError(model + ": http_429 day limit")
             return dict(self.GOOD, model=model)
         result = self.views(ask)
         self.assertEqual(result["state"], "DONE")
-        self.assertEqual([v["model"] for v in result["views"].values()], [first, first, third, third, third])
+        self.assertEqual([v["model"] for v in result["views"].values()], [first, first, second, second, second])
+
+    def test_no_flash_is_spent_on_a_video_that_is_already_refused(self):
+        def ask(clip, question, _seconds, model):
+            self.assertNotIn(model, review.FLASH)
+            bad = clip.name == "control.mp4" or "channel brief" in question
+            return dict(self.GOOD, model=model, verdict="fail" if bad else "pass")
+        result = self.views(ask)
+        self.assertEqual(result["state"], "INCOMPLETE")
+        self.assertIn("no Flash is spent", result["why"])
+        self.assertEqual({v["verdict"] for v in result["views"].values()}, {"provisional", "fail"})
+        with mock.patch.object(review, "control_clip", side_effect=lambda _v, out: out), \
+                mock.patch.object(review, "small_copy", side_effect=lambda _v, out: out):
+            busy = mock.Mock(side_effect=RuntimeError("m: http_429 day limit"))
+            review.five_views(Path("x.mp4"), "ch3", 30.0, busy, refused=True)
+        self.assertFalse({c.args[3] for c in busy.call_args_list} & set(review.FLASH))
+
+    def test_a_minute_limit_is_waited_for_and_a_day_limit_is_not(self):
+        for limit, state, naps in (("", "DONE", 1), (" day limit", "INCOMPLETE", 0)):
+            review.RESTING.clear()
+            tried = []
+
+            def ask(clip, _question, _seconds, model):
+                if model in review.FLASH and len(tried) < 2:
+                    tried.append(model)
+                    raise RuntimeError(f"{model}: http_429{limit}")
+                return {"verdict": "fail"} if clip.name == "control.mp4" else dict(self.GOOD, model=model)
+            clock = [1000.0]
+            with mock.patch.object(review.time, "monotonic", side_effect=lambda: clock[0]), \
+                    mock.patch.object(review.time, "sleep", side_effect=lambda s: clock.__setitem__(0, clock[0] + s)) as nap:
+                self.assertEqual(self.views(ask)["state"], state)
+            self.assertEqual(nap.call_count, naps)
+
+    def test_google_says_which_limit_was_hit(self):
+        for body, said in ((b'{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}', "m: http_429 day limit"),
+                           (b'{"quotaId": "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"}', "m: http_429")):
+            error = urllib.error.HTTPError("u", 429, "busy", {}, io.BytesIO(body))
+            with tempfile.NamedTemporaryFile() as clip, mock.patch.dict("os.environ", {"GEMINI_API_KEY": "k"}), \
+                    mock.patch.object(review.urllib.request, "urlopen", side_effect=error), \
+                    self.assertRaises(RuntimeError) as caught:
+                review.ask_gemini(Path(clip.name), "q", 5, "m")
+            self.assertEqual(str(caught.exception), said)
 
     def test_busy_models_cost_no_waiting_while_another_one_works(self):
         *busy, last = review.MODELS
@@ -319,7 +362,8 @@ class ReviewTests(unittest.TestCase):
                 mock.patch.object(review, "small_copy", side_effect=lambda _v, out: out):
             result = review.five_views(Path("x.mp4"), "ch3", 30.0, ask,
                                        {"picture": kept, "sound": {"verdict": "not_done", "finding": "quota"}})
-        self.assertEqual((result["state"], len(asked)), ("DONE", 5))
+        # Four open views: a Lite and then a Flash, each after its own look at the bad clip.
+        self.assertEqual((result["state"], len(asked)), ("DONE", 10))
         self.assertEqual(result["views"]["picture"], kept)
 
     def test_answers_given_under_an_older_rule_do_not_count(self):
@@ -336,9 +380,8 @@ class ReviewTests(unittest.TestCase):
                 self.assertEqual("earlier" in run.call_args.kwargs, reused)
 
     def test_a_lite_pass_waits_for_a_flash(self):
-        lite = review.MODELS[-1]
+        lite = review.MODELS[0]
         kept = {n: {"verdict": "pass", "finding": "the lite model liked it", "model": lite} for n in review.av.VIEWS}
-        kept["story"] = {"verdict": "fail", "finding": "the lite model saw a fault", "model": lite}
 
         def ask(clip, question, _seconds, model):
             bad = clip.name == "control.mp4" or "channel brief" in question
@@ -350,12 +393,11 @@ class ReviewTests(unittest.TestCase):
                 return review.five_views(Path("x.mp4"), "instagram", 30.0, answer, kept)
         away = run(mock.Mock(side_effect=RuntimeError("m: http_429")))
         self.assertEqual(away["state"], "INCOMPLETE")
-        self.assertEqual(sum(v["verdict"] == "pass" for v in away["views"].values()), 0)
+        self.assertEqual({v["verdict"] for v in away["views"].values()}, {"provisional"})
         review.RESTING.clear()
-        checked = run(ask)
-        self.assertEqual(checked["state"], "DONE")
-        self.assertEqual({n: v["verdict"] for n, v in checked["views"].items()},
-                         {"picture": "pass", "sound": "pass", "story": "fail", "reference_match": "fail", "outsider": "pass"})
+        # A Flash settles the views one by one until it finds a fault.
+        self.assertEqual({n: v["verdict"] for n, v in run(ask)["views"].items()},
+                         {"picture": "pass", "sound": "pass", "story": "pass", "reference_match": "fail", "outsider": "provisional"})
 
     def test_no_answer_is_not_called_an_untrusted_reviewer(self):
         result = self.views(mock.Mock(side_effect=RuntimeError("m: http_503")))
