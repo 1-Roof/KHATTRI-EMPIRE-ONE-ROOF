@@ -1,0 +1,308 @@
+#!/usr/bin/env python3
+"""Keep the working files in the owner's private Drive instead of in this repository.
+
+pack  stores the checked-out files as two archives (code, large media), downloads
+      them again and compares the git tree.
+load  puts the stored files, plus every change saved since, into the workspace. A
+      local bare repository becomes `origin`, so steps that push keep working.
+save  stores what was pushed to that local origin as one small change file. Jobs
+      only add change files, so two jobs at once cannot overwrite each other.
+
+Nothing here deletes or overwrites a stored file. Logs show counts and hashes only.
+"""
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+API = "https://www.googleapis.com/drive/v3/files"
+UPLOAD = "https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,size,md5Checksum"
+FOLDER = "KHATTRI-EMPIRE-PRIVATE-WORKSPACE"
+FOLDER_TYPE = "application/vnd.google-apps.folder"
+MEDIA_FROM = 2_500_000  # bytes; larger files travel in the media archive
+MIN_FILES = 500  # a skeleton checkout must never replace the real files
+MERGER = "scripts/git_persist_state.py"
+CHANGES = ".workspace-change.json"
+
+
+def git(*args: str, cwd: Path) -> str:
+    return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+
+
+def sha256(path: Path) -> str:
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+class Drive:
+    """The few Drive calls needed, with a login that sees only files it made."""
+
+    def __init__(self, login: str):
+        doc = json.loads(login)
+        form = {"grant_type": "refresh_token", **{k: doc[k] for k in ("refresh_token", "client_id", "client_secret")}}
+        request = urllib.request.Request("https://oauth2.googleapis.com/token", urllib.parse.urlencode(form).encode())
+        self.token = json.loads(self._open(request).read())["access_token"]
+        found = self.find(f"name = '{FOLDER}' and mimeType = '{FOLDER_TYPE}'")
+        if found:
+            self.folder = found[0]["id"]
+        else:
+            body = json.dumps({"name": FOLDER, "mimeType": FOLDER_TYPE}).encode()
+            self.folder = json.loads(self._call(f"{API}?fields=id", body, "POST").read())["id"]
+
+    @staticmethod
+    def _open(request: urllib.request.Request, timeout: int = 600):
+        for attempt in range(5):
+            try:
+                return urllib.request.urlopen(request, timeout=timeout)
+            except urllib.error.HTTPError as exc:
+                if exc.code not in (403, 429, 500, 502, 503, 504) or attempt == 4 or hasattr(request.data, "read"):
+                    raise SystemExit(f"storage refused with HTTP {exc.code}") from None
+                time.sleep(2 ** attempt * 2)
+        raise AssertionError
+
+    def _call(self, url: str, body=None, method: str = "GET", **headers: str):
+        headers = {"Authorization": f"Bearer {self.token}", "Content-Type": "application/json", **headers}
+        return self._open(urllib.request.Request(url, data=body, headers=headers, method=method))
+
+    def find(self, query: str) -> list[dict]:
+        out, page = [], ""
+        while True:
+            params = {"q": f"{query} and trashed = false", "orderBy": "createdTime", "pageSize": "1000",
+                      "fields": "nextPageToken,files(id,name,size,createdTime,appProperties)"}
+            if page:
+                params["pageToken"] = page
+            doc = json.loads(self._call(f"{API}?{urllib.parse.urlencode(params)}").read())
+            out += doc.get("files", [])
+            page = doc.get("nextPageToken", "")
+            if not page:
+                return out
+
+    def kind(self, name: str) -> list[dict]:
+        return self.find(f"'{self.folder}' in parents and appProperties has {{ key='kind' and value='{name}' }}")
+
+    def put(self, path: Path, name: str, **props: str) -> str:
+        meta = {"name": name, "parents": [self.folder], "appProperties": {**props, "sha256": sha256(path)}}
+        place = self._call(UPLOAD, json.dumps(meta).encode(), "POST").headers["Location"]
+        with path.open("rb") as handle:
+            doc = json.loads(self._call(place, handle, "PUT", **{"Content-Length": str(path.stat().st_size),
+                                                                 "Content-Type": "application/gzip"}).read())
+        if int(doc["size"]) != path.stat().st_size:
+            raise SystemExit("the stored file has another size than the one sent")
+        return doc["id"]
+
+    def get(self, item: dict, path: Path) -> Path:
+        with self._call(f"{API}/{item['id']}?alt=media") as answer, path.open("wb") as handle:
+            shutil.copyfileobj(answer, handle, 1 << 20)
+        if sha256(path) != item["appProperties"]["sha256"]:
+            raise SystemExit("a stored file came back changed")
+        return path
+
+    def item(self, file_id: str) -> dict:
+        return json.loads(self._call(f"{API}/{file_id}?fields=id,name,size,createdTime,appProperties").read())
+
+    def shared_with(self, file_id: str) -> list[str]:
+        doc = json.loads(self._call(f"{API}/{file_id}?fields=permissions(type,role)").read())
+        return sorted(f"{p['type']}:{p['role']}" for p in doc.get("permissions", []))
+
+
+def write_tar(path: Path, root: Path, names: list[str]) -> None:
+    with tarfile.open(path, "w:gz", compresslevel=6) as tar:
+        for name in names:
+            tar.add(root / name, name, recursive=False)
+
+
+def unpack(path: Path, out: Path) -> None:
+    with tarfile.open(path) as tar:
+        # Python before 3.11.4 has no filters; the archives are our own either way.
+        tar.extractall(out, **({"filter": "data"} if hasattr(tarfile, "data_filter") else {}))
+
+
+def tree_of(folder: Path) -> str:
+    with tempfile.TemporaryDirectory() as tmp:
+        base = ["git", "--git-dir", tmp, "--work-tree", str(folder), "-c", "core.autocrlf=false"]
+        subprocess.run(["git", "init", "-q", "--bare", tmp], check=True)
+        subprocess.run([*base, "add", "-A", "-f"], check=True, cwd=folder)
+        return subprocess.run([*base, "write-tree"], check=True, cwd=folder, capture_output=True, text=True).stdout.strip()
+
+
+def merge_tool(folder: Path):
+    """The repository's own rule for joining two versions of a state file."""
+    path = folder / MERGER
+    if not path.is_file():
+        return lambda rel, old, new: new
+    sys.dont_write_bytecode = True  # no cache folder in the workspace
+    spec = importlib.util.spec_from_file_location("merger", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module._merge_json
+
+
+def inside(folder: Path, name: str) -> Path:
+    target = folder / name
+    if not target.resolve().is_relative_to(folder.resolve()) or ".git" in Path(name).parts:
+        raise SystemExit("a stored change points outside the workspace")
+    return target
+
+
+def apply_change(archive: Path, folder: Path, merge) -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        unpack(archive, Path(tmp))
+        info = json.loads((Path(tmp) / CHANGES).read_text())
+        for name in info["changed"]:
+            target, new = inside(folder, name), Path(tmp) / name
+            old = target.read_bytes() if target.is_file() else None
+            target.parent.mkdir(parents=True, exist_ok=True)
+            data = new.read_bytes()
+            shutil.copy2(new, target)
+            if name.endswith(".json") and old is not None:
+                target.write_bytes(merge(name, old, data))
+        for name in info["deleted"]:
+            inside(folder, name).unlink(missing_ok=True)
+
+
+def fetch(drive: Drive, folder: Path, media: bool) -> tuple[dict, list[dict]]:
+    packs = drive.kind("code")
+    if not packs:
+        raise SystemExit("no stored workspace yet: run the pack job first")
+    pack = packs[-1]
+    with tempfile.TemporaryDirectory() as tmp:
+        unpack(drive.get(pack, Path(tmp) / "code.tgz"), folder)
+        if media:
+            want = pack["appProperties"]["media"]
+            item = next(m for m in drive.kind("media") if m["appProperties"]["key"] == want)
+            unpack(drive.get(item, Path(tmp) / "media.tgz"), folder)
+        since = [d for d in drive.kind("change") if d["createdTime"] > pack["appProperties"]["asof"][:23] + "Z"]
+        merge = merge_tool(folder)
+        for i, change in enumerate(since):
+            apply_change(drive.get(change, Path(tmp) / f"{i}.tgz"), folder, merge)
+    return pack, since
+
+
+def pack(drive: Drive, root: Path, asof: str = "") -> None:
+    """`asof` names the newest saved change these files already hold; later ones still apply."""
+    asof = asof or now()
+    rows = [line.split("\t", 1) for line in git("ls-files", "-s", "-z", cwd=root).split("\0") if line]
+    if len(rows) < MIN_FILES or not (root / MERGER).is_file():
+        raise SystemExit(f"only {len(rows)} files here: this is not the full workspace, nothing stored")
+    if git("status", "--porcelain", cwd=root).strip():
+        raise SystemExit("the checkout has changes; nothing stored")
+    big = [(meta, name) for meta, name in rows if (root / name).lstat().st_size >= MEDIA_FROM]
+    names = {name for _, name in big}
+    small = [name for _, name in rows if name not in names]
+    tree = git("rev-parse", "HEAD^{tree}", cwd=root).strip()
+    key = hashlib.sha256(json.dumps(sorted(big)).encode()).hexdigest()
+    with tempfile.TemporaryDirectory() as tmp:
+        media = next((m for m in drive.kind("media") if m["appProperties"]["key"] == key), None)
+        if media is None:
+            path = Path(tmp) / "media.tgz"
+            write_tar(path, root, sorted(names))
+            media = drive.item(drive.put(path, f"media-{key[:12]}.tar.gz", kind="media", key=key))
+            print(f"stored media: {len(big)} files, {path.stat().st_size / 1e6:.1f} MB")
+        code = next((p for p in drive.kind("code")[-1:] if p["appProperties"]["tree"] == tree), None)
+        if code is None:
+            path = Path(tmp) / "code.tgz"
+            write_tar(path, root, small)
+            code = drive.item(drive.put(path, f"code-{tree[:12]}.tar.gz", kind="code", tree=tree, media=key, asof=asof))
+            print(f"stored code: {len(small)} files, {path.stat().st_size / 1e6:.1f} MB")
+        # The restore test: only the archives, downloaded again.
+        clean = Path(tmp) / "clean"
+        clean.mkdir()
+        for part in (code, media):
+            unpack(drive.get(part, Path(tmp) / "part.tgz"), clean)
+        if tree_of(clean) != tree:
+            raise SystemExit("RESTORE TEST FAILED: the stored files differ")
+        people = {p for i in (drive.folder, code["id"], media["id"]) for p in drive.shared_with(i)}
+    if people != {"user:owner"}:
+        raise SystemExit(f"the stored files are shared: {sorted(people)}")
+    report(f"restore test passed: {len(rows)} files, tree {tree[:12]} equal; access: owner only")
+
+
+def load(drive: Drive, root: Path, media: bool) -> str:
+    temp = Path(os.environ["RUNNER_TEMP"])
+    with tempfile.TemporaryDirectory(dir=temp) as tmp:
+        item, changes = fetch(drive, Path(tmp), media)
+        for old in root.iterdir():
+            shutil.rmtree(old) if old.is_dir() and not old.is_symlink() else old.unlink()
+        for new in Path(tmp).iterdir():
+            shutil.move(new, root / new.name)
+    git("init", "-q", "-b", "main", cwd=root)
+    git("config", "user.name", "github-actions[bot]", cwd=root)
+    git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com", cwd=root)
+    git("add", "-A", "-f", cwd=root)
+    git("commit", "-q", "-m", "Private workspace", cwd=root)
+    origin = temp / "private-origin.git"
+    shutil.rmtree(origin, ignore_errors=True)
+    git("clone", "-q", "--bare", str(root), str(origin), cwd=temp)
+    git("remote", "add", "origin", str(origin), cwd=root)
+    git("fetch", "-q", "origin", cwd=root)
+    (temp / "private-base").write_text(git("rev-parse", "HEAD", cwd=root).strip())
+    with open(os.environ["GITHUB_ENV"], "a") as env:
+        env.write(f"PRIVATE_WORKSPACE_ORIGIN={origin}\n")
+    count = len(git("ls-files", cwd=root).splitlines())
+    report(f"loaded {count} files from private storage, {len(changes)} saved changes on top, packed tree {item['appProperties']['tree'][:12]}")
+    return changes[-1]["createdTime"] if changes else item["appProperties"]["asof"]
+
+
+def save(login: str) -> None:
+    temp = Path(os.environ["RUNNER_TEMP"])
+    origin, base = temp / "private-origin.git", (temp / "private-base").read_text()
+    rows = git("diff", "--name-status", "--no-renames", "-z", base, "main", cwd=origin).split("\0")[:-1]
+    pairs = list(zip(rows[::2], rows[1::2]))
+    if not pairs:
+        print("nothing was pushed, nothing to save")
+        return
+    info = {"changed": [n for s, n in pairs if s != "D"], "deleted": [n for s, n in pairs if s == "D"], "saved_at": now()}
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "out"
+        git("clone", "-q", str(origin), str(out), cwd=temp)
+        (out / CHANGES).write_text(json.dumps(info))
+        path = Path(tmp) / "change.tgz"
+        write_tar(path, out, [CHANGES, *info["changed"]])
+        run = "-".join(os.environ.get(k, "0") for k in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"))
+        Drive(login).put(path, f"change-{run}-{int(time.time())}.tar.gz", kind="change")
+    report(f"saved to private storage: {len(info['changed'])} changed, {len(info['deleted'])} deleted")
+
+
+def report(text: str) -> None:
+    print(f"::notice title=Private workspace::{text}")
+
+
+def main() -> int:
+    login = os.environ.get("INPUT_LOGIN", "")
+    if not login:
+        raise SystemExit("the storage login is missing")
+    root = Path(os.environ["GITHUB_WORKSPACE"])
+    mode = sys.argv[1]
+    if mode == "save":
+        save(login)
+    elif mode == "pack":
+        drive, asof = Drive(login), ""
+        if not (root / MERGER).is_file():  # only the skeleton here: join the stored changes into a new archive
+            asof = load(drive, root, True)
+        pack(drive, root, asof)
+    elif mode == "load":
+        load(Drive(login), root, os.environ.get("INPUT_MEDIA") == "true")
+    else:
+        raise SystemExit(f"unknown mode {mode}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,17 @@
+name: Private workspace
+description: Load the working files from private storage, and save changes back when the job ends.
+inputs:
+  login:
+    description: Storage login (a repository secret)
+    required: true
+  mode:
+    description: "load, or pack to store the checked-out files"
+    default: load
+  media:
+    description: "true also loads the large media files"
+    default: "false"
+runs:
+  using: node24
+  main: main.js
+  post: post.js
+  post-if: always()

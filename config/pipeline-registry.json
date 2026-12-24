@@ -250,6 +250,12 @@
    "external_publish": false,
    "destructive_actions": false
   },
+  "private-workspace.yml": {
+   "purpose": "stores the working files in the owner's private Drive, proves they can be restored and that jobs can work on them; never publishes",
+   "schedule": "40 3 * * 0",
+   "external_publish": false,
+   "destructive_actions": false
+  },
   "pr-full-tests.yml": {
    "purpose": "runs the whole test suite on every pull request; blocks failures that the pull request adds and lists the ones main already has",
    "schedule": "on: pull_request (no cron)",

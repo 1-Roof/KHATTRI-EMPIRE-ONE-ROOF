@@ -40,6 +40,11 @@ on:
         # defaulted true, EVERY dispatch was silently side-effect-light).
         # True stays one tick away for dry inspection runs.
         default: false
+      private_workspace:
+        description: Work on the files in the private Drive instead of the ones in this repository
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -61,6 +66,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: ./.github/actions/private-workspace
+        if: ${{ inputs.private_workspace }}
+        with:
+          login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
 
       # The owner lock is the first thing this lane reads. It is reported, not
       # enforced here: the publisher re-checks the same file at the last moment,
