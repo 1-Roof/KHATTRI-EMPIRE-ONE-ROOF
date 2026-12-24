@@ -1,8 +1,8 @@
 {
   "schema": "EMPIRE_AI_BRAIN_PROOF_V1",
-  "observed_at_utc": "2026-12-23T23:41:18.322190+00:00",
+  "observed_at_utc": "2026-12-24T00:16:44.265835+00:00",
   "question": "Reply with exactly one word: GREEN",
-  "latency_seconds": 34.64,
+  "latency_seconds": 19.63,
   "result": {
     "answered": true,
     "answer": "GREEN",
@@ -41,18 +41,6 @@
       "get_key_free": "https://console.groq.com/keys"
     },
     {
-      "id": "github_models",
-      "label": "GitHub Models (free with a GitHub account)",
-      "state": "KEY_PRESENT",
-      "env_present": "GITHUB_TOKEN",
-      "env_expected": [
-        "GITHUB_MODELS_TOKEN",
-        "GITHUB_TOKEN"
-      ],
-      "model": "openai/gpt-4o-mini",
-      "get_key_free": "https://github.com/settings/tokens"
-    },
-    {
       "id": "huggingface",
       "label": "Hugging Face Inference Providers (free tier)",
       "state": "KEY_PRESENT",
@@ -66,13 +54,13 @@
     },
     {
       "id": "qwen_local",
-      "label": "Qwen on free Kaggle/Colab T4 (your own tunnel)",
-      "state": "WIRED_NO_KEY",
-      "env_present": null,
+      "label": "Qwen on this runner or a free Kaggle/Colab T4",
+      "state": "KEY_PRESENT",
+      "env_present": "QWEN_LOCAL_URL",
       "env_expected": [
         "QWEN_LOCAL_URL"
       ],
-      "model": "strata-engine/Qwen4-35B-A3B-Strata",
+      "model": "Qwen2.5-1.5B-Instruct (this runner, no key)",
       "get_key_free": "https://colab.research.google.com/"
     },
     {
@@ -90,31 +78,27 @@
   "each_provider_live": [
     {
       "id": "gemini",
-      "state": "ANSWERED",
-      "model": "gemini-3.6-flash",
-      "latency_seconds": 12.27
+      "state": "FAILED",
+      "reason": "no_candidate_model_answered: gemini-3.6-flash: http_429:{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do",
+      "latency_seconds": 0.08
     },
     {
       "id": "groq",
       "state": "FAILED",
       "reason": "no_candidate_model_answered: openai/gpt-oss-120b: http_401:{\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n | openai/gpt-oss-20b: http_401:{\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n | qwen/qwen3.8-2",
-      "latency_seconds": 0.22
-    },
-    {
-      "id": "github_models",
-      "state": "FAILED",
-      "reason": "no_candidate_model_answered: openai/gpt-4o-mini: non_json_body:'OK\\r\\n'",
-      "latency_seconds": 0.15
+      "latency_seconds": 0.2
     },
     {
       "id": "huggingface",
       "state": "FAILED",
       "reason": "no_candidate_model_answered: HuggingFaceTB/SmolLM3-3B: http_400:{\"error\":{\"message\":\"The requested model 'HuggingFaceTB/SmolLM3-3B' is not supported by any provider you have enabled.\",\"type\":\"invalid_request_error\",\"param\":\"model\",\"code\":\"model_not_supported\"}} | google/gemma-2-2b-it: http_400:{\"err",
-      "latency_seconds": 0.64
+      "latency_seconds": 0.36
     },
     {
       "id": "qwen_local",
-      "state": "NO_KEY"
+      "state": "ANSWERED",
+      "model": "Qwen2.5-1.5B-Instruct (this runner, no key)",
+      "latency_seconds": 0.57
     },
     {
       "id": "freellmapi",
@@ -123,16 +107,17 @@
   ],
   "failover": {
     "answering": [
-      "gemini"
+      "qwen_local"
     ],
     "proven": false,
     "takes_over": null
   },
   "free_chain": [
-    "github_models (GITHUB_TOKEN)",
     "gemini",
     "groq",
-    "qwen_local"
+    "huggingface",
+    "qwen_local",
+    "freellmapi"
   ],
   "new_secret_required": false,
   "truth": "A proof of one answer at one moment. It does not establish quality, uptime, or that every provider in the chain works."
