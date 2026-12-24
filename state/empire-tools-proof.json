@@ -1,0 +1,525 @@
+{
+  "schema": "KHATTRI_EMPIRE_TOOLS_PROOF_V1",
+  "observed_at_utc": "2026-12-24T15:36:21+00:00",
+  "run_id": "51615093989",
+  "working": [
+    "ffmpeg",
+    "moviepy",
+    "manim",
+    "whisperx",
+    "chatterbox",
+    "blender_mcp",
+    "comfyui",
+    "scrapling",
+    "ponytail",
+    "impeccable",
+    "ui-ux-pro-max",
+    "diagram-design",
+    "hallmark",
+    "humanizer"
+  ],
+  "failed": [
+    "router",
+    "hyperframes",
+    "three"
+  ],
+  "not_added": [
+    "wan",
+    "audiocraft",
+    "fish_speech",
+    "losslesscut",
+    "rea",
+    "last30days",
+    "taste"
+  ],
+  "paid": false,
+  "tools": [
+    {
+      "id": "router",
+      "name": "FreeLLMAPI router",
+      "status": "added",
+      "why": "one address for many free providers; next brain when the hosted ones refuse",
+      "proof": {
+        "proof": "router",
+        "ok": false,
+        "reason": "http_400:{\"error\":{\"message\":\"No provider key is set up for any provider that has this model. Add keys from more providers in Keys.\",\"type\":\"invalid_request_error\",\"code\":\"no_providers_configured\"},\"execution_",
+        "seconds": 13.7
+      }
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "status": "in_use",
+      "why": "already encodes and checks every video; also cuts without re-encoding",
+      "proof": {
+        "proof": "ffmpeg",
+        "ok": true,
+        "facts": {
+          "size": "640x360",
+          "frames": 62,
+          "different_frames": 62,
+          "packets_unchanged": 62
+        },
+        "seconds": 0.8
+      }
+    },
+    {
+      "id": "moviepy",
+      "name": "MoviePy",
+      "status": "available",
+      "why": "works, but its release needs Pillow below 12, which has open security holes, so it stays out of the render setup; FFmpeg does the same work",
+      "proof": {
+        "proof": "moviepy",
+        "ok": true,
+        "facts": {
+          "size": "320x180",
+          "frames": 24,
+          "different_frames": 24
+        },
+        "seconds": 5.5
+      }
+    },
+    {
+      "id": "manim",
+      "name": "Manim",
+      "status": "added",
+      "why": "exact diagram and formula animation, drawn by code",
+      "proof": {
+        "proof": "manim",
+        "ok": true,
+        "facts": {
+          "size": "854x480",
+          "frames": 30,
+          "different_frames": 30
+        },
+        "seconds": 23.6
+      }
+    },
+    {
+      "id": "hyperframes",
+      "name": "HyperFrames",
+      "status": "added",
+      "why": "turns a web page into video, frame by frame",
+      "proof": {
+        "proof": "hyperframes",
+        "ok": false,
+        "reason": "[Errno 2] No such file or directory: '/tmp/tool-proof-paybgifz/node_modules/three/build/three.module.min.js'",
+        "seconds": 7.4
+      }
+    },
+    {
+      "id": "three",
+      "name": "Three.js",
+      "status": "added",
+      "why": "3D scenes inside HyperFrames",
+      "proof": {
+        "proof": "hyperframes",
+        "ok": false,
+        "reason": "[Errno 2] No such file or directory: '/tmp/tool-proof-paybgifz/node_modules/three/build/three.module.min.js'",
+        "seconds": 7.4
+      }
+    },
+    {
+      "id": "whisperx",
+      "name": "WhisperX",
+      "status": "added",
+      "why": "exact time of every spoken word, for captions and lip sync checks",
+      "proof": {
+        "proof": "whisperx",
+        "ok": true,
+        "facts": {
+          "words_with_time": 7,
+          "right_words": [
+            "door",
+            "every",
+            "hidden",
+            "mind",
+            "quiet",
+            "sees",
+            "the"
+          ],
+          "last_word_ends": 2.132
+        },
+        "seconds": 133.7
+      }
+    },
+    {
+      "id": "chatterbox",
+      "name": "Chatterbox",
+      "status": "in_use",
+      "why": "already wired in scripts/ch2_neural_animate.py; its speech carries an inaudible watermark",
+      "proof": {
+        "proof": "chatterbox",
+        "ok": true,
+        "facts": {
+          "speech_seconds": 1.96
+        },
+        "seconds": 175.2
+      }
+    },
+    {
+      "id": "blender_mcp",
+      "name": "Blender MCP",
+      "status": "added",
+      "why": "lets an agent drive an open Blender; its data collection is switched off",
+      "proof": {
+        "proof": "blender_mcp",
+        "ok": true,
+        "facts": {
+          "mcp_tools": 14,
+          "picture_bytes": 41185
+        },
+        "seconds": 16.7
+      }
+    },
+    {
+      "id": "comfyui",
+      "name": "ComfyUI",
+      "status": "available",
+      "why": "starts and runs without a GPU, but its picture and video models need one",
+      "proof": {
+        "proof": "comfyui",
+        "ok": true,
+        "facts": {
+          "picture_bytes": 831,
+          "gpu": false
+        },
+        "seconds": 62.6
+      }
+    },
+    {
+      "id": "scrapling",
+      "name": "Scrapling",
+      "status": "added",
+      "why": "reads web pages; only for sites that permit it",
+      "proof": {
+        "proof": "scrapling",
+        "ok": true,
+        "facts": {
+          "read": "one,two",
+          "websites_visited": 0
+        },
+        "seconds": 1.6
+      }
+    },
+    {
+      "id": "wan",
+      "name": "Wan 2.2",
+      "status": "needs_gpu",
+      "why": "free licence, but the model does not fit a free runner without a GPU"
+    },
+    {
+      "id": "audiocraft",
+      "name": "AudioCraft",
+      "status": "refused",
+      "why": "its music and sound models forbid commercial use"
+    },
+    {
+      "id": "fish_speech",
+      "name": "Fish Speech",
+      "status": "refused",
+      "why": "its speech models are not free for commercial use without conditions"
+    },
+    {
+      "id": "losslesscut",
+      "name": "LosslessCut",
+      "status": "refused",
+      "why": "a hand-operated window app; the FFmpeg proof does the same cut by itself"
+    },
+    {
+      "id": "rea",
+      "name": "REA",
+      "status": "refused",
+      "why": "takes other people's software apart; no empire job needs it, and copying is banned"
+    },
+    {
+      "id": "last30days",
+      "name": "Last 30 Days",
+      "status": "refused",
+      "why": "its best sources need browser cookies or account keys"
+    },
+    {
+      "id": "taste",
+      "name": "Taste Skill",
+      "status": "refused",
+      "why": "121 MB for work that Hallmark and Impeccable already do"
+    },
+    {
+      "id": "ponytail",
+      "name": "Ponytail",
+      "status": "added",
+      "why": "smallest working code change",
+      "proof": {
+        "proof": "skills",
+        "ok": true,
+        "facts": {
+          "installed": [
+            {
+              "id": "ponytail",
+              "files": 1,
+              "sha256": "665a575a8987e0bafe6b3e3dbafe03794a013d51ff34bd3d91a924940e2b0767"
+            },
+            {
+              "id": "impeccable",
+              "files": 62,
+              "sha256": "7d23da8e32358d3cdb5a78c9ca893f615de2ce205fd51f5dfb110e43600d135d"
+            },
+            {
+              "id": "ui-ux-pro-max",
+              "files": 93,
+              "sha256": "ca3c713cea55c93522d16509642180efb0d99b843e72638400d21ef4538867ba"
+            },
+            {
+              "id": "diagram-design",
+              "files": 349,
+              "sha256": "936499b8e22dd673365d962d78e825f81baebd3715d0c50736102ee4fadcce8b"
+            },
+            {
+              "id": "hallmark",
+              "files": 187,
+              "sha256": "44e40dbb4552ae84b87e5aa5f54f39a8d720af030a4fdba621110a9cbd0e8269"
+            },
+            {
+              "id": "humanizer",
+              "files": 1,
+              "sha256": "3fbbaa4495570ff6203fe570d3b104a5a904356a1925984ee40ec75ccfee317d"
+            }
+          ],
+          "ui_ux_search_characters": 1666
+        },
+        "seconds": 6.7
+      }
+    },
+    {
+      "id": "impeccable",
+      "name": "Impeccable",
+      "status": "added",
+      "why": "dashboard design and design audit",
+      "proof": {
+        "proof": "skills",
+        "ok": true,
+        "facts": {
+          "installed": [
+            {
+              "id": "ponytail",
+              "files": 1,
+              "sha256": "665a575a8987e0bafe6b3e3dbafe03794a013d51ff34bd3d91a924940e2b0767"
+            },
+            {
+              "id": "impeccable",
+              "files": 62,
+              "sha256": "7d23da8e32358d3cdb5a78c9ca893f615de2ce205fd51f5dfb110e43600d135d"
+            },
+            {
+              "id": "ui-ux-pro-max",
+              "files": 93,
+              "sha256": "ca3c713cea55c93522d16509642180efb0d99b843e72638400d21ef4538867ba"
+            },
+            {
+              "id": "diagram-design",
+              "files": 349,
+              "sha256": "936499b8e22dd673365d962d78e825f81baebd3715d0c50736102ee4fadcce8b"
+            },
+            {
+              "id": "hallmark",
+              "files": 187,
+              "sha256": "44e40dbb4552ae84b87e5aa5f54f39a8d720af030a4fdba621110a9cbd0e8269"
+            },
+            {
+              "id": "humanizer",
+              "files": 1,
+              "sha256": "3fbbaa4495570ff6203fe570d3b104a5a904356a1925984ee40ec75ccfee317d"
+            }
+          ],
+          "ui_ux_search_characters": 1666
+        },
+        "seconds": 6.7
+      }
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "name": "UI UX Pro Max",
+      "status": "added",
+      "why": "colours, type and layout data for the phone pages",
+      "proof": {
+        "proof": "skills",
+        "ok": true,
+        "facts": {
+          "installed": [
+            {
+              "id": "ponytail",
+              "files": 1,
+              "sha256": "665a575a8987e0bafe6b3e3dbafe03794a013d51ff34bd3d91a924940e2b0767"
+            },
+            {
+              "id": "impeccable",
+              "files": 62,
+              "sha256": "7d23da8e32358d3cdb5a78c9ca893f615de2ce205fd51f5dfb110e43600d135d"
+            },
+            {
+              "id": "ui-ux-pro-max",
+              "files": 93,
+              "sha256": "ca3c713cea55c93522d16509642180efb0d99b843e72638400d21ef4538867ba"
+            },
+            {
+              "id": "diagram-design",
+              "files": 349,
+              "sha256": "936499b8e22dd673365d962d78e825f81baebd3715d0c50736102ee4fadcce8b"
+            },
+            {
+              "id": "hallmark",
+              "files": 187,
+              "sha256": "44e40dbb4552ae84b87e5aa5f54f39a8d720af030a4fdba621110a9cbd0e8269"
+            },
+            {
+              "id": "humanizer",
+              "files": 1,
+              "sha256": "3fbbaa4495570ff6203fe570d3b104a5a904356a1925984ee40ec75ccfee317d"
+            }
+          ],
+          "ui_ux_search_characters": 1666
+        },
+        "seconds": 6.7
+      }
+    },
+    {
+      "id": "diagram-design",
+      "name": "Diagram Design",
+      "status": "added",
+      "why": "one-file diagrams of the empire",
+      "proof": {
+        "proof": "skills",
+        "ok": true,
+        "facts": {
+          "installed": [
+            {
+              "id": "ponytail",
+              "files": 1,
+              "sha256": "665a575a8987e0bafe6b3e3dbafe03794a013d51ff34bd3d91a924940e2b0767"
+            },
+            {
+              "id": "impeccable",
+              "files": 62,
+              "sha256": "7d23da8e32358d3cdb5a78c9ca893f615de2ce205fd51f5dfb110e43600d135d"
+            },
+            {
+              "id": "ui-ux-pro-max",
+              "files": 93,
+              "sha256": "ca3c713cea55c93522d16509642180efb0d99b843e72638400d21ef4538867ba"
+            },
+            {
+              "id": "diagram-design",
+              "files": 349,
+              "sha256": "936499b8e22dd673365d962d78e825f81baebd3715d0c50736102ee4fadcce8b"
+            },
+            {
+              "id": "hallmark",
+              "files": 187,
+              "sha256": "44e40dbb4552ae84b87e5aa5f54f39a8d720af030a4fdba621110a9cbd0e8269"
+            },
+            {
+              "id": "humanizer",
+              "files": 1,
+              "sha256": "3fbbaa4495570ff6203fe570d3b104a5a904356a1925984ee40ec75ccfee317d"
+            }
+          ],
+          "ui_ux_search_characters": 1666
+        },
+        "seconds": 6.7
+      }
+    },
+    {
+      "id": "hallmark",
+      "name": "Hallmark",
+      "status": "added",
+      "why": "new web pages",
+      "proof": {
+        "proof": "skills",
+        "ok": true,
+        "facts": {
+          "installed": [
+            {
+              "id": "ponytail",
+              "files": 1,
+              "sha256": "665a575a8987e0bafe6b3e3dbafe03794a013d51ff34bd3d91a924940e2b0767"
+            },
+            {
+              "id": "impeccable",
+              "files": 62,
+              "sha256": "7d23da8e32358d3cdb5a78c9ca893f615de2ce205fd51f5dfb110e43600d135d"
+            },
+            {
+              "id": "ui-ux-pro-max",
+              "files": 93,
+              "sha256": "ca3c713cea55c93522d16509642180efb0d99b843e72638400d21ef4538867ba"
+            },
+            {
+              "id": "diagram-design",
+              "files": 349,
+              "sha256": "936499b8e22dd673365d962d78e825f81baebd3715d0c50736102ee4fadcce8b"
+            },
+            {
+              "id": "hallmark",
+              "files": 187,
+              "sha256": "44e40dbb4552ae84b87e5aa5f54f39a8d720af030a4fdba621110a9cbd0e8269"
+            },
+            {
+              "id": "humanizer",
+              "files": 1,
+              "sha256": "3fbbaa4495570ff6203fe570d3b104a5a904356a1925984ee40ec75ccfee317d"
+            }
+          ],
+          "ui_ux_search_characters": 1666
+        },
+        "seconds": 6.7
+      }
+    },
+    {
+      "id": "humanizer",
+      "name": "Humanizer",
+      "status": "added",
+      "why": "plain English in scripts and captions",
+      "proof": {
+        "proof": "skills",
+        "ok": true,
+        "facts": {
+          "installed": [
+            {
+              "id": "ponytail",
+              "files": 1,
+              "sha256": "665a575a8987e0bafe6b3e3dbafe03794a013d51ff34bd3d91a924940e2b0767"
+            },
+            {
+              "id": "impeccable",
+              "files": 62,
+              "sha256": "7d23da8e32358d3cdb5a78c9ca893f615de2ce205fd51f5dfb110e43600d135d"
+            },
+            {
+              "id": "ui-ux-pro-max",
+              "files": 93,
+              "sha256": "ca3c713cea55c93522d16509642180efb0d99b843e72638400d21ef4538867ba"
+            },
+            {
+              "id": "diagram-design",
+              "files": 349,
+              "sha256": "936499b8e22dd673365d962d78e825f81baebd3715d0c50736102ee4fadcce8b"
+            },
+            {
+              "id": "hallmark",
+              "files": 187,
+              "sha256": "44e40dbb4552ae84b87e5aa5f54f39a8d720af030a4fdba621110a9cbd0e8269"
+            },
+            {
+              "id": "humanizer",
+              "files": 1,
+              "sha256": "3fbbaa4495570ff6203fe570d3b104a5a904356a1925984ee40ec75ccfee317d"
+            }
+          ],
+          "ui_ux_search_characters": 1666
+        },
+        "seconds": 6.7
+      }
+    }
+  ],
+  "ok": false
+}
