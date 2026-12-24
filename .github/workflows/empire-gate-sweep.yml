@@ -33,7 +33,8 @@ jobs:
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
-          python-version: "3.11"
+          # requirements-render.txt needs numpy 2.5, which has no build for 3.11.
+          python-version: "3.12"
 
       - name: Install checkers
         run: |
@@ -49,6 +50,18 @@ jobs:
           SNAPSHOT_BASE="$GITHUB_SHA" python3 scripts/empire_gate_sweep.py | tee "$RUNNER_TEMP/gates.txt"
           { echo '### Every gate'; echo '```'; cat "$RUNNER_TEMP/gates.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           echo "::notice title=GATES::$(head -1 "$RUNNER_TEMP/gates.txt")"
+          # The preflight only says "tests failed"; name them so an agent can fix them.
+          if grep -q '^FAIL free_local_preflight' "$RUNNER_TEMP/gates.txt"; then
+            PYTHONPATH=. python3 - <<'PY' | cut -c1-300 | head -8 | sed 's/^/::warning title=PREFLIGHT::/'
+          import subprocess, sys
+          from scripts import free_local_preflight as gate
+          env = dict(gate._task_environment(), PYTHONPATH=".", PYTEST_DISABLE_PLUGIN_AUTOLOAD="1")
+          done = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *gate.SAFE_TESTS],
+                                env=env, capture_output=True, text=True)
+          lines = (done.stdout + done.stderr).splitlines()
+          print("\n".join([x for x in lines if x.startswith(("FAILED", "ERROR", "E  "))] or lines[-3:]))
+          PY
+          fi
 
       - name: Fetch the newest finished video of each lane
         env:
