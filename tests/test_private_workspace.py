@@ -211,6 +211,7 @@ class PublicSkeletonTests(unittest.TestCase):
             for path in (out / ".github/workflows").glob("*.yml"):
                 self.assertNotIn("load-artifact@", path.read_text(encoding="utf-8"), path.name)
                 for job in yaml.safe_load(path.read_text(encoding="utf-8"))["jobs"].values():
+                    self.assertFalse([s for s in job.get("steps", []) if "with" in s and not s["with"]], path.name)
                     uses = [s.get("uses", "") for s in job.get("steps", [])]
                     for i, step in enumerate(uses):
                         if step.startswith("actions/checkout@"):

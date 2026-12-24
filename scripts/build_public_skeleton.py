@@ -27,7 +27,7 @@ RETIRED = {"control-plane.yml", "pr-full-tests.yml", "public-surface-gate.yml", 
 # Only these need the 200 MB of large media; the others stay quick without it.
 MEDIA = {"ch2-daily-produce.yml", "ch2-master-release.yml", "ch2-reference-learning.yml", "facebook-daily-produce.yml",
          "empire-gate-sweep.yml", "empire-lifetime-clone.yml", "one-roof-drive-sync.yml", "one-roof-dropbox-sync.yml",
-         "channel-branding-generate.yml", "non-ch1-channel-kit-operations.yml"}
+         "channel-branding-generate.yml", "empire-auto-update.yml", "non-ch1-channel-kit-operations.yml"}
 ACTION_USE = "./.github/actions/private-workspace"
 LOGIN = "login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}"
 STEP = re.compile(r"^(?P<pad> +)- .*\n(?:(?P=pad) +.*\n|[ ]*\n|(?P=pad)#.*\n)*", re.M)
@@ -45,6 +45,7 @@ def convert(text: str, media: bool = False, branch: str = "") -> tuple[str, list
             load = f"{pad}- uses: {ACTION_USE}\n{pad}  with:\n{pad}    {LOGIN}\n" + f"{pad}    media: true\n" * media
             load += f"{pad}    history: true\n" * ("fetch-depth: 0" in block)
             block = re.sub(r"^ +(?:fetch-depth: 0|filter: blob:none|# Two gates read old commits.*)\n", "", block, flags=re.M)
+            block = re.sub(r"^( +)with:\n(?!\1 )", "", block, flags=re.M)  # nothing left under it
             return block.rstrip("\n") + "\n" + load + "\n"
         for name, mode in (("upload", "keep"), ("download", "fetch")):
             if f"uses: actions/{name}-artifact@" in block:
