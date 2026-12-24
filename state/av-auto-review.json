@@ -1,17 +1,17 @@
 {
  "schema": "AV_AUTO_REVIEW_V1",
- "updated_at_utc": "2026-12-24T19:30:06+00:00",
+ "updated_at_utc": "2026-12-24T19:53:11+00:00",
  "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
  "latest": {
   "ch3": {
    "lane": "ch3",
    "video": "review-copy.mp4",
    "video_sha256": "dd4f6f9fb98610683789ea2dcef9741338d9678fbdc9f5c670d5520a0ebbe53f",
-   "reviewed_at_utc": "2026-12-24T19:17:09+00:00",
+   "reviewed_at_utc": "2026-12-24T19:39:16+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429, gemini-3.5-flash-lite: http_503, gemini-3.1-flash-lite: TimeoutError",
+   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
    "fooled_models": [],
    "views_passed": 0,
    "views": {
@@ -119,18 +119,38 @@
   "instagram": {
    "lane": "instagram",
    "video": "review-copy.mp4",
-   "video_sha256": "9a80c42b2beab02bfe0a889970406a49cb18c5499f902afab72e7e11197a3271",
-   "reviewed_at_utc": "2026-12-24T19:18:57+00:00",
+   "video_sha256": "7a7e497a964fc1a735d67b744f612477c1023378ae38dab94b544c867530e74f",
+   "reviewed_at_utc": "2026-12-24T19:44:30+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 1 settled; the next run carries on. gemini-3.8-flash: http_429, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429, gemini-3.5-flash-lite: http_503",
+   "review_note": "5/5 views done, 1 settled; already refused, so no Flash is spent on it. gemini-3.5-flash-lite: http_503, gemini-3.1-flash-lite: TimeoutError, gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
    "fooled_models": [],
    "views_passed": 0,
    "views": {
     "picture": {
      "verdict": "provisional",
-     "finding": "The video is a well-edited slideshow of AI-generated images that effectively convey a nostalgic and emotional narrative. The text overlays are clear, readable, and enhance the storytelling without being intrusive. The audio quality is good, and the transitions between images are smooth.",
+     "finding": "The video is a well-edited slideshow of AI-generated images that tell a nostalgic story about growing up. The text is clear, readable, and enhances the emotional narrative without being intrusive. The animation effects are subtle and appropriate for the mood of the video.",
+     "timestamps": [
+      0.0,
+      24.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    },
+    "sound": {
+     "verdict": "provisional",
+     "finding": "The audio is a clear voiceover speaking in Hindi that matches the emotional tone of the anime visuals. The dialogue begins immediately with 'Arre.. ye kaagaz ki naav?', and the sound quality is crisp without background noise issues.",
+     "timestamps": [
+      0.0,
+      3.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "story": {
+     "verdict": "provisional",
+     "finding": "A young man sitting alone in the rain finds a paper boat, sparking a nostalgic flashback of his childhood self playing happily in the street, reminding him that his inner child never left.",
      "timestamps": [
       0.0,
       7.0,
@@ -138,47 +158,34 @@
       16.0
      ],
      "fix": "",
-     "model": "gemini-3.1-flash-lite"
-    },
-    "sound": {
-     "verdict": "provisional",
-     "finding": "The video is a montage of static images with a voiceover that matches the emotional tone of the visuals. The audio quality is clear, and the transition between scenes is smooth.",
-     "timestamps": [
-      0.0,
-      24.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
-    },
-    "story": {
-     "verdict": "provisional",
-     "finding": "The video contrasts a nostalgic memory of a young boy joyfully sailing a paper boat with the present-day reality of a tired 26-year-old man holding the same boat in the rain. It effectively uses the paper boat as a symbol of lost innocence and the weight of adulthood. The narrative is clear, emotionally resonant, and provides a satisfying, reflective payoff.",
-     "timestamps": [
-      0.0,
-      24.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "model": "gemini-3.5-flash-lite"
     },
     "reference_match": {
      "verdict": "fail",
-     "finding": "The video contains narration, which is explicitly banned by the channel brief. The voice-over tells a story about the character's feelings and memories, which violates the requirement that narration is not allowed.",
+     "finding": "The video features dialogue spoken by a character within the scene, accompanied by background music. However, it violates the negative constraint of the channel brief by including English text overlays that act as a voice-over narration telling the story.",
      "timestamps": [
       0.0,
-      24.0
+      3.0,
+      7.0,
+      10.0,
+      14.0,
+      16.0,
+      20.0
      ],
-     "fix": "Remove the voice-over narration and keep only the dialogue or music.",
-     "model": "gemini-3.1-flash-lite"
+     "fix": "Remove the English text overlays that narrate the story to comply with the ban on narration.",
+     "model": "gemini-3.5-flash-lite"
     },
     "outsider": {
      "verdict": "provisional",
-     "finding": "The video uses a nostalgic and relatable theme about growing up and losing the simple joys of childhood. The combination of evocative AI art, soothing voiceover, and emotional music creates a compelling short-form narrative that keeps the viewer engaged until the end.",
+     "finding": "The video presents an emotional narrative about nostalgia and growing up, utilizing engaging anime-style visuals and evocative voiceover. The pacing and storytelling keep the viewer hooked until the end.",
      "timestamps": [
       0.0,
-      24.0
+      7.0,
+      14.0,
+      16.0
      ],
      "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "model": "gemini-3.5-flash-lite"
     }
    },
    "gates_passed": 5,
@@ -214,7 +221,7 @@
     ],
     "fps": 30.0,
     "has_audio": true,
-    "lufs": -13.5,
+    "lufs": -13.6,
     "true_peak_db": -2.1,
     "silent": [],
     "frozen": [],
@@ -226,71 +233,30 @@
   },
   "ch1": {
    "lane": "ch1",
-   "video": "loss-aversion-long-0.mp4",
-   "video_sha256": "a1b1801591dc6511067fba0001f399d041a69a53c531135b7587d55aec751e05",
-   "reviewed_at_utc": "2026-12-24T19:22:45+00:00",
+   "video": "reciprocity-trap-long-0.mp4",
+   "video_sha256": "08597488c05160e964846f65057f197fb953eb9383880975f705c0f22bc07893",
+   "reviewed_at_utc": "2026-12-24T19:47:54+00:00",
    "review_rule": 2,
    "ok": false,
-   "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429",
+   "review_state": "REVIEWER_NOT_TRUSTED",
+   "review_note": "Every model that answered passed a still picture without sound. No answer: none",
    "fooled_models": [
     {
      "model": "gemini-3.5-flash-lite",
-     "moves": "A video game character stands in front of a large mirror with subtitles displayed at the bottom.",
+     "moves": "a puppet character hanging from strings on a stage with red curtains",
      "hears": "This is Unfortunately Human.",
-     "finding": "The video shows a character standing in front of a mirror in a video game with clear subtitles and matching narration. The visual and audio quality are stable and clear throughout."
+     "finding": "The video shows an animated puppet character hanging from strings on a stage with red curtains. The visuals are clean, and the narration is clear and synchronized."
+    },
+    {
+     "model": "gemini-3.1-flash-lite",
+     "moves": "a puppet character hanging from strings on a stage",
+     "hears": "This is Unfortunately Human.",
+     "finding": "The video features a static image of a puppet character with text overlays. The audio is clear and matches the visual presentation perfectly."
     }
    ],
    "views_passed": 0,
-   "views": {
-    "picture": {
-     "verdict": "provisional",
-     "finding": "The video is a well-produced 3D animation that effectively illustrates the concept of loss aversion. The animation is smooth, the voiceover is clear, and the text captions are easy to read and well-timed.",
-     "timestamps": [
-      102.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
-    },
-    "sound": {
-     "verdict": "provisional",
-     "finding": "The video features a 3D animated character in various scenarios, accompanied by a clear, professional voiceover explaining the concept of loss aversion. The audio quality is consistent, with no noticeable issues such as robotic voices, background noise, or volume fluctuations.",
-     "timestamps": [
-      102.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
-    },
-    "story": {
-     "verdict": "provisional",
-     "finding": "The video effectively explains the psychological concept of loss aversion using a 3D animated character to illustrate how the fear of losing something is stronger than the pleasure of gaining it. It provides clear, step-by-step insights into how this bias influences decision-making and offers advice on how to overcome it by recognizing the pattern.",
-     "timestamps": [
-      102.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
-    },
-    "reference_match": {
-     "verdict": "provisional",
-     "finding": "The video features a 3D animated character in a dark, cinematic style, consistent with the requested 'MEMORIA' aesthetic. The animation is fluid and moves throughout the video, avoiding a static slideshow format.",
-     "timestamps": [
-      0.0,
-      102.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
-    },
-    "outsider": {
-     "verdict": "provisional",
-     "finding": "The video uses simple, effective 3D animations to illustrate the concept of loss aversion. The narration is clear and provides a concise explanation of the psychological phenomenon. It is engaging and informative, making it worth watching until the end.",
-     "timestamps": [
-      102.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
-    }
-   },
-   "gates_passed": 5,
+   "views": {},
+   "gates_passed": 4,
    "quality_gates": {
     "technical": {
      "ok": true,
@@ -305,10 +271,12 @@
      "reasons": []
     },
     "premium": {
-     "ok": true,
+     "ok": false,
      "score": 80,
-     "reasons": [],
-     "producer_graded_at_utc": "2026-12-24T18:49:55.568722+00:00"
+     "reasons": [
+      "packaging_promise_complete",
+      "word_timed_captions"
+     ]
     },
     "language": {
      "ok": true,
@@ -317,128 +285,140 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 102.58,
+    "seconds": 103.17,
     "size": [
      1920,
      1080
     ],
     "fps": 24.0,
     "has_audio": true,
-    "lufs": -13.9,
-    "true_peak_db": -1.5,
+    "lufs": -14.0,
+    "true_peak_db": -1.4,
     "silent": [],
     "frozen": [
      [
-      0.5,
-      1.46
+      44.83,
+      45.33
      ],
      [
-      2.83,
-      3.5
+      46.04,
+      46.58
      ],
      [
-      5.58,
-      6.12
+      49.21,
+      50.21
      ],
      [
-      21.92,
-      22.42
+      57.67,
+      58.33
      ],
      [
-      23.58,
-      24.12
+      58.38,
+      59.5
      ],
      [
-      32.33,
-      33.04
+      60.04,
+      61.0
      ],
      [
-      59.33,
-      60.08
+      61.58,
+      62.08
      ],
      [
-      60.08,
-      60.79
+      63.42,
+      63.96
      ],
      [
-      60.83,
-      61.46
+      63.96,
+      64.46
      ],
      [
-      62.25,
-      62.96
+      67.21,
+      68.25
      ],
      [
-      66.17,
-      66.67
+      69.33,
+      69.83
      ],
      [
-      66.67,
-      67.38
+      71.62,
+      72.33
      ],
      [
-      69.29,
-      69.79
+      72.33,
+      72.92
      ],
      [
-      71.12,
-      71.83
+      73.88,
+      74.62
      ],
      [
-      72.17,
-      72.71
+      75.25,
+      76.0
      ],
      [
-      73.08,
-      73.62
+      76.33,
+      76.83
      ],
      [
-      73.62,
-      74.33
+      77.46,
+      78.21
      ],
      [
-      74.33,
-      74.83
+      78.25,
+      78.88
      ],
      [
-      74.83,
-      75.58
+      82.71,
+      83.21
      ],
      [
-      77.04,
-      77.67
+      83.96,
+      84.54
      ],
      [
-      78.58,
-      79.46
+      84.58,
+      85.17
      ],
      [
-      81.5,
-      82.0
+      86.04,
+      87.17
      ],
      [
-      88.08,
-      88.71
+      87.21,
+      87.92
      ],
      [
-      89.88,
-      90.46
+      87.92,
+      88.42
      ],
      [
-      90.5,
-      91.25
+      88.46,
+      88.96
      ],
      [
-      91.83,
-      92.33
+      88.96,
+      89.5
      ],
      [
-      92.88,
-      93.5
+      89.58,
+      90.33
      ],
      [
-      100.25,
-      100.92
+      90.62,
+      91.21
+     ],
+     [
+      91.21,
+      91.83
+     ],
+     [
+      93.12,
+      93.75
+     ],
+     [
+      95.0,
+      95.83
      ]
     ],
     "black": []
@@ -449,9 +429,9 @@
   },
   "ch1_short": {
    "lane": "ch1_short",
-   "video": "loss-aversion-short-2.mp4",
-   "video_sha256": "27c278f6f8b318b4e5d121c94889e248800e4bc58f4425a9874fa2239b4538fc",
-   "reviewed_at_utc": "2026-12-24T19:26:21+00:00",
+   "video": "reciprocity-trap-short-1.mp4",
+   "video_sha256": "a1f82ee91cd8f8502027d58e44fc3187d3012e958de074343215d3e405f6b38e",
+   "reviewed_at_utc": "2026-12-24T19:49:47+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "REVIEWER_NOT_TRUSTED",
@@ -459,20 +439,20 @@
    "fooled_models": [
     {
      "model": "gemini-3.5-flash-lite",
-     "moves": "a person walking away in the rain down a street at night",
-     "hears": "Once you can name",
-     "finding": "The video shows an animated person walking down a rainy street under streetlights with the text 'Once you can name' displayed at the bottom. The audio is clear and matches the visual theme."
+     "moves": "a puppet-like human figure connected by strings to a large hand above",
+     "hears": "Why an unsolicited favor",
+     "finding": "The video shows a 3D animated character depicted as a puppet controlled by strings from above against a red curtain background. Subtitles appear at the bottom reading 'Why an unsolicited favor'. No technical flaws such as watermarks, flickering, or broken elements are present."
     },
     {
      "model": "gemini-3.1-flash-lite",
-     "moves": "a person walking away from the camera in the rain",
-     "hears": "Once you can name",
-     "finding": "The video shows a 3D animated character walking down a rainy street at night. The text overlays are clear and readable, and the audio is consistent with the visual content."
+     "moves": "a puppet character hanging from strings controlled by a giant hand above",
+     "hears": "Why an unsolicited favor",
+     "finding": "The video features a 3D animated puppet being controlled by a giant hand. The audio is clear and matches the text displayed on the screen."
     }
    ],
    "views_passed": 0,
    "views": {},
-   "gates_passed": 5,
+   "gates_passed": 4,
    "quality_gates": {
     "technical": {
      "ok": true,
@@ -487,10 +467,13 @@
      "reasons": []
     },
     "premium": {
-     "ok": true,
+     "ok": false,
      "score": 65,
-     "reasons": [],
-     "producer_graded_at_utc": "2026-12-24T18:56:44.478161+00:00"
+     "reasons": [
+      "dark_psychology_script_structure",
+      "packaging_promise_complete",
+      "word_timed_captions"
+     ]
     },
     "language": {
      "ok": true,
@@ -499,52 +482,40 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 29.83,
+    "seconds": 36.46,
     "size": [
      1080,
      1920
     ],
     "fps": 24.0,
     "has_audio": true,
-    "lufs": -14.1,
-    "true_peak_db": -2.0,
+    "lufs": -14.3,
+    "true_peak_db": -1.5,
     "silent": [],
     "frozen": [
      [
-      7.17,
-      7.67
+      17.29,
+      18.0
      ],
      [
-      10.88,
-      11.42
+      18.0,
+      18.5
      ],
      [
-      11.5,
-      12.0
+      20.67,
+      21.17
      ],
      [
-      13.38,
-      13.92
+      21.17,
+      22.08
      ],
      [
-      16.25,
-      16.88
+      22.54,
+      23.21
      ],
      [
-      16.88,
-      17.5
-     ],
-     [
-      20.12,
-      20.92
-     ],
-     [
-      21.79,
-      22.38
-     ],
-     [
-      22.38,
-      23.25
+      23.21,
+      23.83
      ]
     ],
     "black": []
@@ -557,11 +528,11 @@
    "lane": "ch2",
    "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
    "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
-   "reviewed_at_utc": "2026-12-24T19:30:06+00:00",
+   "reviewed_at_utc": "2026-12-24T19:53:11+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 1 settled; the next run carries on. gemini-3.8-flash: http_429, gemini-3.7-flash: http_429, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429",
+   "review_note": "5/5 views done, 1 settled; already refused, so no Flash is spent on it. ",
    "fooled_models": [],
    "views_passed": 0,
    "views": {

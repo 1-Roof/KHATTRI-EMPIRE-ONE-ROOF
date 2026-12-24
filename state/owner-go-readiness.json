@@ -1,6 +1,6 @@
 {
  "schema": "OWNER_GO_READINESS_V1",
- "checked_at_utc": "2026-12-24T19:30:36+00:00",
+ "checked_at_utc": "2026-12-24T19:53:44+00:00",
  "go_record": "NOT_GIVEN",
  "ready": false,
  "may_ask_owner": false,
@@ -11,6 +11,7 @@
    "ok": false,
    "open": [
     "CH2=FAILING",
+    "CH3=FAILING",
     "TOKEN=FAILING"
    ]
   },
@@ -54,6 +55,8 @@
   "five_quality_gates_pass_on_every_lane": {
    "ok": false,
    "open": [
+    "ch1=4",
+    "ch1_short=4",
     "ch2=1",
     "facebook=no review"
    ]
