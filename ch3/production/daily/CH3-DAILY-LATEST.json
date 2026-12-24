@@ -1,42 +1,42 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "12bac9750785",
+  "topic_id": "9cfe310f6079",
   "edition_index": 87,
-  "title": "How did a secret dust help blindly test BepiColombo’s instruments? #Shorts",
-  "source_headline": "How did a secret dust help blindly test BepiColombo’s instruments?",
+  "title": "Latest updates: BepiColombo's arrival at Mercury #Shorts",
+  "source_headline": "Latest updates: BepiColombo's arrival at Mercury",
   "source_domain": "ESA.INT",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-23T21:35:05+00:00",
+  "generated_at": "2026-12-24T00:16:42+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "How much of this can you verify: How did a secret dust help blindly test BepiColombo’s instruments??",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from ESA on: How did a secret dust help blindly test BepiColombo’s instruments?. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "How much of this can you verify: How did a secret dust help blindly test BepiColombo’s instruments??\n\nMeet Mercury Y, a secret dust created in Germany and posted to laboratories around the world for testing. Did they succeed in identifying the content? How does that result translate to instruments 155 million km away from us?\n\nSource: https://www.esa.int/articles/about-us/directorates/science/bepicolombo/how-did-a-secret-dust-help-blindly-test-bepicolombo-s-instruments\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "How much of this can you verify: Latest updates: BepiColombo's arrival at Mercury?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from ESA on: Latest updates: BepiColombo's arrival at Mercury. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "How much of this can you verify: Latest updates: BepiColombo's arrival at Mercury?\n\nAfter eight years of travelling through the inner Solar System, BepiColombo is arriving at Mercury. This page will show the latest updates throughout the mission's arrival.\n\nSource: https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "How did a secret dust help blindly test BepiColombo’s instruments? #Shorts",
-    "hook": "How much of this can you verify: How did a secret dust help blindly test BepiColombo’s instruments??",
-    "caption": "How much of this can you verify: How did a secret dust help blindly test BepiColombo’s instruments??\n\nMeet Mercury Y, a secret dust created in Germany and posted to laboratories around the world for testing. Did they succeed in identifying the content? How does that result translate to instruments 155 million km away from us?\n\nSource: https://www.esa.int/articles/about-us/directorates/science/bepicolombo/how-did-a-secret-dust-help-blindly-test-bepicolombo-s-instruments\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "secret",
+    "seo_title": "Latest updates: BepiColombo's arrival at Mercury #Shorts",
+    "hook": "How much of this can you verify: Latest updates: BepiColombo's arrival at Mercury?",
+    "caption": "How much of this can you verify: Latest updates: BepiColombo's arrival at Mercury?\n\nAfter eight years of travelling through the inner Solar System, BepiColombo is arriving at Mercury. This page will show the latest updates throughout the mission's arrival.\n\nSource: https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Latest",
     "search_terms": [
-      "secret",
-      "dust",
-      "instruments",
-      "help",
-      "blindly",
-      "test",
-      "BepiColombo’s",
-      "verify",
-      "Meet",
+      "Latest",
+      "updates",
+      "arrival",
       "Mercury",
-      "Germany",
-      "posted"
+      "BepiColombo's",
+      "BepiColombo",
+      "verify",
+      "eight",
+      "years",
+      "travelling",
+      "inner",
+      "Solar"
     ],
     "hashtags": [
       "#Shorts",
@@ -46,7 +46,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "defb2a01112dae05b3a78e3da574a17651b48e0d044003dc6d918e59acea25d1",
+    "source_sha256": "ef7837015ef045a758d7ff997dd96d2e797d22b25798f9e0bdd98a790a3bfc0b",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -66,47 +66,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "HOW DID A SECRET DUST HELP BLINDLY TEST BEPICOLOMBO’S INSTRUMENTS?",
-      "caption": "How much of this can you verify: How did a secret dust help blindly test BepiColombo’s instruments??",
-      "narration": "How much of this can you verify: How did a secret dust help blindly test BepiColombo’s instruments??",
-      "image_prompt": "Dramatic documentary opening shot visualizing How did a secret dust help blindly test BepiColombo’s instruments?, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "How did a secret dust help blindly test BepiColombo’s instruments?"
+      "on_screen": "LATEST UPDATES: BEPICOLOMBO'S ARRIVAL AT MERCURY",
+      "caption": "How much of this can you verify: Latest updates: BepiColombo's arrival at Mercury?",
+      "narration": "How much of this can you verify: Latest updates: BepiColombo's arrival at Mercury?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Latest updates: BepiColombo's arrival at Mercury, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Latest updates: BepiColombo's arrival at Mercury"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "MEET MERCURY Y A SECRET DUST",
-      "caption": "Meet Mercury Y, a secret dust created in Germany and posted to laboratories around the world for testing.",
-      "narration": "Meet Mercury Y, a secret dust created in Germany and posted to laboratories around the world for testing.",
-      "image_prompt": "Close-up visual scene depicting Meet Mercury Y, a secret dust created in Germany and posted to laboratories around the world for testing., crisp modern science and technology documentary photography",
-      "editorial_query": "How did a secret dust help blindly test BepiColombo’s instruments? Meet Mercury Y, a secret dust created in Germany and posted to laboratories around the world for testing."
+      "on_screen": "AFTER EIGHT YEARS OF TRAVELLING THROUGH",
+      "caption": "After eight years of travelling through the inner Solar System, BepiColombo is arriving at Mercury.",
+      "narration": "After eight years of travelling through the inner Solar System, BepiColombo is arriving at Mercury.",
+      "image_prompt": "Close-up visual scene depicting After eight years of travelling through the inner Solar System, BepiColombo is arriving at Mercury., crisp modern science and technology documentary photography",
+      "editorial_query": "Latest updates: BepiColombo's arrival at Mercury After eight years of travelling through the inner Solar System, BepiColombo is arriving at Mercury."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "DID THEY SUCCEED IN IDENTIFYING",
-      "caption": "Did they succeed in identifying the content?",
-      "narration": "Did they succeed in identifying the content?",
-      "image_prompt": "Wide atmospheric documentary frame showing Did they succeed in identifying the content?, high contrast natural lighting, 8k",
-      "editorial_query": "How did a secret dust help blindly test BepiColombo’s instruments? Did they succeed in identifying the content?"
+      "on_screen": "THIS PAGE WILL SHOW THE LATEST",
+      "caption": "This page will show the latest updates throughout the mission's arrival.",
+      "narration": "This page will show the latest updates throughout the mission's arrival.",
+      "image_prompt": "Wide atmospheric documentary frame showing This page will show the latest updates throughout the mission's arrival., high contrast natural lighting, 8k",
+      "editorial_query": "Latest updates: BepiColombo's arrival at Mercury This page will show the latest updates throughout the mission's arrival."
     },
     {
       "shot_id": 4,
       "beat": "impact",
-      "on_screen": "HOW DOES THAT RESULT TRANSLATE",
-      "caption": "How does that result translate to instruments 155 million km away from us?",
-      "narration": "How does that result translate to instruments 155 million km away from us?",
-      "image_prompt": "Futuristic cinematic perspective on How did a secret dust help blindly test BepiColombo’s instruments?, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "How did a secret dust help blindly test BepiColombo’s instruments? How does that result translate to instruments 155 million km away from us?"
+      "on_screen": "SOURCE LINKED BELOW",
+      "caption": "This comes from ESA. The original is linked in the description.",
+      "narration": "This comes from ESA. The original is linked in the description.",
+      "image_prompt": "Futuristic cinematic perspective on Latest updates: BepiColombo's arrival at Mercury, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "Latest updates: BepiColombo's arrival at Mercury This comes from ESA. The original is linked in the description."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "SOURCE LINKED BELOW",
-      "caption": "This comes from ESA. The original is linked in the description.",
-      "narration": "This comes from ESA. The original is linked in the description.",
-      "image_prompt": "Detailed macro analytical lens on How did a secret dust help blindly test BepiColombo’s instruments?, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "How did a secret dust help blindly test BepiColombo’s instruments? This comes from ESA. The original is linked in the description."
+      "on_screen": "NO GUESSING",
+      "caption": "That is all the source text we read says. Anything more would be a guess.",
+      "narration": "That is all the source text we read says. Anything more would be a guess.",
+      "image_prompt": "Detailed macro analytical lens on Latest updates: BepiColombo's arrival at Mercury, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Latest updates: BepiColombo's arrival at Mercury That is all the source text we read says. Anything more would be a guess."
     },
     {
       "shot_id": 6,
@@ -114,8 +114,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing How did a secret dust help blindly test BepiColombo’s instruments?, cinematic 9:16",
-      "editorial_query": "How did a secret dust help blindly test BepiColombo’s instruments? How much of this can you verify: How did a secret dust help blindly test BepiColombo’s instruments??"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Latest updates: BepiColombo's arrival at Mercury, cinematic 9:16",
+      "editorial_query": "Latest updates: BepiColombo's arrival at Mercury How much of this can you verify: Latest updates: BepiColombo's arrival at Mercury?"
     }
   ],
   "voice_roles": [
@@ -128,17 +128,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "How did a secret dust help blindly test BepiColombo’s instruments?",
-        "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/how-did-a-secret-dust-help-blindly-test-bepicolombo-s-instruments",
-        "captured_at_utc": "2026-12-23T21:35:05+00:00",
-        "snapshot_text": "How did a secret dust help blindly test BepiColombo’s instruments? — Meet Mercury Y, a secret dust created in Germany and posted to laboratories around the world for testing. Did they succeed in identifying the content? How does that result translate to instruments 155 million km away from us? (Reported via ESA Science: https://www.esa.int/articles/about-us/directorates/science/bepicolombo/how-did-a-secret-dust-help-blindly-test-bepicolombo-s-instruments)",
-        "content_sha256": "12bac975078534b5dab2a6b9bc5e9f5ef3038521c7173902ddcfc5cb30a14926"
+        "title": "Latest updates: BepiColombo's arrival at Mercury",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+        "captured_at_utc": "2026-12-24T00:16:42+00:00",
+        "snapshot_text": "Latest updates: BepiColombo's arrival at Mercury — After eight years of travelling through the inner Solar System, BepiColombo is arriving at Mercury. This page will show the latest updates throughout the mission's arrival. (Reported via ESA Science: https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury)",
+        "content_sha256": "9cfe310f6079392034cfb5323cfa971cf633f6e606cf07d41745b2eb8fe4012c"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "Meet Mercury Y, a secret dust created in Germany and posted to laboratories around the world for testing. Did they succeed in identifying the content? How does that result translate to instruments 155 million km away from us?",
+        "text": "After eight years of travelling through the inner Solar System, BepiColombo is arriving at Mercury. This page will show the latest updates throughout the mission's arrival.",
         "source_ids": [
           "SRC-LIVE-001"
         ]

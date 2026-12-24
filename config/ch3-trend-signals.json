@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "12bac9750785-1",
-      "topic": "How did a secret dust help blindly test BepiColombo’s instruments? #Shorts",
-      "observed_at_utc": "2026-12-23T21:35:05+00:00",
-      "source_url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/how-did-a-secret-dust-help-blindly-test-bepicolombo-s-instruments",
+      "signal_id": "9cfe310f6079-1",
+      "topic": "Latest updates: BepiColombo's arrival at Mercury #Shorts",
+      "observed_at_utc": "2026-12-24T00:16:42+00:00",
+      "source_url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "12bac975078534b5dab2a6b9bc5e9f5ef3038521c7173902ddcfc5cb30a14926",
+      "snapshot_sha256": "9cfe310f6079392034cfb5323cfa971cf633f6e606cf07d41745b2eb8fe4012c",
       "evidence_state": "hash_bound_snapshot"
     },
     {
