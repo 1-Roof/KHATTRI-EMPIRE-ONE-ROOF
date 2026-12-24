@@ -46,9 +46,25 @@ EXTRA = {
 }
 
 
-def fetch_runs(workflow: str, token: str) -> list[dict[str, Any]]:
+def fetch_runs(workflow: str, token: str, now: datetime | None = None) -> list[dict[str, Any]]:
+    """Newest first, until a page reaches past the window.
+
+    One page is 100 runs. The watchdog runs more often than that in a day, and
+    the runs left out looked like 8.7 hours of silence.
+    """
+    start = (now or datetime.now(timezone.utc)) - WINDOW
+    runs: list[dict[str, Any]] = []
+    for page in range(1, 11):
+        rows = _page(workflow, token, page)
+        runs += rows
+        if len(rows) < 100 or datetime.fromisoformat(rows[-1]["created_at"].replace("Z", "+00:00")) <= start:
+            break
+    return runs
+
+
+def _page(workflow: str, token: str, page: int) -> list[dict[str, Any]]:
     url = (f"https://api.github.com/repos/{REPO}/actions/workflows/{workflow}"
-           "/runs?branch=main&per_page=100")
+           f"/runs?branch=main&per_page=100&page={page}")
     request = urllib.request.Request(url, headers={
         "Accept": "application/vnd.github+json", "User-Agent": "khattri-empire-live-truth/1.0",
         "Authorization": f"Bearer {token}"})
