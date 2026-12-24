@@ -107,6 +107,7 @@ def control_clip(video: Path, out: Path) -> Path:
 
 
 def ask_gemini(clip: Path, question: str, seconds: float, model: str) -> dict[str, Any]:
+    """One try. The caller moves on to the next model instead of waiting here."""
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
         raise RuntimeError("GEMINI_API_KEY missing")
@@ -120,29 +121,22 @@ def ask_gemini(clip: Path, question: str, seconds: float, model: str) -> dict[st
             {"text": question}]}],
         "generationConfig": config}).encode()
     provider = next(p for p in free_llm_adapter.PROVIDERS if p["id"] == "gemini")
-    problem = ""
-    for round_no in range(2):
-        request = urllib.request.Request(
-            provider["url"].format(model=model), data=body, method="POST",
-            headers={"Content-Type": "application/json", "x-goog-api-key": key})
-        try:
-            with urllib.request.urlopen(request, timeout=240) as response:
-                text = free_llm_adapter._extract_gemini(json.loads(response.read().decode("utf-8")))
-            answer = json.loads(re.sub(r"^```(?:json)?|```$", "", text.strip()).strip())
-            if isinstance(answer, list) and answer:
-                answer = answer[0]
-            if isinstance(answer, dict):
-                return dict(answer, model=model)
-            problem = "not an object"
-        except urllib.error.HTTPError as exc:
-            problem = f"http_{exc.code}"
-            if exc.code in (400, 403, 404):
-                break  # waiting does not bring this model back
-        except (OSError, ValueError) as exc:
-            problem = type(exc).__name__
-        if round_no == 0:
-            time.sleep(45)  # free quota is counted per minute
-    raise RuntimeError(f"{model}: {problem}")
+    request = urllib.request.Request(
+        provider["url"].format(model=model), data=body, method="POST",
+        headers={"Content-Type": "application/json", "x-goog-api-key": key})
+    try:
+        with urllib.request.urlopen(request, timeout=45 if seconds < 10 else 150) as response:
+            text = free_llm_adapter._extract_gemini(json.loads(response.read().decode("utf-8")))
+        answer = json.loads(re.sub(r"^```(?:json)?|```$", "", text.strip()).strip())
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError(f"{model}: http_{exc.code}") from None
+    except (OSError, ValueError) as exc:
+        raise RuntimeError(f"{model}: {type(exc).__name__}") from None
+    if isinstance(answer, list) and answer:
+        answer = answer[0]
+    if not isinstance(answer, dict):
+        raise RuntimeError(f"{model}: not an object")
+    return dict(answer, model=model)
 
 
 def clean_view(answer: dict[str, Any], seconds: float) -> dict[str, Any]:
@@ -158,45 +152,55 @@ def clean_view(answer: dict[str, Any], seconds: float) -> dict[str, Any]:
             "fix": str(answer.get("fix") or "")[:400], "model": answer.get("model")}
 
 
+RESTING: dict[str, float] = {}  # model -> when to try it again; shared by the videos of one run
+
+
 def five_views(video: Path, lane: str, seconds: float,
                ask: Callable[[Path, str, float, str], dict[str, Any]] = ask_gemini,
                known: dict[str, Any] | None = None) -> dict[str, Any]:
     """``known`` holds the views an earlier, interrupted review of the same file finished."""
-    waiting = list(MODELS)
     stop = time.monotonic() + MINUTES_PER_VIDEO * 60
-    fooled: list[dict[str, str]] = []
-    silent: list[str] = []
+    trusted: set[str] = set()
+    fooled: dict[str, dict[str, str]] = {}
+    silent: dict[str, str] = {}
 
-    def next_trusted(control: Path) -> str | None:
-        """The next model that sees that the bad clip is bad. Nobody gets a second try."""
-        while waiting and time.monotonic() < stop:
-            model = waiting.pop(0)
-            try:
-                answer = ask(control, f"{QUESTIONS['picture']} {QUESTIONS['sound']}", 8, model)
-            except RuntimeError as exc:
-                silent.append(str(exc)[:80])
-                continue
-            if answer.get("verdict") == "fail":
-                return model
-            fooled.append({"model": model, "moves": str(answer.get("moves") or "")[:200],
-                           "hears": str(answer.get("hears") or "")[:200],
-                           "finding": str(answer.get("finding") or "")[:300]})
+    def catches(model: str, control: Path) -> bool:
+        """Every model gets one look at the bad clip. Passing it ends its part in this review."""
+        if model in trusted:
+            return True
+        answer = ask(control, f"{QUESTIONS['picture']} {QUESTIONS['sound']}", 8, model)
+        if answer.get("verdict") == "fail":
+            trusted.add(model)
+            return True
+        fooled[model] = {"model": model, "moves": str(answer.get("moves") or "")[:200],
+                         "hears": str(answer.get("hears") or "")[:200],
+                         "finding": str(answer.get("finding") or "")[:300]}
+        return False
+
+    def answer_from_any(clip: Path, control: Path, question: str) -> dict[str, Any] | None:
+        for round_no in range(3):
+            for model in sorted(MODELS, key=lambda m: m not in trusted):
+                if time.monotonic() >= stop:
+                    return None
+                if model in fooled or RESTING.get(model, 0) > time.monotonic():
+                    continue
+                try:
+                    if catches(model, control):
+                        return ask(clip, question, seconds, model)
+                except RuntimeError as exc:  # busy, out of quota or gone: ask the next one now
+                    silent[model] = str(exc)[:80]
+                    gone = "http_404" in str(exc) or "http_429" in str(exc)
+                    RESTING[model] = time.monotonic() + (1800 if gone else 90)
+            if round_no == 2 or not set(MODELS) - set(fooled) or time.monotonic() + 60 >= stop:
+                return None
+            time.sleep(60)
         return None
 
     with tempfile.TemporaryDirectory() as tmp:
         control = control_clip(video, Path(tmp) / "control.mp4")
-        model = next_trusted(control)
-        if model is None:
-            if known:  # the finished views stay; the next run tries the rest
-                return {"state": "INCOMPLETE", "views": known, "fooled_models": fooled,
-                        "why": "No trusted free model answered this time. " + ", ".join(silent)[-250:]}
-            if not fooled:
-                raise RuntimeError("no_free_model_answered " + ", ".join(silent)[-300:])
-            return {"state": "REVIEWER_NOT_TRUSTED", "views": {}, "fooled_models": fooled,
-                    "why": "Every model that answered passed a still picture without sound."
-                           + (" No answer: " + ", ".join(silent) if silent else "")}
         clip = small_copy(video, Path(tmp) / "clip.mp4")
         views: dict[str, Any] = {}
+        given_up = False
         for name in av.VIEWS:
             if (known or {}).get(name, {}).get("verdict") in ("pass", "fail", "unsure"):
                 views[name] = known[name]
@@ -204,17 +208,20 @@ def five_views(video: Path, lane: str, seconds: float,
             question = f"{QUESTIONS[name]} The video is {seconds:.1f} seconds long."
             if name == "reference_match":
                 question += " Channel brief: " + BRIEF[lane]
-            while model and name not in views and time.monotonic() < stop:
-                try:
-                    views[name] = clean_view(ask(clip, question, seconds, model), seconds)
-                except RuntimeError as exc:  # quota gone: the stand-in must catch the bad clip too
-                    silent.append(str(exc)[:80])
-                    model = next_trusted(control)
-            views.setdefault(name, {"verdict": "not_done",
-                                    "finding": ("No trusted free model was left. " + ", ".join(silent))[:300]})
-    done = all(v["verdict"] != "not_done" for v in views.values())
-    return {"state": "DONE" if done else "INCOMPLETE", "views": views, "fooled_models": fooled,
-            "why": None if done else "A trusted free model ran out before all five views."}
+            answer = None if given_up else answer_from_any(clip, control, question)
+            given_up = answer is None
+            views[name] = clean_view(answer, seconds) if answer else {
+                "verdict": "not_done", "finding": ("No trusted free model answered. " + ", ".join(silent.values()))[:300]}
+    finished = [n for n, v in views.items() if v["verdict"] != "not_done"]
+    row = {"fooled_models": list(fooled.values()), "views": views}
+    if len(finished) == len(av.VIEWS):
+        return {"state": "DONE", **row}
+    if not finished and fooled and not trusted:
+        return {**row, "state": "REVIEWER_NOT_TRUSTED", "views": {},
+                "why": "Every model that answered passed a still picture without sound. No answer: "
+                       + (", ".join(silent.values()) or "none")}
+    return {**row, "state": "INCOMPLETE",
+            "why": f"{len(finished)}/5 views done; the next run carries on. " + ", ".join(silent.values())}
 
 
 def _script(args: list[str]) -> tuple[int, dict[str, Any]]:
