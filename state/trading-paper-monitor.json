@@ -1,15 +1,15 @@
 {
- "bars": 250,
+ "bars": 251,
  "engine": {
   "best_by_total_return": "sma_cross",
   "freshness": {
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "last_bar": "2026-12-23",
    "max_stale_days": 5,
    "ok": true,
    "reason": null,
    "schema": "BACKTEST_FRESHNESS_V1",
-   "stale_days": 0
+   "stale_days": 1
   },
   "honesty_boundaries": {
    "best_of_n_is_not_a_live_edge": true,
@@ -20,7 +20,7 @@
   "schema": "TRADING_COMPARISON_V1",
   "strategies": {
    "mean_reversion": {
-    "bars": 250,
+    "bars": 251,
     "first_date": "2025-12-24",
     "honesty_boundaries": {
      "authorizes_no_trading": true,
@@ -32,14 +32,14 @@
     },
     "last_date": "2026-12-23",
     "metrics": {
-     "annualised_return": 0.01547,
+     "annualised_return": 0.015408,
      "buy_and_hold_return": 0.064395,
-     "daily_volatility": 0.008373,
+     "daily_volatility": 0.008357,
      "excess_vs_buy_and_hold": -0.049111,
      "losses": 3,
      "max_drawdown": -0.105812,
-     "sharpe": 0.3038,
-     "time_in_market": 0.444,
+     "sharpe": 0.3032,
+     "time_in_market": 0.4422,
      "total_return": 0.015284,
      "trades": 32,
      "win_rate": 0.8125,
@@ -56,7 +56,7 @@
     "strategy": "mean_reversion"
    },
    "momentum": {
-    "bars": 250,
+    "bars": 251,
     "first_date": "2025-12-24",
     "honesty_boundaries": {
      "authorizes_no_trading": true,
@@ -68,14 +68,14 @@
     },
     "last_date": "2026-12-23",
     "metrics": {
-     "annualised_return": 0.00854,
+     "annualised_return": 0.008506,
      "buy_and_hold_return": 0.064395,
-     "daily_volatility": 0.004903,
+     "daily_volatility": 0.004921,
      "excess_vs_buy_and_hold": -0.055957,
      "losses": 9,
      "max_drawdown": -0.099439,
-     "sharpe": 0.3434,
-     "time_in_market": 0.468,
+     "sharpe": 0.3411,
+     "time_in_market": 0.4701,
      "total_return": 0.008438,
      "trades": 30,
      "win_rate": 0.4,
@@ -92,7 +92,7 @@
     "strategy": "momentum"
    },
    "sma_cross": {
-    "bars": 250,
+    "bars": 251,
     "first_date": "2025-12-24",
     "honesty_boundaries": {
      "authorizes_no_trading": true,
@@ -104,14 +104,14 @@
     },
     "last_date": "2026-12-23",
     "metrics": {
-     "annualised_return": 0.033889,
+     "annualised_return": 0.033751,
      "buy_and_hold_return": 0.064395,
-     "daily_volatility": 0.006268,
+     "daily_volatility": 0.006255,
      "excess_vs_buy_and_hold": -0.030917,
      "losses": 0,
      "max_drawdown": -0.059967,
-     "sharpe": 0.3952,
-     "time_in_market": 0.544,
+     "sharpe": 0.3944,
+     "time_in_market": 0.5418,
      "total_return": 0.033478,
      "trades": 2,
      "win_rate": 1.0,
@@ -130,7 +130,7 @@
   }
  },
  "first_date": "2025-12-24",
- "generated_utc": "2026-12-23T23:41:33+00:00",
+ "generated_utc": "2026-12-24T06:14:56+00:00",
  "last_close": 7378.439941,
  "last_date": "2026-12-23",
  "paper_only": true,
