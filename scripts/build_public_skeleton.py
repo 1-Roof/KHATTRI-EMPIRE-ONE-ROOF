@@ -59,8 +59,6 @@ def convert(text: str, media: bool = False, branch: str = "") -> tuple[str, list
     else:  # the switch falls away: the private files are the only files
         text = re.sub(r"^ +if: \$\{\{ inputs\.private_workspace \}\}\n", "", text, flags=re.M)
         text = STEP.sub(lambda m: step(m) if "-artifact@" in m.group(0) else m.group(0), text)
-    # The private origin has one branch.
-    text = text.replace('--branch "${{ github.ref_name }}"', "--branch main").replace('--branch "$GITHUB_REF_NAME"', "--branch main")
     if branch:  # a rehearsal on another branch must take the same paths as main
         text = text.replace("github.ref_name == 'main'", f"github.ref_name == '{branch}'")
         text = text.replace("github.ref == 'refs/heads/main'", f"github.ref == 'refs/heads/{branch}'")

@@ -95,7 +95,7 @@ class PrivateWorkspaceTests(unittest.TestCase):
     def persist(self, root: Path, env: dict, *files: str) -> None:
         origin = Path(env["GITHUB_ENV"]).read_text().strip().split("=", 1)
         done = subprocess.run(
-            ["python3", "-B", str(root / ws.MERGER), "--branch", "main", "--message", "m", "--files", *files], cwd=root,
+            ["python3", "-B", str(root / ws.MERGER), "--branch", "some/branch", "--message", "m", "--files", *files], cwd=root,
             env={**os.environ, origin[0]: origin[1], "GH_TOKEN": "x", "GITHUB_REPOSITORY": "nobody/nothing"},
             capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
