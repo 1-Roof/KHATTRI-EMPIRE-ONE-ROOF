@@ -39,18 +39,18 @@ Owner ek hi GO dega, tab jab setup ready aur chalta hua saabit ho. Usse pehle ko
 | 5 A/V review + 5 quality gates | Sirf hisaab lagane wala code | Video koi khud nahi dekhta tha | Free Gemini 5 alag blind baar; pehle kharab clip pakadni hoti hai |
 | Trading GO message | Band shart ke bina GO ki baat karta tha | One-time rule ke khilaf | `may_ask_owner` true hone tak chup |
 
-### Main par asli run (2026-12-24, 14:26 UTC tak)
+### Main par asli run (2026-12-24, 18:20 UTC tak)
 
 | Cheez | Asli nateeja | Saboot |
 |---|---|---|
-| Lanes | 16/19 live. Fail: CH2 (pre-render gate), TOKEN (Meta login). CH1-publish band hai | `docs/WORKFLOW-HEARTBEAT.md`, 13:06 UTC |
+| Lanes | 17/19 live = 89.5%. Fail: CH2 (pre-render gate). CH1-publish jaan-boojh kar band. TOKEN ab live | `docs/WORKFLOW-HEARTBEAT.md`, 17:38 UTC |
 | Catch-up | 3 ruki hui lanes khud chalayi | [51465684032](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51465684032) |
 | Orchestrator | 7/7 lanes. Sirf jaanch aur sujhav; fix khud execute nahi karta | [51474825694](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51474825694) |
 | Free fallback | Saabit: Gemini aur bina key wala brain, dono ne jawab diya; Gemini band ho toh doosra sambhalta hai. Orchestrator ke andar yeh badlaav abhi live nahi dekha: To verify | [51527128300](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51527128300) |
-| Gates | 120 mile: 80 PASS, 8 FAIL, 1 unwired; 31 video/tool/purane | [51601875225](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51601875225) |
+| Gates | 120 mile: 80 PASS, 8 FAIL, 1 unwired; 31 video/tool/purane | [51639525464](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51639525464) |
 | Gate sweep ka schedule | Apne cron se chala, saabit | [51528357753](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51528357753) |
 | Apna schedule | Free tier par GitHub kai baar chhod deta hai: orchestrator 24 h mein 6.1 h tak chup raha, plan 30 min ka hai | `docs/WORKFLOW-HEARTBEAT.md` |
-| GO | 2/8 sharten poori (publish band, do free AI). `may_ask_owner` false | `state/owner-go-readiness.json` |
+| GO | 3/8 sharten poori (publish band, do free AI, saare login theek). `may_ask_owner` false | `state/owner-go-readiness.json`, 18:20 UTC |
 
 A/V review ka nateeja har 6 ghante badalta hai, live file: `state/av-auto-review.json`. Sweep [51601875225](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51601875225) mein, naye CH1 aur Instagram ke saath, paanchon videos poori dekhi gayi:
 
@@ -64,6 +64,8 @@ A/V review ka nateeja har 6 ghante badalta hai, live file: `state/av-auto-review
 | Facebook | — | — | Koi video nahi mila |
 
 **Kachcha** = chhote free model (Lite) ka pass. Woh pass tab tak nahi gina jata jab tak bada free model (Flash) bhi pass na kare. Flash ki roz ki limit chhoti hai, isliye pakka nateeja aane mein kuch sweep lag sakte hain.
+
+**Yeh limit kyun roz khatam ho jaati thi (24 Dec ko mila aur theek kiya):** reviewer 4 Flash model ginta tha, par Google `3.7-flash` ko `3.8` aur `3.5-flash` ko `3.6` se hi jawab deta hai ([Google](https://aistudio.google.com/docs/deprecations)), yaani asal mein 2. Upar se orchestrator ke chhote sawaal bhi wahi Flash kha jaate the, aur jo video pehle hi fail thi us par bhi Flash kharch hota tha. Ab chhote sawaal Lite se, aur Flash sirf us video par jo abhi pass ho sakti hai. Pass ka paimana nahi badla. Limit Pacific time ki aadhi raat ko khulti hai, isliye Flash ka pakka nateeja: To verify.
 
 Laal gates jo sach mein laal hain: CH2 review adhura; CH2, CH3, Instagram, Facebook lane ready nahi; CH2 aur Instagram ki profile picture par channel ka naam nahi; Facebook draft ke rights; CH1 score ka owner receipt; Golu ki awaaz (contract mein voice-46, baad ka owner lock voice-22). `free_local_preflight` sirf Python version ki wajah se laal tha, ab 3.11 par chalta hai.
 
@@ -91,14 +93,14 @@ Laal gates jo sach mein laal hain: CH2 review adhura; CH2, CH3, Instagram, Faceb
 | 1 | Dropbox public link band + fresh backup | 1 public link mila, band kiya; dobara ginti 0. Repo ka backup, restore test pass. Dropbox ki akeli 2 videos + 66 reference photos ki copy Drive par | Drive `EMPIRE-FRESH-BACKUP-2026-12-23`: repo tar sha256 `25ca30c9…83b7`; videos aur 2 photo zip ka sha256 Drive se barabar | Google Site "Unfortunately Human" public hai ya nahi: To verify. Git history sirf 22 Dec wale backup mein, uska restore test baaki | — | Done | 100 |
 | 2 | AUTO-SYNC direction/delete-fail check | Ek hi disha: repo → cloud. Code mein delete call nahi. Overwrite aur fail lookup par duplicate banne ki galti theek ki | `scripts/one_roof_cloud_sync.py`, `tests/test_one_roof_cloud_sync.py`; merge ke baad runs 51443416869 (Drive), 51443422176 (Dropbox) pass | — (test file par: overwrite 0, delete request 0, cloud fail par upload 0) | Section 5 | Done | 100 |
 | 3 | PR #821 | Blocker: 5 files gate ki list mein nahi thi. Uska kaam #822 ke saath merge; Instagram narration aur stale-score galti theek karke | `scripts/ch3_nasa_ban_gate.py`, `scripts/build_original_channel_shorts.py` | —. Merge `ef46a5e5`, 5346 test pass, 0 fail | — | Done | 100 |
-| 4 | Master Brain pakka | Ek hi brain. Live jaanch FAIL=0. AI ne asli jawab diya (Gemini). Galat chetavni theek ki | `scripts/brain_chain_proof.py`, `state/ai-brain-proof.json` | Facebook, CH2 aur token lane abhi laal | — | Done | 100 |
+| 4 | Master Brain pakka | Ek hi brain. Live jaanch FAIL=0. AI ne asli jawab diya (Gemini). Galat chetavni theek ki | `scripts/brain_chain_proof.py`, `state/ai-brain-proof.json` | CH2 lane abhi laal | — | Done | 100 |
 | 5 | Duplicates safai | List bani, kuch delete nahi hua | Section 5 | Owner GO, quarantine, alag checker | 4 jodi repo mein, 3 cloud mein | Partial | 0 |
 | 6 | Render free fallback | Site jawab de rahi hai (HTTP 200). Bekaar deploy rokne ka marker lag chuka. Free build minutes khatam, 1 January ko reset | `state/one-roof-keepalive.json`, PR #811 | Reset ke baad asli deploy ka saboot | — | Partial | 0 |
 | 7 | Review points 9–12 | 9 (CH1 auto-approve) aur 11 (README) theek. 10: validator ki copy jaan-boojh kar hai (checkout se pehle chalti hai) aur test dono ko barabar rakhta hai, isliye rehne di. 12: 1.56 GB mein 1.26 GB sirf CH3 ki ek video ke 248 purane version | `scripts/ch1_telegram_publish_gate.py`, `README.md`, `tests/test_scoped_pr_validation.py:1342`, `git rev-list --objects HEAD`. Nayi CH3 copy 28.4 MB se ghatkar 0.9–2.3 MB | 12: purani history chhoti karna = delete, isliye owner GO chahiye | — | Partial | 0 |
 | 8 | Overall % file | Yahi file, Section 6 | `docs/EMPIRE-AUDIT-STATUS.md` | — | — | Done | 100 |
 | 9 | Policy vs code takraav | CH1 auto-approve hataya. NASA feed, plan aur render se pehle ka gate theek. "Not Your Type" reference hata | `scripts/ch3_live_feed.py`, `.github/workflows/ch3-daily-produce.yml`, `config/platform-plan-mapping.json` | CH2 gate EP01 accept ke baad har episode khud approve karta hai (owner ka likha grant), publish lock use rokta hai. `toonbaazi/reference-registry.json` mein purane naam record ke roop mein | — | Done | 100 |
 | 10 | Dependabot #816/#817/#818 | #816 aur #817 ka update main par (#823, #824), dono par 5346 test pass. #818 nahi kiya: naya scipy Python 3.12 maangta hai, tests 3.11 par chalte hain | PR #816, #817, #818 | #818: pehle test ka Python badalna hoga. Channel render 3.12 par hain, unhe naya scipy pehle se milta hai | — | Partial | 0 |
-| 11 | Login/token | 6 mein 4 theek. Instagram aur Facebook: password badla, isliye login toota | `state/token-lifecycle-status.json` (19:36 UTC) | Owner ko Facebook par ek baar login karke dobara Allow karna hai | — | Partial | 0 |
+| 11 | Login/token | 6 mein 6 theek. Owner ne Facebook par Allow kiya; Facebook aur Instagram ka lasting login save hua, phir alag run ne dobara jaancha | [51638670908](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51638670908), [51638737611](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51638737611), `state/token-lifecycle-status.json` | —. Facebook ka password badla toh dobara Allow karna hoga | — | Done | 100 |
 
 ## 2. Channels
 
@@ -109,8 +111,8 @@ Laal gates jo sach mein laal hain: CH2 review adhura; CH2, CH3, Instagram, Faceb
 | CH1 Unfortunately Human | MEMORIA feel (likha hai, A/V naap nahi) | Engine hai | Engine hai | 3D chalte scene, 12 drawing/s, 24 fps par. Asli 60 fps Missing | Drive par EP01 A/B/C | Publish band; har video par owner tap | `scripts/ch1_daily_autopilot.py` | Asli 60 fps, aaj ki poori A/V review | — | Partial | 0 |
 | CH2 Toonbaazi | Hard Toonz (config theek) | EP01 hai | EP01 mein hai | Missing (24 fps, 449 s) | Drive par drafts | Nahi: pre-render gate rokta hai (run 51335568884) | `toonbaazi/output/tb-s01e01/` | Asli 60 fps, agla episode | PROFESSOR voice 2 copy | Partial | 0 |
 | CH3 Starlit Beyond Orbit | Space Between Stars | ESA ki khabar, NASA ka naam 0 baar | Hai | Missing (24 fps, 32.7 s) | To verify | NASA gate pass. Publish band | `python scripts/ch3_nasa_ban_gate.py`, run 51443426821 | Asli 60 fps, rights record. `config/channel-agent-teams.json` mein purana naam "Starlit Beyond Star" | Draft 2 copy (workflow khud banata hai) | Partial | 0 |
-| Instagram Memory Flix | 66 owner photos, 2 pilot videos | Hai | Scene dialogue + music, narration nahi | 30 fps file, 24.4 s; asli 60 fps Missing | To verify | Login toota | `instagram/production/rendered/IG-DAILY-LATEST.mp4` | Asli 60 fps, login | — | Partial | 0 |
-| Facebook Toonbaazi | CH2 se alag | Notice-board script hai | Review copy | Missing | Missing | Nahi: login (run 51362000941) | `scripts/build_original_channel_shorts.py` | Page binding, owner GO, login | — | Partial | 0 |
+| Instagram Memory Flix | 66 owner photos, 2 pilot videos | Hai | Scene dialogue + music, narration nahi | 30 fps file, 24.4 s; asli 60 fps Missing | To verify | Login theek. Publish band | `instagram/production/rendered/IG-DAILY-LATEST.mp4` | Asli 60 fps, pehli post ka naya manifest | — | Partial | 0 |
+| Facebook Toonbaazi | CH2 se alag | Notice-board script hai | Review copy | Missing | Missing | Nahi: CH2 ka cleared clip chahiye. Login theek | `scripts/build_original_channel_shorts.py` | Page binding, owner GO, cleared clip | — | Partial | 0 |
 | Trading (paper-only) | — | — | — | — | — | Paper-only; asli order ka raasta nahi | `state/trading-paper-monitor.json`, `state/trading-paper-ledger.jsonl` (5 entries) | Lambi paper history | — | Done | 100 |
 
 ## 3. Agents / Hierarchy
@@ -150,6 +152,7 @@ Owner → AI brain / assistant → orchestrator → agents.
 | 13 AI tools (screenshot) | Haan | 9 ne asli chhota kaam kiya: FFmpeg, MoviePy, Manim, HyperFrames, Three.js, WhisperX, Chatterbox, Blender MCP, ComfyUI. Kisi channel ke video mein naya tool abhi nahi laga | [51616777337](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51616777337), `state/empire-tools-proof.json` | Wan 2.2 ko GPU chahiye. AudioCraft, Fish Speech: licence. LosslessCut: haath wali app, wahi kaam FFmpeg karta hai | Partial | 0 |
 | 10 GitHub tools (screenshot) | Haan | 7 lage aur chale: Ponytail, Humanizer, Impeccable, UI UX Pro Max, Diagram Design, Hallmark, Scrapling | Wahi run, `config/empire-tools.json` | REA, Onyx, Last 30 Days nahi liye; wajah usi file mein. Pehle number 5 galti se Taste Skill likha tha, asli Onyx hai | Partial | 0 |
 | 20 free repos + DaVinci + VoiceStudio (screenshot) | Haan | 20 mein se 17 ne asli kaam kiya. DaVinci Resolve MCP (file wala hissa) aur VoiceStudio bhi chale. Kisi channel ke video mein abhi nahi laga | [51634458229](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51634458229), `config/empire-tools.json` | LYGIA (kamai par paid), Remotion Skills (licence nahi), Claude Code (paid plan). Edit Room free nahi: kharidi hui key aur Apple computer chahiye. DaVinci mein asli editing ke liye computer par Resolve khula chahiye | Partial | 0 |
+| Nemotron 3 Ultra, Alphenex reel, VEOaifree (screenshot) | Haan | Teeno jaanche, koi nahi juda. Nemotron: OpenCode ne muft copy hata di, aur naye 3.5 ko hamari free machine par "Free usage limit reached" bola. Alphenex reel mein dikhne wali app Infinall AI lagti hai: card nahi maangti, par sirf browser + account, API nahi. VEOaifree: API nahi, terms bot mana karti hain | [51639472697](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51639472697), [51642828576](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51642828576), `config/empire-tools.json` | Free, bina key, agent se chalne wala raasta | Missing | 0 |
 | GitHub security alerts | Haan | CodeQL: main par khule alert 36 se 0, bina kisi alert ko chhupaye (PR #839). Pillow 13.0.0. GitHub push par bolta hai ki main par 2 (moderate) Dependabot alert abhi khule hain (24 Dec, 16:55 UTC); hamara token unka naam nahi padh sakta, Pillow hone ka andaaza hai | Sweep [51623289810](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51623289810), `state/security-settings-sweep.json` | Pillow ki ek kami (CVE-2026-137940) ka ilaaj 13.1.0 mein aayega, abhi nikla nahi. Hamara code us hisse ko use nahi karta | Partial | 0 |
 
 ## 5. Duplicate / Delete Gates
@@ -175,13 +178,13 @@ Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
 
 | Area | Total | Done (asli) | Partial | Sirf likha | Missing | % (asli) | % (likha hua) |
 |---|---|---|---|---|---|---|---|
-| Kamiyan (Priority) | 11 | 6 | 5 | 0 | 0 | 54.5 | 100.0 |
+| Kamiyan (Priority) | 11 | 7 | 4 | 0 | 0 | 63.6 | 100.0 |
 | Channels | 6 | 1 | 5 | 0 | 0 | 16.7 | 100.0 |
 | Agents / Hierarchy | 12 | 5 | 4 | 2 | 1 | 41.7 | 91.7 |
-| Tooling / Infra | 15 | 2 | 10 | 0 | 3 | 13.3 | 80.0 |
-| **Total** | 44 | 14 | 24 | 2 | 4 | **31.8** | **90.9** |
+| Tooling / Infra | 16 | 2 | 10 | 0 | 4 | 12.5 | 75.0 |
+| **Total** | 45 | 15 | 23 | 2 | 5 | **33.3** | **88.9** |
 
-24 December ko 5 nayi rows judi (tools, router, alerts, 20 repos), isliye asli % 33.3 se 31.8 hua; purana koi kaam nahi bigda.
+24 December ko 6 nayi rows judi (tools, router, alerts, 20 repos, Nemotron). Login row Partial se Done hui, isliye asli % 31.8 se 33.3; Nemotron row Missing hai, isliye likha hua % 90.9 se 88.9.
 
 - `% (asli) = Done ÷ Total × 100`
 - `% (likha hua) = (Done + Partial + Sirf likha) ÷ Total × 100`
@@ -203,13 +206,15 @@ Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
 | 12 | CH1 photo hata, Instagram mein dialogue | #836 (5404 test pass), #837; runs 51596137219, 51587922600 | 2026-12-24 |
 | 13 | Tools ka asli kaam | [51616777337](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51616777337): 11/11 proof pass | 2026-12-24 |
 | 14 | 20 repos, DaVinci MCP, VoiceStudio | [51634458229](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51634458229): 15/15 proof pass | 2026-12-24 |
+| 15 | Facebook + Instagram login | [51638737611](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51638737611): 6/6 login theek; kuch post nahi hua | 2026-12-24 |
+| 16 | Publish taala har upload raaste par | `main.py` ka laptop wala raasta sirf signed consent maangta tha, taala nahi padhta tha; ab padhta hai. `tests/test_owner_publish_lock.py`. Purani kit (`kit-source-v11.23`) ka apna uploader abhi bhi sirf signed consent dekhta hai | 2026-12-24 |
 | 11 | #818 fail hota hai | run 51446082456; pip: Python 3.11 ke liye scipy 1.18.1 nahi hai | 2026-12-23 |
 
 ## 8. Rukavat — sirf owner kar sakta hai
 
 | # | Rukavat | Ek step |
 |---|---|---|
-| 1 | Instagram + Facebook login | App secret GitHub mein ek baar save karna, phir Allow link dabana (`empire-token-lifecycle.yml`, `facebook_login`). App aur link asli hain: Facebook ne pehchana, 24 Dec |
+| 1 | Instagram + Facebook login | Ho gaya, 24 Dec. Ab kuch nahi karna |
 | 2 | Duplicates delete | Section 5 dekhkar "delete GO" kehna |
 | 3 | CodeRabbit | GitHub par app ko Allow karna (chahiye toh) |
 | 4 | Groq free key invalid (401) | groq.com par nayi free key, GitHub Secret `GROQ_API_KEY` mein (chahiye toh) |
@@ -218,7 +223,7 @@ Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
 
 | # | Action | Kaun | Kab |
 |---|---|---|---|
-| 1 | Facebook par login karke Allow | Owner | Jab time ho |
+| 1 | Facebook par login karke Allow | Owner | Ho gaya, 24 Dec |
 | 2 | Duplicates: GO ke baad 30 din quarantine | Owner GO, phir agent | GO par |
 | 3 | Render deploy ki jaanch | Agent | 1 January ke baad |
 | 4 | CH2 ka pre-render gate theek | Agent | Agla kaam |

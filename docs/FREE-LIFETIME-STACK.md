@@ -33,7 +33,7 @@ resource**. Cloud backup receipts live in
 | Already in use | FFmpeg, Chatterbox |
 | Works, not needed now | MoviePy (needs an unsafe old Pillow), ComfyUI (its models need a GPU), Remotion (free only up to 3 people), DaVinci Resolve MCP (editing needs Resolve open on a computer), VoiceStudio (its default cloning voice is non-commercial) |
 | Needs a GPU | Wan 2.2 |
-| Not added | AudioCraft and Fish Speech (licence of the models), LYGIA (non-commercial), Remotion Skills (no licence), Edit Room and Claude Code (cost money), Onyx (needs its own server), LosslessCut (FFmpeg does it), REA, Last 30 Days |
+| Not added | AudioCraft and Fish Speech (licence of the models), LYGIA (non-commercial), Remotion Skills (no licence), Edit Room and Claude Code (cost money), Onyx (needs its own server), LosslessCut (FFmpeg does it), REA, Last 30 Days, Nemotron 3 Ultra (no free door left without the owner's own key), Infinall AI and VEOaifree (browser only, no API) |
 
 Install the skills for a checkout: `python3 scripts/empire_tools.py --skills`.
 

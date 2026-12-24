@@ -10,8 +10,8 @@
 3. One control clip (a still picture without sound) goes in first. A model that
    passes it is not looking: it is dropped for this video and the next free
    model must catch the clip instead. Only a model that caught it may review.
-   A pass from a small Lite model stays "provisional" and does not count until
-   a full Flash model passes that view too; its fail counts at once.
+   The small Lite models look first. Their pass stays "provisional" and does not
+   count until a full Flash model passes that view too; their fail counts at once.
 4. Five quality gates run on the same file: technical, audio, checklist,
    premium grade, language/draft.
 
@@ -50,10 +50,11 @@ from scripts.empire_gate_sweep import desk, lane_of  # noqa: E402
 STATE = ROOT / "state/av-auto-review.json"
 RULE = 2  # raise it when old answers must not count any more; every video is then watched again
 MINUTES_PER_VIDEO = 7
-# Free limits count per model: about 20 calls a day for a Flash, 500 for a Lite. The Lite
-# models once "heard" a voice in a silent clip, so they come last.
-MODELS = ("gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash",
-          "gemini-3.5-flash-lite", "gemini-3.1-flash-lite")
+# Free limits count per model: about 20 calls a day for a Flash, 500 for a Lite. A Lite once
+# "heard" a voice in a silent clip, so it only sorts out the weak videos; a pass needs a Flash.
+# Old names are left out: Google answers 3.7-flash with 3.8 and 3.5-flash with 3.6, from the
+# same 20 calls (aistudio.google.com/docs/deprecations, 2026-12-24).
+MODELS = ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash")
 FLASH = tuple(m for m in MODELS if "lite" not in m)
 MAX_BYTES = 13_000_000  # inline requests stop at 20 MB, base64 adds a third
 CHANNEL = {"ch1": "CH1", "ch1_short": "CH1", "ch2": "CH2", "ch3": "CH3",
@@ -132,7 +133,9 @@ def ask_gemini(clip: Path, question: str, seconds: float, model: str) -> dict[st
             text = free_llm_adapter._extract_gemini(json.loads(response.read().decode("utf-8")))
         answer = json.loads(re.sub(r"^```(?:json)?|```$", "", text.strip()).strip())
     except urllib.error.HTTPError as exc:
-        raise RuntimeError(f"{model}: http_{exc.code}") from None
+        # Google names the limit that was hit. A minute's limit is over in a minute, a day's is not.
+        daily = exc.code == 429 and "PerDay" in exc.read().decode("utf-8", "replace")
+        raise RuntimeError(f"{model}: http_{exc.code}{' day limit' if daily else ''}") from None
     except (OSError, ValueError) as exc:
         raise RuntimeError(f"{model}: {type(exc).__name__}") from None
     if isinstance(answer, list) and answer:
@@ -169,8 +172,12 @@ RESTING: dict[str, float] = {}  # model -> when to try it again; shared by the v
 
 def five_views(video: Path, lane: str, seconds: float,
                ask: Callable[[Path, str, float, str], dict[str, Any]] = ask_gemini,
-               known: dict[str, Any] | None = None) -> dict[str, Any]:
-    """``known`` holds the views an earlier, interrupted review of the same file finished."""
+               known: dict[str, Any] | None = None, refused: bool = False) -> dict[str, Any]:
+    """``known`` holds the views an earlier, interrupted review of the same file finished.
+
+    A video that is already refused, by a quality gate or by one view, gets no Flash:
+    those few calls belong to the videos that can still pass.
+    """
     stop = time.monotonic() + MINUTES_PER_VIDEO * 60
     trusted: set[str] = set()
     fooled: dict[str, dict[str, str]] = {}
@@ -190,7 +197,7 @@ def five_views(video: Path, lane: str, seconds: float,
         return False
 
     def answer_from_any(clip: Path, control: Path, question: str, models: tuple[str, ...]) -> dict[str, Any] | None:
-        for round_no in range(3 if models == MODELS else 1):
+        for round_no in range(3):
             for model in sorted(models, key=lambda m: m not in trusted):
                 if time.monotonic() >= stop:
                     return None
@@ -201,9 +208,11 @@ def five_views(video: Path, lane: str, seconds: float,
                         return ask(clip, question, seconds, model)
                 except RuntimeError as exc:  # busy, out of quota or gone: ask the next one now
                     silent[model] = str(exc)[:80]
-                    gone = "http_404" in str(exc) or "http_429" in str(exc)
-                    RESTING[model] = time.monotonic() + (1800 if gone else 90)
-            if round_no == 2 or models != MODELS or not set(MODELS) - set(fooled) or time.monotonic() + 60 >= stop:
+                    gone = any(word in str(exc) for word in ("http_404", "day limit", "TimeoutError"))
+                    RESTING[model] = time.monotonic() + (1800 if gone else 60)
+            # Wait only for a model that will be back within this review.
+            back = [RESTING.get(m, 0) for m in models if m not in fooled and RESTING.get(m, 0) < stop]
+            if round_no == 2 or not back or time.monotonic() + 60 >= stop:
                 return None
             time.sleep(60)
         return None
@@ -212,23 +221,27 @@ def five_views(video: Path, lane: str, seconds: float,
         control = control_clip(video, Path(tmp) / "control.mp4")
         clip = small_copy(video, Path(tmp) / "clip.mp4")
         views: dict[str, Any] = {}
+        questions = {name: f"{QUESTIONS[name]} The video is {seconds:.1f} seconds long." for name in av.VIEWS}
+        questions["reference_match"] += " Channel brief: " + BRIEF[lane]
         given_up = False
-        for name in av.VIEWS:
+        for name in av.VIEWS:  # first the models with many free calls
             before = (known or {}).get(name) or {}
-            if settled(before):
-                views[name] = before
+            if settled(before) or before.get("verdict") in ("pass", "provisional"):
+                views[name] = before if settled(before) else dict(before, verdict="provisional")
                 continue
-            question = f"{QUESTIONS[name]} The video is {seconds:.1f} seconds long."
-            if name == "reference_match":
-                question += " Channel brief: " + BRIEF[lane]
-            if before.get("verdict") in ("pass", "provisional"):  # only a Flash can settle it
-                answer = answer_from_any(clip, control, question, FLASH)
-                views[name] = clean_view(answer, seconds) if answer else dict(before, verdict="provisional")
-                continue
-            answer = None if given_up else answer_from_any(clip, control, question, MODELS)
+            answer = None if given_up else answer_from_any(
+                clip, control, questions[name], tuple(m for m in MODELS if m not in FLASH) if refused else MODELS)
             given_up = answer is None
             views[name] = clean_view(answer, seconds) if answer else {
                 "verdict": "not_done", "finding": ("No trusted free model answered. " + ", ".join(silent.values()))[:300]}
+        for name in av.VIEWS:  # then a Flash, only while the video can still pass
+            refused = refused or any(v["verdict"] in ("fail", "unsure") for v in views.values())
+            if refused or settled(views[name]) or views[name]["verdict"] != "provisional":
+                continue
+            answer = answer_from_any(clip, control, questions[name], FLASH)
+            if answer is None:
+                break
+            views[name] = clean_view(answer, seconds)
     finished = [n for n, v in views.items() if v["verdict"] != "not_done"]
     final = [n for n in finished if settled(views[n])]
     row = {"fooled_models": list(fooled.values()), "views": views}
@@ -239,7 +252,9 @@ def five_views(video: Path, lane: str, seconds: float,
                 "why": "Every model that answered passed a still picture without sound. No answer: "
                        + (", ".join(silent.values()) or "none")}
     return {**row, "state": "INCOMPLETE",
-            "why": f"{len(finished)}/5 views done, {len(final)} settled; the next run carries on. " + ", ".join(silent.values())}
+            "why": f"{len(finished)}/5 views done, {len(final)} settled; "
+                   + ("already refused, so no Flash is spent on it. " if refused else "the next run carries on. ")
+                   + ", ".join(silent.values())}
 
 
 def _script(args: list[str]) -> tuple[int, dict[str, Any]]:
@@ -325,16 +340,17 @@ def review(video: Path, lane: str, draft: Path | None = None,
            ask: Callable[[Path, str, float, str], dict[str, Any]] = ask_gemini,
            earlier: dict[str, Any] | None = None) -> dict[str, Any]:
     first = av.evaluate(video, lane)
+    gates = quality_gates(video, lane, draft, first["machine_failures"])
     try:
         # The same bytes were already watched: keep those five answers, spend no quota.
         if earlier and all(settled((earlier.get("views") or {}).get(name)) for name in av.VIEWS):
             seen = {"state": "DONE", "views": earlier["views"], "fooled_models": earlier.get("fooled_models", [])}
         else:
-            seen = five_views(video, lane, first["measured"]["seconds"], ask, (earlier or {}).get("views"))
+            seen = five_views(video, lane, first["measured"]["seconds"], ask, (earlier or {}).get("views"),
+                              refused=not all(g["ok"] for g in gates.values()))
     except (RuntimeError, ValueError, subprocess.SubprocessError) as exc:
         seen = {"state": "NOT_DONE", "views": {}, "why": str(exc)[:300]}
     viewing = av.review_failures({"video_sha256": first["video_sha256"], "views": seen["views"]}, first["video_sha256"])
-    gates = quality_gates(video, lane, draft, first["machine_failures"])
     passed_views = sum(v["verdict"] == "pass" for v in seen["views"].values())
     ok = seen["state"] == "DONE" and not viewing and all(g["ok"] for g in gates.values())
     return {

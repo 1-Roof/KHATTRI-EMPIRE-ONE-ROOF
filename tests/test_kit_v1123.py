@@ -45,6 +45,19 @@ def backdate(path, days):
     os.utime(path, (past, past))
 
 
+# These drills act out an upload against fake services, so they act out an open lock too.
+# The real lock, closed, is tested in tests/test_owner_publish_lock.py.
+_OPEN_LOCK = mock.patch("scripts.owner_publish_lock.evaluate", return_value={"authorized": True})
+
+
+def setUpModule() -> None:
+    _OPEN_LOCK.start()
+
+
+def tearDownModule() -> None:
+    _OPEN_LOCK.stop()
+
+
 class V1123PoolTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

@@ -439,18 +439,9 @@
     },
     {
       "id": "nemotron",
-      "name": "NVIDIA Nemotron 3.5 through OpenCode",
-      "status": "available",
-      "why": "answers without a key, card or account, but NVIDIA allows the free door for testing only and logs what is asked, so the daily work does not depend on it",
-      "licence": "OpenCode MIT; NVIDIA API trial terms",
-      "pin": "1.19.6",
-      "proof": true
-    },
-    {
-      "id": "nemotron_ultra",
       "name": "NVIDIA Nemotron 3 Ultra",
       "status": "refused",
-      "why": "OpenCode took its free copy away in autumn 2026; what is left (OpenRouter, NVIDIA) needs the owner's own free key, NVIDIA's free door is for testing only, and its 550B weights need several data centre GPUs",
+      "why": "OpenCode took its keyless copy away in autumn 2026, and refused the newer Nemotron 3.5 from our free machines with 'Free usage limit reached' (runs 51639472697, 51642828576); OpenRouter and NVIDIA need the owner's own free key, NVIDIA's free door is for testing only, and the 550B weights need several data centre GPUs",
       "licence": "OpenMDW-1.1",
       "proof": false
     },
