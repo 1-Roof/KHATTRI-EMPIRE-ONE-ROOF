@@ -321,6 +321,14 @@ def _split_sentences(text: str) -> list[str]:
             depth = max(0, depth - 1)
         elif ch in ".!?" and depth == 0:
             j = i + 1
+            # nicknamed "The Bazaar." Just 1.7 billion years after...
+            if j < n and t[j] in "\"\u201d\u2019'" and (j + 1 >= n or (t[j + 1].isspace() and t[j + 1:].lstrip()[:1].isupper())):
+                parts.append("".join(buf) + t[j])
+                buf = []
+                i = j + 1
+                while i < n and t[i].isspace():
+                    i += 1
+                continue
             if j >= n or t[j].isspace():
                 joined = "".join(buf)
                 is_abbrev = ch == "." and (
@@ -380,8 +388,10 @@ def build_ch3_draft_from_item(
         t = (txt or "").strip()
         if len(t) <= limit:
             return t
-        cut = t[:limit].rsplit(" ", 1)[0].rstrip(",;:- ")
-        return cut if cut else t[:limit].strip()
+        words = t[:limit].rsplit(" ", 1)[0].rstrip(",;:- ").split(" ")
+        while len(words) > 2 and words[-1].lower() in _DANGLING:  # "...taking shape as a?"
+            words.pop()
+        return " ".join(words).rstrip(",;:- ") or t[:limit].strip()
 
     def _headline_phrase(txt: str, max_words: int = 5) -> str:
         words = [w.strip(",.;:!?\"'()[]") for w in (txt or "").split() if w.strip(",.;:!?\"'()[]")]
@@ -739,6 +749,13 @@ def _wonder_title(title: str) -> bool:
     return bool(_WONDER_RE.search(title)) and not _BUSINESS_RE.search(title)
 
 
+def _fact_count(item: dict[str, str]) -> int:
+    """Whole sentences the four story scenes can be told from (at most four)."""
+    whole = [s for s in _split_sentences(_clean_text(item.get("summary") or "", 340))
+             if _narration_sane(s) and s.rstrip("\"\u201d')")[-1:] in {".", "!", "?"} and not s.endswith("...")]
+    return min(4, len(whole))
+
+
 def _anime_motivation_item(item: dict[str, str]) -> bool:
     src = str(item.get("source_name") or "").strip().casefold()
     if "anime news network" in src:
@@ -806,8 +823,9 @@ def pick_unseen_item(
         if it["url"] not in used
         and hashlib.sha256(it["url"].encode("utf-8")).hexdigest()[:12] not in sent_topics
     ]
-    # A story about the sky before a story about budgets and agencies.
-    unseen.sort(key=lambda it: not _wonder_title(str(it.get("title") or "")))
+    # A story about the sky before a story about budgets and agencies, and a
+    # source with enough facts for the scenes before one that needs filler.
+    unseen.sort(key=lambda it: (not _wonder_title(str(it.get("title") or "")), -_fact_count(it)))
     can_repeat = (not advance_rotation) if allow_repeat is None else allow_repeat
     if not unseen:
         if not can_repeat:
