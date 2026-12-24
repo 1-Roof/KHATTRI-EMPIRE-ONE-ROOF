@@ -232,6 +232,8 @@ def build_daily_production_draft(
         "title": title,
         "visual_theme": str(topic.get("visual_theme") or "cyber_gold"),
         "hook": hook,
+        # The topic bank is written in English; the language gate measures it.
+        "story_language": "en",
         "generated_by": "instagram_content_pipeline_v2_daily",
         "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "draft_placeholder": False,

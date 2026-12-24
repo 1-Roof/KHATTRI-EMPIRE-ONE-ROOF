@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Prove the 4-hop brain chain from a live runner, and print a 3-line table.
+"""Prove the brain chain from a live runner, and print a 3-line table.
 
 Runs on a free GitHub runner (public repo = unlimited minutes). It answers one
 question per hop: *is this brain actually usable right now?*
 
   gemini        key present + endpoint answered
   groq          key present + endpoint answered
-  github_models token present + endpoint answered
   qwen_local    weights verified on Hugging Face + owner tunnel reachable
 
 Honesty rules:
@@ -408,12 +407,12 @@ def _real_adapter(tasks: int, up: Any, hops: list[str]) -> tuple[int, int]:
 
 def council(tasks: int = 12) -> dict[str, Any]:
     """Five candidates, same outages. Most answers wins; fewest calls breaks a tie."""
-    hops = ["gemini", "groq", "github_models", "huggingface"]
+    hops = ["gemini", "groq", "huggingface", "qwen_local"]
     outages = {
         "all_up": lambda hop, task: True,
         "first_brain_down": lambda hop, task: hop != "gemini",
         "first_two_down": lambda hop, task: hop not in ("gemini", "groq"),
-        "only_last_up": lambda hop, task: hop == "huggingface",
+        "only_last_up": lambda hop, task: hop == "qwen_local",
         "first_brain_flapping": lambda hop, task: hop != "gemini" or task % 2 == 0,
         "every_brain_down": lambda hop, task: False,
     }

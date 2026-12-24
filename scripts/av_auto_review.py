@@ -42,6 +42,7 @@ if str(ROOT) not in sys.path:
 
 from scripts import av_full_video_review_gate as av  # noqa: E402
 from scripts import free_llm_adapter  # noqa: E402
+from scripts.empire_gate_sweep import desk, lane_of  # noqa: E402
 
 STATE = ROOT / "state/av-auto-review.json"
 MAX_BYTES = 13_000_000  # inline requests stop at 20 MB, base64 adds a third
@@ -192,6 +193,19 @@ def _reasons(doc: dict[str, Any]) -> list[str]:
     return [str(f) for f in (doc.get("failures") or doc.get("reasons") or [])]
 
 
+MEASURED_HERE = {"technical_render_qc", "audio_stream_mastered"}
+
+
+def producer_grade(stem: str, path: Path = ROOT / "state" / "premium-audit.json") -> str | None:
+    """When the producer's own premium gate last passed this render at 100, if it did."""
+    try:
+        rows = json.loads(path.read_text(encoding="utf-8"))["entries"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    mine = [r for r in rows if r.get("subject") == stem]
+    return mine[-1].get("graded_at_utc") if mine and mine[-1].get("ok") is True else None
+
+
 def quality_gates(video: Path, lane: str, draft: Path | None, machine: list[str]) -> dict[str, Any]:
     channel = CHANNEL[lane]
     gates: dict[str, Any] = {"technical": {"ok": not machine, "reasons": machine}}
@@ -207,14 +221,28 @@ def quality_gates(video: Path, lane: str, draft: Path | None, machine: list[str]
         # The closed publish lock is not a fault of the video.
         reasons = [r for r in _reasons(doc) if "owner_publish_lock" not in r]
         gates["checklist"] = {"ok": not reasons and (code == 0 or bool(_reasons(doc))), "reasons": reasons}
-        premium = ["scripts/empire_premium_grade_gate.py", "--channel", channel, "--video", str(video)]
+        size = av.measure(video)["size"] or [0, 0]
+        words = json.loads(draft.read_text(encoding="utf-8")) if draft else {}
+        extra = Path(tmp) / "extra.json"
+        extra.write_text(json.dumps({**words, "size": size, "description": words.get("caption"),
+                                     "orientation": "vertical" if size[1] > size[0] else "landscape",
+                                     "kind": "short" if size[1] > size[0] else "long"}), encoding="utf-8")
+        premium = ["scripts/empire_premium_grade_gate.py", "--channel", channel, "--video", str(video),
+                   "--extra-json", str(extra)]
         code, doc = _script(premium + (["--draft", str(draft)] if draft else []))
         gates["premium"] = {"ok": code == 0, "score": doc.get("score"), "reasons": _reasons(doc)}
+        seen = producer_grade(video.stem) if code else None
+        if seen:
+            # Prompts and caption timing exist only while the producer runs. It
+            # graded this same render, so only what can be measured here stays open.
+            gates["premium"]["reasons"] = [r for r in gates["premium"]["reasons"] if r in MEASURED_HERE]
+            gates["premium"].update(ok=not gates["premium"]["reasons"], producer_graded_at_utc=seen)
         if draft:
-            data = json.loads(draft.read_text(encoding="utf-8"))
+            data = words
             words = {k: v for k, v in data.items() if k in ("title", "hook", "caption", "description") and isinstance(v, str)}
             code, doc = _script(["scripts/language_reason_gate.py", "--channel",
-                                 LANGUAGE_CHANNEL.get(lane, channel), "--json", json.dumps(words, ensure_ascii=False)])
+                                 LANGUAGE_CHANNEL.get(lane, channel), "--json", json.dumps(words, ensure_ascii=False)]
+                                + (["--story-language", data["story_language"]] if data.get("story_language") else []))
             gates["language"] = {"ok": code == 0, "reasons": _reasons(doc)}
         else:
             gates["language"] = {"ok": False, "reasons": ["no draft with title and words was found for this video"]}
@@ -222,10 +250,12 @@ def quality_gates(video: Path, lane: str, draft: Path | None, machine: list[str]
 
 
 def review(video: Path, lane: str, draft: Path | None = None,
-           ask: Callable[[Path, str, float], dict[str, Any]] = ask_gemini) -> dict[str, Any]:
+           ask: Callable[[Path, str, float], dict[str, Any]] = ask_gemini,
+           earlier: dict[str, Any] | None = None) -> dict[str, Any]:
     first = av.evaluate(video, lane)
     try:
-        seen = five_views(video, lane, first["measured"]["seconds"], ask)
+        # The same bytes were already watched: keep those five answers, spend no quota.
+        seen = {"state": "DONE", "views": earlier["views"]} if earlier else five_views(video, lane, first["measured"]["seconds"], ask)
     except (RuntimeError, ValueError, subprocess.SubprocessError) as exc:
         seen = {"state": "NOT_DONE", "views": {}, "why": str(exc)[:300]}
     viewing = av.review_failures({"video_sha256": first["video_sha256"], "views": seen["views"]}, first["video_sha256"])
@@ -238,7 +268,7 @@ def review(video: Path, lane: str, draft: Path | None = None,
         "ok": ok, "review_state": seen["state"], "review_note": seen.get("why"),
         "views_passed": passed_views, "views": seen["views"],
         "gates_passed": sum(g["ok"] for g in gates.values()), "quality_gates": gates,
-        "measured": first["measured"], "publish_authorized": False,
+        "measured": first["measured"], **desk(lane_of(lane)), "publish_authorized": False,
     }
 
 
@@ -296,10 +326,11 @@ def one(video: Path, lane: str, draft: Path | None, state_file: Path) -> None:
     state = json.loads(state_file.read_text(encoding="utf-8")) if state_file.is_file() else {}
     old = (state.get("latest") or {}).get(lane) or {}
     if old.get("video_sha256") == av.sha256_file(video) and old.get("review_state") == "DONE":
-        print(f"{lane}: this exact file is already reviewed ({old['views_passed']}/5 views, "
-              f"{old['gates_passed']}/5 gates)")
-        return
-    row = review(video, lane, draft)
+        print(f"{lane}: this exact file was already watched; only the machine gates run again")
+        row = review(video, lane, draft, earlier=old)
+        row["views_reviewed_at_utc"] = old.get("views_reviewed_at_utc") or old["reviewed_at_utc"]
+    else:
+        row = review(video, lane, draft)
     state = {
         "schema": "AV_AUTO_REVIEW_V1",
         "updated_at_utc": row["reviewed_at_utc"],

@@ -62,8 +62,7 @@ class ProviderWiringTests(unittest.TestCase):
         # freellmapi is last: it needs the owner to host the gateway, so it
         # must never displace a hop that can answer with a key alone.
         self.assertEqual([p["id"] for p in adapter.PROVIDERS],
-                         ["gemini", "groq", "github_models", "huggingface",
-                          "qwen_local", "freellmapi"])
+                         ["gemini", "groq", "huggingface", "qwen_local", "freellmapi"])
 
     def test_no_adapter_requires_a_paid_plan_or_card(self):
         for provider in adapter.PROVIDERS:
@@ -128,7 +127,7 @@ class FailoverTests(unittest.TestCase):
             raise OSError("down")
 
         with mock.patch.dict(adapter.CALLERS, {"gemini": dead, "groq": dead,
-                                              "github_models": dead}):
+                                              "huggingface": dead}):
             result = adapter.generate("hello")
         self.assertFalse(result["ok"])
         self.assertEqual(result["reason"], "no_provider_answered")
@@ -141,13 +140,8 @@ class FailoverTests(unittest.TestCase):
         self.assertFalse(result["ok"])
         self.assertEqual(called, [])
 
-    def test_github_token_is_refused_offhost(self):
-        os.environ["GITHUB_TOKEN"] = "gh-token"
-        provider = next(p for p in adapter.PROVIDERS if p["id"] == "github_models")
-        offhost = dict(provider, url="https://example.com/v1/chat")
-        with self.assertRaises(ValueError):
-            adapter._call_openai_style(offhost, "gh-token", "hi", "")
-        os.environ.pop("GITHUB_TOKEN", None)
+    def test_the_github_token_is_never_a_brain_key(self):
+        self.assertNotIn("GITHUB_TOKEN", {name for p in adapter.PROVIDERS for name in p["env"]})
 
 
 class WriterPolishTests(unittest.TestCase):

@@ -116,11 +116,28 @@ def red_gates(path: Path = ROOT / "state" / "empire-gate-sweep.json") -> list[di
         return []
 
 
+def red_videos(path: Path = ROOT / "state" / "av-auto-review.json") -> list[dict[str, Any]]:
+    """What the five reviews and five quality gates refused on each lane's newest video."""
+    try:
+        latest = json.loads(path.read_text(encoding="utf-8"))["latest"]
+        rows = []
+        for lane, row in latest.items():
+            failed = [n for n, v in row["views"].items() if v["verdict"] != "pass"]
+            failed += [n + "_gate" for n, g in row["quality_gates"].items() if not g["ok"]]
+            if failed:
+                rows.append({"video_of": str(lane)[:20], "failed": failed[:10], "maker": str(row["maker"])[:60],
+                             "checker": str(row["checker"])[:60]})
+        return rows
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return []
+
+
 def run_cycle(*, out_path: Path, fast: bool = True) -> dict[str, Any]:
     roles = load_roles()
     receipt = dispatch(fast=fast)
     evidence = validate_dispatch(receipt)
     evidence["red_gates"] = red_gates()
+    evidence["red_videos"] = red_videos()
     evidence_bytes = json.dumps(evidence, sort_keys=True, separators=(",", ":")).encode()
     outcome = adapter.generate(
         "Analyze this bounded local check receipt and select one existing team role for "
@@ -128,7 +145,6 @@ def run_cycle(*, out_path: Path, fast: bool = True) -> dict[str, Any]:
         "Team roles (id, team, responsibility, accountable manager): " + json.dumps(roles, ensure_ascii=True, separators=(",", ":")) +
         "\nCheck receipt: " + json.dumps(evidence, ensure_ascii=True, separators=(",", ":")),
         SYSTEM,
-        max_hops=4,
     )
     now = datetime.now(timezone.utc).isoformat()
     report: dict[str, Any] = {
@@ -143,6 +159,7 @@ def run_cycle(*, out_path: Path, fast: bool = True) -> dict[str, Any]:
                   "model": outcome.get("model"), "trail": outcome.get("trail", []),
                   "paid": outcome.get("paid") is True},
         "red_gates": evidence["red_gates"],
+        "red_videos": evidence["red_videos"],
         "recommendation": None,
         "limitations": ["one coordinator model call; not independent agents",
                         "recommendation is not execution, approval, or proof of production readiness",

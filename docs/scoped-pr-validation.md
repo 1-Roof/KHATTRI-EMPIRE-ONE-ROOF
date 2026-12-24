@@ -554,3 +554,10 @@ Pinned to PR #826, branch `arena/7d4a0cd4-khattri-empire-one-roof`, exact base
 `d1d60aeb608bb12e2c71245d8a17cd720f7d5f41`. Runs every gate and five A/V reviews on a schedule, reports 24/7 from real run history, and records the one-time GO rule.
 It adds 10 scoped path(s): `.github/workflows/empire-gate-sweep.yml`, `config/empire-gate-sweep.json`, `config/owner-one-time-go.json`, `scripts/av_auto_review.py`, `scripts/empire_ai_brain_proof.py`, `scripts/empire_gate_sweep.py`, `scripts/empire_live_truth.py`, `scripts/go_readiness_alert.py`, `scripts/owner_one_time_go.py`, `tests/test_empire_24x7_completion.py`.
 No publish, protected-read or history authority is added.
+
+## Bootstrap #827 — a keyless second brain and A/V faults for the orchestrator
+
+Pinned to PR #827, branch `arena/7d4a0cd4-khattri-empire-one-roof`, exact base
+`930ca7b5703e7e44c960323e6fe072f41776728e`. Adds a keyless second brain, drops the closed GitHub Models service, and sends refused videos to the orchestrator.
+It adds 1 scoped path(s): `scripts/runner_brain.py`.
+No publish, protected-read or history authority is added.

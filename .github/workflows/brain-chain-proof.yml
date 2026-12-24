@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   prove:
-    name: Probe Gemini -> Groq -> GitHub Models -> Qwen-local
+    name: Probe Gemini -> Groq -> Hugging Face -> Qwen-local
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
