@@ -309,7 +309,9 @@ def _call_freellmapi(provider: dict[str, Any], key: str, prompt: str, system: st
         "max_tokens": MAX_TOKENS,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
     }
-    return _extract_openai(_post_json(base + "/v1/chat/completions", payload, headers))
+    # The router may walk past several tired providers before one answers.
+    wait = float(os.environ.get("FREELLMAPI_TIMEOUT") or TIMEOUT_SECONDS)
+    return _extract_openai(_post_json(base + "/v1/chat/completions", payload, headers, wait))
 
 
 CALLERS: dict[str, Callable[[dict[str, Any], str, str, str], str]] = {

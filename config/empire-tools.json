@@ -1,0 +1,245 @@
+{
+  "schema": "KHATTRI_EMPIRE_TOOLS_V1",
+  "rule": "Free only. added or in_use needs a passing proof in state/empire-tools-proof.json. Nothing here publishes, spends or deletes.",
+  "tools": [
+    {
+      "id": "router",
+      "name": "FreeLLMAPI router",
+      "status": "added",
+      "why": "one address for many free providers; next brain when the hosted ones refuse",
+      "licence": "MIT",
+      "pin": "065ea94338edc4e84f9dd6c3c72fa118e2278d6c",
+      "proof": true
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "status": "in_use",
+      "why": "already encodes and checks every video; also cuts without re-encoding",
+      "licence": "LGPL/GPL",
+      "proof": true
+    },
+    {
+      "id": "moviepy",
+      "name": "MoviePy",
+      "status": "available",
+      "why": "works, but its release needs Pillow below 12, which has open security holes, so it stays out of the render setup; FFmpeg does the same work",
+      "licence": "MIT",
+      "pin": "2.2.1",
+      "proof": true
+    },
+    {
+      "id": "manim",
+      "name": "Manim",
+      "status": "added",
+      "why": "exact diagram and formula animation, drawn by code",
+      "licence": "MIT",
+      "pin": "0.22.1",
+      "proof": true
+    },
+    {
+      "id": "hyperframes",
+      "name": "HyperFrames",
+      "status": "added",
+      "why": "turns a web page into video, frame by frame",
+      "licence": "Apache-2.0",
+      "pin": "0.10.68",
+      "proof": true
+    },
+    {
+      "id": "three",
+      "name": "Three.js",
+      "status": "added",
+      "why": "3D scenes inside HyperFrames",
+      "licence": "MIT",
+      "pin": "0.188.0",
+      "proof": true,
+      "proved_by": "hyperframes"
+    },
+    {
+      "id": "whisperx",
+      "name": "WhisperX",
+      "status": "added",
+      "why": "exact time of every spoken word, for captions and lip sync checks",
+      "licence": "BSD-2-Clause",
+      "pin": "3.8.6",
+      "proof": true
+    },
+    {
+      "id": "chatterbox",
+      "name": "Chatterbox",
+      "status": "in_use",
+      "why": "already wired in scripts/ch2_neural_animate.py; its speech carries an inaudible watermark",
+      "licence": "MIT",
+      "pin": "0.1.7",
+      "proof": true
+    },
+    {
+      "id": "blender_mcp",
+      "name": "Blender MCP",
+      "status": "added",
+      "why": "lets an agent drive an open Blender; its data collection is switched off",
+      "licence": "GPL-3.0-or-later",
+      "pin": "2.7.0",
+      "proof": true
+    },
+    {
+      "id": "comfyui",
+      "name": "ComfyUI",
+      "status": "available",
+      "why": "starts and runs without a GPU, but its picture and video models need one",
+      "licence": "GPL-3.0",
+      "pin": "v0.50.0",
+      "proof": true
+    },
+    {
+      "id": "scrapling",
+      "name": "Scrapling",
+      "status": "added",
+      "why": "reads web pages; only for sites that permit it",
+      "licence": "BSD-3-Clause",
+      "pin": "0.5.4",
+      "proof": true
+    },
+    {
+      "id": "wan",
+      "name": "Wan 2.2",
+      "status": "needs_gpu",
+      "why": "free licence, but the model does not fit a free runner without a GPU",
+      "licence": "Apache-2.0",
+      "proof": false
+    },
+    {
+      "id": "audiocraft",
+      "name": "AudioCraft",
+      "status": "refused",
+      "why": "its music and sound models forbid commercial use",
+      "licence": "CC-BY-NC-4.0 (models)",
+      "proof": false
+    },
+    {
+      "id": "fish_speech",
+      "name": "Fish Speech",
+      "status": "refused",
+      "why": "its speech models are not free for commercial use without conditions",
+      "licence": "Fish Audio licence (models)",
+      "proof": false
+    },
+    {
+      "id": "losslesscut",
+      "name": "LosslessCut",
+      "status": "refused",
+      "why": "a hand-operated window app; the FFmpeg proof does the same cut by itself",
+      "licence": "GPL-2.0",
+      "proof": false
+    },
+    {
+      "id": "rea",
+      "name": "REA",
+      "status": "refused",
+      "why": "takes other people's software apart; no empire job needs it, and copying is banned",
+      "licence": "MIT",
+      "proof": false
+    },
+    {
+      "id": "last30days",
+      "name": "Last 30 Days",
+      "status": "refused",
+      "why": "its best sources need browser cookies or account keys",
+      "licence": "MIT",
+      "proof": false
+    },
+    {
+      "id": "taste",
+      "name": "Taste Skill",
+      "status": "refused",
+      "why": "121 MB for work that Hallmark and Impeccable already do",
+      "licence": "MIT",
+      "proof": false
+    },
+    {
+      "id": "ponytail",
+      "name": "Ponytail",
+      "status": "added",
+      "why": "smallest working code change",
+      "licence": "MIT",
+      "pin": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "skill": {
+        "repo": "DietrichGebert/ponytail",
+        "path": "skills/ponytail"
+      },
+      "proof": true,
+      "proved_by": "skills"
+    },
+    {
+      "id": "impeccable",
+      "name": "Impeccable",
+      "status": "added",
+      "why": "dashboard design and design audit",
+      "licence": "Apache-2.0",
+      "pin": "a6ee310ec2cd7dd51334d47a111dd25fc38ecdef",
+      "skill": {
+        "repo": "pbakaus/impeccable",
+        "path": ".claude/skills/impeccable"
+      },
+      "proof": true,
+      "proved_by": "skills"
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "name": "UI UX Pro Max",
+      "status": "added",
+      "why": "colours, type and layout data for the phone pages",
+      "licence": "MIT",
+      "pin": "813772fca40395c162d07851e652ce9f01d1c0f1",
+      "skill": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "path": ".claude/skills/ui-ux-pro-max"
+      },
+      "proof": true,
+      "proved_by": "skills"
+    },
+    {
+      "id": "diagram-design",
+      "name": "Diagram Design",
+      "status": "added",
+      "why": "one-file diagrams of the empire",
+      "licence": "MIT",
+      "pin": "aadb0331b392a43329d6bae45f5976e22a519a24",
+      "skill": {
+        "repo": "cathrynlavery/diagram-design",
+        "path": "skills/diagram-design"
+      },
+      "proof": true,
+      "proved_by": "skills"
+    },
+    {
+      "id": "hallmark",
+      "name": "Hallmark",
+      "status": "added",
+      "why": "new web pages",
+      "licence": "MIT",
+      "pin": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "skill": {
+        "repo": "nutlope/hallmark",
+        "path": "skills/hallmark"
+      },
+      "proof": true,
+      "proved_by": "skills"
+    },
+    {
+      "id": "humanizer",
+      "name": "Humanizer",
+      "status": "added",
+      "why": "plain English in scripts and captions",
+      "licence": "MIT",
+      "pin": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "skill": {
+        "repo": "blader/humanizer",
+        "path": "skills/humanizer"
+      },
+      "proof": true,
+      "proved_by": "skills"
+    }
+  ]
+}

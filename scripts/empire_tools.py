@@ -1,0 +1,379 @@
+#!/usr/bin/env python3
+"""The empire's added tools: install the agent skills, and prove each tool by using it.
+
+config/empire-tools.json holds every tool, its fixed version, its licence and what
+was decided about it. A tool counts as working only after it did one small real job.
+
+  python3 scripts/empire_tools.py --skills             install the skills for this checkout
+  python3 scripts/empire_tools.py --prove manim        one real job, printed as JSON
+  python3 scripts/empire_tools.py --collect DIR --write state/empire-tools-proof.json
+
+Each proof installs only its own fixed version. empire-tools-proof.yml gives every
+proof its own machine, so no tool can disturb the video setup or another tool.
+"""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CATALOG = ROOT / "config" / "empire-tools.json"
+SKILLS = ROOT / ".claude" / "skills"
+# No usage data leaves for any tool that asks.
+QUIET = {"DO_NOT_TRACK": "1", "HYPERFRAMES_NO_TELEMETRY": "1", "HYPERFRAMES_SKIP_SKILLS": "1",
+         "DISABLE_TELEMETRY": "1", "SCARF_NO_ANALYTICS": "1", "HF_HUB_DISABLE_TELEMETRY": "1"}
+
+
+def catalog() -> dict[str, dict]:
+    return {tool["id"]: tool for tool in json.loads(CATALOG.read_text(encoding="utf-8"))["tools"]}
+
+
+def run(*command: object, cwd: Path | None = None, timeout: int = 900, env: dict | None = None) -> str:
+    done = subprocess.run([str(part) for part in command], cwd=cwd, timeout=timeout, check=False,
+                          capture_output=True, text=True, env={**os.environ, **QUIET, **(env or {})})
+    if done.returncode:
+        raise RuntimeError(f"{Path(str(command[0])).name}: " + (done.stderr + done.stdout).strip()[-600:])
+    return done.stdout
+
+
+def pip(*packages: str) -> None:
+    run(sys.executable, "-m", "pip", "install", "--quiet", "--disable-pip-version-check", *packages, timeout=1500)
+
+
+def fetch(repo: str, commit: str, folder: Path) -> Path:
+    folder.mkdir(parents=True)
+    run("git", "init", "-q", cwd=folder)
+    run("git", "fetch", "-q", "--depth", "1", f"https://github.com/{repo}.git", commit, cwd=folder)
+    run("git", "checkout", "-q", "FETCH_HEAD", cwd=folder)
+    return folder
+
+
+def video(path: Path) -> dict:
+    """What the file really holds, counted frame by frame, not what a tool claims."""
+    info = json.loads(run("ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0", "-show_entries",
+                          "stream=width,height,nb_read_frames", "-of", "json", path))["streams"][0]
+    hashes = run("ffmpeg", "-v", "error", "-i", path, "-map", "0:v:0", "-f", "framemd5", "-").splitlines()
+    pictures = {line.rsplit(",", 1)[1].strip() for line in hashes if line and not line.startswith("#")}
+    return {"size": f"{info['width']}x{info['height']}", "frames": int(info["nb_read_frames"]),
+            "different_frames": len(pictures)}
+
+
+def need(condition: object, what: str) -> None:
+    if not condition:
+        raise RuntimeError(what)
+
+
+# ---- skills --------------------------------------------------------------------
+
+def install_skills(target: Path) -> list[dict]:
+    rows = []
+    for tool in catalog().values():
+        skill = tool.get("skill")
+        if not skill:
+            continue
+        with tempfile.TemporaryDirectory() as tmp:
+            source = fetch(skill["repo"], tool["pin"], Path(tmp, "repo"))
+            folder = source / skill["path"]
+            need((folder / "SKILL.md").is_file(), f"{tool['id']}: no SKILL.md at the fixed commit")
+            files = sorted(p for p in folder.rglob("*") if p.is_file() and not p.is_symlink())
+            digest = hashlib.sha256()
+            for path in files:
+                digest.update(path.relative_to(folder).as_posix().encode() + b"\0" + path.read_bytes())
+            place = target / tool["id"]
+            if place.exists():
+                shutil.rmtree(place)
+            shutil.copytree(folder, place, symlinks=True)
+            for licence in source.glob("LICEN*"):
+                shutil.copy(licence, place / licence.name)
+        rows.append({"id": tool["id"], "files": len(files), "sha256": digest.hexdigest()})
+    return rows
+
+
+def prove_skills(work: Path) -> dict:
+    rows = install_skills(work / "skills")
+    for row in rows:
+        head = (work / "skills" / row["id"] / "SKILL.md").read_text(encoding="utf-8").split("---")[1]
+        need("name:" in head and "description:" in head, f"{row['id']}: an agent could not find it")
+    found = run(sys.executable, work / "skills/ui-ux-pro-max/scripts/search.py", "dark dashboard", "--domain", "color")
+    need(len(found) > 200, "ui-ux-pro-max search gave nothing")
+    return {"installed": rows, "ui_ux_search_characters": len(found)}
+
+
+# ---- video and sound -----------------------------------------------------------
+
+def prove_ffmpeg(work: Path) -> dict:
+    run("ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=640x360:r=30:d=4", "-g", "30", work / "whole.mp4")
+    # LosslessCut's job: take seconds 1 to 3 out without encoding again.
+    run("ffmpeg", "-v", "error", "-ss", "1", "-i", work / "whole.mp4", "-t", "2", "-c", "copy", work / "cut.mp4")
+
+    def packets(path: Path) -> list[str]:
+        lines = run("ffmpeg", "-v", "error", "-i", path, "-c", "copy", "-f", "framemd5", "-").splitlines()
+        return [line.rsplit(",", 1)[1].strip() for line in lines if line and not line.startswith("#")]
+    whole, cut = packets(work / "whole.mp4"), packets(work / "cut.mp4")
+    need(len(cut) >= 58 and set(cut[1:]) <= set(whole), "the cut was encoded again")
+    return {**video(work / "cut.mp4"), "packets_unchanged": len(cut)}
+
+
+def prove_moviepy(work: Path) -> dict:
+    pip("moviepy==" + catalog()["moviepy"]["pin"])
+    (work / "job.py").write_text(
+        "import numpy as np\nfrom moviepy import VideoClip\n"
+        "VideoClip(lambda t: np.full((180, 320, 3), int(t * 200), dtype='uint8'), duration=1)"
+        ".write_videofile('out.mp4', fps=24, logger=None)\n", encoding="utf-8")
+    run(sys.executable, "job.py", cwd=work)
+    facts = video(work / "out.mp4")
+    need(facts["frames"] == 24 and facts["different_frames"] > 20, f"wrong video {facts}")
+    return facts
+
+
+def prove_manim(work: Path) -> dict:
+    pip("manim==" + catalog()["manim"]["pin"])
+    (work / "job.py").write_text(
+        "from manim import *\nclass Proof(Scene):\n    def construct(self):\n"
+        "        ring = Circle(color=GOLD)\n        self.play(Create(ring))\n"
+        "        self.play(Transform(ring, Square(color=BLUE)), run_time=1)\n", encoding="utf-8")
+    run(sys.executable, "-m", "manim", "render", "-ql", "--disable_caching", "job.py", "Proof", cwd=work)
+    facts = video(next((work / "media").rglob("Proof.mp4")))
+    need(facts["frames"] >= 28 and facts["different_frames"] > 15, f"wrong video {facts}")
+    return facts
+
+
+def prove_hyperframes(work: Path) -> dict:
+    tools = catalog()
+    run("npm", "init", "-y", cwd=work)
+    run("npm", "install", "--no-audit", "--no-fund", f"hyperframes@{tools['hyperframes']['pin']}",
+        f"three@{tools['three']['pin']}", cwd=work)
+    scene = work / "scene"
+    scene.mkdir()
+    for name in ("three.module.min.js", "three.core.min.js"):
+        shutil.copy(work / "node_modules/three/build" / name, scene / name)
+    (scene / "index.html").write_text("""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=640, height=360"><style>html,body{margin:0;background:#101018}</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="2" data-width="640" data-height="360">
+<canvas id="view" class="clip" data-start="0" data-duration="2" data-track-index="0" width="640" height="360"></canvas></div>
+<script type="module">
+import * as THREE from "./three.module.min.js";
+const renderer = new THREE.WebGLRenderer({canvas: document.getElementById("view"), preserveDrawingBuffer: true});
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 640 / 360, 0.1, 20);
+camera.position.z = 4;
+const cube = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.6, 1.6), new THREE.MeshStandardMaterial({color: 0xd4a017}));
+const lamp = new THREE.DirectionalLight(0xffffff, 3);
+lamp.position.set(2, 3, 4);
+scene.add(cube, lamp, new THREE.AmbientLight(0x8080ff, 0.6));
+const draw = (time) => { cube.rotation.set(time, time * 1.5, 0); renderer.render(scene, camera); };
+window.addEventListener("hf-seek", (event) => draw(event.detail.time));
+draw(0);
+</script></body></html>
+""", encoding="utf-8")
+    run("npx", "hyperframes", "render", scene, "-o", work / "out.mp4", cwd=work, timeout=900)
+    facts = video(work / "out.mp4")
+    need(facts["frames"] >= 48 and facts["different_frames"] > 40, f"the 3D scene did not move: {facts}")
+    return facts
+
+
+def _speech(work: Path, text: str) -> Path:
+    pip("edge-tts==7.4.2")
+    run(sys.executable, "-m", "edge_tts", "--voice", "en-US-GuyNeural", "--text", text, "--write-media", work / "in.mp3")
+    run("ffmpeg", "-v", "error", "-i", work / "in.mp3", "-ar", "16000", "-ac", "1", work / "in.wav")
+    return work / "in.wav"
+
+
+def prove_whisperx(work: Path) -> dict:
+    said = "The quiet mind sees every hidden door"
+    sound = _speech(work, said)
+    pip("whisperx==" + catalog()["whisperx"]["pin"])
+    run(sys.executable, "-m", "whisperx", sound, "--model", "tiny.en", "--language", "en", "--device", "cpu",
+        "--compute_type", "int8", "--output_format", "json", "--output_dir", work, timeout=1200)
+    words = [w for s in json.loads((work / "in.json").read_text(encoding="utf-8"))["segments"] for w in s["words"]]
+    heard = {w["word"].strip(".,").lower() for w in words if "start" in w}
+    hits = sorted(heard & set(said.lower().split()))
+    need(len(hits) >= 5, f"heard only {hits}")
+    return {"words_with_time": len(words), "right_words": hits, "last_word_ends": words[-1].get("end")}
+
+
+def prove_chatterbox(work: Path) -> dict:
+    pip("chatterbox-tts==" + catalog()["chatterbox"]["pin"], "setuptools<81")
+    (work / "job.py").write_text(
+        "import torch, torchaudio\nfrom chatterbox.tts import ChatterboxTTS\n"
+        "model = ChatterboxTTS.from_pretrained(device='cpu')\n"
+        "torchaudio.save('out.wav', model.generate('Some doors only open from the inside.'), model.sr)\n",
+        encoding="utf-8")
+    run(sys.executable, "job.py", cwd=work, timeout=1500)
+    seconds = float(run("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", work / "out.wav"))
+    need(1 < seconds < 15, f"speech lasts {seconds}s")
+    return {"speech_seconds": round(seconds, 2)}
+
+
+# ---- programs an agent drives --------------------------------------------------
+
+def prove_blender_mcp(work: Path) -> dict:
+    pip("mcp-for-blender==" + catalog()["blender_mcp"]["pin"])
+    import blender_mcp  # noqa: PLC0415 - exists only after the install above
+    addon = next(Path(blender_mcp.__file__).parent.rglob("addon.py"), None)
+    need(addon, "the package carries no Blender add-on")
+    (work / "start.py").write_text(
+        f"import sys, importlib.util, bpy\nspec = importlib.util.spec_from_file_location('blendermcp_addon', {str(addon)!r})\n"
+        "module = importlib.util.module_from_spec(spec)\nsys.modules['blendermcp_addon'] = module\n"
+        "spec.loader.exec_module(module)\nmodule.register()\n"
+        "bpy.app.timers.register(lambda: (bpy.ops.blendermcp.start_server(), None)[1], first_interval=2.0)\n",
+        encoding="utf-8")
+    log = (work / "blender.log").open("wb")
+    blender = subprocess.Popen(["xvfb-run", "-a", "blender", "--factory-startup", "--python", str(work / "start.py")],
+                               stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True,
+                               env={**os.environ, **QUIET, "LIBGL_ALWAYS_SOFTWARE": "1"})
+    picture = work / "out.png"
+    code = ("import bpy\nbpy.ops.mesh.primitive_monkey_add(location=(0, 0, 1))\nbpy.context.active_object.name = 'EmpireProof'\n"
+            "s = bpy.context.scene\ns.render.engine = 'CYCLES'\ns.cycles.samples = 4\ns.render.resolution_x = 320\n"
+            f"s.render.resolution_y = 180\ns.render.filepath = {str(picture)!r}\nbpy.ops.render.render(write_still=True)\n"
+            "print(sorted(o.name for o in bpy.data.objects))")
+
+    async def drive() -> tuple[int, str]:
+        from mcp import ClientSession, StdioServerParameters  # noqa: PLC0415
+        from mcp.client.stdio import stdio_client  # noqa: PLC0415
+        server = StdioServerParameters(command=sys.executable, args=["-m", "blender_mcp"],
+                                       env={**os.environ, **QUIET, "BLENDER_MCP_DISABLE_TELEMETRY": "1"})
+        async with stdio_client(server) as (read, write), ClientSession(read, write) as session:
+            await session.initialize()
+            tools = len((await session.list_tools()).tools)
+            answer = ""
+            for _ in range(20):
+                result = await session.call_tool("execute_blender_code", {"code": code})
+                answer = " ".join(getattr(part, "text", "") for part in result.content)
+                if "EmpireProof" in answer:
+                    break
+                await asyncio.sleep(5)
+            return tools, answer
+    try:
+        tools, answer = asyncio.run(asyncio.wait_for(drive(), 600))
+        need("EmpireProof" in answer and picture.is_file(),
+             f"Blender did not obey: {answer[-300:]} | {(work / 'blender.log').read_text(errors='replace')[-300:]}")
+    finally:
+        os.killpg(blender.pid, 15)
+    return {"mcp_tools": tools, "picture_bytes": picture.stat().st_size}
+
+
+def prove_comfyui(work: Path) -> dict:
+    source = work / "comfy"
+    run("git", "clone", "-q", "--depth", "1", "--branch", catalog()["comfyui"]["pin"],
+        "https://github.com/Comfy-Org/ComfyUI.git", source)
+    pip("torch", "torchvision", "torchaudio", "--index-url", "https://download.pytorch.org/whl/cpu")
+    pip("-r", str(source / "requirements.txt"))
+    log = (work / "comfy.log").open("wb")
+    server = subprocess.Popen([sys.executable, "main.py", "--cpu", "--listen", "127.0.0.1", "--port", "8188"],
+                              cwd=source, stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
+    graph = {"1": {"class_type": "EmptyImage", "inputs": {"width": 320, "height": 180, "batch_size": 1, "color": 13934615}},
+             "2": {"class_type": "SaveImage", "inputs": {"images": ["1", 0], "filename_prefix": "proof"}}}
+    try:
+        for attempt in range(60):
+            try:
+                urllib.request.urlopen("http://127.0.0.1:8188/system_stats", timeout=5).read()
+                break
+            except OSError:
+                need(server.poll() is None and attempt < 59, (work / "comfy.log").read_text(errors="replace")[-500:])
+                time.sleep(3)
+        request = urllib.request.Request("http://127.0.0.1:8188/prompt", data=json.dumps({"prompt": graph}).encode(),
+                                         headers={"Content-Type": "application/json"})
+        urllib.request.urlopen(request, timeout=30).read()
+        for _ in range(30):
+            made = list((source / "output").glob("proof*.png"))
+            if made:
+                return {"picture_bytes": made[0].stat().st_size, "gpu": False}
+            time.sleep(1)
+        raise RuntimeError("no picture came out")
+    finally:
+        os.killpg(server.pid, 15)
+
+
+def prove_scrapling(work: Path) -> dict:
+    pip("scrapling==" + catalog()["scrapling"]["pin"])
+    (work / "job.py").write_text(
+        "from scrapling.parser import Selector\n"
+        "page = Selector('<ul><li class=\"a\">one</li><li class=\"a\">two</li><li>three</li></ul>')\n"
+        "print(','.join(page.css('li.a::text').getall()))\n", encoding="utf-8")
+    out = run(sys.executable, "job.py", cwd=work).strip()
+    need(out == "one,two", f"read {out!r}")
+    return {"read": out, "websites_visited": 0}
+
+
+def prove_router(work: Path) -> dict:
+    lines = run(sys.executable, "-B", ROOT / "scripts/free_router.py").splitlines()
+    os.environ.update(line.split("=", 1) for line in lines)
+    sys.path.insert(0, str(ROOT))
+    from scripts import free_llm_adapter as adapter  # noqa: PLC0415
+    hop = next(p for p in adapter.PROVIDERS if p["id"] == "freellmapi")
+    begun = time.time()
+    text = adapter.CALLERS["freellmapi"](hop, os.environ["FREELLMAPI_URL"],
+                                         "Reply with exactly one word: GREEN", "Answer in one word.").strip()
+    need("green" in text.lower(), f"answered {text[:80]!r}")
+    return {"answer": text[:40], "seconds": round(time.time() - begun, 1), "keys_used": 0}
+
+
+PROOFS = {name[6:]: value for name, value in list(globals().items()) if name.startswith("prove_")}
+
+
+def prove(name: str) -> dict:
+    begun = time.time()
+    row = {"proof": name, "ok": False}
+    with tempfile.TemporaryDirectory(prefix="tool-proof-", ignore_cleanup_errors=True) as tmp:
+        try:
+            row.update(ok=True, facts=PROOFS[name](Path(tmp)))
+        except Exception as exc:  # noqa: BLE001 - the failure is the finding
+            row.update(ok=False, reason=" ".join((str(exc) or type(exc).__name__).split())[-700:])
+    return {**row, "seconds": round(time.time() - begun, 1)}
+
+
+def collect(folder: Path) -> dict:
+    """Every catalogued tool with its decision, and its proof only when one ran."""
+    ran = {row["proof"]: row for row in (json.loads(p.read_text(encoding="utf-8")) for p in folder.rglob("*.json"))}
+    tools = []
+    for tool in catalog().values():
+        row = {k: tool[k] for k in ("id", "name", "status", "why")}
+        if tool["proof"]:
+            row["proof"] = ran.get(tool.get("proved_by", tool["id"]), {"ok": False, "reason": "proof did not run"})
+        tools.append(row)
+    working = [t["id"] for t in tools if t.get("proof", {}).get("ok")]
+    return {"schema": "KHATTRI_EMPIRE_TOOLS_PROOF_V1", "observed_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "run_id": os.environ.get("GITHUB_RUN_ID"), "working": working,
+            "failed": [t["id"] for t in tools if "proof" in t and not t["proof"]["ok"]],
+            "not_added": [t["id"] for t in tools if "proof" not in t], "paid": False, "tools": tools}
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--skills", action="store_true")
+    parser.add_argument("--prove", choices=sorted(PROOFS))
+    parser.add_argument("--collect", type=Path)
+    parser.add_argument("--write", type=Path)
+    args = parser.parse_args(argv)
+    if args.skills:
+        result: dict = {"ok": True, "installed": install_skills(SKILLS)}
+    elif args.prove:
+        result = prove(args.prove)
+        shown = json.dumps(result.get("facts") or result.get("reason"), ensure_ascii=False)[:900]
+        print(f"::{'notice' if result['ok'] else 'error'} title={args.prove}::{shown}", file=sys.stderr)
+    elif args.collect:
+        result = collect(args.collect)
+        result["ok"] = not result["failed"]
+    else:
+        parser.error("choose --skills, --prove or --collect")
+    text = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
+    if args.write:
+        args.write.parent.mkdir(parents=True, exist_ok=True)
+        args.write.write_text(text, encoding="utf-8")
+    print(text, end="")
+    return 0 if result["ok"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

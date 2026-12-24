@@ -1,0 +1,85 @@
+name: Empire — added tools proof (free, one real job each)
+
+# Every added tool does one small real job on its own free machine. The result says
+# which tools work today; config/empire-tools.json says what was decided and why.
+# Nothing here publishes, spends or deletes.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "25 3 * * 0"
+  push:
+    branches: [arena/d436ed1d-khattri-empire-one-roof]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: empire-tools-proof-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prove:
+    name: ${{ matrix.tool }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: [router, skills, ffmpeg, moviepy, manim, hyperframes, whisperx, chatterbox, blender_mcp, comfyui, scrapling]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.11"
+      - name: Install the system programs this tool needs
+        env:
+          TOOL: ${{ matrix.tool }}
+        run: |
+          set -euo pipefail
+          packages=ffmpeg
+          case "$TOOL" in
+            manim) packages="ffmpeg pkg-config libcairo2-dev libpango1.0-dev" ;;
+            blender_mcp) packages="blender xvfb" ;;
+          esac
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends $packages > /dev/null
+      - name: Do one real job
+        env:
+          TOOL: ${{ matrix.tool }}
+        run: python3 -B scripts/empire_tools.py --prove "$TOOL" --write "proof/$TOOL.json"
+      - name: Keep the result
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: tool-proof-${{ matrix.tool }}
+          path: proof/
+          retention-days: 30
+
+  record:
+    name: Record which tools work
+    needs: prove
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: tool-proof-*
+          path: proof
+      - name: Write the record
+        run: python3 -B scripts/empire_tools.py --collect proof --write state/empire-tools-proof.json || true
+      - name: Save the record
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -B scripts/git_persist_state.py --branch "$GITHUB_REF_NAME" \
+            --message "Tools proof [skip ci]" --files state/empire-tools-proof.json
