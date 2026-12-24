@@ -568,12 +568,20 @@ class Light:
         self.cone, self.soft, self.shadow, self.haze, self.gate, self.size = cone, soft, shadow, haze, gate, size
 
 
+VIEWS = {"wide": "wide shot", "close": "close shot", "high": "shot from above"}
 # Closer camera for the second half of a passage: eye, target, field of view. x turns with the scene.
 CLOSE = {
     "table": ((-.55, 1.36, -1.55), (.92, 1.08, .45), 34), "street": ((.55, 1.42, -1.5), (0, 1.38, 4), 34),
     "crowd": ((.75, .95, -2.0), (0, .62, .4), 32), "mirror": ((-1.0, 1.62, -.95), (.02, 1.36, 1.3), 40),
     "door": ((.35, 1.22, -1.75), (-.95, 1.02, .9), 36), "phone": ((-.55, .92, -1.0), (.06, .74, 1.0), 34),
     "puppet": ((.65, 1.55, -2.2), (0, 1.42, .8), 40), "ring": ((-.55, 1.48, -1.9), (.05, 1.28, .8), 36),
+}
+# The same moment seen from above: the floor, the shadows and how small the lead is.
+HIGH = {
+    "table": ((-.3, 3.5, -1.9), (.12, .55, .45), 44), "street": ((-1.3, 3.9, -1.2), (.25, .3, 4.2), 50),
+    "crowd": ((.9, 4.3, -2.3), (0, .3, .7), 44), "mirror": ((1.5, 3.2, -1.5), (-.05, .9, 1.0), 46),
+    "door": ((-1.9, 3.7, -1.5), (-.1, .3, 1.5), 50), "phone": ((-.9, 3.1, -.9), (.15, .3, 1.0), 44),
+    "puppet": ((1.5, 3.5, -2.5), (0, .85, .7), 44), "ring": ((.5, 5.0, -2.4), (0, .2, 1.2), 46),
 }
 
 
@@ -718,18 +726,20 @@ def _shadow(world: np.ndarray, light: np.ndarray, casters: list[tuple], size: fl
 class Scene:
     """One continuous shot."""
 
-    def __init__(self, name: str, size: tuple[int, int], seconds: float, seed: int = 1, scale: float = 0.5, close: bool = False) -> None:
-        if name not in SCENES:
-            raise ValueError(f"unknown scene {name}")
+    def __init__(self, name: str, size: tuple[int, int], seconds: float, seed: int = 1, scale: float = 0.5, view: str = "wide",
+                 mood: str = "night") -> None:
+        if name not in SCENES or mood not in MOODS or view not in VIEWS:
+            raise ValueError(f"unknown scene, mood or view: {name}, {mood}, {view}")
+        self.mood = mood
         self.size, self.seconds, self.seed = size, max(1.0, seconds), seed
-        self.close = close
+        self.view_name = view
         self.small = (max(64, round(size[0] * scale) // 2 * 2), max(64, round(size[1] * scale) // 2 * 2))
         self.tall = size[1] > size[0]
         self.rng = np.random.default_rng(seed)
         self.flip = bool(seed % 2)
         Stage.shot = None
-        if close:
-            eye, target, fov = CLOSE[name]
+        if view != "wide":
+            eye, target, fov = (CLOSE if view == "close" else HIGH)[name]
             turn = -1.0 if self.flip and name in ("table", "mirror", "door", "phone") else 1.0
             Stage.shot = (np.array(eye) * (turn, 1, 1), np.array(target) * (turn, 1, 1), fov * (1.25 if self.tall else 1))
         self.stage, self.act = SCENES[name](self)
@@ -740,14 +750,49 @@ class Scene:
         self.gloss = np.where(s.floor, .010 + .05 * s.wet, .004).ravel().astype(F)
         self.dust = self.rng.uniform(0, 1, (90, 5))
         yy, xx = np.mgrid[0:s.h, 0:s.w].astype(F)
+        self._set_mood(yy / s.h, xx / s.w)
         q = ((xx / s.w - .5) / .72) ** 2 + ((yy / s.h - .5) / .78) ** 2
         self.vignette = np.clip(1.06 - q * .75, .25, 1)[..., None]
         # A fixed, faint grain keeps dark gradients from banding. Moving grain made a 50 s short 70 MB.
         self.grain = self.rng.normal(0, .8, (size[1], size[0], 1)).astype(F)
 
+    def _set_mood(self, y: np.ndarray, x: np.ndarray) -> None:
+        """The same place at another hour. `mist` is the bright air behind the people."""
+        s = self.stage
+        self.lamp_power, self.daylight, self.mist = 1.0, [], None
+        side = -1.0 if self.flip else 1.0
+        if self.mood == "dawn":
+            s.ambient = v(.30, .335, .38)
+            s.fog_colour = v(.30, .335, .39)
+            self.lamp_power = .55
+            self.daylight = [Light((-3.4 * side, 3.6, -2.4), (.80, .92, 1.0), 19, shadow=True, haze=0, size=.45)]
+        elif self.mood == "window":
+            # One hard beam through tall blinds. It lights half of the room and throws big shadows on the wall.
+            self.lamp_power = .30
+            edge = side * (.25 if self.seed // 2 % 2 else -.6)
+            slats = 5.5 if self.seed // 4 % 2 else 0.0
+
+            def beam(world: np.ndarray) -> np.ndarray:
+                lit = np.clip((edge * side - world[:, 0] * side) * 5 + .5, 0, 1)
+                bars = np.clip(np.sin((world[:, 1] + world[:, 0] * .12) * slats * 2.2) * 4 + 2.2, .06, 1) if slats else 1.0
+                return lit * bars
+            self.daylight = [Light((-2.6 * side, 2.7, -4.2), (1.0, .90, .74), 88, gate=beam, haze=.12, size=.06)]
+        elif self.mood == "backlit":
+            lead = next(p for p in self.act(self.seconds * .5)[0] if p.lead)
+            start = float(np.linalg.norm(lead.chest - s.eye)) + .45
+            # The bright patch sits somewhere else each time: beside, above or low behind the people.
+            gx, gy, wide, high = ((.12, .40, .12, .40), (.88, .40, .12, .40), (.5, .10, .60, .10), (.5, .45, .30, .30))[self.seed // 2 % 4]
+            glow = np.exp(-((x - gx) ** 2 / wide + (y - gy) ** 2 / high))
+            thick = 1 - np.exp(-np.clip(s.depth * s.length - start, 0, 30) * .85)
+            self.mist = (thick[..., None], (.05 + 2.1 * glow)[..., None] * v(1.0, .70, .42), start)
+            self.lamp_power = .28
+
     def frame(self, t: float) -> Image.Image:
         s = self.stage
         people, lights, extra = self.act(t)
+        for lamp in lights:
+            lamp.power *= self.lamp_power
+        lights = lights + self.daylight
         parts = [part for p in people for part in p.parts()] + list(extra.get("parts", []))
         buffers = (s.depth.copy(), s.n.copy(), s.a.copy(), s.e.copy())
         for args in extra.get("quads", []):
@@ -914,6 +959,12 @@ class Scene:
         clear = np.exp(-s.fog * far)[..., None]
         light = light * clear + s.fog_colour * (1 - clear)
         ys, xs = np.nonzero(moved)
+        if self.mist is not None:
+            thick, colour, start = self.mist
+            if len(ys):
+                thick = thick.copy()
+                thick[ys, xs, 0] = 1 - np.exp(-np.clip(far[ys, xs] - start, 0, 30) * .85)
+            light = light * (1 - thick) + colour * thick
         view, near = s.rays[ys, xs] / s.length[ys, xs][:, None], far[ys, xs]
         for m in lights:
             if m.haze > 0:
@@ -984,10 +1035,11 @@ def _blur(a: np.ndarray, r: float) -> np.ndarray:
     h, w = a.shape
     k = max(1, int(r / 2))
     small = Image.fromarray(a.astype(F), "F").resize((max(2, w // k), max(2, h // k)), Image.BOX)
-    x = np.asarray(small, F)
+    x = np.pad(np.asarray(small, F), 4, mode="edge")
     for _ in range(2):
         for axis in (0, 1):
             x = (np.roll(x, 1, axis) + np.roll(x, -1, axis) + np.roll(x, 2, axis) + np.roll(x, -2, axis) + 2 * x) / 6
+    x = x[4:-4, 4:-4].copy()
     return np.asarray(Image.fromarray(x, "F").resize((w, h), Image.BICUBIC), F)
 
 
@@ -1377,6 +1429,11 @@ SCENES: dict[str, Callable[[Scene], tuple[Stage, Callable]]] = {
     "door": scene_door, "phone": scene_phone, "puppet": scene_puppet, "ring": scene_ring,
 }
 
+# The hour changes each time a place returns, so a long video keeps showing new pictures.
+MOODS = {"night": "at night", "backlit": "as dark figures against glowing mist", "dawn": "in cold early light",
+         "window": "in one hard beam of window light"}
+OUTDOORS = ("street", "crowd", "ring")  # no near wall for a window beam to fall on
+
 # Words that call for a scene. The first scene listed wins a tie.
 CUES = {
     "puppet": r"control|manipulat|pull|string|tactic|power|exploit|obey|compl[iy]|pressur|trap|bait",
@@ -1410,6 +1467,25 @@ def choose(texts: list[str], seed: int) -> list[str]:
 SECONDS_PER_DRAWING = 1 / 12  # drawn "on twos": one new drawing for every two film frames
 
 
+def _freshest_mood(name: str, seed: int, views: list[str], last: str | None, shown: list[np.ndarray]) -> str:
+    """Draw tiny previews and pick the hour that looks least like everything shown so far."""
+    best: tuple[float, str, list[np.ndarray]] | None = None
+    for mood in MOODS:
+        if mood == last or (mood == "window" and name in OUTDOORS):
+            continue
+        looks = []
+        for view in views:
+            view = "wide" if mood == "backlit" and view == "high" else view
+            preview = Scene(name, (320, 180), 10.0, seed=seed, view=view, mood=mood).frame(5.0).convert("L")
+            looks.append(np.asarray(preview.resize((8, 8), Image.Resampling.BOX), F))
+        fresh = sum(min((float(np.abs(k - other).mean()) for other in shown), default=0.0) for k in looks)
+        if best is None or fresh > best[0]:
+            best = (fresh, mood, looks)
+    assert best is not None
+    shown.extend(best[2])
+    return best[1]
+
+
 def _plan_shots(scenes: list[str], windows: list[tuple[float, float]]) -> list[dict[str, Any]]:
     """Give every passage a scene, and cut to a closer camera inside longer passages.
 
@@ -1417,20 +1493,27 @@ def _plan_shots(scenes: list[str], windows: list[tuple[float, float]]) -> list[d
     """
     seed = int(hashlib.sha256(" ".join(scenes).encode("utf-8")).hexdigest()[:8], 16)
     shots: list[dict[str, Any]] = []
+    shown: list[np.ndarray] = []
+    last_mood: dict[str, str] = {}
     for idx, (name, text, (t0, t1)) in enumerate(zip(choose(scenes, seed), scenes, windows)):
         length = t1 - t0
         if length >= 16:
-            cuts = ((0, .42, False), (.42, .76, True), (.76, 1, False))
+            cuts = ((0, .36, "wide"), (.36, .70, "close"), (.70, 1, "high"))
         elif length >= 6:
-            cuts = ((0, .52, False), (.52, 1, True))
+            cuts = ((0, .52, ("wide", "high")[idx // 2 % 2]), (.52, 1, "close"))
         else:
-            cuts = ((0, 1, bool(idx % 2)),)
-        for a, b, close in cuts:
+            cuts = ((0, 1, ("wide", "close", "high")[idx % 3]),)
+        shot_seed = (seed + idx * 7919) % 100_003
+        mood = _freshest_mood(name, shot_seed, [c[2] for c in cuts], last_mood.get(name), shown)
+        last_mood[name] = mood
+        for a, b, view in cuts:
+            if mood == "backlit" and view == "high":
+                view = "wide"  # mist hides the floor, so a shot from above would show nothing
             what = " ".join((SCENES[name].__doc__ or name).split())
             shots.append({
-                "scene": name, "close": close, "seed": (seed + idx * 7919) % 100_003,
+                "scene": name, "mood": mood, "view": view, "seed": shot_seed,
                 "scene_start": t0, "scene_seconds": length, "start": t0 + a * length, "end": t0 + b * length,
-                "prompt": f"original 3D noir animation, {'close' if close else 'wide'} shot: {what} "
+                "prompt": f"original 3D noir animation, {VIEWS[view]} {MOODS[mood]}: {what} "
                           f"dark psychology visual metaphor for: {studio.smart_clip(text, 70)}",
             })
     return shots
@@ -1442,10 +1525,11 @@ _OPEN_SCENE: dict[tuple, Scene] = {}
 def _draw_pictures(task: tuple[dict[str, Any], tuple[int, int], list[float]]) -> list[bytes]:
     """Worker: the drawings of one shot at the given seconds of the video."""
     shot, size, times = task
-    key = (shot["scene"], shot["close"], shot["seed"], shot["scene_seconds"], size)
+    key = (shot["scene"], shot["mood"], shot["view"], shot["seed"], shot["scene_seconds"], size)
     if key not in _OPEN_SCENE:
         _OPEN_SCENE.clear()
-        _OPEN_SCENE[key] = Scene(shot["scene"], size, shot["scene_seconds"], seed=shot["seed"], close=shot["close"])
+        _OPEN_SCENE[key] = Scene(shot["scene"], size, shot["scene_seconds"], seed=shot["seed"], view=shot["view"],
+                                 mood=shot["mood"])
     # Captions sit in the lower third: let the picture fall off a little there.
     rows = np.linspace(0, 1, size[1], dtype=F)
     shade = (1 - .42 * np.clip((rows - .62) / .16, 0, 1))[:, None, None]
