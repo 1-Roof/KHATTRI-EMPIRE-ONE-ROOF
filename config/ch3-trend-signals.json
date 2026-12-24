@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "ad1ef7e309a4-1",
-      "topic": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury #Shorts",
-      "observed_at_utc": "2026-12-24T10:57:49+00:00",
-      "source_url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
+      "signal_id": "788defc3689f-1",
+      "topic": "Baryon number may be the missing piece in the cosmic antihelium puzzle, dark #Shorts",
+      "observed_at_utc": "2026-12-24T16:12:39+00:00",
+      "source_url": "https://phys.org/news/2026-12-baryon-piece-cosmic-antihelium-puzzle.html",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "ad1ef7e309a4467b2052a854a9824c65be0e65bd7a43b632eddeb0dc25267963",
+      "snapshot_sha256": "788defc3689f87d7946ad6bbbedb248c5c400c5c50e38f34cdaed5e180398a9d",
       "evidence_state": "hash_bound_snapshot"
     },
     {
@@ -55,7 +55,7 @@
       "source_url": "https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "dec96d63d86e05bd171a10331a6923ec15919b0edc1f07a7432d14617a80fd88",
-      "evidence_state": "hash_bound_snapshot"
+      "evidence_state": "stale_freshness_window_passed"
     },
     {
       "signal_id": "a6c07ea71bd7-1",
@@ -64,7 +64,7 @@
       "source_url": "https://www.space.com/space-exploration/private-spaceflight/will-2027-be-the-year-that-the-in-space-economy-finally-takes-off",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "a6c07ea71bd789967092c8691c67b0fd89af195deb7eae1c44f7ab0ca70de546",
-      "evidence_state": "hash_bound_snapshot"
+      "evidence_state": "stale_freshness_window_passed"
     },
     {
       "signal_id": "72dac262f8a6-1",
