@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "4e0465c9e4aa-1",
-      "topic": "Astronauts make Christmas Eve spacewalk to replace ISS cooling pump #Shorts",
-      "observed_at_utc": "2026-12-24T19:25:27+00:00",
-      "source_url": "https://phys.org/news/2026-12-astronauts-christmas-eve-spacewalk-iss.html",
+      "signal_id": "f9a5b27b07d9-1",
+      "topic": "'A historic decision': Europe pushing for greater autonomy in space, less #Shorts",
+      "observed_at_utc": "2026-12-24T20:09:22+00:00",
+      "source_url": "https://www.space.com/space-exploration/a-historic-decision-europe-pushing-for-greater-autonomy-in-space-less-reliance-on-the-us",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "4e0465c9e4aab6741ba3f9536a93f9525dfcc3c6b6c43af705ddea7f4a7286bf",
+      "snapshot_sha256": "f9a5b27b07d90c88bd41b490fde269d4e26bea8a5f9398d1fba0cea7f9ba05bc",
       "evidence_state": "hash_bound_snapshot"
     },
     {
