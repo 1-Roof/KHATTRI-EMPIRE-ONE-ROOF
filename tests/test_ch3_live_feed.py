@@ -498,6 +498,24 @@ class TopicDirectionTests(unittest.TestCase):
         self.assertIn("#StarlitBeyondOrbit", published)
         self.assertNotIn("deeptrace", json.dumps(draft).lower().replace(" ", ""))
 
+    def test_a_cut_title_and_a_quoted_sentence_end_whole(self):
+        draft = feed.build_ch3_draft_from_item({
+            "title": "JWST spots 'The Bazaar,' a group of early galaxies taking shape as a galaxy cluster",
+            "url": "https://phys.org/news/bazaar.html", "source_name": "Phys.org Space",
+            "summary": 'Astronomers have found five galaxies, nicknamed "The Bazaar." '
+                       "Just 1.7 billion years after the Big Bang, the group is still assembling.",
+        })
+        self.assertTrue(draft["hook"].endswith("taking shape?"), draft["hook"])
+        self.assertEqual(draft["shots"][1]["narration"], 'Astronomers have found five galaxies, nicknamed "The Bazaar."')
+        self.assertTrue(draft["shots"][2]["narration"].startswith("Just 1.7 billion"))
+
+    def test_the_story_with_more_facts_is_told_first(self):
+        thin = {"title": "A comet returns", "url": "https://a.example/3", "source_name": "Space.com", "summary": "It is back."}
+        full = {"title": "A comet leaves", "url": "https://a.example/4", "source_name": "Space.com",
+                "summary": "The comet turned home. Its tail grew longer. The Sun pulled it closer."}
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(feed.pick_unseen_item([thin, full], Path(tmp))["url"], full["url"])
+
     def test_sky_stories_come_before_policy_news(self):
         policy = {"title": "Europe pushing for greater autonomy in space", "url": "https://a.example/1",
                   "source_name": "Space.com", "summary": "A decision."}
