@@ -23,6 +23,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -100,9 +101,11 @@ def run_one(name: str, rule: dict[str, Any]) -> dict[str, Any]:
     for helper in rule.get("before", []):  # some gates judge a report that must be built first
         subprocess.run([sys.executable, f"scripts/{helper}.py"], cwd=ROOT, env=env,
                        capture_output=True, stdin=subprocess.DEVNULL, timeout=240)
+    # A gate built for one Python version gets it; without that version the usual one runs.
+    python = shutil.which(rule.get("python", "")) or sys.executable
     for args in rule.get("args", [[]]):
         try:
-            done = subprocess.run([sys.executable, f"scripts/{name}.py", *args], cwd=ROOT, env=env,
+            done = subprocess.run([python, f"scripts/{name}.py", *args], cwd=ROOT, env=env,
                                   capture_output=True, text=True, errors="replace",
                                   stdin=subprocess.DEVNULL, timeout=rule.get("timeout", 240))
         except subprocess.TimeoutExpired:

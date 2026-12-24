@@ -223,6 +223,15 @@ class GateSweepTests(unittest.TestCase):
                 checked += 1
         self.assertGreater(checked, 5)
 
+    def test_a_gate_runs_on_the_python_it_was_built_for(self):
+        with mock.patch.object(sweep.shutil, "which", side_effect=lambda n: "/x/" + n if n else None), \
+                mock.patch.object(sweep.subprocess, "run",
+                                  return_value=mock.Mock(returncode=0, stdout="", stderr="")) as run:
+            sweep.run_one("free_local_preflight", {"python": "python3.11"})
+            self.assertEqual(run.call_args[0][0][0], "/x/python3.11")
+            sweep.run_one("free_local_preflight", {})
+            self.assertEqual(run.call_args[0][0][0], sys.executable)
+
     def test_gates_never_see_a_secret(self):
         seen = {}
 
