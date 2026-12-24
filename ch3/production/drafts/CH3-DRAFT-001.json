@@ -1,42 +1,42 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "b23f28737b74",
-  "edition_index": 89,
-  "title": "How to watch the last supermoon of the year #Shorts",
-  "source_headline": "How to watch the last supermoon of the year",
-  "source_domain": "PHYS.ORG",
+  "topic_id": "ad1ef7e309a4",
+  "edition_index": 90,
+  "title": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury #Shorts",
+  "source_headline": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury",
+  "source_domain": "ESA.INT",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-24T10:19:08+00:00",
+  "generated_at": "2026-12-24T10:57:49+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What should you know about this: How to watch the last supermoon of the year?",
-  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from Phys.org on: How to watch the last supermoon of the year. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What should you know about this: How to watch the last supermoon of the year?\n\nThe last supermoon of the year will rise Wednesday night.\n\nSource: https://phys.org/news/2026-12-supermoon-year.html\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+  "hook": "How much of this can you verify: Arrival: BepiColombo becomes first two-spacecraft mission at Mercury?",
+  "logline": "AI-assisted Deep Trace briefing summarizing primary-source reporting from ESA on: Arrival: BepiColombo becomes first two-spacecraft mission at Mercury. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "How much of this can you verify: Arrival: BepiColombo becomes first two-spacecraft mission at Mercury?\n\nOne mission, two independent spacecraft. After eight years travelling through the inner Solar System and a months-long sequence of arrival manoeuvres, the ESA/JAXA BepiColombo mission now has two orbiters at Mercury. The European Space Agency’s Mercury Planetary Orbiter (MPO) and the Japan Aerospace Exploration Agency’s Mio orbiter separa\n\nSource: https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "How to watch the last supermoon of the year #Shorts",
-    "hook": "What should you know about this: How to watch the last supermoon of the year?",
-    "caption": "What should you know about this: How to watch the last supermoon of the year?\n\nThe last supermoon of the year will rise Wednesday night.\n\nSource: https://phys.org/news/2026-12-supermoon-year.html\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "last",
+    "seo_title": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury #Shorts",
+    "hook": "How much of this can you verify: Arrival: BepiColombo becomes first two-spacecraft mission at Mercury?",
+    "caption": "How much of this can you verify: Arrival: BepiColombo becomes first two-spacecraft mission at Mercury?\n\nOne mission, two independent spacecraft. After eight years travelling through the inner Solar System and a months-long sequence of arrival manoeuvres, the ESA/JAXA BepiColombo mission now has two orbiters at Mercury. The European Space Agency’s Mercury Planetary Orbiter (MPO) and the Japan Aerospace Exploration Agency’s Mio orbiter separa\n\nSource: https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury\nProduced by Deep Trace using disclosed AI narration and automated source logging.\n#Shorts #DeepTrace #Science #TechNews #Explainer\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "mission",
     "search_terms": [
-      "last",
-      "supermoon",
-      "year",
-      "watch",
-      "know",
-      "will",
-      "rise",
-      "Wednesday",
-      "night",
-      "Source",
-      "https",
-      "phys"
+      "mission",
+      "Mercury",
+      "BepiColombo",
+      "Arrival",
+      "two",
+      "Agency’s",
+      "Orbiter",
+      "becomes",
+      "first",
+      "two-spacecraft",
+      "ESA",
+      "verify"
     ],
     "hashtags": [
       "#Shorts",
@@ -46,7 +46,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "d16d6ae66624ccecc0edaea6201eabd92b507e3e5bb77c32ce8d0a53ea774ae3",
+    "source_sha256": "a095ab6f1ac801099ae8a1e7217f3f8fcbec618105c5e36361f2ebebd8c4fbf5",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -66,47 +66,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "HOW TO WATCH THE LAST SUPERMOON OF THE YEAR",
-      "caption": "What should you know about this: How to watch the last supermoon of the year?",
-      "narration": "What should you know about this: How to watch the last supermoon of the year?",
-      "image_prompt": "Dramatic documentary opening shot visualizing How to watch the last supermoon of the year, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "How to watch the last supermoon of the year"
+      "on_screen": "ARRIVAL: BEPICOLOMBO BECOMES FIRST TWO-SPACECRAFT MISSION AT MERCURY",
+      "caption": "How much of this can you verify: Arrival: BepiColombo becomes first two-spacecraft mission at Mercury?",
+      "narration": "How much of this can you verify: Arrival: BepiColombo becomes first two-spacecraft mission at Mercury?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Arrival: BepiColombo becomes first two-spacecraft mission at Mercury, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "THE LAST SUPERMOON OF THE YEAR",
-      "caption": "The last supermoon of the year will rise Wednesday night.",
-      "narration": "The last supermoon of the year will rise Wednesday night.",
-      "image_prompt": "Close-up visual scene depicting The last supermoon of the year will rise Wednesday night., crisp modern science and technology documentary photography",
-      "editorial_query": "How to watch the last supermoon of the year The last supermoon of the year will rise Wednesday night."
+      "on_screen": "ONE MISSION TWO INDEPENDENT SPACECRAFT",
+      "caption": "One mission, two independent spacecraft.",
+      "narration": "One mission, two independent spacecraft.",
+      "image_prompt": "Close-up visual scene depicting One mission, two independent spacecraft., crisp modern science and technology documentary photography",
+      "editorial_query": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury One mission, two independent spacecraft."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "SOURCE LINKED BELOW",
-      "caption": "This comes from Phys.org. The original is linked in the description.",
-      "narration": "This comes from Phys.org. The original is linked in the description.",
-      "image_prompt": "Wide atmospheric documentary frame showing This comes from Phys.org. The original is linked in the description., high contrast natural lighting, 8k",
-      "editorial_query": "How to watch the last supermoon of the year This comes from Phys.org. The original is linked in the description."
+      "on_screen": "AFTER EIGHT YEARS TRAVELLING THROUGH",
+      "caption": "After eight years travelling through the inner Solar System and a months-long sequence of arrival manoeuvres, the ESA/JAXA BepiColombo mission now has two orbiters at Mercury.",
+      "narration": "After eight years travelling through the inner Solar System and a months-long sequence of arrival manoeuvres, the ESA/JAXA BepiColombo mission now has two orbiters at Mercury.",
+      "image_prompt": "Wide atmospheric documentary frame showing After eight years travelling through the inner Solar System and a months-long sequence of arrival manoeuvres, the ESA/JAXA BepiColombo mission now has two orbiters at Mercury., high contrast natural lighting, 8k",
+      "editorial_query": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury After eight years travelling through the inner Solar System and a months-long sequence of arrival manoeuvres, the ESA/JAXA BepiColombo mission now has two orbiters at Mercury."
     },
     {
       "shot_id": 4,
       "beat": "impact",
-      "on_screen": "NO GUESSING",
-      "caption": "That is all the source text we read says. Anything more would be a guess.",
-      "narration": "That is all the source text we read says. Anything more would be a guess.",
-      "image_prompt": "Futuristic cinematic perspective on How to watch the last supermoon of the year, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "How to watch the last supermoon of the year That is all the source text we read says. Anything more would be a guess."
+      "on_screen": "SOURCE LINKED BELOW",
+      "caption": "This comes from ESA. The original is linked in the description.",
+      "narration": "This comes from ESA. The original is linked in the description.",
+      "image_prompt": "Futuristic cinematic perspective on Arrival: BepiColombo becomes first two-spacecraft mission at Mercury, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury This comes from ESA. The original is linked in the description."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "READ THE ORIGINAL",
-      "caption": "This video has not been independently fact-checked, so read the original before you share it.",
-      "narration": "This video has not been independently fact-checked, so read the original before you share it.",
-      "image_prompt": "Detailed macro analytical lens on How to watch the last supermoon of the year, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "How to watch the last supermoon of the year This video has not been independently fact-checked, so read the original before you share it."
+      "on_screen": "NO GUESSING",
+      "caption": "That is all the source text we read says. Anything more would be a guess.",
+      "narration": "That is all the source text we read says. Anything more would be a guess.",
+      "image_prompt": "Detailed macro analytical lens on Arrival: BepiColombo becomes first two-spacecraft mission at Mercury, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury That is all the source text we read says. Anything more would be a guess."
     },
     {
       "shot_id": 6,
@@ -114,8 +114,8 @@
       "on_screen": "FOLLOW DEEP TRACE",
       "caption": "Follow Deep Trace for source-led explainers.",
       "narration": "Follow Deep Trace for source-led explainers.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing How to watch the last supermoon of the year, cinematic 9:16",
-      "editorial_query": "How to watch the last supermoon of the year What should you know about this: How to watch the last supermoon of the year?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Arrival: BepiColombo becomes first two-spacecraft mission at Mercury, cinematic 9:16",
+      "editorial_query": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury How much of this can you verify: Arrival: BepiColombo becomes first two-spacecraft mission at Mercury?"
     }
   ],
   "voice_roles": [
@@ -128,17 +128,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "How to watch the last supermoon of the year",
-        "url": "https://phys.org/news/2026-12-supermoon-year.html",
-        "captured_at_utc": "2026-12-24T10:19:08+00:00",
-        "snapshot_text": "How to watch the last supermoon of the year — The last supermoon of the year will rise Wednesday night. (Reported via Phys.org Space: https://phys.org/news/2026-12-supermoon-year.html)",
-        "content_sha256": "b23f28737b748c9d4952865178a81f56c427bf830942eeaeea8006043d7e885b"
+        "title": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
+        "captured_at_utc": "2026-12-24T10:57:49+00:00",
+        "snapshot_text": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury — One mission, two independent spacecraft. After eight years travelling through the inner Solar System and a months-long sequence of arrival manoeuvres, the ESA/JAXA BepiColombo mission now has two orbiters at Mercury. The European Space Agency’s Mercury Planetary Orbiter (MPO) and the Japan Aerospace Exploration Agency’s Mio orbiter separa (Reported via ESA Science: https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury)",
+        "content_sha256": "ad1ef7e309a4467b2052a854a9824c65be0e65bd7a43b632eddeb0dc25267963"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "The last supermoon of the year will rise Wednesday night.",
+        "text": "One mission, two independent spacecraft. After eight years travelling through the inner Solar System and a months-long sequence of arrival manoeuvres, the ESA/JAXA BepiColombo mission now has two orbiters at Mercury. The European Space Agency’s Mercury Planetary Orbiter (MPO) and the Japan Aerospace Exploration Agency’s Mio orbiter separa",
         "source_ids": [
           "SRC-LIVE-001"
         ]
