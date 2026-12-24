@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "57237e4b8d4f-1",
-      "topic": "'What we're doing is truly revolutionary': Air-breathing, low-orbiting #Shorts",
-      "observed_at_utc": "2026-12-24T18:44:00+00:00",
-      "source_url": "https://www.space.com/space-exploration/satellites/what-were-doing-is-truly-revolutionary-air-breathing-low-orbiting-satellites-could-help-solve-spaces-sustainability-crisis",
+      "signal_id": "4e0465c9e4aa-1",
+      "topic": "Astronauts make Christmas Eve spacewalk to replace ISS cooling pump #Shorts",
+      "observed_at_utc": "2026-12-24T19:16:55+00:00",
+      "source_url": "https://phys.org/news/2026-12-astronauts-christmas-eve-spacewalk-iss.html",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "57237e4b8d4f49574c47be64f17bcb71784d422eca74ef62d97744b02ef4acf2",
+      "snapshot_sha256": "4e0465c9e4aab6741ba3f9536a93f9525dfcc3c6b6c43af705ddea7f4a7286bf",
       "evidence_state": "hash_bound_snapshot"
     },
     {
