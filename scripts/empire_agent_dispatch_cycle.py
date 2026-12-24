@@ -122,7 +122,7 @@ def red_videos(path: Path = ROOT / "state" / "av-auto-review.json") -> list[dict
         latest = json.loads(path.read_text(encoding="utf-8"))["latest"]
         rows = []
         for lane, row in latest.items():
-            failed = [n for n, v in row["views"].items() if v["verdict"] in ("fail", "unsure")]
+            failed = [n for n, v in row["views"].items() if v["verdict"] != "pass"]
             failed += [n + "_gate" for n, g in row["quality_gates"].items() if not g["ok"]]
             if failed:
                 rows.append({"video_of": str(lane)[:20], "failed": failed[:10], "maker": str(row["maker"])[:60],
