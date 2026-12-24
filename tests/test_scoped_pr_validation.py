@@ -1265,6 +1265,10 @@ class ScopedMetadataTests(unittest.TestCase):
             'scripts/owner_one_time_go.py',
             'tests/test_empire_24x7_completion.py',
         }
+        expected_changes |= {
+            # Bootstrap #827: a keyless second brain and A/V faults for the orchestrator.
+            'scripts/runner_brain.py',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.

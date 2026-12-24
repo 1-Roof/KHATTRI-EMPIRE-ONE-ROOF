@@ -705,6 +705,15 @@ def _banned_agency(value: Any) -> bool:
     return bool(_BANNED_AGENCY_RE.search(json.dumps(value, ensure_ascii=False)))
 
 
+def _unanswered_teaser(item: dict[str, str]) -> bool:
+    """A summary that ends in a question gives a script with no answer.
+
+    Both story reviewers failed such a Short on 2026-12-23: it asked what the
+    test had shown and stopped there.
+    """
+    return str(item.get("summary") or "").rstrip(" .\u2026\"'\u201d").endswith("?")
+
+
 def _space_theme_item(item: dict[str, str]) -> bool:
     src = str(item.get("source_name") or "").strip().casefold()
     if src in ("phys.org space", "esa science"):  # space-only feeds
@@ -769,6 +778,7 @@ def pick_unseen_item(
         if not _ai_topic_title(str(it.get("title") or ""))
         and not _banned_agency(it)
         and _theme_of(it) == "space"
+        and not _unanswered_teaser(it)
     ]
     if not eligible:
         return None

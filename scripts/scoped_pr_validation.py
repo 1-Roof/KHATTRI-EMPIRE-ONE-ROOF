@@ -45,16 +45,16 @@ CONTROL_PATHS = frozenset({
 # Single-use bootstrap. Only this exact pull_request identity may update scoped
 # controls and the identity-bearing files listed below.
 #
-# Re-pinned for PR #826: Runs every gate and five A/V reviews on a schedule, reports 24/7 from real run history, and records the one-time GO rule.
+# Re-pinned for PR #827: Adds a keyless second brain, drops the closed GitHub Models service, and sends refused videos to the orchestrator.
 # No control loosening; publishing stays LOCKED by the owner file.
-BOOTSTRAP_PR = 826
+BOOTSTRAP_PR = 827
 BOOTSTRAP_BRANCH = 'arena/7d4a0cd4-khattri-empire-one-roof'
-BOOTSTRAP_BASE = 'd1d60aeb608bb12e2c71245d8a17cd720f7d5f41'
+BOOTSTRAP_BASE = '930ca7b5703e7e44c960323e6fe072f41776728e'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', '8c91618f5a099ef78dbd4e04fcf0bc63824c59ef'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '6aa08c7633c27652b721c577ae9f4e09014a72a9'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'c79fd34e2d2ed6a84e3f7ffb1f111e373c6fe227'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', '81917f2320920ef249d6a828843fe9d39fad1bec'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '42c89b162f3f0134a9c963af5b886845e36c8fe1'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
@@ -532,6 +532,8 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'scripts/go_readiness_alert.py',
     'scripts/owner_one_time_go.py',
     'tests/test_empire_24x7_completion.py',
+    # Bootstrap #827: a keyless second brain and A/V faults for the orchestrator.
+    'scripts/runner_brain.py',
 })
 
 # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
@@ -1249,6 +1251,8 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'scripts/go_readiness_alert.py',
     'scripts/owner_one_time_go.py',
     'tests/test_empire_24x7_completion.py',
+    # Bootstrap #827: a keyless second brain and A/V faults for the orchestrator.
+    'scripts/runner_brain.py',
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.

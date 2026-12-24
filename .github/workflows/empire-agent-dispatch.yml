@@ -45,6 +45,14 @@ jobs:
           python3 -B scripts/empire_agent_dispatch_cycle.py --write state/empire-agent-cycle.json || rc=$?
           # 3 = the checks ran but no free model gave a usable answer (shown as a
           # warning). Anything else that is not 0 is a crash and must stay red.
+          if [ "$rc" -eq 3 ]; then
+            # No hosted brain answered: start the keyless one here and ask again.
+            if python3 -B scripts/runner_brain.py > "$RUNNER_TEMP/brain.env"; then
+              while IFS='=' read -r name value; do export "$name=$value"; done < "$RUNNER_TEMP/brain.env"
+              rc=0
+              python3 -B scripts/empire_agent_dispatch_cycle.py --write state/empire-agent-cycle.json || rc=$?
+            fi
+          fi
           if [ "$rc" -eq 3 ]; then exit 0; fi
           exit "$rc"
       - name: Upload check and owner-role handoff receipts

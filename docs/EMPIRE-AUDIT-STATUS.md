@@ -34,7 +34,7 @@ Owner ek hi GO dega, tab jab setup ready aur chalta hua saabit ho. Usse pehle ko
 | Catch-up | 7 lanes, asli dispatch (run 51451869295) | Baaki lanes chhooti thi | Orchestrator, watchdog, keepalive, snapshot, auto-ops, dono sync, brain, gate sweep, token bhi |
 | Heartbeat | File ki umar dekhta tha | Fail hui lane ko bhi LIVE bolta tha: 11/13 | Asli run history se: 14/19 = 73.7% |
 | Watchdog | Chalta aur theek karta tha | GitHub na padh paye toh bhi "healthy" | Na padh paye toh `unverified` |
-| Free fallback | Chain likhi thi, sirf Gemini saabit | Doosra provider kabhi parkha nahi gaya | Har provider se alag sawaal (`--each`) |
+| Free fallback | Chain likhi thi, sirf Gemini saabit | Live parkha: Groq key invalid, Hugging Face model band, GitHub Models service hi 30 July ko band ho gayi | GitHub Models hataya; bina key wala brain usi runner par (`scripts/runner_brain.py`) jab koi hosted brain jawab na de |
 | Gates | 122 control scripts mein se 24 schedule par | 12 band shart ke peeche, 18 kahin se nahi | Har 6 ghante saare gates; har FAIL par maker aur alag checker |
 | 5 A/V review + 5 quality gates | Sirf hisaab lagane wala code | Video koi khud nahi dekhta tha | Free Gemini 5 alag blind baar; pehle kharab clip pakadni hoti hai |
 | Trading GO message | Band shart ke bina GO ki baat karta tha | One-time rule ke khilaf | `may_ask_owner` true hone tak chup |

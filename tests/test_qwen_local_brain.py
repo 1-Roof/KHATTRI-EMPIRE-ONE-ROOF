@@ -80,7 +80,7 @@ class ChainTests(unittest.TestCase):
         test_free_llm_adapter)."""
         chain = [p["id"] for p in adapter.PROVIDERS]
         self.assertEqual(chain[-2:], ["qwen_local", "freellmapi"])
-        self.assertEqual(chain[:3], ["gemini", "groq", "github_models"])
+        self.assertEqual(chain[:3], ["gemini", "groq", "huggingface"])
         self.assertIn("huggingface", chain)
 
     def test_qwen_hop_needs_a_url_not_a_key(self):
@@ -97,7 +97,7 @@ class ChainTests(unittest.TestCase):
         provider = next(p for p in adapter.PROVIDERS if p["id"] == "qwen_local")
         captured = {}
 
-        def fake_post(url, payload, headers):
+        def fake_post(url, payload, headers, timeout=None):
             captured["url"] = url
             captured["payload"] = payload
             return {"choices": [{"message": {"content": "ok"}}]}

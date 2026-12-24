@@ -92,7 +92,7 @@ def main() -> int:
         "providers": provider_states(),
         "each_provider_live": each,
         "failover": failover(each),
-        "free_chain": ["github_models (GITHUB_TOKEN)", "gemini", "groq", "qwen_local"],
+        "free_chain": [p["id"] for p in adapter.PROVIDERS],
         "new_secret_required": False,
         "truth": ("A proof of one answer at one moment. It does not establish "
                   "quality, uptime, or that every provider in the chain works."),

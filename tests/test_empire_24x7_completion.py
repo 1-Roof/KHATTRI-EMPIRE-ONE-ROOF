@@ -1,6 +1,7 @@
 """The 24/7 system must report what happened, not what was planned."""
 from __future__ import annotations
 
+import io
 import json
 import re
 import sys
@@ -25,6 +26,7 @@ from scripts import empire_gate_sweep as sweep  # noqa: E402
 from scripts import empire_live_truth as truth  # noqa: E402
 from scripts import owner_one_time_go as go  # noqa: E402
 from scripts import production_scoreboard as scoreboard  # noqa: E402
+from scripts import ch3_live_feed, runner_brain  # noqa: E402
 
 NOW = datetime(2026, 12, 23, 12, tzinfo=timezone.utc)
 WORKFLOWS = ROOT / ".github/workflows"
@@ -154,6 +156,19 @@ class FallbackTests(unittest.TestCase):
         self.assertFalse(brain.failover(rows)["proven"], "one answer is not a fallback")
 
 
+    def test_the_keyless_brain_refuses_a_changed_file(self):
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(runner_brain.urllib.request, "urlopen", return_value=io.BytesIO(b"tampered")):
+            with self.assertRaisesRegex(ValueError, "sha256_mismatch"):
+                runner_brain.download(*runner_brain.MODEL, Path(tmp))
+            self.assertEqual(list(Path(tmp).iterdir()), [])
+
+    def test_the_orchestrator_starts_the_keyless_brain_when_no_hosted_one_answers(self):
+        text = (WORKFLOWS / "empire-agent-dispatch.yml").read_text(encoding="utf-8")
+        self.assertLess(text.index("scripts/runner_brain.py"), text.rindex("empire_agent_dispatch_cycle.py"))
+        self.assertNotIn("max_hops", (ROOT / "scripts/empire_agent_dispatch_cycle.py").read_text(encoding="utf-8"))
+
+
 class GateSweepTests(unittest.TestCase):
     def test_no_rule_points_at_a_missing_script_and_every_skip_says_why(self):
         self.assertLessEqual(set(sweep.load_rules()), set(sweep.discover()))
@@ -187,6 +202,15 @@ class GateSweepTests(unittest.TestCase):
             path.write_text(json.dumps({"rows": rows}), encoding="utf-8")
             self.assertEqual(cycle.red_gates(path), [{"gate": "a_gate", "maker": "m", "checker": "c"}])
             self.assertEqual(cycle.red_gates(Path(tmp) / "none.json"), [])
+
+    def test_a_refused_video_reaches_the_orchestrator_too(self):
+        row = {"views": {"story": {"verdict": "fail"}, "sound": {"verdict": "pass"}},
+               "quality_gates": {"audio": {"ok": False}}, "maker": "m", "checker": "c"}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "av.json"
+            path.write_text(json.dumps({"latest": {"ch3": row}}), encoding="utf-8")
+            self.assertEqual(cycle.red_videos(path), [
+                {"video_of": "ch3", "failed": ["story", "audio_gate"], "maker": "m", "checker": "c"}])
 
     def test_gates_never_see_a_secret(self):
         seen = {}
@@ -235,6 +259,28 @@ class ReviewTests(unittest.TestCase):
         result = self.views(ask)
         self.assertEqual(result["state"], "INCOMPLETE")
         self.assertTrue(review.av.review_failures({"video_sha256": "a", "views": result["views"]}, "a"))
+
+    def test_the_same_file_is_not_watched_twice(self):
+        views = {n: review.clean_view(dict(self.GOOD), 30) for n in review.av.VIEWS}
+        first = {"video_sha256": "a", "measured": {"seconds": 30.0}, "machine_failures": []}
+        with mock.patch.object(review.av, "evaluate", return_value=first), \
+                mock.patch.object(review, "quality_gates", return_value={}):
+            row = review.review(Path("x.mp4"), "ch3", ask=mock.Mock(side_effect=AssertionError), earlier={"views": views})
+        self.assertEqual(row["views_passed"], 5)
+        self.assertNotEqual(row["maker"], row["checker"])
+
+    def test_producer_grade_counts_only_the_latest_pass_of_that_render(self):
+        rows = [{"subject": "a", "ok": True, "graded_at_utc": "1"}, {"subject": "a", "ok": False, "graded_at_utc": "2"}]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "p.json"
+            path.write_text(json.dumps({"entries": rows}), encoding="utf-8")
+            self.assertIsNone(review.producer_grade("a", path))
+            path.write_text(json.dumps({"entries": rows[:1]}), encoding="utf-8")
+            self.assertEqual(review.producer_grade("a", path), "1")
+
+    def test_a_story_that_only_asks_is_not_picked(self):
+        self.assertTrue(ch3_live_feed._unanswered_teaser({"summary": "A dust was tested. Did they succeed?\u2026"}))
+        self.assertFalse(ch3_live_feed._unanswered_teaser({"summary": "Did they succeed? Yes, in nine labs."}))
 
     def test_every_lane_has_a_brief_and_a_machine_rule(self):
         self.assertEqual(set(review.CHANNEL), set(review.BRIEF))

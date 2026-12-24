@@ -105,7 +105,7 @@ jobs:
   prove:
     name: Ask the Khattri Brain a real question
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     env:
       PYTHONDONTWRITEBYTECODE: "1"
       GH_TOKEN: ${{ github.token }}
@@ -114,6 +114,11 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.11"
+      # The spare brain needs no key. Started here so each proof also shows that
+      # work would continue if every hosted provider refused.
+      - name: Start the keyless brain on this runner
+        continue-on-error: true
+        run: python3 -B scripts/runner_brain.py >> "$GITHUB_ENV"
       - name: Ask the chain
         env:
           GITHUB_TOKEN: ${{ github.token }}

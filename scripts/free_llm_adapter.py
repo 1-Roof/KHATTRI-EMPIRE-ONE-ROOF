@@ -7,10 +7,11 @@ the free text chain, in fallback order:
 
   gemini        Google AI Studio free tier   GEMINI_API_KEY    (or GOOGLE_API_KEY)
   groq          Groq free tier               GROQ_API_KEY
-  github_models GitHub Models                GITHUB_TOKEN
   huggingface   HF Inference Providers       HF_TOKEN          (already present)
-  qwen_local    owner's T4 tunnel            QWEN_LOCAL_URL    (URL, not a key)
+  qwen_local    this runner, or a T4 tunnel  QWEN_LOCAL_URL    (URL, not a key)
   freellmapi    owner's FreeLLMAPI gateway   FREELLMAPI_URL    (URL, not a key)
+
+GitHub Models was a hop here until GitHub closed the service on 2026-07-30.
 
 Design constraints (all enforced here, not in prose):
   * standard library only — urllib.request, no SDK, no new dependency, no card
@@ -19,7 +20,6 @@ Design constraints (all enforced here, not in prose):
     caller falls to the next hop instead of raising into the pipeline
   * .strip() the result and reject empty text — an empty answer is a failure
   * no retry-with-pay behaviour: these providers are free tier only
-  * GITHUB_TOKEN is never sent to a non-GitHub host
 
 Read-only with respect to the repository: this module writes nothing.
 
@@ -85,14 +85,6 @@ PROVIDERS: tuple[dict[str, Any], ...] = (
         "credit_url": "https://console.groq.com/keys",
     },
     {
-        "id": "github_models",
-        "label": "GitHub Models (free with a GitHub account)",
-        "env": ("GITHUB_MODELS_TOKEN", "GITHUB_TOKEN"),
-        "model": os.environ.get("FREE_LLM_GITHUB_MODEL", "openai/gpt-4o-mini"),
-        "url": "https://models.github.ai/inference/chat/completions",
-        "credit_url": "https://github.com/settings/tokens",
-    },
-    {
         # Hugging Face free Inference Providers. HF_TOKEN is already present in
         # this repository, so this hop needs no new credential at all.
         "id": "huggingface",
@@ -123,7 +115,7 @@ PROVIDERS: tuple[dict[str, Any], ...] = (
         # themselves are verified separately (see scripts/qwen_local_brain.py)
         # because they live on Hugging Face, not in this repository.
         "id": "qwen_local",
-        "label": "Qwen on free Kaggle/Colab T4 (your own tunnel)",
+        "label": "Qwen on this runner or a free Kaggle/Colab T4",
         "env": ("QWEN_LOCAL_URL",),
         "env_kind": "url",
         "model": os.environ.get("QWEN_LOCAL_MODEL", "strata-engine/Qwen4-35B-A3B-Strata"),
@@ -180,7 +172,8 @@ def provider_states() -> list[dict[str, Any]]:
     return rows
 
 
-def _post_json(url: str, payload: dict[str, Any], headers: dict[str, str]) -> dict[str, Any]:
+def _post_json(url: str, payload: dict[str, Any], headers: dict[str, str],
+               timeout: float = TIMEOUT_SECONDS) -> dict[str, Any]:
     body = json.dumps(payload).encode("utf-8")
     # Groq sits behind Cloudflare, which answers Error 1010 ("Access denied")
     # to urllib's default Python-urllib/3.x signature before the request ever
@@ -191,7 +184,7 @@ def _post_json(url: str, payload: dict[str, Any], headers: dict[str, str]) -> di
         "Content-Type": "application/json", "Accept": "application/json",
         "User-Agent": USER_AGENT, **headers})
     try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
             raw = response.read().decode("utf-8", "replace")
             if response.status != 200:
                 raise OSError(f"http_{response.status}")
@@ -247,9 +240,6 @@ def _call_gemini(provider: dict[str, Any], key: str, prompt: str, system: str) -
 
 
 def _call_openai_style(provider: dict[str, Any], key: str, prompt: str, system: str) -> str:
-    # GITHUB_TOKEN must never travel to a third-party host.
-    if provider["id"] == "github_models" and not provider["url"].startswith("https://models.github.ai/"):
-        raise ValueError("refusing_offhost_github_token")
     models = ([provider["model"]] if provider.get("model")
               else list(provider.get("model_candidates") or ()))
     last: str = "no_model_configured"
@@ -294,7 +284,9 @@ def _call_qwen_local(provider: dict[str, Any], key: str, prompt: str, system: st
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
     }
     # The tunnel carries no secret of ours; it must be reachable and answer 200.
-    return _extract_openai(_post_json(base + "/v1/chat/completions", payload, {}))
+    # A model on a plain CPU (scripts/runner_brain.py) needs minutes, not seconds.
+    wait = float(os.environ.get("QWEN_LOCAL_TIMEOUT") or TIMEOUT_SECONDS)
+    return _extract_openai(_post_json(base + "/v1/chat/completions", payload, {}, wait))
 
 
 def _call_freellmapi(provider: dict[str, Any], key: str, prompt: str, system: str) -> str:
@@ -323,7 +315,6 @@ def _call_freellmapi(provider: dict[str, Any], key: str, prompt: str, system: st
 CALLERS: dict[str, Callable[[dict[str, Any], str, str, str], str]] = {
     "gemini": _call_gemini,
     "groq": _call_openai_style,
-    "github_models": _call_openai_style,
     "huggingface": _call_openai_style,
     "qwen_local": _call_qwen_local,
     "freellmapi": _call_freellmapi,
