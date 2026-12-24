@@ -29,13 +29,13 @@ resource**. Cloud backup receipts live in
 
 | Decision | Tools |
 |---|---|
-| Added | FreeLLMAPI router, Manim, HyperFrames, Three.js, WhisperX, Blender MCP, Scrapling, and the skills Ponytail, Humanizer, Impeccable, UI UX Pro Max, Diagram Design, Hallmark |
+| Added | FreeLLMAPI router, Manim, HyperFrames, Three.js, WhisperX, Blender MCP, Scrapling, Rapier, Theatre.js, Postprocessing, Tone.js, GSAP, React Three Fiber, and the skills Ponytail, Humanizer, Impeccable, UI UX Pro Max, Diagram Design, Hallmark, LottieFiles motion, iART motion (3 of 10), Blender (7 of 94), Claude (2 of 19) |
 | Already in use | FFmpeg, Chatterbox |
-| Works, not needed now | MoviePy (needs an unsafe old Pillow), ComfyUI (its models need a GPU) |
+| Works, not needed now | MoviePy (needs an unsafe old Pillow), ComfyUI (its models need a GPU), Remotion (free only up to 3 people), DaVinci Resolve MCP (editing needs Resolve open on a computer), VoiceStudio (its default cloning voice is non-commercial) |
 | Needs a GPU | Wan 2.2 |
-| Not added | AudioCraft and Fish Speech (licence of the models), LosslessCut (FFmpeg does it), REA, Last 30 Days, Taste Skill |
+| Not added | AudioCraft and Fish Speech (licence of the models), LYGIA (non-commercial), Remotion Skills (no licence), Edit Room and Claude Code (cost money), Onyx (needs its own server), LosslessCut (FFmpeg does it), REA, Last 30 Days |
 
-Install the four larger skills for a checkout: `python3 scripts/empire_tools.py --skills`.
+Install the skills for a checkout: `python3 scripts/empire_tools.py --skills`.
 
 ## Cloud backups (reused + refreshed 2026-12-18)
 

@@ -148,8 +148,9 @@ Owner → AI brain / assistant → orchestrator → agents.
 | Security / privacy gates | Haan | Secret scan aur CodeQL pass. Dropbox link 0 | CodeQL run 51318587044 | CODEOWNERS nahi hai | Partial | 0 |
 | Free AI router (FreeLLMAPI) | Haan | Bina kisi key ke asli jawab, 1.3 s. OVHcloud ke 4 model chalu; baaki providers ko owner ki apni free key chahiye. Main par AI brain proof mein bhi jawab diya, 2.1 s. Orchestrator use tab bulata hai jab koi hosted brain jawab na de; wo mauka abhi nahi aaya: To verify | [51616777337](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51616777337), [51622084205](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51622084205), `scripts/free_router.py` | — | Done | 100 |
 | 13 AI tools (screenshot) | Haan | 9 ne asli chhota kaam kiya: FFmpeg, MoviePy, Manim, HyperFrames, Three.js, WhisperX, Chatterbox, Blender MCP, ComfyUI. Kisi channel ke video mein naya tool abhi nahi laga | [51616777337](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51616777337), `state/empire-tools-proof.json` | Wan 2.2 ko GPU chahiye. AudioCraft, Fish Speech: licence. LosslessCut: haath wali app, wahi kaam FFmpeg karta hai | Partial | 0 |
-| 10 GitHub tools (screenshot) | Haan | 7 lage aur chale: Ponytail, Humanizer, Impeccable, UI UX Pro Max, Diagram Design, Hallmark, Scrapling | Wahi run, `config/empire-tools.json` | REA, Taste Skill, Last 30 Days nahi liye; wajah usi file mein | Partial | 0 |
-| GitHub security alerts | Haan | CodeQL: main par khule alert 36 se 0, bina kisi alert ko chhupaye (PR #839). Pillow 13.0.0; Pillow ke alert ki ginti hamara token nahi padh sakta: To verify | Sweep [51623289810](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51623289810), `state/security-settings-sweep.json` | Pillow ki ek kami (CVE-2026-137940) ka ilaaj 13.1.0 mein aayega, abhi nikla nahi. Hamara code us hisse ko use nahi karta | Partial | 0 |
+| 10 GitHub tools (screenshot) | Haan | 7 lage aur chale: Ponytail, Humanizer, Impeccable, UI UX Pro Max, Diagram Design, Hallmark, Scrapling | Wahi run, `config/empire-tools.json` | REA, Onyx, Last 30 Days nahi liye; wajah usi file mein. Pehle number 5 galti se Taste Skill likha tha, asli Onyx hai | Partial | 0 |
+| 20 free repos + DaVinci + VoiceStudio (screenshot) | Haan | 20 mein se 17 ne asli kaam kiya. DaVinci Resolve MCP (file wala hissa) aur VoiceStudio bhi chale. Kisi channel ke video mein abhi nahi laga | [51634458229](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51634458229), `config/empire-tools.json` | LYGIA (kamai par paid), Remotion Skills (licence nahi), Claude Code (paid plan). Edit Room free nahi: kharidi hui key aur Apple computer chahiye. DaVinci mein asli editing ke liye computer par Resolve khula chahiye | Partial | 0 |
+| GitHub security alerts | Haan | CodeQL: main par khule alert 36 se 0, bina kisi alert ko chhupaye (PR #839). Pillow 13.0.0. GitHub push par bolta hai ki main par 2 (moderate) Dependabot alert abhi khule hain (24 Dec, 16:55 UTC); hamara token unka naam nahi padh sakta, Pillow hone ka andaaza hai | Sweep [51623289810](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51623289810), `state/security-settings-sweep.json` | Pillow ki ek kami (CVE-2026-137940) ka ilaaj 13.1.0 mein aayega, abhi nikla nahi. Hamara code us hisse ko use nahi karta | Partial | 0 |
 
 ## 5. Duplicate / Delete Gates
 
@@ -177,10 +178,10 @@ Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
 | Kamiyan (Priority) | 11 | 6 | 5 | 0 | 0 | 54.5 | 100.0 |
 | Channels | 6 | 1 | 5 | 0 | 0 | 16.7 | 100.0 |
 | Agents / Hierarchy | 12 | 5 | 4 | 2 | 1 | 41.7 | 91.7 |
-| Tooling / Infra | 14 | 2 | 9 | 0 | 3 | 14.3 | 78.6 |
-| **Total** | 43 | 14 | 23 | 2 | 4 | **32.6** | **90.7** |
+| Tooling / Infra | 15 | 2 | 10 | 0 | 3 | 13.3 | 80.0 |
+| **Total** | 44 | 14 | 24 | 2 | 4 | **31.8** | **90.9** |
 
-24 December ko 4 nayi rows judi (tools, router, alerts), isliye asli % 33.3 se 32.6 hua; purana koi kaam nahi bigda.
+24 December ko 5 nayi rows judi (tools, router, alerts, 20 repos), isliye asli % 33.3 se 31.8 hua; purana koi kaam nahi bigda.
 
 - `% (asli) = Done ÷ Total × 100`
 - `% (likha hua) = (Done + Partial + Sirf likha) ÷ Total × 100`
@@ -201,6 +202,7 @@ Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
 | 10 | Dependabot #816, #817 | Merge #823, #824; hash PyPI se barabar | 2026-12-23 |
 | 12 | CH1 photo hata, Instagram mein dialogue | #836 (5404 test pass), #837; runs 51596137219, 51587922600 | 2026-12-24 |
 | 13 | Tools ka asli kaam | [51616777337](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51616777337): 11/11 proof pass | 2026-12-24 |
+| 14 | 20 repos, DaVinci MCP, VoiceStudio | [51634458229](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51634458229): 15/15 proof pass | 2026-12-24 |
 | 11 | #818 fail hota hai | run 51446082456; pip: Python 3.11 ke liye scipy 1.18.1 nahi hai | 2026-12-23 |
 
 ## 8. Rukavat — sirf owner kar sakta hai
