@@ -1,7 +1,7 @@
 {
   "schema": "KHATTRI_EMPIRE_TOOLS_PROOF_V1",
-  "observed_at_utc": "2026-12-24T15:59:33+00:00",
-  "run_id": "51619342667",
+  "observed_at_utc": "2026-12-24T16:56:06+00:00",
+  "run_id": "51626895942",
   "working": [
     "router",
     "ffmpeg",
@@ -19,9 +19,23 @@
     "ui-ux-pro-max",
     "diagram-design",
     "hallmark",
-    "humanizer"
+    "humanizer",
+    "rapier",
+    "theatre",
+    "postprocessing",
+    "tone",
+    "gsap",
+    "r3f",
+    "motion-design",
+    "iart-motion",
+    "blender-skills",
+    "claude-skills",
+    "resolve_mcp",
+    "voicestudio"
   ],
-  "failed": [],
+  "failed": [
+    "remotion"
+  ],
   "not_added": [
     "wan",
     "audiocraft",
@@ -29,7 +43,11 @@
     "losslesscut",
     "rea",
     "last30days",
-    "taste"
+    "onyx",
+    "remotion_skills",
+    "lygia",
+    "claude_code",
+    "editroom"
   ],
   "paid": false,
   "tools": [
@@ -43,10 +61,10 @@
         "ok": true,
         "facts": {
           "answer": "GREEN",
-          "seconds": 6.5,
+          "seconds": 2.3,
           "keys_used": 0
         },
-        "seconds": 24.9
+        "seconds": 18.7
       }
     },
     {
@@ -63,7 +81,7 @@
           "different_frames": 62,
           "packets_unchanged": 62
         },
-        "seconds": 0.5
+        "seconds": 0.8
       }
     },
     {
@@ -79,7 +97,7 @@
           "frames": 24,
           "different_frames": 24
         },
-        "seconds": 5.9
+        "seconds": 7.2
       }
     },
     {
@@ -95,7 +113,7 @@
           "frames": 30,
           "different_frames": 30
         },
-        "seconds": 30.1
+        "seconds": 27.7
       }
     },
     {
@@ -111,7 +129,7 @@
           "frames": 60,
           "different_frames": 60
         },
-        "seconds": 60.5
+        "seconds": 58.0
       }
     },
     {
@@ -127,7 +145,7 @@
           "frames": 60,
           "different_frames": 60
         },
-        "seconds": 60.5
+        "seconds": 58.0
       }
     },
     {
@@ -151,7 +169,7 @@
           ],
           "last_word_ends": 2.132
         },
-        "seconds": 164.7
+        "seconds": 139.7
       }
     },
     {
@@ -163,9 +181,9 @@
         "proof": "chatterbox",
         "ok": true,
         "facts": {
-          "speech_seconds": 2.4
+          "speech_seconds": 2.08
         },
-        "seconds": 175.8
+        "seconds": 189.6
       }
     },
     {
@@ -180,7 +198,7 @@
           "mcp_tools": 14,
           "picture_bytes": 41185
         },
-        "seconds": 18.3
+        "seconds": 11.9
       }
     },
     {
@@ -195,7 +213,7 @@
           "picture_bytes": 831,
           "gpu": false
         },
-        "seconds": 70.3
+        "seconds": 84.2
       }
     },
     {
@@ -210,7 +228,7 @@
           "read": "one,two",
           "websites_visited": 0
         },
-        "seconds": 1.6
+        "seconds": 2.3
       }
     },
     {
@@ -250,10 +268,10 @@
       "why": "its best sources need browser cookies or account keys"
     },
     {
-      "id": "taste",
-      "name": "Taste Skill",
+      "id": "onyx",
+      "name": "Onyx",
       "status": "refused",
-      "why": "121 MB for work that Hallmark and Impeccable already do"
+      "why": "needs its own server with a database, on day and night; the empire has no free one that large, and the small edition cannot search documents"
     },
     {
       "id": "ponytail",
@@ -294,11 +312,76 @@
               "id": "humanizer",
               "files": 1,
               "sha256": "3fbbaa4495570ff6203fe570d3b104a5a904356a1925984ee40ec75ccfee317d"
+            },
+            {
+              "id": "motion-design",
+              "files": 18,
+              "sha256": "4df70ef98b4580ceb80e15f3da806a240de062d419784b7cf8c35f78735d2f47"
+            },
+            {
+              "id": "animation-principles",
+              "files": 9,
+              "sha256": "b53a75ad9c87224a280ba43ec756bbb6a8827300390f1e33bea9d8298945ef3e"
+            },
+            {
+              "id": "motion-art-direction",
+              "files": 7,
+              "sha256": "bc60545ff6e70df25bb39f03a02624a21d40e851b55a0268199ce756f1340f63"
+            },
+            {
+              "id": "javascript-animation",
+              "files": 10,
+              "sha256": "839a97d380fff063eebfda7ba25f4d80699df5bc3bf7c11d2e6c53f56430e285"
+            },
+            {
+              "id": "blender-director",
+              "files": 2,
+              "sha256": "b5f6d30a89ec62b3b1fa42df1312cd68fbbafd1ed14c421a92d814377a3f9337"
+            },
+            {
+              "id": "animation",
+              "files": 3,
+              "sha256": "d11d58f2bb04f939f6ae98730d9039d56b98c633f64a55d3dbd930bc53ac3469"
+            },
+            {
+              "id": "camera-cinematography",
+              "files": 4,
+              "sha256": "2500e5560fe86986e1bbd7a75cc27b97659da7bd2c8a515011992d8614746734"
+            },
+            {
+              "id": "lighting",
+              "files": 3,
+              "sha256": "f44ed8d62938d13a1c6ecc517fcae80d50c6c78c39ae572c6535ee7e74c61686"
+            },
+            {
+              "id": "rigging",
+              "files": 3,
+              "sha256": "01ce7f9d182c81b19c838a284b5431cc48158eb6f0e743eb1ca26590fc3d28c5"
+            },
+            {
+              "id": "cartoon-style",
+              "files": 2,
+              "sha256": "80d9169679b66fe9a4d29b2550515e37f9c945ab8d8f64d23575fee90673141f"
+            },
+            {
+              "id": "noir-style",
+              "files": 2,
+              "sha256": "7f6dbdd9c583a21446b3130f666a1c59a6ee50b445126149bca732f6d2bf066d"
+            },
+            {
+              "id": "webapp-testing",
+              "files": 6,
+              "sha256": "564acfdb5fc84463905a3c4e2562cb325ae6ffaf2a4bac92d93777373363501f"
+            },
+            {
+              "id": "skill-creator",
+              "files": 18,
+              "sha256": "ad4f350be137206c6cb509aaaccf80960fd216db6ad6ef8e6f1d8920acb860b6"
             }
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 5.5
+        "seconds": 9.1
       }
     },
     {
@@ -340,11 +423,76 @@
               "id": "humanizer",
               "files": 1,
               "sha256": "3fbbaa4495570ff6203fe570d3b104a5a904356a1925984ee40ec75ccfee317d"
+            },
+            {
+              "id": "motion-design",
+              "files": 18,
+              "sha256": "4df70ef98b4580ceb80e15f3da806a240de062d419784b7cf8c35f78735d2f47"
+            },
+            {
+              "id": "animation-principles",
+              "files": 9,
+              "sha256": "b53a75ad9c87224a280ba43ec756bbb6a8827300390f1e33bea9d8298945ef3e"
+            },
+            {
+              "id": "motion-art-direction",
+              "files": 7,
+              "sha256": "bc60545ff6e70df25bb39f03a02624a21d40e851b55a0268199ce756f1340f63"
+            },
+            {
+              "id": "javascript-animation",
+              "files": 10,
+              "sha256": "839a97d380fff063eebfda7ba25f4d80699df5bc3bf7c11d2e6c53f56430e285"
+            },
+            {
+              "id": "blender-director",
+              "files": 2,
+              "sha256": "b5f6d30a89ec62b3b1fa42df1312cd68fbbafd1ed14c421a92d814377a3f9337"
+            },
+            {
+              "id": "animation",
+              "files": 3,
+              "sha256": "d11d58f2bb04f939f6ae98730d9039d56b98c633f64a55d3dbd930bc53ac3469"
+            },
+            {
+              "id": "camera-cinematography",
+              "files": 4,
+              "sha256": "2500e5560fe86986e1bbd7a75cc27b97659da7bd2c8a515011992d8614746734"
+            },
+            {
+              "id": "lighting",
+              "files": 3,
+              "sha256": "f44ed8d62938d13a1c6ecc517fcae80d50c6c78c39ae572c6535ee7e74c61686"
+            },
+            {
+              "id": "rigging",
+              "files": 3,
+              "sha256": "01ce7f9d182c81b19c838a284b5431cc48158eb6f0e743eb1ca26590fc3d28c5"
+            },
+            {
+              "id": "cartoon-style",
+              "files": 2,
+              "sha256": "80d9169679b66fe9a4d29b2550515e37f9c945ab8d8f64d23575fee90673141f"
+            },
+            {
+              "id": "noir-style",
+              "files": 2,
+              "sha256": "7f6dbdd9c583a21446b3130f666a1c59a6ee50b445126149bca732f6d2bf066d"
+            },
+            {
+              "id": "webapp-testing",
+              "files": 6,
+              "sha256": "564acfdb5fc84463905a3c4e2562cb325ae6ffaf2a4bac92d93777373363501f"
+            },
+            {
+              "id": "skill-creator",
+              "files": 18,
+              "sha256": "ad4f350be137206c6cb509aaaccf80960fd216db6ad6ef8e6f1d8920acb860b6"
             }
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 5.5
+        "seconds": 9.1
       }
     },
     {
@@ -386,11 +534,76 @@
               "id": "humanizer",
               "files": 1,
               "sha256": "3fbbaa4495570ff6203fe570d3b104a5a904356a1925984ee40ec75ccfee317d"
+            },
+            {
+              "id": "motion-design",
+              "files": 18,
+              "sha256": "4df70ef98b4580ceb80e15f3da806a240de062d419784b7cf8c35f78735d2f47"
+            },
+            {
+              "id": "animation-principles",
+              "files": 9,
+              "sha256": "b53a75ad9c87224a280ba43ec756bbb6a8827300390f1e33bea9d8298945ef3e"
+            },
+            {
+              "id": "motion-art-direction",
+              "files": 7,
+              "sha256": "bc60545ff6e70df25bb39f03a02624a21d40e851b55a0268199ce756f1340f63"
+            },
+            {
+              "id": "javascript-animation",
+              "files": 10,
+              "sha256": "839a97d380fff063eebfda7ba25f4d80699df5bc3bf7c11d2e6c53f56430e285"
+            },
+            {
+              "id": "blender-director",
+              "files": 2,
+              "sha256": "b5f6d30a89ec62b3b1fa42df1312cd68fbbafd1ed14c421a92d814377a3f9337"
+            },
+            {
+              "id": "animation",
+              "files": 3,
+              "sha256": "d11d58f2bb04f939f6ae98730d9039d56b98c633f64a55d3dbd930bc53ac3469"
+            },
+            {
+              "id": "camera-cinematography",
+              "files": 4,
+              "sha256": "2500e5560fe86986e1bbd7a75cc27b97659da7bd2c8a515011992d8614746734"
+            },
+            {
+              "id": "lighting",
+              "files": 3,
+              "sha256": "f44ed8d62938d13a1c6ecc517fcae80d50c6c78c39ae572c6535ee7e74c61686"
+            },
+            {
+              "id": "rigging",
+              "files": 3,
+              "sha256": "01ce7f9d182c81b19c838a284b5431cc48158eb6f0e743eb1ca26590fc3d28c5"
+            },
+            {
+              "id": "cartoon-style",
+              "files": 2,
+              "sha256": "80d9169679b66fe9a4d29b2550515e37f9c945ab8d8f64d23575fee90673141f"
+            },
+            {
+              "id": "noir-style",
+              "files": 2,
+              "sha256": "7f6dbdd9c583a21446b3130f666a1c59a6ee50b445126149bca732f6d2bf066d"
+            },
+            {
+              "id": "webapp-testing",
+              "files": 6,
+              "sha256": "564acfdb5fc84463905a3c4e2562cb325ae6ffaf2a4bac92d93777373363501f"
+            },
+            {
+              "id": "skill-creator",
+              "files": 18,
+              "sha256": "ad4f350be137206c6cb509aaaccf80960fd216db6ad6ef8e6f1d8920acb860b6"
             }
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 5.5
+        "seconds": 9.1
       }
     },
     {
@@ -432,11 +645,76 @@
               "id": "humanizer",
               "files": 1,
               "sha256": "3fbbaa4495570ff6203fe570d3b104a5a904356a1925984ee40ec75ccfee317d"
+            },
+            {
+              "id": "motion-design",
+              "files": 18,
+              "sha256": "4df70ef98b4580ceb80e15f3da806a240de062d419784b7cf8c35f78735d2f47"
+            },
+            {
+              "id": "animation-principles",
+              "files": 9,
+              "sha256": "b53a75ad9c87224a280ba43ec756bbb6a8827300390f1e33bea9d8298945ef3e"
+            },
+            {
+              "id": "motion-art-direction",
+              "files": 7,
+              "sha256": "bc60545ff6e70df25bb39f03a02624a21d40e851b55a0268199ce756f1340f63"
+            },
+            {
+              "id": "javascript-animation",
+              "files": 10,
+              "sha256": "839a97d380fff063eebfda7ba25f4d80699df5bc3bf7c11d2e6c53f56430e285"
+            },
+            {
+              "id": "blender-director",
+              "files": 2,
+              "sha256": "b5f6d30a89ec62b3b1fa42df1312cd68fbbafd1ed14c421a92d814377a3f9337"
+            },
+            {
+              "id": "animation",
+              "files": 3,
+              "sha256": "d11d58f2bb04f939f6ae98730d9039d56b98c633f64a55d3dbd930bc53ac3469"
+            },
+            {
+              "id": "camera-cinematography",
+              "files": 4,
+              "sha256": "2500e5560fe86986e1bbd7a75cc27b97659da7bd2c8a515011992d8614746734"
+            },
+            {
+              "id": "lighting",
+              "files": 3,
+              "sha256": "f44ed8d62938d13a1c6ecc517fcae80d50c6c78c39ae572c6535ee7e74c61686"
+            },
+            {
+              "id": "rigging",
+              "files": 3,
+              "sha256": "01ce7f9d182c81b19c838a284b5431cc48158eb6f0e743eb1ca26590fc3d28c5"
+            },
+            {
+              "id": "cartoon-style",
+              "files": 2,
+              "sha256": "80d9169679b66fe9a4d29b2550515e37f9c945ab8d8f64d23575fee90673141f"
+            },
+            {
+              "id": "noir-style",
+              "files": 2,
+              "sha256": "7f6dbdd9c583a21446b3130f666a1c59a6ee50b445126149bca732f6d2bf066d"
+            },
+            {
+              "id": "webapp-testing",
+              "files": 6,
+              "sha256": "564acfdb5fc84463905a3c4e2562cb325ae6ffaf2a4bac92d93777373363501f"
+            },
+            {
+              "id": "skill-creator",
+              "files": 18,
+              "sha256": "ad4f350be137206c6cb509aaaccf80960fd216db6ad6ef8e6f1d8920acb860b6"
             }
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 5.5
+        "seconds": 9.1
       }
     },
     {
@@ -478,11 +756,76 @@
               "id": "humanizer",
               "files": 1,
               "sha256": "3fbbaa4495570ff6203fe570d3b104a5a904356a1925984ee40ec75ccfee317d"
+            },
+            {
+              "id": "motion-design",
+              "files": 18,
+              "sha256": "4df70ef98b4580ceb80e15f3da806a240de062d419784b7cf8c35f78735d2f47"
+            },
+            {
+              "id": "animation-principles",
+              "files": 9,
+              "sha256": "b53a75ad9c87224a280ba43ec756bbb6a8827300390f1e33bea9d8298945ef3e"
+            },
+            {
+              "id": "motion-art-direction",
+              "files": 7,
+              "sha256": "bc60545ff6e70df25bb39f03a02624a21d40e851b55a0268199ce756f1340f63"
+            },
+            {
+              "id": "javascript-animation",
+              "files": 10,
+              "sha256": "839a97d380fff063eebfda7ba25f4d80699df5bc3bf7c11d2e6c53f56430e285"
+            },
+            {
+              "id": "blender-director",
+              "files": 2,
+              "sha256": "b5f6d30a89ec62b3b1fa42df1312cd68fbbafd1ed14c421a92d814377a3f9337"
+            },
+            {
+              "id": "animation",
+              "files": 3,
+              "sha256": "d11d58f2bb04f939f6ae98730d9039d56b98c633f64a55d3dbd930bc53ac3469"
+            },
+            {
+              "id": "camera-cinematography",
+              "files": 4,
+              "sha256": "2500e5560fe86986e1bbd7a75cc27b97659da7bd2c8a515011992d8614746734"
+            },
+            {
+              "id": "lighting",
+              "files": 3,
+              "sha256": "f44ed8d62938d13a1c6ecc517fcae80d50c6c78c39ae572c6535ee7e74c61686"
+            },
+            {
+              "id": "rigging",
+              "files": 3,
+              "sha256": "01ce7f9d182c81b19c838a284b5431cc48158eb6f0e743eb1ca26590fc3d28c5"
+            },
+            {
+              "id": "cartoon-style",
+              "files": 2,
+              "sha256": "80d9169679b66fe9a4d29b2550515e37f9c945ab8d8f64d23575fee90673141f"
+            },
+            {
+              "id": "noir-style",
+              "files": 2,
+              "sha256": "7f6dbdd9c583a21446b3130f666a1c59a6ee50b445126149bca732f6d2bf066d"
+            },
+            {
+              "id": "webapp-testing",
+              "files": 6,
+              "sha256": "564acfdb5fc84463905a3c4e2562cb325ae6ffaf2a4bac92d93777373363501f"
+            },
+            {
+              "id": "skill-creator",
+              "files": 18,
+              "sha256": "ad4f350be137206c6cb509aaaccf80960fd216db6ad6ef8e6f1d8920acb860b6"
             }
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 5.5
+        "seconds": 9.1
       }
     },
     {
@@ -524,13 +867,747 @@
               "id": "humanizer",
               "files": 1,
               "sha256": "3fbbaa4495570ff6203fe570d3b104a5a904356a1925984ee40ec75ccfee317d"
+            },
+            {
+              "id": "motion-design",
+              "files": 18,
+              "sha256": "4df70ef98b4580ceb80e15f3da806a240de062d419784b7cf8c35f78735d2f47"
+            },
+            {
+              "id": "animation-principles",
+              "files": 9,
+              "sha256": "b53a75ad9c87224a280ba43ec756bbb6a8827300390f1e33bea9d8298945ef3e"
+            },
+            {
+              "id": "motion-art-direction",
+              "files": 7,
+              "sha256": "bc60545ff6e70df25bb39f03a02624a21d40e851b55a0268199ce756f1340f63"
+            },
+            {
+              "id": "javascript-animation",
+              "files": 10,
+              "sha256": "839a97d380fff063eebfda7ba25f4d80699df5bc3bf7c11d2e6c53f56430e285"
+            },
+            {
+              "id": "blender-director",
+              "files": 2,
+              "sha256": "b5f6d30a89ec62b3b1fa42df1312cd68fbbafd1ed14c421a92d814377a3f9337"
+            },
+            {
+              "id": "animation",
+              "files": 3,
+              "sha256": "d11d58f2bb04f939f6ae98730d9039d56b98c633f64a55d3dbd930bc53ac3469"
+            },
+            {
+              "id": "camera-cinematography",
+              "files": 4,
+              "sha256": "2500e5560fe86986e1bbd7a75cc27b97659da7bd2c8a515011992d8614746734"
+            },
+            {
+              "id": "lighting",
+              "files": 3,
+              "sha256": "f44ed8d62938d13a1c6ecc517fcae80d50c6c78c39ae572c6535ee7e74c61686"
+            },
+            {
+              "id": "rigging",
+              "files": 3,
+              "sha256": "01ce7f9d182c81b19c838a284b5431cc48158eb6f0e743eb1ca26590fc3d28c5"
+            },
+            {
+              "id": "cartoon-style",
+              "files": 2,
+              "sha256": "80d9169679b66fe9a4d29b2550515e37f9c945ab8d8f64d23575fee90673141f"
+            },
+            {
+              "id": "noir-style",
+              "files": 2,
+              "sha256": "7f6dbdd9c583a21446b3130f666a1c59a6ee50b445126149bca732f6d2bf066d"
+            },
+            {
+              "id": "webapp-testing",
+              "files": 6,
+              "sha256": "564acfdb5fc84463905a3c4e2562cb325ae6ffaf2a4bac92d93777373363501f"
+            },
+            {
+              "id": "skill-creator",
+              "files": 18,
+              "sha256": "ad4f350be137206c6cb509aaaccf80960fd216db6ad6ef8e6f1d8920acb860b6"
             }
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 5.5
+        "seconds": 9.1
+      }
+    },
+    {
+      "id": "rapier",
+      "name": "Rapier",
+      "status": "added",
+      "why": "objects fall, hit and bounce by real physics",
+      "proof": {
+        "proof": "motion",
+        "ok": true,
+        "facts": {
+          "size": "640x360",
+          "frames": 48,
+          "different_frames": 48,
+          "ball_from_to": [
+            2.6,
+            0.59
+          ],
+          "glow": 1.33,
+          "camera_from_to": [
+            -3,
+            3.0
+          ],
+          "loudest_sample": 31914
+        },
+        "seconds": 20.0
+      }
+    },
+    {
+      "id": "theatre",
+      "name": "Theatre.js",
+      "status": "added",
+      "why": "camera and object moves kept as keyframe data",
+      "proof": {
+        "proof": "motion",
+        "ok": true,
+        "facts": {
+          "size": "640x360",
+          "frames": 48,
+          "different_frames": 48,
+          "ball_from_to": [
+            2.6,
+            0.59
+          ],
+          "glow": 1.33,
+          "camera_from_to": [
+            -3,
+            3.0
+          ],
+          "loudest_sample": 31914
+        },
+        "seconds": 20.0
+      }
+    },
+    {
+      "id": "postprocessing",
+      "name": "Postprocessing",
+      "status": "added",
+      "why": "glow and film effects on 3D scenes; needs Three.js below 0.188, so it is proved with 0.187.0",
+      "proof": {
+        "proof": "motion",
+        "ok": true,
+        "facts": {
+          "size": "640x360",
+          "frames": 48,
+          "different_frames": 48,
+          "ball_from_to": [
+            2.6,
+            0.59
+          ],
+          "glow": 1.33,
+          "camera_from_to": [
+            -3,
+            3.0
+          ],
+          "loudest_sample": 31914
+        },
+        "seconds": 20.0
+      }
+    },
+    {
+      "id": "tone",
+      "name": "Tone.js",
+      "status": "added",
+      "why": "composes sound and simple music by code, so no music rights are needed",
+      "proof": {
+        "proof": "motion",
+        "ok": true,
+        "facts": {
+          "size": "640x360",
+          "frames": 48,
+          "different_frames": 48,
+          "ball_from_to": [
+            2.6,
+            0.59
+          ],
+          "glow": 1.33,
+          "camera_from_to": [
+            -3,
+            3.0
+          ],
+          "loudest_sample": 31914
+        },
+        "seconds": 20.0
+      }
+    },
+    {
+      "id": "gsap",
+      "name": "GSAP",
+      "status": "added",
+      "why": "exact timing for text and shape motion",
+      "proof": {
+        "proof": "motion",
+        "ok": true,
+        "facts": {
+          "size": "640x360",
+          "frames": 48,
+          "different_frames": 48,
+          "ball_from_to": [
+            2.6,
+            0.59
+          ],
+          "glow": 1.33,
+          "camera_from_to": [
+            -3,
+            3.0
+          ],
+          "loudest_sample": 31914
+        },
+        "seconds": 20.0
+      }
+    },
+    {
+      "id": "r3f",
+      "name": "React Three Fiber",
+      "status": "added",
+      "why": "builds Three.js scenes from parts",
+      "proof": {
+        "proof": "motion",
+        "ok": true,
+        "facts": {
+          "size": "640x360",
+          "frames": 48,
+          "different_frames": 48,
+          "ball_from_to": [
+            2.6,
+            0.59
+          ],
+          "glow": 1.33,
+          "camera_from_to": [
+            -3,
+            3.0
+          ],
+          "loudest_sample": 31914
+        },
+        "seconds": 20.0
+      }
+    },
+    {
+      "id": "remotion",
+      "name": "Remotion",
+      "status": "available",
+      "why": "works, but it is free only for a person or a company of up to 3 people; HyperFrames does the same work without that limit",
+      "proof": {
+        "proof": "remotion",
+        "ok": false,
+        "reason": "npx: ist/setup-cache.js:153:21)\u001b[39m \u001b[31m at async bundleOnCliOrTakeServeUrl (/tmp/tool-proof-n6gv8y_r/node_modules/@remotion/cli/dist/setup-cache.js:34:21)\u001b[39m \u001b[31m at async renderVideoFlow (/tmp/tool-proof-n6gv8y_r/node_modules/@remotion/cli/dist/render-flows/render.js:185:53)\u001b[39m \u001b[31m at async render (/tmp/tool-proof-n6gv8y_r/node_modules/@remotion/cli/dist/render.js:133:5)\u001b[39m \u001b[31m at async runCli (/tmp/tool-proof-n6gv8y_r/node_modules/@remotion/cli/dist/index.js:108:13)\u001b[39m \u001b[31m at async cli (/tmp/tool-proof-n6gv8y_r/node_modules/@remotion/cli/dist/index.js:227:18)\u001b[39m",
+        "seconds": 21.3
+      }
+    },
+    {
+      "id": "remotion_skills",
+      "name": "Remotion Skills",
+      "status": "refused",
+      "why": "the repository has no licence, so nothing permits copying it"
+    },
+    {
+      "id": "lygia",
+      "name": "LYGIA",
+      "status": "refused",
+      "why": "free only for non-commercial use, and the channels are meant to earn; Postprocessing covers the effects"
+    },
+    {
+      "id": "motion-design",
+      "name": "LottieFiles motion skill",
+      "status": "added",
+      "why": "timing and easing rules for motion; its online LottieFiles service is not used",
+      "proof": {
+        "proof": "skills",
+        "ok": true,
+        "facts": {
+          "installed": [
+            {
+              "id": "ponytail",
+              "files": 1,
+              "sha256": "665a575a8987e0bafe6b3e3dbafe03794a013d51ff34bd3d91a924940e2b0767"
+            },
+            {
+              "id": "impeccable",
+              "files": 62,
+              "sha256": "7d23da8e32358d3cdb5a78c9ca893f615de2ce205fd51f5dfb110e43600d135d"
+            },
+            {
+              "id": "ui-ux-pro-max",
+              "files": 93,
+              "sha256": "ca3c713cea55c93522d16509642180efb0d99b843e72638400d21ef4538867ba"
+            },
+            {
+              "id": "diagram-design",
+              "files": 349,
+              "sha256": "936499b8e22dd673365d962d78e825f81baebd3715d0c50736102ee4fadcce8b"
+            },
+            {
+              "id": "hallmark",
+              "files": 187,
+              "sha256": "44e40dbb4552ae84b87e5aa5f54f39a8d720af030a4fdba621110a9cbd0e8269"
+            },
+            {
+              "id": "humanizer",
+              "files": 1,
+              "sha256": "3fbbaa4495570ff6203fe570d3b104a5a904356a1925984ee40ec75ccfee317d"
+            },
+            {
+              "id": "motion-design",
+              "files": 18,
+              "sha256": "4df70ef98b4580ceb80e15f3da806a240de062d419784b7cf8c35f78735d2f47"
+            },
+            {
+              "id": "animation-principles",
+              "files": 9,
+              "sha256": "b53a75ad9c87224a280ba43ec756bbb6a8827300390f1e33bea9d8298945ef3e"
+            },
+            {
+              "id": "motion-art-direction",
+              "files": 7,
+              "sha256": "bc60545ff6e70df25bb39f03a02624a21d40e851b55a0268199ce756f1340f63"
+            },
+            {
+              "id": "javascript-animation",
+              "files": 10,
+              "sha256": "839a97d380fff063eebfda7ba25f4d80699df5bc3bf7c11d2e6c53f56430e285"
+            },
+            {
+              "id": "blender-director",
+              "files": 2,
+              "sha256": "b5f6d30a89ec62b3b1fa42df1312cd68fbbafd1ed14c421a92d814377a3f9337"
+            },
+            {
+              "id": "animation",
+              "files": 3,
+              "sha256": "d11d58f2bb04f939f6ae98730d9039d56b98c633f64a55d3dbd930bc53ac3469"
+            },
+            {
+              "id": "camera-cinematography",
+              "files": 4,
+              "sha256": "2500e5560fe86986e1bbd7a75cc27b97659da7bd2c8a515011992d8614746734"
+            },
+            {
+              "id": "lighting",
+              "files": 3,
+              "sha256": "f44ed8d62938d13a1c6ecc517fcae80d50c6c78c39ae572c6535ee7e74c61686"
+            },
+            {
+              "id": "rigging",
+              "files": 3,
+              "sha256": "01ce7f9d182c81b19c838a284b5431cc48158eb6f0e743eb1ca26590fc3d28c5"
+            },
+            {
+              "id": "cartoon-style",
+              "files": 2,
+              "sha256": "80d9169679b66fe9a4d29b2550515e37f9c945ab8d8f64d23575fee90673141f"
+            },
+            {
+              "id": "noir-style",
+              "files": 2,
+              "sha256": "7f6dbdd9c583a21446b3130f666a1c59a6ee50b445126149bca732f6d2bf066d"
+            },
+            {
+              "id": "webapp-testing",
+              "files": 6,
+              "sha256": "564acfdb5fc84463905a3c4e2562cb325ae6ffaf2a4bac92d93777373363501f"
+            },
+            {
+              "id": "skill-creator",
+              "files": 18,
+              "sha256": "ad4f350be137206c6cb509aaaccf80960fd216db6ad6ef8e6f1d8920acb860b6"
+            }
+          ],
+          "ui_ux_search_characters": 1666
+        },
+        "seconds": 9.1
+      }
+    },
+    {
+      "id": "iart-motion",
+      "name": "iART motion skills",
+      "status": "added",
+      "why": "natural movement, motion direction and drawing every frame by code: the 3 of its 10 skills that fit the channels",
+      "proof": {
+        "proof": "skills",
+        "ok": true,
+        "facts": {
+          "installed": [
+            {
+              "id": "ponytail",
+              "files": 1,
+              "sha256": "665a575a8987e0bafe6b3e3dbafe03794a013d51ff34bd3d91a924940e2b0767"
+            },
+            {
+              "id": "impeccable",
+              "files": 62,
+              "sha256": "7d23da8e32358d3cdb5a78c9ca893f615de2ce205fd51f5dfb110e43600d135d"
+            },
+            {
+              "id": "ui-ux-pro-max",
+              "files": 93,
+              "sha256": "ca3c713cea55c93522d16509642180efb0d99b843e72638400d21ef4538867ba"
+            },
+            {
+              "id": "diagram-design",
+              "files": 349,
+              "sha256": "936499b8e22dd673365d962d78e825f81baebd3715d0c50736102ee4fadcce8b"
+            },
+            {
+              "id": "hallmark",
+              "files": 187,
+              "sha256": "44e40dbb4552ae84b87e5aa5f54f39a8d720af030a4fdba621110a9cbd0e8269"
+            },
+            {
+              "id": "humanizer",
+              "files": 1,
+              "sha256": "3fbbaa4495570ff6203fe570d3b104a5a904356a1925984ee40ec75ccfee317d"
+            },
+            {
+              "id": "motion-design",
+              "files": 18,
+              "sha256": "4df70ef98b4580ceb80e15f3da806a240de062d419784b7cf8c35f78735d2f47"
+            },
+            {
+              "id": "animation-principles",
+              "files": 9,
+              "sha256": "b53a75ad9c87224a280ba43ec756bbb6a8827300390f1e33bea9d8298945ef3e"
+            },
+            {
+              "id": "motion-art-direction",
+              "files": 7,
+              "sha256": "bc60545ff6e70df25bb39f03a02624a21d40e851b55a0268199ce756f1340f63"
+            },
+            {
+              "id": "javascript-animation",
+              "files": 10,
+              "sha256": "839a97d380fff063eebfda7ba25f4d80699df5bc3bf7c11d2e6c53f56430e285"
+            },
+            {
+              "id": "blender-director",
+              "files": 2,
+              "sha256": "b5f6d30a89ec62b3b1fa42df1312cd68fbbafd1ed14c421a92d814377a3f9337"
+            },
+            {
+              "id": "animation",
+              "files": 3,
+              "sha256": "d11d58f2bb04f939f6ae98730d9039d56b98c633f64a55d3dbd930bc53ac3469"
+            },
+            {
+              "id": "camera-cinematography",
+              "files": 4,
+              "sha256": "2500e5560fe86986e1bbd7a75cc27b97659da7bd2c8a515011992d8614746734"
+            },
+            {
+              "id": "lighting",
+              "files": 3,
+              "sha256": "f44ed8d62938d13a1c6ecc517fcae80d50c6c78c39ae572c6535ee7e74c61686"
+            },
+            {
+              "id": "rigging",
+              "files": 3,
+              "sha256": "01ce7f9d182c81b19c838a284b5431cc48158eb6f0e743eb1ca26590fc3d28c5"
+            },
+            {
+              "id": "cartoon-style",
+              "files": 2,
+              "sha256": "80d9169679b66fe9a4d29b2550515e37f9c945ab8d8f64d23575fee90673141f"
+            },
+            {
+              "id": "noir-style",
+              "files": 2,
+              "sha256": "7f6dbdd9c583a21446b3130f666a1c59a6ee50b445126149bca732f6d2bf066d"
+            },
+            {
+              "id": "webapp-testing",
+              "files": 6,
+              "sha256": "564acfdb5fc84463905a3c4e2562cb325ae6ffaf2a4bac92d93777373363501f"
+            },
+            {
+              "id": "skill-creator",
+              "files": 18,
+              "sha256": "ad4f350be137206c6cb509aaaccf80960fd216db6ad6ef8e6f1d8920acb860b6"
+            }
+          ],
+          "ui_ux_search_characters": 1666
+        },
+        "seconds": 9.1
+      }
+    },
+    {
+      "id": "blender-skills",
+      "name": "Blender skills",
+      "status": "added",
+      "why": "7 of its 94 skills: planning, animation, camera, light, rigging, cartoon and noir looks",
+      "proof": {
+        "proof": "skills",
+        "ok": true,
+        "facts": {
+          "installed": [
+            {
+              "id": "ponytail",
+              "files": 1,
+              "sha256": "665a575a8987e0bafe6b3e3dbafe03794a013d51ff34bd3d91a924940e2b0767"
+            },
+            {
+              "id": "impeccable",
+              "files": 62,
+              "sha256": "7d23da8e32358d3cdb5a78c9ca893f615de2ce205fd51f5dfb110e43600d135d"
+            },
+            {
+              "id": "ui-ux-pro-max",
+              "files": 93,
+              "sha256": "ca3c713cea55c93522d16509642180efb0d99b843e72638400d21ef4538867ba"
+            },
+            {
+              "id": "diagram-design",
+              "files": 349,
+              "sha256": "936499b8e22dd673365d962d78e825f81baebd3715d0c50736102ee4fadcce8b"
+            },
+            {
+              "id": "hallmark",
+              "files": 187,
+              "sha256": "44e40dbb4552ae84b87e5aa5f54f39a8d720af030a4fdba621110a9cbd0e8269"
+            },
+            {
+              "id": "humanizer",
+              "files": 1,
+              "sha256": "3fbbaa4495570ff6203fe570d3b104a5a904356a1925984ee40ec75ccfee317d"
+            },
+            {
+              "id": "motion-design",
+              "files": 18,
+              "sha256": "4df70ef98b4580ceb80e15f3da806a240de062d419784b7cf8c35f78735d2f47"
+            },
+            {
+              "id": "animation-principles",
+              "files": 9,
+              "sha256": "b53a75ad9c87224a280ba43ec756bbb6a8827300390f1e33bea9d8298945ef3e"
+            },
+            {
+              "id": "motion-art-direction",
+              "files": 7,
+              "sha256": "bc60545ff6e70df25bb39f03a02624a21d40e851b55a0268199ce756f1340f63"
+            },
+            {
+              "id": "javascript-animation",
+              "files": 10,
+              "sha256": "839a97d380fff063eebfda7ba25f4d80699df5bc3bf7c11d2e6c53f56430e285"
+            },
+            {
+              "id": "blender-director",
+              "files": 2,
+              "sha256": "b5f6d30a89ec62b3b1fa42df1312cd68fbbafd1ed14c421a92d814377a3f9337"
+            },
+            {
+              "id": "animation",
+              "files": 3,
+              "sha256": "d11d58f2bb04f939f6ae98730d9039d56b98c633f64a55d3dbd930bc53ac3469"
+            },
+            {
+              "id": "camera-cinematography",
+              "files": 4,
+              "sha256": "2500e5560fe86986e1bbd7a75cc27b97659da7bd2c8a515011992d8614746734"
+            },
+            {
+              "id": "lighting",
+              "files": 3,
+              "sha256": "f44ed8d62938d13a1c6ecc517fcae80d50c6c78c39ae572c6535ee7e74c61686"
+            },
+            {
+              "id": "rigging",
+              "files": 3,
+              "sha256": "01ce7f9d182c81b19c838a284b5431cc48158eb6f0e743eb1ca26590fc3d28c5"
+            },
+            {
+              "id": "cartoon-style",
+              "files": 2,
+              "sha256": "80d9169679b66fe9a4d29b2550515e37f9c945ab8d8f64d23575fee90673141f"
+            },
+            {
+              "id": "noir-style",
+              "files": 2,
+              "sha256": "7f6dbdd9c583a21446b3130f666a1c59a6ee50b445126149bca732f6d2bf066d"
+            },
+            {
+              "id": "webapp-testing",
+              "files": 6,
+              "sha256": "564acfdb5fc84463905a3c4e2562cb325ae6ffaf2a4bac92d93777373363501f"
+            },
+            {
+              "id": "skill-creator",
+              "files": 18,
+              "sha256": "ad4f350be137206c6cb509aaaccf80960fd216db6ad6ef8e6f1d8920acb860b6"
+            }
+          ],
+          "ui_ux_search_characters": 1666
+        },
+        "seconds": 9.1
+      }
+    },
+    {
+      "id": "claude-skills",
+      "name": "Claude skills",
+      "status": "added",
+      "why": "2 of its 19 skills: testing the phone pages and writing new skills",
+      "proof": {
+        "proof": "skills",
+        "ok": true,
+        "facts": {
+          "installed": [
+            {
+              "id": "ponytail",
+              "files": 1,
+              "sha256": "665a575a8987e0bafe6b3e3dbafe03794a013d51ff34bd3d91a924940e2b0767"
+            },
+            {
+              "id": "impeccable",
+              "files": 62,
+              "sha256": "7d23da8e32358d3cdb5a78c9ca893f615de2ce205fd51f5dfb110e43600d135d"
+            },
+            {
+              "id": "ui-ux-pro-max",
+              "files": 93,
+              "sha256": "ca3c713cea55c93522d16509642180efb0d99b843e72638400d21ef4538867ba"
+            },
+            {
+              "id": "diagram-design",
+              "files": 349,
+              "sha256": "936499b8e22dd673365d962d78e825f81baebd3715d0c50736102ee4fadcce8b"
+            },
+            {
+              "id": "hallmark",
+              "files": 187,
+              "sha256": "44e40dbb4552ae84b87e5aa5f54f39a8d720af030a4fdba621110a9cbd0e8269"
+            },
+            {
+              "id": "humanizer",
+              "files": 1,
+              "sha256": "3fbbaa4495570ff6203fe570d3b104a5a904356a1925984ee40ec75ccfee317d"
+            },
+            {
+              "id": "motion-design",
+              "files": 18,
+              "sha256": "4df70ef98b4580ceb80e15f3da806a240de062d419784b7cf8c35f78735d2f47"
+            },
+            {
+              "id": "animation-principles",
+              "files": 9,
+              "sha256": "b53a75ad9c87224a280ba43ec756bbb6a8827300390f1e33bea9d8298945ef3e"
+            },
+            {
+              "id": "motion-art-direction",
+              "files": 7,
+              "sha256": "bc60545ff6e70df25bb39f03a02624a21d40e851b55a0268199ce756f1340f63"
+            },
+            {
+              "id": "javascript-animation",
+              "files": 10,
+              "sha256": "839a97d380fff063eebfda7ba25f4d80699df5bc3bf7c11d2e6c53f56430e285"
+            },
+            {
+              "id": "blender-director",
+              "files": 2,
+              "sha256": "b5f6d30a89ec62b3b1fa42df1312cd68fbbafd1ed14c421a92d814377a3f9337"
+            },
+            {
+              "id": "animation",
+              "files": 3,
+              "sha256": "d11d58f2bb04f939f6ae98730d9039d56b98c633f64a55d3dbd930bc53ac3469"
+            },
+            {
+              "id": "camera-cinematography",
+              "files": 4,
+              "sha256": "2500e5560fe86986e1bbd7a75cc27b97659da7bd2c8a515011992d8614746734"
+            },
+            {
+              "id": "lighting",
+              "files": 3,
+              "sha256": "f44ed8d62938d13a1c6ecc517fcae80d50c6c78c39ae572c6535ee7e74c61686"
+            },
+            {
+              "id": "rigging",
+              "files": 3,
+              "sha256": "01ce7f9d182c81b19c838a284b5431cc48158eb6f0e743eb1ca26590fc3d28c5"
+            },
+            {
+              "id": "cartoon-style",
+              "files": 2,
+              "sha256": "80d9169679b66fe9a4d29b2550515e37f9c945ab8d8f64d23575fee90673141f"
+            },
+            {
+              "id": "noir-style",
+              "files": 2,
+              "sha256": "7f6dbdd9c583a21446b3130f666a1c59a6ee50b445126149bca732f6d2bf066d"
+            },
+            {
+              "id": "webapp-testing",
+              "files": 6,
+              "sha256": "564acfdb5fc84463905a3c4e2562cb325ae6ffaf2a4bac92d93777373363501f"
+            },
+            {
+              "id": "skill-creator",
+              "files": 18,
+              "sha256": "ad4f350be137206c6cb509aaaccf80960fd216db6ad6ef8e6f1d8920acb860b6"
+            }
+          ],
+          "ui_ux_search_characters": 1666
+        },
+        "seconds": 9.1
+      }
+    },
+    {
+      "id": "claude_code",
+      "name": "Claude Code",
+      "status": "refused",
+      "why": "the program is free to download, but it needs a paid plan or a paid key to answer"
+    },
+    {
+      "id": "resolve_mcp",
+      "name": "DaVinci Resolve MCP",
+      "status": "available",
+      "why": "writes colour grades and timelines as Resolve files without Resolve; editing inside Resolve needs the program open on a computer, and FFmpeg already finishes the videos",
+      "proof": {
+        "proof": "resolve_mcp",
+        "ok": true,
+        "facts": {
+          "mcp_tools": 18,
+          "grade_bytes": 1511,
+          "colours_read_back": true,
+          "resolve_was_open": false
+        },
+        "seconds": 15.2
+      }
+    },
+    {
+      "id": "editroom",
+      "name": "Edit Room",
+      "status": "refused",
+      "why": "not free: it needs a bought licence key and an Apple computer"
+    },
+    {
+      "id": "voicestudio",
+      "name": "VoiceStudio",
+      "status": "available",
+      "why": "works without a GPU with its small voice (Apache-2.0); its default cloning voice is for non-commercial use only, and Chatterbox already clones",
+      "proof": {
+        "proof": "voicestudio",
+        "ok": true,
+        "facts": {
+          "gpu": false,
+          "voice": "KittenTTS",
+          "heard_back": "The quiet mind sees every hidden door."
+        },
+        "seconds": 214.8
       }
     }
   ],
-  "ok": true
+  "ok": false
 }
