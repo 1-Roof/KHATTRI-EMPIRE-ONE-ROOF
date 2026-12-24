@@ -1,56 +1,20 @@
 {
  "schema": "AV_AUTO_REVIEW_V1",
- "updated_at_utc": "2026-12-24T09:06:06+00:00",
+ "updated_at_utc": "2026-12-24T10:13:24+00:00",
  "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
  "latest": {
   "ch3": {
    "lane": "ch3",
    "video": "review-copy.mp4",
    "video_sha256": "174df4093e742f2e16c4849f42bc5e5ee5b9c858236c5e84b2260635ef13cd76",
-   "reviewed_at_utc": "2026-12-24T08:42:43+00:00",
+   "reviewed_at_utc": "2026-12-24T09:30:12+00:00",
+   "review_rule": 2,
    "ok": false,
-   "review_state": "INCOMPLETE",
-   "review_note": "A trusted free model ran out before all five views.",
-   "fooled_models": [
-    {
-     "model": "gemini-3.5-flash-lite",
-     "moves": "nothing",
-     "hears": "How to watch the last supermoon of the year",
-     "finding": "The video shows a still image of an illustrated character working at a desk with text overlay about the last supermoon. The narration starts clearly and matches the topic without audio issues."
-    }
-   ],
-   "views_passed": 3,
-   "views": {
-    "picture": {
-     "verdict": "pass",
-     "finding": "The video features clear voiceover narration synced with animated caption text and simple motion graphics. Visuals and text are clear and legible throughout with no audio or formatting issues.",
-     "timestamps": [],
-     "fix": "",
-     "model": "gemini-3.6-flash"
-    },
-    "sound": {
-     "verdict": "pass",
-     "finding": "The audio features clear, clean synthetic narration that is perfectly synchronized with the text captions. There are no dropouts, distortion, background music interference, or cut-off words.",
-     "timestamps": [],
-     "fix": "",
-     "model": "gemini-3.6-flash"
-    },
-    "story": {
-     "verdict": "pass",
-     "finding": "The video provides a clear news summary stating that the last supermoon of the year will rise on Wednesday night according to Phys.org. The visual animations are synchronized with the narration and there are no abrupt endings or visual defects.",
-     "timestamps": [],
-     "fix": "",
-     "model": "gemini-3.6-flash"
-    },
-    "reference_match": {
-     "verdict": "not_done",
-     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.6-flash: http_503, gemini-2.5-flash: http_404"
-    },
-    "outsider": {
-     "verdict": "not_done",
-     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.6-flash: http_503, gemini-2.5-flash: http_404"
-    }
-   },
+   "review_state": "NOT_DONE",
+   "review_note": "no_free_model_answered gemini-3.8-flash: http_503, gemini-3.7-flash: TimeoutError",
+   "fooled_models": [],
+   "views_passed": 0,
+   "views": {},
    "gates_passed": 5,
    "quality_gates": {
     "technical": {
@@ -107,40 +71,14 @@
    "lane": "instagram",
    "video": "review-copy.mp4",
    "video_sha256": "481c5895029ce7a171e5c9ed09da41cb78d901564674e0df1557b1dd3709107e",
-   "reviewed_at_utc": "2026-12-24T08:47:46+00:00",
+   "reviewed_at_utc": "2026-12-24T09:42:05+00:00",
+   "review_rule": 2,
    "ok": false,
-   "review_state": "INCOMPLETE",
-   "review_note": "A trusted free model ran out before all five views.",
+   "review_state": "NOT_DONE",
+   "review_note": "no_free_model_answered gemini-3.8-flash: TimeoutError, gemini-3.7-flash: http_503",
    "fooled_models": [],
    "views_passed": 0,
-   "views": {
-    "picture": {
-     "verdict": "fail",
-     "finding": "The video is a photo slideshow of static AI-generated illustrations with text overlays. There is no motion within any of the images—even the rain streaks are completely frozen. Static slideshows fail visual quality standards.",
-     "timestamps": [
-      0.0,
-      19.0
-     ],
-     "fix": "Animate the visual elements such as falling rain, flowing water, and character movement instead of using static images.",
-     "model": "gemini-3.6-flash"
-    },
-    "sound": {
-     "verdict": "not_done",
-     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.6-flash: http_503, gemini-3.5-flash-lite: http_503, gemini-2.5-flash: http_404"
-    },
-    "story": {
-     "verdict": "not_done",
-     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.6-flash: http_503, gemini-3.5-flash-lite: http_503, gemini-2.5-flash: http_404"
-    },
-    "reference_match": {
-     "verdict": "not_done",
-     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.6-flash: http_503, gemini-3.5-flash-lite: http_503, gemini-2.5-flash: http_404"
-    },
-    "outsider": {
-     "verdict": "not_done",
-     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.6-flash: http_503, gemini-3.5-flash-lite: http_503, gemini-2.5-flash: http_404"
-    }
-   },
+   "views": {},
    "gates_passed": 5,
    "quality_gates": {
     "technical": {
@@ -188,63 +126,33 @@
    "lane": "ch1",
    "video": "bystander-effect-long-0.mp4",
    "video_sha256": "104d66e9d554f920da2cbd4dd294c00d6696027c76f5f474441ea7be9b393be0",
-   "reviewed_at_utc": "2026-12-24T08:56:21+00:00",
+   "reviewed_at_utc": "2026-12-24T09:52:35+00:00",
+   "review_rule": 2,
    "ok": false,
-   "review_state": "DONE",
-   "review_note": null,
+   "review_state": "INCOMPLETE",
+   "review_note": "A trusted free model ran out before all five views.",
    "fooled_models": [],
-   "views_passed": 1,
+   "views_passed": 0,
    "views": {
     "picture": {
-     "verdict": "unsure",
-     "finding": "Reviewer named a moment outside the video. The video is a photo slideshow of static background images with voiceover narration and text captions. Additionally, a copyright watermark ('© Rahul Dutta') is visible in the bottom right corner of the opening image.",
-     "timestamps": [
-      6.0,
-      26.0,
-      48.0,
-      118.0
-     ],
-     "fix": "Replace static slideshow images with relevant motion video clips and ensure media does not contain visible copyright watermarks.",
-     "model": "gemini-3.6-flash"
+     "verdict": "not_done",
+     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.7-flash: http_503, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429"
     },
     "sound": {
-     "verdict": "fail",
-     "finding": "sensitivity analysis shows that the narration throughout the video is generated using a robotic, synthetic text-to-speech voice. A robotic voice violates the sound quality evaluation standards.",
-     "timestamps": [
-      1.0
-     ],
-     "fix": "Re-record the audio narration using a natural human voice.",
-     "model": "gemini-3.6-flash"
+     "verdict": "not_done",
+     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.7-flash: http_503, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429"
     },
     "story": {
-     "verdict": "pass",
-     "finding": "The video explores the bystander effect, explaining how diffusion of responsibility occurs and how assigning specific tasks can break the freeze. The hook grabs attention in the first three seconds, the explanation is clear and structured step-by-step, and the conclusion offers a satisfying payoff.",
-     "timestamps": [],
-     "fix": "",
-     "model": "gemini-3.6-flash"
+     "verdict": "not_done",
+     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.7-flash: http_503, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429"
     },
     "reference_match": {
-     "verdict": "unsure",
-     "finding": "Reviewer named a moment outside the video. The video uses a series of static photographs instead of moving footage or cinematic storytelling, directly violating the channel brief requirement that specifies 'moving picture, no photo slideshow'.",
-     "timestamps": [
-      0.0,
-      7.0,
-      26.0,
-      38.0,
-      48.0,
-      103.0,
-      118.0,
-      137.0
-     ],
-     "fix": "Replace the photo slideshow with continuous moving video or cinematic footage matching the Memoria style.",
-     "model": "gemini-3.5-flash-lite"
+     "verdict": "not_done",
+     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.7-flash: http_503, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429"
     },
     "outsider": {
-     "verdict": "fail",
-     "finding": "The video features a series of static images with text captions while a voiceover explains psychological concepts. The narration is clear and well-paced, but the complete lack of dynamic visuals makes it feel like an audio lecture rather than engaging video content. Viewers looking for visual storytelling would likely lose interest quickly due to the static presentation.",
-     "timestamps": [],
-     "fix": "incorporate dynamic animations, B-roll footage, or illustrations to visually reinforce the psychological concepts being explained.",
-     "model": "gemini-3.5-flash-lite"
+     "verdict": "not_done",
+     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.7-flash: http_503, gemini-3.6-flash: http_429, gemini-3.5-flash: http_429"
     }
    },
    "gates_passed": 5,
@@ -324,12 +232,35 @@
    "lane": "ch1_short",
    "video": "bystander-effect-short-1.mp4",
    "video_sha256": "a882614c068490074ea35e866d0e3d643a31b5592eca147d559d5f7f9acc11d4",
-   "reviewed_at_utc": "2026-12-24T06:54:13+00:00",
+   "reviewed_at_utc": "2026-12-24T10:02:01+00:00",
+   "review_rule": 2,
    "ok": false,
-   "review_state": "REVIEWER_NOT_TRUSTED",
-   "review_note": "It passed a still picture without sound.",
+   "review_state": "INCOMPLETE",
+   "review_note": "A trusted free model ran out before all five views.",
+   "fooled_models": [],
    "views_passed": 0,
-   "views": {},
+   "views": {
+    "picture": {
+     "verdict": "not_done",
+     "finding": "No trusted free model was left. gemini-3.8-flash: TimeoutError"
+    },
+    "sound": {
+     "verdict": "not_done",
+     "finding": "No trusted free model was left. gemini-3.8-flash: TimeoutError"
+    },
+    "story": {
+     "verdict": "not_done",
+     "finding": "No trusted free model was left. gemini-3.8-flash: TimeoutError"
+    },
+    "reference_match": {
+     "verdict": "not_done",
+     "finding": "No trusted free model was left. gemini-3.8-flash: TimeoutError"
+    },
+    "outsider": {
+     "verdict": "not_done",
+     "finding": "No trusted free model was left. gemini-3.8-flash: TimeoutError"
+    }
+   },
    "gates_passed": 5,
    "quality_gates": {
     "technical": {
@@ -419,60 +350,33 @@
    "lane": "ch2",
    "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
    "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
-   "reviewed_at_utc": "2026-12-24T09:06:06+00:00",
+   "reviewed_at_utc": "2026-12-24T10:13:24+00:00",
+   "review_rule": 2,
    "ok": false,
-   "review_state": "DONE",
-   "review_note": null,
+   "review_state": "INCOMPLETE",
+   "review_note": "A trusted free model ran out before all five views.",
    "fooled_models": [],
-   "views_passed": 4,
+   "views_passed": 0,
    "views": {
     "picture": {
-     "verdict": "fail",
-     "finding": "The video contains noticeable AI generation defects and audio/visual mismatches. At 01:58-02:06, the spilled tea tumbler and liquid exhibit distorted AI artifacts. At 05:32-05:38, the subtitle speaker tag reads Golu while Rocky is the character depicted speaking. At 06:55-07:00, the character's raised hands feature malformed AI fingers.",
-     "timestamps": [
-      118.0,
-      332.0,
-      415.0
-     ],
-     "fix": "Fix AI rendering artifacts on hands and objects, and ensure subtitle speaker tags match the character performing the dialogue.",
-     "model": "gemini-3.6-flash"
+     "verdict": "not_done",
+     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.7-flash: http_503, gemini-3.6-flash: http_503"
     },
     "sound": {
-     "verdict": "pass",
-     "finding": "The audio matches the anime-style cafe video smoothly with clean, clear Hindi dialogue and ambient sounds that fit the scenes. No issues like robotic voices or volume jumps were detected.",
-     "timestamps": [
-      0.0,
-      449.0
-     ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "verdict": "not_done",
+     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.7-flash: http_503, gemini-3.6-flash: http_503"
     },
     "story": {
-     "verdict": "pass",
-     "finding": "Three young friends sit in a cafe while it rains outside, discussing dating and messages on their phones. One friend acts as a witty commentator, helping them decode romantic signals and cafe quirks. The story unfolds clearly with humorous banter, culminating in a satisfying realization about their messaging habits.",
-     "timestamps": [
-      0.0,
-      449.0
-     ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "verdict": "not_done",
+     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.7-flash: http_503, gemini-3.6-flash: http_503"
     },
     "reference_match": {
-     "verdict": "pass",
-     "finding": "The video features a Hindi/Hinglish comedy animation in the style of Hard Toonz, complete with natural character movement and accurate lip sync.",
-     "timestamps": [
-      0.0,
-      448.0
-     ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "verdict": "not_done",
+     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.7-flash: http_503, gemini-3.6-flash: http_503"
     },
     "outsider": {
-     "verdict": "pass",
-     "finding": "The video is an engaging animated sketch about friends hanging out in a cafe during a power outage. The humor, voice acting, and relatable dating app jokes kept me hooked until the end.",
-     "timestamps": [],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "verdict": "not_done",
+     "finding": "No trusted free model was left. gemini-3.8-flash: http_503, gemini-3.7-flash: http_503, gemini-3.6-flash: http_503"
     }
    },
    "gates_passed": 1,
@@ -602,8 +506,7 @@
    },
    "maker": "ch2_content_director",
    "checker": "ch2_review_board",
-   "publish_authorized": false,
-   "views_reviewed_at_utc": "2026-12-24T00:02:19+00:00"
+   "publish_authorized": false
   }
  }
 }
