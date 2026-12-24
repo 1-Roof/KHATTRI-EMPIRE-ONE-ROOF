@@ -46,6 +46,12 @@ from scripts import free_llm_adapter  # noqa: E402
 from scripts.empire_gate_sweep import desk, lane_of  # noqa: E402
 
 STATE = ROOT / "state/av-auto-review.json"
+RULE = 2  # raise it when old answers must not count any more; every video is then watched again
+MINUTES_PER_VIDEO = 7
+# Free limits count per model: about 20 calls a day for a Flash, 500 for a Lite. The Lite
+# models once "heard" a voice in a silent clip, so they come last.
+MODELS = ("gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash",
+          "gemini-3.5-flash-lite", "gemini-3.1-flash-lite")
 MAX_BYTES = 13_000_000  # inline requests stop at 20 MB, base64 adds a third
 CHANNEL = {"ch1": "CH1", "ch1_short": "CH1", "ch2": "CH2", "ch3": "CH3",
            "instagram": "Instagram", "facebook": "Facebook"}
@@ -75,7 +81,7 @@ SYSTEM = ("You are a strict reviewer. Watch and listen to the complete video. Mo
           "you observed, then the verdict: "
           '{"moves":"what moves in the picture, or nothing","hears":"first sound or words you hear, or nothing",'
           '"verdict":"pass"|"fail","sure":true|false,"finding":"2-4 sentences with what you saw or heard",'
-          '"timestamps":[seconds],"fix":"most useful repair, or empty"}')
+          '"timestamps":[total seconds as numbers; 1:18 is 78],"fix":"most useful repair, or empty"}')
 
 
 def ffmpeg(*args: str) -> None:
@@ -98,10 +104,6 @@ def control_clip(video: Path, out: Path) -> Path:
     ffmpeg("-i", str(video), "-frames:v", "1", "-vf", "scale=360:-2", str(still))
     ffmpeg("-loop", "1", "-i", str(still), "-t", "8", "-r", "10", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(out))
     return out
-
-
-def models() -> tuple[str, ...]:
-    return next(p for p in free_llm_adapter.PROVIDERS if p["id"] == "gemini")["model_candidates"]
 
 
 def ask_gemini(clip: Path, question: str, seconds: float, model: str) -> dict[str, Any]:
@@ -157,14 +159,17 @@ def clean_view(answer: dict[str, Any], seconds: float) -> dict[str, Any]:
 
 
 def five_views(video: Path, lane: str, seconds: float,
-               ask: Callable[[Path, str, float, str], dict[str, Any]] = ask_gemini) -> dict[str, Any]:
-    waiting = list(models())
+               ask: Callable[[Path, str, float, str], dict[str, Any]] = ask_gemini,
+               known: dict[str, Any] | None = None) -> dict[str, Any]:
+    """``known`` holds the views an earlier, interrupted review of the same file finished."""
+    waiting = list(MODELS)
+    stop = time.monotonic() + MINUTES_PER_VIDEO * 60
     fooled: list[dict[str, str]] = []
     silent: list[str] = []
 
     def next_trusted(control: Path) -> str | None:
         """The next model that sees that the bad clip is bad. Nobody gets a second try."""
-        while waiting:
+        while waiting and time.monotonic() < stop:
             model = waiting.pop(0)
             try:
                 answer = ask(control, f"{QUESTIONS['picture']} {QUESTIONS['sound']}", 8, model)
@@ -182,6 +187,9 @@ def five_views(video: Path, lane: str, seconds: float,
         control = control_clip(video, Path(tmp) / "control.mp4")
         model = next_trusted(control)
         if model is None:
+            if known:  # the finished views stay; the next run tries the rest
+                return {"state": "INCOMPLETE", "views": known, "fooled_models": fooled,
+                        "why": "No trusted free model answered this time. " + ", ".join(silent)[-250:]}
             if not fooled:
                 raise RuntimeError("no_free_model_answered " + ", ".join(silent)[-300:])
             return {"state": "REVIEWER_NOT_TRUSTED", "views": {}, "fooled_models": fooled,
@@ -190,10 +198,13 @@ def five_views(video: Path, lane: str, seconds: float,
         clip = small_copy(video, Path(tmp) / "clip.mp4")
         views: dict[str, Any] = {}
         for name in av.VIEWS:
+            if (known or {}).get(name, {}).get("verdict") in ("pass", "fail", "unsure"):
+                views[name] = known[name]
+                continue
             question = f"{QUESTIONS[name]} The video is {seconds:.1f} seconds long."
             if name == "reference_match":
                 question += " Channel brief: " + BRIEF[lane]
-            while model and name not in views:
+            while model and name not in views and time.monotonic() < stop:
                 try:
                     views[name] = clean_view(ask(clip, question, seconds, model), seconds)
                 except RuntimeError as exc:  # quota gone: the stand-in must catch the bad clip too
@@ -291,7 +302,10 @@ def review(video: Path, lane: str, draft: Path | None = None,
     first = av.evaluate(video, lane)
     try:
         # The same bytes were already watched: keep those five answers, spend no quota.
-        seen = {"state": "DONE", "views": earlier["views"]} if earlier else five_views(video, lane, first["measured"]["seconds"], ask)
+        if earlier and earlier.get("review_state", "DONE") == "DONE":
+            seen = {"state": "DONE", "views": earlier["views"], "fooled_models": earlier.get("fooled_models", [])}
+        else:
+            seen = five_views(video, lane, first["measured"]["seconds"], ask, (earlier or {}).get("views"))
     except (RuntimeError, ValueError, subprocess.SubprocessError) as exc:
         seen = {"state": "NOT_DONE", "views": {}, "why": str(exc)[:300]}
     viewing = av.review_failures({"video_sha256": first["video_sha256"], "views": seen["views"]}, first["video_sha256"])
@@ -301,7 +315,7 @@ def review(video: Path, lane: str, draft: Path | None = None,
     return {
         "lane": lane, "video": video.name, "video_sha256": first["video_sha256"],
         "reviewed_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "ok": ok, "review_state": seen["state"], "review_note": seen.get("why"),
+        "review_rule": RULE, "ok": ok, "review_state": seen["state"], "review_note": seen.get("why"),
         "fooled_models": seen.get("fooled_models", []),
         "views_passed": passed_views, "views": seen["views"],
         "gates_passed": sum(g["ok"] for g in gates.values()), "quality_gates": gates,
@@ -362,10 +376,14 @@ def main() -> int:
 def one(video: Path, lane: str, draft: Path | None, state_file: Path) -> None:
     state = json.loads(state_file.read_text(encoding="utf-8")) if state_file.is_file() else {}
     old = (state.get("latest") or {}).get(lane) or {}
-    if old.get("video_sha256") == av.sha256_file(video) and old.get("review_state") == "DONE":
+    same = old.get("video_sha256") == av.sha256_file(video) and old.get("review_rule") == RULE
+    if same and old.get("review_state") == "DONE":
         print(f"{lane}: this exact file was already watched; only the machine gates run again")
         row = review(video, lane, draft, earlier=old)
         row["views_reviewed_at_utc"] = old.get("views_reviewed_at_utc") or old["reviewed_at_utc"]
+    elif same and old.get("review_state") == "INCOMPLETE":
+        print(f"{lane}: carrying on with the views that were not done")
+        row = review(video, lane, draft, earlier=old)
     else:
         row = review(video, lane, draft)
     state = {

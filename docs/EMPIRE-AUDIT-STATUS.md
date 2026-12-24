@@ -39,26 +39,31 @@ Owner ek hi GO dega, tab jab setup ready aur chalta hua saabit ho. Usse pehle ko
 | 5 A/V review + 5 quality gates | Sirf hisaab lagane wala code | Video koi khud nahi dekhta tha | Free Gemini 5 alag blind baar; pehle kharab clip pakadni hoti hai |
 | Trading GO message | Band shart ke bina GO ki baat karta tha | One-time rule ke khilaf | `may_ask_owner` true hone tak chup |
 
-### Main par asli run (2026-12-24, 02:13 UTC tak)
+### Main par asli run (2026-12-24, 09:06 UTC tak)
 
 | Cheez | Asli nateeja | Saboot |
 |---|---|---|
-| Lanes | 15/19 live. Fail: CH2 (pre-render gate), TOKEN (Meta login) | `docs/WORKFLOW-HEARTBEAT.md`, 23:46 UTC |
+| Lanes | 16/19 live. Fail: CH2 (pre-render gate), TOKEN (Meta login). CH1-publish band hai | `docs/WORKFLOW-HEARTBEAT.md`, 07:54 UTC |
 | Catch-up | 3 ruki hui lanes khud chalayi | [51465684032](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51465684032) |
 | Orchestrator | 7/7 lanes. Sirf jaanch aur sujhav; fix khud execute nahi karta | [51474825694](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51474825694) |
-| Free fallback | Gemini 503 aur 429 de raha tha, tab bina key wale brain ne jawab diya. Orchestrator ke andar yeh badlaav abhi live nahi dekha: To verify | [51471349120](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51471349120), [51474821372](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51474821372), apne schedule se [51481311976](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51481311976) |
-| Gates | 120 mile: 80 PASS, 8 FAIL, 1 unwired; 31 video/tool/purane | [51486349751](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51486349751) |
-| Apna schedule | Orchestrator 24 h mein GitHub ne sirf 4 baar chalaya, plan 48 ka tha. Gate sweep apne cron se abhi nahi chala: To verify | Actions run history |
-| GO | 1/8 sharten poori, `may_ask_owner` false | `state/owner-go-readiness.json` |
+| Free fallback | Saabit: Gemini aur bina key wala brain, dono ne jawab diya; Gemini band ho toh doosra sambhalta hai. Orchestrator ke andar yeh badlaav abhi live nahi dekha: To verify | [51527128300](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51527128300) |
+| Gates | 120 mile: 80 PASS, 8 FAIL, 1 unwired; 31 video/tool/purane | [51545961523](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51545961523) |
+| Gate sweep ka schedule | Apne cron se chala, saabit | [51528357753](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51528357753) |
+| Apna schedule | Free tier par GitHub kai baar chhod deta hai: orchestrator 24 h mein 6.1 h tak chup raha, plan 30 min ka hai | `docs/WORKFLOW-HEARTBEAT.md` |
+| GO | 2/8 sharten poori (publish band, do free AI). `may_ask_owner` false | `state/owner-go-readiness.json` |
+
+A/V review ka nateeja har 6 ghante badalta hai, live file: `state/av-auto-review.json`. 09:06 UTC ka hisaab:
 
 | Video | 5 A/V view | 5 quality gate | Kya pakda |
 |---|---|---|---|
-| CH1 long | 4 | 5 | Static photo slideshow; reviewer pakka nahi tha |
-| CH1 short | 4 | 5 | Static photo slideshow |
+| CH1 long | 1 | 5 | Photo slideshow; awaaz robotic; pehli tasveer par kisi aur ka naam "© Rahul Dutta" |
+| CH1 short | 0 | 5 | Review nahi hua (reviewer trap mein phansa) |
 | CH2 EP01 | 4 | 1 | 1:58 AI kharabi, 5:32 galat speaker tag; 449 s ki jagah 315-345 s, 720p, awaaz dheemi |
-| CH3 | 3 | 5 | Kahani ab pass. Pehli tasveer mein ungliyan bigdi; andaaz dreamy space story jaisa nahi, video mein naam Deep Trace |
-| Instagram | 4 | 5 | Scene mein dialogue nahi |
+| CH3 | 3 | 5 | 3 pass, 2 baaki: free AI jawab nahi de raha tha |
+| Instagram | 0 | 5 | Tasveerein hilti nahi; 4 view baaki |
 | Facebook | — | — | Koi video nahi mila |
+
+A/V reviewer ki kami jo mili aur theek hui: chhota free model bina awaaz wali clip mein bhi awaaz "sun" leta tha. Ab har model ko pehle kharab clip pakadni padti hai, adhoora review agli baar wahin se chalta hai.
 
 Laal gates jo sach mein laal hain: CH2 review adhura; CH2, CH3, Instagram, Facebook lane ready nahi; CH2 aur Instagram ki profile picture par channel ka naam nahi; Facebook draft ke rights; CH1 score ka owner receipt; Golu ki awaaz (contract mein voice-46, baad ka owner lock voice-22). `free_local_preflight` sirf Python version ki wajah se laal tha, ab 3.11 par chalta hai.
 
@@ -121,7 +126,7 @@ Owner → AI brain / assistant → orchestrator → agents.
 | Lead agent | Kaam ka faisla | Haan | Naam likhe hain; faisle ka alag record nahi mila | `config/pod-lead-crosswalk.json` | NASA par lead ka likha faisla | Sirf Likha | 0 |
 | Duty agents (research, script, design, A/V) | 46 kaam | Haan | 7 lane ke script chalte hain; 46 alag chalte agents ka saboot nahi | `config/channel-agent-teams.json` (6 team) | Har role ka alag saboot | Partial | 0 |
 | Gate / tier / premium agents | Quality rokna | Haan | CH2 ko asal mein roka | run 51335568884 | — | Done | 100 |
-| A/V review agents (5 + 5 gates) | Dekh-sun kar jaanch | Haan | 5 machine round chale; insaan jaisi review nahi. 24 jame hue hisse the, phir bhi fail nahi bola | `state/av-five-round-review-20261223.json` | Insaan jaisi 5 review, 5 quality gate ka saboot | Partial | 0 |
+| A/V review agents (5 + 5 gates) | Dekh-sun kar jaanch | Haan | Har 6 ghante chalte hain aur asli kami pakadte hain. Paanchon view ek hi free AI family ke hain, insaan nahi | `state/av-auto-review.json` | Koi video abhi 5 + 5 pass nahi; Facebook ka video nahi | Partial | 0 |
 | Bug-fix / error-fix agents | Galti theek | Haan | Alag chalne ka saboot nahi | — | Saboot | Sirf Likha | 0 |
 | Detective agents | Jad dhoondhna | Haan | Detective mode chalta hai | `brain_chain_proof.py --detective` | — | Done | 100 |
 | Council | Alag jaanch | Haan | Skill hai; aaj chalne ka saboot nahi | `.claude/skills/council-five-views` | Vote record | Partial | 0 |
@@ -208,5 +213,6 @@ Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
 | 3 | Render deploy ki jaanch | Agent | 1 January ke baad |
 | 4 | CH2 ka pre-render gate theek | Agent | Agla kaam |
 | 6 | CH3 ka andaaz aur naam Starlit Beyond Orbit ke hisaab se | Agent | Agla kaam |
+| 8 | CH1 tasveer par doosre ka naam/watermark ho toh pehle hi hatao | Agent | Agla kaam |
 | 7 | CH1 static photo ki jagah chalti tasveer; Instagram scene mein dialogue | Agent | Agla kaam |
 | 5 | Asli 60 fps frame-by-frame pilot | Agent | Agla kaam |

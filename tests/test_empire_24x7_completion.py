@@ -264,7 +264,7 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(self.views(lambda *_: self.GOOD)["state"], "REVIEWER_NOT_TRUSTED")
 
     def test_only_a_model_that_catches_the_bad_clip_may_review(self):
-        first, second = review.models()[:2]
+        first, second = review.MODELS[:2]
 
         def ask(clip, _question, _seconds, model):
             bad = clip.name == "control.mp4" and model != first
@@ -274,7 +274,7 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual({v["model"] for v in result["views"].values()}, {second})
 
     def test_a_stand_in_reviewer_must_catch_the_bad_clip_too(self):
-        first, second, third = review.models()[:3]
+        first, second, third = review.MODELS[:3]
         used = []
 
         def ask(clip, _question, _seconds, model):
@@ -287,6 +287,33 @@ class ReviewTests(unittest.TestCase):
         result = self.views(ask)
         self.assertEqual(result["state"], "DONE")
         self.assertEqual([v["model"] for v in result["views"].values()], [first, first, third, third, third])
+
+    def test_an_interrupted_review_carries_on_where_it_stopped(self):
+        kept = {"verdict": "pass", "finding": "seen in the earlier run", "timestamps": [], "model": "old"}
+        asked = []
+
+        def ask(clip, question, _seconds, model):
+            asked.append(question)
+            return {"verdict": "fail"} if clip.name == "control.mp4" else dict(self.GOOD, model=model)
+        with mock.patch.object(review, "control_clip", side_effect=lambda _v, out: out), \
+                mock.patch.object(review, "small_copy", side_effect=lambda _v, out: out):
+            result = review.five_views(Path("x.mp4"), "ch3", 30.0, ask,
+                                       {"picture": kept, "sound": {"verdict": "not_done", "finding": "quota"}})
+        self.assertEqual((result["state"], len(asked)), ("DONE", 5))
+        self.assertEqual(result["views"]["picture"], kept)
+
+    def test_answers_given_under_an_older_rule_do_not_count(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            video, state = Path(tmp) / "v.mp4", Path(tmp) / "s.json"
+            video.write_bytes(b"x")
+            sha = review.av.sha256_file(video)
+            row = {"lane": "ch3", "video": "v", "video_sha256": sha, "ok": False, "review_state": "DONE", "review_note": None,
+                   "views_passed": 5, "gates_passed": 5, "views": {}, "quality_gates": {}, "reviewed_at_utc": "t"}
+            for rule, reused in ((review.RULE - 1, False), (review.RULE, True)):
+                state.write_text(json.dumps({"latest": {"ch3": dict(row, review_rule=rule)}}), encoding="utf-8")
+                with mock.patch.object(review, "review", return_value=dict(row)) as run:
+                    review.one(video, "ch3", None, state)
+                self.assertEqual("earlier" in run.call_args.kwargs, reused)
 
     def test_no_answer_is_not_called_an_untrusted_reviewer(self):
         with self.assertRaisesRegex(RuntimeError, "no_free_model_answered"):

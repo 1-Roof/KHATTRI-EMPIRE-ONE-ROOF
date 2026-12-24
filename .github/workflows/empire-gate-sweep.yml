@@ -88,7 +88,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           set -uo pipefail
-          av() { timeout 900 python3 scripts/av_auto_review.py "$@" || echo "::warning title=AV::$* did not finish"; }
+          av() { timeout 1200 python3 scripts/av_auto_review.py "$@" || echo "::warning title=AV::$* did not finish"; }
           {
             av "$RUNNER_TEMP/av/ch3" --lane ch3 --draft ch3/production/daily/CH3-DAILY-LATEST.json
             av "$RUNNER_TEMP/av/instagram" --lane instagram --draft instagram/production/drafts/IG-DRAFT-001.json
