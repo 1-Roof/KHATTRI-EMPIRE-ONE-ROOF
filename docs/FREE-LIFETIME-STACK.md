@@ -22,6 +22,21 @@ resource**. Cloud backup receipts live in
 | **Gmail** (free) | owner notifications | ₹0 / $0 |
 | **Arena agent sessions + live previews** | free cloud live — the agent works cloud-side; between sessions GitHub Actions carries 24/7 continuity | ₹0 / $0 |
 
+## Added tools (2026-12-24)
+
+`config/empire-tools.json` holds every tool, its fixed version, its licence and the decision.
+`state/empire-tools-proof.json` says which ones did a real job last time; the proof runs every Sunday.
+
+| Decision | Tools |
+|---|---|
+| Added | FreeLLMAPI router, Manim, HyperFrames, Three.js, WhisperX, Blender MCP, Scrapling, and the skills Ponytail, Humanizer, Impeccable, UI UX Pro Max, Diagram Design, Hallmark |
+| Already in use | FFmpeg, Chatterbox |
+| Works, not needed now | MoviePy (needs an unsafe old Pillow), ComfyUI (its models need a GPU) |
+| Needs a GPU | Wan 2.2 |
+| Not added | AudioCraft and Fish Speech (licence of the models), LosslessCut (FFmpeg does it), REA, Last 30 Days, Taste Skill |
+
+Install the four larger skills for a checkout: `python3 scripts/empire_tools.py --skills`.
+
 ## Cloud backups (reused + refreshed 2026-12-18)
 
 - **Google Drive**: `Owner-Safe-Archive-v1.zip` (file `1cmzWgzy87hegIbGrIhfiO7vp7pv5DlTq`,

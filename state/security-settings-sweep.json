@@ -12,8 +12,7 @@
       "security_severity": "medium",
       "tool": "CodeQL",
       "state": "open",
-      "path": "kit-source-v11.23/app/scripts/boot_preflight.py",
-      "line": 303
+      "path": "kit-source-v11.23/app/scripts/boot_preflight.py"
     },
     {
       "number": 35,
@@ -22,8 +21,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "deployment/ch1_ch2_worker/worker.py",
-      "line": 6281
+      "path": "deployment/ch1_ch2_worker/worker.py"
     },
     {
       "number": 34,
@@ -32,8 +30,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "kit-source-v11.23/app/deployment/ch1_ch2_worker/worker.py",
-      "line": 6281
+      "path": "kit-source-v11.23/app/deployment/ch1_ch2_worker/worker.py"
     },
     {
       "number": 33,
@@ -42,8 +39,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "kit-source-v11.23/safe_cleanup.py",
-      "line": 203
+      "path": "kit-source-v11.23/safe_cleanup.py"
     },
     {
       "number": 32,
@@ -52,8 +48,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "scripts/overall_empire_score.py",
-      "line": 798
+      "path": "scripts/overall_empire_score.py"
     },
     {
       "number": 31,
@@ -62,8 +57,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "scripts/owner_intervention_gate.py",
-      "line": 128
+      "path": "scripts/owner_intervention_gate.py"
     },
     {
       "number": 30,
@@ -72,8 +66,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "kit-source-v11.23/app/scripts/laptop_24x7_worker.py",
-      "line": 6281
+      "path": "kit-source-v11.23/app/scripts/laptop_24x7_worker.py"
     },
     {
       "number": 29,
@@ -82,8 +75,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "main.py",
-      "line": 2480
+      "path": "main.py"
     },
     {
       "number": 28,
@@ -92,8 +84,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "scripts/empire_token_lifecycle.py",
-      "line": 587
+      "path": "scripts/empire_token_lifecycle.py"
     },
     {
       "number": 27,
@@ -102,8 +93,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "scripts/ch1_youtube_oauth_consent.py",
-      "line": 195
+      "path": "scripts/ch1_youtube_oauth_consent.py"
     },
     {
       "number": 26,
@@ -112,8 +102,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "scripts/ch1_youtube_oauth_consent.py",
-      "line": 191
+      "path": "scripts/ch1_youtube_oauth_consent.py"
     },
     {
       "number": 25,
@@ -122,8 +111,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "scripts/ch1_youtube_oauth_consent.py",
-      "line": 171
+      "path": "scripts/ch1_youtube_oauth_consent.py"
     },
     {
       "number": 24,
@@ -132,8 +120,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "scripts/ch1_youtube_consent_handoff.py",
-      "line": 243
+      "path": "scripts/ch1_youtube_consent_handoff.py"
     },
     {
       "number": 23,
@@ -142,8 +129,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "scripts/ch1_secrets_dropbox_sync.py",
-      "line": 88
+      "path": "scripts/ch1_secrets_dropbox_sync.py"
     },
     {
       "number": 22,
@@ -152,8 +138,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "tests/test_secret_vault.py",
-      "line": 434
+      "path": "tests/test_secret_vault.py"
     },
     {
       "number": 21,
@@ -162,8 +147,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "tests/test_secret_vault.py",
-      "line": 408
+      "path": "tests/test_secret_vault.py"
     },
     {
       "number": 20,
@@ -172,8 +156,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "tests/test_secret_vault.py",
-      "line": 229
+      "path": "tests/test_secret_vault.py"
     },
     {
       "number": 19,
@@ -182,8 +165,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "tests/test_secret_vault.py",
-      "line": 180
+      "path": "tests/test_secret_vault.py"
     },
     {
       "number": 18,
@@ -192,8 +174,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "tests/test_secret_vault.py",
-      "line": 132
+      "path": "tests/test_secret_vault.py"
     },
     {
       "number": 17,
@@ -202,8 +183,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "tests/test_secret_vault.py",
-      "line": 92
+      "path": "tests/test_secret_vault.py"
     },
     {
       "number": 16,
@@ -212,8 +192,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "deployment/tests/test_ch1_ch2_worker.py",
-      "line": 1304
+      "path": "deployment/tests/test_ch1_ch2_worker.py"
     },
     {
       "number": 15,
@@ -222,8 +201,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "scripts/pillar_owner_approval.py",
-      "line": 135
+      "path": "scripts/pillar_owner_approval.py"
     },
     {
       "number": 14,
@@ -232,8 +210,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "bridge/owner-pairing/bridge_pair.py",
-      "line": 326
+      "path": "bridge/owner-pairing/bridge_pair.py"
     },
     {
       "number": 13,
@@ -242,8 +219,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "tests/test_instagram_cinema_and_resumable.py",
-      "line": 432
+      "path": "tests/test_instagram_cinema_and_resumable.py"
     },
     {
       "number": 12,
@@ -252,8 +228,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "tests/test_cross_channel_quality_and_dedup.py",
-      "line": 1038
+      "path": "tests/test_cross_channel_quality_and_dedup.py"
     },
     {
       "number": 11,
@@ -262,8 +237,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "tests/test_cross_channel_quality_and_dedup.py",
-      "line": 942
+      "path": "tests/test_cross_channel_quality_and_dedup.py"
     },
     {
       "number": 10,
@@ -272,8 +246,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "tests/test_ch2_video_assembler.py",
-      "line": 1807
+      "path": "tests/test_ch2_video_assembler.py"
     },
     {
       "number": 9,
@@ -282,8 +255,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "tests/test_ch2_video_assembler.py",
-      "line": 1768
+      "path": "tests/test_ch2_video_assembler.py"
     },
     {
       "number": 8,
@@ -292,8 +264,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "tests/test_ch2_video_assembler.py",
-      "line": 1723
+      "path": "tests/test_ch2_video_assembler.py"
     },
     {
       "number": 7,
@@ -302,8 +273,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "tests/test_ch2_video_assembler.py",
-      "line": 1587
+      "path": "tests/test_ch2_video_assembler.py"
     },
     {
       "number": 6,
@@ -312,8 +282,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "tests/test_ch2_video_assembler.py",
-      "line": 1502
+      "path": "tests/test_ch2_video_assembler.py"
     },
     {
       "number": 5,
@@ -322,8 +291,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "tests/test_ch2_video_assembler.py",
-      "line": 881
+      "path": "tests/test_ch2_video_assembler.py"
     },
     {
       "number": 4,
@@ -332,8 +300,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "scripts/empire_token_lifecycle.py",
-      "line": 232
+      "path": "scripts/empire_token_lifecycle.py"
     },
     {
       "number": 3,
@@ -342,8 +309,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "scripts/one_roof_keepalive.py",
-      "line": 48
+      "path": "scripts/one_roof_keepalive.py"
     },
     {
       "number": 2,
@@ -352,8 +318,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "dashboard/animatic-review.html",
-      "line": 21
+      "path": "dashboard/animatic-review.html"
     },
     {
       "number": 1,
@@ -362,8 +327,7 @@
       "security_severity": "high",
       "tool": "CodeQL",
       "state": "open",
-      "path": "dashboard/animatic-review-v1.html",
-      "line": 21
+      "path": "dashboard/animatic-review-v1.html"
     }
   ],
   "code_scanning_alerts_by_rule": {
@@ -375,11 +339,11 @@
     "js/xss-through-dom": 2
   },
   "secret_scanning_open_alerts": "unavailable_to_workflow_token",
-  "code_scanning_analyses": 312,
+  "code_scanning_analyses": 305,
   "code_scanning_tools": [
     "CodeQL"
   ],
-  "latest_analysis_at": "2026-12-24T14:48:52Z",
+  "latest_analysis_at": "2026-12-24T11:19:34Z",
   "active_rulesets": [
     "main-protection"
   ],

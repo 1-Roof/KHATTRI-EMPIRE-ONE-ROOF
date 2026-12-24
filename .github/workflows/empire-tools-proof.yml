@@ -8,8 +8,6 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "25 3 * * 0"
-  push:
-    branches: [arena/d436ed1d-khattri-empire-one-roof]
 
 permissions:
   contents: read

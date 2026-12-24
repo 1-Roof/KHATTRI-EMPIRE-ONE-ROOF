@@ -1,8 +1,5 @@
 {
   "not_pinned_because_not_present": [
-    "gemini (no adapter file yet)",
-    "groq (no adapter file yet)",
-    "github models (no adapter file yet)",
     "hugging face hub (no uploader yet)",
     "supabase / neon (no database code yet)"
   ],
@@ -151,14 +148,15 @@
     },
     {
       "tool": "freellmapi",
-      "role": "optional last hop of scripts/free_llm_adapter.py and the brain chain: self-hosted OpenAI-compatible gateway over ~87 free-tier LLM providers with automatic failover",
-      "pin": "tashfeenahmed/freellmapi @ dc8228cd45f498ffe37f20920af480207cc3745e (reviewed 2026-12-12)",
+      "role": "router over many free LLM providers; scripts/free_router.py starts it on the runner when no hosted brain answers, with OVHcloud (no account needed) switched on",
+      "pin": "tashfeenahmed/freellmapi @ 065ea94338edc4e84f9dd6c3c72fa118e2278d6c (reviewed 2026-12-24)",
       "card_required": false,
       "locked_in": [
-        "scripts/free_llm_adapter.py"
+        "scripts/free_llm_adapter.py",
+        "scripts/free_router.py"
       ],
       "licence": "MIT",
-      "verified": "inert unless FREELLMAPI_URL is set; review found no telemetry, opt-in update check, AES-256-GCM local key storage and unified-key auth on /v1; upstream CI green; 2606 unit tests passed in sandbox (DB-dependent tests skipped: native better-sqlite3 prebuild blocked by sandbox egress, runs fully under upstream CI/Docker)"
+      "verified": "gave a real answer without any key on 2026-12-24 (state/empire-tools-proof.json); inert unless FREELLMAPI_URL is set; review found no telemetry, opt-in update check, AES-256-GCM local key storage and unified-key auth on /v1; upstream CI green; 2606 unit tests passed in sandbox (DB-dependent tests skipped: native better-sqlite3 prebuild blocked by sandbox egress, runs fully under upstream CI/Docker)"
     }
   ],
   "purpose": "Lifetime pin of every free tool this empire depends on: version, where it is locked, and whether a paid card is ever required.",
