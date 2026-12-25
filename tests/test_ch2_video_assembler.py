@@ -1508,7 +1508,7 @@ class OpenverseFetchLadderTests(unittest.TestCase):
                     ).encode("utf-8"))
                 return _Resp(_json.dumps(
                     {"results": [{"url": "https://example.invalid/p.jpg",
-                                  "title": "A lone silhouette under a streetlight"}],
+                                  "title": "A lone silhouette under a streetlight", "license": "cc0"}],
                      "result_count": 1}
                 ).encode("utf-8"))
             return _Resp(b"y" * 20_000)
@@ -1556,6 +1556,97 @@ class OpenverseFetchLadderTests(unittest.TestCase):
         self.assertIn("rc=0", joined)
         self.assertIn("streetlight", joined)
 
+    def test_openverse_license_enforced_client_side(self):
+        """Mixed-license page: CC-BY never downloads, CC0 does; no server filter.
+
+        The 2026-12-25 CH1 produce diag starved 7/8 scenes because the
+        server-side `license=cc0,pdm` param answered rc=0 on every rung.
+        Rights are now enforced on each result's own `license` field --
+        same accepted set, fail-closed -- even when the BY result is the
+        better textual match and would rank first.
+        """
+        from scripts import empire_studio_assets as studio
+        import json as _json
+        from urllib.parse import urlparse, parse_qs
+
+        fetched: list[str] = []
+        search_urls: list[str] = []
+
+        class _Resp:
+            def __init__(self, payload: bytes):
+                self._payload = payload
+
+            def read(self, size: int = -1) -> bytes:
+                return self._payload if size is None or size < 0 else self._payload[:size]
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc) -> bool:
+                return False
+
+        def fake_urlopen(req, timeout=0):
+            url = getattr(req, "full_url", str(req))
+            if urlsplit(url).hostname == "api.openverse.org":
+                search_urls.append(url)
+                return _Resp(_json.dumps({
+                    "results": [
+                        {"url": "https://example.invalid/by.jpg",
+                         "title": "Lone silhouette standing under flickering streetlight",
+                         "license": "by"},
+                        {"url": "https://example.invalid/cc0.jpg",
+                         "title": "Silhouette in streetlight rain",
+                         "license": "cc0"},
+                    ],
+                    "result_count": 2,
+                }).encode("utf-8"))
+            fetched.append(url)
+            return _Resp(b"y" * 20_000)
+
+        with mock.patch.object(studio.urllib.request, "urlopen",
+                               side_effect=fake_urlopen), \
+             mock.patch.object(studio, "_validate_and_fit_image",
+                               return_value=True):
+            out = studio._fetch_openverse_image("lone silhouette streetlight")
+        self.assertIsNotNone(out)
+        self.assertEqual(fetched, ["https://example.invalid/cc0.jpg"])
+        qs = parse_qs(urlparse(search_urls[0]).query)
+        self.assertNotIn("license", qs)
+        self.assertEqual(qs["page_size"], ["40"])
+
+    def test_openverse_all_unlicensed_results_fail_closed(self):
+        """BY-only / license-less pages: no download, honest failure tag."""
+        from scripts import empire_studio_assets as studio
+        import json as _json
+
+        class _Resp:
+            def read(self) -> bytes:
+                return _json.dumps({
+                    "results": [
+                        {"url": "https://example.invalid/a.jpg",
+                         "title": "Lone silhouette streetlight", "license": "by"},
+                        {"url": "https://example.invalid/b.jpg",
+                         "title": "Streetlight rain alley"},  # no license field
+                    ],
+                    "result_count": 2,
+                }).encode("utf-8")
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc) -> bool:
+                return False
+
+        studio._FETCH_FAILURES.clear()
+        with mock.patch.object(studio.urllib.request, "urlopen",
+                               return_value=_Resp()):
+            out = studio._fetch_openverse_image("lone silhouette streetlight")
+        self.assertIsNone(out)
+        joined = " | ".join(studio._FETCH_FAILURES)
+        studio._FETCH_FAILURES.clear()
+        self.assertIn("openverse:no_cc0_pdm_results", joined)
+        self.assertIn("lawful=0", joined)
+
     def test_openverse_rejects_off_domain_flag_results(self):
         """A flag/protest photograph is never eligible for a CH1 scene.
 
@@ -1589,9 +1680,9 @@ class OpenverseFetchLadderTests(unittest.TestCase):
                 return _Resp(_json.dumps({
                     "results": [
                         {"url": "https://example.invalid/flag.jpg",
-                         "title": "National flag protest march"},
+                         "title": "National flag protest march", "license": "cc0"},
                         {"url": "https://example.invalid/clean.jpg",
-                         "title": "A crowd of people gathering together"},
+                         "title": "A crowd of people gathering together", "license": "cc0"},
                     ],
                     "result_count": 2,
                 }).encode("utf-8"))
@@ -1725,9 +1816,9 @@ class OpenverseFetchLadderTests(unittest.TestCase):
                 return _Resp(_json.dumps({
                     "results": [
                         {"url": "https://example.invalid/fashion.jpg",
-                         "title": "Fashion models work the runway"},
+                         "title": "Fashion models work the runway", "license": "cc0"},
                         {"url": "https://example.invalid/anthropic.jpg",
-                         "title": "Anthropic boss at the office"},
+                         "title": "Anthropic boss at the office", "license": "cc0"},
                     ],
                     "result_count": 2,
                 }).encode("utf-8"))
@@ -1769,7 +1860,7 @@ class OpenverseFetchLadderTests(unittest.TestCase):
             if urlsplit(url).hostname == "api.openverse.org":
                 return _Resp(_json.dumps({
                     "results": [{"url": "https://example.invalid/any.jpg",
-                                 "title": "no overlap here"}],
+                                 "title": "no overlap here", "license": "cc0"}],
                     "result_count": 1,
                 }).encode("utf-8"))
             fetched.append(url)
@@ -1808,10 +1899,10 @@ class OpenverseFetchLadderTests(unittest.TestCase):
             if urlsplit(url).hostname == "api.openverse.org":
                 return _Resp(_json.dumps({
                     "results": [
-                        {"url": "https://example.invalid/incidental.jpg"},
+                        {"url": "https://example.invalid/incidental.jpg", "license": "cc0"},
                         {"url": "https://example.invalid/on-topic.jpg",
                          "title": "Crowd gathered in social proof",
-                         "tags": [{"name": "crowd"}]},
+                         "tags": [{"name": "crowd"}], "license": "cc0"},
                     ],
                     "result_count": 2,
                 }).encode("utf-8"))
@@ -1836,9 +1927,9 @@ class OpenverseFetchLadderTests(unittest.TestCase):
                 return _json.dumps({
                     "results": [
                         {"url": "https://example.invalid/a.jpg",
-                         "title": "War protest banner"},
+                         "title": "War protest banner", "license": "cc0"},
                         {"url": "https://example.invalid/b.jpg",
-                         "description": "soldiers and rifles"},
+                         "description": "soldiers and rifles", "license": "cc0"},
                     ],
                     "result_count": 2,
                 }).encode("utf-8")

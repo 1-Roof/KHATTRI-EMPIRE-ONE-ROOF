@@ -826,6 +826,19 @@ def _openverse_query_ladder(q: str) -> list[str]:
     return out
 
 
+# The only marks this pipeline may use: no attribution burden, no account,
+# no licence fee. Enforced client-side on the returned field (see
+# _fetch_openverse_image) -- a missing or unfamiliar license is NOT cleared.
+_OPENVERSE_LAWFUL_LICENSES = frozenset({"cc0", "pdm"})
+
+
+def _openverse_lawful(pick: Any) -> bool:
+    """True only for CC0 / public-domain Openverse results (fail-closed)."""
+    if not isinstance(pick, dict):
+        return False
+    return str(pick.get("license") or "").strip().casefold() in _OPENVERSE_LAWFUL_LICENSES
+
+
 def _fetch_openverse_image(query: str, variant: int = 0, timeout: float = 20.0) -> bytes | None:
     """Real, freely-licensed photographs from the Openverse API (no key).
 
@@ -833,7 +846,14 @@ def _fetch_openverse_image(query: str, variant: int = 0, timeout: float = 20.0) 
     channel kharab karega") and Pollinations is paywalled (http402), so the
     scene pipeline needs a real-photo leg that is free, needs no account, and
     carries no attribution burden: only CC0 and public-domain marks are
-    requested. `variant` rotates which acceptable result is taken so
+    accepted. Enforcement is client-side on each result's own `license`
+    field (fail-closed on a missing/unrecognised license), NOT the
+    server-side `license` filter param: the 2026-12-25 CH1 produce diag
+    measured `result_count=0` on every ladder rung with the server filter
+    in place (7/8 long scenes missed -> single-picture QC refusal), while
+    the phrases themselves are ordinary photo subjects. Same accepted
+    rights set, no dependence on server filter semantics. `variant`
+    rotates which acceptable result is taken so
     consecutive scenes built on the same backdrop still get different
     photographs instead of the first one every time. Every candidate goes
     through the same download validator as the other legs.
@@ -848,11 +868,14 @@ def _fetch_openverse_image(query: str, variant: int = 0, timeout: float = 20.0) 
         return None
     results: list[Any] = []
     last_evidence = ""
+    saw_results = False
     for search_q in _openverse_query_ladder(q):
+        # No server-side license param: rights are enforced on the returned
+        # `license` field below (_openverse_lawful), and page_size40 keeps a
+        # lawful pool available after that client-side filter.
         params = urllib.parse.urlencode({
             "q": search_q[:120],
-            "license": "cc0,pdm",
-            "page_size": "20",
+            "page_size": "40",
             "mature": "false",
         })
         api_url = f"https://api.openverse.org/v1/images/?{params}"
@@ -864,13 +887,18 @@ def _fetch_openverse_image(query: str, variant: int = 0, timeout: float = 20.0) 
             _note_fetch_failure(f"openverse:http{getattr(exc, 'code', 0) or 'x'}")
             return None
         chunk = doc.get("results") if isinstance(doc, dict) else None
-        if isinstance(chunk, list) and chunk:
-            results = chunk
-            break
         count = doc.get("result_count") if isinstance(doc, dict) else "?"
-        last_evidence = f"q={search_q[:40]!r} rc={count}"
+        lawful = [p for p in chunk if _openverse_lawful(p)] if isinstance(chunk, list) else []
+        saw_results = saw_results or bool(chunk)
+        if lawful:
+            results = lawful
+            break
+        last_evidence = f"q={search_q[:40]!r} rc={count} lawful=0"
     if not results:
-        _note_fetch_failure(f"openverse:empty_results {last_evidence}".strip())
+        # Results arrived but none carried a usable mark: say so instead of
+        # blaming an empty index -- the fix for each failure is different.
+        tag = "openverse:no_cc0_pdm_results" if saw_results else "openverse:empty_results"
+        _note_fetch_failure(f"{tag} {last_evidence}".strip())
         return None
     ranked = _rank_openverse_results(results, q)
     if not ranked:
