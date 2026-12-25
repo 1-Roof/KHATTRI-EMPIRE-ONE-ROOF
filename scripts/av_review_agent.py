@@ -52,6 +52,15 @@ def ffmpeg_exe() -> str:
         raise RuntimeError("no real ffmpeg decoder available (install imageio-ffmpeg)") from exc
 
 
+def _display_path(path: Path) -> str:
+    """Repo-relative display path when possible; absolute otherwise.
+
+    --out may legally point outside the repo (CI temp dirs); recording the
+    evidence must never crash because of where the caller put the sheets.
+    """
+    return str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
+
+
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as fh:
@@ -102,7 +111,7 @@ def dense_sheets(ff: str, video: Path, out: Path, seconds: float, frames: int, c
             draw.text((x + 4, y + 3), f"t={ts:.2f}s  frame#{idx}", fill=(240, 240, 240))
         sheet_path = out / f"visual-sheet-{s + 1}.jpg"
         sheet.save(sheet_path, quality=88)
-        sheets.append({"path": str(sheet_path.relative_to(ROOT)), "sha256": sha256(sheet_path),
+        sheets.append({"path": _display_path(sheet_path), "sha256": sha256(sheet_path),
                        "frames": len(chunk), "cell_px": [w, h]})
     shutil.rmtree(tmp, ignore_errors=True)
     return sheets, changes
@@ -163,7 +172,7 @@ def audio_evidence(ff: str, video: Path, out: Path, has_audio: bool) -> dict | N
     dr.line([(0, wave_top + 130), (W, wave_top + 130)], fill=(90, 90, 90))
     img_path = out / "audio-full-evidence.png"
     chart.save(img_path)
-    return {"path": str(img_path.relative_to(ROOT)), "sha256": sha256(img_path),
+    return {"path": _display_path(img_path), "sha256": sha256(img_path),
             "decoded_seconds": round(dur, 2), "peak_dbfs": round(peak_db, 2),
             "active_audio_spans": spans,
             "human_listening_status": "REQUIRED_UNVERIFIED"}
@@ -199,7 +208,7 @@ def main() -> int:
     evidence = {
         "schema": "ONE_ROOF_REAL_AV_AGENT_EVIDENCE_V1",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-        "video": str(video.relative_to(ROOT)) if video.is_relative_to(ROOT) else str(video),
+        "video": _display_path(video),
         "video_sha256": vsha,
         "lane": a.lane,
         "ffmpeg": ff,
@@ -220,7 +229,7 @@ def main() -> int:
     ev_path.write_text(json.dumps(evidence, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({"ok": not mfail, "video_sha256": vsha, "seconds": m["seconds"],
                       "machine_failures": mfail, "sheets": [s["path"] for s in sheets],
-                      "audio": audio["path"] if audio else None, "evidence": str(ev_path.relative_to(ROOT))}, indent=2))
+                      "audio": audio["path"] if audio else None, "evidence": _display_path(ev_path)}, indent=2))
     return 1 if mfail else 0
 
 
