@@ -1,0 +1,39 @@
+{
+  "schema": "ONE_ROOF_DUPLICATE_CLEANUP_EVIDENCE_V1",
+  "created_at_utc": "2026-12-25T15:30:00Z",
+  "owner_order": "duplicates verified hone par kachra saaf (recoverable trash only, canonical untouched)",
+  "task": "Drive Clean MD.md x3 duplicate set - verify + clear redundant copies",
+  "verification": {
+    "method": "download_file x3 + byte size + md5 fingerprint; all 3 copies byte-identical to each other",
+    "copy_size_bytes": 570808,
+    "md5_all": "95b6d42513a99abbed1d6d4778ed7275",
+    "all_three_copies_identical_to_each_other": true,
+    "canonical_copy_kept": {
+      "id": "1rOuahUcmEjPVha5nis78E3UZesalMEre",
+      "name": "Clean MD.md",
+      "mime_type": "text/plain",
+      "modified_time": "2026-12-25T05:56:05.344Z",
+      "size_bytes": 570808,
+      "note": "clean Markdown starting point; proper name + text/plain = canonical"
+    }
+  },
+  "redundant_copies_trashed_recoverable": [
+    {
+      "id": "1QmfR7nOtWFHKsFsFUxfWtKHdQp3XVXa3",
+      "name": "File - 2026-12-25T05:08:18.821Z",
+      "mime_type": "application/octet-stream",
+      "modified_time": "2026-12-25T05:08:20.810Z",
+      "reason": "identical to canonical copy, auto-named octet-stream duplicate"
+    },
+    {
+      "id": "1EtLVnhpQpZUWI3VQe2IsW-ABJ0BwOkhp",
+      "name": "File - 2026-12-25T05:07:27.323Z",
+      "mime_type": "application/octet-stream",
+      "modified_time": "2026-12-25T05:07:29.058Z",
+      "reason": "identical to canonical copy, oldest auto-named octet-stream duplicate"
+    }
+  ],
+  "policy": "recoverable trash only; never permanent purge; canonical original untouched; publishing unchanged",
+  "publish_authorized": false,
+  "cloud_mutation_other_than_trash": false
+}
