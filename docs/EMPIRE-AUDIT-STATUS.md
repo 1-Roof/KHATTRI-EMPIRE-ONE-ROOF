@@ -1599,3 +1599,22 @@ Run 28 ki eklauti pending cheez thi: `state/ch3-frame-evidence/source-first-fram
 | Size | 181,499 B | 181,499 B | ✅ |
 
 Yeh tar pehle se Drive (`1BLFeXU3l0OMZ_lo5uH4xNz5unvpCKHf8`) + Dropbox (`GC-SKELETON81-20261225`) verified hai, restore-check 0/81 mismatch. **Status: CLOSED** — data-safety ke liye alag loose upload nahi chahiye. seema imandaari se: Gate A instrument loose uploads ko nahi ginta (Run 27/28 note), isliye Gate A chain (quarantine → checker → history) Chat 2 ka alag bada step abhi baaki hai; yeh closure sirf is ek pending file ka hai. Baaki pending wahi owner-gated list (§9.10) — koi badlav nahi. Publish OFF.
+
+### 9.12 Gate A fresh run post-purge — PASS vs skeleton81 backup rev (2026-12-25)
+
+Delete-gates chain (§9.7) ka checker step is run mein chalaya gaya — pehli baar wave-2 purge ke baad is branch par. Tool: `scripts/public_private_boundary_audit.py` (read-only).
+
+| Backup rev | Coverage | Strict |
+|---|---|---|
+| `069fe82b` (Dec-23 Drive backup, purana default) | SAME 16 / DIFF 0 / **MISSING 1** — `toonbaazi/output/tb-s01e01/voice-auditions/PROFESSOR-voice08-audition.mp3` (Dec-23 ke baad bana kept-bound file) | rc=2 INCOMPLETE |
+| `aba6b476` (skeleton81 tar wala rev — Drive+Dropbox verified, restore-check 0/81) | **SAME 17 / DIFF 0 / MISSING 0 — VERDICT: COMPLETE** | **rc=0 PASS** |
+
+HEAD media inventory aaj: video 0, audio 3 (0.14 MB), image 3 (1.64 MB), notebook 3, archive 8 — total 17, sab backup rev mein preserved.
+
+**Chain status (decision rule §9.7: chaaron pass → delete; ek fail → hold):**
+- **Gate A ✅ PASS** — upar wala fresh run (skeleton81 rev). Purana Dec-23 rev stale tha; instrument ka `--backup` isi liye hai.
+- **Gate B ❌ hold (by design):** purged 75 paths abhi tracked tree ke **57 files** mein referenced hain (75/75) — par saare restore-guarded existence checks hain (code/tests post-purge green iska saboot). Strict "0 refs" definition restore-by-design se takrata hai — B ka faisla owner-side definition par baaki, agents guard code nahi todete.
+- **Gate C ✅ tree-level done, merge pending:** quarantine = wave-2 purge commit `13db7a42` (75 git-rm); gated PR #883 merge owner scope-pin par hai.
+- **Gate D ❌ pending:** CI absence checker PR par — owner pin ke bina `scoped-target-metadata` fail by design.
+
+Result: **hold** — aage koi delete nahi jab tak B-definition + PR merge owner side se na ho. Publish OFF, koi badlav nahi.
