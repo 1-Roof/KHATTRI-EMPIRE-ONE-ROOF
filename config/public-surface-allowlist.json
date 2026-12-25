@@ -128,13 +128,6 @@
       "sha256": "7c37670d1e04cd94d883c5bdcecffcd00798248fb669accbd5304e804b861404",
       "reason": "Detector pattern table literal for the R1 project-number gate; not secret material (identifiers only).",
       "acknowledged_by": "2026-12-18 R1 public-surface gate extension"
-    },
-    {
-      "path": "toonbaazi/colab/ch2_iphone_oauth_token.ipynb",
-      "type": "gcp_project_number",
-      "sha256": "7c37670d1e04cd94d883c5bdcecffcd00798248fb669accbd5304e804b861404",
-      "reason": "OUT-frozen colab OAuth helper references the live OAuth CLIENT_ID (identifier, not a secret -- client ids are public in every auth URL). R2 bootstrap relocates the notebook to private storage.",
-      "acknowledged_by": "2026-12-18 R1 public-surface gate extension"
     }
   ]
 }

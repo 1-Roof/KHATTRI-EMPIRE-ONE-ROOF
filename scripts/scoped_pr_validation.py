@@ -659,7 +659,8 @@ BOOTSTRAP_REMOVABLE_PATHS = frozenset({
     'toonbaazi/colab/meta_iphone_token.ipynb',
     'OVERALL-AUTO-AUDIT-STATUS.md',
     'EXACT-HEAD-CONTROL-REVIEW-ATTESTATION.md',
-    'PINNED-PATH-POLICY-REVIEW-VERIFIED-METADATA.md',
+    'PINNED-PATH-POLICY-REVIEW-VERIFIED-METADATA.md',    'toonbaazi/colab/ch2_iphone_oauth_token.ipynb',
+
 })
 
 # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
