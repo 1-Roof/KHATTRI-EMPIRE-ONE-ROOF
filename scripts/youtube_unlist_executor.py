@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail-closed, single-video YouTube unlisting for the two authorized IDs.
+"""Fail-closed, single-video YouTube unlisting for the authorized IDs pinned in TARGET_VIDEO_IDS.
 
 The default invocation is a network-free dry-run. A live execution requires
 an exact per-video workflow confirmation phrase, the pinned CH1 channel, a
@@ -72,6 +72,23 @@ TARGET_VIDEO_IDS = frozenset({
     "k1ku4h14FOY",
     "rNgR4a5RaR8",
     "9l1_gG0DRJU",
+    # 2026-12-25 owner unlist order (publish OFF): CH1 published-take residuals
+    # (state/ch1-published-takes.json) absent from the Dec-21 verified allowlist,
+    # fetch-verified Public on 2026-12-25. No per-video independent quality pass
+    # recorded; unlist is reversible and view-preserving. See docs/UNLIST-REGISTER-2026-12-25.md.
+    "2zrlYXfqejs",
+    "APOrlUeXuxo",
+    "AUTDzFZeVZM",
+    "HgUTW3OpU6A",
+    "I-OjAdTl3rE",
+    "OTRPK6pNGJc",
+    "UPe3fPPZm6w",
+    "ViwePNy8wtk",
+    "X3BenDz7SBM",
+    "iEr9xmbFd3Y",
+    "kLoz-2VLOS8",
+    "nPEdTeUvea8",
+    "yWFFj2DAuM0",
 })
 # YouTube's read-after-write on videos.list can lag the accepted update:
 # run 49009018611 applied the unlist (proven by the later idempotent receipt

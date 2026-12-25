@@ -629,7 +629,7 @@ def render_markdown(score: dict[str, Any]) -> str:
         "|---|---|---|",
         f"| 🏗️ Build health | **{_fmt(numbers['build_percent'])}** | code, gates, tests theek hain? |",
         f"| 🎯 Mission | **{_fmt(numbers['mission_percent'])}** | business goal pura hua? |",
-        f"| ⚡ Live 24/7 | **{_fmt(numbers['live_24x7_percent'])}** | kitni lanes bina laptop chali aur pass hui? (free schedule, guarantee nahi) |",
+        f"| ⚡ Lane readiness — NOT LIVE (publish OFF) | **{_fmt(numbers['live_24x7_percent'])}** | kitni lanes ke paas fresh evidence hai? **Kuch bhi live/published nahi hai — publishing OFF hai jab tak owner alag GO na de.** (free schedule, guarantee nahi) |",
         "",
         "Numbers alag hain kyunki sawaal alag hain. Koi bhi number doosre ko replace nahi karta.",
         "",
@@ -657,7 +657,7 @@ def render_markdown(score: dict[str, Any]) -> str:
         "## Cloud",
         "",
         f"- endpoint: `{cloud.get('endpoint')}`",
-        f"- container live: `{cloud.get('container_live')}`",
+        f"- container reachable (service check only; NOT LIVE / publish OFF): `{cloud.get('container_live')}`",
         f"- contracts valid: `{cloud.get('contracts_valid')}`",
         f"- state: `{cloud.get('state')}`",
         f"- observed: `{cloud.get('observed_at_utc')}`",
@@ -665,7 +665,7 @@ def render_markdown(score: dict[str, Any]) -> str:
         "",
         "## Channels",
         "",
-        "| Channel | Live state | Reason if blocked | Evidence |",
+        "| Channel | Lane state (publish OFF) | Reason if blocked | Evidence |",
         "|---|---|---|---|",
     ]
     for row in score["lanes"]:

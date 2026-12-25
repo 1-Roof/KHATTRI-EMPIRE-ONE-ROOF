@@ -142,7 +142,7 @@ def build() -> dict:
         state = _load(evidence)
         file_age = evidence_age(state, ROOT / evidence) if (evidence and state) else None
         fresh = file_age is not None and 0 <= file_age <= FRESH_AFTER.total_seconds()
-        # A lane that is scheduled and produced fresh evidence inside a day is live.
+        # A lane that is scheduled and produced fresh evidence inside a day counts as evidence-ready (NOT LIVE — publish OFF).
         if wired and fresh:
             status = "LIVE"
         elif wired:
@@ -186,7 +186,7 @@ def render(doc: dict) -> str:
         "# WORKFLOW HEARTBEAT — what runs without you",
         "",
         f"Generated `{doc['generated_at_utc']}`  ·  "
-        f"**{doc['lanes_passed']}/{doc['lanes_total']} lanes live = {doc['percent']}%**",
+        f"**{doc['lanes_passed']}/{doc['lanes_total']} lanes with fresh evidence (NOT LIVE — publish OFF) = {doc['percent']}%**",
         "",
         "A lane is LIVE only if its scheduled workflow exists **and** its own state file is "
         "fresher than 24 hours. Scheduled but silent is not live.",

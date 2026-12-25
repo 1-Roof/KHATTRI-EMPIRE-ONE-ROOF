@@ -1,6 +1,6 @@
 # Scoreboard — one page, no black boxes
 
-Generated: `2026-12-25T16:40:45+00:00`
+Generated: `2026-12-25T21:05:13+00:00`
 
 ## Three numbers, three different questions
 
@@ -8,7 +8,7 @@ Generated: `2026-12-25T16:40:45+00:00`
 |---|---|---|
 | 🏗️ Build health | **100%** | code, gates, tests theek hain? |
 | 🎯 Mission | **58%** | business goal pura hua? |
-| ⚡ Live 24/7 | **94.7%** | kitni lanes bina laptop chali aur pass hui? (free schedule, guarantee nahi) |
+| ⚡ Lane readiness — NOT LIVE (publish OFF) | **100.0%** | kitni lanes ke paas fresh evidence hai? **Kuch bhi live/published nahi hai — publishing OFF hai jab tak owner alag GO na de.** (free schedule, guarantee nahi) |
 
 Numbers alag hain kyunki sawaal alag hain. Koi bhi number doosre ko replace nahi karta.
 
@@ -33,7 +33,7 @@ CH2 review: **8/15** checks pass · master videos in repo: **0**
 ## Cloud
 
 - endpoint: `https://youtube-uploader-qbs4.onrender.com/one-roof`
-- container live: `True`
+- container reachable (service check only; NOT LIVE / publish OFF): `True`
 - contracts valid: `True`
 - state: `ONE_ROOF_CONTRACTS_VALID_NOT_LIVE`
 - observed: `2026-12-25T13:26:25.941129Z`
@@ -41,7 +41,7 @@ CH2 review: **8/15** checks pass · master videos in repo: **0**
 
 ## Channels
 
-| Channel | Live state | Reason if blocked | Evidence |
+| Channel | Lane state (publish OFF) | Reason if blocked | Evidence |
 |---|---|---|---|
 | YouTube — unfortunately human | `OWNER_PROTECTED_STATUS_ONLY` | — | approved=328 pending=0 rejected=0 |
 | YouTube — Toonbaazi | `BLOCKED_OPERATIONAL` | existing_pre_render_gate_pending_or_failed | stage=pre_render_gates at 2026-12-25T14:16:49.680621+00:00 |

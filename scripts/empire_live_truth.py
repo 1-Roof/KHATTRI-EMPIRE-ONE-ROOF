@@ -201,7 +201,7 @@ def amend(doc: dict[str, Any], fetch: Callable[[str], list[dict[str, Any]]],
 def render(doc: dict[str, Any]) -> str:
     lines = ["# WORKFLOW HEARTBEAT — what runs without you", "",
              f"Generated `{doc['run_history_checked_at_utc']}`  ·  "
-             f"**{doc['lanes_passed']}/{doc['lanes_total']} lanes live = {doc['percent']}%**", "",
+             f"**{doc['lanes_passed']}/{doc['lanes_total']} lanes with fresh evidence (NOT LIVE — publish OFF) = {doc['percent']}%**", "",
              doc["truth"], "",
              "| Lane | Status | Last finished run | Runs in 24h | Longest silence that touched the last 24h |",
              "|---|---|---|---|---|"]
