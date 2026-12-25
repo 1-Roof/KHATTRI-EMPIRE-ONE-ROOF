@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "16564930e942-1",
-      "topic": "Seven-spacecraft observatory to study plasma universe #Shorts",
-      "observed_at_utc": "2026-12-25T11:09:05+00:00",
-      "source_url": "https://www.esa.int/articles/about-us/directorates/science/seven-spacecraft-observatory-to-study-plasma-universe",
+      "signal_id": "7a3d07230d13-1",
+      "topic": "Giant galaxies may grow in popcorn-like bursts, radio images suggest #Shorts",
+      "observed_at_utc": "2026-12-25T16:28:44+00:00",
+      "source_url": "https://phys.org/news/2026-12-giant-galaxies-popcorn-radio-images.html",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "16564930e9428dd2010a2e557a20e646e41db068459cf76af618e63456ac2a28",
+      "snapshot_sha256": "7a3d07230d138372fda81313a494eb8d2a284c68ad59121dc9c4b664812f7767",
       "evidence_state": "hash_bound_snapshot"
     },
     {
