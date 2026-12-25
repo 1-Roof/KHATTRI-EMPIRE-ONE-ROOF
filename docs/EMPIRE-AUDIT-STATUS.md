@@ -126,7 +126,7 @@ Owner → AI brain / assistant → orchestrator → agents.
 | 24/7 orchestrator | Duty baantna | Haan | Schedule par chalta hai (run 51436116356). 24/7 guarantee nahi | `.github/workflows/empire-agent-dispatch.yml` | Free tier par run chhoot sakte hain | Partial | 0 |
 | Master Brain | Chain ki jaanch | Haan | FAIL=0 | `scripts/brain_chain_proof.py` | — | Done | 100 |
 | Lead agent | Kaam ka faisla | Haan | Naam likhe hain; faisle ka alag record nahi mila | `config/pod-lead-crosswalk.json` | NASA par lead ka likha faisla | Sirf Likha | 0 |
-| Duty agents (research, script, design, A/V) | 46 kaam | Haan | 7 lane ke script chalte hain; 46 alag chalte agents ka saboot nahi | `config/channel-agent-teams.json` (6 team) | Har role ka alag saboot | Partial | 0 |
+| Duty agents (research, script, design, A/V) | 44 kaam | Haan | 7 lane ke script chalte hain; 44 alag chalte workers ka alag saboot nahi | `config/channel-agent-teams.json` (6 team) | Har role ka alag saboot | Partial | 0 |
 | Gate / tier / premium agents | Quality rokna | Haan | CH2 ko asal mein roka | run 51335568884 | — | Done | 100 |
 | A/V review agents (5 + 5 gates) | Dekh-sun kar jaanch | Haan | Har 6 ghante chalte hain aur asli kami pakadte hain. Paanchon view ek hi free AI family ke hain, insaan nahi | `state/av-auto-review.json` | Koi video abhi 5 + 5 pass nahi; Facebook ka video nahi | Partial | 0 |
 | Bug-fix / error-fix agents | Galti theek | Haan | Alag chalne ka saboot nahi | — | Saboot | Sirf Likha | 0 |
@@ -1618,3 +1618,17 @@ HEAD media inventory aaj: video 0, audio 3 (0.14 MB), image 3 (1.64 MB), noteboo
 - **Gate D ❌ pending:** CI absence checker PR par — owner pin ke bina `scoped-target-metadata` fail by design.
 
 Result: **hold** — aage koi delete nahi jab tak B-definition + PR merge owner side se na ho. Publish OFF, koi badlav nahi.
+
+### 9.13 Video next hissa — review safety taala + counts ek-jagah fix + cloud shift proof (2026-12-25)
+
+**1) Publish safety review (taala):** `config/owner-publish-lock.json` state **LOCKED** (2026-12-22), saare 5 lanes `authorized:false` (ch1/ch2/ch3/facebook/instagram). `owner_publish_lock.evaluate(lane)` har lane par `LOCKED_BY_OWNER / authorized:false` — owner GO bina publish/upload/live impossible, fail-closed. Drift audit + lock tests is run mein dobara green: **40 passed** (7 gates, publishers credentials se pehle lock consult karte hain — static-analysis seema ke saath, §9.10 jaisa hi). Delivery gates fail-closed (readiness/gate withholds §9.10–9.12 mein recorded). Taala pehle se set tha; is run mein review karke saboot dobara naapa — koi lane khula nahi mila, koi badlav nahi chahiye tha.
+
+**2) Counts ek jagah fix (322+200+44):** §3 table ke "46 kaam / 46 alag chalte agents" dono cells **44** kar diye (is commit mein) — ab poore doc mein ek hi sahi count hai: roster **322** roles (har role duty+gates, §9.10 verified), **200** elastic ceiling (agent-authority-matrix totals), channel workers **44** (6 teams, 0 duty-missing), registered bounded **34** (registry lists 12+22 = totals 12/22 ✓), tiers 5 — sab mein `publish:false` ✓. Duties/gates/tiers mein koi aur mismatch nahi mila.
+
+**3) Video shift cloud proof (repo minimal, bhaari media cloud par, hash verified):**
+- Repo: tracked media exactly **6 files, 1,871,187 B** total; heavy Video (mp4) repo mein **0 files** (wave-2 purge ke baad).
+- Drive (folder `1ps0u7SJSpErgdK3UhVO7trSQ6H3bGS3v`): `skeleton-tracked-media-20261225.tar.gz` id `1BLFeXU3l0OMZ_lo5uH4xNz5unvpCKHf8`, size **89,754,530** exact, md5 `173387fc19ee3be7cf3fd96f7fcaf07e`, modified 2026-12-25T21:28:12Z.
+- Dropbox (`/KHATTRI-EMPIRE-FREE-BACKUPS/GC-SKELETON81-20261225/`): wahi tar, size **89,754,530** exact, rev `016637c01d14cc8000000033cc3ff71`, content_hash `eef800e458cd7547197f1f962eec44cfc7a731f14f2278be87bf898b45da6530` — teeno recorded values se match.
+- Tar sha256 `52aef2f7…bc74` (§9.11 chain) + restore-check 0/81 mismatch pehle verified. **Koi file khoyi nahi**: 81 files (75 purged + 6 kept-bound) dono clouds par preserved.
+
+**4) Archive chats:** sirf Empire-related handoffs is doc mein hain (§9.5–9.13 chain); beech wali unrelated archive entries is run mein nahi li gayin, chats merge nahi kiye gaye. Baaki pending wahi owner-gated list (§9.10). Publish OFF.
