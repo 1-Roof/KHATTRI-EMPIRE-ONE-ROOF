@@ -651,6 +651,6 @@ No publish, protected-read or history authority is added.
 ## Bootstrap #858 — Run 14 Facebook first post
 
 Pinned to PR #858, branch `arena/d436ed1d-khattri-empire-one-roof`, exact base
-`3587ff03221f11bfebd57d49c33530f5ff7c0585`. Run 14: Facebook first post from CH2 EP01.
+`f12cc450c730001cbf2c6dd9e2bbcdf0aee88078`. Run 14: Facebook first post from CH2 EP01.
 It adds 5 scoped path(s): `facebook/production/drafts/FB-FIRST-POST.json`, `facebook/production/first-post-manifest.json`, `facebook/production/rendered/FB-FIRST-POST.mp4`, `facebook/production/rendered/FB-FIRST-POST.srt`, `tests/test_facebook_readiness_gate.py`.
 No publish, protected-read or history authority is added.
