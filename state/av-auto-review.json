@@ -1,13 +1,13 @@
 {
  "schema": "AV_AUTO_REVIEW_V1",
- "updated_at_utc": "2026-12-25T03:26:05+00:00",
+ "updated_at_utc": "2026-12-25T03:53:36+00:00",
  "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
  "latest": {
   "ch3": {
    "lane": "ch3",
    "video": "review-copy.mp4",
-   "video_sha256": "84192c3397f48cc3b05d46711973e8b9d56399a5a3fa3d8392feda31c00d016b",
-   "reviewed_at_utc": "2026-12-25T03:15:43+00:00",
+   "video_sha256": "890f0ae9ceacbe2afa65980fc6e5742be530c050ab4ccb416fe987ea46ff9bc3",
+   "reviewed_at_utc": "2026-12-25T03:38:56+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
@@ -17,56 +17,68 @@
    "views": {
     "picture": {
      "verdict": "provisional",
-     "finding": "The video is a well-produced slideshow of AI-generated images that are relevant to the topic of space exploration. The narration is clear and the text overlays are easy to read.",
+     "finding": "The video presents astronomical news about JWST discovering early galaxies using AI-generated visuals. The audio is clear and narration flows well with captions.",
      "timestamps": [
       0.0,
-      6.0,
-      19.0,
-      25.0,
-      30.0,
-      36.0
+      8.0,
+      16.0,
+      26.0,
+      31.0,
+      37.0
      ],
      "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "model": "gemini-3.5-flash-lite"
     },
     "sound": {
      "verdict": "provisional",
-     "finding": "The video features a clear, professional narration that matches the content of the images. The audio quality is consistent throughout, with no distracting background noise or technical issues.",
+     "finding": "The video presents astronomy news with synthesized voiceover and matching illustrations. Audio and visuals are clean without distortion or issues.",
      "timestamps": [
       0.0
      ],
      "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "model": "gemini-3.5-flash-lite"
     },
     "story": {
      "verdict": "provisional",
-     "finding": "This video uses AI-generated imagery and a voiceover to explain how the James Webb Space Telescope has discovered that some early galaxies stopped forming stars. The narrative is clear, informative, and provides a concise overview of the scientific findings.",
+     "finding": "The video discusses the JWST discovery of \"The Bazaar,\" a compact group of early galaxies taking shape, with clear narration throughout. Illustrations and captions support the scientific content, leading to a satisfying conclusion about ongoing astronomical discoveries. Overall, the presentation is engaging and informative.",
      "timestamps": [
       0.0,
-      41.0
+      8.0,
+      16.0,
+      25.0,
+      31.0,
+      36.0
      ],
      "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "model": "gemini-3.5-flash-lite"
     },
     "reference_match": {
      "verdict": "provisional",
-     "finding": "The video is a cinematic, space-themed story that aligns with the channel's 'dreamy, mysterious' aesthetic. It does not contain any NASA names, logos, or footage, adhering to the channel's restrictions.",
+     "finding": "The video presents an astronomical news story with cinematic AI imagery matching the 'Starlit Beyond Orbit' channel brief. There is no NASA branding or footage used, and the tone is mysterious and space-focused.",
      "timestamps": [
       0.0,
-      41.0
+      8.0,
+      16.0,
+      25.0,
+      31.0,
+      36.0
      ],
      "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "model": "gemini-3.5-flash-lite"
     },
     "outsider": {
      "verdict": "provisional",
-     "finding": "The video is an informative, well-produced short about space exploration. It uses engaging visuals and clear narration to explain complex scientific topics in an accessible way.",
+     "finding": "The video presents an engaging space-related news segment with dynamic imagery and narration. The pacing and visuals successfully maintain viewer interest from start to finish.",
      "timestamps": [
       0.0,
-      41.0
+      8.0,
+      16.0,
+      26.0,
+      31.0,
+      37.0
      ],
      "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "model": "gemini-3.5-flash-lite"
     }
    },
    "gates_passed": 5,
@@ -95,7 +107,7 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 41.58,
+    "seconds": 42.28,
     "size": [
      1080,
      1920
@@ -103,7 +115,7 @@
     "fps": 24.0,
     "has_audio": true,
     "lufs": -13.9,
-    "true_peak_db": -1.5,
+    "true_peak_db": -1.4,
     "silent": [],
     "frozen": [],
     "black": []
@@ -116,7 +128,7 @@
    "lane": "instagram",
    "video": "review-copy.mp4",
    "video_sha256": "96d2107fa085c03cbcb5cc43257478cb4e7f5af3f28d983c8d465c365641c0f8",
-   "reviewed_at_utc": "2026-12-25T03:17:09+00:00",
+   "reviewed_at_utc": "2026-12-25T03:40:48+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
@@ -226,7 +238,7 @@
    "lane": "ch1",
    "video": "moving-the-goalposts-long-0.mp4",
    "video_sha256": "370f0d29cd8b8da1b31a80e8b63da4edd6faadf8204b6eed0b95837f57a82d0f",
-   "reviewed_at_utc": "2026-12-25T03:20:14+00:00",
+   "reviewed_at_utc": "2026-12-25T03:45:07+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
@@ -443,23 +455,17 @@
    "lane": "ch1_short",
    "video": "moving-the-goalposts-short-1.mp4",
    "video_sha256": "f262fdfe03599335be192105a405019835e198a21163b5efbd5b6296d229d941",
-   "reviewed_at_utc": "2026-12-25T03:22:22+00:00",
+   "reviewed_at_utc": "2026-12-25T03:48:26+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "REVIEWER_NOT_TRUSTED",
-   "review_note": "Every model that answered passed a still picture without sound. No answer: none",
+   "review_note": "Every model that answered passed a still picture without sound. No answer: gemini-3.1-flash-lite: TimeoutError",
    "fooled_models": [
     {
      "model": "gemini-3.5-flash-lite",
-     "moves": "an animated character stands in the rain on a street under lamplight",
-     "hears": "why clearing every requirement",
-     "finding": "The video shows a 3D animated character standing in a rainy street at night with subtitles appearing at the bottom. The audio is clear and matches the text on screen."
-    },
-    {
-     "model": "gemini-3.1-flash-lite",
-     "moves": "a person walking down a rainy street",
+     "moves": "An animated character in a coat walking away down a rainy street under streetlights.",
      "hears": "Why clearing every requirement",
-     "finding": "The video shows a 3D animated character walking down a street at night during a rainstorm. The text overlay is clear and readable, and the audio matches the visual content perfectly."
+     "finding": "The video shows an animated person walking away on a rainy night with clear subtitles matching the voiceover. The motion is smooth and the audio is clean and understandable."
     }
    ],
    "views_passed": 0,
@@ -537,7 +543,7 @@
    "lane": "ch2",
    "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
    "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
-   "reviewed_at_utc": "2026-12-25T03:26:05+00:00",
+   "reviewed_at_utc": "2026-12-25T03:53:36+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
