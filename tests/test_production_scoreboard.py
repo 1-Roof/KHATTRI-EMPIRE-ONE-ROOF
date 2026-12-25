@@ -103,6 +103,29 @@ class ProductionScoreboardTests(unittest.TestCase):
             self.assertIn(label, markdown)
         self.assertEqual(score["lanes_total"], len(sb.LANES))
 
+    def test_ch3_blocker_follows_feed_evidence_not_static_text(self):
+        from scripts import empire_agent_dispatch as dispatch
+
+        cases = [
+            ({"code_present": True, "workflow_invokes_feed": True,
+              "live_fetch_verified": True}, "citation coverage verified"),
+            ({"code_present": True, "workflow_invokes_feed": True,
+              "live_fetch_verified": False}, "fresh fetch receipt missing/invalid"),
+            ({"code_present": False, "workflow_invokes_feed": False,
+              "live_fetch_verified": False}, "no live research feed wired yet"),
+        ]
+        for wiring, expected in cases:
+            with self.subTest(wiring=wiring), tempfile.TemporaryDirectory() as tmp:
+                root = self._root(Path(tmp))
+                with mock.patch.object(sb, "_run_ultimate", return_value={}), \
+                        mock.patch.object(dispatch, "ch3_feed_wiring",
+                                          return_value=wiring):
+                    score = sb.build(root)
+                ch3 = next(row for row in score["lanes"] if row["lane"] == "CH3")
+                self.assertIn(expected, ch3["blocker"])
+                self.assertEqual(ch3["only_owner_can_clear"], "agent")
+                self.assertFalse(ch3["publish_authorized"])
+
 
 if __name__ == "__main__":
     unittest.main()

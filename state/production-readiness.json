@@ -38,7 +38,7 @@
     "state": "ONE_ROOF_CONTRACTS_VALID_NOT_LIVE",
     "total": 10
   },
-  "generated_at_utc": "2026-12-25T13:26:27+00:00",
+  "generated_at_utc": "2026-12-25T14:04:10+00:00",
   "lane_states": {
     "ch1": "OWNER_PROTECTED_STATUS_ONLY",
     "ch2": "BLOCKED_PRODUCTION_NOT_READY",
@@ -71,7 +71,7 @@
       "state_file": "state/ch2-autopilot-state.json"
     },
     {
-      "blocker": "no live research feed wired yet",
+      "blocker": "fresh workflow fetch and citation coverage verified; independent source truth review remains unverified",
       "evidence": "status=CH3_TOPIC_ROTATION_V1",
       "label": "YouTube \u2014 CH3 shorts",
       "lane": "CH3",
@@ -150,7 +150,7 @@
   },
   "numbers": {
     "build_percent": 100,
-    "live_24x7_percent": 84.2,
+    "live_24x7_percent": 89.5,
     "mission_percent": 48
   },
   "numbers_stale_from": {},

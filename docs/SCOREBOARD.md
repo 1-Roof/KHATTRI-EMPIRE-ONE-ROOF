@@ -1,6 +1,6 @@
 # Scoreboard — one page, no black boxes
 
-Generated: `2026-12-25T13:26:27+00:00`
+Generated: `2026-12-25T14:04:10+00:00`
 
 ## Three numbers, three different questions
 
@@ -8,7 +8,7 @@ Generated: `2026-12-25T13:26:27+00:00`
 |---|---|---|
 | 🏗️ Build health | **100%** | code, gates, tests theek hain? |
 | 🎯 Mission | **48%** | business goal pura hua? |
-| ⚡ Live 24/7 | **84.2%** | kitni lanes bina laptop chali aur pass hui? (free schedule, guarantee nahi) |
+| ⚡ Live 24/7 | **89.5%** | kitni lanes bina laptop chali aur pass hui? (free schedule, guarantee nahi) |
 
 Numbers alag hain kyunki sawaal alag hain. Koi bhi number doosre ko replace nahi karta.
 
@@ -21,7 +21,7 @@ Packaged: **6/6** · blocked by their own gate: **6**
 |---|---|---|---|
 | CH1 | `OWNER_PROTECTED_STATUS_ONLY` | publish receipts (owner run) not recorded | mixed |
 | CH2 | `BLOCKED_OPERATIONAL` | 7 creative/owner checks + 1 technical QC pending | mixed |
-| CH3 | `BLOCKED_OPERATIONAL` | no live research feed wired yet | agent |
+| CH3 | `BLOCKED_OPERATIONAL` | fresh workflow fetch and citation coverage verified; independent source truth review remains unverified | agent |
 | FACEBOOK | `BLOCKED_OPERATIONAL` | waits on a released CH2 master | agent |
 | INSTAGRAM | `BLOCKED_OPERATIONAL` | independent IG content not produced yet | agent |
 | TELEGRAM | `GATE_TOKEN_ALIVE` | bot token alive, approval gate waiting on the owner | mixed |

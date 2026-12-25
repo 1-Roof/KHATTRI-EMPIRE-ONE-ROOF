@@ -142,6 +142,37 @@ LANE_BLOCKERS: dict[str, dict[str, str]] = {
                  "who": "mixed"},
     "trading": {"blocker": "locked by canon on purpose", "who": "owner"},
 }
+def _ch3_feed_blocker(root: Path) -> str:
+    """Evidence-driven CH3 blocker, checked at build time.
+
+    The static ``LANE_BLOCKERS`` text claims the live research feed is not
+    wired yet. That was true once; today the feed code, its scheduled
+    workflow and a fresh draft-bound fetch receipt exist, so repeating the
+    static line makes the scoreboard lie about a finished pending item.
+    Reuse the dispatch layer's own wiring check (never a second definition
+    of "wired"): when code + workflow are proven present, say what actually
+    remains (receipt validity, then independent source-truth review).
+    Anything unprovable from this root falls back to the static text.
+    """
+    static = LANE_BLOCKERS["ch3"]["blocker"]
+    try:
+        root_text = str(ROOT)
+        if root_text not in sys.path:
+            sys.path.insert(0, root_text)
+        from scripts import empire_agent_dispatch as dispatch
+
+        wiring = dispatch.ch3_feed_wiring(root)
+    except Exception:  # pragma: no cover - best effort, never invent wiring
+        return static
+    if not (wiring.get("code_present") and wiring.get("workflow_invokes_feed")):
+        return static
+    if wiring.get("live_fetch_verified"):
+        return ("fresh workflow fetch and citation coverage verified; independent "
+                "source truth review remains unverified")
+    return ("feed code + scheduled workflow are wired; fresh fetch receipt "
+            "missing/invalid and independent source/fact-check remain unverified")
+
+
 VIDEO_SUFFIXES = (".mp4", ".mov", ".mkv", ".webm")
 
 
@@ -276,6 +307,8 @@ def build(root: Path = ROOT, *, generated_at: str | None = None) -> dict[str, An
         extra = LANE_BLOCKERS.get(str(row.get("lane", "")).lower(), {})
         row["blocker"] = extra.get("blocker", "unknown")
         row["only_owner_can_clear"] = extra.get("who", "agent")
+        if str(row.get("lane", "")).upper() == "CH3":
+            row["blocker"] = _ch3_feed_blocker(root)
     media = ch2_master_media(root)
     review = ch2_review_counts(root)
     lanes_blocked = blocked_lane_count()
