@@ -1,6 +1,6 @@
 # Scoreboard — one page, no black boxes
 
-Generated: `2026-12-25T14:32:41+00:00`
+Generated: `2026-12-25T14:39:01+00:00`
 
 ## Three numbers, three different questions
 
@@ -23,7 +23,7 @@ Packaged: **6/6** · blocked by their own gate: **6**
 | CH2 | `BLOCKED_OPERATIONAL` | 7 creative/owner checks pending (technical QC passed) | mixed |
 | CH3 | `BLOCKED_OPERATIONAL` | live fetch verified; agent source review recorded vs live source, human independent review + publish GO pending | agent |
 | FACEBOOK | `BLOCKED_OPERATIONAL` | FB first-post cut produced from CH2 preview segment (sha-bound QC pass recorded); released CH2 master, page binding and publish GO pending | agent |
-| INSTAGRAM | `BLOCKED_OPERATIONAL` | independent IG content produced; A/V viewing failed (sound unheard, reference-match needs work), rights unverified, publish GO pending | agent |
+| INSTAGRAM | `BLOCKED_OPERATIONAL` | independent IG content produced; A/V viewing failed (sound unheard, reference-match needs work), rights unverified (assets inventoried by sha, none cleared), publish GO pending | agent |
 | TELEGRAM | `GATE_TOKEN_ALIVE` | bot token alive; approval queue empty (approved=328, pending=0), publish GO pending | mixed |
 
 CH2 review: **8/15** checks pass · master videos in repo: **0**

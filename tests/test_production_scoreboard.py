@@ -174,6 +174,41 @@ class ProductionScoreboardTests(unittest.TestCase):
                 self.assertEqual(ig["only_owner_can_clear"], "agent")
                 self.assertFalse(ig["publish_authorized"])
 
+    def test_instagram_blocker_reads_rights_ledger_live(self):
+        import hashlib
+
+        sha = hashlib.sha256(b"fake-render").hexdigest()
+        bound_fail = {"verdict": "FAIL_VIEWING", "video_sha256": sha}
+        asset = {"asset_id": "v",
+                 "path": "instagram/production/rendered/IG-DAILY-LATEST.mp4",
+                 "sha256": sha, "size_bytes": 11}
+        cases = [
+            ("inventoried unverified ledger", False,
+             [{**asset, "rights_state": "UNVERIFIED"}],
+             "assets inventoried by sha"),
+            ("cleared ledger", True,
+             [{**asset, "rights_state": "VERIFIED"}],
+             "rights recorded cleared in ledger"),
+            ("empty template ledger", False, [], "rights unverified, publish GO pending"),
+        ]
+        for name, cleared_flag, assets, expected in cases:
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                root = self._root(Path(tmp))
+                media = root / "instagram" / "production" / "rendered" / "IG-DAILY-LATEST.mp4"
+                media.parent.mkdir(parents=True, exist_ok=True)
+                media.write_bytes(b"fake-render")
+                _write(root / "instagram" / "production" / "drafts" / "IG-DAILY-LATEST.json",
+                       {"topic_id": "ig-healing-paperboat-01", "draft_placeholder": False})
+                _write(root / "instagram" / "production" / "evidence" / "IG-DAILY-LATEST-av-gate.json",
+                       bound_fail)
+                _write(root / "instagram" / "production" / "rights-ledger.json",
+                       {"all_assets_cleared": cleared_flag, "assets": assets})
+                with mock.patch.object(sb, "_run_ultimate", return_value={}):
+                    score = sb.build(root)
+                ig = next(row for row in score["lanes"] if row["lane"] == "INSTAGRAM")
+                self.assertIn(expected, ig["blocker"])
+                self.assertFalse(ig["publish_authorized"])
+
     def test_facebook_blocker_follows_sha_bound_production_evidence(self):
         import hashlib
 

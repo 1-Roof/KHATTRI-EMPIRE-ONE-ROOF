@@ -38,7 +38,7 @@
     "state": "ONE_ROOF_CONTRACTS_VALID_NOT_LIVE",
     "total": 10
   },
-  "generated_at_utc": "2026-12-25T14:32:41+00:00",
+  "generated_at_utc": "2026-12-25T14:39:01+00:00",
   "lane_states": {
     "ch1": "OWNER_PROTECTED_STATUS_ONLY",
     "ch2": "BLOCKED_PRODUCTION_NOT_READY",
@@ -93,7 +93,7 @@
       "state_file": "state/facebook-autopilot-state.json"
     },
     {
-      "blocker": "independent IG content produced; A/V viewing failed (sound unheard, reference-match needs work), rights unverified, publish GO pending",
+      "blocker": "independent IG content produced; A/V viewing failed (sound unheard, reference-match needs work), rights unverified (assets inventoried by sha, none cleared), publish GO pending",
       "evidence": "status=INSTAGRAM_TOPIC_ROTATION_V1",
       "label": "Instagram",
       "lane": "INSTAGRAM",

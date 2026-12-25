@@ -189,8 +189,10 @@ def _instagram_content_blocker(root: Path) -> str:
     Same disease as the old CH3 line: the static text claims independent
     IG content is "not produced yet", but the canonical IG render plus its
     bound non-placeholder draft are committed proof that production
-    happened. Production is NOT clearance: the rights ledger is an empty
-    unverified template, and an A/V viewing verdict counts only when its
+    happened. Production is NOT clearance: the rights ledger is read
+    live (inventoried-but-unverified assets and recorded-cleared assets
+    are named differently; an empty/absent template stays unverified),
+    and an A/V viewing verdict counts only when its
     recorded video_sha256 matches the canonical render bytes (the review
     gate binds verdicts by sha — a FAIL recorded for a superseded review
     encode does not describe today's canonical file, and then no bound
@@ -234,18 +236,32 @@ def _instagram_content_blocker(root: Path) -> str:
             verdicts.append(verdict)
         else:
             unbound_verdicts += 1
+    rights_phrase = "rights unverified"
+    try:
+        ledger = json.loads((root / "instagram" / "production" / "rights-ledger.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        ledger = {}
+    ledger_assets = ledger.get("assets") if isinstance(ledger, dict) else None
+    if isinstance(ledger_assets, list) and ledger_assets:
+        def _row_cleared(row: object) -> bool:
+            return isinstance(row, dict) and str(row.get("rights_state") or "").strip().upper() in ("VERIFIED", "CLEARED")
+
+        if ledger.get("all_assets_cleared") is True and all(_row_cleared(r) for r in ledger_assets):
+            rights_phrase = "rights recorded cleared in ledger"
+        else:
+            rights_phrase = "rights unverified (assets inventoried by sha, none cleared)"
     if "FAIL_VIEWING" in verdicts:
         return ("independent IG content produced; A/V viewing failed (sound unheard, "
-                "reference-match needs work), rights unverified, publish GO pending")
+                "reference-match needs work), " + rights_phrase + ", publish GO pending")
     if verdicts:
-        return ("independent IG content produced and A/V viewing recorded; rights "
-                "unverified, publish GO pending")
+        return ("independent IG content produced and A/V viewing recorded; "
+                + rights_phrase + ", publish GO pending")
     if unbound_verdicts:
         return ("independent IG content produced; no A/V verdict bound to the "
                 "canonical render (recorded verdict covers a different encode), "
-                "rights unverified, publish GO pending")
+                + rights_phrase + ", publish GO pending")
     return ("independent IG content produced; cleared A/V pass not recorded, "
-            "rights unverified, publish GO pending")
+            + rights_phrase + ", publish GO pending")
 
 
 def _facebook_blocker(root: Path) -> str:

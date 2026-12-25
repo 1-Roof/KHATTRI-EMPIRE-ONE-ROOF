@@ -1,8 +1,27 @@
 {
-  "schema": "INSTAGRAM_ASSET_RIGHTS_LEDGER_V1",
-  "channel": "Instagram",
-  "ledger_state": "EMPTY_TEMPLATE_NOT_VERIFIED",
-  "all_assets_cleared": false,
-  "assets": [],
-  "truth": "Empty local template only. It clears no asset, voice, music, image, or consent for use."
+ "schema": "INSTAGRAM_ASSET_RIGHTS_LEDGER_V1",
+ "channel": "Instagram",
+ "ledger_state": "ASSETS_INVENTORIED_RIGHTS_UNVERIFIED",
+ "all_assets_cleared": false,
+ "assets": [
+  {
+   "asset_id": "IG-DAILY-LATEST-video",
+   "kind": "rendered_video",
+   "path": "instagram/production/rendered/IG-DAILY-LATEST.mp4",
+   "sha256": "4aa2a8413a9ef08c3e71f28ef29752223090f364a31d69843631c08f45cfcc5e",
+   "size_bytes": 1523638,
+   "rights_state": "UNVERIFIED",
+   "basis_note": "canonical render bound by sha256; no license, voice, music or consent evidence recorded"
+  },
+  {
+   "asset_id": "IG-DAILY-LATEST-draft",
+   "kind": "draft",
+   "path": "instagram/production/drafts/IG-DAILY-LATEST.json",
+   "sha256": "9c4bb7291a0aeba8748245fd720491274beb083384336b95a003aad8722c3aeb",
+   "size_bytes": 2466,
+   "rights_state": "UNVERIFIED",
+   "basis_note": "bound non-placeholder draft bound by sha256; underlying generated-frame, voice and music rights unverified"
+  }
+ ],
+ "truth": "Assets inventoried by sha256 on 2026-12-25. Inventory is not clearance: every asset remains UNVERIFIED, all_assets_cleared stays false, and no voice, music, image or consent is cleared for use. Owner rights evidence and publish GO remain pending."
 }
