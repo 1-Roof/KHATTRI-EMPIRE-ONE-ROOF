@@ -2382,6 +2382,9 @@ class ScopedMetadataTests(unittest.TestCase):
             '.claude/skills/anthropics-THIRD-PARTY-NOTICES.md',
             'tests/test_main_scoped_audit.py',
         }
+        expected_changes |= {
+            'toonbaazi/production/episodes/tb-s01e01/voice-casting-lock.json',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         self.assertEqual(scoped.BOOTSTRAP_REMOVABLE_PATHS, frozenset({
             'proposed-dps/deeptrace-premium-dp.png',
@@ -2396,6 +2399,7 @@ class ScopedMetadataTests(unittest.TestCase):
             'PINNED-PATH-POLICY-REVIEW-VERIFIED-METADATA.md',
             'toonbaazi/colab/ch2_iphone_oauth_token.ipynb',
             'proposed-banners/deeptrace-premium-banner.png',
+            'toonbaazi/production/episodes/tb-s01e01/voice-auditions/PROFESSOR-voice08-audition.mp3',
         }))
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.

@@ -50,8 +50,8 @@
       "approval_scope": "No existing human-recorded Professor voice was found anywhere on Drive (confirmed via exhaustive search -- the only adjacent find, CH2_EP01_6_STAFF_VOICE_CLIPS_44K_14LUFS.zip, was explicitly reviewed and rejected by owner as NOT Professor on 2026-12-01). Owner then ran a live AI TTS audition battle across multiple candidates (voice-02, voice-03, voice-04 young/nerdy, voice-05 funny/quirky -- all rejected for wrong vibe/energy/pronunciation) before picking voice-08 (hi-IN accent) as the winner of audition battle \"08\" on 2026-12-01, and explicitly confirmed the full generated sample with 'yes locked' on 2026-12-01.",
       "exact_performance_take_locked": true,
       "locked_file": {
-        "name": "PROFESSOR-voice08-audition.mp3",
-        "workspace_path": "toonbaazi/production/episodes/tb-s01e01/voice-auditions/PROFESSOR-voice08-audition.mp3",
+        "name": "PROFESSOR-voice08-locked.mp3",
+        "workspace_path": "toonbaazi/production/episodes/tb-s01e01/voice-references/PROFESSOR-voice08-locked.mp3",
         "drive_link": "https://drive.google.com/file/d/1nsKFSgtuK6R1OqncnLmabVo0T2B-oDX5/view"
       },
       "voice_source": "AI_TTS_GENERATED",
