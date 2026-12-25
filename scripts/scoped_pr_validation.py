@@ -58,7 +58,7 @@ CONTROL_PATHS = frozenset({
 # No control loosening; publishing stays LOCKED by the owner file.
 BOOTSTRAP_PR = 850
 BOOTSTRAP_BRANCH = 'arena/d436ed1d-khattri-empire-one-roof'
-BOOTSTRAP_BASE = 'a8d7477bee7efc99b4b4df44f958ab5bbc39bf8e'
+BOOTSTRAP_BASE = 'd951918e4f631896405e9da9fc2fac02c26758f2'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
     '.github/workflows/control-plane.yml': ('100644', 'blob', '4f632b045f8cba5676f14a4e408f29a112279820'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
