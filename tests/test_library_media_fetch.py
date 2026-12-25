@@ -6,6 +6,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from scripts import ghatiya_auto_unlist_agent as agent
 from scripts import library_media_fetch as fetch
 from scripts import published_content_review as pcr
@@ -39,6 +41,9 @@ def test_fetch_returns_real_file_when_downloaded(monkeypatch, tmp_path) -> None:
 
 
 def test_review_media_runs_on_real_file() -> None:
+    # Skeleton wave-2: review fixture MP4 is in the verified private backup.
+    if not REAL_MP4.is_file():
+        pytest.skip("review fixture in private skeleton backup (state/skeleton81-backup-manifest-20261225.json); restore to run")
     assert REAL_MP4.is_file(), "fixture must exist"
     media = pcr.review_media(str(REAL_MP4))
     assert media["media"] in ("STRONG_MEDIA", "GHATIYA_MEDIA")

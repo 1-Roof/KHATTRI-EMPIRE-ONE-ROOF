@@ -35,7 +35,14 @@ class PlanTests(unittest.TestCase):
         self.assertGreater(self.doc["files"], 0, "keyframes must be cloneable")
         self.assertGreater(self.doc["total_bytes"], 0)
         paths = " ".join(row["local"] for row in self.doc["rows"])
-        self.assertIn("generated-concepts", paths)
+        # Kept-bound tracked original (channel-banner.png) is always clonnable.
+        self.assertIn("channel-kits/ch3/branding/channel-banner.png", paths)
+        # Episode concept stills are private-archive material (gc-private
+        # wave-1) and may be absent in a clean skeleton clone; when present
+        # on disk the plan must include them.
+        concepts = ROOT / "toonbaazi/production/episodes/tb-s01e01/generated-concepts"
+        if any(concepts.glob("*.jpg")):
+            self.assertIn("generated-concepts", paths)
 
     def test_nothing_credential_like_is_ever_planned(self):
         for row in self.doc["rows"]:

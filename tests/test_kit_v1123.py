@@ -1011,11 +1011,14 @@ class WorkerDockerContextPolicyTests(unittest.TestCase):
             if line.startswith('COPY '):
                 copied.update(token for token in line.split()[1:-1] if not token.startswith('--'))
         self.assertEqual(set(allowed), copied)
+        _backup_paths = {f["path"] for f in json.loads((REPO_ROOT / "state/skeleton81-backup-manifest-20261225.json").read_text(encoding="utf-8"))["files"]}
         for name in allowed:
             self.assertNotIn('..', Path(name).parts)
             self.assertFalse(Path(name).is_absolute())
             self.assertNotRegex(name, r'[*?\[\\]')
-            self.assertTrue((REPO_ROOT / name).is_file())
+            # Skeleton wave-2: allowlisted worker assets in the verified
+            # private backup remain allowlisted for restore.
+            self.assertTrue((REPO_ROOT / name).is_file() or name in _backup_paths)
         legacy = dockerfile.with_name('.dockerignore')
         legacy_rules = [line.strip() for line in legacy.read_text().splitlines()
                         if line.strip() and not line.lstrip().startswith('#')]

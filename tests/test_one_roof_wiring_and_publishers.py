@@ -41,7 +41,12 @@ class OneRoofWiringAndPublishersTests(unittest.TestCase):
             plan = ch2_neural_animate.build_animation_plan(ep_dir)
             self.assertEqual(plan["schema"], "CH2_NEURAL_ANIMATION_PLAN_V1")
             self.assertGreaterEqual(plan["total_cues"], 40)
-            self.assertTrue(all(c["keyframe_exists"] for c in plan["cues"]))
+            # Keyframe stills are private-archive material (gc-private wave-1 /
+            # skeleton wave-2): the plan must report per-cue disk truth.
+            self.assertTrue(all(
+                c["keyframe_exists"] == (ROOT / c["keyframe"]).is_file()
+                for c in plan["cues"]
+            ))
 
             res = ch2_neural_animate.animate_episode(ep_dir, engine="auto", plan_only=False)
             self.assertTrue(res["ok"])

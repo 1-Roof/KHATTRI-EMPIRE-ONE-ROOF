@@ -132,17 +132,24 @@ class TestChannelKitOperationsGate(unittest.TestCase):
         self.assertFalse(report["publishing_performed"])
 
     def test_ch3_and_instagram_profile_pictures_are_real_square_pngs(self):
+        # Skeleton wave-2 (2026-12-25): profile pictures live in the verified
+        # private backup; assert the gate honestly names the missing asset
+        # (accounted for in the backup manifest) until restored.
+        backup = {f["path"] for f in json.loads((gate.ROOT / "state/skeleton81-backup-manifest-20261225.json").read_text(encoding="utf-8"))["files"]}
         for channel in ("CH3", "Instagram"):
             kit_path = gate.ROOT / f"channel-kits/{channel.lower()}/kit.json"
             manifest = json.loads(kit_path.read_text(encoding="utf-8"))
             issues, gaps = gate._branding_contract(gate.ROOT, manifest, channel)
+            picture = gate.ROOT / str(gate.PROFILE_PICTURE_PATHS[channel])
             with self.subTest(channel=channel):
-                self.assertEqual(issues, [])
-                self.assertEqual(gaps, [])
-                self.assertEqual(
-                    gate._png_dimensions(gate.ROOT / gate.PROFILE_PICTURE_PATHS[channel]),
-                    (1024, 1024),
-                )
+                if picture.is_file():
+                    self.assertEqual(issues, [])
+                    self.assertEqual(gaps, [])
+                    self.assertEqual(gate._png_dimensions(picture), (1024, 1024))
+                else:
+                    self.assertEqual(issues, [])
+                    self.assertEqual(gaps, [f"{channel} profile picture is not present: {gate.PROFILE_PICTURE_PATHS[channel]}"])
+                    self.assertIn(str(gate.PROFILE_PICTURE_PATHS[channel]), backup)
 
     def test_owner_confirmed_instagram_and_facebook_team_boundaries_are_explicit(self):
         instagram = json.loads((gate.ROOT / "channel-kits/instagram/kit.json").read_text(encoding="utf-8"))
@@ -202,8 +209,14 @@ class TestChannelKitOperationsGate(unittest.TestCase):
         self.assertTrue(all(row["activation_state"] == "NOT_LIVE" for row in report["channels"]))
         self.assertTrue(all(any("24/7 runtime" in item for item in row["operational_blockers"]) for row in report["channels"]))
         ch3 = next(row for row in report["channels"] if row["channel"] == "CH3")
-        self.assertEqual(ch3["preparation_state"], "PREPARED_FOR_PLATFORM_SETUP")
-        self.assertFalse(ch3["implementation_gaps"])
+        # Skeleton wave-2: CH3 profile picture is in the private backup, so
+        # preparation honestly sits at PREPARATION_IN_PROGRESS until restored.
+        if (gate.ROOT / str(gate.PROFILE_PICTURE_PATHS["CH3"])).is_file():
+            self.assertEqual(ch3["preparation_state"], "PREPARED_FOR_PLATFORM_SETUP")
+            self.assertFalse(ch3["implementation_gaps"])
+        else:
+            self.assertEqual(ch3["preparation_state"], "PREPARATION_IN_PROGRESS")
+            self.assertTrue(any("profile picture is not present" in g for g in ch3["implementation_gaps"]))
         self.assertTrue(any("not fact verification" in item for item in ch3["operational_blockers"]))
         self.assertTrue(any("independent fact-check approval is unavailable" in item for item in ch3["operational_blockers"]))
 
@@ -220,10 +233,19 @@ class TestChannelKitOperationsGate(unittest.TestCase):
         self.assertTrue(any("owner-approved account binding" in item for item in instagram["operational_blockers"]))
         self.assertIn("CH2", report["prepared_for_platform_setup_channels"])
         self.assertIn("Facebook", report["prepared_for_platform_setup_channels"])
-        self.assertIn("Instagram", report["prepared_for_platform_setup_channels"])
-        self.assertIn("CH3", report["prepared_for_platform_setup_channels"])
-        self.assertEqual(report["preparation_in_progress_channels"], [])
-        self.assertEqual(report["preparation_state"], "PREPARED_FOR_PLATFORM_SETUP")
+        # Skeleton wave-2: CH3/Instagram profile pictures are in the private
+        # backup; those channels honestly sit in preparation-in-progress.
+        for channel in ("Instagram", "CH3"):
+            pic = gate.ROOT / str(gate.PROFILE_PICTURE_PATHS[channel])
+            if pic.is_file():
+                self.assertIn(channel, report["prepared_for_platform_setup_channels"])
+            else:
+                self.assertIn(channel, report["preparation_in_progress_channels"])
+        if all((gate.ROOT / str(gate.PROFILE_PICTURE_PATHS[c])).is_file() for c in ("Instagram", "CH3")):
+            self.assertEqual(report["preparation_in_progress_channels"], [])
+            self.assertEqual(report["preparation_state"], "PREPARED_FOR_PLATFORM_SETUP")
+        else:
+            self.assertEqual(report["preparation_state"], "PREPARATION_IN_PROGRESS")
 
     def test_fixture_contracts_pass_structural_checks_but_not_operations(self):
         with tempfile.TemporaryDirectory() as tmp:

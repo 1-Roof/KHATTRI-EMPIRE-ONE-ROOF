@@ -102,6 +102,30 @@ class Ch1OwnerReceiptGateTests(unittest.TestCase):
 if __name__=='__main__':unittest.main()
 
 
+def _seed_branding_fixtures(root):
+    # Skeleton wave-2 (2026-12-25): CH1 branding PNGs live in the verified
+    # private backup; in tmp copies recreate them and refresh SHA256SUMS so
+    # the gate's presence+hash logic is exercised end-to-end on fixtures.
+    import hashlib
+
+    brand = Path(root) / "channel1-dark-v3" / "branding"
+    sums = brand / "SHA256SUMS.txt"
+    if not sums.is_file():
+        return
+    names = ("unfortunately-human-profile-800.png", "unfortunately-human-banner-youtube-2560x1440.png")
+    out = []
+    for line in sums.read_text(encoding="utf-8").splitlines():
+        parts = line.split(maxsplit=1)
+        if len(parts) == 2 and parts[1].strip().lstrip("*") in names:
+            target = brand / parts[1].strip().lstrip("*")
+            if not target.is_file():
+                target.write_bytes(b"CH1 branding fixture (skeleton wave-2)\n")
+            out.append(f"{hashlib.sha256(target.read_bytes()).hexdigest()}  {target.name}")
+        else:
+            out.append(line)
+    sums.write_text("\n".join(out) + "\n", encoding="utf-8")
+
+
 def _materialize_in_a_copy(receipt, pin):
     """Run the real script on a copy of what it reads.
 
@@ -119,6 +143,7 @@ def _materialize_in_a_copy(receipt, pin):
             if (ROOT / name).is_dir():
                 shutil.copytree(ROOT / name, Path(temp) / name, ignore=shutil.ignore_patterns(
                     "__pycache__", "ch1-owner-control-receipt.json", "ch1-independent-channel-pin.json"))
+        _seed_branding_fixtures(Path(temp))
         env = dict(os.environ, CH1_OWNER_RECEIPT_JSON=json.dumps(receipt),
                    CH1_CHANNEL_PIN_JSON=json.dumps(pin))
         return subprocess.run([sys.executable, "-B", "scripts/ch1_materialize_owner_state.py"],

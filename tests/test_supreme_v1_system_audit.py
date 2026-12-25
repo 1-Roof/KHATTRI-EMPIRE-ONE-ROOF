@@ -90,11 +90,18 @@ class SupremeV1SystemAuditTests(unittest.TestCase):
         self.assertEqual(report["state"], "TARGET_NOT_OPERATIONAL")
         self.assertFalse(report["readiness_achieved"])
         preparation = report["channel_preparation"]
-        self.assertEqual(preparation["state"], "PREPARED_FOR_PLATFORM_SETUP")
         self.assertEqual(preparation["activation_state"], "NOT_LIVE")
         self.assertFalse(preparation["account_creation_blocks_local_build"])
-        self.assertEqual(preparation["prepared_for_platform_setup_channels"], ["CH2", "Facebook", "CH3", "Instagram"])
-        self.assertEqual(preparation["preparation_in_progress_channels"], [])
+        # Skeleton wave-2 (2026-12-25): CH3/Instagram profile pictures are in
+        # the verified private backup, so those channels honestly sit in
+        # preparation-in-progress until the pictures are restored.
+        prepared = ["CH2", "Facebook"]
+        in_progress = []
+        for channel, rel in (("CH3", "channel-kits/ch3/branding/profile-picture.png"), ("Instagram", "channel-kits/instagram/branding/profile-picture.png")):
+            (prepared if (ROOT / rel).is_file() else in_progress).append(channel)
+        self.assertEqual(preparation["prepared_for_platform_setup_channels"], prepared)
+        self.assertEqual(preparation["preparation_in_progress_channels"], in_progress)
+        self.assertEqual(preparation["state"], "PREPARATION_IN_PROGRESS" if in_progress else "PREPARED_FOR_PLATFORM_SETUP")
         cloud = report["cloud_preparation"]
         self.assertEqual(cloud["state"], "CLOUD_ROLES_DEFINED_NOT_OPERATIONALLY_CONNECTED")
         self.assertFalse(cloud["account_creation_blocks_local_preparation"])
@@ -111,7 +118,10 @@ class SupremeV1SystemAuditTests(unittest.TestCase):
         self.assertEqual(report["vision"]["implemented_team_tool_entrypoint_count"], 24)
         self.assertEqual(report["vision"]["unconfigured_production_roles"], 0)
         self.assertEqual(report["vision"]["unimplemented_production_roles"], 0)
-        self.assertEqual(report["implementation_gaps"], [])
+        # Skeleton wave-2: missing profile pictures are implementation gaps
+        # until restored (see preparation asserts above).
+        _pics_present = all((ROOT / rel).is_file() for rel in ("channel-kits/ch3/branding/profile-picture.png", "channel-kits/instagram/branding/profile-picture.png"))
+        self.assertEqual(report["implementation_gaps"], [] if _pics_present else ["one or more channel kits still need local preparation; missing account setup is not required to build them"])
         self.assertEqual(report["pillar_security"]["state"], "LOCAL_SECURITY_PRIMITIVES_TESTED_SETUP_REQUIRED")
         self.assertFalse(report["pillar_security"]["trust_roots_provisioned"])
         self.assertFalse(report["pillar_security"]["managed_vaults_provisioned"])

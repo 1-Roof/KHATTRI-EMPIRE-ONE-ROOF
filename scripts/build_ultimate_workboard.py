@@ -11,11 +11,12 @@ except (OSError, json.JSONDecodeError) as exc:
  print(json.dumps({'ok':False,'state':'BLOCKED_REQUIRED_INPUT_UNAVAILABLE','error_type':type(exc).__name__,'truth':'No workboard was regenerated; required current status input is unavailable or invalid.'},indent=2))
  raise SystemExit(2)
 b=status['mission_breakdown'];ch1pct=round(100*b['ch1']['earned']/b['ch1']['possible']);ch2pct=round(100*b['toonbaazi']['earned']/b['toonbaazi']['possible']);recpct=round(100*b['recovery']['earned']/b['recovery']['possible'])
-# The pre-CH2 gate allows the weighted CH1 percentage (83) only once the
-# read-only owner receipt is verified; until then the honest line score is
-# its unverified value, 47. Publishing the weighted number as the line score
-# is exactly the inflation that gate exists to refuse.
-if not status['ch1'].get('owner_control_verified'): ch1pct=47
+# The CH1 line score is the live status-breakdown percentage (the gate's
+# expected_pair). The weighted 83 (25/30) appears only when the breakdown
+# itself earns it, i.e. once the read-only owner receipt is verified.
+# Skeleton wave-2 (2026-12-25): the frozen unverified override (47) was
+# removed -- it published a pre-purge constant while the live CH1 breakdown
+# is 0/30 (fresh CH1 child check BLOCKED; branding in the private backup).
 # Non-independent operator-delivery rubric. It cannot score final creative quality.
 dims=[('truth_and_score_discipline',10,10,'Scoped scores and null states enforced'),('hierarchy_and_identity',10,10,'ULTIMATE parent, CH1 and public Toonbaazi boundaries locked'),('script_internal_improvement',10,9,'Revision 4 page gaps closed; performed evidence pending'),('team_accountability',10,10,'22 roles have task IDs, score names and blockers'),('backend_verification',10,8,'Local tests and fail-closed gates pass; GitHub Actions is billing-blocked before test steps'),('secure_backup_and_storage',10,10,'Owner-only ZIP+manifest verified; staging removed'),('ch1_advancement',10,6,'CMD diagnostic and strict privacy-minimal recorder ready; owner run/control still blocked'),('voice_and_production_advancement',10,3,'Pre-voice prep complete; final cast/performance absent'),('independent_external_evidence',10,0,'Independent originality/policy receipts absent'),('final_episode_and_audience',10,0,'Render, release and analytics absent')]
 arena=sum(x[2] for x in dims)

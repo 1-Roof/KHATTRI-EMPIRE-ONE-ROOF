@@ -10,12 +10,39 @@ from scripts.ch1_control_gate import evaluate
 ROOT=Path(__file__).resolve().parents[1]
 
 
+def _seed_branding_fixtures(root):
+    # Skeleton wave-2 (2026-12-25): CH1 branding PNGs live in the verified
+    # private backup; in tmp copies recreate them and refresh SHA256SUMS so
+    # the gate's presence+hash logic is exercised end-to-end on fixtures.
+    import hashlib
+
+    brand = Path(root) / "channel1-dark-v3" / "branding"
+    sums = brand / "SHA256SUMS.txt"
+    if not sums.is_file():
+        return
+    names = ("unfortunately-human-profile-800.png", "unfortunately-human-banner-youtube-2560x1440.png")
+    out = []
+    for line in sums.read_text(encoding="utf-8").splitlines():
+        parts = line.split(maxsplit=1)
+        if len(parts) == 2 and parts[1].strip().lstrip("*") in names:
+            target = brand / parts[1].strip().lstrip("*")
+            if not target.is_file():
+                target.write_bytes(b"CH1 branding fixture (skeleton wave-2)\n")
+            out.append(f"{hashlib.sha256(target.read_bytes()).hexdigest()}  {target.name}")
+        else:
+            out.append(line)
+    sums.write_text("\n".join(out) + "\n", encoding="utf-8")
+
+
 class Ch1ControlGateTests(unittest.TestCase):
     def test_current_package_and_branding_pass_but_owner_control_stays_unverified(self):
         report,failures=evaluate(ROOT)
-        self.assertFalse(failures)
+        # Skeleton wave-2 (2026-12-25): the two branding PNGs live in the verified
+        # private backup (state/skeleton81-backup-manifest-20261225.json), so the
+        # gate honestly reports exactly those two drifts and BLOCKED branding.
+        self.assertEqual(failures,["CH1 branding integrity drift: unfortunately-human-profile-800.png","CH1 branding integrity drift: unfortunately-human-banner-youtube-2560x1440.png"])
         self.assertEqual(report["checks"]["handle_config"]["state"],"PASS")
-        self.assertEqual(report["checks"]["branding_integrity"]["state"],"PASS")
+        self.assertEqual(report["checks"]["branding_integrity"]["state"],"BLOCKED")
         self.assertEqual(report["checks"]["verifier_package_integrity"]["state"],"PASS")
         self.assertEqual(report["checks"]["policy_diagnostic_package"]["state"],"PASS")
         self.assertEqual(report["checks"]["policy_diagnostic_owner_result"]["state"],"PENDING")
@@ -60,6 +87,7 @@ class Ch1ControlGateTests(unittest.TestCase):
             root=Path(temp)
             shutil.copytree(ROOT/"config",root/"config")
             shutil.copytree(ROOT/"channel1-dark-v3",root/"channel1-dark-v3")
+            _seed_branding_fixtures(root)
             shutil.copytree(ROOT/"bridge",root/"bridge")
             (root/"state").mkdir()
             shutil.copy2(ROOT/"state/laptop-installation-status.json",root/"state/laptop-installation-status.json")
@@ -87,6 +115,7 @@ class Ch1ControlGateTests(unittest.TestCase):
             root=Path(temp)
             for directory in ("config", "channel1-dark-v3", "bridge"):
                 shutil.copytree(ROOT/directory, root/directory)
+            _seed_branding_fixtures(root)
             (root/"state").mkdir()
             shutil.copy2(ROOT/"state/laptop-installation-status.json", root/"state/laptop-installation-status.json")
             receipt={"schema":2,"observed_at":datetime.now(timezone.utc).isoformat(),
@@ -133,8 +162,8 @@ class Ch1ControlGateTests(unittest.TestCase):
                              "bridge/ch1-policy-diagnostic/UnfortunatelyHuman-Policy-Diagnostic-v1.zip",
                              "bridge/ch1-policy-diagnostic/PACKAGE-SHA256.txt","state/laptop-installation-status.json"):
                 target=root/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/relative,target)
-            for name in ("unfortunately-human-profile-800.png","unfortunately-human-banner-youtube-2560x1440.png","unfortunately-human-branding-pack.zip"):
-                shutil.copy2(ROOT/"channel1-dark-v3/branding"/name,root/"channel1-dark-v3/branding"/name)
+            shutil.copy2(ROOT/"channel1-dark-v3/branding/unfortunately-human-branding-pack.zip",root/"channel1-dark-v3/branding/unfortunately-human-branding-pack.zip")
+            _seed_branding_fixtures(root)  # skeleton wave-2: PNGs in private backup; recreate fixtures + sums in tmp
             (root/"state/ch1-owner-control-receipt.json").write_text(json.dumps({
                 "schema":1,"handle":"@unfortunatelyhuman_","exact_handle_verified":True,"token":"forbidden"
             }),encoding="utf-8")

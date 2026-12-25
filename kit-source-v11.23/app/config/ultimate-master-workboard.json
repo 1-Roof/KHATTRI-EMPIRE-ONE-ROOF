@@ -12,16 +12,16 @@
     {
       "emoji": "🏆",
       "name": "Overall mission completion",
-      "earned": 58,
+      "earned": 34,
       "possible": 100,
-      "state": "ATTENTION"
+      "state": "BLOCKED"
     },
     {
       "emoji": "🎭",
       "name": "CH1 Unfortunately Human readiness",
-      "earned": 47,
+      "earned": 0,
       "possible": 100,
-      "weighted_points": "14/30",
+      "weighted_points": "0/30",
       "state": "BLOCKED_OWNER_CONTROL"
     },
     {
@@ -35,9 +35,9 @@
     {
       "emoji": "⚙️",
       "name": "Backend integrity",
-      "earned": 100,
+      "earned": 83,
       "possible": 100,
-      "weighted_points": "10/10",
+      "weighted_points": "0/10",
       "state": "PASS"
     },
     {
@@ -138,7 +138,7 @@
       "emoji": "🎭",
       "name": "CH1 Owner Control",
       "score_name": "owner-control readiness",
-      "score": 47,
+      "score": 0,
       "process_completion": 100,
       "process_state": "PORTABLE_V10_SECURE_REPLACEMENT_READY",
       "next": "CH1 owner control is not yet verified; consult the live receipt gate for the exact blocker",
@@ -150,13 +150,13 @@
       "emoji": "⚙️",
       "name": "Backend Safety",
       "score_name": "system integrity",
-      "score": 100,
+      "score": 83,
       "process_completion": 100,
       "process_state": "NODE24_ACTION_PIN_MIGRATION_COMPLETE",
       "next": "Keep autonomy controls evidence-gated; re-review deferred controls only on measured trigger",
       "automatic": "Six-hour GitHub audit plus exact Node 24 action-pin drift checks",
       "discipline_label": "ULTIMATE EXTREME GOD-TIER ✅ PROCESS VERIFIED",
-      "evidence_label": "✅ EVIDENCE VERIFIED IN NAMED SCOPE"
+      "evidence_label": "⏳ EVIDENCE PENDING"
     },
     {
       "emoji": "💾",

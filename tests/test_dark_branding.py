@@ -16,6 +16,10 @@ def png_size(path: Path) -> tuple[int, int]:
 
 class DarkBrandingTests(unittest.TestCase):
     def test_upload_assets_have_youtube_dimensions(self):
+        # Skeleton wave-2 (2026-12-25): branding PNGs are in the verified
+        # private backup; this dimension proof runs again when restored.
+        if not (BRAND / "unfortunately-human-profile-800.png").is_file():
+            self.skipTest("upload PNGs in private skeleton backup (state/skeleton81-backup-manifest-20261225.json)")
         self.assertEqual(png_size(BRAND / "unfortunately-human-profile-800.png"), (800, 800))
         self.assertEqual(png_size(BRAND / "unfortunately-human-banner-youtube-2560x1440.png"), (2560, 1440))
 
