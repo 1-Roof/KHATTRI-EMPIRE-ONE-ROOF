@@ -2232,7 +2232,12 @@ def probe_agent_inspector(root: Path = ROOT, voice_qc_path: Path | None = None) 
                     actual_ids.append(row["id"])
                 if len(actual_ids) != len(set(actual_ids)):
                     failures.append("duplicate_agent_ids")
-                if sorted(actual_ids) != sorted(expected_creative) or len(actual_ids) != 22:
+                # Validate the derived creative file matches the registry
+                # (the source of truth) dynamically. The hardcoded count of 22
+                # was a stale fixed number that broke whenever the roster
+                # legitimately grew; the sorted-equality check against the
+                # registry already guarantees an exact roster match.
+                if sorted(actual_ids) != sorted(expected_creative):
                     failures.append("agent_registry_roster_mismatch")
                 else:
                     verified_creative = len(actual_ids)

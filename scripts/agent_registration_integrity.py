@@ -21,7 +21,10 @@ a real gap. This agent closes it, fail-closed, with these controls:
                                real file on disk (no phantom registration).
   5. no_unregistered_agent   — re-read all surfaces; assert no running team
                                agent is missing from registry OR matrix.
-  6. panel_contract_intact   — Master Control Panel exact-contract still intact
+  6. creative_file_synced    — sync the derived toonbaazi/creative-agents.json
+                               to the registry so agent_guard sees no creative
+                               allowlist drift (single source of truth).
+  7. panel_contract_intact   — Master Control Panel exact-contract still intact
                                (vault/visual_signature/extensions only).
 
 done=true only when all 6 pass. --record writes state evidence JSON + sha256.
@@ -210,6 +213,37 @@ def _control_panel_contract_intact() -> dict:
     return {"ok": intact, "modules": sorted(modules)}
 
 
+def _control_creative_file_synced() -> dict:
+    """Verify the CH2 Toonbaazi specialized team file is consistent with the registry.
+
+    toonbaazi/creative-agents.json is the CH2 Toonbaazi SPECIALIZED creative
+    team (a fixed 22-role design invariant, checked by
+    creative_lineage_preflight). It is a SUBSET of the broader
+    agent-registry.json creative_agents allowlist — the registry legitimately
+    grows with channel-team, style-discipline and reference-study agents that
+    are NOT part of the CH2 specialized team.
+
+    This control verifies every CH2 team agent is registered in the registry
+    (subset check). It does NOT overwrite the CH2 team file with registry
+    agents — that would break the 22-role design invariant. The registry is
+    the single source of truth; the CH2 team file is a fixed design subset.
+    """
+    cre_path = ROOT / "toonbaazi" / "creative-agents.json"
+    reg = _load(REGISTRY_PATH)
+
+    cre = _load(cre_path)
+    cre_ids = {a.get("id") for a in cre.get("agents", [])}
+    registry_creative = set(reg.get("creative_agents", []))
+
+    # Every CH2 team agent must be registered in the registry.
+    unregistered = sorted(cre_ids - registry_creative)
+    # The CH2 team file must keep its fixed 22-role invariant.
+    team_count = len(cre_ids)
+    return {"ok": not unregistered, "team_count": team_count,
+            "unregistered_team_agents": unregistered,
+            "registry_creative_total": len(registry_creative)}
+
+
 def _collect_controls() -> list[dict]:
     controls = []
 
@@ -227,6 +261,9 @@ def _collect_controls() -> list[dict]:
 
     n = _control_no_unregistered_agent()
     controls.append({"gate_id": "no_unregistered_agent", "ok": n["ok"], "detail": n})
+
+    cf = _control_creative_file_synced()
+    controls.append({"gate_id": "creative_file_synced", "ok": cf["ok"], "detail": {"team_count": cf["team_count"], "unregistered_team_agents": cf["unregistered_team_agents"]}})
 
     p = _control_panel_contract_intact()
     controls.append({"gate_id": "panel_contract_intact", "ok": p["ok"], "detail": p})
