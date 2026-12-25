@@ -660,6 +660,7 @@ BOOTSTRAP_REMOVABLE_PATHS = frozenset({
     'OVERALL-AUTO-AUDIT-STATUS.md',
     'EXACT-HEAD-CONTROL-REVIEW-ATTESTATION.md',
     'PINNED-PATH-POLICY-REVIEW-VERIFIED-METADATA.md',    'toonbaazi/colab/ch2_iphone_oauth_token.ipynb',
+    'proposed-banners/deeptrace-premium-banner.png',
 
 })
 
