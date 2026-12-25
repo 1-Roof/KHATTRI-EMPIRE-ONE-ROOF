@@ -1,17 +1,17 @@
 {
  "schema": "AV_AUTO_REVIEW_V1",
- "updated_at_utc": "2026-12-25T06:20:32+00:00",
+ "updated_at_utc": "2026-12-25T07:10:22+00:00",
  "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
  "latest": {
   "ch3": {
    "lane": "ch3",
    "video": "review-copy.mp4",
    "video_sha256": "890f0ae9ceacbe2afa65980fc6e5742be530c050ab4ccb416fe987ea46ff9bc3",
-   "reviewed_at_utc": "2026-12-25T06:09:23+00:00",
+   "reviewed_at_utc": "2026-12-25T06:58:09+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
+   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: TimeoutError",
    "fooled_models": [],
    "views_passed": 0,
    "views": {
@@ -128,7 +128,7 @@
    "lane": "instagram",
    "video": "review-copy.mp4",
    "video_sha256": "96d2107fa085c03cbcb5cc43257478cb4e7f5af3f28d983c8d465c365641c0f8",
-   "reviewed_at_utc": "2026-12-25T06:10:50+00:00",
+   "reviewed_at_utc": "2026-12-25T06:59:42+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
@@ -238,27 +238,71 @@
    "lane": "ch1",
    "video": "false-dichotomy-long-0.mp4",
    "video_sha256": "b60876e4434a67676e47adcaf00f248ceefea0a5e686fc95d3def48edc249d30",
-   "reviewed_at_utc": "2026-12-25T06:14:31+00:00",
+   "reviewed_at_utc": "2026-12-25T07:03:44+00:00",
    "review_rule": 2,
    "ok": false,
-   "review_state": "REVIEWER_NOT_TRUSTED",
-   "review_note": "Every model that answered passed a still picture without sound. No answer: gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
+   "review_state": "INCOMPLETE",
+   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
    "fooled_models": [
     {
      "model": "gemini-3.5-flash-lite",
-     "moves": "a puppet character hanging from strings on a stage with animated captions",
-     "hears": "This is Unfortunately Human",
-     "finding": "The video displays an animated puppet on strings with captions on a stage background and clear voiceover stating the text."
-    },
-    {
-     "model": "gemini-3.1-flash-lite",
-     "moves": "a puppet character standing on a stage",
+     "moves": "a puppet on strings stands on a stage with red curtains in the background",
      "hears": "This is Unfortunately Human.",
-     "finding": "The video shows a static image of a puppet on a stage with text overlays. The audio is clear and matches the text displayed on the screen."
+     "finding": "The video displays an animated puppet character suspended by strings against a red stage curtain with clear captions at the bottom. The audio is clear and starts with the spoken words 'This is Unfortunately Human.' with no disruptions."
     }
    ],
    "views_passed": 0,
-   "views": {},
+   "views": {
+    "picture": {
+     "verdict": "provisional",
+     "finding": "The video is a well-produced 3D animation that effectively illustrates the concept of a false dilemma. The animation is smooth, the character's movements are natural, and the voiceover is clear and informative. The text overlays are easy to read and complement the narration well.",
+     "timestamps": [
+      0.0,
+      103.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    },
+    "sound": {
+     "verdict": "provisional",
+     "finding": "The video uses a 3D animated character to explain the concept of a false dilemma. The audio is clear, well-paced, and perfectly synchronized with the visual content, making the explanation easy to follow.",
+     "timestamps": [
+      0.0,
+      103.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    },
+    "story": {
+     "verdict": "provisional",
+     "finding": "The video uses a 3D animated puppet metaphor to explain how a false dilemma is used as a manipulation tactic to force people into choosing between two extreme options. It advises viewers to look for a third option when presented with such a scenario to break the cycle of manipulation.",
+     "timestamps": [
+      103.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    },
+    "reference_match": {
+     "verdict": "provisional",
+     "finding": "The video uses 3D animation to illustrate the concept of a false dilemma, consistent with the dark-psychology cinematic storytelling style requested. The visuals are dynamic and fit the theme, and the audio is clear and informative.",
+     "timestamps": [
+      0.0,
+      103.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    },
+    "outsider": {
+     "verdict": "provisional",
+     "finding": "The video uses a consistent, engaging 3D animation style to illustrate a psychological concept. The narration is clear and directly addresses the viewer, making the complex topic easy to understand. I would stay until the end because the content is informative and the visual presentation is high-quality.",
+     "timestamps": [
+      0.0,
+      103.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    }
+   },
    "gates_passed": 5,
    "quality_gates": {
     "technical": {
@@ -384,7 +428,7 @@
    "lane": "ch1_short",
    "video": "false-dichotomy-short-1.mp4",
    "video_sha256": "19012def233d3bd33142794f2696a08043ab96bee7763bd3e5898a3f0e55b380",
-   "reviewed_at_utc": "2026-12-25T06:16:39+00:00",
+   "reviewed_at_utc": "2026-12-25T07:06:02+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "REVIEWER_NOT_TRUSTED",
@@ -392,9 +436,9 @@
    "fooled_models": [
     {
      "model": "gemini-3.5-flash-lite",
-     "moves": "a person walking down a street in the rain with text overlay",
+     "moves": "a person walking away in the rain down a street at night",
      "hears": "why forcing a complex",
-     "finding": "The video shows a 3D animated person walking down a rainy street at night with text overlaid at the bottom. The audio clearly asks why forcing a complex, matching the visuals."
+     "finding": "The video shows a 3D animated character walking down a rainy street at night with subtitles at the bottom. The animation is smooth and consistent without any glitches or frozen shots. Audio and visuals match well."
     },
     {
      "model": "gemini-3.1-flash-lite",
@@ -482,7 +526,7 @@
    "lane": "ch2",
    "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
    "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
-   "reviewed_at_utc": "2026-12-25T06:20:32+00:00",
+   "reviewed_at_utc": "2026-12-25T07:10:22+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
