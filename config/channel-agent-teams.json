@@ -99,6 +99,14 @@
           "live_artifacts": [
             "scripts/reference_study_agent.py"
           ]
+        },
+        {
+          "id": "ch1_style_discipline",
+          "duty": "CH1 style discipline: own the cinematic CGI 2.5D target at 60 fps — real camera motion, parallax depth, 2.5D composites; block any render that does not meet the owner style bar.",
+          "live_artifacts": [
+            "scripts/ch1_video_assembler.py",
+            "scripts/cinematic_scene_engine.py"
+          ]
         }
       ]
     },
@@ -188,6 +196,14 @@
           "live_artifacts": [
             "scripts/reference_study_agent.py"
           ]
+        },
+        {
+          "id": "ch2_style_discipline",
+          "duty": "CH2 style discipline: own the hand-drawn, frame-by-frame, 60 fps target — drawn every frame with boil; block any render that does not meet the owner style bar.",
+          "live_artifacts": [
+            "scripts/blender_gp_25d.py",
+            "scripts/ch2_video_assembler.py"
+          ]
         }
       ]
     },
@@ -254,6 +270,14 @@
             "scripts/video_performance_self_improver.py",
             "scripts/published_content_review.py"
           ]
+        },
+        {
+          "id": "ch3_style_discipline",
+          "duty": "CH3 style discipline: own the cinematic CGI 2.5D target at 60 fps — real camera motion, parallax depth, 2.5D composites; block any render that does not meet the owner style bar.",
+          "live_artifacts": [
+            "scripts/ch3_asset_render_engine.py",
+            "scripts/cinematic_scene_engine.py"
+          ]
         }
       ],
       "name_note": "Owner 2026-12-21: channel name = STARLIT BEYOND STAR (supersedes 'Starlit Beyond Orbit' display name; team key kept as legacy machine ID). Space Between Stars = reference only. docs/CHANNEL-IDENTITY-CORRECTION-2026-12-21.md"
@@ -302,6 +326,14 @@
           "live_artifacts": [
             "scripts/video_performance_self_improver.py",
             "scripts/published_content_review.py"
+          ]
+        },
+        {
+          "id": "instagram_style_discipline",
+          "duty": "Instagram style discipline: own the cinematic CGI 2.5D target at 60 fps — real camera motion, parallax depth, 2.5D composites; block any render that does not meet the owner style bar.",
+          "live_artifacts": [
+            "scripts/ig_framebyframe_engine.py",
+            "scripts/ig_2_5d_engine.py"
           ]
         }
       ]
@@ -352,6 +384,13 @@
           "live_artifacts": [
             "scripts/video_performance_self_improver.py",
             "scripts/published_content_review.py"
+          ]
+        },
+        {
+          "id": "facebook_style_discipline",
+          "duty": "Facebook style discipline: own the hand-drawn, frame-by-frame, 60 fps target — drawn every frame with boil; block any render that does not meet the owner style bar.",
+          "live_artifacts": [
+            "scripts/blender_gp_25d.py"
           ]
         }
       ]

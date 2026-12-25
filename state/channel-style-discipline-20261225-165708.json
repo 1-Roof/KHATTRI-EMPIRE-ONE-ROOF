@@ -1,0 +1,60 @@
+{
+  "agent": "channel_style_discipline",
+  "version": 1,
+  "generated_at_utc": "2026-12-25T16:57:08.608570+00:00",
+  "done": true,
+  "controls_wired": [
+    "style_target_codified",
+    "engines_support_target",
+    "channel_teams_wired",
+    "registry_wired",
+    "artifacts_exist",
+    "wiring_verified"
+  ],
+  "controls_passed": [
+    "style_target_codified",
+    "engines_support_target",
+    "channel_teams_wired",
+    "registry_wired",
+    "artifacts_exist",
+    "wiring_verified"
+  ],
+  "controls_failed": [],
+  "controls_passed_count": 6,
+  "controls_total": 6,
+  "style_targets": {
+    "CH1_UNFORTUNATELY_HUMAN": {
+      "style": "cinematic_cgi_2_5d",
+      "fps": 60,
+      "technique": "cinematic CGI 2.5D — real camera motion, parallax depth, 2.5D composites"
+    },
+    "CH2_TOONBAAZI": {
+      "style": "hand_drawn_frame_by_frame",
+      "fps": 60,
+      "technique": "hand-drawn, frame-by-frame, 60 fps — drawn every frame with boil"
+    },
+    "CH3_STARLIT_BEYOND_ORBIT": {
+      "style": "cinematic_cgi_2_5d",
+      "fps": 60,
+      "technique": "cinematic CGI 2.5D — real camera motion, parallax depth, 2.5D composites"
+    },
+    "FACEBOOK": {
+      "style": "hand_drawn_frame_by_frame",
+      "fps": 60,
+      "technique": "hand-drawn, frame-by-frame, 60 fps — drawn every frame with boil"
+    },
+    "INSTAGRAM": {
+      "style": "cinematic_cgi_2_5d",
+      "fps": 60,
+      "technique": "cinematic CGI 2.5D — real camera motion, parallax depth, 2.5D composites"
+    }
+  },
+  "agents_wired": [
+    "ch1_style_discipline",
+    "ch2_style_discipline",
+    "ch3_style_discipline",
+    "facebook_style_discipline",
+    "instagram_style_discipline"
+  ],
+  "truth": "Channel-style-discipline agents wired to the owner directive: CH2/Facebook hand-drawn frame-by-frame 60fps; CH1/CH3/Instagram cinematic CGI 2.5D. Duties + engines wired via registry+teams; Master Control Panel contract left intact."
+}

@@ -39,7 +39,12 @@
     "red_team",
     "final_editor",
     "ch1_reference_study_agent",
-    "ch2_reference_study_agent"
+    "ch2_reference_study_agent",
+    "ch1_style_discipline",
+    "ch2_style_discipline",
+    "ch3_style_discipline",
+    "facebook_style_discipline",
+    "instagram_style_discipline"
   ],
   "retired_families": [
     "babloo",
