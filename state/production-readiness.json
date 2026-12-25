@@ -38,7 +38,7 @@
     "state": "ONE_ROOF_CONTRACTS_VALID_NOT_LIVE",
     "total": 10
   },
-  "generated_at_utc": "2026-12-25T14:08:23+00:00",
+  "generated_at_utc": "2026-12-25T14:09:16+00:00",
   "lane_states": {
     "ch1": "OWNER_PROTECTED_STATUS_ONLY",
     "ch2": "BLOCKED_PRODUCTION_NOT_READY",
@@ -104,7 +104,7 @@
       "state_file": "state/instagram-topic-rotation.json"
     },
     {
-      "blocker": "bot token alive, approval gate waiting on the owner",
+      "blocker": "bot token alive; approval queue empty (approved=328, pending=0), publish GO pending",
       "evidence": "token=BOT_ALIVE at 2026-12-25T06:51:09+00:00",
       "label": "Telegram approval gate",
       "lane": "TELEGRAM",

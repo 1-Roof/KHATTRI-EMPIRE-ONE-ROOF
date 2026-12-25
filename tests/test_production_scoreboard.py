@@ -274,6 +274,37 @@ class ProductionScoreboardTests(unittest.TestCase):
                 self.assertEqual(ch1["only_owner_can_clear"], "mixed")
                 self.assertFalse(ch1["publish_authorized"])
 
+    def test_telegram_blocker_counts_approval_queue_live(self):
+        def _telegram(root: Path, lane: dict, statuses: list) -> None:
+            _write(root / "state" / "token-lifecycle-status.json",
+                   {"lanes": {"Telegram": lane},
+                    "checked_at_utc": "2026-12-25T00:00:00+00:00"})
+            _write(root / "state" / "ch1-publish-approvals.json",
+                   {"requests": {f"r{i}": {"status": s} for i, s in enumerate(statuses)}})
+
+        alive = {"ok": True, "configured": True, "mode": "BOT_ALIVE"}
+        cases = [
+            ("missing token attestation falls back", None, None,
+             "bot token alive, approval gate waiting on the owner"),
+            ("alive, queue empty", alive, ["approved", "approved", "approved"],
+             "approval queue empty (approved=3, pending=0)"),
+            ("alive, requests waiting", alive, ["approved", "pending", "pending"],
+             "approval gate waiting on owner (2 pending, 1 approved)"),
+            ("token not alive", {"ok": False, "mode": "DEAD"}, ["approved"],
+             "bot token not alive (mode=DEAD)"),
+        ]
+        for name, lane, statuses, expected in cases:
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                root = self._root(Path(tmp))
+                if lane is not None:
+                    _telegram(root, lane, statuses or [])
+                with mock.patch.object(sb, "_run_ultimate", return_value={}):
+                    score = sb.build(root)
+                tg = next(row for row in score["lanes"] if row["lane"] == "TELEGRAM")
+                self.assertIn(expected, tg["blocker"])
+                self.assertEqual(tg["only_owner_can_clear"], "mixed")
+                self.assertFalse(tg["publish_authorized"])
+
 
 if __name__ == "__main__":
     unittest.main()

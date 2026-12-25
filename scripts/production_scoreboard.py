@@ -338,6 +338,32 @@ def _ch1_blocker(root: Path) -> str:
             "owner publish GO pending")
 
 
+def _telegram_blocker(root: Path) -> str:
+    """Evidence-driven Telegram blocker, counted from live state files.
+
+    The static text bundles two claims: "bot token alive" (still true —
+    the token attestation says ok/BOT_ALIVE today) and "approval gate
+    waiting on the owner" (stale: the approval ledger counts zero
+    pending requests, every record already decided). Count the queue
+    live like the CH1 evidence string does; publishing still waits on
+    the owner GO. Unreadable state falls back to the static text.
+    """
+    static = LANE_BLOCKERS["telegram"]["blocker"]
+    doc = _load(root / "state" / "token-lifecycle-status.json")
+    lane = (doc.get("lanes") or {}).get("Telegram") if isinstance(doc, dict) else None
+    if not isinstance(lane, dict) or "ok" not in lane:
+        return static
+    counts = _approval_counts(root / "state" / "ch1-publish-approvals.json")
+    if lane.get("ok") is True and lane.get("mode") == "BOT_ALIVE":
+        if counts["pending"]:
+            return (f"bot token alive; approval gate waiting on owner "
+                    f"({counts['pending']} pending, {counts['approved']} approved)")
+        return (f"bot token alive; approval queue empty "
+                f"(approved={counts['approved']}, pending=0), publish GO pending")
+    mode = str(lane.get("mode") or "unknown")
+    return f"bot token not alive (mode={mode}); approval gate pending"
+
+
 VIDEO_SUFFIXES = (".mp4", ".mov", ".mkv", ".webm")
 
 
@@ -482,6 +508,8 @@ def build(root: Path = ROOT, *, generated_at: str | None = None) -> dict[str, An
             row["blocker"] = _ch2_blocker(root)
         elif str(row.get("lane", "")).upper() == "CH1":
             row["blocker"] = _ch1_blocker(root)
+        elif str(row.get("lane", "")).upper() == "TELEGRAM":
+            row["blocker"] = _telegram_blocker(root)
     media = ch2_master_media(root)
     review = ch2_review_counts(root)
     lanes_blocked = blocked_lane_count()
