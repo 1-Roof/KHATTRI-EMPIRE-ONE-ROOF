@@ -640,3 +640,10 @@ Pinned to PR #856, branch `arena/d436ed1d-khattri-empire-one-roof`, exact base
 `9a8d44cdb4b16946c04fff600e8fdf29728529c6`. Run 12 evidence: red-gate root causes, Pillow CVE audit, GO 3/8.
 It adds 0 scoped path(s): .
 No publish, protected-read or history authority is added.
+
+## Bootstrap #857 — Run 12 evidence rows 44-46
+
+Pinned to PR #857, branch `arena/d436ed1d-khattri-empire-one-roof`, exact base
+`1fcb49979fc1af12b5a09f1a6c1a6af655be172d`. Run 13: CH3 handoff wired to daily draft shape.
+It adds 2 scoped path(s): `scripts/ch3_independent_review_handoff.py`, `tests/test_ch3_independent_review_handoff.py`.
+No publish, protected-read or history authority is added.

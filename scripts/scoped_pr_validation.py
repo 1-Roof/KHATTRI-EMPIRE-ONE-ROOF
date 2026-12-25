@@ -56,14 +56,14 @@ CONTROL_PATHS = frozenset({
 #
 # Re-pinned for PR #854: Honest workboard score, three tool checks, rollback and token plans.
 # No control loosening; publishing stays LOCKED by the owner file.
-BOOTSTRAP_PR = 856
+BOOTSTRAP_PR = 857
 BOOTSTRAP_BRANCH = 'arena/d436ed1d-khattri-empire-one-roof'
-BOOTSTRAP_BASE = '9a8d44cdb4b16946c04fff600e8fdf29728529c6'
+BOOTSTRAP_BASE = '1fcb49979fc1af12b5a09f1a6c1a6af655be172d'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', '6d099e7aab028d23384576c0bcc7e20ed5dbff3c'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '9c9473d309216dc81256f14c77815ec3b7469056'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'fbfc09c430064a8304c9ded4f0ffdc36d18fb749'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'de77e738fab6798703904a0aee80b9eab349f01d'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '42c89b162f3f0134a9c963af5b886845e36c8fe1'),
     'config/scoped-pr-test-support.json': ('100644', 'blob', 'c9f6755cfb833eaa37a6100997b39cdc897eb85a'),
 }
@@ -628,6 +628,9 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'tests/test_voice_system_gate.py',
     'toonbaazi/UNIFIED-CH1-CH2-MASTER/MASTER-INDEX.json',
     'toonbaazi/production/voice-production-system.json',
+    # Bootstrap #857: Run 13 CH3 handoff wired.
+    'scripts/ch3_independent_review_handoff.py',
+    'tests/test_ch3_independent_review_handoff.py',
 })
 
 # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
@@ -1422,6 +1425,9 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'tests/test_voice_system_gate.py',
     'toonbaazi/UNIFIED-CH1-CH2-MASTER/MASTER-INDEX.json',
     'toonbaazi/production/voice-production-system.json',
+    # Bootstrap #857: Run 13 CH3 handoff wired.
+    'scripts/ch3_independent_review_handoff.py',
+    'tests/test_ch3_independent_review_handoff.py',
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.
