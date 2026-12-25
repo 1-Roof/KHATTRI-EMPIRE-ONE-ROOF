@@ -1,10 +1,10 @@
 {
  "schema": "EMPIRE_GATE_SWEEP_V1",
- "generated_at_utc": "2026-12-25T03:35:59+00:00",
+ "generated_at_utc": "2026-12-25T04:36:56+00:00",
  "found": 120,
  "counts": {
-  "PASS": 81,
-  "FAIL": 7,
+  "PASS": 84,
+  "FAIL": 4,
   "UNWIRED": 1,
   "ELSEWHERE": 16,
   "RETIRED": 4,
@@ -57,7 +57,7 @@
   {
    "gate": "autonomy_control_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -224,7 +224,7 @@
   {
    "gate": "ch3_publish_authority_gate",
    "lane": "CH3_STARLIT_BEYOND_ORBIT",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -269,7 +269,7 @@
   {
    "gate": "creative_lineage_preflight",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -293,7 +293,7 @@
   {
    "gate": "design_brief_preflight",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -306,27 +306,24 @@
    "gate": "dp_banner_gate",
    "lane": "SHARED_ONE_ROOF",
    "seconds": 0.2,
-   "verdict": "FAIL",
-   "reason": "channel1-dark-v3/branding/unfortunately-human-banner-youtube-2560x1440.png youtube banner exit=1: declaration_unmet:no_ai_watermark | channel-kits/ch2/branding/channel-banner.png youtube banner exit=1: declaration_unmet:no_ai_watermark | channel-kits/ch2/branding/profile-picture.png youtube dp exit=1: declaration_unmet:no_ai_watermark | channel-kits/ch3/branding/channel-banner-starlit-alternate.png youtube banner exit=1: declaration_unmet:no_ai_watermark | channel-kits/instagram/branding/profile-picture.png instagram dp exit=1: declaration_unmet:no_ai_watermark",
-   "maker": "one_roof_core",
-   "checker": "security_gatekeeper"
+   "verdict": "PASS"
   },
   {
    "gate": "empire_10x_quality_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
    "gate": "empire_capability_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 14.6,
+   "seconds": 13.7,
    "verdict": "PASS"
   },
   {
    "gate": "empire_direction_validator",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -362,7 +359,7 @@
   {
    "gate": "evidence_readiness",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -383,7 +380,7 @@
   {
    "gate": "facebook_readiness_gate",
    "lane": "FACEBOOK",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "FAIL",
    "reason": "exit=0: IN_PROGRESS",
    "maker": "fb_content_director",
@@ -410,7 +407,7 @@
   {
    "gate": "free_local_preflight",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 39.8,
+   "seconds": 38.6,
    "verdict": "PASS"
   },
   {
@@ -440,11 +437,8 @@
   {
    "gate": "instagram_readiness_gate",
    "lane": "INSTAGRAM",
-   "seconds": 0.1,
-   "verdict": "FAIL",
-   "reason": "exit=0: IN_PROGRESS",
-   "maker": "ig_content_director",
-   "checker": "ig_reviewer"
+   "seconds": 0.0,
+   "verdict": "PASS"
   },
   {
    "gate": "language_reason_gate",
@@ -491,13 +485,13 @@
   {
    "gate": "originality_review_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
    "gate": "overall_empire_score",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 48.7,
+   "seconds": 47.9,
    "verdict": "PASS"
   },
   {
@@ -534,19 +528,19 @@
   {
    "gate": "pillar_security_contract_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
    "gate": "platform_policy_review_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
    "gate": "pre_ch2_line_gate",
    "lane": "CH2_TOONBAAZI",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -558,19 +552,19 @@
   {
    "gate": "production_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
    "gate": "publish_exposure_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
    "gate": "publish_gate_drift_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 3.6,
+   "seconds": 3.1,
    "verdict": "PASS"
   },
   {
@@ -666,7 +660,7 @@
   {
    "gate": "snapshot_budget_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.7,
+   "seconds": 1.3,
    "verdict": "PASS"
   },
   {
@@ -684,11 +678,8 @@
   {
    "gate": "strict_line_progression_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.5,
-   "verdict": "FAIL",
-   "reason": "exit=1: contract Golu identity drift; Golu identity differs from owner casting lock; Golu exact take was silently selected",
-   "maker": "one_roof_core",
-   "checker": "security_gatekeeper"
+   "seconds": 0.8,
+   "verdict": "PASS"
   },
   {
    "gate": "supreme_v1_system_audit",
@@ -699,7 +690,7 @@
   {
    "gate": "table_read_review_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
@@ -711,7 +702,7 @@
   {
    "gate": "toonbaazi_channel_lock",
    "lane": "CH2_TOONBAAZI",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -723,7 +714,7 @@
   {
    "gate": "ultimate_workboard_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 2.2,
+   "seconds": 1.9,
    "verdict": "PASS"
   },
   {
@@ -747,7 +738,7 @@
   {
    "gate": "voice_system_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
