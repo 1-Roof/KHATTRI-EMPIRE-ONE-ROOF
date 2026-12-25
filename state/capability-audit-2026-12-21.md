@@ -19,7 +19,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --1 | Quality bars and minimum standards | PRESENT_UNVERIFIED | matched 6x e.g. empire_capability_audit.py:116 |
 | --2 | Quality and capability tiers | PRESENT_UNVERIFIED | exists: config/ultimate-extreme-god-tier.json |
 | --3 | Production, review, publishing gates | WORKING | 68 gate/lock modules present incl. quality_mandate_gate, publish_lock_publisher |
-| --4 | Guards against unsafe actions | PARTIAL | pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.00s |
+| --4 | Guards against unsafe actions | PARTIAL | pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.01s |
 | --5 | Publishing, trading, security locks | PARTIAL | publish-lock field locked=None; trading_stance paper-only + owner_go gate present |
 | --6 | Owner rules and channel-specific directions | PRESENT_UNVERIFIED | exists: docs/OWNER-COMPLETE-DIRECTION-2026-12-20.md |
 | --7 | Explicit bans | PRESENT_UNVERIFIED | exists: config/mistake-rules.json |
@@ -38,13 +38,13 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --20 | Clear responsibility for each duty | PRESENT_UNVERIFIED | exists: docs/ONE-ROOF-HIERARCHY.md |
 | --21 | Verified agent handoffs | PRESENT_UNVERIFIED | matched 65x e.g. ch1_owner_control_handoff.py:2 |
 | --22 | Escalation of genuinely unresolved blockers | PRESENT_UNVERIFIED | exists: docs/QUALITY-MANDATE-ENFORCEMENT-AUDIT.md |
-| --23 | Learning from mistakes and preserving lessons | PARTIAL | pytest tests/test_mistake_ledger.py: no tests ran in 0.00s |
+| --23 | Learning from mistakes and preserving lessons | PARTIAL | pytest tests/test_mistake_ledger.py: no tests ran in 0.01s |
 | --24 | Retrieval of the latest owner direction | WORKING | 3 cross-session retrieval files present; this audit itself ran after re-send (retrieval worked) |
 | --25 | Detection and resolution of conflicting directions | WORKING | 6 NASA-topic signals marked EXCLUDED_BY_OWNER_DIRECTION with reason (conflict resolved 2026-12-21) |
 | --26 | Cross-session continuity and recovery of pending work | PRESENT_UNVERIFIED | exists: state/publish-queue.json |
 | --27 | Regression checks for existing functionality | PRESENT_UNVERIFIED | exists: docs/REJECTION-ROOT-CAUSE-2026-12-20.md |
 | --28 | Root-cause analysis | PRESENT_UNVERIFIED | exists: docs/REJECTION-ROOT-CAUSE-2026-12-20.md |
-| --29 | Retesting after fixes | PARTIAL | pytest tests/test_chhota_clean_verify.py: no tests ran in 0.00s |
+| --29 | Retesting after fixes | PARTIAL | pytest tests/test_chhota_clean_verify.py: no tests ran in 0.01s |
 | --30 | Safe rollback of unsuitable changes | PRESENT_UNVERIFIED | matched 139x e.g. archive_provenance_gate.py:2 |
 | --31 | Small-scope or canary testing | PRESENT_UNVERIFIED | matched 64x e.g. agent_hiring_board.py:44 |
 | --32 | Circuit breakers for repeated failures | PRESENT_UNVERIFIED | matched 14x e.g. ch2_quality_gate_runner.py:249 |
@@ -62,7 +62,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --44 | Least-privilege access | PRESENT_UNVERIFIED | exists: config/owner-publish-lock.json |
 | --45 | Intended-use licence verification | PRESENT_UNVERIFIED | exists: docs/rights/canon.md |
 | --46 | Asset source and rights provenance | PRESENT_UNVERIFIED | exists: docs/rights/ |
-| --47 | Version history and preservation | WORKING | git history intact: 042c2555 Production scoreboard agent duty: refreshed readiness + scoreboard from live verifiers [skip ci] [skip render] |
+| --47 | Version history and preservation | WORKING | git history intact: bf46fc47 Autonomy control gate agent duty: 6 controls verified, 5 deferred honest, fail-closed, no auto-merge [skip ci] [skip rend |
 | --48 | Protection of approved originals | PRESENT_UNVERIFIED | matched 19x e.g. autocut.py:60 |
 | --49 | Copy-based creative work | PRESENT_UNVERIFIED | matched 7x e.g. ch1_ep001_probe.py:2 |
 | --50 | Detection of character/direction drift | PARTIAL | 5 drift/continuity modules; behavioral detection depth UNVERIFIED (T3 lesson applies) |
@@ -101,10 +101,10 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --8 | Evidence-based handoff/continuation after interruptions | WORKING | session-memory handoff discipline verified this session: interrupted turns resumed exact pending state (render process continued; no rebuild) |
 | --9 | Identification of stale/abandoned/deferred tasks | PRESENT_UNVERIFIED | exists: scripts/adhura_audit.py |
 | --10 | Automatic reassignment where authorized | NA | Single-agent sandbox — no agent pool to reassign; covered by monitoring/handoff duty |
-| --11 | Timeouts for hanging actions | PRESENT_UNVERIFIED | matched 378x e.g. archive_provenance_gate.py:25 |
+| --11 | Timeouts for hanging actions | PRESENT_UNVERIFIED | matched 381x e.g. archive_provenance_gate.py:25 |
 | --12 | Safe cancellation/cleanup of interrupted work | PRESENT_UNVERIFIED | matched 145x e.g. analytics_import.py:151 |
 | --13 | Checkpoints for long work to resume | PARTIAL | audio bed cached pre-encode in rig; frame-level checkpointing not implemented (render restart = full re-run) |
-| --14 | Controlled concurrency | PRESENT_UNVERIFIED | matched 1708x e.g. agent_authority_gate.py:5 |
+| --14 | Controlled concurrency | PRESENT_UNVERIFIED | matched 1709x e.g. agent_authority_gate.py:5 |
 | --15 | Resource limits | PRESENT_UNVERIFIED | exists: config/owner-intervention-budget.json |
 | --16 | Detection of partial/corrupt outputs | PARTIAL | decode-verification step used on every delivery encode (v23/v3/v4 deliveries all decode-verified before upload) |
 | --17 | Safe handling of service/network failures | PRESENT_UNVERIFIED | matched 79x e.g. autonomy_control_gate.py:66 |
@@ -121,7 +121,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --28 | Tests for changed + related paths | WORKING | pytest tests/test_agent_guard.py: 6 passed on real paths |
 | --29 | Reversible changes / verified rollback | WORKING | all work committed per-change on session branch (rebase+push verified each turn); copies rule protects originals |
 | --30 | Staged/limited-scope rollout | PRESENT_UNVERIFIED | matched 193x e.g. agent_guard.py:19 |
-| --31 | Verification after deployment | PARTIAL | pytest tests/test_chhota_clean_verify.py: no tests ran in 0.00s |
+| --31 | Verification after deployment | PARTIAL | pytest tests/test_chhota_clean_verify.py: no tests ran in 0.01s |
 | --32 | Record of what changed/why/tested | WORKING | commit messages carry what+why+test evidence; REJECTION-ROOT-CAUSE doc records decision reasoning |
 | --33 | Detection of stale/conflicting config | PRESENT_UNVERIFIED | exists: scripts/adhura_audit.py |
 | --34 | Prevention of agents silently undoing valid work | PARTIAL | publish-lock + git history provide undo detection trail; no automated cross-agent write-conflict detector (single-agent sandbox) |
@@ -160,7 +160,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --67 | Unsupported capabilities marked BLOCKED/UNVERIFIED | WORKING | this audit + reports explicitly mark platform-verify/AV-listen/5th-round-independence as BLOCKED/UNVERIFIED |
 | --68 | Detection of owner-direction conflicts, escalate only if una | PARTIAL | pytest tests/test_sticky_note_conflict_resolution.py: no tests ran in 0.00s |
 | --69 | Safe continuation after session changes/restarts | WORKING | cross-session state in state/ + session memory; restarts resumed pending work without rebuild (render process continuity verified this session) |
-| --70 | Tracking claimed fixes remain effective later | PARTIAL | pytest tests/test_mistake_ledger.py: no tests ran in 0.00s |
+| --70 | Tracking claimed fixes remain effective later | PARTIAL | pytest tests/test_mistake_ledger.py: no tests ran in 0.01s |
 | --71 | Measurement against meaningful baselines | PARTIAL | v3/v4 grids = visual baselines for regression comparison; no quantitative perceptual baseline (pixel-corr proven useless cross-style) |
 | --72 | Separate evidence for completion/quality/availability/outcom | WORKING | reports + state artifacts separate 'done' from 'quality-verified' from 'platform-verified' (5-section discipline) |
 | --73 | Owner updates short Hinglish + emojis | WORKING | owner-facing reports delivered in short Hinglish + emojis per format rule (verified in session history) |
