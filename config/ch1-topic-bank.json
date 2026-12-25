@@ -3,7 +3,7 @@
   "channel": "Unfortunately Human",
   "handle": "@unfortunatelyhuman_",
   "language": "en",
-  "note": "Every topic below names an established, widely documented psychological or social-engineering concept (textbook/clinical/behavioral-science terminology). No invented statistics, no invented studies, no invented quotes. ch1_script_writer.py only rearranges and narrates the fields already written here -- it never adds a new factual claim on its own.",
+  "note": "Every topic below names an established, widely documented psychological or social-engineering concept (textbook/clinical/behavioral-science terminology). No invented statistics, no invented studies, no invented quotes. ch1_script_writer.py only rearranges and narrates the fields already written here -- it never adds a new factual claim on its own. | 2026-12-25: the original bank's 30 topics plus the 53-topic expansion were all consumed (state/ch1-topic-rotation.json held 83 used ids), so rotation had wrapped and the writer began re-producing used subjects. Eight original topics were added here, written without statistics or clinical claims, so the lane has fresh subjects again.",
   "topics": [
     {
       "id": "gaslighting",
@@ -424,6 +424,118 @@
       ],
       "real_world_cue": "Notice how quickly mutual respect builds when someone shares genuine advice -- and stay mindful when small favors start stacking.",
       "cta_line": "Small moments of genuine contribution build real connection; just keep your boundaries clear as requests grow."
+    },
+    {
+      "id": "moving-goalposts",
+      "title": "Moving The Goalposts",
+      "hook": "You meet the standard, and the standard moves. That is the trick.",
+      "core_concept": "Moving the goalposts is a pattern where the standard you must meet changes as soon as you meet it, so agreement is never actually reachable. The point is not the outcome you were promised, it is that you keep trying.",
+      "mechanism_points": [
+        "The requirement shifts the moment you satisfy it: first the tone, then the timing, then the wording, then something you cannot observe at all.",
+        "Each shift sounds reasonable on its own, so objecting looks like you are the one being difficult.",
+        "The effort you produce is acknowledged briefly, then quietly filed as unfinished, so you never get credit to spend.",
+        "Eventually you are arguing about whether you are arguing, and the original request has disappeared from the conversation."
+      ],
+      "real_world_cue": "You ask what would count as done and the answer changes at least twice before dinner.",
+      "cta_line": "Pay attention to whether anything you do can actually land. Not to grade someone, but to see clearly where your effort is going."
+    },
+    {
+      "id": "weaponized-incompetence",
+      "title": "Weaponized Incompetence",
+      "hook": "Some helplessness is real. Some of it is a job someone handed to you.",
+      "core_concept": "Weaponized incompetence is when a capable person repeatedly handles a shared task badly or claims not to know how, until you take it over permanently. Nothing is announced; the work simply migrates to you.",
+      "mechanism_points": [
+        "The same task is done badly enough that you redo it, which teaches everyone who will be asked next time.",
+        "Questions arrive at the worst possible moment, so explaining feels slower than doing it yourself.",
+        "The occasional good attempt is produced exactly when it will be noticed, and remembered longer than the pattern.",
+        "The responsibility is not refused -- it is lost slowly, until the default is that you carry it."
+      ],
+      "real_world_cue": "There is one chore, message, or form in your life that only you ever seem to complete.",
+      "cta_line": "Name the work you are carrying. Not to shame anyone, but so the load is visible to the people who share it."
+    },
+    {
+      "id": "financial-gatekeeping",
+      "title": "Financial Gatekeeping",
+      "hook": "If you have to ask permission to buy bread, the budget is not the problem.",
+      "core_concept": "Financial gatekeeping is controlling access to shared money -- hiding income, rationing basics, or attaching conditions to ordinary spending -- so a partner has to ask permission to live. It is about control, not about budgeting.",
+      "mechanism_points": [
+        "Household basics start to need justification, while other spending happens with no discussion at all.",
+        "Records are kept by one person, and asking to see them is framed as an accusation.",
+        "Earning is made harder on purpose: study, travel, or shifts are 'not the right time' again and again.",
+        "The message delivered is that staying is affordable and leaving is not."
+      ],
+      "real_world_cue": "You know exactly what some things cost in your home and have no idea what anything else does.",
+      "cta_line": "Knowing your numbers is not distrust, it is literacy. Understand what you earn, owe, and can reach."
+    },
+    {
+      "id": "selective-memory",
+      "title": "Selective Memory",
+      "hook": "Their memory is excellent about your mistakes and blank about their own.",
+      "core_concept": "Selective memory is a pattern where one person's recall reliably bends toward whichever version protects them, while everyone else's recall is treated as unreliable. It is not ordinary forgetting; the direction is always the same.",
+      "mechanism_points": [
+        "Events that show the other person badly are remembered in vivid detail, and events that show you badly are suddenly unclear.",
+        "Your confidence is used against you: certainty is 'rewriting history', uncertainty is 'you do not even remember'.",
+        "Third parties get a version of the story early, so your later account sounds like damage control.",
+        "Over time you start keeping notes for yourself, which is its own kind of answer."
+      ],
+      "real_world_cue": "You have started saving messages or screenshots mostly to check yourself.",
+      "cta_line": "Trusting your own record is not paranoia. Keep it kindly, and let clarity do the arguing."
+    },
+    {
+      "id": "public-humiliation",
+      "title": "Humiliation In Front Of Others",
+      "hook": "A joke that only works if you are the punchline is not a joke.",
+      "core_concept": "Public humiliation is correction, teasing, or storytelling aimed at you in front of an audience, followed by the claim that you are too sensitive. The audience is the point: it makes objecting cost more than absorbing.",
+      "mechanism_points": [
+        "The material is chosen from things you told them privately, which is why it lands so accurately.",
+        "Your reaction becomes the next topic, so the original moment is never discussed again.",
+        "Warmth returns quickly afterwards, which makes the evening feel 90 percent good.",
+        "You begin editing what you share, and then wonder why you feel far away."
+      ],
+      "real_world_cue": "You feel relieved when certain people are not in the room.",
+      "cta_line": "Notice where you can be unedited. If that list is short, the list is the information."
+    },
+    {
+      "id": "obligation-stacking",
+      "title": "Obligation Stacking",
+      "hook": "Every favour was small. The debt you are handed is not.",
+      "core_concept": "Obligation stacking is when help arrives generously and then gets invoiced later -- attention, money, or time converted into claims on your choices. Nothing is ever refused, so refusal becomes the thing that makes you ungrateful.",
+      "mechanism_points": [
+        "The favour was offered, but its price appears only when you disagree about something else.",
+        "Refusing the help upfront is made socially expensive, so accepting feels like the only polite option.",
+        "Your no is answered with a list of everything they did for you.",
+        "You start pre-paying with compliance to keep the account from being opened again."
+      ],
+      "real_world_cue": "You can predict the favour that will be mentioned when you say no.",
+      "cta_line": "Help that is remembered loudly was not a gift. Let your yes be free and your no be short."
+    },
+    {
+      "id": "apology-theatre",
+      "title": "Apology Theatre",
+      "hook": "Some apologies are a performance that ends with you comforting the person who hurt you.",
+      "core_concept": "Apology theatre is the habit of apologising in a way that transfers the problem back to you: 'sorry you feel that way', 'sorry I am such a bad person'. It sounds like accountability and functions as a full stop.",
+      "mechanism_points": [
+        "The apology names your reaction rather than their behaviour, so the topic becomes your sensitivity.",
+        "Exaggerated self-criticism invites you to comfort them instead of finishing your sentence.",
+        "The promised change is always general, so it can never be checked.",
+        "The same conversation returns in a few weeks wearing different clothes."
+      ],
+      "real_world_cue": "You have heard an apology and still feel like you owe one.",
+      "cta_line": "An honest apology names the act and leaves room for the next one to be different. Accept nothing less, and offer nothing less."
+    },
+    {
+      "id": "information-blocking",
+      "title": "Information Blocking",
+      "hook": "Decisions about your life keep arriving as announcements.",
+      "core_concept": "Information blocking is when plans, money, health, or family matters are decided and only revealed when they are already settled, so you are informed rather than involved. The pattern looks efficient from outside and feels like fog from inside.",
+      "mechanism_points": [
+        "Big choices are shared after the fact, in a tone that says the discussion is closed.",
+        "Questions get answered with tiredness, so you learn to stop asking early.",
+        "Some things are kept vague rather than secret, which makes you look like the one imagining gaps.",
+        "You start planning around information you were never given, and call it being flexible."
+      ],
+      "real_world_cue": "You find out about plans that include you at the same time as everyone else.",
+      "cta_line": "Being included is not a reward for asking well. You are allowed to want the facts before the decision."
     }
   ]
 }

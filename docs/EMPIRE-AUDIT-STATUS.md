@@ -1774,3 +1774,39 @@ Aur ek test (`tests/test_ch2_2d_rig_engine.py:34`) **24 ko pin kar raha tha** �
 **Imaandaar seema:** tracked `tb-s01e01` preview release abhi bhi **24 fps cut** hai aur uska A/V receipt usi file se bandha hai; agla assembler run 60 fps likhega aur us cut ka review dobara hona zaroori hoga. Tracked `active-animatic-plan.json` mein `fps: 30` likha hai — woh doc agle plan build par `DEFAULT_FPS` se 60 likhega; is run mein doc ko haath se nahi chheda (uske `source_cues_sha256` gates se bandhe hain). Sandbox YouTube dekh/sun nahi sakta — reference study transcript/still-based hi rahegi.
 
 **Percentage refresh (isse):** heartbeat fresh **11/13 = 84.6%** • OWNER-BRIEF → Built 100 / Mission 48 / Running 84.6 / Cloud 100.0 • asli **34.7%** vs likha **87.8%** (49 rows; shipped CH2 cut agle assembler run par) • is run ke checks **verified 100%** (asli rig render probe 24→60, motion/frozen naap, 4+112+42 tests, sha256 duplicate scan 1784 files, sweep 87/3) • **duplicates 0%** unreferenced (ek stray hataya) • **existing Empire**: naya engine nahi — maujooda assembler/rig ke constants. **Publish band, GO nahi maanga, koi delete sirf verified duplicate ka.**
+
+### 9.18 Run 37 (2026-12-25) — "Percentage kyun nahi badhi": teen cell **jhooth bol rahe the** — ab overall **52.8% → 57.9%**, content **57.1% → 64.3%** (asli kaam se, rounding se nahi)
+
+**Owner ka sawaal seedha tha.** Jawab: teen channel cells false isliye the ki scorer apna hi gate chala nahi pa raha tha — kaam missing nahi tha. Dono cheezein theek ki gayi: jo asli kaam nahi dikh raha tha woh dikhne laga, aur jo content missing tha woh likha gaya.
+
+**Teen cell, teen alag wajah (sab measured, guess nahi):**
+
+1. **CH1 `script`** — cell `runtime/ch1-autopilot/*-draft.json` dekhta tha, par `runtime/` **gitignored** hai: wahan likha draft scored checkout tak pahunchta hi nahi, isliye cell hamesha false rehta tha, chahe CH1 roz likhe. Ab committed draft bhi count hota hai — **sirf tab** jab long script mein ≥120 words narration ho (stub se cell nahi khulta; test isko pakadta hai).
+2. **Instagram `qc_receipts`** — scorer gates ko `python scripts/x.py` se chalata tha **bina** repo root PYTHONPATH ke. Yeh gates `from scripts.x import y` se shuru hote hain → `ModuleNotFoundError` → `_run` `{}` → cell false. Gate khud **PASS** hai (`ok true, failures []`). Runner fix = ek line.
+3. **Facebook `qc_receipts`** — FB `FB-DRAFT-001.json` (pipeline ka placeholder, khud ke audit mein "still placeholder, no rights-cleared") par grade ho raha tha, jabki lane jo draft ship karti hai (`FB-FIRST-POST.json`) uska gate **PASS** hai. Pointer ab shipped draft par (CH3 ke purane dead-path bug jaisa hi).
+
+**Fresh content (CH1 ka asli block):** `state/ch1-topic-rotation.json` mein **83/83 topics used** the (30 bank + 53 expansion) — rotation wrap ho chuki thi aur writer **purane subject dobara** bana raha tha ("gaslighting" jaise). Isliye **8 naye original topics** likhe (moving-goalposts, weaponized-incompetence, financial-gatekeeping, selective-memory, public-humiliation, obligation-stacking, apology-theatre, information-blocking) — koi statistic nahi, koi clinical claim nahi, har topic 4 mechanism points + real-world cue + CTA. Bank **30 → 38**. Gate ne unhe reject bhi kiya aur phir pass kiya: pehle 8 ke hooks mein you-address nahi tha (`title_missing_you_hook`), hooks dobara likhe, phir **bank-wide anchor compliance 91 topics par PASS**.
+
+**Pehla fresh script (asli output, writer se, deterministic, zero network):** `ch1/production/drafts/CH1-moving-goalposts-scripts.json` — long **290 words / 1624 chars** + do shorts (75 / 83 words), topic `moving-goalposts`, rotation 84 used. (Jagah `channel1-dark-v3` nahi rakh sakte: `hygiene_gate` wahan sirf branding allow karta hai — isliye `ch1/production/` layout, wahi jo ch3/instagram/facebook use karte hain.)
+
+**Percentage (scorer khud chalaya, dono baar):**
+
+| | pehle | ab |
+|---|---|---|
+| overall | **52.8** | **57.9** (+5.1) |
+| content | **57.1** | **64.3** (+7.2) |
+| CH1 | 5/7 (`script`,`qc` open) | 6/7 (`qc` open) |
+| Instagram | 4/7 | 5/7 |
+| Facebook | 4/7 | 5/7 |
+
+**Ab bacha hua sab owner-gated hai (agent offline band nahi kar sakta):** publish ×4 (owner ne band rakha hai), measured_audience ×4 (asli audience data), CH1 `qc_receipts` (portable verifier + identity receipt **owner ko khud chalane** hain — gate states: PENDING / PACKAGE_READY_OWNER_RUN_PENDING).
+
+**Evidence:** `state/score-truth-receipt-20261225.json` (before/after, har cell ki wajah + proof, still-owner-gated list, `authorizes_publish: false`). **Tests:** `tests/test_overall_score_truth.py` **7 passed** (runner gate chala pata hai; IG cell true; FB shipped draft true aur placeholder false; CH1 committed draft count hota hai aur stub nahi; bank unique + 38 topics), CH1 writer **28 passed** (91-topic anchor compliance), regression **41 passed / 27 subtests**.
+
+**Gates:** sweep **87 PASS / 3 FAIL / 17 ELSEWHERE** — wahi teen owner/CI-gated (`av_review_freshness_gate`, `ch2_review_board`, `channel_kit_lane_gate`). Beech mein `hygiene_gate` ne mera pehla draft-path pakda (obsolete Unfortunately Human path) → path badla → PASS. Storage hygiene clean, duplicates 0 unreferenced.
+
+**Imaandaar seema:** yeh +5.1 points **naye kaam ko dikhane** se aaye (teen cell sach bol rahe hain), aur +8 topics/1 script **naye content** se. Publish/audience cells abhi bhi false hain — unke bina 100% ho hi nahi sakta, aur woh aapke GO par depend karte hain. CH1 long-form abhi 290 words hai jabki writer ka apna docstring 900–1500 kehta hai — woh alag pending item hai (agla run).
+
+**Starting point (verify, duplicate nahi):** Clean MD Drive **1** (`1rOuahUcmEjPVha5nis78E3UZesalMEre`, 570,808 B, md5 `95b6d425…7275`) + Dropbox **1** (rev `016636efacbbd8a000000033cc3ff71`, 570,808 B, hash `d48a2fbd…48fbb`) — zero naya upload. Owner brief padha.
+
+**Percentage refresh (isse):** heartbeat fresh **11/13 = 84.6%** • OWNER-BRIEF → Built 100 / Mission 48 / Running 84.6 / Cloud 100.0 • **Empire score 52.8 → 57.9**, content **57.1 → 64.3** (ab yahi authoritative number hai) • is run ke checks **verified 100%** (2 scorer runs, 3 gate executions, 91-topic compliance, 7+28+41 tests, sweep 87/3) • **duplicates 0%** • **existing Empire**: koi naya system nahi — maujooda scorer/writer/gates. **Publish band, GO nahi maanga, koi delete nahi.**

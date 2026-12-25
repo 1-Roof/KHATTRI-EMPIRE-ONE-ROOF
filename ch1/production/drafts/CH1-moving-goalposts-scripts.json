@@ -1,0 +1,33 @@
+{
+  "long": {
+    "kind": "long",
+    "narration_text": "This is Unfortunately Human. You meet the standard, and the standard moves. That is the trick. Moving the goalposts is a pattern where the standard you must meet changes as soon as you meet it, so agreement is never actually reachable. The point is not the outcome you were promised, it is that you keep trying. Here is how it actually works, step by step.\n\nThe requirement shifts the moment you satisfy it: first the tone, then the timing, then the wording, then something you cannot observe at all.\n\nEach shift sounds reasonable on its own, so objecting looks like you are the one being difficult.\n\nThe effort you produce is acknowledged briefly, then quietly filed as unfinished, so you never get credit to spend.\n\nEventually you are arguing about whether you are arguing, and the original request has disappeared from the conversation.\n\nEvery step here points back to the underlying mechanism behind Moving The Goalposts. Each move feels small on its own, and only the sequence gives it away, which is exactly why it works so well in everyday situations. You ask what would count as done and the answer changes at least twice before dinner. If you have lived this and could not name it at the time, that was the design, not bad luck. Once you can name the sequence while it is happening, the spell loses most of its power -- and the next move becomes obvious instead of confusing. Pay attention to whether anything you do can actually land. Not to grade someone, but to see clearly where your effort is going. That is the mechanism. Once you can name it, it loses a lot of its power over you. Subscribe for the next one.",
+    "title": "Moving The Goalposts",
+    "topic_id": "moving-goalposts",
+    "word_count": 290
+  },
+  "ok": true,
+  "schema": "KHATTRI_CH1_SCRIPTS_V1",
+  "shorts": [
+    {
+      "hook": "You meet the standard, and the standard moves. That is the trick.",
+      "index": 0,
+      "kind": "short",
+      "narration_text": "You meet the standard, and the standard moves. That is the trick. The requirement shifts the moment you satisfy it: first the tone, then the timing, then the wording, then something you cannot observe at all. You ask what would count as done and the answer changes at least twice before dinner. Pay attention to whether anything you do can actually land. Not to grade someone, but to see clearly where your effort is going.",
+      "title": "Moving The Goalposts",
+      "topic_id": "moving-goalposts",
+      "word_count": 75
+    },
+    {
+      "hook": "You meet the standard, and the standard moves. That is the trick.",
+      "index": 1,
+      "kind": "short",
+      "narration_text": "Once you can name Moving The Goalposts, you can predict its next move on you. You meet the standard, and the standard moves. That is the trick. Each shift sounds reasonable on its own, so objecting looks like you are the one being difficult. You ask what would count as done and the answer changes at least twice before dinner. Pay attention to whether anything you do can actually land. Not to grade someone, but to see clearly where your effort is going.",
+      "title": "Moving The Goalposts",
+      "topic_id": "moving-goalposts",
+      "word_count": 83
+    }
+  ],
+  "topic_id": "moving-goalposts",
+  "topic_title": "Moving The Goalposts"
+}

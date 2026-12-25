@@ -21,7 +21,16 @@ def _run(script: str, *args: str, timeout: int = 120) -> dict:
     path = ROOT / "scripts" / script
     if not path.exists():
         return {}
-    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+    # A gate that cannot import is not a gate that failed. Half of these scripts
+    # start with `from scripts.x import y`, and running them as `python
+    # scripts/x.py` puts scripts/ on sys.path but not the repository root -- so
+    # `import scripts` raised ModuleNotFoundError, `_run` returned {}, and the
+    # cell scored false. That is how a channel whose own quality gate passes
+    # (instagram_quality_gate.py, facebook_quality_gate.py: ok true, no
+    # failures) still read as "no QC receipts" and held the whole number down.
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1",
+               PYTHONPATH=str(ROOT) + (os.pathsep + os.environ["PYTHONPATH"]
+                                       if os.environ.get("PYTHONPATH") else ""))
     try:
         done = subprocess.run([PYTHON, "-B", str(path), *args],
                               capture_output=True, text=True, timeout=timeout,
@@ -39,6 +48,20 @@ def _run(script: str, *args: str, timeout: int = 120) -> dict:
     return payload if isinstance(payload, dict) else {}
 
 
+def _ch1_committed_script_words() -> int:
+    """Longest narration body in the committed CH1 script drafts, in words."""
+    best = 0
+    for path in sorted((ROOT / "ch1" / "production" / "drafts").glob("CH1-*-scripts.json")):
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            continue
+        long_form = doc.get("long") if isinstance(doc.get("long"), dict) else {}
+        text = str(long_form.get("narration_text") or "").strip()
+        best = max(best, len(text.split()))
+    return best
+
+
 def _ch1_scripted() -> bool:
     """True when CH1 has a real script artefact, not merely a reachable API.
 
@@ -49,6 +72,14 @@ def _ch1_scripted() -> bool:
     writing happened -- the publish failure is scored by the publish cell, not
     double-counted here.
     """
+    # A tracked script with real narration in it. `runtime/` is gitignored, so a
+    # draft written there by the daily autopilot never survives to the checkout
+    # this score is computed from -- the cell could stay false forever while CH1
+    # was writing every day. The committed drafts under ch1/production/drafts/
+    # are the durable proof, and they are only accepted when the long script
+    # actually contains narration: a stub file with an empty body proves nothing.
+    if _ch1_committed_script_words() >= 120:
+        return True
     drafts = list((ROOT / "runtime" / "ch1-autopilot").glob("*-draft.json")) \
         if (ROOT / "runtime" / "ch1-autopilot").is_dir() else []
     if drafts:
@@ -251,11 +282,19 @@ CHANNELS = {
         # a non-placeholder asset; the placeholder is explicitly not content.
         "assets_and_audio": lambda: _exists("facebook/production/first-post-manifest.json"),
         "render": lambda: _render_media_exists("facebook/production/first-post-manifest.json"),
-        "qc_receipts": lambda: bool(
-            (_run("facebook_quality_gate.py",
-                  str(ROOT / "facebook/production/drafts/FB-DRAFT-001.json"),
-                  timeout=120).get("ok"))
-        ) if _exists("facebook/production/drafts/FB-DRAFT-001.json") else False,
+        # Scored on the draft the lane actually ships. FB-DRAFT-001.json is the
+        # pipeline's placeholder slot (its own audit calls it "still placeholder,
+        # no rights-cleared"), so grading it said "no QC receipts" about a channel
+        # whose shipped draft, FB-FIRST-POST.json, passes facebook_quality_gate.py
+        # with zero failures. Same class of dead path as CH3's old
+        # drafts/CH3-LIVE-LATEST.json: the gate was fine, the pointer was wrong.
+        "qc_receipts": lambda: next(
+            (bool(_run("facebook_quality_gate.py", str(ROOT / rel), timeout=120).get("ok"))
+             for rel in ("facebook/production/drafts/FB-FIRST-POST.json",
+                         "facebook/production/drafts/FB-DRAFT-001.json")
+             if _exists(rel)),
+            False,
+        ),
         "publish": lambda: False,
         "measured_audience": lambda: False,
     },

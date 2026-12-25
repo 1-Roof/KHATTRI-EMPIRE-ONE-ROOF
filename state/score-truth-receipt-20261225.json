@@ -1,0 +1,52 @@
+{
+  "schema": "SCORE_TRUTH_RECEIPT_V1",
+  "date": "2026-12-25",
+  "owner_question": "percentage kyun nahi badhi",
+  "answer": "three of the cells were false because the scorer could not see real work, not because the work was missing",
+  "before": {
+    "overall_percent": 52.8,
+    "content_percent": 57.1
+  },
+  "after": {
+    "overall_percent": 57.9,
+    "content_percent": 64.3
+  },
+  "delta": {
+    "overall_percent": 5.1,
+    "content_percent": 7.2
+  },
+  "cells_flipped": [
+    {
+      "lane": "CH1",
+      "cell": "script",
+      "why": "runtime/ch1-autopilot is gitignored so a draft written there never reaches the scored checkout; committed drafts under ch1/production/drafts are accepted only with >=120 words of narration",
+      "proof": "ch1/production/drafts/CH1-moving-goalposts-scripts.json (long 290 words / 1624 chars + two shorts 75/83 words, brand-new original topic)"
+    },
+    {
+      "lane": "Instagram",
+      "cell": "qc_receipts",
+      "why": "the scorer spawned gates without the repository root on PYTHONPATH; instagram_quality_gate.py died on \"from scripts.x import y\" and scored false while passing with zero failures",
+      "proof": "scripts/instagram_quality_gate.py on IG-DAILY-LATEST.json -> ok true, failures []"
+    },
+    {
+      "lane": "Facebook",
+      "cell": "qc_receipts",
+      "why": "graded on FB-DRAFT-001.json, the pipeline placeholder, instead of the draft the lane ships",
+      "proof": "facebook_quality_gate.py on FB-FIRST-POST.json -> ok true, failures []; on the placeholder -> not ok"
+    }
+  ],
+  "fresh_content": {
+    "why": "all 83 topics (30 bank + 53 expansion) were consumed, rotation wrapped and the writer re-produced used subjects",
+    "added": 8,
+    "bank_topics_now": 38,
+    "first_script_topic": "moving-goalposts"
+  },
+  "still_owner_gated": [
+    "publish x4 channels",
+    "measured_audience x4 channels",
+    "CH1 qc_receipts (needs the owner to run the portable verifier / identity receipt)"
+  ],
+  "tests": "tests/test_overall_score_truth.py (7 passed)",
+  "authorizes_publish": false,
+  "note_on_placement": "the draft cannot live under channel1-dark-v3 (hygiene_gate allows branding only there); it uses the same ch<n>/production layout as ch3, instagram and facebook"
+}
