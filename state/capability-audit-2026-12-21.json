@@ -46,7 +46,7 @@
       "name": "Guards against unsafe actions",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -390,7 +390,7 @@
       "name": "Version history and preservation",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "git history intact: 7df8932a fix(sweep self-consistency): sweep cleans reproducible cache residue at start (idempotent); agent_handoff_gate excludes itself from agent_gates_pass control (circular self-judgement removed). Sweep now converges: 122 gates, only 3 owner-gated FAILs (agent_zero_leak_gate media gap + ch2_review_board + channel_kit_lane_gate). Stable across consecutive runs."
+      "evidence": "git history intact: da98ae86 feat(agents-master-brain): agent_brain_free_execution_gate — prove Master Brain free-execution HONEST"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -838,7 +838,7 @@
       "name": "Tests for changed + related paths",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.23s"
+      "evidence": "pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.20s"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -926,7 +926,7 @@
       "name": "Character identity/expression consistency",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_continuity_character_agent.py: no tests ran in 0.00s"
+      "evidence": "pytest tests/test_continuity_character_agent.py: no tests ran in 0.01s"
     },
     {
       "checklist": "CHECKLIST-2",

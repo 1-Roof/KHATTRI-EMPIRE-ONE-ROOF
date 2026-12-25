@@ -1,6 +1,6 @@
 {
  "schema": "EMPIRE_GATE_SWEEP_V1",
- "generated_at_utc": "2026-12-25T22:48:24+00:00",
+ "generated_at_utc": "2026-12-25T23:14:53+00:00",
  "found": 123,
  "counts": {
   "PASS": 89,
@@ -57,7 +57,7 @@
   {
    "gate": "animatic_preflight",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -69,7 +69,7 @@
   {
    "gate": "archive_provenance_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.2,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -147,7 +147,7 @@
   {
    "gate": "ch1_owner_receipt_gate",
    "lane": "CH1_UNFORTUNATELY_HUMAN",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -171,7 +171,7 @@
   {
    "gate": "ch2_automated_animatic_qc",
    "lane": "CH2_TOONBAAZI",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -184,7 +184,7 @@
   {
    "gate": "ch2_prevoice_board_gate",
    "lane": "CH2_TOONBAAZI",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -242,13 +242,13 @@
   {
    "gate": "ch3_nasa_ban_gate",
    "lane": "CH3_STARLIT_BEYOND_ORBIT",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
    "gate": "ch3_publish_authority_gate",
    "lane": "CH3_STARLIT_BEYOND_ORBIT",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -293,7 +293,7 @@
   {
    "gate": "creative_lineage_preflight",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -341,7 +341,7 @@
   {
    "gate": "empire_capability_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 11.5,
+   "seconds": 10.8,
    "verdict": "PASS"
   },
   {
@@ -425,7 +425,7 @@
   {
    "gate": "free_local_preflight",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 29.5,
+   "seconds": 29.6,
    "verdict": "PASS"
   },
   {
@@ -473,7 +473,7 @@
   {
    "gate": "laptop_wipe_readiness_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -509,7 +509,7 @@
   {
    "gate": "overall_empire_score",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 50.9,
+   "seconds": 50.8,
    "verdict": "PASS"
   },
   {
@@ -533,7 +533,7 @@
   {
    "gate": "owner_publish_lock",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.2,
+   "seconds": 0.1,
    "proves": "publishing is refused on all five lanes",
    "verdict": "PASS"
   },
@@ -564,7 +564,7 @@
   {
    "gate": "pre_voice_readiness",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -576,13 +576,13 @@
   {
    "gate": "publish_exposure_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
    "gate": "publish_gate_drift_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 2.7,
+   "seconds": 2.4,
    "verdict": "PASS"
   },
   {
@@ -618,7 +618,7 @@
   {
    "gate": "resume_ledger_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 1.0,
+   "seconds": 0.8,
    "verdict": "PASS"
   },
   {
@@ -648,7 +648,7 @@
   {
    "gate": "season2_treatment_lock",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -672,7 +672,7 @@
   {
    "gate": "series_blueprint_score",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -684,7 +684,7 @@
   {
    "gate": "sovereign_empire_vault_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -696,7 +696,7 @@
   {
    "gate": "strict_line_progression_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.2,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -720,7 +720,7 @@
   {
    "gate": "toonbaazi_channel_lock",
    "lane": "CH2_TOONBAAZI",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -732,19 +732,19 @@
   {
    "gate": "ultimate_workboard_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 2.0,
+   "seconds": 1.8,
    "verdict": "PASS"
   },
   {
    "gate": "unattended_safety_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.2,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
    "gate": "v1_delete_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {

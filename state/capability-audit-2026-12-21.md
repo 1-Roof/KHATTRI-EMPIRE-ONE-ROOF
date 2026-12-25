@@ -19,7 +19,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --1 | Quality bars and minimum standards | PRESENT_UNVERIFIED | matched 9x e.g. empire_capability_audit.py:116 |
 | --2 | Quality and capability tiers | PRESENT_UNVERIFIED | exists: config/ultimate-extreme-god-tier.json |
 | --3 | Production, review, publishing gates | WORKING | 71 gate/lock modules present incl. quality_mandate_gate, publish_lock_publisher |
-| --4 | Guards against unsafe actions | PARTIAL | pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.01s |
+| --4 | Guards against unsafe actions | PARTIAL | pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.00s |
 | --5 | Publishing, trading, security locks | PARTIAL | publish-lock field locked=None; trading_stance paper-only + owner_go gate present |
 | --6 | Owner rules and channel-specific directions | PRESENT_UNVERIFIED | exists: docs/OWNER-COMPLETE-DIRECTION-2026-12-20.md |
 | --7 | Explicit bans | PRESENT_UNVERIFIED | exists: config/mistake-rules.json |
@@ -62,7 +62,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --44 | Least-privilege access | PRESENT_UNVERIFIED | exists: config/owner-publish-lock.json |
 | --45 | Intended-use licence verification | PRESENT_UNVERIFIED | exists: docs/rights/canon.md |
 | --46 | Asset source and rights provenance | PRESENT_UNVERIFIED | exists: docs/rights/ |
-| --47 | Version history and preservation | WORKING | git history intact: 7df8932a fix(sweep self-consistency): sweep cleans reproducible cache residue at start (idempotent); agent_handoff_gate excludes i |
+| --47 | Version history and preservation | WORKING | git history intact: da98ae86 feat(agents-master-brain): agent_brain_free_execution_gate — prove Master Brain free-execution HONEST |
 | --48 | Protection of approved originals | PRESENT_UNVERIFIED | matched 19x e.g. autocut.py:60 |
 | --49 | Copy-based creative work | PRESENT_UNVERIFIED | matched 7x e.g. ch1_ep001_probe.py:2 |
 | --50 | Detection of character/direction drift | PARTIAL | 5 drift/continuity modules; behavioral detection depth UNVERIFIED (T3 lesson applies) |
@@ -118,7 +118,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --25 | Avoidance of endless retries/duplicate uploads/notifications | PRESENT_UNVERIFIED | matched 28x e.g. ch1_telegram_unlist_gate.py:109 |
 | --26 | Impact analysis before shared-system changes | PRESENT_UNVERIFIED | matched 12x e.g. build_ch3_nasa_free.py:34 |
 | --27 | Compatibility checks for channels/dependencies | WORKING | agent_guard registry/kit-sync compatibility tests: 5 passed |
-| --28 | Tests for changed + related paths | PARTIAL | pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.23s |
+| --28 | Tests for changed + related paths | PARTIAL | pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.20s |
 | --29 | Reversible changes / verified rollback | WORKING | all work committed per-change on session branch (rebase+push verified each turn); copies rule protects originals |
 | --30 | Staged/limited-scope rollout | PRESENT_UNVERIFIED | matched 194x e.g. agent_guard.py:19 |
 | --31 | Verification after deployment | PARTIAL | pytest tests/test_chhota_clean_verify.py: no tests ran in 0.00s |
@@ -129,7 +129,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --36 | Avoidance of broad cleanup/deletion without evidence | WORKING | deletions this session limited to owner-ordered rejected deliveries w/ receipts; UNLIST!=DELETE enforced in unlist executor (refuses delete verbs) |
 | --37 | Audience/channel identity checks before production | PRESENT_UNVERIFIED | exists: config/ch3-content-direction.json |
 | --38 | Story/emotional-continuity checks across video | MISSING | absent: runtime/ig-memory-flix/reel-the-visit/PRODUCTION-PACKAGE.md |
-| --39 | Character identity/expression consistency | PARTIAL | pytest tests/test_continuity_character_agent.py: no tests ran in 0.00s |
+| --39 | Character identity/expression consistency | PARTIAL | pytest tests/test_continuity_character_agent.py: no tests ran in 0.01s |
 | --40 | Scene-to-scene continuity (clothes/props/light) | PARTIAL | CANON_WARDROBE/HAIR/FACE constants enforce cross-scene identity in rig; per-frame drift scan UNVERIFIED |
 | --41 | Detection of visual artifacts/clipping/flicker/crop | PARTIAL | dense-grid AV review at >=324px used for v3/v4/v5 (probe jpgs); automated flicker detector MISSING — review = sampled frames (T4 limit documented) |
 | --42 | Action readability at platform size | WORKING | review policy enforces >=324px grids after 150px-thumbnail misjudgment lesson (v2); 9:16 IG safe-zone framing in rig camera system |
