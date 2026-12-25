@@ -66,8 +66,9 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual(empire_tools.catalog()[name]["status"], "refused")
 
     def test_freeai_proof_reads_the_live_catalogue_without_a_token(self):
-        page = b"<h1>388 listings from 63 providers</h1><p>No credit card ever required.</p>"
-        with mock.patch.object(empire_tools.urllib.request, "urlopen", return_value=io.BytesIO(page)):
+        pages = [io.BytesIO(b"<h1>388 listings from 63 providers</h1>"),
+                 io.BytesIO(b"<p>No credit card ever required.</p>")]
+        with mock.patch.object(empire_tools.urllib.request, "urlopen", side_effect=pages):
             facts = empire_tools.prove_freeai(Path(tempfile.mkdtemp()))
         self.assertEqual((facts["listings"], facts["providers"], facts["api_token_held"]), (388, 63, False))
 
