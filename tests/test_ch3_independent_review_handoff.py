@@ -60,6 +60,25 @@ class CH3IndependentReviewHandoffTests(unittest.TestCase):
         self.assertFalse(packet["rights_cleared"])
         self.assertFalse(packet["publishing_authorized"])
 
+    def test_daily_lane_shape_gets_a_packet_without_inventing_research_fields(self):
+        # The daily CH3 lane writes slot_id + nested CH3_SOURCE_EVIDENCE_V1
+        # with no top-level research schema/draft_id/source_channel. That
+        # exact shape is accepted (draft_id = slot_id); the packet is still
+        # NOT_FACT_CHECKED and authorizes nothing.
+        draft = self._draft()
+        now = draft.pop("test_now")
+        del draft["schema"], draft["draft_id"], draft["source_channel"]
+        draft["slot_id"] = "CH3-DAILY-LATEST"
+        packet = build_review_packet(draft, now=now)
+        self.assertEqual(packet["state"], "REVIEW_PACKET_READY_NOT_FACT_CHECKED")
+        self.assertEqual(packet["draft_id"], "CH3-DAILY-LATEST")
+        self.assertFalse(packet["fact_accuracy_verified"])
+        self.assertFalse(packet["publishing_authorized"])
+        # A non-CH3 slot must not be smuggled in through the daily shape.
+        draft["slot_id"] = "CH2-DAILY-LATEST"
+        packet = build_review_packet(draft, now=now)
+        self.assertEqual(packet["state"], "BLOCKED_INVALID_DRAFT")
+
     def test_placeholder_or_wrong_channel_draft_does_not_get_a_review_packet(self):
         draft = self._draft()
         draft["draft_placeholder"] = True

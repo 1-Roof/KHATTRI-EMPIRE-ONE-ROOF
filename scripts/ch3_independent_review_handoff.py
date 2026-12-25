@@ -71,12 +71,27 @@ def _safe_url(value: Any) -> str | None:
 
 def build_review_packet(draft: Any, *, now: Any = None) -> dict[str, Any]:
     """Build a sanitized review handoff without treating coverage as fact-check."""
-    if not isinstance(draft, dict) or draft.get("schema") != "CH3_RESEARCH_DRAFT_V1":
+    if not isinstance(draft, dict):
         return _blocked("BLOCKED_INVALID_DRAFT")
-    draft_id = draft.get("draft_id")
+    # Daily-lane drafts (ch3_live_feed) carry no top-level research schema;
+    # they identify themselves by slot_id and nest CH3_SOURCE_EVIDENCE_V1.
+    # Accept that exact shape too — everything downstream (citation coverage,
+    # claim/source binding, NOT_FACT_CHECKED packet) is identical, and no
+    # claim is treated as verified either way.
+    evidence = draft.get("source_evidence") if isinstance(draft.get("source_evidence"), dict) else {}
+    daily_shape = (
+        draft.get("schema") != "CH3_RESEARCH_DRAFT_V1"
+        and evidence.get("schema") == "CH3_SOURCE_EVIDENCE_V1"
+        and isinstance(draft.get("slot_id"), str)
+        and draft.get("slot_id", "").startswith("CH3-")
+    )
+    if draft.get("schema") != "CH3_RESEARCH_DRAFT_V1" and not daily_shape:
+        return _blocked("BLOCKED_INVALID_DRAFT")
+    draft_id = draft.get("draft_id") or (draft.get("slot_id") if daily_shape else None)
     if not isinstance(draft_id, str) or not DRAFT_ID_RE.fullmatch(draft_id):
         return _blocked("BLOCKED_INVALID_DRAFT_ID")
-    if draft.get("draft_placeholder") is not False or draft.get("source_channel") != "CH3":
+    channel_ok = draft.get("source_channel") == "CH3" or daily_shape
+    if draft.get("draft_placeholder") is not False or not channel_ok:
         return _blocked("BLOCKED_DRAFT_NOT_READY_FOR_REVIEW", draft_id=draft_id)
 
     try:
