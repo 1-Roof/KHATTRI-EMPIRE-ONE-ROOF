@@ -1,0 +1,7 @@
+{
+  "schema": "AGENT_UNLIST_QUORUM_QUEUE_V1",
+  "generated_at_utc": "2026-12-25T21:04:41.089306+00:00",
+  "policy_authorized": true,
+  "pending_count": 0,
+  "queue": []
+}

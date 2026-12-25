@@ -1,0 +1,37 @@
+{
+  "agent": "agent_unlist_quorum_fail_closed",
+  "version": 1,
+  "generated_at_utc": "2026-12-25T21:04:41.104072+00:00",
+  "done": true,
+  "controls_wired": [
+    "publish_off_verified",
+    "verified_records_read",
+    "quorum_queue_built",
+    "credentials_blocker",
+    "boundary_override_test",
+    "never_publish_test",
+    "mismatch_audit",
+    "panel_contract_intact"
+  ],
+  "controls_passed": [
+    "publish_off_verified",
+    "verified_records_read",
+    "quorum_queue_built",
+    "credentials_blocker",
+    "boundary_override_test",
+    "never_publish_test",
+    "mismatch_audit",
+    "panel_contract_intact"
+  ],
+  "controls_failed": [],
+  "controls_passed_count": 8,
+  "controls_total": 8,
+  "publish_state": "OFF",
+  "queue_summary": {
+    "pending_count": 0,
+    "executable_count": 0,
+    "blocked_count": 0,
+    "executed_count": 0
+  },
+  "truth": "Fail-closed agent unlist quorum: poor-quality published material identified ONLY from verified records (exact IDs/URLs + quality-fail reason). The queue holds exact pending items. Where an already-authorised YouTube connection is present, unlist would be executed with before/after proof; where credentials are genuinely absent (this sandbox), NO unlist is faked — the precise blocker is recorded per item. Publish stays OFF. Boundary/override tests prove agents stop without quorum+credentials and the owner's GO overrides agents (executor still fails-closed without creds). Mismatch audit flags live/published claims for NOT LIVE / PUBLISH OFF correction. Never delete, never upload, never publish."
+}

@@ -165,8 +165,17 @@ def _discover_agents() -> list[dict]:
 
 
 def _control_agents_discovered() -> dict:
+    """All registered+duty-bound agents read from registry + teams.
+
+    The count is verified DYNAMICALLY against the registry (runtime + creative),
+    not a hardcoded number — the roster grows as agents are added, and a
+    hardcoded count drifts (recurring hardcoded-count galti class, fixed).
+    """
     agents = _discover_agents()
-    return {"ok": len(agents) == 87, "count": len(agents), "agents": agents}
+    registry = _load(REGISTRY_PATH)
+    registered = len(registry.get("runtime_agents", [])) + len(registry.get("creative_agents", []))
+    ok = len(agents) == registered and len(agents) > 0
+    return {"ok": ok, "count": len(agents), "registered": registered, "agents": agents}
 
 
 def _control_gate_sweep_runs() -> dict:
