@@ -302,6 +302,42 @@ def _ch2_blocker(root: Path) -> str:
     return "no review checks pending"
 
 
+def _ch1_blocker(root: Path) -> str:
+    """Evidence-driven CH1 blocker, counted from the published-takes ledger.
+
+    The static text says publish receipts are "not recorded" — flatly,
+    forever. The ledger ``state/ch1-published-takes.json`` disagrees in
+    part: owner-run takes carry real platform video ids with distinct
+    publish timestamps, while a seeded backfill subset (sourced from
+    approvals, one shared midnight timestamp) has empty video ids and
+    is NOT receipt evidence. Count both honestly; a missing/unreadable
+    ledger falls back to the static text. Publishing further still
+    waits on the owner GO (band stays band).
+    """
+    static = LANE_BLOCKERS["ch1"]["blocker"]
+    try:
+        data = json.loads(
+            (root / "state" / "ch1-published-takes.json").read_text(encoding="utf-8"))
+        entries = data.get("entries") if isinstance(data, dict) else None
+    except (OSError, ValueError):
+        return static
+    if not isinstance(entries, list) or not entries:
+        return static
+    receipts_n = sum(1 for e in entries
+                     if isinstance(e, dict) and str(e.get("video_id") or "").strip())
+    seeded_n = sum(1 for e in entries
+                   if isinstance(e, dict) and not str(e.get("video_id") or "").strip())
+    if receipts_n:
+        if seeded_n:
+            return (f"publish receipts recorded for {receipts_n} takes; "
+                    f"{seeded_n} seeded entries lack video receipts, "
+                    "owner publish GO pending")
+        return (f"publish receipts recorded for {receipts_n} takes; "
+                "owner publish GO pending")
+    return ("no video publish receipts recorded (seeded ledger only); "
+            "owner publish GO pending")
+
+
 VIDEO_SUFFIXES = (".mp4", ".mov", ".mkv", ".webm")
 
 
@@ -444,6 +480,8 @@ def build(root: Path = ROOT, *, generated_at: str | None = None) -> dict[str, An
             row["blocker"] = _facebook_blocker(root)
         elif str(row.get("lane", "")).upper() == "CH2":
             row["blocker"] = _ch2_blocker(root)
+        elif str(row.get("lane", "")).upper() == "CH1":
+            row["blocker"] = _ch1_blocker(root)
     media = ch2_master_media(root)
     review = ch2_review_counts(root)
     lanes_blocked = blocked_lane_count()

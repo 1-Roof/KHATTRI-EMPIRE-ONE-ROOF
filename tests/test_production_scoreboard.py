@@ -243,6 +243,37 @@ class ProductionScoreboardTests(unittest.TestCase):
                 self.assertEqual(ch2["only_owner_can_clear"], "mixed")
                 self.assertFalse(ch2["publish_authorized"])
 
+    def test_ch1_blocker_counts_published_takes_ledger(self):
+        def _takes(root: Path, entries: list) -> None:
+            _write(root / "state" / "ch1-published-takes.json",
+                   {"schema": "CH1_PUBLISHED_TAKES", "entries": entries})
+
+        real = [{"video_id": f"vid{i}", "published_at_utc": f"2026-12-10T21:47:1{i}Z"}
+                for i in range(3)]
+        seeded = [{"video_id": "", "published_at_utc": "2026-12-07T00:00:00Z",
+                   "seeded_from": "state/ch1-publish-approvals.json"}] * 2
+        cases = [
+            ("missing ledger falls back to static", None,
+             "publish receipts (owner run) not recorded"),
+            ("real receipts counted, seeded gap named", [*real, *seeded],
+             "publish receipts recorded for 3 takes; 2 seeded entries lack video receipts"),
+            ("seeded ledger only", seeded,
+             "no video publish receipts recorded (seeded ledger only)"),
+        ]
+        for name, entries, expected in cases:
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                root = self._root(Path(tmp))
+                if entries is not None:
+                    _takes(root, entries)
+                with mock.patch.object(sb, "_run_ultimate", return_value={}):
+                    score = sb.build(root)
+                ch1 = next(row for row in score["lanes"] if row["lane"] == "CH1")
+                self.assertIn(expected, ch1["blocker"])
+                if entries is not None:
+                    self.assertIn("owner publish GO pending", ch1["blocker"])
+                self.assertEqual(ch1["only_owner_can_clear"], "mixed")
+                self.assertFalse(ch1["publish_authorized"])
+
 
 if __name__ == "__main__":
     unittest.main()

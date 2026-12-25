@@ -1,6 +1,6 @@
 # Scoreboard — one page, no black boxes
 
-Generated: `2026-12-25T14:07:30+00:00`
+Generated: `2026-12-25T14:08:23+00:00`
 
 ## Three numbers, three different questions
 
@@ -19,7 +19,7 @@ Packaged: **6/6** · blocked by their own gate: **6**
 
 | Lane | State | Blocker | Kaun clear karega |
 |---|---|---|---|
-| CH1 | `OWNER_PROTECTED_STATUS_ONLY` | publish receipts (owner run) not recorded | mixed |
+| CH1 | `OWNER_PROTECTED_STATUS_ONLY` | publish receipts recorded for 35 takes; 19 seeded entries lack video receipts, owner publish GO pending | mixed |
 | CH2 | `BLOCKED_OPERATIONAL` | 7 creative/owner checks pending (technical QC passed) | mixed |
 | CH3 | `BLOCKED_OPERATIONAL` | fresh workflow fetch and citation coverage verified; independent source truth review remains unverified | agent |
 | FACEBOOK | `BLOCKED_OPERATIONAL` | FB first-post cut produced from CH2 preview segment (sha-bound QC pass recorded); released CH2 master, page binding and publish GO pending | agent |

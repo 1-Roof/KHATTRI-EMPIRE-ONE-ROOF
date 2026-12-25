@@ -38,7 +38,7 @@
     "state": "ONE_ROOF_CONTRACTS_VALID_NOT_LIVE",
     "total": 10
   },
-  "generated_at_utc": "2026-12-25T14:07:30+00:00",
+  "generated_at_utc": "2026-12-25T14:08:23+00:00",
   "lane_states": {
     "ch1": "OWNER_PROTECTED_STATUS_ONLY",
     "ch2": "BLOCKED_PRODUCTION_NOT_READY",
@@ -49,7 +49,7 @@
   },
   "lanes": [
     {
-      "blocker": "publish receipts (owner run) not recorded",
+      "blocker": "publish receipts recorded for 35 takes; 19 seeded entries lack video receipts, owner publish GO pending",
       "evidence": "approved=328 pending=0 rejected=0",
       "label": "YouTube \u2014 unfortunately human",
       "lane": "CH1",
