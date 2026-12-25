@@ -1,10 +1,10 @@
 {
  "schema": "EMPIRE_GATE_SWEEP_V1",
- "generated_at_utc": "2026-12-25T21:57:36+00:00",
+ "generated_at_utc": "2026-12-25T22:00:14+00:00",
  "found": 121,
  "counts": {
-  "PASS": 87,
-  "FAIL": 3,
+  "PASS": 86,
+  "FAIL": 4,
   "UNWIRED": 0,
   "ELSEWHERE": 16,
   "RETIRED": 4,
@@ -21,7 +21,7 @@
   {
    "gate": "agent_authority_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -33,7 +33,7 @@
   {
    "gate": "agent_zero_leak_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 22.4,
+   "seconds": 23.3,
    "proves": "no personal data/credentials/private-accounting/private-Drive content public; public side copy-resistant (PolyForm Strict); test vectors proven as detection proof, not leaks; private creative media gap reported fail-closed with owner-gated blocker",
    "verdict": "FAIL",
    "reason": "--record exit=1: drive_private_not_committed: {\"vault_credential_files_tracked\": [], \"private_accounting_files_tracked\": [], \"vault_content_clean\": true, \"private_creative_media_tracked\": [\"ch3/production/rendered/CH3-DAILY-LATEST.mp4\", \"facebook/production/rendered/FB-FIRST-POST.mp4\",",
@@ -109,7 +109,7 @@
   {
    "gate": "canon_continuity_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.6,
+   "seconds": 0.7,
    "verdict": "PASS"
   },
   {
@@ -246,7 +246,7 @@
   {
    "gate": "ch3_readiness_gate",
    "lane": "CH3_STARLIT_BEYOND_ORBIT",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -279,7 +279,7 @@
   {
    "gate": "creative_lineage_preflight",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -303,7 +303,7 @@
   {
    "gate": "design_brief_preflight",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -321,13 +321,13 @@
   {
    "gate": "empire_10x_quality_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
    "gate": "empire_capability_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 11.4,
+   "seconds": 12.1,
    "verdict": "PASS"
   },
   {
@@ -411,7 +411,7 @@
   {
    "gate": "free_local_preflight",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 29.7,
+   "seconds": 31.1,
    "verdict": "PASS"
   },
   {
@@ -459,7 +459,7 @@
   {
    "gate": "laptop_wipe_readiness_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -495,7 +495,7 @@
   {
    "gate": "overall_empire_score",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 51.9,
+   "seconds": 52.4,
    "verdict": "PASS"
   },
   {
@@ -519,38 +519,38 @@
   {
    "gate": "owner_publish_lock",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.2,
+   "seconds": 0.3,
    "proves": "publishing is refused on all five lanes",
    "verdict": "PASS"
   },
   {
    "gate": "packaging_preflight",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
    "gate": "pillar_security_contract_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
    "gate": "platform_policy_review_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
    "gate": "pre_ch2_line_gate",
    "lane": "CH2_TOONBAAZI",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
    "gate": "pre_voice_readiness",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -562,13 +562,13 @@
   {
    "gate": "publish_exposure_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
    "gate": "publish_gate_drift_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 2.5,
+   "seconds": 2.7,
    "verdict": "PASS"
   },
   {
@@ -604,7 +604,7 @@
   {
    "gate": "resume_ledger_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.8,
+   "seconds": 0.9,
    "verdict": "PASS"
   },
   {
@@ -616,7 +616,7 @@
   {
    "gate": "rights_clearance_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
@@ -634,7 +634,7 @@
   {
    "gate": "season2_treatment_lock",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -677,7 +677,10 @@
    "gate": "storage_hygiene_gate",
    "lane": "SHARED_ONE_ROOF",
    "seconds": 0.0,
-   "verdict": "PASS"
+   "verdict": "FAIL",
+   "reason": "exit=1: reproducible cache residue detected",
+   "maker": "one_roof_core",
+   "checker": "security_gatekeeper"
   },
   {
    "gate": "strict_line_progression_gate",
@@ -718,7 +721,7 @@
   {
    "gate": "ultimate_workboard_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 2.0,
+   "seconds": 1.9,
    "verdict": "PASS"
   },
   {
@@ -742,7 +745,7 @@
   {
    "gate": "voice_system_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {

@@ -35,7 +35,7 @@
     {
       "emoji": "⚙️",
       "name": "Backend integrity",
-      "earned": 94,
+      "earned": 83,
       "possible": 100,
       "weighted_points": "0/10",
       "state": "PASS"
@@ -150,7 +150,7 @@
       "emoji": "⚙️",
       "name": "Backend Safety",
       "score_name": "system integrity",
-      "score": 94,
+      "score": 83,
       "process_completion": 100,
       "process_state": "NODE24_ACTION_PIN_MIGRATION_COMPLETE",
       "next": "Keep autonomy controls evidence-gated; re-review deferred controls only on measured trigger",

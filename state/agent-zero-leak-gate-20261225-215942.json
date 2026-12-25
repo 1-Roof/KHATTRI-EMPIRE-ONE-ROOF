@@ -18,7 +18,7 @@
     },
     {
       "detail": {
-        "files_scanned": 1791,
+        "files_scanned": 1793,
         "real_hit_examples": [],
         "real_hits": 0
       },
@@ -60,7 +60,7 @@
             "pattern": "private_key_block"
           }
         ],
-        "test_vector_hits": 10
+        "test_vector_hits": 12
       },
       "gate_id": "test_vectors_documented",
       "ok": true
@@ -142,14 +142,19 @@
       "ok": false
     }
   ],
+  "failures": [
+    "drive_private_not_committed: {\"vault_credential_files_tracked\": [], \"private_accounting_files_tracked\": [], \"vault_content_clean\": true, \"private_creative_media_tracked\": [\"ch3/production/rendered/CH3-DAILY-LATEST.mp4\", \"facebook/production/rendered/FB-FIRST-POST.mp4\","
+  ],
   "lane": "agents_master_brain",
   "lead": "agent_zero_leak_gate",
-  "run_at": "2026-12-25T21:45:33.469570+00:00",
+  "ok": false,
+  "run_at": "2026-12-25T21:59:42.137503+00:00",
   "schema": "AGENT_ZERO_LEAK_GATE_V1",
+  "state": "LEAK_OR_GAP_FOUND",
   "summary": {
     "controls_passed_count": 7,
     "controls_total": 8,
-    "files_scanned": 1791,
+    "files_scanned": 1795,
     "ok": false,
     "real_secret_hits": 0,
     "result": "LEAK_OR_GAP_FOUND",

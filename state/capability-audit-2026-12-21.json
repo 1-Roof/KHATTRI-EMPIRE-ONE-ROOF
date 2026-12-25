@@ -38,7 +38,7 @@
       "name": "Production, review, publishing gates",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "68 gate/lock modules present incl. quality_mandate_gate, publish_lock_publisher"
+      "evidence": "69 gate/lock modules present incl. quality_mandate_gate, publish_lock_publisher"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -46,7 +46,7 @@
       "name": "Guards against unsafe actions",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.00s"
+      "evidence": "pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.01s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -118,7 +118,7 @@
       "name": "Audits of implementation and evidence",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_premium_audit.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_premium_audit.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -246,7 +246,7 @@
       "name": "Retesting after fixes",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_chhota_clean_verify.py: no tests ran in 0.00s"
+      "evidence": "pytest tests/test_chhota_clean_verify.py: no tests ran in 0.01s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -390,7 +390,7 @@
       "name": "Version history and preservation",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "git history intact: c3170207 BIG: Kit V1 assembler - lead-agent duty; gathered all useful material from 3 kits (kit-source-v11.23, channel-kits, owner-pairing-kit) into ONE Kit V1 index; 124 files, 1 true duplicate merged (laptop_24x7_worker==worker.py), 38 stale root-duplicates handled (root=source of truth); complete old->canonical inventory; zero duplicates, nothing lost; clears mismatch-3 duplicate proof; Poly licence + skeleton verified; auto_test 354 PASS [skip ci] [skip render]"
+      "evidence": "git history intact: 57c0ca44 fix(zero-leak): bot self-scan galti fixed (planted control secret built dynamically, no contiguous credential literal in source); docstring reworded; detector literal acknowledged in public-surface-allowlist. Safety jaanch 5/5 restored, storage CLEAN, public_surface clean. Zero-leak 7/8 (0 real secret hits; 1 honest owner-gated media gap, fail-closed)."
     },
     {
       "checklist": "CHECKLIST-1",
@@ -702,7 +702,7 @@
       "name": "Timeouts for hanging actions",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 390x e.g. archive_provenance_gate.py:25"
+      "evidence": "matched 391x e.g. archive_provenance_gate.py:25"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -710,7 +710,7 @@
       "name": "Safe cancellation/cleanup of interrupted work",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 145x e.g. analytics_import.py:151"
+      "evidence": "matched 146x e.g. analytics_import.py:151"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -726,7 +726,7 @@
       "name": "Controlled concurrency",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 1799x e.g. agent_authority_gate.py:5"
+      "evidence": "matched 1806x e.g. agent_authority_gate.py:5"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -838,7 +838,7 @@
       "name": "Tests for changed + related paths",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.25s"
+      "evidence": "pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.18s"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -862,7 +862,7 @@
       "name": "Verification after deployment",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_chhota_clean_verify.py: no tests ran in 0.00s"
+      "evidence": "pytest tests/test_chhota_clean_verify.py: no tests ran in 0.01s"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -1054,7 +1054,7 @@
       "name": "Separation public vs confidential (keys/personal)",
       "probe": "exec",
       "status": "PARTIAL",
-      "evidence": "git secret scan (key/token patterns): 18 hits"
+      "evidence": "git secret scan (key/token patterns): 19 hits"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -1062,7 +1062,7 @@
       "name": "Safe handling of credentials and logs",
       "probe": "exec",
       "status": "PARTIAL",
-      "evidence": "git scan for GitHub tokens: 18 hits (credential paths gitignored per platform)"
+      "evidence": "git scan for GitHub tokens: 19 hits (credential paths gitignored per platform)"
     },
     {
       "checklist": "CHECKLIST-2",

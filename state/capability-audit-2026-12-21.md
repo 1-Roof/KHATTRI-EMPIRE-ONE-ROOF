@@ -18,8 +18,8 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 |---|------|--------|----------|
 | --1 | Quality bars and minimum standards | PRESENT_UNVERIFIED | matched 9x e.g. empire_capability_audit.py:116 |
 | --2 | Quality and capability tiers | PRESENT_UNVERIFIED | exists: config/ultimate-extreme-god-tier.json |
-| --3 | Production, review, publishing gates | WORKING | 68 gate/lock modules present incl. quality_mandate_gate, publish_lock_publisher |
-| --4 | Guards against unsafe actions | PARTIAL | pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.00s |
+| --3 | Production, review, publishing gates | WORKING | 69 gate/lock modules present incl. quality_mandate_gate, publish_lock_publisher |
+| --4 | Guards against unsafe actions | PARTIAL | pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.01s |
 | --5 | Publishing, trading, security locks | PARTIAL | publish-lock field locked=None; trading_stance paper-only + owner_go gate present |
 | --6 | Owner rules and channel-specific directions | PRESENT_UNVERIFIED | exists: docs/OWNER-COMPLETE-DIRECTION-2026-12-20.md |
 | --7 | Explicit bans | PRESENT_UNVERIFIED | exists: config/mistake-rules.json |
@@ -28,7 +28,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --10 | Boundaries requiring separate owner approval | PRESENT_UNVERIFIED | exists: config/owner-control-binding.json |
 | --11 | Reviews of actual work | PRESENT_UNVERIFIED | exists: runtime/ig-memory-flix/reel-the-visit/V21-REVIEW-SCAFFOLD.md |
 | --12 | Genuinely independent reviews | PARTIAL | 0 round markers + 0 evidence refs in REVIEW-5ROUNDS.md; genuine independence UNVERIFIED (single reviewer) - per direction: category names != independe |
-| --13 | Audits of implementation and evidence | PARTIAL | pytest tests/test_premium_audit.py: no tests ran in 0.01s |
+| --13 | Audits of implementation and evidence | PARTIAL | pytest tests/test_premium_audit.py: no tests ran in 0.00s |
 | --14 | Realistic pass and fail tests | PARTIAL | 28 passing tests across 4 safety modules incl. realistic fail-closed cases |
 | --15 | Input and output validation | PRESENT_UNVERIFIED | matched 12x e.g. owner_publish_lock.py:54 |
 | --16 | Monitoring of actual operations and outcomes | PRESENT_UNVERIFIED | exists: scripts/empire_full_sync_audit.py |
@@ -44,7 +44,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --26 | Cross-session continuity and recovery of pending work | PRESENT_UNVERIFIED | exists: state/publish-queue.json |
 | --27 | Regression checks for existing functionality | PRESENT_UNVERIFIED | exists: docs/REJECTION-ROOT-CAUSE-2026-12-20.md |
 | --28 | Root-cause analysis | PRESENT_UNVERIFIED | exists: docs/REJECTION-ROOT-CAUSE-2026-12-20.md |
-| --29 | Retesting after fixes | PARTIAL | pytest tests/test_chhota_clean_verify.py: no tests ran in 0.00s |
+| --29 | Retesting after fixes | PARTIAL | pytest tests/test_chhota_clean_verify.py: no tests ran in 0.01s |
 | --30 | Safe rollback of unsuitable changes | PRESENT_UNVERIFIED | matched 139x e.g. archive_provenance_gate.py:2 |
 | --31 | Small-scope or canary testing | PRESENT_UNVERIFIED | matched 63x e.g. agent_hiring_board.py:44 |
 | --32 | Circuit breakers for repeated failures | PRESENT_UNVERIFIED | matched 14x e.g. ch2_quality_gate_runner.py:249 |
@@ -62,7 +62,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --44 | Least-privilege access | PRESENT_UNVERIFIED | exists: config/owner-publish-lock.json |
 | --45 | Intended-use licence verification | PRESENT_UNVERIFIED | exists: docs/rights/canon.md |
 | --46 | Asset source and rights provenance | PRESENT_UNVERIFIED | exists: docs/rights/ |
-| --47 | Version history and preservation | WORKING | git history intact: c3170207 BIG: Kit V1 assembler - lead-agent duty; gathered all useful material from 3 kits (kit-source-v11.23, channel-kits, owner |
+| --47 | Version history and preservation | WORKING | git history intact: 57c0ca44 fix(zero-leak): bot self-scan galti fixed (planted control secret built dynamically, no contiguous credential literal in  |
 | --48 | Protection of approved originals | PRESENT_UNVERIFIED | matched 19x e.g. autocut.py:60 |
 | --49 | Copy-based creative work | PRESENT_UNVERIFIED | matched 7x e.g. ch1_ep001_probe.py:2 |
 | --50 | Detection of character/direction drift | PARTIAL | 5 drift/continuity modules; behavioral detection depth UNVERIFIED (T3 lesson applies) |
@@ -101,10 +101,10 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --8 | Evidence-based handoff/continuation after interruptions | WORKING | session-memory handoff discipline verified this session: interrupted turns resumed exact pending state (render process continued; no rebuild) |
 | --9 | Identification of stale/abandoned/deferred tasks | PRESENT_UNVERIFIED | exists: scripts/adhura_audit.py |
 | --10 | Automatic reassignment where authorized | NA | Single-agent sandbox — no agent pool to reassign; covered by monitoring/handoff duty |
-| --11 | Timeouts for hanging actions | PRESENT_UNVERIFIED | matched 390x e.g. archive_provenance_gate.py:25 |
-| --12 | Safe cancellation/cleanup of interrupted work | PRESENT_UNVERIFIED | matched 145x e.g. analytics_import.py:151 |
+| --11 | Timeouts for hanging actions | PRESENT_UNVERIFIED | matched 391x e.g. archive_provenance_gate.py:25 |
+| --12 | Safe cancellation/cleanup of interrupted work | PRESENT_UNVERIFIED | matched 146x e.g. analytics_import.py:151 |
 | --13 | Checkpoints for long work to resume | PARTIAL | audio bed cached pre-encode in rig; frame-level checkpointing not implemented (render restart = full re-run) |
-| --14 | Controlled concurrency | PRESENT_UNVERIFIED | matched 1799x e.g. agent_authority_gate.py:5 |
+| --14 | Controlled concurrency | PRESENT_UNVERIFIED | matched 1806x e.g. agent_authority_gate.py:5 |
 | --15 | Resource limits | PRESENT_UNVERIFIED | exists: config/owner-intervention-budget.json |
 | --16 | Detection of partial/corrupt outputs | PARTIAL | decode-verification step used on every delivery encode (v23/v3/v4 deliveries all decode-verified before upload) |
 | --17 | Safe handling of service/network failures | PRESENT_UNVERIFIED | matched 79x e.g. autonomy_control_gate.py:66 |
@@ -118,10 +118,10 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --25 | Avoidance of endless retries/duplicate uploads/notifications | PRESENT_UNVERIFIED | matched 26x e.g. ch1_telegram_unlist_gate.py:109 |
 | --26 | Impact analysis before shared-system changes | PRESENT_UNVERIFIED | matched 12x e.g. build_ch3_nasa_free.py:34 |
 | --27 | Compatibility checks for channels/dependencies | WORKING | agent_guard registry/kit-sync compatibility tests: 5 passed |
-| --28 | Tests for changed + related paths | PARTIAL | pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.25s |
+| --28 | Tests for changed + related paths | PARTIAL | pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.18s |
 | --29 | Reversible changes / verified rollback | WORKING | all work committed per-change on session branch (rebase+push verified each turn); copies rule protects originals |
 | --30 | Staged/limited-scope rollout | PRESENT_UNVERIFIED | matched 194x e.g. agent_guard.py:19 |
-| --31 | Verification after deployment | PARTIAL | pytest tests/test_chhota_clean_verify.py: no tests ran in 0.00s |
+| --31 | Verification after deployment | PARTIAL | pytest tests/test_chhota_clean_verify.py: no tests ran in 0.01s |
 | --32 | Record of what changed/why/tested | WORKING | commit messages carry what+why+test evidence; REJECTION-ROOT-CAUSE doc records decision reasoning |
 | --33 | Detection of stale/conflicting config | PRESENT_UNVERIFIED | exists: scripts/adhura_audit.py |
 | --34 | Prevention of agents silently undoing valid work | PARTIAL | publish-lock + git history provide undo detection trail; no automated cross-agent write-conflict detector (single-agent sandbox) |
@@ -145,8 +145,8 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --52 | Learning record linking rejection->root cause->changes->resu | WORKING | 1 ledger entries with root_cause+lesson+blocked_patterns; rejection-learning tests enforce retrieval |
 | --53 | Rights records for asset/usage/account/platform | PRESENT_UNVERIFIED | exists: docs/rights/character-research.md |
 | --54 | Licence-expiry/permission-change checks | PRESENT_UNVERIFIED | matched 68x e.g. ch1_daily_autopilot.py:1991 |
-| --55 | Separation public vs confidential (keys/personal) | PARTIAL | git secret scan (key/token patterns): 18 hits |
-| --56 | Safe handling of credentials and logs | PARTIAL | git scan for GitHub tokens: 18 hits (credential paths gitignored per platform) |
+| --55 | Separation public vs confidential (keys/personal) | PARTIAL | git secret scan (key/token patterns): 19 hits |
+| --56 | Safe handling of credentials and logs | PARTIAL | git scan for GitHub tokens: 19 hits (credential paths gitignored per platform) |
 | --57 | Backups do not expose sensitive data | WORKING | config/state scan for inline secrets: 0 hits |
 | --58 | Access revocation capability | PRESENT_UNVERIFIED | exists: config/owner-control-binding.json |
 | --59 | Dependency/supply-chain checks | PARTIAL | 8 pinned requirements files; full supply-chain audit (pip-audit) not run in sandbox — UNVERIFIED |
