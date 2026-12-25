@@ -1,25 +1,18 @@
 {
  "schema": "AV_AUTO_REVIEW_V1",
- "updated_at_utc": "2026-12-25T02:45:26+00:00",
+ "updated_at_utc": "2026-12-25T03:26:05+00:00",
  "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
  "latest": {
   "ch3": {
    "lane": "ch3",
    "video": "review-copy.mp4",
    "video_sha256": "84192c3397f48cc3b05d46711973e8b9d56399a5a3fa3d8392feda31c00d016b",
-   "reviewed_at_utc": "2026-12-25T02:29:27+00:00",
+   "reviewed_at_utc": "2026-12-25T03:15:43+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
    "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
-   "fooled_models": [
-    {
-     "model": "gemini-3.5-flash-lite",
-     "moves": "a control room with screens displaying the moon and people working",
-     "hears": "have you ever looked",
-     "finding": "The video shows a futuristic control room with people working in front of large screens displaying the moon. The audio clearly starts with the words 'Have you ever looked' accompanying text on screen."
-    }
-   ],
+   "fooled_models": [],
    "views_passed": 0,
    "views": {
     "picture": {
@@ -123,19 +116,12 @@
    "lane": "instagram",
    "video": "review-copy.mp4",
    "video_sha256": "96d2107fa085c03cbcb5cc43257478cb4e7f5af3f28d983c8d465c365641c0f8",
-   "reviewed_at_utc": "2026-12-25T02:33:41+00:00",
+   "reviewed_at_utc": "2026-12-25T03:17:09+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 1 settled; already refused, so no Flash is spent on it. gemini-3.5-flash-lite: http_503, gemini-3.1-flash-lite: TimeoutError, gemini-3.8-flash: http_429 day limit",
-   "fooled_models": [
-    {
-     "model": "gemini-3.6-flash",
-     "moves": "rain animation overlay falling over a still illustration of a man sitting on a balcony",
-     "hears": "sound of falling rain",
-     "finding": "The video features an illustration of a young man sitting on a rainy balcony with animated rain streaks falling continuously. The audio consists of natural ambient rain sound that matches the visual scene perfectly."
-    }
-   ],
+   "review_note": "5/5 views done, 1 settled; already refused, so no Flash is spent on it. ",
+   "fooled_models": [],
    "views_passed": 0,
    "views": {
     "picture": {
@@ -240,19 +226,12 @@
    "lane": "ch1",
    "video": "moving-the-goalposts-long-0.mp4",
    "video_sha256": "370f0d29cd8b8da1b31a80e8b63da4edd6faadf8204b6eed0b95837f57a82d0f",
-   "reviewed_at_utc": "2026-12-25T02:38:01+00:00",
+   "reviewed_at_utc": "2026-12-25T03:20:14+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
    "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
-   "fooled_models": [
-    {
-     "model": "gemini-3.5-flash-lite",
-     "moves": "a character standing in front of a mirror",
-     "hears": "This is Unfortunately Human",
-     "finding": "The video displays a 3D game scene with a character facing a mirror and subtitle text reading 'This is Unfortunately Human'. The audio clearly speaks the opening words matching the text."
-    }
-   ],
+   "fooled_models": [],
    "views_passed": 0,
    "views": {
     "picture": {
@@ -464,7 +443,7 @@
    "lane": "ch1_short",
    "video": "moving-the-goalposts-short-1.mp4",
    "video_sha256": "f262fdfe03599335be192105a405019835e198a21163b5efbd5b6296d229d941",
-   "reviewed_at_utc": "2026-12-25T02:40:29+00:00",
+   "reviewed_at_utc": "2026-12-25T03:22:22+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "REVIEWER_NOT_TRUSTED",
@@ -472,15 +451,15 @@
    "fooled_models": [
     {
      "model": "gemini-3.5-flash-lite",
-     "moves": "Animated person walking down a rainy street under streetlights",
-     "hears": "Why clearing every requirement",
-     "finding": "The video shows an animated person walking away down a rainy street with text captions displayed at the bottom. The audio clearly speaks the text shown on screen without any issues."
+     "moves": "an animated character stands in the rain on a street under lamplight",
+     "hears": "why clearing every requirement",
+     "finding": "The video shows a 3D animated character standing in a rainy street at night with subtitles appearing at the bottom. The audio is clear and matches the text on screen."
     },
     {
      "model": "gemini-3.1-flash-lite",
      "moves": "a person walking down a rainy street",
      "hears": "Why clearing every requirement",
-     "finding": "The video shows a 3D animated character walking down a street at night in the rain. The text overlay is clear and readable, and the audio matches the visual content."
+     "finding": "The video shows a 3D animated character walking down a street at night during a rainstorm. The text overlay is clear and readable, and the audio matches the visual content perfectly."
     }
    ],
    "views_passed": 0,
@@ -558,7 +537,7 @@
    "lane": "ch2",
    "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
    "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
-   "reviewed_at_utc": "2026-12-25T02:45:26+00:00",
+   "reviewed_at_utc": "2026-12-25T03:26:05+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
