@@ -24,6 +24,10 @@ class CanonContinuityTests(unittest.TestCase):
         for rel in paths:
             dest = self.root / rel; dest.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(ROOT / rel, dest)
         self.path = self.root / 'config/canon-continuity-registry.json'; self.data = source
+        # The shipped registry carries one audited FUTURE record (run-11 Golu
+        # migration); temp-history tests need an empty intake at the initial
+        # commit so their own proposal records are the first history entries.
+        self.data['future_intake'] = []; self.path.write_text(json.dumps(self.data))
         subprocess.run(['git', 'init', '-q'], cwd=self.root, check=True)
         subprocess.run(['git', 'add', '.'], cwd=self.root, check=True)
         subprocess.run(['git', '-c', 'user.name=test', '-c', 'user.email=test' + '@' + 'example.invalid', 'commit', '-qm', 'initial'], cwd=self.root, check=True)

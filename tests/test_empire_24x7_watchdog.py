@@ -213,8 +213,11 @@ class Empire24x7WatchdogTests(unittest.TestCase):
         self.assertEqual(pillars["CH3"]["percent"], 100)
         # 2026-12-21 (owner ghatiya-delete): rejected first-post artifacts
         # deleted -> first_post_ready honestly unmet -> SOLID at 80.
-        self.assertEqual(pillars["Instagram"]["tier"], "SOLID")
-        self.assertEqual(pillars["Instagram"]["percent"], 80)
+        # 2026-12-25: a real drawn-keyframe first post was produced again
+        # (decode-verified render + QC-pass draft + manifest), so the honest
+        # tier is GOD TIER at 100. Publishing remains locked (GO pending).
+        self.assertEqual(pillars["Instagram"]["tier"], "GOD TIER")
+        self.assertEqual(pillars["Instagram"]["percent"], 100)
         self.assertEqual(pillars["CH2"]["tier"], "SOLID")
         # 8/15 review checks after render_technical_qc closed deterministically
         # against its measured QC receipt (2026-12-17).
