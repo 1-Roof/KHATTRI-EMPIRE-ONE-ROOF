@@ -1,0 +1,25 @@
+{
+ "video_sha256": "4aa2a8413a9ef08c3e71f28ef29752223090f364a31d69843631c08f45cfcc5e",
+ "views": {
+  "picture": {
+   "verdict": "pass",
+   "finding": "Contact sheet of 30 evenly spaced frames across the full 19.5s reel viewed: the same young man sits on the rainy balcony in the night tiles and the same boy appears in the golden-hour street memory tiles; captions sit in the sky area clear of faces; no debug text, black frames or broken tiles visible. Basis is sampled sheet frames, not continuous playback."
+  },
+  "sound": {
+   "verdict": "needs_listening",
+   "finding": "Measured only, nobody has listened: machine decode reports an audio track at -14.1 LUFS integrated and -3.5 dB true peak with no silent spans detected; the agent has no ears and did not hear dialogue, music or mix quality, so sound cannot pass here."
+  },
+  "story": {
+   "verdict": "pass",
+   "finding": "Frame and caption sequence reads as a complete mini-arc: the hunched man on the balcony notices the paper boat ('Arre... ye kaagaz ki naav?'), the memory cuts to the boy launching his boat ('Chal meri naav, samundar tak jaana!') and celebrating, then back to the man holding the boat as the closing line 'Tu ab bhi yahin hai, yaar...' lands; the turn is visible in the sheet order."
+  },
+  "reference_match": {
+   "verdict": "needs_work",
+   "finding": "Mood and Hinglish caption formula follow the draft's nostalgia theme, but the sampled tiles show a limited set of drawn poses (hunched reader, crouching boy, jump, seated holder) with rain and water shimmer between tiles rather than full character animation; motion quality needs human playback judgement."
+  },
+  "outsider": {
+   "verdict": "pass",
+   "finding": "Without sound the sheet still communicates: lonely night balcony, golden memory of the boy and his paper boat, return to the man holding the boat, and a direct closing caption addressed to the viewer ('Tu ab bhi yahin hai, yaar...') that invites a comment reply."
+  }
+ }
+}

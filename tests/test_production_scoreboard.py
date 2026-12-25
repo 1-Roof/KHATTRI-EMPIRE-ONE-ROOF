@@ -103,6 +103,257 @@ class ProductionScoreboardTests(unittest.TestCase):
             self.assertIn(label, markdown)
         self.assertEqual(score["lanes_total"], len(sb.LANES))
 
+    def test_ch3_blocker_follows_feed_evidence_not_static_text(self):
+        from scripts import empire_agent_dispatch as dispatch
+
+        cases = [
+            ({"code_present": True, "workflow_invokes_feed": True,
+              "live_fetch_verified": True}, "citation coverage verified"),
+            ({"code_present": True, "workflow_invokes_feed": True,
+              "live_fetch_verified": True, "agent_source_review_recorded": True},
+             "agent source review recorded"),
+            ({"code_present": True, "workflow_invokes_feed": True,
+              "live_fetch_verified": False}, "fresh fetch receipt missing/invalid"),
+            ({"code_present": False, "workflow_invokes_feed": False,
+              "live_fetch_verified": False}, "no live research feed wired yet"),
+        ]
+        for wiring, expected in cases:
+            with self.subTest(wiring=wiring), tempfile.TemporaryDirectory() as tmp:
+                root = self._root(Path(tmp))
+                with mock.patch.object(sb, "_run_ultimate", return_value={}), \
+                        mock.patch.object(dispatch, "ch3_feed_wiring",
+                                          return_value=wiring):
+                    score = sb.build(root)
+                ch3 = next(row for row in score["lanes"] if row["lane"] == "CH3")
+                self.assertIn(expected, ch3["blocker"])
+                self.assertEqual(ch3["only_owner_can_clear"], "agent")
+                self.assertFalse(ch3["publish_authorized"])
+
+    def test_instagram_blocker_follows_produced_evidence_not_static_text(self):
+        import hashlib
+
+        def _ig_files(root: Path, *, placeholder: bool, gate: dict | None) -> None:
+            media = root / "instagram" / "production" / "rendered" / "IG-DAILY-LATEST.mp4"
+            media.parent.mkdir(parents=True, exist_ok=True)
+            media.write_bytes(b"fake-render")
+            _write(root / "instagram" / "production" / "drafts" / "IG-DAILY-LATEST.json", {
+                "topic_id": "ig-healing-paperboat-01",
+                "draft_placeholder": placeholder,
+            })
+            if gate is not None:
+                _write(root / "instagram" / "production" / "evidence" / "IG-PAPERBOAT-01-av-gate.json", gate)
+
+        cases = [
+            ("no evidence keeps static text", False, None, None,
+             "independent IG content not produced yet"),
+            ("placeholder draft is not production", True, None, "skip",
+             "independent IG content not produced yet"),
+            ("produced without viewing gate", False, None, "skip",
+             "cleared A/V pass not recorded"),
+            ("bound viewing failed", False,
+             {"verdict": "FAIL_VIEWING",
+              "video_sha256": hashlib.sha256(b"fake-render").hexdigest()}, "gate",
+             "A/V viewing failed (sound unheard"),
+            ("unbound FAIL for another encode", False,
+             {"verdict": "FAIL_VIEWING", "video_sha256": "0" * 64}, "gate",
+             "no A/V verdict bound to the canonical render"),
+            ("bound viewing recorded", False,
+             {"verdict": "PASS",
+              "video_sha256": hashlib.sha256(b"fake-render").hexdigest()}, "gate",
+             "A/V viewing recorded"),
+        ]
+        for name, placeholder, gate, mode, expected in cases:
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                root = self._root(Path(tmp))
+                if mode is not None:
+                    _ig_files(root, placeholder=placeholder, gate=gate)
+                with mock.patch.object(sb, "_run_ultimate", return_value={}):
+                    score = sb.build(root)
+                ig = next(row for row in score["lanes"] if row["lane"] == "INSTAGRAM")
+                self.assertIn(expected, ig["blocker"])
+                self.assertEqual(ig["only_owner_can_clear"], "agent")
+                self.assertFalse(ig["publish_authorized"])
+
+    def test_instagram_blocker_reads_rights_ledger_live(self):
+        import hashlib
+
+        sha = hashlib.sha256(b"fake-render").hexdigest()
+        bound_fail = {"verdict": "FAIL_VIEWING", "video_sha256": sha}
+        asset = {"asset_id": "v",
+                 "path": "instagram/production/rendered/IG-DAILY-LATEST.mp4",
+                 "sha256": sha, "size_bytes": 11}
+        cases = [
+            ("inventoried unverified ledger", False,
+             [{**asset, "rights_state": "UNVERIFIED"}],
+             "assets inventoried by sha"),
+            ("cleared ledger", True,
+             [{**asset, "rights_state": "VERIFIED"}],
+             "rights recorded cleared in ledger"),
+            ("empty template ledger", False, [], "rights unverified, publish GO pending"),
+        ]
+        for name, cleared_flag, assets, expected in cases:
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                root = self._root(Path(tmp))
+                media = root / "instagram" / "production" / "rendered" / "IG-DAILY-LATEST.mp4"
+                media.parent.mkdir(parents=True, exist_ok=True)
+                media.write_bytes(b"fake-render")
+                _write(root / "instagram" / "production" / "drafts" / "IG-DAILY-LATEST.json",
+                       {"topic_id": "ig-healing-paperboat-01", "draft_placeholder": False})
+                _write(root / "instagram" / "production" / "evidence" / "IG-DAILY-LATEST-av-gate.json",
+                       bound_fail)
+                _write(root / "instagram" / "production" / "rights-ledger.json",
+                       {"all_assets_cleared": cleared_flag, "assets": assets})
+                with mock.patch.object(sb, "_run_ultimate", return_value={}):
+                    score = sb.build(root)
+                ig = next(row for row in score["lanes"] if row["lane"] == "INSTAGRAM")
+                self.assertIn(expected, ig["blocker"])
+                self.assertFalse(ig["publish_authorized"])
+
+    def test_facebook_blocker_follows_sha_bound_production_evidence(self):
+        import hashlib
+
+        rel = "facebook/production/rendered/FB-FIRST-POST.mp4"
+
+        def _fb_files(root: Path, *, qc_state: str = "pass",
+                      manifest_sha_ok: bool = True) -> None:
+            raw = b"fake-fb-render-bytes"
+            sha = hashlib.sha256(raw).hexdigest()
+            media = root / rel
+            media.parent.mkdir(parents=True, exist_ok=True)
+            media.write_bytes(raw)
+            _write(root / "facebook" / "production" / "first-post-manifest.json", {
+                "post_id": "FB-FIRST-POST",
+                "video_path": rel,
+                "video_sha256": sha if manifest_sha_ok else "0" * 64,
+                "video_size_bytes": len(raw),
+                "qc_state": qc_state,
+            })
+            _write(root / "facebook" / "production" / "drafts" / "FB-FIRST-POST.json", {
+                "draft_placeholder": False,
+                "rendered_video_path": rel,
+                "rendered_sha256": sha,
+                "rendered_size_bytes": len(raw),
+                "source_asset": "toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
+            })
+
+        cases = [
+            ("no evidence keeps static text", None, "waits on a released CH2 master"),
+            ("sha-bound QC pass names finished production", {}, "FB first-post cut produced"),
+            ("manifest sha mismatch falls back", {"manifest_sha_ok": False},
+             "waits on a released CH2 master"),
+            ("qc not pass falls back", {"qc_state": "fail"},
+             "waits on a released CH2 master"),
+        ]
+        for name, kwargs, expected in cases:
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                root = self._root(Path(tmp))
+                if kwargs is not None:
+                    _fb_files(root, **kwargs)
+                with mock.patch.object(sb, "_run_ultimate", return_value={}):
+                    score = sb.build(root)
+                fb = next(row for row in score["lanes"] if row["lane"] == "FACEBOOK")
+                self.assertIn(expected, fb["blocker"])
+                self.assertEqual(fb["only_owner_can_clear"], "agent")
+                self.assertFalse(fb["publish_authorized"])
+
+    def test_ch2_blocker_counts_review_status_live(self):
+        review_rel = "toonbaazi/production/episodes/tb-s01e01/review-status.json"
+
+        def _review(root: Path, checks: dict) -> None:
+            _write(root / review_rel, {"episode": "tb-s01e01", "checks": checks})
+
+        passed = {f"check_{i}": "pass" for i in range(8)}
+        creative_pending = {
+            "animatic_retention": "waiting-evidence",
+            "asset_rights": "waiting-evidence",
+            "owner_story_approval": "not-approved",
+        }
+        cases = [
+            ("tech passed, 3 creative pending",
+             {**passed, **creative_pending, "render_technical_qc": "pass"},
+             "3 creative/owner checks pending (technical QC passed)"),
+            ("tech pending counted separately",
+             {**passed, **creative_pending, "render_technical_qc": "waiting-evidence"},
+             "3 creative/owner checks pending + 1 technical QC pending"),
+            ("all pass", {**passed, "render_technical_qc": "pass"},
+             "no review checks pending (technical QC passed)"),
+            ("missing review file falls back to static", None,
+             "7 creative/owner checks + 1 technical QC pending"),
+        ]
+        for name, checks, expected in cases:
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                root = self._root(Path(tmp))
+                if checks is not None:
+                    _review(root, checks)
+                with mock.patch.object(sb, "_run_ultimate", return_value={}):
+                    score = sb.build(root)
+                ch2 = next(row for row in score["lanes"] if row["lane"] == "CH2")
+                self.assertEqual(ch2["blocker"], expected)
+                self.assertEqual(ch2["only_owner_can_clear"], "mixed")
+                self.assertFalse(ch2["publish_authorized"])
+
+    def test_ch1_blocker_counts_published_takes_ledger(self):
+        def _takes(root: Path, entries: list) -> None:
+            _write(root / "state" / "ch1-published-takes.json",
+                   {"schema": "CH1_PUBLISHED_TAKES", "entries": entries})
+
+        real = [{"video_id": f"vid{i}", "published_at_utc": f"2026-12-10T21:47:1{i}Z"}
+                for i in range(3)]
+        seeded = [{"video_id": "", "published_at_utc": "2026-12-07T00:00:00Z",
+                   "seeded_from": "state/ch1-publish-approvals.json"}] * 2
+        cases = [
+            ("missing ledger falls back to static", None,
+             "publish receipts (owner run) not recorded"),
+            ("real receipts counted, seeded gap named", [*real, *seeded],
+             "publish receipts recorded for 3 takes; 2 seeded entries lack video receipts"),
+            ("seeded ledger only", seeded,
+             "no video publish receipts recorded (seeded ledger only)"),
+        ]
+        for name, entries, expected in cases:
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                root = self._root(Path(tmp))
+                if entries is not None:
+                    _takes(root, entries)
+                with mock.patch.object(sb, "_run_ultimate", return_value={}):
+                    score = sb.build(root)
+                ch1 = next(row for row in score["lanes"] if row["lane"] == "CH1")
+                self.assertIn(expected, ch1["blocker"])
+                if entries is not None:
+                    self.assertIn("owner publish GO pending", ch1["blocker"])
+                self.assertEqual(ch1["only_owner_can_clear"], "mixed")
+                self.assertFalse(ch1["publish_authorized"])
+
+    def test_telegram_blocker_counts_approval_queue_live(self):
+        def _telegram(root: Path, lane: dict, statuses: list) -> None:
+            _write(root / "state" / "token-lifecycle-status.json",
+                   {"lanes": {"Telegram": lane},
+                    "checked_at_utc": "2026-12-25T00:00:00+00:00"})
+            _write(root / "state" / "ch1-publish-approvals.json",
+                   {"requests": {f"r{i}": {"status": s} for i, s in enumerate(statuses)}})
+
+        alive = {"ok": True, "configured": True, "mode": "BOT_ALIVE"}
+        cases = [
+            ("missing token attestation falls back", None, None,
+             "bot token alive, approval gate waiting on the owner"),
+            ("alive, queue empty", alive, ["approved", "approved", "approved"],
+             "approval queue empty (approved=3, pending=0)"),
+            ("alive, requests waiting", alive, ["approved", "pending", "pending"],
+             "approval gate waiting on owner (2 pending, 1 approved)"),
+            ("token not alive", {"ok": False, "mode": "DEAD"}, ["approved"],
+             "bot token not alive (mode=DEAD)"),
+        ]
+        for name, lane, statuses, expected in cases:
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                root = self._root(Path(tmp))
+                if lane is not None:
+                    _telegram(root, lane, statuses or [])
+                with mock.patch.object(sb, "_run_ultimate", return_value={}):
+                    score = sb.build(root)
+                tg = next(row for row in score["lanes"] if row["lane"] == "TELEGRAM")
+                self.assertIn(expected, tg["blocker"])
+                self.assertEqual(tg["only_owner_can_clear"], "mixed")
+                self.assertFalse(tg["publish_authorized"])
+
 
 if __name__ == "__main__":
     unittest.main()

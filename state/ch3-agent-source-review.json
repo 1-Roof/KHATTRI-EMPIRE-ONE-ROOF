@@ -1,0 +1,62 @@
+{
+ "schema": "CH3_AGENT_SOURCE_REVIEW_V1",
+ "lane": "CH3",
+ "slot_id": "CH3-DAILY-LATEST",
+ "topic_id": "16564930e942",
+ "draft_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
+ "draft_sha256": "89279deb8717c18e7e52376461506c301a6c461c352b8dd723317da4304c57a0",
+ "reviewed_at_utc": "2026-12-25T14:20:36Z",
+ "reviewer_type": "AI_AGENT",
+ "reviewer_id": "arena-agent",
+ "reviewer_is_human": false,
+ "method": "Fetched the draft's cited source URL directly (live page fetch, ESA article) and compared every factual sentence in the draft (CLAIM-LIVE-001 across shots 2-3, all six shot narrations, caption, logline, title) against the live article text. Independent of the ch3_live_feed_v1 generator; no generator output was trusted as proof. Citation packet rebuilt via scripts/ch3_independent_review_handoff.py: REVIEW_PACKET_READY_NOT_FACT_CHECKED (1 claim, 1 source).",
+ "source": {
+  "source_id": "SRC-LIVE-001",
+  "title": "Seven-spacecraft observatory to study plasma universe",
+  "url": "https://www.esa.int/articles/about-us/directorates/science/seven-spacecraft-observatory-to-study-plasma-universe",
+  "domain": "ESA.INT",
+  "published_at": "2026-11-19",
+  "captured_at_utc_in_draft": "2026-12-25T11:09:05+00:00",
+  "live_fetch_at_review": true
+ },
+ "claim_reviews": [
+  {
+   "claim_id": "CLAIM-LIVE-001",
+   "claim_text": "ESA Member States have selected Plasma Observatory as the agency’s next medium-class mission. Its seven coordinated spacecraft will track how the Sun’s energy moves through Earth’s magnetic shield, across different scales of distance and time.",
+   "verdict": "SUPPORTED",
+   "evidence_note": "Live ESA article lead paragraph verbatim: 'European Space Agency Member States have selected Plasma Observatory as the agency’s next medium-class mission. Its seven coordinated spacecraft will, for the first time, track how the Sun’s energy moves through Earth’s magnetic shield, across different scales of distance and time.' Draft omits only 'for the first time' — an omission, not a contradiction. 'ESA' abbreviation accurate. Shots 2-3 narrate exactly this claim."
+  },
+  {
+   "claim_id": "SHOT-1-HOOK",
+   "verdict": "NO_FACTUAL_ASSERTION",
+   "evidence_note": "Rhetorical question repeating the source headline; asserts nothing beyond the linked headline."
+  },
+  {
+   "claim_id": "SHOT-4-ATTRIBUTION",
+   "verdict": "SUPPORTED",
+   "evidence_note": "'This comes from ESA. The original is linked in the description.' — draft source_domain is ESA.INT and the caption carries the original article URL."
+  },
+  {
+   "claim_id": "SHOT-5-SILENCE",
+   "verdict": "SUPPORTED",
+   "evidence_note": "'Beyond this, the source we read falls silent. Anything more would be a guess.' — accurate: shots 1-6 and caption contain no factual claim beyond CLAIM-LIVE-001; nothing invented past the source."
+  },
+  {
+   "claim_id": "SHOT-6-TAKEAWAY",
+   "verdict": "NO_FACTUAL_ASSERTION",
+   "evidence_note": "Channel sign-off/CTA only."
+  },
+  {
+   "claim_id": "LOGLINE-AND-ATTRIBUTION",
+   "verdict": "SUPPORTED",
+   "evidence_note": "Draft describes itself as AI-assisted, based on ESA reporting, with factual accuracy needing independent review, disclosed_as_ai=true — accurate self-description. This record is the agent-side check; the human independent review it asks for remains pending."
+  }
+ ],
+ "banned_source_check": "NASA is not used anywhere in the draft, caption or source_evidence (source_domain ESA.INT), complying with the Owner rule banning NASA as a CH3 source.",
+ "rights_note": "Draft declares rights_cleared=true and caption_seo.review_required=true. This review judges factual support against the live source only; it is not rights clearance.",
+ "verdict": "SUPPORTED_BY_LIVE_SOURCE",
+ "human_independent_review_state": "PENDING",
+ "fact_accuracy_verified": false,
+ "publish_authorized": false,
+ "truth": "AI agent compared the exact draft (draft_sha256 above) against the live ESA source on the review date. This is not a human fact-check, does not set fact_accuracy_verified (CH3 gates keep it false by design), is not rights clearance, and grants no publication authority. Human independent review and Owner publish GO remain pending."
+}

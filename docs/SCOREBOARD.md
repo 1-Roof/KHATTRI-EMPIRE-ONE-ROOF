@@ -1,6 +1,6 @@
 # Scoreboard — one page, no black boxes
 
-Generated: `2026-12-25T13:26:27+00:00`
+Generated: `2026-12-25T14:50:39+00:00`
 
 ## Three numbers, three different questions
 
@@ -8,7 +8,7 @@ Generated: `2026-12-25T13:26:27+00:00`
 |---|---|---|
 | 🏗️ Build health | **100%** | code, gates, tests theek hain? |
 | 🎯 Mission | **48%** | business goal pura hua? |
-| ⚡ Live 24/7 | **84.2%** | kitni lanes bina laptop chali aur pass hui? (free schedule, guarantee nahi) |
+| ⚡ Live 24/7 | **89.5%** | kitni lanes bina laptop chali aur pass hui? (free schedule, guarantee nahi) |
 
 Numbers alag hain kyunki sawaal alag hain. Koi bhi number doosre ko replace nahi karta.
 
@@ -19,12 +19,12 @@ Packaged: **6/6** · blocked by their own gate: **6**
 
 | Lane | State | Blocker | Kaun clear karega |
 |---|---|---|---|
-| CH1 | `OWNER_PROTECTED_STATUS_ONLY` | publish receipts (owner run) not recorded | mixed |
-| CH2 | `BLOCKED_OPERATIONAL` | 7 creative/owner checks + 1 technical QC pending | mixed |
-| CH3 | `BLOCKED_OPERATIONAL` | no live research feed wired yet | agent |
-| FACEBOOK | `BLOCKED_OPERATIONAL` | waits on a released CH2 master | agent |
-| INSTAGRAM | `BLOCKED_OPERATIONAL` | independent IG content not produced yet | agent |
-| TELEGRAM | `GATE_TOKEN_ALIVE` | bot token alive, approval gate waiting on the owner | mixed |
+| CH1 | `OWNER_PROTECTED_STATUS_ONLY` | publish receipts recorded for 35 takes; 19 seeded entries lack video receipts, owner publish GO pending | mixed |
+| CH2 | `BLOCKED_OPERATIONAL` | 7 creative/owner checks pending (technical QC passed) | mixed |
+| CH3 | `BLOCKED_OPERATIONAL` | live fetch verified; agent source review recorded vs live source, human independent review + publish GO pending | agent |
+| FACEBOOK | `BLOCKED_OPERATIONAL` | FB first-post cut produced from CH2 preview segment (sha-bound QC pass recorded); released CH2 master, page binding and publish GO pending | agent |
+| INSTAGRAM | `BLOCKED_OPERATIONAL` | independent IG content produced; A/V viewing failed (sound unheard, reference-match needs work), rights unverified (assets inventoried by sha, none cleared), publish GO pending | agent |
+| TELEGRAM | `GATE_TOKEN_ALIVE` | bot token alive; approval queue empty (approved=328, pending=0), publish GO pending | mixed |
 
 CH2 review: **8/15** checks pass · master videos in repo: **0**
 
@@ -44,7 +44,7 @@ CH2 review: **8/15** checks pass · master videos in repo: **0**
 | Channel | Live state | Reason if blocked | Evidence |
 |---|---|---|---|
 | YouTube — unfortunately human | `OWNER_PROTECTED_STATUS_ONLY` | — | approved=328 pending=0 rejected=0 |
-| YouTube — Toonbaazi | `BLOCKED_OPERATIONAL` | duplicate_script_and_base_image_reuse | stage=render_dedup at 2026-12-06T14:45:03.222554+00:00 |
+| YouTube — Toonbaazi | `BLOCKED_OPERATIONAL` | existing_pre_render_gate_pending_or_failed | stage=pre_render_gates at 2026-12-25T14:16:49.680621+00:00 |
 | YouTube — CH3 shorts | `BLOCKED_OPERATIONAL` | — | status=CH3_TOPIC_ROTATION_V1 |
 | Facebook | `BLOCKED_OPERATIONAL` | — | status=ARMED_24X7_FAIL_CLOSED |
 | Instagram | `BLOCKED_OPERATIONAL` | — | status=INSTAGRAM_TOPIC_ROTATION_V1 |

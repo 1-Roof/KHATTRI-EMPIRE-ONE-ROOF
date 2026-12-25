@@ -20,6 +20,7 @@ Outputs (both committed by the scheduled workflow):
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
@@ -142,6 +143,270 @@ LANE_BLOCKERS: dict[str, dict[str, str]] = {
                  "who": "mixed"},
     "trading": {"blocker": "locked by canon on purpose", "who": "owner"},
 }
+def _ch3_feed_blocker(root: Path) -> str:
+    """Evidence-driven CH3 blocker, checked at build time.
+
+    The static ``LANE_BLOCKERS`` text claims the live research feed is not
+    wired yet. That was true once; today the feed code, its scheduled
+    workflow and a fresh draft-bound fetch receipt exist, so repeating the
+    static line makes the scoreboard lie about a finished pending item.
+    Reuse the dispatch layer's own wiring check (never a second definition
+    of "wired"): when code + workflow are proven present, say what actually
+    remains (receipt validity, then the hash-bound agent source review,
+    then human independent review + publish GO).
+    Anything unprovable from this root falls back to the static text.
+    """
+    static = LANE_BLOCKERS["ch3"]["blocker"]
+    try:
+        root_text = str(ROOT)
+        if root_text not in sys.path:
+            sys.path.insert(0, root_text)
+        from scripts import empire_agent_dispatch as dispatch
+
+        wiring = dispatch.ch3_feed_wiring(root)
+    except Exception:  # pragma: no cover - best effort, never invent wiring
+        return static
+    if not (wiring.get("code_present") and wiring.get("workflow_invokes_feed")):
+        return static
+    if wiring.get("live_fetch_verified"):
+        if wiring.get("agent_source_review_recorded"):
+            # An AI agent fetched the cited live source and compared the
+            # exact draft against it (state/ch3-agent-source-review.json,
+            # hash-bound). That is recorded agent evidence only: the CH3
+            # gates still keep fact_accuracy_verified false, and the human
+            # independent review + owner publish GO remain pending.
+            return ("live fetch verified; agent source review recorded vs live "
+                    "source, human independent review + publish GO pending")
+        return ("fresh workflow fetch and citation coverage verified; independent "
+                "source truth review remains unverified")
+    return ("feed code + scheduled workflow are wired; fresh fetch receipt "
+            "missing/invalid and independent source/fact-check remain unverified")
+
+
+def _instagram_content_blocker(root: Path) -> str:
+    """Evidence-driven Instagram blocker, checked at build time.
+
+    Same disease as the old CH3 line: the static text claims independent
+    IG content is "not produced yet", but the canonical IG render plus its
+    bound non-placeholder draft are committed proof that production
+    happened. Production is NOT clearance: the rights ledger is read
+    live (inventoried-but-unverified assets and recorded-cleared assets
+    are named differently; an empty/absent template stays unverified),
+    and an A/V viewing verdict counts only when its
+    recorded video_sha256 matches the canonical render bytes (the review
+    gate binds verdicts by sha — a FAIL recorded for a superseded review
+    encode does not describe today's canonical file, and then no bound
+    verdict exists at all). When the produced-evidence pair exists, name
+    what really remains; otherwise keep the static text. A bound FAIL
+    viewing verdict always wins over a bound recorded pass — a lane
+    needs a cleared pass, not an average. Only the exact canonical
+    candidate names count (the CH2 master rule).
+    """
+    static = LANE_BLOCKERS["instagram"]["blocker"]
+    media = root / "instagram" / "production" / "rendered" / "IG-DAILY-LATEST.mp4"
+    draft_path = root / "instagram" / "production" / "drafts" / "IG-DAILY-LATEST.json"
+    try:
+        if not media.is_file() or media.stat().st_size == 0:
+            return static
+        draft = json.loads(draft_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return static
+    if not isinstance(draft, dict) or draft.get("draft_placeholder") is not False \
+            or not str(draft.get("topic_id") or ""):
+        return static
+    try:
+        actual_sha = hashlib.sha256(media.read_bytes()).hexdigest()
+    except OSError:
+        return static
+    verdicts: list[str] = []
+    unbound_verdicts = 0
+    evidence_dir = root / "instagram" / "production" / "evidence"
+    gates = sorted(evidence_dir.glob("*-av-gate.json")) if evidence_dir.is_dir() else []
+    for gate in gates:
+        try:
+            data = json.loads(gate.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(data, dict):
+            continue
+        verdict = str(data.get("verdict") or "")
+        if not verdict:
+            continue
+        if str(data.get("video_sha256") or "") == actual_sha:
+            verdicts.append(verdict)
+        else:
+            unbound_verdicts += 1
+    rights_phrase = "rights unverified"
+    try:
+        ledger = json.loads((root / "instagram" / "production" / "rights-ledger.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        ledger = {}
+    ledger_assets = ledger.get("assets") if isinstance(ledger, dict) else None
+    if isinstance(ledger_assets, list) and ledger_assets:
+        def _row_cleared(row: object) -> bool:
+            return isinstance(row, dict) and str(row.get("rights_state") or "").strip().upper() in ("VERIFIED", "CLEARED")
+
+        if ledger.get("all_assets_cleared") is True and all(_row_cleared(r) for r in ledger_assets):
+            rights_phrase = "rights recorded cleared in ledger"
+        else:
+            rights_phrase = "rights unverified (assets inventoried by sha, none cleared)"
+    if "FAIL_VIEWING" in verdicts:
+        return ("independent IG content produced; A/V viewing failed (sound unheard, "
+                "reference-match needs work), " + rights_phrase + ", publish GO pending")
+    if verdicts:
+        return ("independent IG content produced and A/V viewing recorded; "
+                + rights_phrase + ", publish GO pending")
+    if unbound_verdicts:
+        return ("independent IG content produced; no A/V verdict bound to the "
+                "canonical render (recorded verdict covers a different encode), "
+                + rights_phrase + ", publish GO pending")
+    return ("independent IG content produced; cleared A/V pass not recorded, "
+            + rights_phrase + ", publish GO pending")
+
+
+def _facebook_blocker(root: Path) -> str:
+    """Evidence-driven Facebook blocker, checked at build time.
+
+    The static text says FB only "waits on a released CH2 master". That
+    release dependency is real, but it hides finished production: the
+    canonical FB first-post cut is committed with a sha-bound manifest
+    (exact bytes, size and QC pass recorded today) and a bound
+    non-placeholder draft whose rendered sha matches the file on disk.
+    Production is NOT release clearance — the cut's source is the CH2
+    EP01 preview, whose public release still needs owner approval, and
+    page binding + publish GO remain. So when every bind verifies, name
+    what really remains; any mismatch falls back to the static text.
+    """
+    static = LANE_BLOCKERS["facebook"]["blocker"]
+    media = root / "facebook" / "production" / "rendered" / "FB-FIRST-POST.mp4"
+    manifest_path = root / "facebook" / "production" / "first-post-manifest.json"
+    draft_path = root / "facebook" / "production" / "drafts" / "FB-FIRST-POST.json"
+    rel_media = "facebook/production/rendered/FB-FIRST-POST.mp4"
+    try:
+        raw = media.read_bytes()
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        draft = json.loads(draft_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return static
+    if not raw or not isinstance(manifest, dict) or not isinstance(draft, dict):
+        return static
+    actual_sha = hashlib.sha256(raw).hexdigest()
+    if not str(manifest.get("post_id") or "") \
+            or manifest.get("video_path") != rel_media \
+            or manifest.get("video_sha256") != actual_sha \
+            or manifest.get("video_size_bytes") != len(raw) \
+            or manifest.get("qc_state") != "pass":
+        return static
+    if draft.get("draft_placeholder") is not False \
+            or draft.get("rendered_video_path") != rel_media \
+            or draft.get("rendered_sha256") != actual_sha \
+            or draft.get("rendered_size_bytes") != len(raw) \
+            or not str(draft.get("source_asset") or ""):
+        return static
+    return ("FB first-post cut produced from CH2 preview segment (sha-bound QC "
+            "pass recorded); released CH2 master, page binding and publish GO pending")
+
+
+def _ch2_blocker(root: Path) -> str:
+    """Evidence-driven CH2 blocker, counted from review-status.json live.
+
+    The static text hardcodes "7 creative/owner checks + 1 technical QC
+    pending". The review file today says otherwise: 7 checks pending
+    (independent/platform/mobile reviews, waiting-evidence items and the
+    owner story approval) and ``render_technical_qc`` already ``pass``
+    with a measurement receipt bound. Counting live keeps the line true
+    when checks clear; an unreadable review file falls back to static.
+    """
+    static = LANE_BLOCKERS["ch2"]["blocker"]
+    counts = ch2_review_counts(root)
+    if counts.get("checks_total") is None:
+        return static
+    pending = list(counts.get("pending") or [])
+    tech_pending = "render_technical_qc" in pending
+    creative_n = len(pending) - (1 if tech_pending else 0)
+    try:
+        review = json.loads(
+            (root / "toonbaazi" / "production" / "episodes" / "tb-s01e01"
+             / "review-status.json").read_text(encoding="utf-8"))
+        tech_value = str((review.get("checks") or {}).get("render_technical_qc") or "")
+    except (OSError, ValueError, AttributeError):
+        tech_value = ""
+    if tech_pending or (tech_value and tech_value != "pass"):
+        if creative_n:
+            return (f"{creative_n} creative/owner checks pending "
+                    "+ 1 technical QC pending")
+        return "1 technical QC pending"
+    if tech_value == "pass":
+        if creative_n:
+            return f"{creative_n} creative/owner checks pending (technical QC passed)"
+        return "no review checks pending (technical QC passed)"
+    if creative_n:
+        return f"{creative_n} creative/owner checks pending"
+    return "no review checks pending"
+
+
+def _ch1_blocker(root: Path) -> str:
+    """Evidence-driven CH1 blocker, counted from the published-takes ledger.
+
+    The static text says publish receipts are "not recorded" — flatly,
+    forever. The ledger ``state/ch1-published-takes.json`` disagrees in
+    part: owner-run takes carry real platform video ids with distinct
+    publish timestamps, while a seeded backfill subset (sourced from
+    approvals, one shared midnight timestamp) has empty video ids and
+    is NOT receipt evidence. Count both honestly; a missing/unreadable
+    ledger falls back to the static text. Publishing further still
+    waits on the owner GO (band stays band).
+    """
+    static = LANE_BLOCKERS["ch1"]["blocker"]
+    try:
+        data = json.loads(
+            (root / "state" / "ch1-published-takes.json").read_text(encoding="utf-8"))
+        entries = data.get("entries") if isinstance(data, dict) else None
+    except (OSError, ValueError):
+        return static
+    if not isinstance(entries, list) or not entries:
+        return static
+    receipts_n = sum(1 for e in entries
+                     if isinstance(e, dict) and str(e.get("video_id") or "").strip())
+    seeded_n = sum(1 for e in entries
+                   if isinstance(e, dict) and not str(e.get("video_id") or "").strip())
+    if receipts_n:
+        if seeded_n:
+            return (f"publish receipts recorded for {receipts_n} takes; "
+                    f"{seeded_n} seeded entries lack video receipts, "
+                    "owner publish GO pending")
+        return (f"publish receipts recorded for {receipts_n} takes; "
+                "owner publish GO pending")
+    return ("no video publish receipts recorded (seeded ledger only); "
+            "owner publish GO pending")
+
+
+def _telegram_blocker(root: Path) -> str:
+    """Evidence-driven Telegram blocker, counted from live state files.
+
+    The static text bundles two claims: "bot token alive" (still true —
+    the token attestation says ok/BOT_ALIVE today) and "approval gate
+    waiting on the owner" (stale: the approval ledger counts zero
+    pending requests, every record already decided). Count the queue
+    live like the CH1 evidence string does; publishing still waits on
+    the owner GO. Unreadable state falls back to the static text.
+    """
+    static = LANE_BLOCKERS["telegram"]["blocker"]
+    doc = _load(root / "state" / "token-lifecycle-status.json")
+    lane = (doc.get("lanes") or {}).get("Telegram") if isinstance(doc, dict) else None
+    if not isinstance(lane, dict) or "ok" not in lane:
+        return static
+    counts = _approval_counts(root / "state" / "ch1-publish-approvals.json")
+    if lane.get("ok") is True and lane.get("mode") == "BOT_ALIVE":
+        if counts["pending"]:
+            return (f"bot token alive; approval gate waiting on owner "
+                    f"({counts['pending']} pending, {counts['approved']} approved)")
+        return (f"bot token alive; approval queue empty "
+                f"(approved={counts['approved']}, pending=0), publish GO pending")
+    mode = str(lane.get("mode") or "unknown")
+    return f"bot token not alive (mode={mode}); approval gate pending"
+
+
 VIDEO_SUFFIXES = (".mp4", ".mov", ".mkv", ".webm")
 
 
@@ -276,6 +541,18 @@ def build(root: Path = ROOT, *, generated_at: str | None = None) -> dict[str, An
         extra = LANE_BLOCKERS.get(str(row.get("lane", "")).lower(), {})
         row["blocker"] = extra.get("blocker", "unknown")
         row["only_owner_can_clear"] = extra.get("who", "agent")
+        if str(row.get("lane", "")).upper() == "CH3":
+            row["blocker"] = _ch3_feed_blocker(root)
+        elif str(row.get("lane", "")).upper() == "INSTAGRAM":
+            row["blocker"] = _instagram_content_blocker(root)
+        elif str(row.get("lane", "")).upper() == "FACEBOOK":
+            row["blocker"] = _facebook_blocker(root)
+        elif str(row.get("lane", "")).upper() == "CH2":
+            row["blocker"] = _ch2_blocker(root)
+        elif str(row.get("lane", "")).upper() == "CH1":
+            row["blocker"] = _ch1_blocker(root)
+        elif str(row.get("lane", "")).upper() == "TELEGRAM":
+            row["blocker"] = _telegram_blocker(root)
     media = ch2_master_media(root)
     review = ch2_review_counts(root)
     lanes_blocked = blocked_lane_count()

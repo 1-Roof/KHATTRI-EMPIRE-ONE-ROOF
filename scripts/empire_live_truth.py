@@ -6,10 +6,12 @@ state file is fresh. That is not enough: on 2026-12-23 it called Facebook and
 the token lane LIVE although their last runs had failed. This script reads the
 run history and rewrites the same two files:
 
-  LIVE         evidence fresh, last finished run succeeded
-  FAILING      the last finished run failed
-  WIRED-IDLE   a cron exists but there is no fresh evidence
-  UNCONFIRMED  the run history could not be read; never counted as live
+  LIVE          evidence fresh, last finished run succeeded
+  GATE_BLOCKED  last run failed because the lane's own gate stopped it
+                (the run's annotation says so); gates working, no product
+  FAILING       the last finished run failed
+  WIRED-IDLE    a cron exists but there is no fresh evidence
+  UNCONFIRMED   the run history could not be read; never counted as live
 
 It also records the longest silence of every lane in the last 24 hours, because
 GitHub drops most scheduled ticks and "scheduled" is not the same as "ran".
@@ -62,14 +64,52 @@ def fetch_runs(workflow: str, token: str, now: datetime | None = None) -> list[d
     return runs
 
 
-def _page(workflow: str, token: str, page: int) -> list[dict[str, Any]]:
-    url = (f"https://api.github.com/repos/{REPO}/actions/workflows/{workflow}"
-           f"/runs?branch=main&per_page=100&page={page}")
-    request = urllib.request.Request(url, headers={
+def _api(path: str, token: str) -> dict[str, Any]:
+    request = urllib.request.Request(f"https://api.github.com{path}", headers={
         "Accept": "application/vnd.github+json", "User-Agent": "khattri-empire-live-truth/1.0",
         "Authorization": f"Bearer {token}"})
     with urllib.request.urlopen(request, timeout=20) as response:
-        return json.loads(response.read().decode("utf-8")).get("workflow_runs") or []
+        return json.loads(response.read().decode("utf-8"))
+
+
+def _page(workflow: str, token: str, page: int) -> list[dict[str, Any]]:
+    path = (f"/repos/{REPO}/actions/workflows/{workflow}"
+            f"/runs?branch=main&per_page=100&page={page}")
+    return _api(path, token).get("workflow_runs") or []
+
+
+def run_gate_blocked(run_id: Any, token: str) -> bool:
+    """True only when this exact run's own annotation says its gate stopped it.
+
+    Some chains exit 1 by design when pre-render gates refuse (e.g. CH2
+    D14: "safely blocked at stage=pre_render_gates ... Publishing remains
+    OFF"). That is gates working, not a crash — but only the run's own
+    annotation is receipt enough to say so. Any API trouble -> False, and
+    the lane keeps the honest FAILING label.
+    """
+    try:
+        run = _api(f"/repos/{REPO}/actions/runs/{run_id}", token)
+        jobs = _api(f"/repos/{REPO}/actions/runs/{run_id}/jobs?per_page=5", token)
+        job_list = jobs.get("jobs") or []
+        job = next((j for j in job_list if j.get("conclusion") == "failure"),
+                   job_list[0] if job_list else {})
+        suite_id = run.get("check_suite_id")
+        check_run_id = None
+        if suite_id:
+            crs = _api(f"/repos/{REPO}/check-suites/{suite_id}/check-runs?per_page=100", token)
+            named = [c for c in (crs.get("check_runs") or [])
+                     if c.get("name") == job.get("name")]
+            exact = [c for c in named if c.get("started_at") == job.get("started_at")]
+            pick = (exact or named or [{}])[0]
+            check_run_id = pick.get("id") if len(named) == 1 or exact else None
+        if not check_run_id:
+            return False
+        ann = _api(f"/repos/{REPO}/check-runs/{check_run_id}/annotations?per_page=100", token)
+        items = ann if isinstance(ann, list) else (ann.get("annotations") or [])
+        return any("safely blocked at stage=" in str(a.get("message") or "")
+                   for a in items if isinstance(a, dict))
+    except Exception:  # noqa: BLE001 - no receipt, no relabel
+        return False
 
 
 def summarise(runs: list[dict[str, Any]], now: datetime) -> dict[str, Any]:
@@ -89,6 +129,7 @@ def summarise(runs: list[dict[str, Any]], now: datetime) -> dict[str, Any]:
     last = finished[-1] if finished else None
     return {
         "last_result": last[1]["conclusion"] if last else None,
+        "last_run_id": last[1].get("id") if last else None,
         "last_run_url": last[1].get("html_url") if last else None,
         "last_run_age_hours": round((now - last[0]).total_seconds() / 3600, 1) if last else None,
         "runs_24h": len(inside),
@@ -97,18 +138,20 @@ def summarise(runs: list[dict[str, Any]], now: datetime) -> dict[str, Any]:
     }
 
 
-def judge(row: dict[str, Any], facts: dict[str, Any] | None) -> str:
+def judge(row: dict[str, Any], facts: dict[str, Any] | None,
+          gate_blocked: bool = False) -> str:
     if row.get("status") == "BLOCKED":
         return "BLOCKED"
     if facts is None or facts["last_result"] is None:
         return "UNCONFIRMED"
     if facts["last_result"] != "success":
-        return "FAILING"
+        return "GATE_BLOCKED" if gate_blocked else "FAILING"
     return "LIVE" if row["fresh"] else "WIRED-IDLE"
 
 
 def amend(doc: dict[str, Any], fetch: Callable[[str], list[dict[str, Any]]],
-          now: datetime | None = None) -> dict[str, Any]:
+          now: datetime | None = None,
+          blocked_probe: Callable[[Any], bool] | None = None) -> dict[str, Any]:
     now = now or datetime.now(timezone.utc)
     rows = [dict(row) for row in doc["lanes"]]
     rows += [{"lane": lane, "workflow": f".github/workflows/{name}", "evidence": "run history",
@@ -124,7 +167,14 @@ def amend(doc: dict[str, Any], fetch: Callable[[str], list[dict[str, Any]]],
             if row["lane"] in EXTRA:
                 row["age_hours"] = facts["last_run_age_hours"]
                 row["fresh"] = row["age_hours"] is not None and row["age_hours"] <= 24
-        row["status"] = judge(row, facts)
+        gate_blocked = False
+        if facts and facts["last_result"] == "failure" and blocked_probe \
+                and facts.get("last_run_id") is not None:
+            try:
+                gate_blocked = bool(blocked_probe(facts["last_run_id"]))
+            except Exception:  # noqa: BLE001 - no receipt, no relabel
+                gate_blocked = False
+        row["status"] = judge(row, facts, gate_blocked)
     live = sum(row["status"] == "LIVE" for row in rows)
     doc = dict(doc, schema="WORKFLOW_HEARTBEAT_V2", lanes=rows, lanes_passed=live,
                lanes_total=len(rows), percent=round(100.0 * live / len(rows), 1),
@@ -160,7 +210,8 @@ def main() -> int:
             raise PermissionError("GITHUB_TOKEN missing")
         return fetch_runs(workflow, token)
 
-    doc = amend(heartbeat.build(), fetch)
+    doc = amend(heartbeat.build(), fetch,
+                blocked_probe=lambda run_id: run_gate_blocked(run_id, token))
     (ROOT / "state/workflow-heartbeat.json").write_text(
         json.dumps(doc, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     (ROOT / "docs/WORKFLOW-HEARTBEAT.md").write_text(render(doc), encoding="utf-8")

@@ -36,7 +36,8 @@ WORKFLOWS = ROOT / ".github/workflows"
 
 def run(hours_ago: float, conclusion: str | None = "success") -> dict:
     stamp = (NOW - timedelta(hours=hours_ago)).isoformat().replace("+00:00", "Z")
-    return {"created_at": stamp, "conclusion": conclusion, "html_url": "https://example.test/run"}
+    return {"id": 999, "created_at": stamp, "conclusion": conclusion,
+            "html_url": "https://example.test/run"}
 
 
 class LiveTruthTests(unittest.TestCase):
@@ -50,6 +51,24 @@ class LiveTruthTests(unittest.TestCase):
 
     def test_a_failed_last_run_is_never_live(self):
         self.assertEqual(self.status([run(1, "failure"), run(5)])["status"], "FAILING")
+
+    def test_gate_blocked_failure_is_labelled_not_counted_live(self):
+        # The run's own annotation is the receipt: gate stopped it by design.
+        with mock.patch.object(truth, "EXTRA", {}):
+            doc = truth.amend(self.doc(), lambda _wf: [run(1, "failure"), run(5)], NOW,
+                              blocked_probe=lambda run_id: run_id == 999)
+        self.assertEqual(doc["lanes"][0]["status"], "GATE_BLOCKED")
+        self.assertEqual(doc["lanes_passed"], 0)  # relabel never inflates the percent
+
+    def test_failure_without_gate_receipt_stays_failing(self):
+        def boom(_run_id):
+            raise OSError("annotations down")
+
+        for probe in (lambda _rid: False, boom):
+            with mock.patch.object(truth, "EXTRA", {}):
+                doc = truth.amend(self.doc(), lambda _wf: [run(1, "failure"), run(5)], NOW,
+                                  blocked_probe=probe)
+            self.assertEqual(doc["lanes"][0]["status"], "FAILING")
 
     def test_success_with_fresh_evidence_is_live_and_a_running_job_does_not_hide_it(self):
         self.assertEqual(self.status([run(0, None), run(1)])["status"], "LIVE")

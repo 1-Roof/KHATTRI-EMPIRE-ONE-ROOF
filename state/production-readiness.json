@@ -38,7 +38,7 @@
     "state": "ONE_ROOF_CONTRACTS_VALID_NOT_LIVE",
     "total": 10
   },
-  "generated_at_utc": "2026-12-25T13:26:27+00:00",
+  "generated_at_utc": "2026-12-25T14:50:39+00:00",
   "lane_states": {
     "ch1": "OWNER_PROTECTED_STATUS_ONLY",
     "ch2": "BLOCKED_PRODUCTION_NOT_READY",
@@ -49,7 +49,7 @@
   },
   "lanes": [
     {
-      "blocker": "publish receipts (owner run) not recorded",
+      "blocker": "publish receipts recorded for 35 takes; 19 seeded entries lack video receipts, owner publish GO pending",
       "evidence": "approved=328 pending=0 rejected=0",
       "label": "YouTube \u2014 unfortunately human",
       "lane": "CH1",
@@ -60,18 +60,18 @@
       "state_file": "state/ch1-publish-approvals.json"
     },
     {
-      "blocker": "7 creative/owner checks + 1 technical QC pending",
-      "evidence": "stage=render_dedup at 2026-12-06T14:45:03.222554+00:00",
+      "blocker": "7 creative/owner checks pending (technical QC passed)",
+      "evidence": "stage=pre_render_gates at 2026-12-25T14:16:49.680621+00:00",
       "label": "YouTube \u2014 Toonbaazi",
       "lane": "CH2",
       "live_state": "BLOCKED_OPERATIONAL",
       "only_owner_can_clear": "mixed",
       "publish_authorized": false,
-      "reason": "duplicate_script_and_base_image_reuse",
+      "reason": "existing_pre_render_gate_pending_or_failed",
       "state_file": "state/ch2-autopilot-state.json"
     },
     {
-      "blocker": "no live research feed wired yet",
+      "blocker": "live fetch verified; agent source review recorded vs live source, human independent review + publish GO pending",
       "evidence": "status=CH3_TOPIC_ROTATION_V1",
       "label": "YouTube \u2014 CH3 shorts",
       "lane": "CH3",
@@ -82,7 +82,7 @@
       "state_file": "state/ch3-topic-rotation.json"
     },
     {
-      "blocker": "waits on a released CH2 master",
+      "blocker": "FB first-post cut produced from CH2 preview segment (sha-bound QC pass recorded); released CH2 master, page binding and publish GO pending",
       "evidence": "status=ARMED_24X7_FAIL_CLOSED",
       "label": "Facebook",
       "lane": "FACEBOOK",
@@ -93,7 +93,7 @@
       "state_file": "state/facebook-autopilot-state.json"
     },
     {
-      "blocker": "independent IG content not produced yet",
+      "blocker": "independent IG content produced; A/V viewing failed (sound unheard, reference-match needs work), rights unverified (assets inventoried by sha, none cleared), publish GO pending",
       "evidence": "status=INSTAGRAM_TOPIC_ROTATION_V1",
       "label": "Instagram",
       "lane": "INSTAGRAM",
@@ -104,7 +104,7 @@
       "state_file": "state/instagram-topic-rotation.json"
     },
     {
-      "blocker": "bot token alive, approval gate waiting on the owner",
+      "blocker": "bot token alive; approval queue empty (approved=328, pending=0), publish GO pending",
       "evidence": "token=BOT_ALIVE at 2026-12-25T06:51:09+00:00",
       "label": "Telegram approval gate",
       "lane": "TELEGRAM",
@@ -150,7 +150,7 @@
   },
   "numbers": {
     "build_percent": 100,
-    "live_24x7_percent": 84.2,
+    "live_24x7_percent": 89.5,
     "mission_percent": 48
   },
   "numbers_stale_from": {},

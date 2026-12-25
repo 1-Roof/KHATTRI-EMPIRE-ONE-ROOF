@@ -15,16 +15,21 @@ def main():
  pre=next((r for r in lines if r.get('name')=='Pre-voice preparation'),{})
  if pre.get('process_completion_score')!=100 or pre.get('quality_evidence_score')!=100 or 'pre-voice preparation' not in pre.get('scope',''):fail.append('pre-voice scoped 100 drift')
  voice=x.get('voice_entry',{}); registry=json.loads((ROOT/'toonbaazi/production/episodes/tb-s01e01/voice-audition-registry.json').read_text())
+ prof_takes=[t for t in registry.get('takes',[]) if isinstance(t,dict) and t.get('role')=='PROFESSOR']
+ expected_prof='DONE_EXACT_TAKE_SELECTED' if any(t.get('owner_decision')=='EXACT_TAKE_SELECTED' for t in prof_takes) else 'DONE_IDENTITY_SELECTED_RIGHTS_UNVERIFIED' if any(t.get('owner_decision')=='IDENTITY_SELECTED' for t in prof_takes) else 'PENDING_OWNER_AUDITION'
+ expected_prof_pending='EXACT_TAKE_SELECTED' if expected_prof=='DONE_EXACT_TAKE_SELECTED' else 'PENDING_OWNER_TAKE_SELECTION_AND_RIGHTS_VERIFICATION' if expected_prof=='DONE_IDENTITY_SELECTED_RIGHTS_UNVERIFIED' else 'PENDING_OWNER_AUDITION'
  if (voice.get('state')!='STARTED_OWNER_GATED' or voice.get('preservation_state')!=registry.get('status')
      or not (ROOT/voice.get('registry','')).is_file()
      or voice.get('golu_identity')!=registry.get('roles',{}).get('GOLU',{}).get('identity_voice_id')
      or voice.get('khattri_identity')!=registry.get('roles',{}).get('KHATTRI',{}).get('identity_voice_id')
      or voice.get('rocky_identity')!=registry.get('roles',{}).get('ROCKY',{}).get('identity_voice_id')
      or voice.get('professor_identity')!=registry.get('roles',{}).get('PROFESSOR',{}).get('identity_voice_id')
-     or voice.get('professor_audition')!='PENDING_OWNER_AUDITION'
+     or voice.get('professor_audition')!=expected_prof
      or voice.get('auto_selection') is not False or voice.get('final_voice_score') is not None):fail.append('voice entry owner gate drift')
  pending=x.get('pending_last',[])
  if len(pending)!=6 or any(r.get('score') is not None for r in pending) or pending[-1].get('name')!='Golu exact take' or pending[-1].get('state')!='PENDING_LAST_OWNER_TAKE_SELECTION':fail.append('pending-last order or null score drift')
+ prof_pending=next((r for r in pending if str(r.get('name','')).startswith('Professor')),{})
+ if prof_pending.get('state')!=expected_prof_pending:fail.append('professor pending state drift')
  if any(v is not False for v in x.get('boundaries',{}).values()):fail.append('truth boundary drift')
  out={'ok':not fail,'lines':len(lines),'green_100_process_lines':x.get('green_100_process_lines'),'honest_non_100_quality_lines':x.get('honest_non_100_quality_lines'),'pre_voice_score':pre.get('quality_evidence_score'),'voice_entry':voice.get('state'),'pending_last':len(pending),'failures':fail,'truth':x.get('truth')};print(json.dumps(out,indent=2,ensure_ascii=False));return 1 if fail else 0
 if __name__=='__main__':sys.exit(main())

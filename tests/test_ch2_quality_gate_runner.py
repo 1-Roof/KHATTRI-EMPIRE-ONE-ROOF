@@ -1,8 +1,11 @@
 """The CH2 quality gate must refuse bad reports and never fake a pass."""
 from __future__ import annotations
 
+import json
 import sys
+import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,6 +39,27 @@ class QualityGateTests(unittest.TestCase):
         result = qg._d14_preflight(ROOT / "does-not-exist-episode")
         self.assertIsInstance(result, dict)
         self.assertFalse(result.get("ok", True))
+
+    def test_d14_every_verdict_is_stamped_into_lane_state(self):
+        # Regression: the scheduled --full-auto chain returned early gate
+        # verdicts without persisting, freezing the committed lane state
+        # at its last manual-run timestamp while the lane ran hourly.
+        with tempfile.TemporaryDirectory() as tmp:
+            state_path = Path(tmp) / "state" / "ch2-autopilot-state.json"
+            before = datetime.now(timezone.utc)
+            report = qg.run_d14_full_auto_pipeline(
+                episode="bad/name",
+                out_mp4=Path(tmp) / "out.mp4",
+                state_path=state_path,
+            )
+            self.assertEqual(report["stage"], "episode_lookup")
+            self.assertFalse(report["ok"])
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+            self.assertEqual(state["stage"], "episode_lookup")
+            self.assertTrue(state["blocked_before_render"])
+            stamp = datetime.fromisoformat(state["checked_at_utc"])
+            self.assertGreaterEqual(stamp, before)
+            self.assertFalse(state["authorizes_publish"])
 
     def test_auto_fix_requires_explicit_authorisation(self):
         import inspect

@@ -147,6 +147,81 @@ def test_ch3_live_fetch_requires_persisted_exact_candidate_receipt(tmp_path):
     assert proof["receipt_failures"] == []
 
 
+def _ch3_review_root(tmp_path, *, draft_sha=None, **overrides):
+    """Tmp root with feed wiring + a draft + an agent review record."""
+    import hashlib
+
+    scripts = tmp_path / "scripts"
+    workflows = tmp_path / ".github" / "workflows"
+    draft_path = tmp_path / "ch3" / "production" / "daily" / "CH3-DAILY-LATEST.json"
+    state = tmp_path / "state"
+    scripts.mkdir(parents=True, exist_ok=True)
+    workflows.mkdir(parents=True, exist_ok=True)
+    state.mkdir(parents=True, exist_ok=True)
+    (scripts / "ch3_live_feed.py").write_text(
+        "LIVE_FEEDS: tuple = ()\ndef fetch_live_items(): pass\n", encoding="utf-8"
+    )
+    (workflows / "ch3-daily-produce.yml").write_text(
+        "run: python scripts/ch3_live_feed.py\nrun: python scripts/ch3_live_fetch_receipt.py\nstate/ch3-live-fetch-verification.json\n", encoding="utf-8"
+    )
+    raw = b'{"slot_id": "CH3-DAILY-LATEST"}'
+    draft_path.parent.mkdir(parents=True, exist_ok=True)
+    draft_path.write_bytes(raw)
+    review = {
+        "schema": "CH3_AGENT_SOURCE_REVIEW_V1",
+        "verdict": "SUPPORTED_BY_LIVE_SOURCE",
+        "reviewer_type": "AI_AGENT",
+        "publish_authorized": False,
+        "draft_sha256": draft_sha or hashlib.sha256(raw).hexdigest(),
+        "reviewed_at_utc": datetime.now(timezone.utc).isoformat(),
+    }
+    review.update(overrides)
+    (state / "ch3-agent-source-review.json").write_text(
+        json.dumps(review), encoding="utf-8")
+    return draft_path
+
+
+def test_ch3_agent_review_requires_exact_draft_binding(tmp_path):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import empire_agent_dispatch as ad
+    from datetime import timedelta
+
+    _ch3_review_root(tmp_path)
+    assert ad.ch3_feed_wiring(tmp_path)["agent_source_review_recorded"] is True
+
+    # A regenerated daily draft (different bytes) invalidates the review.
+    _ch3_review_root(tmp_path, draft_sha="0" * 64)
+    assert ad.ch3_feed_wiring(tmp_path)["agent_source_review_recorded"] is False
+
+    # A record claiming publish authority is not this agent evidence.
+    _ch3_review_root(tmp_path, publish_authorized=True)
+    assert ad.ch3_feed_wiring(tmp_path)["agent_source_review_recorded"] is False
+
+    # Stale reviews (past the 30-day bound) do not count either.
+    _ch3_review_root(tmp_path, reviewed_at_utc=(
+        datetime.now(timezone.utc) - timedelta(days=31)).isoformat())
+    assert ad.ch3_feed_wiring(tmp_path)["agent_source_review_recorded"] is False
+
+
+def test_ch3_blocker_names_agent_review_only_when_recorded(tmp_path, monkeypatch):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import empire_agent_dispatch as ad
+
+    (tmp_path / "production-readiness.json").write_text(json.dumps({
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(), "lanes": [{
+        "lane": "CH3", "live_state": "BLOCKED_OPERATIONAL", "publish_authorized": False,
+        "blocker": "no live research feed wired yet"}]}), encoding="utf-8")
+    monkeypatch.setattr(ad, "STATE", tmp_path)
+    monkeypatch.setattr(ad, "ch3_feed_wiring", lambda _root: {
+        "code_present": True, "workflow_invokes_feed": True,
+        "live_fetch_verified": True, "agent_source_review_recorded": True,
+        "receipt_failures": []})
+    row = ad.channel_teams(fast=True)["production_status"]["ch3"]
+    assert "agent source review recorded" in row["blocker"]
+    assert "human independent review + publish GO pending" in row["blocker"]
+    assert row["publish_authorized"] is False
+
+
 def test_lanes_cover_hierarchy():
     sys.path.insert(0, str(ROOT / "scripts"))
     import empire_agent_dispatch as ad
