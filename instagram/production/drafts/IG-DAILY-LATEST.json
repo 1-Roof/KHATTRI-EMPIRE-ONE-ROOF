@@ -1,0 +1,77 @@
+{
+ "slot_id": "IG-DAILY-LATEST",
+ "topic_id": "ig-healing-paperboat-01",
+ "edition_index": 76,
+ "studio_brand": "MEMORY FLIX",
+ "title": "The Paper Boat He Never Stopped Waiting For",
+ "visual_theme": "nostalgia_golden_hour",
+ "story_language": "en",
+ "generated_by": "ig_framebyframe_engine_painted_v1",
+ "draft_placeholder": false,
+ "disclosed_as_ai": true,
+ "identity_bound": true,
+ "caption": "POV: You found a paper boat after all these years… ⛵\nBut the boy who floated it was still waiting. 💙\nMaybe he never left you. 🌧️\nWhen did you last float one? 👀\n\nMade with AI visuals & dialogue. #ai #nostalgia #pov #memories #monsoon",
+ "shots": [
+  {
+   "shot_id": "S1",
+   "beat": "scene",
+   "frame_file": "instagram/production/keyframes/ig-healing-paperboat-01/a1.jpg",
+   "on_screen": "",
+   "caption": ""
+  },
+  {
+   "shot_id": "S2",
+   "beat": "scene",
+   "frame_file": "instagram/production/keyframes/ig-healing-paperboat-01/a2.jpg",
+   "on_screen": "Arre... ye kaagaz ki naav?",
+   "caption": "Arre... ye kaagaz ki naav?"
+  },
+  {
+   "shot_id": "S3",
+   "beat": "scene",
+   "frame_file": "instagram/production/keyframes/ig-healing-paperboat-01/b1.jpg",
+   "on_screen": "",
+   "caption": ""
+  },
+  {
+   "shot_id": "S4",
+   "beat": "scene",
+   "frame_file": "instagram/production/keyframes/ig-healing-paperboat-01/b2.jpg",
+   "on_screen": "Chal meri naav, samundar tak jaana!",
+   "caption": "Chal meri naav, samundar tak jaana!"
+  },
+  {
+   "shot_id": "S5",
+   "beat": "scene",
+   "frame_file": "instagram/production/keyframes/ig-healing-paperboat-01/b4.jpg",
+   "on_screen": "Chal meri naav, samundar tak jaana!",
+   "caption": "Chal meri naav, samundar tak jaana!"
+  },
+  {
+   "shot_id": "S6",
+   "beat": "scene",
+   "frame_file": "instagram/production/keyframes/ig-healing-paperboat-01/b3.jpg",
+   "on_screen": "",
+   "caption": ""
+  },
+  {
+   "shot_id": "S7",
+   "beat": "scene",
+   "frame_file": "instagram/production/keyframes/ig-healing-paperboat-01/a4.jpg",
+   "on_screen": "Tu ab bhi yahin hai, yaar.",
+   "caption": "Tu ab bhi yahin hai, yaar."
+  },
+  {
+   "shot_id": "S8",
+   "beat": "scene",
+   "frame_file": "instagram/production/keyframes/ig-healing-paperboat-01/a3.jpg",
+   "on_screen": "",
+   "caption": ""
+  }
+ ],
+ "size": [
+  1080,
+  1920
+ ],
+ "production_note": "Produced drawn keyframes (no narration, no slideshow). In-scene dialogue TTS renders on the CI runner; local proof render carries captions + music bed only."
+}

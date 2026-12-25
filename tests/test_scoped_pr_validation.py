@@ -1352,6 +1352,24 @@ class ScopedMetadataTests(unittest.TestCase):
             '.claude/skills/ch2-anime-fight-direction/SKILL.md',
             '.claude/skills/faceless-story-hooks/SKILL.md',
         }
+        expected_changes |= {
+            # Bootstrap #855: DP declarations, Golu migration, IG first post, ECC.
+            'channel-kits/ch2/branding/profile-picture.png',
+            'channel-kits/instagram/branding/profile-picture.png',
+            'config/canon-continuity-registry.json',
+            'config/strict-line-progression.json',
+            'instagram/production/drafts/IG-DAILY-LATEST.json',
+            'instagram/production/rendered/IG-DAILY-LATEST.mp4',
+            'kit-source-v11.23/app/config/canon-continuity-registry.json',
+            'kit-source-v11.23/app/config/strict-line-progression.json',
+            'kit-source-v11.23/app/toonbaazi/production/episodes/tb-s01e01/voice-casting-lock.json',
+            'scripts/owner_control_center.py',
+            'scripts/strict_line_progression_gate.py',
+            'tests/test_strict_line_progression_gate.py',
+            'tests/test_voice_system_gate.py',
+            'toonbaazi/UNIFIED-CH1-CH2-MASTER/MASTER-INDEX.json',
+            'toonbaazi/production/voice-production-system.json',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.

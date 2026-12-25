@@ -1,523 +1,532 @@
 {
-  "schema": "KHATTRI_EMPIRE_TOOLS_V1",
-  "rule": "Free only. added or in_use needs a passing proof in state/empire-tools-proof.json. Nothing here publishes, spends or deletes.",
-  "tools": [
-    {
-      "id": "router",
-      "name": "FreeLLMAPI router",
-      "status": "added",
-      "why": "one address for many free providers; next brain when the hosted ones refuse",
-      "licence": "MIT",
-      "pin": "065ea94338edc4e84f9dd6c3c72fa118e2278d6c",
-      "proof": true
-    },
-    {
-      "id": "ffmpeg",
-      "name": "FFmpeg",
-      "status": "in_use",
-      "why": "already encodes and checks every video; also cuts without re-encoding",
-      "licence": "LGPL/GPL",
-      "proof": true
-    },
-    {
-      "id": "moviepy",
-      "name": "MoviePy",
-      "status": "available",
-      "why": "works, but its release needs Pillow below 12, which has open security holes, so it stays out of the render setup; FFmpeg does the same work",
-      "licence": "MIT",
-      "pin": "2.2.1",
-      "proof": true
-    },
-    {
-      "id": "manim",
-      "name": "Manim",
-      "status": "added",
-      "why": "exact diagram and formula animation, drawn by code",
-      "licence": "MIT",
-      "pin": "0.22.1",
-      "proof": true
-    },
-    {
-      "id": "hyperframes",
-      "name": "HyperFrames",
-      "status": "added",
-      "why": "turns a web page into video, frame by frame",
-      "licence": "Apache-2.0",
-      "pin": "0.10.68",
-      "proof": true
-    },
-    {
-      "id": "three",
-      "name": "Three.js",
-      "status": "added",
-      "why": "3D scenes inside HyperFrames",
-      "licence": "MIT",
-      "pin": "0.188.0",
-      "proof": true,
-      "proved_by": "hyperframes"
-    },
-    {
-      "id": "whisperx",
-      "name": "WhisperX",
-      "status": "added",
-      "why": "exact time of every spoken word, for captions and lip sync checks",
-      "licence": "BSD-2-Clause",
-      "pin": "3.8.6",
-      "proof": true
-    },
-    {
-      "id": "chatterbox",
-      "name": "Chatterbox",
-      "status": "in_use",
-      "why": "already wired in scripts/ch2_neural_animate.py; its speech carries an inaudible watermark",
-      "licence": "MIT",
-      "pin": "0.1.7",
-      "proof": true
-    },
-    {
-      "id": "blender_mcp",
-      "name": "Blender MCP",
-      "status": "added",
-      "why": "lets an agent drive an open Blender; its data collection is switched off",
-      "licence": "GPL-3.0-or-later",
-      "pin": "2.7.0",
-      "proof": true
-    },
-    {
-      "id": "comfyui",
-      "name": "ComfyUI",
-      "status": "available",
-      "why": "starts and runs without a GPU, but its picture and video models need one",
-      "licence": "GPL-3.0",
-      "pin": "v0.50.0",
-      "proof": true
-    },
-    {
-      "id": "scrapling",
-      "name": "Scrapling",
-      "status": "added",
-      "why": "reads web pages; only for sites that permit it",
-      "licence": "BSD-3-Clause",
-      "pin": "0.5.4",
-      "proof": true
-    },
-    {
-      "id": "wan",
-      "name": "Wan 2.2",
-      "status": "needs_gpu",
-      "why": "free licence, but the model does not fit a free runner without a GPU",
-      "licence": "Apache-2.0",
-      "proof": false
-    },
-    {
-      "id": "audiocraft",
-      "name": "AudioCraft",
-      "status": "refused",
-      "why": "its music and sound models forbid commercial use",
-      "licence": "CC-BY-NC-4.0 (models)",
-      "proof": false
-    },
-    {
-      "id": "fish_speech",
-      "name": "Fish Speech",
-      "status": "refused",
-      "why": "its speech models are not free for commercial use without conditions",
-      "licence": "Fish Audio licence (models)",
-      "proof": false
-    },
-    {
-      "id": "losslesscut",
-      "name": "LosslessCut",
-      "status": "refused",
-      "why": "a hand-operated window app; the FFmpeg proof does the same cut by itself",
-      "licence": "GPL-2.0",
-      "proof": false
-    },
-    {
-      "id": "rea",
-      "name": "REA",
-      "status": "refused",
-      "why": "takes other people's software apart; no empire job needs it, and copying is banned",
-      "licence": "MIT",
-      "proof": false
-    },
-    {
-      "id": "last30days",
-      "name": "Last 30 Days",
-      "status": "refused",
-      "why": "its best sources need browser cookies or account keys",
-      "licence": "MIT",
-      "proof": false
-    },
-    {
-      "id": "onyx",
-      "name": "Onyx",
-      "status": "refused",
-      "why": "needs its own server with a database, on day and night; the empire has no free one that large, and the small edition cannot search documents",
-      "licence": "MIT, with paid parts",
-      "proof": false
-    },
-    {
-      "id": "ponytail",
-      "name": "Ponytail",
-      "status": "added",
-      "why": "smallest working code change",
-      "licence": "MIT",
-      "pin": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
-      "skill": {
-        "repo": "DietrichGebert/ponytail",
-        "path": "skills/ponytail"
-      },
-      "proof": true,
-      "proved_by": "skills"
-    },
-    {
-      "id": "impeccable",
-      "name": "Impeccable",
-      "status": "added",
-      "why": "dashboard design and design audit",
-      "licence": "Apache-2.0",
-      "pin": "a6ee310ec2cd7dd51334d47a111dd25fc38ecdef",
-      "skill": {
-        "repo": "pbakaus/impeccable",
-        "path": ".claude/skills/impeccable"
-      },
-      "proof": true,
-      "proved_by": "skills"
-    },
-    {
-      "id": "ui-ux-pro-max",
-      "name": "UI UX Pro Max",
-      "status": "added",
-      "why": "colours, type and layout data for the phone pages",
-      "licence": "MIT",
-      "pin": "813772fca40395c162d07851e652ce9f01d1c0f1",
-      "skill": {
-        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
-        "path": ".claude/skills/ui-ux-pro-max"
-      },
-      "proof": true,
-      "proved_by": "skills"
-    },
-    {
-      "id": "diagram-design",
-      "name": "Diagram Design",
-      "status": "added",
-      "why": "one-file diagrams of the empire",
-      "licence": "MIT",
-      "pin": "aadb0331b392a43329d6bae45f5976e22a519a24",
-      "skill": {
-        "repo": "cathrynlavery/diagram-design",
-        "path": "skills/diagram-design"
-      },
-      "proof": true,
-      "proved_by": "skills"
-    },
-    {
-      "id": "hallmark",
-      "name": "Hallmark",
-      "status": "added",
-      "why": "new web pages",
-      "licence": "MIT",
-      "pin": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
-      "skill": {
-        "repo": "nutlope/hallmark",
-        "path": "skills/hallmark"
-      },
-      "proof": true,
-      "proved_by": "skills"
-    },
-    {
-      "id": "humanizer",
-      "name": "Humanizer",
-      "status": "added",
-      "why": "plain English in scripts and captions",
-      "licence": "MIT",
-      "pin": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
-      "skill": {
-        "repo": "blader/humanizer",
-        "path": "skills/humanizer"
-      },
-      "proof": true,
-      "proved_by": "skills"
-    },
-    {
-      "id": "rapier",
-      "name": "Rapier",
-      "status": "added",
-      "why": "objects fall, hit and bounce by real physics",
-      "licence": "Apache-2.0",
-      "pin": "0.21.0",
-      "proof": true,
-      "proved_by": "motion"
-    },
-    {
-      "id": "theatre",
-      "name": "Theatre.js",
-      "status": "added",
-      "why": "camera and object moves kept as keyframe data",
-      "licence": "Apache-2.0",
-      "pin": "0.7.2",
-      "proof": true,
-      "proved_by": "motion"
-    },
-    {
-      "id": "postprocessing",
-      "name": "Postprocessing",
-      "status": "added",
-      "why": "glow and film effects on 3D scenes; needs Three.js below 0.188, so it is proved with 0.187.0",
-      "licence": "Zlib",
-      "pin": "6.39.6",
-      "proof": true,
-      "proved_by": "motion"
-    },
-    {
-      "id": "tone",
-      "name": "Tone.js",
-      "status": "added",
-      "why": "composes sound and simple music by code, so no music rights are needed",
-      "licence": "MIT",
-      "pin": "15.1.22",
-      "proof": true,
-      "proved_by": "motion"
-    },
-    {
-      "id": "gsap",
-      "name": "GSAP",
-      "status": "added",
-      "why": "exact timing for text and shape motion",
-      "licence": "GSAP standard licence, no charge",
-      "pin": "3.15.1",
-      "proof": true,
-      "proved_by": "motion"
-    },
-    {
-      "id": "r3f",
-      "name": "React Three Fiber",
-      "status": "added",
-      "why": "builds Three.js scenes from parts",
-      "licence": "MIT",
-      "pin": "9.8.2",
-      "proof": true,
-      "proved_by": "motion"
-    },
-    {
-      "id": "remotion",
-      "name": "Remotion",
-      "status": "available",
-      "why": "works, but it is free only for a person or a company of up to 3 people; HyperFrames does the same work without that limit",
-      "licence": "Remotion licence",
-      "pin": "4.0.551",
-      "proof": true
-    },
-    {
-      "id": "remotion_skills",
-      "name": "Remotion Skills",
-      "status": "refused",
-      "why": "the repository has no licence, so nothing permits copying it",
-      "licence": "none stated",
-      "proof": false
-    },
-    {
-      "id": "lygia",
-      "name": "LYGIA",
-      "status": "refused",
-      "why": "free only for non-commercial use, and the channels are meant to earn; Postprocessing covers the effects",
-      "licence": "Prosperity 3.0.0",
-      "proof": false
-    },
-    {
-      "id": "motion-design",
-      "name": "LottieFiles motion skill",
-      "status": "added",
-      "why": "timing and easing rules for motion; its online LottieFiles service is not used",
-      "licence": "MIT",
-      "pin": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
-      "skill": {
-        "repo": "LottieFiles/motion-design-skill",
-        "path": "skills/motion-design"
-      },
-      "proof": true,
-      "proved_by": "skills"
-    },
-    {
-      "id": "iart-motion",
-      "name": "iART motion skills",
-      "status": "added",
-      "why": "natural movement, motion direction and drawing every frame by code: the 3 of its 10 skills that fit the channels",
-      "licence": "MIT",
-      "pin": "eaa73411fc299ef205c89ada88f0d74f018378d1",
-      "skill": {
-        "repo": "iart-ai/motion-skills",
-        "path": "skills",
-        "only": [
-          "animation-principles",
-          "motion-art-direction",
-          "javascript-animation"
-        ]
-      },
-      "proof": true,
-      "proved_by": "skills"
-    },
-    {
-      "id": "blender-skills",
-      "name": "Blender skills",
-      "status": "added",
-      "why": "7 of its 94 skills: planning, animation, camera, light, rigging, cartoon and noir looks",
-      "licence": "MIT",
-      "pin": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
-      "skill": {
-        "repo": "arjun988/blender-skills",
-        "path": ".claude/skills",
-        "only": [
-          "blender-director",
-          "animation",
-          "camera-cinematography",
-          "lighting",
-          "rigging",
-          "cartoon-style",
-          "noir-style"
-        ],
-        "shared": [
-          "references"
-        ]
-      },
-      "proof": true,
-      "proved_by": "skills"
-    },
-    {
-      "id": "claude-skills",
-      "name": "Claude skills",
-      "status": "added",
-      "why": "2 of its 19 skills: testing the phone pages and writing new skills",
-      "licence": "Apache-2.0",
-      "pin": "719bc4d770751e89b8937629f83a2f87bcdef070",
-      "skill": {
-        "repo": "anthropics/skills",
-        "path": "skills",
-        "only": [
-          "webapp-testing",
-          "skill-creator"
-        ]
-      },
-      "proof": true,
-      "proved_by": "skills"
-    },
-    {
-      "id": "claude_code",
-      "name": "Claude Code",
-      "status": "refused",
-      "why": "the program is free to download, but it needs a paid plan or a paid key to answer",
-      "licence": "Anthropic commercial terms",
-      "proof": false
-    },
-    {
-      "id": "resolve_mcp",
-      "name": "DaVinci Resolve MCP",
-      "status": "available",
-      "why": "writes colour grades and timelines as Resolve files without Resolve; editing inside Resolve needs the program open on a computer, and FFmpeg already finishes the videos",
-      "licence": "MIT",
-      "pin": "11.11.3",
-      "proof": true
-    },
-    {
-      "id": "editroom",
-      "name": "Edit Room",
-      "status": "refused",
-      "why": "not free: it needs a bought licence key and an Apple computer",
-      "licence": "proprietary",
-      "proof": false
-    },
-    {
-      "id": "voicestudio",
-      "name": "VoiceStudio",
-      "status": "available",
-      "why": "works without a GPU with its small voice (Apache-2.0); its default cloning voice is for non-commercial use only, and Chatterbox already clones",
-      "licence": "AGPL-3.0",
-      "pin": "0.6.3",
-      "proof": true
-    },
-    {
-      "id": "nemotron",
-      "name": "NVIDIA Nemotron 3 Ultra",
-      "status": "refused",
-      "why": "OpenCode took its keyless copy away in autumn 2026, and refused the newer Nemotron 3.5 from our free machines with 'Free usage limit reached' (runs 51639472697, 51642828576); OpenRouter and NVIDIA need the owner's own free key, NVIDIA's free door is for testing only, and the 550B weights need several data centre GPUs",
-      "licence": "OpenMDW-1.1",
-      "proof": false
-    },
-    {
-      "id": "infinall",
-      "name": "Infinall AI (the app in the Alphenex reel)",
-      "status": "refused",
-      "why": "free without a card for now, but only by hand in a browser with an account: its MCP door is not open yet, the offer has no end date, and its terms page does not say who owns what it makes",
-      "licence": "no published terms",
-      "proof": false
-    },
-    {
-      "id": "veoaifree",
-      "name": "VEOaifree",
-      "status": "refused",
-      "why": "a website with no API whose terms forbid bots; it passes what is typed to third parties, and its claim of unlimited Claude Pro cannot be checked",
-      "licence": "website terms",
-      "proof": false
-    },
-    {
-      "id": "jcode",
-      "name": "jcode",
-      "status": "available",
-      "why": "a light coding agent; it works with our free router and no key. The empire's scheduled agents do not use it: free models are too weak and too slow to be trusted with changes to this repository",
-      "licence": "MIT",
-      "pin": "1.11.7",
-      "sha256": "b8188deb7f65b1297570bfff213e8e891538895ecf7719018e89810132c7372f",
-      "proof": true
-    },
-    {
-      "id": "freeai",
-      "name": "FreeAI coding agent (388 model listings, 63 providers)",
-      "status": "available",
-      "why": "free and no card, unlimited after a free sign-in; but its API needs the owner's own account token and some free providers may train on prompts, so scheduled agents do not call it, and no secret or private prompt ever goes to it",
-      "licence": "free tier; each provider's own terms apply",
-      "proof": true
-    },
-    {
-      "id": "digen",
-      "name": "Digen AI video agent and its Open Skills",
-      "status": "refused",
-      "why": "the skill texts are public and their techniques are adapted into Empire's own local skills, but running them on Digen costs credits after the signup allowance and free exports carry a watermark with no commercial rights, so no Empire video is made there",
-      "licence": "platform terms: free exports watermarked, no commercial rights",
-      "proof": false
-    },
-    {
-      "id": "liteparse",
-      "name": "LiteParse with OCRia-nano-1 (LlamaIndex document OCR)",
-      "status": "available",
-      "why": "CPU document OCR with table/layout recovery for scanned pages agents must read; the whole download is about 60-75 MB and needs no GPU. The 4B OCRia-1 teacher model needs a GPU, so it stays out. Weights are free for personal use and organisations under US$2M revenue and funding; Empire would only read its own documents internally and sells no OCR, but the threshold is re-checked before any wider use",
-      "licence": "Apache-2.0 (LiteParse); weights modified Open RAIL-M",
-      "pin": "2.26.0",
-      "proof": true
-    },
-    {
-      "id": "forma",
-      "name": "Forma 3D engine (code-to-3D for agents)",
-      "status": "available",
-      "why": "a 0.8 MB WASM/headless 3D engine driven by declarative pipe scripts: fast watertight GLB/STL props and zero-GPU studio previews for review frames, with an MCP door for agents. Blender remains the full suite; Forma is the quick prop path. The reel's 77x cold-start figure is its own illustrative chart, not our measurement",
-      "licence": "GPL-3.0-or-later",
-      "pin": "0.4.6",
-      "proof": true
-    },
-    {
-      "id": "frontend-design",
-      "name": "Frontend Design (Anthropic skills)",
-      "status": "added",
-      "why": "the design-audit skill behind pages people actually want to look at; it joins impeccable and ui-ux-pro-max in the dashboard/phone-page design lane",
-      "licence": "Apache-2.0",
-      "pin": "719bc4d770751e89b8937629f83a2f87bcdef070",
-      "skill": {
-        "repo": "anthropics/skills",
-        "path": "skills/frontend-design"
-      },
-      "proof": true,
-      "proved_by": "skills"
-    }
-  ]
+ "schema": "KHATTRI_EMPIRE_TOOLS_V1",
+ "rule": "Free only. added or in_use needs a passing proof in state/empire-tools-proof.json. Nothing here publishes, spends or deletes.",
+ "tools": [
+  {
+   "id": "router",
+   "name": "FreeLLMAPI router",
+   "status": "added",
+   "why": "one address for many free providers; next brain when the hosted ones refuse",
+   "licence": "MIT",
+   "pin": "065ea94338edc4e84f9dd6c3c72fa118e2278d6c",
+   "proof": true
+  },
+  {
+   "id": "ffmpeg",
+   "name": "FFmpeg",
+   "status": "in_use",
+   "why": "already encodes and checks every video; also cuts without re-encoding",
+   "licence": "LGPL/GPL",
+   "proof": true
+  },
+  {
+   "id": "moviepy",
+   "name": "MoviePy",
+   "status": "available",
+   "why": "works, but its release needs Pillow below 12, which has open security holes, so it stays out of the render setup; FFmpeg does the same work",
+   "licence": "MIT",
+   "pin": "2.2.1",
+   "proof": true
+  },
+  {
+   "id": "manim",
+   "name": "Manim",
+   "status": "added",
+   "why": "exact diagram and formula animation, drawn by code",
+   "licence": "MIT",
+   "pin": "0.22.1",
+   "proof": true
+  },
+  {
+   "id": "hyperframes",
+   "name": "HyperFrames",
+   "status": "added",
+   "why": "turns a web page into video, frame by frame",
+   "licence": "Apache-2.0",
+   "pin": "0.10.68",
+   "proof": true
+  },
+  {
+   "id": "three",
+   "name": "Three.js",
+   "status": "added",
+   "why": "3D scenes inside HyperFrames",
+   "licence": "MIT",
+   "pin": "0.188.0",
+   "proof": true,
+   "proved_by": "hyperframes"
+  },
+  {
+   "id": "whisperx",
+   "name": "WhisperX",
+   "status": "added",
+   "why": "exact time of every spoken word, for captions and lip sync checks",
+   "licence": "BSD-2-Clause",
+   "pin": "3.8.6",
+   "proof": true
+  },
+  {
+   "id": "chatterbox",
+   "name": "Chatterbox",
+   "status": "in_use",
+   "why": "already wired in scripts/ch2_neural_animate.py; its speech carries an inaudible watermark",
+   "licence": "MIT",
+   "pin": "0.1.7",
+   "proof": true
+  },
+  {
+   "id": "blender_mcp",
+   "name": "Blender MCP",
+   "status": "added",
+   "why": "lets an agent drive an open Blender; its data collection is switched off",
+   "licence": "GPL-3.0-or-later",
+   "pin": "2.7.0",
+   "proof": true
+  },
+  {
+   "id": "comfyui",
+   "name": "ComfyUI",
+   "status": "available",
+   "why": "starts and runs without a GPU, but its picture and video models need one",
+   "licence": "GPL-3.0",
+   "pin": "v0.50.0",
+   "proof": true
+  },
+  {
+   "id": "scrapling",
+   "name": "Scrapling",
+   "status": "added",
+   "why": "reads web pages; only for sites that permit it",
+   "licence": "BSD-3-Clause",
+   "pin": "0.5.4",
+   "proof": true
+  },
+  {
+   "id": "wan",
+   "name": "Wan 2.2",
+   "status": "needs_gpu",
+   "why": "free licence, but the model does not fit a free runner without a GPU",
+   "licence": "Apache-2.0",
+   "proof": false
+  },
+  {
+   "id": "audiocraft",
+   "name": "AudioCraft",
+   "status": "refused",
+   "why": "its music and sound models forbid commercial use",
+   "licence": "CC-BY-NC-4.0 (models)",
+   "proof": false
+  },
+  {
+   "id": "fish_speech",
+   "name": "Fish Speech",
+   "status": "refused",
+   "why": "its speech models are not free for commercial use without conditions",
+   "licence": "Fish Audio licence (models)",
+   "proof": false
+  },
+  {
+   "id": "losslesscut",
+   "name": "LosslessCut",
+   "status": "refused",
+   "why": "a hand-operated window app; the FFmpeg proof does the same cut by itself",
+   "licence": "GPL-2.0",
+   "proof": false
+  },
+  {
+   "id": "rea",
+   "name": "REA",
+   "status": "refused",
+   "why": "takes other people's software apart; no empire job needs it, and copying is banned",
+   "licence": "MIT",
+   "proof": false
+  },
+  {
+   "id": "last30days",
+   "name": "Last 30 Days",
+   "status": "refused",
+   "why": "its best sources need browser cookies or account keys",
+   "licence": "MIT",
+   "proof": false
+  },
+  {
+   "id": "onyx",
+   "name": "Onyx",
+   "status": "refused",
+   "why": "needs its own server with a database, on day and night; the empire has no free one that large, and the small edition cannot search documents",
+   "licence": "MIT, with paid parts",
+   "proof": false
+  },
+  {
+   "id": "ponytail",
+   "name": "Ponytail",
+   "status": "added",
+   "why": "smallest working code change",
+   "licence": "MIT",
+   "pin": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+   "skill": {
+    "repo": "DietrichGebert/ponytail",
+    "path": "skills/ponytail"
+   },
+   "proof": true,
+   "proved_by": "skills"
+  },
+  {
+   "id": "impeccable",
+   "name": "Impeccable",
+   "status": "added",
+   "why": "dashboard design and design audit",
+   "licence": "Apache-2.0",
+   "pin": "a6ee310ec2cd7dd51334d47a111dd25fc38ecdef",
+   "skill": {
+    "repo": "pbakaus/impeccable",
+    "path": ".claude/skills/impeccable"
+   },
+   "proof": true,
+   "proved_by": "skills"
+  },
+  {
+   "id": "ui-ux-pro-max",
+   "name": "UI UX Pro Max",
+   "status": "added",
+   "why": "colours, type and layout data for the phone pages",
+   "licence": "MIT",
+   "pin": "813772fca40395c162d07851e652ce9f01d1c0f1",
+   "skill": {
+    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "path": ".claude/skills/ui-ux-pro-max"
+   },
+   "proof": true,
+   "proved_by": "skills"
+  },
+  {
+   "id": "diagram-design",
+   "name": "Diagram Design",
+   "status": "added",
+   "why": "one-file diagrams of the empire",
+   "licence": "MIT",
+   "pin": "aadb0331b392a43329d6bae45f5976e22a519a24",
+   "skill": {
+    "repo": "cathrynlavery/diagram-design",
+    "path": "skills/diagram-design"
+   },
+   "proof": true,
+   "proved_by": "skills"
+  },
+  {
+   "id": "hallmark",
+   "name": "Hallmark",
+   "status": "added",
+   "why": "new web pages",
+   "licence": "MIT",
+   "pin": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+   "skill": {
+    "repo": "nutlope/hallmark",
+    "path": "skills/hallmark"
+   },
+   "proof": true,
+   "proved_by": "skills"
+  },
+  {
+   "id": "humanizer",
+   "name": "Humanizer",
+   "status": "added",
+   "why": "plain English in scripts and captions",
+   "licence": "MIT",
+   "pin": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+   "skill": {
+    "repo": "blader/humanizer",
+    "path": "skills/humanizer"
+   },
+   "proof": true,
+   "proved_by": "skills"
+  },
+  {
+   "id": "rapier",
+   "name": "Rapier",
+   "status": "added",
+   "why": "objects fall, hit and bounce by real physics",
+   "licence": "Apache-2.0",
+   "pin": "0.21.0",
+   "proof": true,
+   "proved_by": "motion"
+  },
+  {
+   "id": "theatre",
+   "name": "Theatre.js",
+   "status": "added",
+   "why": "camera and object moves kept as keyframe data",
+   "licence": "Apache-2.0",
+   "pin": "0.7.2",
+   "proof": true,
+   "proved_by": "motion"
+  },
+  {
+   "id": "postprocessing",
+   "name": "Postprocessing",
+   "status": "added",
+   "why": "glow and film effects on 3D scenes; needs Three.js below 0.188, so it is proved with 0.187.0",
+   "licence": "Zlib",
+   "pin": "6.39.6",
+   "proof": true,
+   "proved_by": "motion"
+  },
+  {
+   "id": "tone",
+   "name": "Tone.js",
+   "status": "added",
+   "why": "composes sound and simple music by code, so no music rights are needed",
+   "licence": "MIT",
+   "pin": "15.1.22",
+   "proof": true,
+   "proved_by": "motion"
+  },
+  {
+   "id": "gsap",
+   "name": "GSAP",
+   "status": "added",
+   "why": "exact timing for text and shape motion",
+   "licence": "GSAP standard licence, no charge",
+   "pin": "3.15.1",
+   "proof": true,
+   "proved_by": "motion"
+  },
+  {
+   "id": "r3f",
+   "name": "React Three Fiber",
+   "status": "added",
+   "why": "builds Three.js scenes from parts",
+   "licence": "MIT",
+   "pin": "9.8.2",
+   "proof": true,
+   "proved_by": "motion"
+  },
+  {
+   "id": "remotion",
+   "name": "Remotion",
+   "status": "available",
+   "why": "works, but it is free only for a person or a company of up to 3 people; HyperFrames does the same work without that limit",
+   "licence": "Remotion licence",
+   "pin": "4.0.551",
+   "proof": true
+  },
+  {
+   "id": "remotion_skills",
+   "name": "Remotion Skills",
+   "status": "refused",
+   "why": "the repository has no licence, so nothing permits copying it",
+   "licence": "none stated",
+   "proof": false
+  },
+  {
+   "id": "lygia",
+   "name": "LYGIA",
+   "status": "refused",
+   "why": "free only for non-commercial use, and the channels are meant to earn; Postprocessing covers the effects",
+   "licence": "Prosperity 3.0.0",
+   "proof": false
+  },
+  {
+   "id": "motion-design",
+   "name": "LottieFiles motion skill",
+   "status": "added",
+   "why": "timing and easing rules for motion; its online LottieFiles service is not used",
+   "licence": "MIT",
+   "pin": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+   "skill": {
+    "repo": "LottieFiles/motion-design-skill",
+    "path": "skills/motion-design"
+   },
+   "proof": true,
+   "proved_by": "skills"
+  },
+  {
+   "id": "iart-motion",
+   "name": "iART motion skills",
+   "status": "added",
+   "why": "natural movement, motion direction and drawing every frame by code: the 3 of its 10 skills that fit the channels",
+   "licence": "MIT",
+   "pin": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+   "skill": {
+    "repo": "iart-ai/motion-skills",
+    "path": "skills",
+    "only": [
+     "animation-principles",
+     "motion-art-direction",
+     "javascript-animation"
+    ]
+   },
+   "proof": true,
+   "proved_by": "skills"
+  },
+  {
+   "id": "blender-skills",
+   "name": "Blender skills",
+   "status": "added",
+   "why": "7 of its 94 skills: planning, animation, camera, light, rigging, cartoon and noir looks",
+   "licence": "MIT",
+   "pin": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+   "skill": {
+    "repo": "arjun988/blender-skills",
+    "path": ".claude/skills",
+    "only": [
+     "blender-director",
+     "animation",
+     "camera-cinematography",
+     "lighting",
+     "rigging",
+     "cartoon-style",
+     "noir-style"
+    ],
+    "shared": [
+     "references"
+    ]
+   },
+   "proof": true,
+   "proved_by": "skills"
+  },
+  {
+   "id": "claude-skills",
+   "name": "Claude skills",
+   "status": "added",
+   "why": "2 of its 19 skills: testing the phone pages and writing new skills",
+   "licence": "Apache-2.0",
+   "pin": "719bc4d770751e89b8937629f83a2f87bcdef070",
+   "skill": {
+    "repo": "anthropics/skills",
+    "path": "skills",
+    "only": [
+     "webapp-testing",
+     "skill-creator"
+    ]
+   },
+   "proof": true,
+   "proved_by": "skills"
+  },
+  {
+   "id": "claude_code",
+   "name": "Claude Code",
+   "status": "refused",
+   "why": "the program is free to download, but it needs a paid plan or a paid key to answer",
+   "licence": "Anthropic commercial terms",
+   "proof": false
+  },
+  {
+   "id": "resolve_mcp",
+   "name": "DaVinci Resolve MCP",
+   "status": "available",
+   "why": "writes colour grades and timelines as Resolve files without Resolve; editing inside Resolve needs the program open on a computer, and FFmpeg already finishes the videos",
+   "licence": "MIT",
+   "pin": "11.11.3",
+   "proof": true
+  },
+  {
+   "id": "editroom",
+   "name": "Edit Room",
+   "status": "refused",
+   "why": "not free: it needs a bought licence key and an Apple computer",
+   "licence": "proprietary",
+   "proof": false
+  },
+  {
+   "id": "voicestudio",
+   "name": "VoiceStudio",
+   "status": "available",
+   "why": "works without a GPU with its small voice (Apache-2.0); its default cloning voice is for non-commercial use only, and Chatterbox already clones",
+   "licence": "AGPL-3.0",
+   "pin": "0.6.3",
+   "proof": true
+  },
+  {
+   "id": "nemotron",
+   "name": "NVIDIA Nemotron 3 Ultra",
+   "status": "refused",
+   "why": "OpenCode took its keyless copy away in autumn 2026, and refused the newer Nemotron 3.5 from our free machines with 'Free usage limit reached' (runs 51639472697, 51642828576); OpenRouter and NVIDIA need the owner's own free key, NVIDIA's free door is for testing only, and the 550B weights need several data centre GPUs",
+   "licence": "OpenMDW-1.1",
+   "proof": false
+  },
+  {
+   "id": "infinall",
+   "name": "Infinall AI (the app in the Alphenex reel)",
+   "status": "refused",
+   "why": "free without a card for now, but only by hand in a browser with an account: its MCP door is not open yet, the offer has no end date, and its terms page does not say who owns what it makes",
+   "licence": "no published terms",
+   "proof": false
+  },
+  {
+   "id": "veoaifree",
+   "name": "VEOaifree",
+   "status": "refused",
+   "why": "a website with no API whose terms forbid bots; it passes what is typed to third parties, and its claim of unlimited Claude Pro cannot be checked",
+   "licence": "website terms",
+   "proof": false
+  },
+  {
+   "id": "jcode",
+   "name": "jcode",
+   "status": "available",
+   "why": "a light coding agent; it works with our free router and no key. The empire's scheduled agents do not use it: free models are too weak and too slow to be trusted with changes to this repository",
+   "licence": "MIT",
+   "pin": "1.11.7",
+   "sha256": "b8188deb7f65b1297570bfff213e8e891538895ecf7719018e89810132c7372f",
+   "proof": true
+  },
+  {
+   "id": "freeai",
+   "name": "FreeAI coding agent (388 model listings, 63 providers)",
+   "status": "available",
+   "why": "free and no card, unlimited after a free sign-in; but its API needs the owner's own account token and some free providers may train on prompts, so scheduled agents do not call it, and no secret or private prompt ever goes to it",
+   "licence": "free tier; each provider's own terms apply",
+   "proof": true
+  },
+  {
+   "id": "digen",
+   "name": "Digen AI video agent and its Open Skills",
+   "status": "refused",
+   "why": "the skill texts are public and their techniques are adapted into Empire's own local skills, but running them on Digen costs credits after the signup allowance and free exports carry a watermark with no commercial rights, so no Empire video is made there",
+   "licence": "platform terms: free exports watermarked, no commercial rights",
+   "proof": false
+  },
+  {
+   "id": "liteparse",
+   "name": "LiteParse with OCRia-nano-1 (LlamaIndex document OCR)",
+   "status": "available",
+   "why": "CPU document OCR with table/layout recovery for scanned pages agents must read; the whole download is about 60-75 MB and needs no GPU. The 4B OCRia-1 teacher model needs a GPU, so it stays out. Weights are free for personal use and organisations under US$2M revenue and funding; Empire would only read its own documents internally and sells no OCR, but the threshold is re-checked before any wider use",
+   "licence": "Apache-2.0 (LiteParse); weights modified Open RAIL-M",
+   "pin": "2.26.0",
+   "proof": true
+  },
+  {
+   "id": "forma",
+   "name": "Forma 3D engine (code-to-3D for agents)",
+   "status": "available",
+   "why": "a 0.8 MB WASM/headless 3D engine driven by declarative pipe scripts: fast watertight GLB/STL props and zero-GPU studio previews for review frames, with an MCP door for agents. Blender remains the full suite; Forma is the quick prop path. The reel's 77x cold-start figure is its own illustrative chart, not our measurement",
+   "licence": "GPL-3.0-or-later",
+   "pin": "0.4.6",
+   "proof": true
+  },
+  {
+   "id": "frontend-design",
+   "name": "Frontend Design (Anthropic skills)",
+   "status": "added",
+   "why": "the design-audit skill behind pages people actually want to look at; it joins impeccable and ui-ux-pro-max in the dashboard/phone-page design lane",
+   "licence": "Apache-2.0",
+   "pin": "719bc4d770751e89b8937629f83a2f87bcdef070",
+   "skill": {
+    "repo": "anthropics/skills",
+    "path": "skills/frontend-design"
+   },
+   "proof": true,
+   "proved_by": "skills"
+  },
+  {
+   "id": "ecc",
+   "name": "ECC — Everything Claude Code (affaan-m/ECC)",
+   "status": "available",
+   "why": "MIT-licensed agent harness: 329 skills, 72 agents, 99 commands across Claude Code/Codex/Cursor-class harnesses. Empire checks it, learns its techniques, and builds Empire's own skills wired into the Master Brain — no duplicate parallel system, no wholesale copy of the catalogue.",
+   "licence": "MIT",
+   "proof": true,
+   "repo": "affaan-m/ECC"
+  }
+ ]
 }

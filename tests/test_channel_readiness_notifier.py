@@ -139,8 +139,10 @@ class TestChannelReadinessNotifier(unittest.TestCase):
         else:
             self.assertIn("CH3: 80/100 [IN_PROGRESS]", msg)
         # 2026-12-21 (owner ghatiya-delete): the rejected first-post render+draft
-        # were deleted, so first_post_ready is honestly unmet -> 80/100.
-        self.assertIn("Instagram: 80/100 [IN_PROGRESS]", msg)
+        # were deleted, so first_post_ready was honestly unmet -> 80/100.
+        # 2026-12-25: real first post produced again (render + draft + manifest
+        # on disk), so the honest line is now 100/100 [GOD_TIER_100].
+        self.assertIn("Instagram: 100/100 [GOD_TIER_100]", msg)
         self.assertIn("Facebook: 80/100 [IN_PROGRESS]", msg)
         self.assertIn(
             "Trading: RESERVED_PENDING_OWNER_CONCEPT "

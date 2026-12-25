@@ -56,16 +56,22 @@ CONTROL_PATHS = frozenset({
 #
 # Re-pinned for PR #854: Honest workboard score, three tool checks, rollback and token plans.
 # No control loosening; publishing stays LOCKED by the owner file.
-BOOTSTRAP_PR = 854
+BOOTSTRAP_PR = 855
 BOOTSTRAP_BRANCH = 'arena/d436ed1d-khattri-empire-one-roof'
-BOOTSTRAP_BASE = 'e9b072b091110f1320f7bb7117ddafa451520ca8'
+BOOTSTRAP_BASE = '751e202a6a5caf4e76939534b383d6404493154a'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', '1c71ec577a8423dd26988ad74f9d1f8fecbc6322'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', 'baa66c999485f14e433aefda2ca91c43d6f963b5'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', '74e7151144303b5ad379cf9301e58cae9101bf5e'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', '9492e923f40c9ec2780a566f9ebf6ec05fa565b8'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '42c89b162f3f0134a9c963af5b886845e36c8fe1'),
     'config/scoped-pr-test-support.json': ('100644', 'blob', 'b556f2a04b10fd3220bbd924f8d085065b7292e0'),
+    'channel-kits/instagram/branding/profile-picture.png': ('100644', 'blob', '50f61966b406eb8fb97d73e38f5b0de1d839f91f'),
+    'config/canon-continuity-registry.json': ('100644', 'blob', 'ffea83f516ded264d36185bf1a7d903ef2c4087e'),
+    'config/strict-line-progression.json': ('100644', 'blob', 'a87f3c1ed6332f75bd39664575689aaaf67f37f6'),
+    'kit-source-v11.23/app/config/canon-continuity-registry.json': ('100644', 'blob', 'ffea83f516ded264d36185bf1a7d903ef2c4087e'),
+    'kit-source-v11.23/app/config/strict-line-progression.json': ('100644', 'blob', 'a87f3c1ed6332f75bd39664575689aaaf67f37f6'),
+    'kit-source-v11.23/app/toonbaazi/production/episodes/tb-s01e01/voice-casting-lock.json': ('100644', 'blob', '6c3f074bbe758650791c6b20ba8947e279a817ee'),
 }
 BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'config/channel-kit-registry.json',
@@ -612,6 +618,22 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     # Bootstrap #852: freeai catalogue, digen refused, lane skills.
     '.claude/skills/ch2-anime-fight-direction/SKILL.md',
     '.claude/skills/faceless-story-hooks/SKILL.md',
+    # Bootstrap #855: DP declarations, Golu migration, IG first post, ECC.
+    'channel-kits/ch2/branding/profile-picture.png',
+    'channel-kits/instagram/branding/profile-picture.png',
+    'config/canon-continuity-registry.json',
+    'config/strict-line-progression.json',
+    'instagram/production/drafts/IG-DAILY-LATEST.json',
+    'instagram/production/rendered/IG-DAILY-LATEST.mp4',
+    'kit-source-v11.23/app/config/canon-continuity-registry.json',
+    'kit-source-v11.23/app/config/strict-line-progression.json',
+    'kit-source-v11.23/app/toonbaazi/production/episodes/tb-s01e01/voice-casting-lock.json',
+    'scripts/owner_control_center.py',
+    'scripts/strict_line_progression_gate.py',
+    'tests/test_strict_line_progression_gate.py',
+    'tests/test_voice_system_gate.py',
+    'toonbaazi/UNIFIED-CH1-CH2-MASTER/MASTER-INDEX.json',
+    'toonbaazi/production/voice-production-system.json',
 })
 
 # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
@@ -1390,6 +1412,22 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     # Bootstrap #852: freeai catalogue, digen refused, lane skills.
     '.claude/skills/ch2-anime-fight-direction/SKILL.md',
     '.claude/skills/faceless-story-hooks/SKILL.md',
+    # Bootstrap #855: DP declarations, Golu migration, IG first post, ECC.
+    'channel-kits/ch2/branding/profile-picture.png',
+    'channel-kits/instagram/branding/profile-picture.png',
+    'config/canon-continuity-registry.json',
+    'config/strict-line-progression.json',
+    'instagram/production/drafts/IG-DAILY-LATEST.json',
+    'instagram/production/rendered/IG-DAILY-LATEST.mp4',
+    'kit-source-v11.23/app/config/canon-continuity-registry.json',
+    'kit-source-v11.23/app/config/strict-line-progression.json',
+    'kit-source-v11.23/app/toonbaazi/production/episodes/tb-s01e01/voice-casting-lock.json',
+    'scripts/owner_control_center.py',
+    'scripts/strict_line_progression_gate.py',
+    'tests/test_strict_line_progression_gate.py',
+    'tests/test_voice_system_gate.py',
+    'toonbaazi/UNIFIED-CH1-CH2-MASTER/MASTER-INDEX.json',
+    'toonbaazi/production/voice-production-system.json',
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.

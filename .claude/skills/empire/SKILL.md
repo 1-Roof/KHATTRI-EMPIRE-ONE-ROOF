@@ -23,3 +23,22 @@ When the Owner types `/empire`:
    - Growth: Auto-unlist poor performers / underperformers.
    - Quality: 100/100 PREMIUM_100 grade gate on all content.
 6. **Execute & Report:** Identify genuinely necessary missing tasks, safely handle within authorized scope, verify with tests, and provide a transparent, factual update.
+
+## ECC-learned techniques (adapted, Empire's own wording)
+Source checked 2026-12-25: `affaan-m/ECC` (MIT) — 329 skills / 72 agents / 99 commands
+(verify anytime with `python3 -B scripts/empire_tools.py --prove ecc`). Empire learned
+from this public catalogue and wired the useful techniques into this existing skill and
+existing systems; no parallel duplicate system and no wholesale catalogue copy.
+
+- **Eval before claims (ECC eval-harness / agent-self-evaluation pattern):** every agent
+  Done claim needs a measurable eval behind it — a gate verdict, a workflow run id, or a
+  measured file fact. No eval, no Done.
+- **Introspection before fixes (ECC agent-introspection-debugging pattern):** when a gate
+  fails, classify the root cause first (missing evidence / drift / environment / real
+  blocker) and only then fix. Never weaken a gate to make it green.
+- **Iterative retrieval over memory (ECC iterative-retrieval pattern):** the Master Brain
+  state files (`state/`, `config/empire-gate-sweep.json`, audit status) are the memory.
+  Re-read fresh state every run; never trust a remembered percentage.
+- **Continuous loop with a brake (ECC continuous-agent-loop pattern):** the 24/7 dispatch
+  cycle keeps working only while gates pass and evidence is fresh; publish stays locked
+  until the owner GO conditions (100% setup + live 24/7 proof) are met.

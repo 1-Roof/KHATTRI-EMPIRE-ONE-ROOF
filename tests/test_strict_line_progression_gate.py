@@ -135,8 +135,8 @@ class StrictLineProgressionGateTests(unittest.TestCase):
 
     def test_golu_and_future_instagram_are_preserved_not_activated(self):
         contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
-        self.assertEqual(contract["ch2_preservation"]["golu_identity_voice_id"], "voice-46")
-        self.assertFalse(contract["ch2_preservation"]["golu_exact_take_locked"])
+        self.assertEqual(contract["ch2_preservation"]["golu_identity_voice_id"], "voice-22")
+        self.assertTrue(contract["ch2_preservation"]["golu_exact_take_locked"])
         self.assertFalse(contract["ch2_preservation"]["automatic_voice_selection"])
         instagram = contract["future_intake"]["instagram"]
         self.assertEqual(instagram["state"], "RESERVED_PENDING_OWNER_CONCEPT")

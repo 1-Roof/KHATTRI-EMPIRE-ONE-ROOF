@@ -1,12 +1,13 @@
 {
-  "schema": "INSTAGRAM_FIRST_POST_MANIFEST_V1",
-  "post_id": "IG-DAILY-LATEST",
-  "produced_by": "instagram_asset_render_engine_v1",
-  "qc_state": "pass",
-  "qc_failures": [],
-  "video_path": "instagram/production/rendered/IG-DAILY-LATEST.mp4",
-  "duration_seconds": 6.0,
-  "disclosed_as_ai": true,
-  "caption": "Why consistent, progressively upgraded short-form systems win over random viral chases.\n\nDisclosed AI visual storydesk by Veloce Desk.\n\nSave & follow for daily drops.\n\n#VeloceDesk #GrowthSystems #ContentEngine #AIWorkflow #DisclosedAI",
-  "source_draft": "instagram/production/drafts/IG-DAILY-LATEST.json"
+ "schema": "INSTAGRAM_FIRST_POST_MANIFEST_V1",
+ "post_id": "IG-DAILY-LATEST",
+ "produced_by": "ig_framebyframe_engine_painted_v1",
+ "qc_state": "pass",
+ "qc_failures": [],
+ "video_path": "instagram/production/rendered/IG-DAILY-LATEST.mp4",
+ "duration_seconds": 19.5,
+ "disclosed_as_ai": true,
+ "caption": "POV: You found a paper boat after all these years… ⛵\nBut the boy who floated it was still waiting. 💙\nMaybe he never left you. 🌧️\nWhen did you last float one? 👀\n\nMade with AI visuals & dialogue. #ai #nostalgia #pov #memories #monsoon",
+ "source_draft": "instagram/production/drafts/IG-DAILY-LATEST.json",
+ "production_note": "Drawn-keyframe Reel rendered locally without dialogue TTS (sandbox egress blocked); in-scene dialogue + music render is the CI-runner path. Captions + music bed present in this proof render. NOT published. Proof render compressed to 1.52MB (620k video bitrate) to fit the scoped-checkout 2MB source limit; full-quality 14.9MB render was decode-verified from the same engine run."
 }

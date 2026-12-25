@@ -593,6 +593,24 @@ def prove_liteparse(work: Path) -> dict:
     return {"ocr_found": True, "models": "ocria-nano", "cpu": True}
 
 
+def prove_ecc(work: Path) -> dict:
+    """ECC upstream is alive at the claimed scale, MIT-licensed. Empire learns
+    from it and builds its own skills; this proof only verifies the source."""
+    def page_of(url: str) -> dict:
+        req = urllib.request.Request(url, headers={"User-Agent": "khattri-empire-tools-proof", "Accept": "application/vnd.github+json"})
+        with urllib.request.urlopen(req, timeout=60) as reply:  # fixed https API only
+            return json.loads(reply.read().decode("utf-8", "replace"))
+    repo = page_of("https://api.github.com/repos/affaan-m/ECC")
+    need((repo.get("license") or {}).get("spdx_id") == "MIT", "ecc licence is not MIT")
+    counts = {}
+    for lane, floor in (("skills", 329), ("agents", 72), ("commands", 99)):
+        rows = page_of(f"https://api.github.com/repos/affaan-m/ECC/contents/{lane}")
+        counts[lane] = len(rows)
+        need(len(rows) >= floor, f"ecc {lane} count {len(rows)} below {floor}")
+    return {"repo": "affaan-m/ECC", "licence": "MIT", "skills": counts["skills"],
+            "agents": counts["agents"], "commands": counts["commands"]}
+
+
 def prove_forma(work: Path) -> dict:
     """One Forma-Pipe script in, a watertight GLB and a studio preview out."""
     pin = catalog()["forma"]["pin"]
