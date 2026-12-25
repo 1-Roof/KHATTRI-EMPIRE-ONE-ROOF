@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -25,7 +26,13 @@ STATE = ROOT / "state"
 
 def _run(cmd: list[str], timeout: int = 120) -> tuple[bool, str]:
     try:
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=ROOT)
+        # Enforce the storage-hygiene contract's python_bytecode_prevention in
+        # every child process: without this, scheduled runs recreate
+        # __pycache__/ .pytest_cache residue and the gate can never stay CLEAN.
+        env = os.environ.copy()
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout,
+                           cwd=ROOT, env=env)
         out = (p.stdout or "")[-2000:]
         return p.returncode == 0, out
     except Exception as exc:  # noqa: BLE001 — every lane must report, never crash the dispatch
@@ -38,7 +45,11 @@ def _exists(*rel: str) -> tuple[bool, str]:
 
 
 def _pytest_check(module: str) -> tuple[bool, int, str]:
+    # -p no:cacheprovider: pytest writes .pytest_cache regardless of
+    # PYTHONDONTWRITEBYTECODE; without this flag the storage-hygiene gate
+    # cannot stay CLEAN after a dispatch run.
     ok, out = _run([sys.executable, "-m", "pytest", "-q", "--no-header",
+                    "-p", "no:cacheprovider",
                     f"tests/test_{module}.py"], 180)
     match = re.search(r"(\d+) passed", out)
     passed = int(match.group(1)) if match else 0
@@ -79,7 +90,8 @@ def paper_trading(fast: bool) -> dict[str, Any]:
 def engineering_security(fast: bool) -> dict[str, Any]:
     if fast:
         return {"checks": {"fast": True}, "ok": True, "detail": "fast-skip"}
-    ok1, o1 = _run([sys.executable, "-m", "pytest", "tests/test_notification_governor.py",
+    ok1, o1 = _run([sys.executable, "-m", "pytest", "-q", "--no-header",
+                    "-p", "no:cacheprovider", "tests/test_notification_governor.py",
                     "tests/test_empire_event_notifier.py", "-q"], 240)
     passed = re.search(r"(\d+) passed", o1)
     ok2, o2 = _run([sys.executable, "-m", "py_compile", "scripts/notification_governor.py",
