@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-25T19:04:29+00:00",
+  "updated_at_utc": "2026-12-25T23:00:17+00:00",
   "ok": true,
   "repository_ok": true,
   "cloud_host": {
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-25T19:04:16.836826+00:00",
+    "generated_at_utc": "2026-12-25T23:00:11.074590+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -82,7 +82,7 @@
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
     "tracked_videos": 51,
-    "total_video_views": 2589
+    "total_video_views": 2591
   },
   "live_signal_count": 7,
   "top_live_signals": [
@@ -103,16 +103,16 @@
       "title": "China warns of global economic chaos over US chip law"
     },
     {
+      "source": "Hacker News",
+      "title": "Freenet 1.0"
+    },
+    {
       "source": "Ars Technica",
       "title": "PBS station learned \u201cimportant lessons\u201d after losing access to 50TB of data"
     },
     {
       "source": "Space.com",
       "title": "High-flying holiday portrait | Space photo of the day for Dec. 25, 2026"
-    },
-    {
-      "source": "Phys.org Space",
-      "title": "JWST spots 'The Bazaar,' a group of early galaxies taking shape as a galaxy cluster core"
     }
   ],
   "honesty_boundaries": {
