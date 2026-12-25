@@ -51,6 +51,19 @@ class RealBoardTests(unittest.TestCase):
             with self.subTest(key=key):
                 self.assertIs(value, False)
 
+    def test_professor_audition_state_matches_registry_take(self):
+        board = json.loads(BOARD.read_text())
+        registry = json.loads((ROOT / "toonbaazi/production/episodes/tb-s01e01"
+                               / "voice-audition-registry.json").read_text())
+        takes = [t for t in registry.get("takes", []) if t.get("role") == "PROFESSOR"]
+        if any(t.get("owner_decision") == "IDENTITY_SELECTED" for t in takes):
+            self.assertEqual(board["voice_entry"]["professor_audition"],
+                             "DONE_IDENTITY_SELECTED_RIGHTS_UNVERIFIED")
+            prof = next(r for r in board["pending_last"]
+                        if str(r.get("name", "")).startswith("Professor"))
+            self.assertEqual(prof["state"],
+                             "PENDING_OWNER_TAKE_SELECTION_AND_RIGHTS_VERIFICATION")
+
 
 class InflationTests(unittest.TestCase):
     """Feed the gate a doctored board and confirm it refuses."""
@@ -89,6 +102,18 @@ class InflationTests(unittest.TestCase):
     def test_opened_voice_gate_fails(self):
         def mutate(doc):
             doc["voice_entry"]["auto_selection"] = True
+        self.assertEqual(self._run_with(mutate), 1)
+
+    def test_stale_professor_audition_state_fails(self):
+        def mutate(doc):
+            doc["voice_entry"]["professor_audition"] = "PENDING_OWNER_AUDITION"
+        self.assertEqual(self._run_with(mutate), 1)
+
+    def test_stale_professor_pending_state_fails(self):
+        def mutate(doc):
+            for row in doc["pending_last"]:
+                if str(row.get("name", "")).startswith("Professor"):
+                    row["state"] = "PENDING_OWNER_AUDITION"
         self.assertEqual(self._run_with(mutate), 1)
 
 

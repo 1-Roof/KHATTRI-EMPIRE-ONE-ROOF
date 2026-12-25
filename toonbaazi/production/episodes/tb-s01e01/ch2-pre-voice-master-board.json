@@ -226,7 +226,7 @@
     "khattri_identity": "voice-25",
     "rocky_identity": "voice-55",
     "professor_identity": "voice-08",
-    "professor_audition": "PENDING_OWNER_AUDITION",
+    "professor_audition": "DONE_IDENTITY_SELECTED_RIGHTS_UNVERIFIED",
     "auto_selection": false,
     "final_voice_score": null
   },
@@ -251,9 +251,9 @@
     },
     {
       "emoji": "🎙️",
-      "name": "Professor one-cue audition",
+      "name": "Professor exact take + rights",
       "score": null,
-      "state": "PENDING_OWNER_AUDITION"
+      "state": "PENDING_OWNER_TAKE_SELECTION_AND_RIGHTS_VERIFICATION"
     },
     {
       "emoji": "🎚️",
