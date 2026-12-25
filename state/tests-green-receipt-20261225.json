@@ -1,0 +1,104 @@
+{
+  "schema": "EMPIRE_TESTS_GREEN_TRUTH_RECEIPT_V1",
+  "generated_at_utc": "2026-12-25T16:40:20.586709+00:00",
+  "target": "platform cell tests_green \u2014 read false every day while the whole suite was green",
+  "why_it_read_false": "platform[\"tests_green\"] = os.environ.get(\"EMPIRE_TESTS_GREEN\") == \"1\" \u2014 no workflow in the empire ever exported EMPIRE_TESTS_GREEN, so the cell was a boolean nobody writes. The strongest evidence the platform had (5,538 green tests) was unreadable by the score.",
+  "what_changed": [
+    "scripts/empire_test_suite_receipt.py runs the whole suite and writes state/empire-test-suite-receipt.json with counts, command, git sha and the exact time",
+    "scripts/overall_empire_score.py::_tests_green reads that receipt: fresh (<= 7 days), 0 failed, >= 5,000 passed. A red run writes a red receipt, so the cell turns false within one freshness window instead of ageing into a pass",
+    ".github/workflows/empire-test-suite-receipt.yml runs it twice a day on main and commits the receipt",
+    "config/pipeline-registry.json registers the workflow (mirrored into kit-source-v11.23 so the packaged pair stays byte-identical)",
+    "scripts/empire_coverage_verifier.py maps the new component to governance_policy"
+  ],
+  "proof_run": {
+    "command": "/tmp/emp-venv/bin/python -B -m pytest -q -p no:cacheprovider tests",
+    "counts": {
+      "total": 5634,
+      "passed": 5538,
+      "failed": 0,
+      "skipped": 96,
+      "subtests_passed": 10101,
+      "source": "pytest_summary"
+    },
+    "duration_s": 985.4,
+    "verdict": "SUITE_GREEN",
+    "git_sha": "ea64bf0256099e22f6ee208263093f0cca95b163",
+    "finished_at_utc": "2026-12-25T16:37:27.862002+00:00",
+    "receipt": "state/empire-test-suite-receipt.json"
+  },
+  "before": {
+    "overall_percent": 57.9,
+    "content_percent": 64.3,
+    "platform_percent": 42.9,
+    "platform_detail": {
+      "tests_green": false,
+      "gate_pass_rate": 94.6,
+      "agents_defined": true,
+      "treasury_audited": true,
+      "watchdog_healthy": false,
+      "cloud_attested": true,
+      "secrets_present": false
+    }
+  },
+  "after": {
+    "overall_percent": 62.1,
+    "content_percent": 64.3,
+    "platform_percent": 57.1,
+    "platform_detail": {
+      "tests_green": true,
+      "gate_pass_rate": 94.6,
+      "agents_defined": true,
+      "treasury_audited": true,
+      "watchdog_healthy": false,
+      "cloud_attested": true,
+      "secrets_present": false
+    }
+  },
+  "cells_flipped": [
+    {
+      "cell": "platform.tests_green",
+      "before": false,
+      "after": true
+    }
+  ],
+  "cells_unchanged": [
+    "content_score (64.3) \u2014 every open content cell is owner-gated: publish x5, measured_audience x5, CH1 qc_receipts"
+  ],
+  "delta": {
+    "overall": 4.2,
+    "content": 0.0,
+    "platform": 14.2
+  },
+  "still_owner_gated": [
+    "repo visibility flip (owner admin, 1 click)",
+    "CH2 rights clearance receipt + independent originality review + cast identity auditions",
+    "CH3 non-NASA citations and rights receipt; five outsider review rounds",
+    "CH1 control receipts (portable verifier + identity receipt) -> CH1 qc_receipts",
+    "publish x4 and measured audience x4 (owner GO)",
+    "secrets: 5 of 15 missing (CH2/CH3 YouTube tokens, Kaggle key, Drive folder id, Render key) \u2014 owner-only"
+  ],
+  "gates_run": {
+    "empire_gate_sweep": {
+      "found": 122,
+      "counts": {
+        "PASS": 87,
+        "FAIL": 3,
+        "ELSEWHERE": 17,
+        "RETIRED": 4,
+        "TOOL": 11
+      },
+      "fails": [
+        "av_review_freshness_gate STALE_RECEIPTS_PRESENT (needs a fresh human/Gemini A/V round)",
+        "ch2_review_board REVIEW_IN_PROGRESS (owner review board)",
+        "channel_kit_lane_gate CH2/CH3/IG/FB blocked (production/publisher/authorization evidence)"
+      ]
+    },
+    "hygiene_gate": "ok:true, failures:[]",
+    "storage_hygiene_gate": "ok:true after clearing reproducible cache residue",
+    "test_empire_test_suite_receipt": "16 passed",
+    "full_suite": "5538 passed, 0 failed, 96 skipped, 10101 subtests (985 s)"
+  },
+  "authorizes_publish": false,
+  "publish_authorized": false,
+  "truth": "The score's test cell now counts a run that really happened: 5,538 passing tests in this tree, written down with its sha and time, and refreshed twice a day. Overall moved 57.9 -> 62.1 because one blind cell stopped being blind \u2014 not because anything was rounded up."
+}

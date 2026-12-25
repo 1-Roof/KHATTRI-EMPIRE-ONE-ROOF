@@ -314,7 +314,8 @@ CHANNELS = {
 # The platform machinery, scored separately from content because it is a
 # different kind of work and must not be averaged into content readiness.
 PLATFORM = {
-    "tests_green": lambda: os.environ.get("EMPIRE_TESTS_GREEN") == "1",
+    # Reads the committed receipt a real full-suite run writes (see _tests_green).
+    "tests_green": lambda: _tests_green(),
     "gate_pass_rate": lambda: None,
     "agents_defined": lambda: _exists("config/agent-registry.json"),
     "treasury_audited": lambda: bool(_run("sovereign_treasury_ledger.py").get("ok")),
@@ -344,6 +345,38 @@ def _cloud_attested() -> bool:
     if evidence.get("attested") is True:
         return True
     return doc.get("no_laptop_24x7_percent") == 100 and doc.get("container_live") is True
+
+
+# A green test run proves the platform only while it is recent. The receipt is
+# written by whoever actually ran the suite (scripts/empire_test_suite_receipt.py);
+# the cell reads it instead of an environment variable nobody sets in the cron,
+# which is why "tests_green" read false while a 5,469-test suite was passing.
+TESTS_GREEN_MIN_PASSED = 5000
+TESTS_GREEN_MAX_AGE_DAYS = 7
+
+
+def _tests_green() -> bool:
+    """True when a recent, committed run of the whole suite passed with no failures."""
+    if os.environ.get("EMPIRE_TESTS_GREEN") == "1":
+        return True
+    doc = _read_state("state/empire-test-suite-receipt.json")
+    if not isinstance(doc, dict):
+        return False
+    counts = doc.get("counts") if isinstance(doc.get("counts"), dict) else {}
+    passed = counts.get("passed")
+    failed = counts.get("failed")
+    finished = doc.get("finished_at_utc")
+    if not isinstance(passed, int) or not isinstance(failed, int):
+        return False
+    if failed != 0 or passed < TESTS_GREEN_MIN_PASSED or not isinstance(finished, str):
+        return False
+    try:
+        when = datetime.fromisoformat(finished.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=timezone.utc)
+    return (datetime.now(timezone.utc) - when).days <= TESTS_GREEN_MAX_AGE_DAYS
 
 
 def _secrets_present() -> bool:
@@ -652,7 +685,7 @@ def main() -> int:
     watchdog = _run("empire_24x7_watchdog.py", timeout=180)
     workflows = watchdog.get("workflows") or {}
     platform: dict[str, object] = {}
-    platform["tests_green"] = os.environ.get("EMPIRE_TESTS_GREEN") == "1"
+    platform["tests_green"] = _tests_green()
     platform["gate_pass_rate"] = _gate_rate()
     platform["agents_defined"] = _exists("config/agent-registry.json")
     platform["treasury_audited"] = bool(_run("sovereign_treasury_ledger.py").get("ok"))

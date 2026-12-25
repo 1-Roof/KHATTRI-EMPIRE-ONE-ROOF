@@ -1,0 +1,74 @@
+name: Empire — whole test suite receipt (tests_green)
+
+# Why this lane exists: the score's `tests_green` cell read an environment
+# variable nothing sets, so it scored false for months while every pull request
+# ran the full suite green. A boolean nobody writes is not a measurement.
+#
+# This job runs the whole suite on a schedule, twice a day, and commits the one
+# receipt `scripts/overall_empire_score.py` reads. A red run commits a RED
+# receipt, so the cell goes false within twelve hours instead of silently ageing
+# into a pass. No secret is read, nothing is rendered, nothing is published.
+
+on:
+  schedule:
+    - cron: "23 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: empire-test-suite-receipt
+  cancel-in-progress: false
+
+jobs:
+  suite:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+
+      - name: Install the test runner and the libraries the tests import
+        run: >-
+          python -m pip install --quiet --disable-pip-version-check
+          -r requirements-test.txt pytest-xdist==3.9.0 numpy==2.4.6 cryptography==51.0.1
+
+      - name: Run every test and write the receipt
+        run: |
+          set -euo pipefail
+          python -B scripts/empire_test_suite_receipt.py --xdist 4 || true
+          python -B - <<'PY'
+          import json
+          doc = json.load(open("state/empire-test-suite-receipt.json", encoding="utf-8"))
+          print(f"::notice title=TEST SUITE::{doc['verdict']} passed={doc['counts']['passed']} "
+                f"failed={doc['counts']['failed']} skipped={doc['counts']['skipped']} "
+                f"in {doc['duration_s']}s")
+          PY
+          {
+            echo "### Whole test suite"
+            echo ""
+            echo '```json'
+            cat state/empire-test-suite-receipt.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save the receipt
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [ -f state/empire-test-suite-receipt.json ] || exit 0
+          python3 scripts/git_persist_state.py --branch main \
+            --message "Whole test suite receipt [skip ci] [skip render]" \
+            --files state/empire-test-suite-receipt.json

@@ -1810,3 +1810,42 @@ Aur ek test (`tests/test_ch2_2d_rig_engine.py:34`) **24 ko pin kar raha tha** �
 **Starting point (verify, duplicate nahi):** Clean MD Drive **1** (`1rOuahUcmEjPVha5nis78E3UZesalMEre`, 570,808 B, md5 `95b6d425…7275`) + Dropbox **1** (rev `016636efacbbd8a000000033cc3ff71`, 570,808 B, hash `d48a2fbd…48fbb`) — zero naya upload. Owner brief padha.
 
 **Percentage refresh (isse):** heartbeat fresh **11/13 = 84.6%** • OWNER-BRIEF → Built 100 / Mission 48 / Running 84.6 / Cloud 100.0 • **Empire score 52.8 → 57.9**, content **57.1 → 64.3** (ab yahi authoritative number hai) • is run ke checks **verified 100%** (2 scorer runs, 3 gate executions, 91-topic compliance, 7+28+41 tests, sweep 87/3) • **duplicates 0%** • **existing Empire**: koi naya system nahi — maujooda scorer/writer/gates. **Publish band, GO nahi maanga, koi delete nahi.**
+
+---
+
+## §9.19 — Run 38 (2026-12-25): CH2 lane ki asli rukavat pakdi, aur score ka `tests_green` cell sach bolne laga
+
+**Pehle CH2 / Toonbaazi lane kholi (owner ka order):** `.github/workflows/ch2-daily-produce.yml` ke **saare** recent scheduled runs red hain (`51786802512` 12:42Z, `51717396592` 03:30Z, `51685469994`, `51676533813`, `51588799666`, `51503355401`, …), aur heartbeat mein CH2 **WIRED-IDLE 456.9 h** (19 din) tha. Workflow ki design hi yeh hai ki gated run **red** hota hai, "green but empty" nahi — isliye 19 din red ka matlab hai: gate roz rok raha hai.
+
+**Root cause (asli chain chala ke, GitHub logs expired the isliye locally reproduce kiya):** `scripts/ch2_quality_gate_runner.py --full-auto --episode tb-s01e01` → `stage: pre_render_gates`, `blocked_gates: ["voice_exact_take_coverage", "rights_clearance", "originality_review"]`, `render_started: false`, `publisher_invoked: false`. Teeno gate ki apni state:
+- `voice_audition_registry_gate` → `FULL_CAST_IDENTITY_LOCK_AUDITIONS_PENDING`, verified roles **[]** (GOLU/KHATTRI/PROFESSOR/ROCKY locked nahi) — human listen ya TTS take chahiye, sandbox dono decode nahi karta.
+- `rights_clearance_gate` → `PENDING`, "no exact-asset rights receipt exists" — **owner-only** evidence.
+- `originality_review_gate` → `PENDING_INDEPENDENT_REVIEW` — khud ka review independent review nahi hota.
+
+Yani CH2 **code se nahi, evidence se** band hai: teen gate, teeno owner/human. Isliye is run ne CH2 lane par jhooth nahi bola — `state/ch2-autopilot-state.json` ko chhua nahi, lane ko LIVE dikhaya nahi. Proof: `state/ch2-lane-blocker-20261225.json` (workflow runs, stage, teeno gate state, render/publisher false, `authorizes_publish:false`).
+
+**Phir bada, bina owner ke ho sakne wala kaam:** score ka `tests_green` cell roz **false** tha kyunki `platform["tests_green"] = os.environ.get("EMPIRE_TESTS_GREEN") == "1"` — yeh variable empire mein **koi workflow set hi nahi karta**. Yaani jis platform par saare channel chalte hain, uska sabse mazboot saboot (5,538 green tests) scorer padh hi nahi sakta tha. Ab woh cell **asli run** padhta hai:
+
+- naya `scripts/empire_test_suite_receipt.py` poora suite chalata hai aur `state/empire-test-suite-receipt.json` likhta hai (counts, command, git sha, exact time, junit sha256). Red run **red receipt** likhta hai → cell 12 ghante mein false ho jata hai, chupke se pass nahi banta.
+- `scripts/overall_empire_score.py::_tests_green` sirf **fresh (≤7 din)**, **0 failed**, **≥5,000 passed** receipt maanta hai; env override bacha hua hai.
+- `.github/workflows/empire-test-suite-receipt.yml` (cron `23 */12 * * *`, main only, `contents: write`) run karke receipt commit karta hai; `config/pipeline-registry.json` (48→49) mein registered + `kit-source-v11.23/app/config/` mein byte-identical mirror; component `governance_policy` mein mapped.
+
+**Asli proof run:** `5538 passed, 0 failed, 96 skipped, 93 xfailed-era, 10101 subtests passed in 985 s`, `verdict: SUITE_GREEN`, sha `ea64bf02`.
+
+**Percentage (scorer do baar chalaya, receipt hataake aur wapas rakh ke):**
+
+| | pehle | ab |
+|---|---|---|
+| overall | **57.9** | **62.1** (+4.2) |
+| platform | **42.9** | **57.1** (+14.2) |
+| content | 64.3 | 64.3 (0) — har bacha hua content cell owner-gated |
+
+`platform_detail` ab: `tests_green:true`, `gate_pass_rate:97.3`, `agents_defined:true`, `treasury_audited:true`, `cloud_attested:true`, `watchdog_healthy:false`, `secrets_present:false` (15 mein se 5 secret missing — owner-only).
+
+**Gates (sab chalaye, chhupaya nahi):** sweep **122 found → 87 PASS / 3 FAIL / 17 ELSEWHERE / 4 RETIRED / 11 TOOL**; FAIL wahi teen: `av_review_freshness_gate` (STALE_RECEIPTS_PRESENT — fresh human/Gemini A/V round chahiye), `ch2_review_board` (REVIEW_IN_PROGRESS — owner board), `channel_kit_lane_gate` (CH2 production-not-ready / CH3 independent fact-check / IG-FB publisher authorization). `hygiene_gate` **ok:true**, `storage_hygiene_gate` **ok:true** (reproducible cache residue clear kiya). Naye test `tests/test_empire_test_suite_receipt.py` **16 passed**; poora suite **5,538 passed / 0 failed** (jo 4 failures beech mein aaye — `agent_dispatch`, `coverage_verifier`, `auto_updater`, `score_wiring` — woh isi naye component ke registration na hone se the, fix kiye, phir suite green).
+
+**Imaandaar seema:** +4.2 points **blind cell ko sach bolne** se aaye, koi content nahi bana aur koi number round-up nahi hua. Content 64.3 par khada hai kyunki publish ×5, measured_audience ×5 aur CH1 `qc_receipts` — sab owner ke GO/receipt par. CH2 lane LIVE nahi hui: rights receipt, independent originality review aur cast auditions teeno owner/human ke paas hain; agent ne state file edit karke lane ko "live" nahi dikhaya.
+
+**Starting point (verify, duplicate nahi):** Clean MD Drive **1** (`1rOuahUcmEjPVha5nis78E3UZesalMEre`, 570,808 B, md5 `95b6d425…7275`) + Dropbox **1** (rev `016636efacbbd8a000000033cc3ff71`, 570,808 B, `d48a2fbd…48fbb`) — zero naya upload. Owner brief padha.
+
+**Percentage refresh (isse):** heartbeat fresh **11/13 = 84.6%** (CH2 idle — owner evidence) • OWNER-BRIEF → Built 100 / Mission 48 / Running 84.6 / Cloud 100.0 • **Empire score 57.9 → 62.1**, platform **42.9 → 57.1**, content **64.3** (yahi authoritative) • **duplicates 0%** • **existing Empire**: koi naya system nahi — maujooda scorer + ek receipt lane. **Publish band, GO nahi maanga, koi delete nahi.**

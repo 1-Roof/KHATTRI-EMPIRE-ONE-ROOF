@@ -1,0 +1,64 @@
+{
+  "schema": "CH2_LANE_BLOCKER_EVIDENCE_V1",
+  "generated_at_utc": "2026-12-25T16:04:41.167231+00:00",
+  "generated_by": "scripts/ch2_quality_gate_runner.py --full-auto (run locally on 2026-12-25, no publish)",
+  "workflow": ".github/workflows/ch2-daily-produce.yml",
+  "workflow_recent_runs": {
+    "all_failed": true,
+    "newest": {
+      "id": 51786802512,
+      "created_at": "2026-12-25T12:42:18Z",
+      "conclusion": "failure"
+    },
+    "oldest_sampled": {
+      "id": 51063988046,
+      "conclusion": "startup_failure"
+    },
+    "comment": "Every scheduled run since the lane went idle exits non-zero by design: a gated run is reported red, never green with nothing to show."
+  },
+  "lane_state_file": {
+    "path": "state/ch2-autopilot-state.json",
+    "age_hours_at_run_start": 456.9,
+    "heartbeat_status": "WIRED-IDLE"
+  },
+  "local_chain_run": {
+    "episode": "tb-s01e01",
+    "stage": "pre_render_gates",
+    "reason": "existing_pre_render_gate_pending_or_failed",
+    "blocked_gates": [
+      "voice_exact_take_coverage",
+      "rights_clearance",
+      "originality_review"
+    ],
+    "expected_voice_roles": [
+      "GOLU",
+      "KHATTRI",
+      "PROFESSOR",
+      "ROCKY"
+    ],
+    "verified_voice_roles": [],
+    "gate_states": {
+      "voice_exact_take_coverage": {},
+      "rights_clearance": {
+        "ok": true,
+        "state": "PENDING"
+      },
+      "originality_review": {
+        "ok": true,
+        "state": "PENDING_INDEPENDENT_REVIEW"
+      }
+    },
+    "render_started": false,
+    "neural_animation_started": false,
+    "publisher_invoked": false
+  },
+  "why_each_gate_is_closed": {
+    "voice_exact_take_coverage": "voice_audition_registry_gate reports FULL_CAST_IDENTITY_LOCK_AUDITIONS_PENDING: the four cast roles (GOLU, KHATTRI, PROFESSOR, ROCKY) have no verified exact-take identity. Locking a voice needs a human listen or a TTS take; this sandbox decodes neither, so the agent cannot honestly verify it.",
+    "rights_clearance": "rights_clearance_gate: no exact-asset rights receipt exists for the episode assets. Owner-only evidence (source material, licence or ownership).",
+    "originality_review": "originality_review_gate: PENDING_INDEPENDENT_REVIEW. An independent reviewer's receipt does not exist; the agent reviewing its own work is not independent review."
+  },
+  "what_the_agent_can_still_do": "Everything after these gates: script, cues, table read, animatic QC, render, dedup, premium gate, delivery, and the receipt chain. They are all blocked behind the three gates above, which is why no CH2 render candidate exists.",
+  "authorizes_publish": false,
+  "publish_authorized": false,
+  "truth": "The CH2 lane is scheduled and runs, and every run stops at pre_render_gates for three named reasons, two of which need the owner or a human. The lane is idle because its evidence is missing, not because the code is broken."
+}

@@ -312,6 +312,12 @@
    "external_publish": false,
    "destructive_actions": false
   },
+  "empire-test-suite-receipt.yml": {
+   "purpose": "twice-daily run of the whole test suite; commits the one receipt the score's tests_green cell reads, and a red run commits a red receipt",
+   "schedule": "23 */12 * * *",
+   "external_publish": false,
+   "destructive_actions": false
+  },
   "empire-tools-proof.yml": {
    "purpose": "makes every added free tool do one small real job on its own runner and records which ones work; never publishes",
    "schedule": "25 3 * * 0",
