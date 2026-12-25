@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "kind": "duplicate_cleanup_manifest",
+  "date": "2026-12-25",
+  "lane": "drive_legacy_exact_duplicate_files",
+  "summary": "42 verified exact-duplicate Google Drive files recoverably trashed (20x toonbaazi-channel-lock.json + 22x creative-agents.json). One newest keeper copy retained per file on Drive; repo canonicals untouched and byte-identical (md5) to every trashed copy.",
+  "canonicals": {
+    "toonbaazi-channel-lock.json": {
+      "repo_paths": [
+        "config/toonbaazi-channel-lock.json",
+        "kit-source-v11.23/app/config/toonbaazi-channel-lock.json"
+      ],
+      "size_bytes": 1930,
+      "md5": "34e97596d7e31f109e7d45b49b85c4c6",
+      "drive_copies_before": 21,
+      "drive_copies_after": 1,
+      "drive_keeper_id": "12EiRf9eKKWEYxVU_etqFBzVSWVyExhfq",
+      "drive_keeper_modified": "2026-11-25T07:36:16.000Z",
+      "trashed_count": 20
+    },
+    "creative-agents.json": {
+      "repo_paths": [
+        "toonbaazi/creative-agents.json",
+        "kit-source-v11.23/app/toonbaazi/creative-agents.json"
+      ],
+      "size_bytes": 6625,
+      "md5": "31cb4da911f594bf6cc65dd0f5ed9cf1",
+      "drive_copies_before": 23,
+      "drive_copies_after": 1,
+      "drive_keeper_id": "1bMO4DnDPrqsTLrT3ZENEmUrqBXC8l6hg",
+      "drive_keeper_modified": "2026-11-25T07:36:16.000Z",
+      "trashed_count": 22
+    }
+  },
+  "trashed_ids": {
+    "toonbaazi-channel-lock.json": [
+      "1yFEcMBb2ZJ0-qc3MhJa9wyI4ybP1Vph8",
+      "1Zjq8QV6C2EdFjP7dw9FFaM9htP9KZc4a",
+      "1HXn4F3r9x2rbvyUhisW9GM9H9zFIm2EV",
+      "13-NS4X1Bu0Zi71hzRj453ZN0AWxOh1MJ",
+      "1iCOHn_PRoA7nH-RwNykSRsfbWYx6rakc",
+      "1Fzz9HPeVo8DzPfIVV29mwjpvTGheWqqM",
+      "1YouYuqa3H5TFCiSFUmL3Mzw-3z1ZkX61",
+      "1npVeQgYZ-YciK-eJ9xWbL66Ddn3vNE5z",
+      "1cYPO3zKkQwJOro_Rsy27KMWPuwT1W8o3",
+      "1l4pl5CSc21UpufLjhe3DS_D1rReGotdF",
+      "1idx0onnvjU2jyI58LlGEiAbETCu1fJPp",
+      "19f8MY_W7mFE7hewhg0inTl446KzvXLaj",
+      "1uFI4THS1_rOkhfcfmUiDqi8gXrWDuTzy",
+      "17JE_IadLmMr3ud6_l0IItgC3Ocz_Lr6c",
+      "1w1g8V5dtI5DcdFVeiD1AX8IRhF9Lpjbz",
+      "1_MxoZ41NukuH37Iy-jOZHDRE9_c2Fgaj",
+      "1AcsRsFs3rfT_I39cuRaT5Jl91JDcwKIJ",
+      "1sZ5VOknCuRO6nSzi7s9IgM4IZqUqGETk",
+      "1U-Em_L2_KKTHlUQV5fOh9qkGumKcKdkz",
+      "1uLuwAwkrZAZwnliXtN48yXqCXFjTF6y7"
+    ],
+    "creative-agents.json": [
+      "1pu_I0fjiGAoqURiVRlJUhNTCPktzRfpZ",
+      "1bvfPTXzxYVxFC1Stty37BZwXDZc8VGKL",
+      "10mgNW6Lhe7YJYKUMcU3E35rWnGq5usGI",
+      "1UH7lle_lxrzNlnRFyZkbMmVbJOpJSFwg",
+      "1JQ_YabKXJu9IKNOR-hMF54KGYlAnmBpQ",
+      "1v54n8pmScy77do_uhjZZl3qRwLmVpPCP",
+      "1wF0CwoQoQkdMefzW1McuDo5sbyYK8P_x",
+      "1d7L90eB8qDJEEkFbXZ8CJkJcNjBkXo6O",
+      "16tXh_nFCV4lge5tSr5rHd0nc67NbmBt5",
+      "1L5qMninn47r4pkXivurVdECy8-kCaJSH",
+      "1IVHa5SDajghAhjmFdseen8mf2QfMoHh3",
+      "1jf9KzaJs2lp6CUP-e7tdQ_wkhmDvInlt",
+      "1P0zKYiEoMpvR8D0G4YspEtjUQatIoxZY",
+      "1YBCDk6gBFAALtpMWDonaPggWUi-nX_5v",
+      "1FHUyt0bh65WRQQyWl5f8i1galP0L4e4Z",
+      "1kWUW9xWOvfLwsozcrp1fJGmSOPNpa6z3",
+      "1ABqgcMZmXMdeX4UKmXObcIUl41ARG_1i",
+      "14n_mPHEVcB3WXruUf23dd4y9mk3ygi6L",
+      "1Eo3KpFzKdSVdK5Mp24nZmk-UcgudEA2J",
+      "1OcIW2LNoQzSyl5pVdIzz1kppRxGGz_Sl",
+      "1L6GvatzbwI4riCDktFxJ_klgU3i2BYB4",
+      "1-iItXd8aqJhCaB8hFhun74zjqR_QBIl5"
+    ]
+  },
+  "bytes_logically_freed": 184350,
+  "method": [
+    "Drive search_files by exact name (trashed=false) enumerated every copy with size+md5.",
+    "Repo canonical md5 computed locally (md5sum) and matched against every Drive copy before any trash.",
+    "Newest copy per file kept as Drive keeper; all other copies moved to Drive trash (recoverable, not permanently deleted).",
+    "Post-verify: fresh search_files (trashed=false) returns exactly 1 active copy per file = the keeper, md5 unchanged."
+  ],
+  "notes": [
+    "Batch-order correction caught live and recorded honestly: one planned lock-trash batch actually carried creative-agents ids. Both groups were md5-verified identical to repo canonicals before any trash, every move is recoverable from Drive trash, and both keepers were untouched. Fresh per-group searches then completed each group separately with name-confirmed results.",
+    "Legacy folders themselves NOT trashed: 26 toonbaazi-named folders and 50+ KHATTRI-named folders (incl. Khattri-Sovereign-Core-v11* kit mirrors) hold non-duplicate content (cues, renders, credentials, kit copies). Folder-level cleanup needs per-folder classification - deferred, never done blind.",
+    "tb-s01e01-10x-60fps-sample.mp4 (90535148 B, md5 adebebf3ec5a97e4695c2f8c64ded112, Drive id 1x1TczCc4P6mFEO_iFUmZdhboolS-rPKE, in Toonbaazi/renders) classified KEEP: single Drive copy, no repo copy exists. Untouched.",
+    "KHATTRI-EMPIRE-PRIVATE-WORKSPACE (1j6TDq-F9PcewxB54nVBWZIXsK5vN2_BP) tar.gz backup families untouched this run.",
+    "Dropbox side: no duplicate action this lane; root folders (KHATTRI-EMPIRE-FREE-BACKUPS, OWNER-AUTO-HOME, CH3-DeepTrace, Empire-Finals) left as-is pending per-folder classification."
+  ],
+  "restore": "Google Drive trash restore by file id (list above), or re-copy byte-identical content from the repo canonical paths. No permanent deletion was performed.",
+  "post_verify": "search_files name='toonbaazi-channel-lock.json' trashed=false -> 1 file (12EiRf9eKKWEYxVU_etqFBzVSWVyExhfq, md5 34e97596d7e31f109e7d45b49b85c4c6). search_files name='creative-agents.json' trashed=false -> 1 file (1bMO4DnDPrqsTLrT3ZENEmUrqBXC8l6hg, md5 31cb4da911f594bf6cc65dd0f5ed9cf1)."
+}
