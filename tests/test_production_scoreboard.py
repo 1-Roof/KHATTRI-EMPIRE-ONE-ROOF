@@ -130,6 +130,8 @@ class ProductionScoreboardTests(unittest.TestCase):
                 self.assertFalse(ch3["publish_authorized"])
 
     def test_instagram_blocker_follows_produced_evidence_not_static_text(self):
+        import hashlib
+
         def _ig_files(root: Path, *, placeholder: bool, gate: dict | None) -> None:
             media = root / "instagram" / "production" / "rendered" / "IG-DAILY-LATEST.mp4"
             media.parent.mkdir(parents=True, exist_ok=True)
@@ -148,8 +150,17 @@ class ProductionScoreboardTests(unittest.TestCase):
              "independent IG content not produced yet"),
             ("produced without viewing gate", False, None, "skip",
              "cleared A/V pass not recorded"),
-            ("produced but viewing failed", False, {"verdict": "FAIL_VIEWING"}, "gate",
+            ("bound viewing failed", False,
+             {"verdict": "FAIL_VIEWING",
+              "video_sha256": hashlib.sha256(b"fake-render").hexdigest()}, "gate",
              "A/V viewing failed (sound unheard"),
+            ("unbound FAIL for another encode", False,
+             {"verdict": "FAIL_VIEWING", "video_sha256": "0" * 64}, "gate",
+             "no A/V verdict bound to the canonical render"),
+            ("bound viewing recorded", False,
+             {"verdict": "PASS",
+              "video_sha256": hashlib.sha256(b"fake-render").hexdigest()}, "gate",
+             "A/V viewing recorded"),
         ]
         for name, placeholder, gate, mode, expected in cases:
             with self.subTest(name), tempfile.TemporaryDirectory() as tmp:

@@ -189,13 +189,16 @@ def _instagram_content_blocker(root: Path) -> str:
     Same disease as the old CH3 line: the static text claims independent
     IG content is "not produced yet", but the canonical IG render plus its
     bound non-placeholder draft are committed proof that production
-    happened. Production is NOT clearance: the A/V viewing gate for this
-    topic verdicts FAIL_VIEWING (sound never heard, reference-match needs
-    work) and the rights ledger is an empty unverified template. When
-    the produced-evidence pair exists, name what really remains;
-    otherwise keep the static text. A FAIL viewing verdict always wins
-    over a recorded pass — a lane needs a cleared pass, not an average.
-    Only the exact canonical candidate names count (the CH2 master rule).
+    happened. Production is NOT clearance: the rights ledger is an empty
+    unverified template, and an A/V viewing verdict counts only when its
+    recorded video_sha256 matches the canonical render bytes (the review
+    gate binds verdicts by sha — a FAIL recorded for a superseded review
+    encode does not describe today's canonical file, and then no bound
+    verdict exists at all). When the produced-evidence pair exists, name
+    what really remains; otherwise keep the static text. A bound FAIL
+    viewing verdict always wins over a bound recorded pass — a lane
+    needs a cleared pass, not an average. Only the exact canonical
+    candidate names count (the CH2 master rule).
     """
     static = LANE_BLOCKERS["instagram"]["blocker"]
     media = root / "instagram" / "production" / "rendered" / "IG-DAILY-LATEST.mp4"
@@ -209,7 +212,12 @@ def _instagram_content_blocker(root: Path) -> str:
     if not isinstance(draft, dict) or draft.get("draft_placeholder") is not False \
             or not str(draft.get("topic_id") or ""):
         return static
+    try:
+        actual_sha = hashlib.sha256(media.read_bytes()).hexdigest()
+    except OSError:
+        return static
     verdicts: list[str] = []
+    unbound_verdicts = 0
     evidence_dir = root / "instagram" / "production" / "evidence"
     gates = sorted(evidence_dir.glob("*-av-gate.json")) if evidence_dir.is_dir() else []
     for gate in gates:
@@ -217,15 +225,25 @@ def _instagram_content_blocker(root: Path) -> str:
             data = json.loads(gate.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
-        verdict = str(data.get("verdict") or "") if isinstance(data, dict) else ""
-        if verdict:
+        if not isinstance(data, dict):
+            continue
+        verdict = str(data.get("verdict") or "")
+        if not verdict:
+            continue
+        if str(data.get("video_sha256") or "") == actual_sha:
             verdicts.append(verdict)
+        else:
+            unbound_verdicts += 1
     if "FAIL_VIEWING" in verdicts:
         return ("independent IG content produced; A/V viewing failed (sound unheard, "
                 "reference-match needs work), rights unverified, publish GO pending")
     if verdicts:
         return ("independent IG content produced and A/V viewing recorded; rights "
                 "unverified, publish GO pending")
+    if unbound_verdicts:
+        return ("independent IG content produced; no A/V verdict bound to the "
+                "canonical render (recorded verdict covers a different encode), "
+                "rights unverified, publish GO pending")
     return ("independent IG content produced; cleared A/V pass not recorded, "
             "rights unverified, publish GO pending")
 
