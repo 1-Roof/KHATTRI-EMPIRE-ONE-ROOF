@@ -62,8 +62,21 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(([row["id"] for row in rows], placed), (["lighting"], ["lighting", "references"]))
 
     def test_a_tool_that_costs_money_or_has_no_licence_is_never_added(self):
-        for name in ("editroom", "claude_code", "lygia", "remotion_skills", "onyx", "nemotron", "infinall", "veoaifree"):
+        for name in ("editroom", "claude_code", "lygia", "remotion_skills", "onyx", "nemotron", "infinall", "veoaifree", "digen"):
             self.assertEqual(empire_tools.catalog()[name]["status"], "refused")
+
+    def test_freeai_proof_reads_the_live_catalogue_without_a_token(self):
+        page = b"<h1>388 listings from 63 providers</h1><p>No credit card ever required.</p>"
+        with mock.patch.object(empire_tools.urllib.request, "urlopen", return_value=io.BytesIO(page)):
+            facts = empire_tools.prove_freeai(Path(tempfile.mkdtemp()))
+        self.assertEqual((facts["listings"], facts["providers"], facts["api_token_held"]), (388, 63, False))
+
+    def test_the_local_lane_skills_carry_name_and_description(self):
+        for name in ("ch2-anime-fight-direction", "faceless-story-hooks"):
+            folder = ROOT / ".claude" / "skills" / name
+            head = (folder / "SKILL.md").read_text(encoding="utf-8").split("---")[1]
+            self.assertIn(f"name: {name}", head)
+            self.assertIn("description:", head)
 
     def test_a_crashing_tool_is_reported_not_raised(self):
         with mock.patch.dict(empire_tools.PROOFS, {"ffmpeg": mock.Mock(side_effect=RuntimeError("broken"))}):
