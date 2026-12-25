@@ -1,6 +1,6 @@
 {
  "schema": "CHANNEL_CRAFT_BAR_REPORT_V1",
- "generated_at_utc": "2026-12-25T19:05:13Z",
+ "generated_at_utc": "2026-12-25T21:04:17Z",
  "config": "/home/user/KHATTRI-EMPIRE-ONE-ROOF/config/channel-craft-bars.json",
  "channels": [
   {
@@ -127,19 +127,19 @@
    "lane": "instagram",
    "style": "Instagram Memory Flix - painterly 2.5D memory POV, one colour script per mood, dialogue optional",
    "artifact": "instagram/production/rendered/IG-DAILY-LATEST.mp4",
-   "verdict": "BELOW_BAR",
+   "verdict": "PASS",
    "criteria": {
     "fps": {
-     "ok": false,
-     "detail": "30.0 < 60"
+     "ok": true,
+     "detail": "60.0 < 60"
     },
     "median_motion": {
-     "ok": false,
-     "detail": "1.697 < 2.0"
+     "ok": true,
+     "detail": "2.608 < 2.0"
     },
     "frozen_windows": {
-     "ok": false,
-     "detail": "0.321 > 0.1"
+     "ok": true,
+     "detail": "0.0 > 0.1"
     },
     "audio_track": {
      "ok": true,
@@ -158,13 +158,9 @@
      "detail": "24.62 cuts/min < 6"
     }
    },
-   "failures": [
-    "fps: 30.0 < 60",
-    "median_motion: 1.697 < 2.0",
-    "frozen_windows: 0.321 > 0.1"
-   ],
+   "failures": [],
    "facts": {
-    "fps": 30.0,
+    "fps": 60.0,
     "duration_seconds": 19.5,
     "has_audio": true,
     "width": 1080,
@@ -173,12 +169,12 @@
     "measured": true,
     "cuts_per_minute": 24.62,
     "shots": 8,
-    "median_motion": 1.697,
-    "p10_motion": 0.66,
-    "frozen_window_ratio": 0.321,
-    "depth_contrast_std": 37.44
+    "median_motion": 2.608,
+    "p10_motion": 2.121,
+    "frozen_window_ratio": 0.0,
+    "depth_contrast_std": 37.74
    },
-   "criteria_passed": 4,
+   "criteria_passed": 7,
    "criteria_total": 7
   },
   {
@@ -240,12 +236,12 @@
   }
  ],
  "at_bar": [
-  "ch3"
+  "ch3",
+  "instagram"
  ],
  "below_bar": [
   "ch2",
-  "facebook",
-  "instagram"
+  "facebook"
  ],
  "unmeasurable": [
   "ch1"

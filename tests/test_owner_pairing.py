@@ -32,14 +32,25 @@ OPENSSL = shutil.which("openssl")
 
 
 def _run_tool(*argv: str) -> tuple[int, dict]:
+    """Run the real tool and always return data, never a crash.
+
+    argparse refuses invalid input by raising SystemExit(2) after writing to
+    stderr. Letting that escape turned a tool refusal into an unreadable
+    "SystemExit: 2" inside a full-suite run (2026-12-25). A refusal is a result:
+    it comes back as rc plus the tool's own stderr.
+    """
     buffer = io.StringIO()
-    with redirect_stdout(buffer):
-        rc = PAIR.main(list(argv))
+    errors = io.StringIO()
+    with redirect_stdout(buffer), redirect_stderr(errors):
+        try:
+            rc = PAIR.main(list(argv))
+        except SystemExit as exc:  # argparse refusal: still a result
+            rc = int(exc.code) if isinstance(exc.code, int) else 2
     text = buffer.getvalue().strip()
     try:
         return rc, json.loads(text)
     except ValueError:
-        return rc, {"raw": text}
+        return rc, {"raw": text, "stderr": errors.getvalue().strip()[-400:]}
 
 
 @unittest.skipUnless(OPENSSL, "openssl binary not available")

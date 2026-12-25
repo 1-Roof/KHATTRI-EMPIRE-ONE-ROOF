@@ -14,13 +14,13 @@
  "identity_bound": true,
  "brand": "MEMORY FLIX",
  "title": "The Paper Boat He Never Stopped Waiting For",
- "video_sha256": "4aa2a8413a9ef08c3e71f28ef29752223090f364a31d69843631c08f45cfcc5e",
- "video_bytes": 1523638,
- "fps": 30.0,
+ "video_sha256": "6c50b2d27604e2942f13258a3cd74f972812524a6e63c5f9654590c698117adf",
+ "video_bytes": 8636947,
+ "fps": 60.0,
  "width": 1080,
  "height": 1920,
  "has_audio": true,
- "frame_count_derived": 585,
- "measured_at_utc": "2026-12-25T14:49:44Z",
+ "frame_count_derived": 1170,
+ "measured_at_utc": "2026-12-25T21:05:05Z",
  "authorizes_publish": false
 }

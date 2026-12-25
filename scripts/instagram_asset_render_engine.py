@@ -1522,11 +1522,14 @@ def painted_scenes_path(root: Path, topic_id: Any) -> Path | None:
     return spec if ready else None
 
 
-def render_painted_reel(spec: Path, out_path: Path) -> dict[str, Any]:
+def render_painted_reel(spec: Path, out_path: Path, *, allow_caption_only: bool = False,
+                        reused_audio: Path | None = None) -> dict[str, Any]:
     """Play a topic's painted poses with the frame-by-frame engine.
 
     No narrator. Characters may speak inside the scene (`voice` in scenes.json);
-    the rest is rain, piano and the captions.
+    the rest is rain, piano and the captions. `allow_caption_only` lets a line ship
+    as its on-screen caption when no free voice answers, and `reused_audio` re-renders
+    the picture at the current rate while keeping a finished audio track.
     """
     import importlib
 
@@ -1538,14 +1541,22 @@ def render_painted_reel(spec: Path, out_path: Path) -> dict[str, Any]:
     try:
         engine = importlib.import_module("scripts.ig_framebyframe_engine")
         holds = [float(s["hold"]) for s in scenes]
-        made = engine.render([spec.parent / s["frame"] for s in scenes], holds, False, out_path, scenes)
+        made = engine.render([spec.parent / s["frame"] for s in scenes], holds, False, out_path, scenes,
+                             allow_caption_only=allow_caption_only, reused_audio=reused_audio)
     except Exception as exc:  # noqa: BLE001 - reported, never degraded to a slideshow
         return {"ok": False, "reason": f"painted_reel_failed:{type(exc).__name__}:{exc}"[:400]}
+    providers = list(made.get("dialogue") or [])
+    voiced = [p for p in providers if p not in ("caption_only",)]
     return {
         "ok": True, "video_path": str(out_path), "bytes": out_path.stat().st_size,
         "fps": engine.FPS, "duration_seconds": made["duration_seconds"],
-        "used_tts": any(p != "recorded" for p in made["dialogue"]),
-        "tts_provider": ",".join(sorted(set(made["dialogue"]))) or "none", "dialogue_lines": len(made["dialogue"]), "visual_sources": ["painted_pose"] * len(scenes),
+        "used_tts": any(p != "recorded" for p in voiced),
+        "tts_provider": ",".join(sorted(set(voiced))) or "none",
+        "dialogue_lines": len(providers),
+        "dialogue_caption_only_lines": made.get("caption_only_lines", 0),
+        "audio_track": made.get("audio"),
+        "audio_source": made.get("audio_source"),
+        "visual_sources": ["painted_pose"] * len(scenes),
         "layout_mode": "painted_frame_by_frame", "authorizes_publish": False,
     }
 
@@ -1556,6 +1567,8 @@ def produce_cinema_post(
     out_video: Path | None = None,
     root: Path = ROOT,
     enable_tts: bool = True,
+    allow_caption_only: bool = False,
+    reused_audio: Path | None = None,
 ) -> dict[str, Any]:
     """QC-gated Cinema Reel render for daily production drafts."""
     draft_path = Path(draft_path)
@@ -1573,7 +1586,8 @@ def produce_cinema_post(
     target = out_video or (root / "instagram" / "production" / "rendered" / f"{slot_id}.mp4")
     painted = painted_scenes_path(root, draft.get("topic_id"))
     if painted is not None:
-        render = render_painted_reel(painted, target)
+        render = render_painted_reel(painted, target, allow_caption_only=allow_caption_only,
+                                     reused_audio=reused_audio)
     else:
         render = render_cinema_reel(draft, target, root=root, enable_tts=enable_tts)
     if not render.get("ok"):
@@ -1610,6 +1624,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--cinema", action="store_true", help="Render 60fps Cinema Reel with TTS voiceover")
     parser.add_argument("--out", default=None, help="Output MP4 path (for --cinema)")
     parser.add_argument("--no-tts", action="store_true", help="Disable Edge-TTS (ambient pad fallback)")
+    parser.add_argument("--caption-only-dialogue", action="store_true",
+                        help="When no free voice answers, ship the line as its on-screen caption "
+                             "and record it as caption_only (never reported as spoken audio)")
+    parser.add_argument("--reuse-audio", default=None,
+                        help="Re-render the picture at the current rate from this finished audio track")
     args = parser.parse_args(raw_argv)
 
     if args.cinema:
@@ -1617,6 +1636,8 @@ def main(argv: list[str] | None = None) -> int:
             Path(args.draft_path),
             out_video=Path(args.out) if args.out else None,
             enable_tts=not args.no_tts,
+            allow_caption_only=bool(args.caption_only_dialogue),
+            reused_audio=Path(args.reuse_audio) if args.reuse_audio else None,
         )
     else:
         res = produce_first_post(Path(args.draft_path))

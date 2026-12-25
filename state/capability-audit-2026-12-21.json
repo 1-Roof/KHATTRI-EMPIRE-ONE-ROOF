@@ -46,7 +46,7 @@
       "name": "Guards against unsafe actions",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.00s"
+      "evidence": "pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.01s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -390,7 +390,7 @@
       "name": "Version history and preservation",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "git history intact: e3e87e27 CH1 long-form scripts at the channel bar, and the writer stops claiming a length it cannot reach"
+      "evidence": "git history intact: d2e7a1bb Register all 46 running channel agents + restore CH3 60 fps (run 40)"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -702,7 +702,7 @@
       "name": "Timeouts for hanging actions",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 382x e.g. archive_provenance_gate.py:25"
+      "evidence": "matched 383x e.g. archive_provenance_gate.py:25"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -710,7 +710,7 @@
       "name": "Safe cancellation/cleanup of interrupted work",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 145x e.g. analytics_import.py:151"
+      "evidence": "matched 146x e.g. analytics_import.py:151"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -726,7 +726,7 @@
       "name": "Controlled concurrency",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 1718x e.g. agent_authority_gate.py:5"
+      "evidence": "matched 1719x e.g. agent_authority_gate.py:5"
     },
     {
       "checklist": "CHECKLIST-2",

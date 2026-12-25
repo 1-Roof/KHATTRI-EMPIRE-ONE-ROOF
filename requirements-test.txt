@@ -3,4 +3,4 @@
 pytest==9.2.0
 pytest-subtests==0.15.0
 pyyaml==6.0.5
-scipy>=1.18.1,<2
+scipy>=1.14,<2  # was >=1.18.1,<2: no such release exists on PyPI (the index stops at 1.17.1), so a fresh install could never resolve it -- found when the IG painted reel refused to render for a missing scipy.signal (2026-12-25).

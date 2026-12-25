@@ -1,0 +1,110 @@
+{
+  "schema": "INSTAGRAM_AT_BAR_RECEIPT_V1",
+  "generated_at_utc": "2026-12-25T21:10:00Z",
+  "what": "Instagram reel brought to the channel craft bar with a real re-render: 4/7 -> 7/7, craft bar at_bar 1/5 -> 2/5.",
+  "defects_fixed": [
+    {
+      "defect": "the tracked reel was stale",
+      "evidence": "instagram/production/rendered/IG-DAILY-LATEST.mp4 was 30 fps 19.5 s while scripts/ig_framebyframe_engine.py had been rendering at FPS=60; the bar kept scoring the old picture",
+      "fix": "re-rendered the same 8 painted poses at 60 fps (1170 frames) from instagram/production/keyframes/ig-healing-paperboat-01/scenes.json"
+    },
+    {
+      "defect": "no free voice blocked the whole reel",
+      "evidence": "render refused with 'dialogue voice unavailable: man' (edge-tts needs network, blocked in this sandbox); 3 of 8 scenes carry voice lines",
+      "fix": "opt-in allow_caption_only fallback: the line ships as its on-screen caption and is recorded as caption_only -- never as spoken audio; default stays fail-closed"
+    },
+    {
+      "defect": "a finished audio performance would have been lost by a re-render",
+      "fix": "reused_audio re-muxes the existing finished track, so the picture is rebuilt at 60 fps while the recorded voice/music master stays as rendered"
+    },
+    {
+      "defect": "the render stack could not be installed at all",
+      "evidence": "requirements-render.txt asked for scipy>=1.18.1 and numpy>=2.5.5 while PyPI tops out at 1.17.1 / 2.4.6 -> 'No matching distribution found'",
+      "fix": "floors corrected to scipy>=1.14,<2 and numpy>=2.0,<3; pip install --dry-run -r requirements-render.txt and -r requirements-test.txt both resolve"
+    },
+    {
+      "defect": "1080p60 at CRF 18 broke the repo's own snapshot budget",
+      "evidence": "22.05 MB at CRF 18 and 12.45 MB at CRF 23 against snapshot_budget_gate max_file_bytes 10,000,000",
+      "fix": "CRF default 26 -> 8.64 MB for the same reel; measured motion unchanged"
+    }
+  ],
+  "before": {
+    "fps": 30.0,
+    "duration_seconds": 19.5,
+    "median_motion": 1.697,
+    "p10_motion": 0.66,
+    "frozen_window_ratio": 0.321,
+    "depth_contrast_std": 37.44,
+    "integrated_lufs": -14.2,
+    "cuts_per_minute": 24.62,
+    "size_mb": 1.52,
+    "criteria": "4/7",
+    "verdict": "BELOW_BAR",
+    "failures": [
+      "fps: 30.0 < 60",
+      "median_motion: 1.697 < 2.0",
+      "frozen_windows: 0.321 > 0.1"
+    ]
+  },
+  "after": {
+    "fps": 60.0,
+    "duration_seconds": 19.5,
+    "median_motion": 2.608,
+    "p10_motion": 2.121,
+    "frozen_window_ratio": 0.0,
+    "depth_contrast_std": 37.76,
+    "integrated_lufs": -14.2,
+    "cuts_per_minute": 24.62,
+    "shots": 8,
+    "width": 1080,
+    "height": 1920,
+    "size_mb": 8.64,
+    "criteria": "7/7",
+    "verdict": "PASS",
+    "failures": [],
+    "render": "scripts/ig_framebyframe_engine.render(scenes ig-healing-paperboat-01, 60 fps, crf 26, reused_audio=previous finished track)",
+    "media_qc": "ch2_render_technical_qc.evaluate_channel_media_qc -> ok true, failures []",
+    "manifest": "instagram/production/first-post-manifest.json re-bound: sha256 6c50b2d27604..., bytes 8636947, fps 60.0, frames 1170"
+  },
+  "craft_bar_report": {
+    "file": "state/channel-craft-bar-20261225.json",
+    "at_bar": [
+      "ch3",
+      "instagram"
+    ],
+    "below_bar": [
+      "ch2",
+      "facebook"
+    ],
+    "unmeasurable": [
+      "ch1"
+    ],
+    "note": "ch2 and facebook still need a 60 fps rebuild; ch1 has no tracked artifact yet"
+  },
+  "guards": [
+    "tests/test_instagram_rate_and_motion.py (9 tests: engine rate, encoder budget, tracked reel fps/size, caption-only honesty, requirement floors)"
+  ],
+  "bar": {
+    "style": "Instagram Memory Flix - painterly 2.5D memory POV, one colour script per mood, dialogue optional",
+    "artifact": "instagram/production/rendered/IG-DAILY-LATEST.mp4",
+    "fps_min": 60,
+    "median_motion_min": 2.0,
+    "frozen_ratio_max": 0.1,
+    "audio_required": true,
+    "integrated_lufs_target": [
+      -16,
+      -12
+    ],
+    "duration_seconds": [
+      10,
+      90
+    ],
+    "cuts_per_minute_min": 6,
+    "draft": "instagram/production/drafts/IG-DAILY-LATEST.json"
+  },
+  "not_claimed": [
+    "no voice was synthesized: the reel ships with its previously rendered audio master, dialogue lines are captions",
+    "authorizes_publish stays false; publishing is owner-gated",
+    "ch2 and facebook are untouched and still below their bars"
+  ]
+}

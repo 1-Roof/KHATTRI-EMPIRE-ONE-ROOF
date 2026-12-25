@@ -3283,7 +3283,7 @@
       "tests": [
         "test_ig_native_60fps.py",
         "test_instagram_cinema_and_resumable.py",
-        "test_instagram_readiness_gate.py"
+        "test_instagram_rate_and_motion.py"
       ]
     },
     {
@@ -4947,8 +4947,8 @@
       "status": "LIVE",
       "tests": [
         "test_analytics_import_safety.py",
-        "test_owner_status_view.py",
-        "test_snapshot_budget_gate.py"
+        "test_ch3_cinema_fps.py",
+        "test_instagram_rate_and_motion.py"
       ]
     },
     {

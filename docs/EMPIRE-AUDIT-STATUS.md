@@ -1910,3 +1910,36 @@ Yani CH2 **code se nahi, evidence se** band hai: teen gate, teeno owner/human. I
 **Evidence:** `state/agent-registration-20261225.json` (before/after, per-agent 46 rows with artifacts), `state/ch3-cinema-60fps-20261225.json` (revert history + bar measurement).
 
 **Imaandaari:** registration ka matlab "agent registered + bounded + evidence" hai, **autonomous execution ka dawa nahi** (`execution_scope=REGISTRATION_AND_BOUNDS_ONLY_NOT_INDEPENDENT_AGENT_EXECUTION`); 322-role roster target hierarchy hi rehta hai (presence ≠ execution). Publish band, koi score cell forge nahi kiya.
+
+---
+
+## 9.22 — Run 41 (2026-12-25): Instagram apne craft bar par (4/7 → 7/7), craft bar 1/5 → 2/5
+
+**Owner ka pending item:** Instagram ka reel slideshow jaisa tha ("hilna-dulna kam"). Measured, guess nahi.
+
+**Defect jo mile (teen, sab gine hue):**
+1. **Artifact stale tha** — tracked `IG-DAILY-LATEST.mp4` **30 fps / 19.5 s** tha, jabki `scripts/ig_framebyframe_engine.py` ka `FPS` pehle se **60** hai. Bar purani picture ko score kar raha tha.
+2. **Ek line ke liye poora reel block** — 8 scenes mein 3 par `voice` hai; edge-tts ko network chahiye (sandbox par blocked) → render `dialogue voice unavailable: man` par marta tha. Ab **opt-in `allow_caption_only`**: line **on-screen caption** ban jaati hai aur metadata mein `caption_only` likha jaata hai — **kabhi "spoken" nahi** kehlati; default behaviour wahi fail-closed hai.
+3. **Render stack hi install nahi hota tha** — `requirements-render.txt` mein `scipy>=1.18.1` aur `numpy>=2.5.5` maange gaye the, PyPI par sabse naya **1.17.1 / 2.4.6** hai → `No matching distribution found`. Floors `scipy>=1.14,<2`, `numpy>=2.0,<3` kiye; `pip install --dry-run -r requirements-render.txt` **resolve** ho raha hai.
+
+**Fix aur proof:** same 8 painted poses **60 fps (1170 frames)** par re-render, `reused_audio` se pehla finished audio master wapas mux (voice/music performance bachi rahi, sirf picture dobara bani). Pehla 60 fps render **22.05 MB** tha → `snapshot_budget_gate` RED (limit 10,000,000). CRF 23 = 12.45 MB, **CRF 26 = 8.64 MB** — budget andar, motion same.
+
+| | pehle | ab |
+|---|---|---|
+| fps | 30.0 | **60.0** |
+| median_motion | 1.697 | **2.608** |
+| p10_motion | 0.66 | **2.121** |
+| frozen windows | 0.321 | **0.0** |
+| LUFS | −14.2 | −14.2 |
+| cuts/min | 24.62 | 24.62 |
+| bar | **4/7 BELOW_BAR** | **7/7 PASS** |
+
+`ch2_render_technical_qc` → ok; `instagram_first_post_manifest` re-bound (sha256 `6c50b2d2…`, bytes 8,636,947, fps 60, frames 1170).
+
+**Craft bar ab:** `at_bar: ["ch3", "instagram"]` (1/5 → **2/5**), below: ch2 + facebook (dono ko 60 fps rebuild chahiye), unmeasurable: ch1 (koi tracked artifact nahi).
+
+**Guards:** `tests/test_instagram_rate_and_motion.py` — 9 tests (engine rate 60 = bar, CRF budget band, tracked reel fps + ≤10 MB, `caption_only` honesty with fail-closed control, requirement floors installable).
+
+**Evidence:** `state/instagram-at-bar-20261225.json`, `state/channel-craft-bar-20261225.json`.
+
+**Imaandaari:** koi voice synthesize nahi ki (pehla audio master reuse hua, dialogue lines captions hain), koi publish nahi (`authorizes_publish:false`), ch2/facebook ko chhua nahi — woh apne bar se neeche hain aur agle run ka kaam hain.

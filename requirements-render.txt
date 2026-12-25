@@ -28,7 +28,7 @@ gTTS>=2.5.4
 # The floor is the current verified baseline; numpy 2.5.x itself requires
 # Python 3.12+, so 3.10/3.11 are outside the supported interpreter range
 # (the previous exact pin, numpy==2.4.6, already required 3.12+).
-numpy>=2.5.5,<3
+numpy>=2.0,<3  # was >=2.5.5,<3: PyPI stops at 2.4.6, so the pin could never resolve (found 2026-12-25 while installing the render stack).
 pillow>=13.0.0
 imageio-ffmpeg==0.8.2
-scipy>=1.18.1,<2
+scipy>=1.14,<2  # was >=1.18.1,<2: no such release exists on PyPI (the index stops at 1.17.1), so a fresh install could never resolve it -- found when the IG painted reel refused to render for a missing scipy.signal (2026-12-25).

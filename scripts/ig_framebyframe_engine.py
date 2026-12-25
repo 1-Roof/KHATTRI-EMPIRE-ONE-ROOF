@@ -42,6 +42,11 @@ AMBIENT_WAVE = 7.2      # additive luma of the travelling light wave
 AMBIENT_MOTES_GAIN = 34.0  # additive luma at the centre of a dust mote
 AMBIENT_MOTES = 18      # rising dust motes
 SIZE = (1080, 1920)  # IG reels
+# Encoder quality. The same 1080x1920/60 fps 19.5 s reel measured 22.05 MB at CRF 18
+# and 12.45 MB at CRF 23 -- both over the repo's own snapshot_budget_gate
+# (max_file_bytes 10,000,000). CRF 26 lands it at 8.64 MB with the painterly plate
+# and the measured motion intact (median 2.8, frozen 0.0), so that is the default.
+CRF = 26
 
 
 def _load(path: Path) -> Image.Image:
@@ -289,16 +294,33 @@ def _seconds(clip: Path) -> float:
     return int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3])
 
 
-def _dialogue(scenes: list[dict], folders: list[Path], work: Path) -> tuple[dict[int, Path], list[str]]:
-    """Clip for every scene that speaks: a recorded file, or {"line", "speaker"} spoken now."""
+def _dialogue(scenes: list[dict], folders: list[Path], work: Path,
+              allow_caption_only: bool = False) -> tuple[dict[int, Path], list[str]]:
+    """Clip for every scene that speaks: a recorded file, or {"line", "speaker"} spoken now.
+
+    `allow_caption_only` (opt-in, never a default) covers the machines where no free
+    voice answers at all — a locked-down sandbox or a CI runner without network. The
+    line is then shown as the scene's on-screen caption and recorded as
+    ``caption_only`` so no caller can ever report it as spoken audio. Without the
+    flag the old fail-closed behaviour stands: a speaking scene never goes out mute.
+    """
     clips, providers = {}, []
     for i, sc in enumerate(scenes):
         voice = sc.get("voice")
         if not voice:
             continue
         if isinstance(voice, dict):
-            clips[i] = work / f"_line{i}.mp3"
-            providers.append(_speak(str(voice["line"]), str(voice["speaker"]), clips[i]))
+            clip = work / f"_line{i}.mp3"
+            try:
+                clips[i] = clip
+                providers.append(_speak(str(voice["line"]), str(voice["speaker"]), clip))
+            except Exception:  # noqa: BLE001 - no free voice answered
+                if not allow_caption_only:
+                    raise
+                clips.pop(i, None)
+                providers.append("caption_only")
+                print(f"[ig_framebyframe] scene {i}: no voice, line stays a caption",
+                      file=sys.stderr)
         else:
             clips[i] = folders[i] / str(voice)
             if not clips[i].is_file():
@@ -411,10 +433,20 @@ def _ambient_light(fr: np.ndarray, t: int) -> np.ndarray:
 
 
 def render(frames: list[Path], holds: list[float], bounce: bool, out: Path,
-           scenes: list[dict] | None = None) -> dict:
+           scenes: list[dict] | None = None, *,
+           allow_caption_only: bool = False,
+           reused_audio: Path | None = None,
+           crf: int = CRF) -> dict:
     """Render the poses. `scenes` optionally gives one dict per pose with
     caption, caption_top, xfade, rain, ripple_top, lamp [x, y], steam [x, y],
-    sway, float (see _Afloat) and voice."""
+    sway, float (see _Afloat) and voice.
+
+    `allow_caption_only` lets a speaking scene ship with its line as an on-screen
+    caption when no free voice answers (recorded as ``caption_only``, never as
+    speech). `reused_audio` re-muxes an already-finished audio track — used to
+    re-render the same reel at the current frame rate without losing the voice
+    performance that was recorded when the track was first produced.
+    """
     scenes = list(scenes or [{} for _ in frames])
     if not len(frames) == len(holds) == len(scenes):
         raise ValueError("frames, holds and scenes must have the same length")
@@ -424,7 +456,11 @@ def render(frames: list[Path], holds: list[float], bounce: bool, out: Path,
         scenes = scenes + scenes[-2::-1]
     cache = {p: np.asarray(_load(p), dtype=np.float32) for p in set(frames)}
     out.parent.mkdir(parents=True, exist_ok=True)
-    clips, providers = _dialogue(scenes, [p.parent for p in frames], out.parent)
+    if reused_audio is not None:
+        clips, providers = {}, []
+    else:
+        clips, providers = _dialogue(scenes, [p.parent for p in frames], out.parent,
+                                     allow_caption_only=allow_caption_only)
     # A pose stays until its line has been spoken.
     holds = [max(h, 8 / FPS + _seconds(clips[i]) + 0.35) if i in clips else h for i, h in enumerate(holds)]
     afloat = [_Afloat(sc["float"], p.parent, h) if sc.get("float") else None
@@ -472,7 +508,7 @@ def render(frames: list[Path], holds: list[float], bounce: bool, out: Path,
     proc = subprocess.Popen(
         [_ffmpeg(), "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
          "-s", f"{SIZE[0]}x{SIZE[1]}", "-r", str(FPS), "-i", "-", "-an",
-         "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+         "-c:v", "libx264", "-preset", "medium", "-crf", str(int(crf)),
          "-pix_fmt", "yuv420p", str(silent)], stdin=subprocess.PIPE)
     t = 0
     for i, hold in enumerate(counts):
@@ -503,11 +539,30 @@ def render(frames: list[Path], holds: list[float], bounce: bool, out: Path,
     from scripts.ig_reel_finisher import make_bed  # noqa: WPS433
 
     dur = total / FPS
+    ff = _ffmpeg()
+    caption_only_lines = sum(1 for p in providers if p == "caption_only")
+    if reused_audio is not None:
+        # Same reel, same performance, current frame rate: the finished audio
+        # track is kept and only the picture is rebuilt.
+        source = Path(reused_audio)
+        if not source.is_file():
+            raise RuntimeError(f"reused audio missing: {source}")
+        done = subprocess.run(
+            [ff, "-y", "-v", "error", "-i", str(silent), "-i", str(source),
+             "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+             "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+             "-movflags", "+faststart", "-shortest", str(out)],
+            capture_output=True, timeout=900)
+        if done.returncode != 0:
+            raise RuntimeError(done.stderr.decode()[-600:])
+        silent.unlink(missing_ok=True)
+        _decode_verify(out)
+        return {"duration_seconds": round(dur, 3), "dialogue": providers,
+                "audio": "reused_source", "audio_source": str(source),
+                "caption_only_lines": caption_only_lines}
     bed = make_bed(dur, "soft_piano_lofi")
     rain_wav = out.parent / "_rain.wav"
     _synth_rain(rain_wav, dur)
-
-    ff = _ffmpeg()
     # Optional in-scene dialogue ("voice" on a scene, see _dialogue): a character
     # speaks inside the scene over a ducked music bed, starting a few frames
     # after the pose lands. Scenes without it keep the plain bed+rain mix.
@@ -605,7 +660,9 @@ def render(frames: list[Path], holds: list[float], bounce: bool, out: Path,
     for clip in out.parent.glob("_line*.mp3"):
         clip.unlink(missing_ok=True)
     _decode_verify(out)
-    return {"duration_seconds": round(dur, 3), "dialogue": providers}
+    return {"duration_seconds": round(dur, 3), "dialogue": providers,
+            "audio": "generated_bed_and_rain",
+            "caption_only_lines": caption_only_lines}
 
 
 def _synth_rain(path: Path, dur: float) -> None:

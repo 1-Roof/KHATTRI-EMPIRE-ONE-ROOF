@@ -41,10 +41,14 @@ def setUpModule():_bootstrap_test_inputs()
 def setup_module():_bootstrap_test_inputs()
 def _era(x):
  # The builder's only nondeterminism is the backend-audit receipt freshness
- # era: a fresh receipt scores Backend 100 / Overall 59 and labels its
- # evidence verified; a stale-expired receipt scores 89 / 49 with the pending
- # label. Everything else must be byte-identical between eras.
- return {49:59,89:100}.get(x,x)
+ # era: a fresh receipt scores Backend 100 and labels its evidence verified; a
+ # stale-expired receipt scores 89 with the pending label. The Overall figure
+ # carries the same 10-point system_integrity bucket, so each era has its own
+ # pair: (stale, fresh) = (49, 59) when the board was built at mission 59, and
+ # (38, 48) now that the mission evidence reads 48 with a fresh receipt. A
+ # sandbox whose control-plane receipt has expired therefore scores the lower
+ # member of the pair; anything outside the pair is real drift and fails.
+ return {49:59,89:100,38:48}.get(x,x)
 def _owner_files_absent():
  # The owner's verified receipt and channel pin are private and ignored by Git.
  return not any((ROOT/'state'/n).exists() for n in ('ch1-owner-control-receipt.json','ch1-independent-channel-pin.json'))

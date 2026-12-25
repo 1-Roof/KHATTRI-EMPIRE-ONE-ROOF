@@ -19,7 +19,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --1 | Quality bars and minimum standards | PRESENT_UNVERIFIED | matched 6x e.g. empire_capability_audit.py:116 |
 | --2 | Quality and capability tiers | PRESENT_UNVERIFIED | exists: config/ultimate-extreme-god-tier.json |
 | --3 | Production, review, publishing gates | WORKING | 71 gate/lock modules present incl. quality_mandate_gate, publish_lock_publisher |
-| --4 | Guards against unsafe actions | PARTIAL | pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.00s |
+| --4 | Guards against unsafe actions | PARTIAL | pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.01s |
 | --5 | Publishing, trading, security locks | PARTIAL | publish-lock field locked=None; trading_stance paper-only + owner_go gate present |
 | --6 | Owner rules and channel-specific directions | PRESENT_UNVERIFIED | exists: docs/OWNER-COMPLETE-DIRECTION-2026-12-20.md |
 | --7 | Explicit bans | PRESENT_UNVERIFIED | exists: config/mistake-rules.json |
@@ -62,7 +62,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --44 | Least-privilege access | PRESENT_UNVERIFIED | exists: config/owner-publish-lock.json |
 | --45 | Intended-use licence verification | PRESENT_UNVERIFIED | exists: docs/rights/canon.md |
 | --46 | Asset source and rights provenance | PRESENT_UNVERIFIED | exists: docs/rights/ |
-| --47 | Version history and preservation | WORKING | git history intact: e3e87e27 CH1 long-form scripts at the channel bar, and the writer stops claiming a length it cannot reach |
+| --47 | Version history and preservation | WORKING | git history intact: d2e7a1bb Register all 46 running channel agents + restore CH3 60 fps (run 40) |
 | --48 | Protection of approved originals | PRESENT_UNVERIFIED | matched 19x e.g. autocut.py:60 |
 | --49 | Copy-based creative work | PRESENT_UNVERIFIED | matched 7x e.g. ch1_ep001_probe.py:2 |
 | --50 | Detection of character/direction drift | PARTIAL | 5 drift/continuity modules; behavioral detection depth UNVERIFIED (T3 lesson applies) |
@@ -101,10 +101,10 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --8 | Evidence-based handoff/continuation after interruptions | WORKING | session-memory handoff discipline verified this session: interrupted turns resumed exact pending state (render process continued; no rebuild) |
 | --9 | Identification of stale/abandoned/deferred tasks | PRESENT_UNVERIFIED | exists: scripts/adhura_audit.py |
 | --10 | Automatic reassignment where authorized | NA | Single-agent sandbox — no agent pool to reassign; covered by monitoring/handoff duty |
-| --11 | Timeouts for hanging actions | PRESENT_UNVERIFIED | matched 382x e.g. archive_provenance_gate.py:25 |
-| --12 | Safe cancellation/cleanup of interrupted work | PRESENT_UNVERIFIED | matched 145x e.g. analytics_import.py:151 |
+| --11 | Timeouts for hanging actions | PRESENT_UNVERIFIED | matched 383x e.g. archive_provenance_gate.py:25 |
+| --12 | Safe cancellation/cleanup of interrupted work | PRESENT_UNVERIFIED | matched 146x e.g. analytics_import.py:151 |
 | --13 | Checkpoints for long work to resume | PARTIAL | audio bed cached pre-encode in rig; frame-level checkpointing not implemented (render restart = full re-run) |
-| --14 | Controlled concurrency | PRESENT_UNVERIFIED | matched 1718x e.g. agent_authority_gate.py:5 |
+| --14 | Controlled concurrency | PRESENT_UNVERIFIED | matched 1719x e.g. agent_authority_gate.py:5 |
 | --15 | Resource limits | PRESENT_UNVERIFIED | exists: config/owner-intervention-budget.json |
 | --16 | Detection of partial/corrupt outputs | PARTIAL | decode-verification step used on every delivery encode (v23/v3/v4 deliveries all decode-verified before upload) |
 | --17 | Safe handling of service/network failures | PRESENT_UNVERIFIED | matched 79x e.g. autonomy_control_gate.py:66 |
