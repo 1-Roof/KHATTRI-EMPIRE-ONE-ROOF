@@ -1,10 +1,10 @@
 {
  "schema": "EMPIRE_GATE_SWEEP_V1",
- "generated_at_utc": "2026-12-24T21:54:34+00:00",
+ "generated_at_utc": "2026-12-25T00:06:28+00:00",
  "found": 120,
  "counts": {
-  "PASS": 80,
-  "FAIL": 8,
+  "PASS": 79,
+  "FAIL": 9,
   "UNWIRED": 1,
   "ELSEWHERE": 16,
   "RETIRED": 4,
@@ -99,8 +99,11 @@
   {
    "gate": "canon_continuity_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.3,
-   "verdict": "PASS"
+   "seconds": 0.2,
+   "verdict": "FAIL",
+   "reason": "exit=1: canon registry invalid, ambiguous, overwritten, unsafe or inconsistent with existing contracts",
+   "maker": "one_roof_core",
+   "checker": "security_gatekeeper"
   },
   {
    "gate": "ch1_control_gate",
@@ -147,7 +150,7 @@
   {
    "gate": "ch2_automated_animatic_qc",
    "lane": "CH2_TOONBAAZI",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -287,7 +290,7 @@
   {
    "gate": "dependency_review_baseline",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -320,7 +323,7 @@
   {
    "gate": "empire_capability_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 10.4,
+   "seconds": 11.2,
    "verdict": "PASS"
   },
   {
@@ -344,7 +347,7 @@
   {
    "gate": "ep01_active_preflight",
    "lane": "CH2_TOONBAAZI",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -410,7 +413,7 @@
   {
    "gate": "free_local_preflight",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 28.0,
+   "seconds": 38.2,
    "verdict": "PASS"
   },
   {
@@ -497,7 +500,7 @@
   {
    "gate": "overall_empire_score",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 42.5,
+   "seconds": 44.5,
    "verdict": "PASS"
   },
   {
@@ -573,7 +576,7 @@
   {
    "gate": "publish_gate_drift_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 2.3,
+   "seconds": 2.1,
    "verdict": "PASS"
   },
   {
@@ -609,7 +612,7 @@
   {
    "gate": "resume_ledger_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.3,
+   "seconds": 0.4,
    "verdict": "PASS"
   },
   {
@@ -669,7 +672,7 @@
   {
    "gate": "snapshot_budget_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 1.1,
+   "seconds": 1.2,
    "verdict": "PASS"
   },
   {
@@ -687,7 +690,7 @@
   {
    "gate": "strict_line_progression_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.5,
+   "seconds": 0.6,
    "verdict": "FAIL",
    "reason": "exit=1: contract Golu identity drift; Golu identity differs from owner casting lock; Golu exact take was silently selected",
    "maker": "one_roof_core",
@@ -696,7 +699,7 @@
   {
    "gate": "supreme_v1_system_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.2,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -726,7 +729,7 @@
   {
    "gate": "ultimate_workboard_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 1.5,
+   "seconds": 2.3,
    "verdict": "PASS"
   },
   {
