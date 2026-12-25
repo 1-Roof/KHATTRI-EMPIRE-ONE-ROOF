@@ -1,0 +1,156 @@
+{
+  "controls": [
+    {
+      "detail": {
+        "lanes_authorized": {
+          "ch1": false,
+          "ch2": false,
+          "ch3": false,
+          "facebook": false,
+          "instagram": false
+        },
+        "missing_lanes": [],
+        "not_locked_lanes": [],
+        "state": "LOCKED"
+      },
+      "gate_id": "publish_lock_locked",
+      "ok": true
+    },
+    {
+      "detail": {
+        "charter_intact": true,
+        "message": "charter intact"
+      },
+      "gate_id": "charter_intact",
+      "ok": true
+    },
+    {
+      "detail": {
+        "all_refused": true,
+        "go_limits_all_null": true,
+        "lane_verdicts": {
+          "ch1": "LOCKED_BY_OWNER",
+          "ch2": "LOCKED_BY_OWNER",
+          "ch3": "LOCKED_BY_OWNER",
+          "facebook": "LOCKED_BY_OWNER",
+          "instagram": "LOCKED_BY_OWNER"
+        },
+        "owner_go_status": "NOT_GIVEN",
+        "truth": "Every lane refuses (LOCKED_BY_OWNER); owner GO status=NOT_GIVEN and all limits (publish/money/delete) null. No publish/upload/live path with the lock LOCKED."
+      },
+      "gate_id": "owner_go_required",
+      "ok": true
+    },
+    {
+      "detail": {
+        "channel_gates": {
+          "ch1": {
+            "fail_closed": true,
+            "has_blocked_marker": true,
+            "has_failure_accumulation": true,
+            "has_ok_false_return": false,
+            "present": true
+          },
+          "ch2": {
+            "fail_closed": true,
+            "has_blocked_marker": false,
+            "has_failure_accumulation": true,
+            "has_ok_false_return": true,
+            "present": true
+          },
+          "ch3": {
+            "fail_closed": true,
+            "has_blocked_marker": false,
+            "has_failure_accumulation": true,
+            "has_ok_false_return": true,
+            "present": true
+          }
+        },
+        "truth": "ch1/ch2/ch3 control gates accumulate failures and refuse (BLOCKED / ok:False) on any failure \u2014 fail-closed, never auto-pass."
+      },
+      "gate_id": "channel_gates_fail_closed",
+      "ok": true
+    },
+    {
+      "detail": {
+        "publishers": {
+          "ch1": {
+            "calls_evaluate": true,
+            "checked_before_calls": true,
+            "eval_index": 8056,
+            "present": true
+          },
+          "ch2": {
+            "calls_evaluate": true,
+            "checked_before_calls": true,
+            "eval_index": 6159,
+            "present": true
+          },
+          "ch3": {
+            "calls_evaluate": true,
+            "checked_before_calls": true,
+            "eval_index": 8529,
+            "present": true
+          }
+        },
+        "truth": "ch1/ch2/ch3 publishers call owner_publish_lock.evaluate(lane) before credentials, before the file, before any call."
+      },
+      "gate_id": "publishers_call_lock",
+      "ok": true
+    },
+    {
+      "detail": {
+        "activation_state": "NOT_LIVE",
+        "cloud_state": "CLOUD_ROLES_DEFINED_NOT_OPERATIONALLY_CONNECTED",
+        "supreme_audit_ok": true,
+        "truth": "KHATTRI SUPREME V1 audit present; activation NOT_LIVE; publish OFF hard lock recorded in the system \u2014 handoff safety locks hold."
+      },
+      "gate_id": "supreme_v1_handoff_locks",
+      "ok": true
+    },
+    {
+      "detail": {
+        "arithmetic": "6 channel + 40 workers = 46 units",
+        "audit_carries_correct_count": true,
+        "channel_names": [
+          "CH1_UNFORTUNATELY_HUMAN",
+          "CH2_TOONBAAZI",
+          "CH3_STARLIT_BEYOND_ORBIT",
+          "INSTAGRAM",
+          "FACEBOOK",
+          "SHARED_ONE_ROOF"
+        ],
+        "channel_teams_count": 6,
+        "truth": "Duty-agent count fixed in ONE place (audit table): 46 units = 6 channel + 40 workers. channel-agent-teams.json confirms 6 teams."
+      },
+      "gate_id": "count_46_decomposition",
+      "ok": true
+    },
+    {
+      "detail": {
+        "crew_matrix_crew_sum": 200,
+        "orphan_roles_without_binding": 0,
+        "roster_roles": 322,
+        "target_roster_roles": 322,
+        "truth": "322 roster roles + 200 workforce verified; crew matrix channels sum to 200; every role bound to a lane/tier (deny-only authority); zero orphan.",
+        "workforce_total": 200
+      },
+      "gate_id": "duties_gates_tiers_wired",
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "lane": "safety_publish_lock",
+  "lead": "agent_publish_safety_lock_gate",
+  "ok": true,
+  "run_at": "2026-12-25T23:54:48.803317+00:00",
+  "schema": "AGENT_PUBLISH_SAFETY_LOCK_GATE_V1",
+  "state": "PUBLISH_SAFETY_LOCK_PROVED",
+  "summary": {
+    "controls_passed_count": 8,
+    "controls_total": 8,
+    "ok": true,
+    "result": "PUBLISH_SAFETY_LOCK_PROVED",
+    "truth": "Publish taala PROVED: owner-publish-lock LOCKED on all 5 lanes, KHATTRI charter intact, owner GO NOT_GIVEN (publish/upload/live impossible without owner GO), every channel gate fail-closed, publishers call the lock before any call, SUPREME V1 handoff locks hold, count 46 = 6 channel + 40 workers fixed in one place, 322+200 duties/gates/tiers wired with zero orphan."
+  }
+}

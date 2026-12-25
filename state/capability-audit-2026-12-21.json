@@ -38,7 +38,7 @@
       "name": "Production, review, publishing gates",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "73 gate/lock modules present incl. quality_mandate_gate, publish_lock_publisher"
+      "evidence": "74 gate/lock modules present incl. quality_mandate_gate, publish_lock_publisher"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -46,7 +46,7 @@
       "name": "Guards against unsafe actions",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -390,7 +390,7 @@
       "name": "Version history and preservation",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "git history intact: d2350ef5 chore(evidence): stage deletion of superseded agent gate evidence files"
+      "evidence": "git history intact: bf401095 chore(evidence): stage deletion of superseded agent gate evidence files"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -726,7 +726,7 @@
       "name": "Controlled concurrency",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 1903x e.g. agent_authority_gate.py:5"
+      "evidence": "matched 1920x e.g. agent_authority_gate.py:5"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -838,7 +838,7 @@
       "name": "Tests for changed + related paths",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.20s"
+      "evidence": "pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.34s"
     },
     {
       "checklist": "CHECKLIST-2",

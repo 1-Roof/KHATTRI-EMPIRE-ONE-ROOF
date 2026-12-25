@@ -99,6 +99,11 @@
     ]
    ]
   },
+    "agent_trading_registration_duties_gate": {
+      "kind": "run",
+      "args": [["--record"]],
+      "proves": "Trading-platform registration duties PROVED from evidence: 72 trading roles registered+bound, all 9 gates bound to real enforcement, receipt sources exist, paper-only lock (REAL_MONEY_ORDER_PATH_EXISTS=False) deny-only authority, market warehouse registered+accumulating, real money owner-gated no in-repo creds, zero orphan, tiers wired"
+    },
     "agent_publish_safety_lock_gate": {
       "kind": "run",
       "args": [["--record"]],
