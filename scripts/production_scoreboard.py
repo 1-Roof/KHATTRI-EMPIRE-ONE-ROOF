@@ -152,7 +152,8 @@ def _ch3_feed_blocker(root: Path) -> str:
     static line makes the scoreboard lie about a finished pending item.
     Reuse the dispatch layer's own wiring check (never a second definition
     of "wired"): when code + workflow are proven present, say what actually
-    remains (receipt validity, then independent source-truth review).
+    remains (receipt validity, then the hash-bound agent source review,
+    then human independent review + publish GO).
     Anything unprovable from this root falls back to the static text.
     """
     static = LANE_BLOCKERS["ch3"]["blocker"]
@@ -168,6 +169,14 @@ def _ch3_feed_blocker(root: Path) -> str:
     if not (wiring.get("code_present") and wiring.get("workflow_invokes_feed")):
         return static
     if wiring.get("live_fetch_verified"):
+        if wiring.get("agent_source_review_recorded"):
+            # An AI agent fetched the cited live source and compared the
+            # exact draft against it (state/ch3-agent-source-review.json,
+            # hash-bound). That is recorded agent evidence only: the CH3
+            # gates still keep fact_accuracy_verified false, and the human
+            # independent review + owner publish GO remain pending.
+            return ("live fetch verified; agent source review recorded vs live "
+                    "source, human independent review + publish GO pending")
         return ("fresh workflow fetch and citation coverage verified; independent "
                 "source truth review remains unverified")
     return ("feed code + scheduled workflow are wired; fresh fetch receipt "

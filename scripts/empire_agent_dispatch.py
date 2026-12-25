@@ -11,11 +11,13 @@ Usage: python3 scripts/empire_agent_dispatch.py [--fast]
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import subprocess
 import sys
 import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -114,6 +116,41 @@ def council(fast: bool) -> dict[str, Any]:
 
 
 # ---- channel teams --------------------------------------------------------
+def _ch3_agent_review_recorded(root: Path, draft_path: Path) -> bool:
+    """True only when a hash-bound AI-agent source review exists for this draft.
+
+    The review record (state/ch3-agent-source-review.json) is agent-side
+    evidence: the cited live source was fetched and compared by hand. It
+    never sets fact_accuracy_verified (the CH3 gates keep it false by
+    design) and never replaces the pending human independent review.
+    Binding is the draft byte hash — the same binding as the fetch
+    receipt — so a regenerated daily draft invalidates the old review.
+    """
+    try:
+        review = json.loads(
+            (root / "state" / "ch3-agent-source-review.json").read_text(encoding="utf-8"))
+        if not isinstance(review, dict):
+            return False
+        if review.get("schema") != "CH3_AGENT_SOURCE_REVIEW_V1":
+            return False
+        if review.get("verdict") != "SUPPORTED_BY_LIVE_SOURCE":
+            return False
+        if review.get("reviewer_type") != "AI_AGENT":
+            return False
+        if review.get("publish_authorized") is not False:
+            return False
+        if review.get("draft_sha256") != hashlib.sha256(draft_path.read_bytes()).hexdigest():
+            return False
+        reviewed = datetime.fromisoformat(
+            str(review.get("reviewed_at_utc", "")).replace("Z", "+00:00"))
+        if reviewed.tzinfo is None:
+            return False
+        age = datetime.now(timezone.utc) - reviewed.astimezone(timezone.utc)
+        return timedelta(minutes=-5) <= age <= timedelta(days=30)
+    except (OSError, ValueError, TypeError):
+        return False
+
+
 def ch3_feed_wiring(root: Path = ROOT) -> dict[str, Any]:
     """Check structural wiring plus a recent, exact-draft-bound workflow receipt."""
     try:
@@ -121,7 +158,8 @@ def ch3_feed_wiring(root: Path = ROOT) -> dict[str, Any]:
         workflow = (root / ".github" / "workflows" / "ch3-daily-produce.yml").read_text(encoding="utf-8")
     except OSError:
         return {"code_present": False, "workflow_invokes_feed": False,
-                "live_fetch_verified": False, "receipt_failures": ["feed code/workflow missing"]}
+                "live_fetch_verified": False, "agent_source_review_recorded": False,
+                "receipt_failures": ["feed code/workflow missing"]}
     code_present = "LIVE_FEEDS:" in feed_source and "def fetch_live_items(" in feed_source
     workflow_invokes = all(token in workflow for token in (
         "scripts/ch3_live_feed.py", "scripts/ch3_live_fetch_receipt.py",
@@ -140,6 +178,7 @@ def ch3_feed_wiring(root: Path = ROOT) -> dict[str, Any]:
         verification = {"ok": False, "failures": ["fresh workflow fetch receipt missing/invalid"]}
     return {"code_present": code_present, "workflow_invokes_feed": workflow_invokes,
             "live_fetch_verified": verification.get("ok") is True,
+            "agent_source_review_recorded": _ch3_agent_review_recorded(root, draft_path),
             "receipt_failures": verification.get("failures", [])}
 
 
@@ -189,10 +228,16 @@ def channel_teams(fast: bool) -> dict[str, Any]:
         if (feed_wiring["code_present"] and feed_wiring["workflow_invokes_feed"]
                 and "no live research feed wired" in str(ch3_row.get("blocker", ""))):
             if feed_wiring["live_fetch_verified"]:
-                ch3_row["blocker"] = (
-                    "fresh workflow fetch and citation coverage verified; independent "
-                    "source truth review remains unverified"
-                )
+                if feed_wiring.get("agent_source_review_recorded"):
+                    ch3_row["blocker"] = (
+                        "live fetch verified; agent source review recorded vs live "
+                        "source, human independent review + publish GO pending"
+                    )
+                else:
+                    ch3_row["blocker"] = (
+                        "fresh workflow fetch and citation coverage verified; independent "
+                        "source truth review remains unverified"
+                    )
             else:
                 ch3_row["blocker"] = (
                     "feed code + scheduled workflow are wired; fresh fetch receipt "
