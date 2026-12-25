@@ -697,20 +697,12 @@
   ],
   "ch1_published_not_in_executor_allowlist": [
     {
-      "video_id": "HgUTW3OpU6A",
-      "url": "https://www.youtube.com/watch?v=HgUTW3OpU6A",
-      "channel": "CH1 @unfortunatelyhuman_",
-      "before_status": "public (lane-a 2026-12-21)",
-      "after_status": "PENDING_OWNER_AUTHORISATION",
-      "quality_or_removal_reason": "duplicate-title pair \"The Shame of Needing\" (lane-a); full AV verification pending before any action"
-    },
-    {
       "video_id": "tN8YctRpBzs",
       "url": "https://www.youtube.com/watch?v=tN8YctRpBzs",
       "channel": "CH1 @unfortunatelyhuman_",
       "before_status": "public (lane-a 2026-12-21)",
       "after_status": "PENDING_OWNER_AUTHORISATION",
-      "quality_or_removal_reason": "duplicate-title pair \"The Shame of Needing\" (lane-a); full AV verification pending before any action"
+      "quality_or_removal_reason": "duplicate-title pair \"The Shame of Needing\" (lane-a); pair half HgUTW3OpU6A executed by lane run 51848883020 (Run 50); this ID still pending owner authorisation + full AV verification"
     }
   ],
   "ch2_foreign_handle_untouched": {
@@ -911,21 +903,21 @@
         "repo_path": "state/ch1-frame-evidence/strip-1.jpg",
         "drive_name": "state__ch1-frame-evidence__strip-1.jpg",
         "drive_id": "176_XWBhOrQFaBlTv00Nd9juTpsAg454c",
-        "md5": "20520c5f0a1b3285d31c479387b89359",
+        "md5": "59b3877b2f0d3c42d3864528fbfb7876",
         "boundary_class": "DIFF"
       },
       {
         "repo_path": "state/ch1-frame-evidence/strip-2.jpg",
         "drive_name": "state__ch1-frame-evidence__strip-2.jpg",
         "drive_id": "1W9czHc7femPGoE0L8a3Ht3u7dyKJL7Xq",
-        "md5": "5bd56d0690bf8f3e84d395ef8432892e",
+        "md5": "0ea0d2f4131078d046dee9e40e4c4f78",
         "boundary_class": "DIFF"
       },
       {
         "repo_path": "state/ch1-frame-evidence/strip-3.jpg",
         "drive_name": "state__ch1-frame-evidence__strip-3.jpg",
         "drive_id": "1vP1WKiNSbcb5hBNWU3PuXQOapRVI8gyg",
-        "md5": "55e163281908d733e87374be14b932e8",
+        "md5": "e0e1711c8b8c1ec098c1261ed4b9554b",
         "boundary_class": "DIFF"
       },
       {
@@ -942,14 +934,15 @@
         "md5": "1fae1db2e64c34db1ce5ad8630771a25",
         "boundary_class": "DIFF"
       }
-    ]
+    ],
+    "run50_restore_check": "Downloaded strip-1 from Drive (Run 49 bytes md5 20520c5f restored intact), caught repo churn on the 3 CH1 strips, refreshed those 3 Drive files in place (same IDs); Run 50 re-listing: all 10 folder md5s equal current repo md5s."
   },
   "gaps_and_blockers": [
     "TAL_WpzGQSq: executed attempt refused fail-closed (video_not_found_or_ambiguous, run 51847114409, 0 writes). Platform absence under pinned CH1 channel - channel lane to confirm in YouTube Studio (deleted vs wrong-channel). ID remains in executor allowlist; executor refuses safely if absent.",
     "sfgfzPJPLJ0: RESOLVED - added to executor TARGET_VIDEO_IDS by PR #895 (menu mismatch fixed); post-merge dispatch run 51848687130 found it already unlisted platform-side and receipted already_unlisted ok=true (2026-12-25T21:13:33Z).",
     "CH2 foreign @toonbaazi 19: owner identity confirmation pending since 2026-12-21; IDs not persisted in repo.",
     "CH3: ~60 enumerated, 17 IDs persisted; AV review + CH3 credential path pending channel lane.",
-    "CH1 duplicate pair HgUTW3OpU6A/tN8YctRpBzs: AV verification pending; not in executor allowlist.",
+    "CH1 duplicate pair: HgUTW3OpU6A executed by lane (run 51848883020, Run 50); tN8YctRpBzs still pending owner authorisation + AV verification.",
     "Public->private repo shift (Tier1/Tier2 media): consumers still read repo copies in CI sparse checkout; rewiring needs a CI Drive credential (owner secret) - design decision pending owner. Boundary precondition (fresh private copies) completed 2026-12-25 for the 10 DIFF/MISSING blobs.",
     "Repo skeleton: NOT an empty public skeleton (full empire tree). Emptying/replacing is owner-GO gated (section 5 of docs/EMPIRE-AUDIT-STATUS.md); LICENSE already PolyForm Strict 1.0.0."
   ],
@@ -961,8 +954,10 @@
     "ch3_candidate_ids_recorded": 17,
     "fresh_copies_uploaded": 10,
     "ch1_after_unlisted": 36,
-    "receipt_distinct_video_ids": 46,
-    "lane_executions_during_run_49": 2
+    "receipt_distinct_video_ids": 58,
+    "lane_executions_during_run_49": 2,
+    "lane_executions_during_run_50": 12,
+    "ch1_pending_not_allowlisted": 1
   },
   "lane_executions_during_run_49": [
     {
@@ -976,6 +971,140 @@
       "status": "unlisted",
       "ok": true,
       "note": "Executed by a lane workflow at 2026-12-25T21:08:51Z during the Run 49 window and committed to main; not part of executor TARGET_VIDEO_IDS (37) - recorded here so the register has zero stale gaps."
+    }
+  ],
+  "lane_executions_run_50": [
+    {
+      "video_id": "2zrlYXfqejs",
+      "url": "https://www.youtube.com/watch?v=2zrlYXfqejs",
+      "privacy_before": "public",
+      "privacy_after": "unlisted",
+      "status": "unlisted",
+      "ok": true,
+      "run_id": "51848124671",
+      "executed_at_utc": "2026-12-25T21:07:35.366067Z",
+      "receipt_file": "state/youtube-unlist-receipts/2zrlYXfqejs-51848124671.json"
+    },
+    {
+      "video_id": "APOrlUeXuxo",
+      "url": "https://www.youtube.com/watch?v=APOrlUeXuxo",
+      "privacy_before": "public",
+      "privacy_after": "unlisted",
+      "status": "unlisted",
+      "ok": true,
+      "run_id": "51848502907",
+      "executed_at_utc": "2026-12-25T21:10:49.702930Z",
+      "receipt_file": "state/youtube-unlist-receipts/APOrlUeXuxo-51848502907.json"
+    },
+    {
+      "video_id": "AUTDzFZeVZM",
+      "url": "https://www.youtube.com/watch?v=AUTDzFZeVZM",
+      "privacy_before": "public",
+      "privacy_after": "unlisted",
+      "status": "unlisted",
+      "ok": true,
+      "run_id": "51848678572",
+      "executed_at_utc": "2026-12-25T21:12:17.620266Z",
+      "receipt_file": "state/youtube-unlist-receipts/AUTDzFZeVZM-51848678572.json"
+    },
+    {
+      "video_id": "HgUTW3OpU6A",
+      "url": "https://www.youtube.com/watch?v=HgUTW3OpU6A",
+      "privacy_before": "public",
+      "privacy_after": "unlisted",
+      "status": "unlisted",
+      "ok": true,
+      "run_id": "51848883020",
+      "executed_at_utc": "2026-12-25T21:14:04.405495Z",
+      "receipt_file": "state/youtube-unlist-receipts/HgUTW3OpU6A-51848883020.json"
+    },
+    {
+      "video_id": "I-OjAdTl3rE",
+      "url": "https://www.youtube.com/watch?v=I-OjAdTl3rE",
+      "privacy_before": "public",
+      "privacy_after": "unlisted",
+      "status": "unlisted",
+      "ok": true,
+      "run_id": "51849061562",
+      "executed_at_utc": "2026-12-25T21:15:36.489812Z",
+      "receipt_file": "state/youtube-unlist-receipts/I-OjAdTl3rE-51849061562.json"
+    },
+    {
+      "video_id": "OTRPK6pNGJc",
+      "url": "https://www.youtube.com/watch?v=OTRPK6pNGJc",
+      "privacy_before": "public",
+      "privacy_after": "unlisted",
+      "status": "unlisted",
+      "ok": true,
+      "run_id": "51849271587",
+      "executed_at_utc": "2026-12-25T21:17:18.596575Z",
+      "receipt_file": "state/youtube-unlist-receipts/OTRPK6pNGJc-51849271587.json"
+    },
+    {
+      "video_id": "UPe3fPPZm6w",
+      "url": "https://www.youtube.com/watch?v=UPe3fPPZm6w",
+      "privacy_before": "public",
+      "privacy_after": "unlisted",
+      "status": "unlisted",
+      "ok": true,
+      "run_id": "51849446619",
+      "executed_at_utc": "2026-12-25T21:18:46.505341Z",
+      "receipt_file": "state/youtube-unlist-receipts/UPe3fPPZm6w-51849446619.json"
+    },
+    {
+      "video_id": "ViwePNy8wtk",
+      "url": "https://www.youtube.com/watch?v=ViwePNy8wtk",
+      "privacy_before": "public",
+      "privacy_after": "unlisted",
+      "status": "unlisted",
+      "ok": true,
+      "run_id": "51849658518",
+      "executed_at_utc": "2026-12-25T21:20:38.236754Z",
+      "receipt_file": "state/youtube-unlist-receipts/ViwePNy8wtk-51849658518.json"
+    },
+    {
+      "video_id": "X3BenDz7SBM",
+      "url": "https://www.youtube.com/watch?v=X3BenDz7SBM",
+      "privacy_before": "public",
+      "privacy_after": "unlisted",
+      "status": "unlisted",
+      "ok": true,
+      "run_id": "51849834645",
+      "executed_at_utc": "2026-12-25T21:22:02.152974Z",
+      "receipt_file": "state/youtube-unlist-receipts/X3BenDz7SBM-51849834645.json"
+    },
+    {
+      "video_id": "iEr9xmbFd3Y",
+      "url": "https://www.youtube.com/watch?v=iEr9xmbFd3Y",
+      "privacy_before": "public",
+      "privacy_after": "unlisted",
+      "status": "unlisted",
+      "ok": true,
+      "run_id": "51849978022",
+      "executed_at_utc": "2026-12-25T21:23:17.761014Z",
+      "receipt_file": "state/youtube-unlist-receipts/iEr9xmbFd3Y-51849978022.json"
+    },
+    {
+      "video_id": "kLoz-2VLOS8",
+      "url": "https://www.youtube.com/watch?v=kLoz-2VLOS8",
+      "privacy_before": "public",
+      "privacy_after": "unlisted",
+      "status": "unlisted",
+      "ok": true,
+      "run_id": "51850156551",
+      "executed_at_utc": "2026-12-25T21:24:52.760211Z",
+      "receipt_file": "state/youtube-unlist-receipts/kLoz-2VLOS8-51850156551.json"
+    },
+    {
+      "video_id": "nPEdTeUvea8",
+      "url": "https://www.youtube.com/watch?v=nPEdTeUvea8",
+      "privacy_before": "public",
+      "privacy_after": "unlisted",
+      "status": "unlisted",
+      "ok": true,
+      "run_id": "51850363598",
+      "executed_at_utc": "2026-12-25T21:26:32.208862Z",
+      "receipt_file": "state/youtube-unlist-receipts/nPEdTeUvea8-51850363598.json"
     }
   ]
 }
