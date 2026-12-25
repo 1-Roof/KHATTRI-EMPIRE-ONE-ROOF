@@ -203,6 +203,9 @@ class ScopedMetadataTests(unittest.TestCase):
         self.assertTrue(scoped.SCOPED_PATHS.isdisjoint(scoped.EXCLUDED_PATHS))
         self.assertTrue(scoped.CONTROL_PATHS <= scoped.SCOPED_PATHS)
         self.assertTrue(scoped.BOOTSTRAP_ALLOWED_CHANGES <= scoped.SCOPED_PATHS)
+        self.assertTrue(scoped.BOOTSTRAP_REMOVABLE_PATHS.isdisjoint(scoped.SCOPED_PATHS))
+        self.assertTrue(scoped.BOOTSTRAP_REMOVABLE_PATHS.isdisjoint(scoped.EXCLUDED_PATHS))
+        self.assertTrue(scoped.BOOTSTRAP_REMOVABLE_PATHS.isdisjoint(scoped.TEST_SUPPORT_PATHS))
         self.assertFalse(scoped.expected_document(self.identity)['protected_reads_authorized'])
         self.assertFalse(scoped.expected_document(self.identity)['history_blob_reads_authorized'])
         self.assertFalse(scoped.expected_document(self.identity)['youtube_publish_authorized'])
@@ -1387,7 +1390,25 @@ class ScopedMetadataTests(unittest.TestCase):
             # Bootstrap #859: Run 15 FB native cut + A/V wiring.
             'state/facebook-autopilot-state.json',
         }
+        expected_changes |= {
+            # Bootstrap #878: delete lane opened (Run 34); status row records it.
+            'docs/EMPIRE-AUDIT-STATUS.md',
+            'scripts/public_private_boundary_audit.py',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
+        self.assertEqual(scoped.BOOTSTRAP_REMOVABLE_PATHS, frozenset({
+            'proposed-dps/deeptrace-premium-dp.png',
+            'image-search/hardtoonz-animation-character-design-sty-2.jpg',
+            'image-search/hardtoonz-animation-character-design-sty-3.jpg',
+            'image-search/not-your-type-animation-youtube-channel--2.jpg',
+            'image-search/not-your-type-animation-youtube-channel--3.jpg',
+            'toonbaazi/colab/agent_secret_setter.ipynb',
+            'toonbaazi/colab/meta_iphone_token.ipynb',
+            'OVERALL-AUTO-AUDIT-STATUS.md',
+            'EXACT-HEAD-CONTROL-REVIEW-ATTESTATION.md',
+            'PINNED-PATH-POLICY-REVIEW-VERIFIED-METADATA.md',
+            'toonbaazi/colab/ch2_iphone_oauth_token.ipynb',
+        }))
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.
         ordered = sorted(expected_changes)

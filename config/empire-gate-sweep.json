@@ -294,6 +294,7 @@
   "wick_guard": {
    "kind": "tool",
    "why": "Library module: other scripts import it, it has no check of its own to run."
-  }
+  },
+  "public_private_boundary_audit": {"kind": "tool", "why": "Read-only public/private boundary inventory (Gate-A instrument, Run 25): compares HEAD media blobs against backup commit 069fe82b; exit 0 unless --strict. DIFF vs backup is expected after private SHIFT copies (Runs 27-29) live outside the backup tar, so it is inventoried, not run as a pass/fail gate."}
  }
 }

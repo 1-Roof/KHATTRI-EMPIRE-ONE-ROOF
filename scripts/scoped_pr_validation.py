@@ -54,16 +54,16 @@ CONTROL_PATHS = frozenset({
 # Single-use bootstrap. Only this exact pull_request identity may update scoped
 # controls and the identity-bearing files listed below.
 #
-# Re-pinned for PR #854: Honest workboard score, three tool checks, rollback and token plans.
-# No control loosening; publishing stays LOCKED by the owner file.
-BOOTSTRAP_PR = 859
+# Re-pinned for PR #880: ch2_iphone_oauth_token.ipynb deleted (verified dead).
+# Ordinary lane unchanged; publishing stays LOCKED by the owner file.
+BOOTSTRAP_PR = 880
 BOOTSTRAP_BRANCH = 'arena/d436ed1d-khattri-empire-one-roof'
-BOOTSTRAP_BASE = 'cea42b8ad74d8c24c33728f5a20acc4d4f4e043d'
+BOOTSTRAP_BASE = '97f37110cfc116f432bbf9a33999f873e1e3427a'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', 'ccc74375426e68d32a3d7988cac06ba4d3505d4b'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '97cfbb1c4ce4241a2c517f45b989e97160db44aa'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', '81b22512fcc034376f0a324e85aadd14fa77764d'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', '3b8ff92abdc163b75b7cd037f942fc11a10fe3a2'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '42c89b162f3f0134a9c963af5b886845e36c8fe1'),
     'config/scoped-pr-test-support.json': ('100644', 'blob', 'c9f6755cfb833eaa37a6100997b39cdc897eb85a'),
 }
@@ -638,7 +638,29 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'tests/test_facebook_readiness_gate.py',
     # Bootstrap #857: Run 13 CH3 handoff wired.
     'scripts/ch3_independent_review_handoff.py',
-    'tests/test_ch3_independent_review_handoff.py',
+    'tests/test_ch3_independent_review_handoff.py',    'docs/EMPIRE-AUDIT-STATUS.md',
+    'scripts/public_private_boundary_audit.py',
+
+})
+
+# Single-use removables for the currently pinned bootstrap PR only: these
+# paths are deleted by that PR (verified dead files; bytes preserved in git
+# history and the Drive backup). They are deliberately NOT in SCOPED_PATHS
+# (a deleted file cannot exist in the head tree) and are exempted from the
+# allowed<=SCOPED subset check at collection time. Ordinary PRs gain
+# nothing: their allowed set never contains these paths.
+BOOTSTRAP_REMOVABLE_PATHS = frozenset({
+    'proposed-dps/deeptrace-premium-dp.png',
+    'image-search/hardtoonz-animation-character-design-sty-2.jpg',
+    'image-search/hardtoonz-animation-character-design-sty-3.jpg',
+    'image-search/not-your-type-animation-youtube-channel--2.jpg',
+    'image-search/not-your-type-animation-youtube-channel--3.jpg',
+    'toonbaazi/colab/agent_secret_setter.ipynb',
+    'toonbaazi/colab/meta_iphone_token.ipynb',
+    'OVERALL-AUTO-AUDIT-STATUS.md',
+    'EXACT-HEAD-CONTROL-REVIEW-ATTESTATION.md',
+    'PINNED-PATH-POLICY-REVIEW-VERIFIED-METADATA.md',    'toonbaazi/colab/ch2_iphone_oauth_token.ipynb',
+
 })
 
 # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
@@ -1443,7 +1465,8 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'tests/test_facebook_readiness_gate.py',
     # Bootstrap #857: Run 13 CH3 handoff wired.
     'scripts/ch3_independent_review_handoff.py',
-    'tests/test_ch3_independent_review_handoff.py',
+    'tests/test_ch3_independent_review_handoff.py',    'scripts/public_private_boundary_audit.py',
+
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.
@@ -1613,7 +1636,12 @@ def is_bootstrap_identity(identity: Identity) -> bool:
 
 def allowed_changes_for_identity(identity: Identity) -> frozenset[str]:
     if is_bootstrap_identity(identity):
-        return BOOTSTRAP_ALLOWED_CHANGES | (PR790_PATHS if identity.number == PR790_PR else frozenset())
+        # Removable paths are deleted by the currently pinned bootstrap only;
+        # they never enter SCOPED_PATHS (a deleted file cannot exist there).
+        removables = (BOOTSTRAP_REMOVABLE_PATHS if identity.number == BOOTSTRAP_PR
+                      else frozenset())
+        return (BOOTSTRAP_ALLOWED_CHANGES | removables
+                | (PR790_PATHS if identity.number == PR790_PR else frozenset()))
     return SCOPED_PATHS - CONTROL_PATHS - PR790_PATHS
 
 def validate_identity(identity: Identity) -> None:
@@ -1780,7 +1808,8 @@ def collect_changed_files(identity: Identity, token: str, fetch,
     """Paginate every PR changed file and enforce strict allowlist boundaries."""
     _validate_scope_policy()
     validate_identity(identity)
-    if not isinstance(allowed_changes, frozenset) or not allowed_changes <= SCOPED_PATHS:
+    if (not isinstance(allowed_changes, frozenset)
+            or not allowed_changes - BOOTSTRAP_REMOVABLE_PATHS <= SCOPED_PATHS):
         raise ScopeError('scope policy invalid')
     excluded_folded = {p.casefold() for p in EXCLUDED_PATHS}
     cursor: str | None = None
