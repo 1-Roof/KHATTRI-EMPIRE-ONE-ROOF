@@ -257,6 +257,7 @@ Khaali karne ke baad bhi: Actions ke log public rahenge; 844 purani PR ki copy G
 | 26 | Poori git history ka secret scan | 16133 files (400 KB tak ki), saari branch aur PR: asli secret 0, ek hit test ka naqli token. Isliye koi token badalna zaroori nahi mila. Forks 0 | 2026-12-24 |
 | 27 | PR conflicts | #798 `scripts/ch1_daily_autopilot.py`; #806 aur #820 PR gate ki files (`control-plane.yml`, `scripts/scoped_pr_validation.py`, uska doc aur test); #821 CH3 ki `CH3-DAILY-LATEST.json`, `CH3-DRAFT-001.json`. Merge commits `e9101be8`, `12ef261c`, `28402c0c`, `7f046970` | 2026-12-24 |
 | 28 | Python 3.12 par 8 test fail | #847 merge hone ke baad dikhe: gehri JSON ki had 3.12 mein badi hai. #848 mein test ki gehrai badhayi; gate sweep bhi ab 3.12 par | 2026-12-24 |
+| 29 | Canon gate laal hua, meri wajah se | #848 ke saath rehearsal ke commits main ki history mein gaye, jinme files nahi thi; gate unhe padh nahi paya ([51691023383](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51691023383): 79 pass, 9 fail). Theek: jis commit mein file hai hi nahi wahan milane ko kuch nahi, baaki har version pehle jaisa check hota hai. 2 naye test | 2026-12-25 |
 
 ## 8. Rukavat — sirf owner kar sakta hai
 
