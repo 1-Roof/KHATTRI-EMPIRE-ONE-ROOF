@@ -107,7 +107,9 @@ def evaluate(root: Path = ROOT) -> tuple[dict[str, Any], list[str]]:
     branding_approved_claim = branding_checkpoint.get("status", "").upper().startswith("APPROVED")
     branding_assets_present = all(p.is_file() for p in BRANDING_ASSET_CANDIDATES)
     checks["branding_assets"] = {
-        "state": "PASS" if (branding_approved_claim and branding_assets_present) else "OPEN",
+        # Contract states are PASS/BLOCKED/PENDING only (test_ch2_control_gate_contract); an unapproved or
+        # skeleton-absent branding checkpoint is BLOCKED (fail-closed), never a free-form OPEN.
+        "state": "PASS" if (branding_approved_claim and branding_assets_present) else "BLOCKED",
         "owner_claims_approved": branding_approved_claim,
         "assets_present_on_disk": branding_assets_present,
         "checked_paths": [str(p.relative_to(root)) for p in BRANDING_ASSET_CANDIDATES],
@@ -119,7 +121,7 @@ def evaluate(root: Path = ROOT) -> tuple[dict[str, Any], list[str]]:
     voice_status = str(voice_checkpoint.get("status", ""))
     voice_open = voice_status.upper().startswith("OPEN")
     checks["voice_selection"] = {
-        "state": "OPEN" if voice_open else "PASS",
+        "state": "BLOCKED" if voice_open else "PASS",
         "status_text": voice_status,
     }
     if voice_open:
