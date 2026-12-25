@@ -3,8 +3,8 @@
   "total_items": 150,
   "counts": {
     "PRESENT_UNVERIFIED": 71,
-    "WORKING": 25,
-    "PARTIAL": 41,
+    "WORKING": 29,
+    "PARTIAL": 37,
     "BLOCKED": 8,
     "MISSING": 4,
     "NA": 1
@@ -46,7 +46,7 @@
       "name": "Guards against unsafe actions",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_agents_and_tools_mandate.py: "
+      "evidence": "pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -118,7 +118,7 @@
       "name": "Audits of implementation and evidence",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_premium_audit.py: "
+      "evidence": "pytest tests/test_premium_audit.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -126,7 +126,7 @@
       "name": "Realistic pass and fail tests",
       "probe": "exec",
       "status": "PARTIAL",
-      "evidence": "0 passing tests across 4 safety modules incl. realistic fail-closed cases"
+      "evidence": "28 passing tests across 4 safety modules incl. realistic fail-closed cases"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -198,7 +198,7 @@
       "name": "Learning from mistakes and preserving lessons",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_mistake_ledger.py: "
+      "evidence": "pytest tests/test_mistake_ledger.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -246,7 +246,7 @@
       "name": "Retesting after fixes",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_chhota_clean_verify.py: "
+      "evidence": "pytest tests/test_chhota_clean_verify.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -325,8 +325,8 @@
       "id": 39,
       "name": "Actual backup restore tests",
       "probe": "exec",
-      "status": "PARTIAL",
-      "evidence": "backup/restore tests: "
+      "status": "WORKING",
+      "evidence": "backup/restore tests: 19 passed"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -390,7 +390,7 @@
       "name": "Version history and preservation",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "git history intact: dadf6f1f Gate sweep annotation + post-unshallow state refresh [skip ci] [skip render]"
+      "evidence": "git history intact: ac07ec49 Storage hygiene cleanup + gate sweep refresh (FAIL 4->3) [skip ci] [skip render]"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -517,8 +517,8 @@
       "id": 63,
       "name": "Fail-closed behavior when evidence missing",
       "probe": "test",
-      "status": "PARTIAL",
-      "evidence": "pytest tests/test_autonomous_unlist_quorum.py: "
+      "status": "WORKING",
+      "evidence": "pytest tests/test_autonomous_unlist_quorum.py: 28 passed on real paths"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -598,7 +598,7 @@
       "name": "Real-money trading lock until owner GO",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_trading_stance.py: "
+      "evidence": "pytest tests/test_trading_stance.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -774,7 +774,7 @@
       "name": "Testing of recovery procedures",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_autonomous_backup_recovery_restore.py: "
+      "evidence": "pytest tests/test_autonomous_backup_recovery_restore.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -829,16 +829,16 @@
       "id": 27,
       "name": "Compatibility checks for channels/dependencies",
       "probe": "exec",
-      "status": "PARTIAL",
-      "evidence": "agent_guard registry/kit-sync compatibility tests: see failures"
+      "status": "WORKING",
+      "evidence": "agent_guard registry/kit-sync compatibility tests: 6 passed"
     },
     {
       "checklist": "CHECKLIST-2",
       "id": 28,
       "name": "Tests for changed + related paths",
       "probe": "test",
-      "status": "PARTIAL",
-      "evidence": "pytest tests/test_agent_guard.py: "
+      "status": "WORKING",
+      "evidence": "pytest tests/test_agent_guard.py: 6 passed on real paths"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -862,7 +862,7 @@
       "name": "Verification after deployment",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_chhota_clean_verify.py: "
+      "evidence": "pytest tests/test_chhota_clean_verify.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -926,7 +926,7 @@
       "name": "Character identity/expression consistency",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_continuity_character_agent.py: "
+      "evidence": "pytest tests/test_continuity_character_agent.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -1022,7 +1022,7 @@
       "name": "Verification findings fixed and retested",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_rejection_learning.py: "
+      "evidence": "pytest tests/test_rejection_learning.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -1158,7 +1158,7 @@
       "name": "Detection of owner-direction conflicts, escalate only if unavoidable",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_sticky_note_conflict_resolution.py: "
+      "evidence": "pytest tests/test_sticky_note_conflict_resolution.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -1174,7 +1174,7 @@
       "name": "Tracking claimed fixes remain effective later",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_mistake_ledger.py: "
+      "evidence": "pytest tests/test_mistake_ledger.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -1214,7 +1214,7 @@
       "name": "Real-money trading lock preserved",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_owner_go_status_gate.py: "
+      "evidence": "pytest tests/test_owner_go_status_gate.py: no tests ran in 0.00s"
     }
   ]
 }
