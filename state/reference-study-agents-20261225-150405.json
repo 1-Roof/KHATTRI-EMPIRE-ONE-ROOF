@@ -1,0 +1,118 @@
+{
+  "schema": "KHATTRI_REFERENCE_STUDY_AGENT_V1",
+  "generated_at_utc": "2026-12-25T15:04:05+00:00",
+  "ok": true,
+  "channels_studied": [
+    "CH1",
+    "CH2"
+  ],
+  "total_references": 6,
+  "valid_references": 6,
+  "all_references_valid": true,
+  "channel_briefs": {
+    "CH1": {
+      "channel": "CH1",
+      "reference_count": 4,
+      "valid_reference_count": 4,
+      "references": [
+        {
+          "url": "https://youtu.be/0ue0fLWOUj8",
+          "host": "youtu.be",
+          "kind": "video",
+          "identity": "0ue0fLWOUj8",
+          "valid": true
+        },
+        {
+          "url": "https://youtu.be/6s9pwv_tI6A",
+          "host": "youtu.be",
+          "kind": "video",
+          "identity": "6s9pwv_tI6A",
+          "valid": true
+        },
+        {
+          "url": "https://youtube.com/@dwhaad",
+          "host": "youtube.com",
+          "kind": "channel_handle",
+          "identity": "@dwhaad",
+          "valid": true
+        },
+        {
+          "url": "https://youtube.com/@madartistpublishingfilms",
+          "host": "youtube.com",
+          "kind": "channel_handle",
+          "identity": "@madartistpublishingfilms",
+          "valid": true
+        }
+      ],
+      "study_dimensions": [
+        "hook_strength_first_30s",
+        "watch_time_pacing_8_12min",
+        "narration_voice_clarity",
+        "retention_structure_loops",
+        "title_thumbnail_click_discipline"
+      ],
+      "original_creation_rules": [
+        "absorb_quality_not_content: reference ka QUALITY seekhna hai, content nahi copy karna",
+        "no_transcribe_no_reproduce: dialog/shot/scene ka koi reproduction nahi",
+        "original_assets_only: apna original work banao, reference assets reuse nahi",
+        "no_license_to_copy: is pack ka koi output copy ka license nahi",
+        "own_voice_own_story: apni voice, apni story, apni style mein banao"
+      ],
+      "copy_policy": "FORBIDDEN",
+      "quality_goal": "samajh reference quality, usi quality ka apna ORIGINAL banao"
+    },
+    "CH2": {
+      "channel": "CH2",
+      "reference_count": 2,
+      "valid_reference_count": 2,
+      "references": [
+        {
+          "url": "https://youtube.com/@hardtoonz22",
+          "host": "youtube.com",
+          "kind": "channel_handle",
+          "identity": "@hardtoonz22",
+          "valid": true
+        },
+        {
+          "url": "https://youtube.com/@battlegroundsmobile_in",
+          "host": "youtube.com",
+          "kind": "channel_handle",
+          "identity": "@battlegroundsmobile_in",
+          "valid": true
+        }
+      ],
+      "study_dimensions": [
+        "toonbaazi_hinglish_story_cliffhanger",
+        "character_consistency_2d_2_5d",
+        "30s_hook_timing",
+        "clean_viseme_lipsync",
+        "short_form_retention_loops"
+      ],
+      "original_creation_rules": [
+        "absorb_quality_not_content: reference ka QUALITY seekhna hai, content nahi copy karna",
+        "no_transcribe_no_reproduce: dialog/shot/scene ka koi reproduction nahi",
+        "original_assets_only: apna original work banao, reference assets reuse nahi",
+        "no_license_to_copy: is pack ka koi output copy ka license nahi",
+        "own_voice_own_story: apni voice, apni story, apni style mein banao"
+      ],
+      "copy_policy": "FORBIDDEN",
+      "quality_goal": "samajh reference quality, usi quality ka apna ORIGINAL banao"
+    }
+  },
+  "fetch_state": {
+    "third_party_stream_downloaded": false,
+    "captions_downloaded": false,
+    "frames_extracted": false,
+    "yt_dlp_available": false,
+    "ffmpeg_available": false,
+    "note": "Study brief is structural + discipline only; live watching/download is owner-gated and never auto-performed."
+  },
+  "honesty_boundaries": {
+    "downloads_third_party_stream": false,
+    "claims_references_watched": false,
+    "authorizes_publish": false,
+    "permits_copy": false
+  },
+  "truth": "Reference-study agents registered + validated with an original-creation brief. Quality is the learning target; copy is forbidden. No stream was downloaded.",
+  "content_sha256": "e99fa304812b736eb1b4bc61e45e0ae7a5e57260e00b2904d61e439be89e5131"
+}
