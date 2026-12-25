@@ -56,14 +56,14 @@ CONTROL_PATHS = frozenset({
 #
 # Re-pinned for PR #892: duplicates safai complete (voice08 audition copy removed via
 # Ordinary lane unchanged; publishing stays LOCKED by the owner file.
-BOOTSTRAP_PR = 899
+BOOTSTRAP_PR = 900
 BOOTSTRAP_BRANCH = 'arena/d436ed1d-khattri-empire-one-roof'
-BOOTSTRAP_BASE = '7993673701685c2eea280fb6677b17ef23e01e91'
+BOOTSTRAP_BASE = 'be52ba4874385c282dacee159e43ae68ad6a72df'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', '0d17e07661325b63ff4ef54e70781dff9e1dbbe6'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '274e1a49f1cae2c4044db1d3b041a3db7fae1b54'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', '47b511b3ad52729f358b381974742de4d72ee018'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', '6d6b933983fc565c159bd4f057a0cfc686c33d6d'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '42c89b162f3f0134a9c963af5b886845e36c8fe1'),
     'config/scoped-pr-test-support.json': ('100644', 'blob', 'c9f6755cfb833eaa37a6100997b39cdc897eb85a'),
 }
