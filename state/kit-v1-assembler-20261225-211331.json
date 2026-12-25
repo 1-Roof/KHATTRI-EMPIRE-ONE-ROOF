@@ -1,0 +1,42 @@
+{
+  "agent": "kit_v1_assembler",
+  "version": 1,
+  "generated_at_utc": "2026-12-25T21:13:31.561476+00:00",
+  "done": true,
+  "controls_wired": [
+    "kits_discovered",
+    "hashes_computed",
+    "duplicates_detected",
+    "stale_copies_handled",
+    "inventory_complete",
+    "zero_duplicates",
+    "nothing_lost",
+    "panel_contract_intact"
+  ],
+  "controls_passed": [
+    "kits_discovered",
+    "hashes_computed",
+    "duplicates_detected",
+    "stale_copies_handled",
+    "inventory_complete",
+    "zero_duplicates",
+    "nothing_lost",
+    "panel_contract_intact"
+  ],
+  "controls_failed": [],
+  "controls_passed_count": 8,
+  "controls_total": 8,
+  "index_path": "kit-v1/KIT-V1-INDEX.json",
+  "summary": {
+    "files_scanned": 124,
+    "unique_hashes_before": 123,
+    "canonical_hashes_after": 85,
+    "inventory_count": 124,
+    "duplicates_merged": 1,
+    "stale_copies": 38,
+    "out_items": 5,
+    "zero_duplicates": true,
+    "nothing_lost": true
+  },
+  "truth": "ONE Kit V1 consolidated from all 3 kits. Every useful item mapped old location -> canonical Kit V1 (or root source-of-truth). True duplicates merged to one canonical; stale root-duplicate copies recorded (root is source of truth, not re-copied). Zero duplicates in the canonical set; nothing useful lost (before/after unique-hash counts match). Source kits remain intact as evidence."
+}

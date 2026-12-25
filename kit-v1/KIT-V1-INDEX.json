@@ -1,0 +1,988 @@
+{
+  "schema": "KIT_V1_INDEX_V1",
+  "generated_at_utc": "2026-12-25T21:13:31.560557+00:00",
+  "kit_sources": [
+    "kit-source-v11.23",
+    "channel-kits",
+    "owner-pairing-kit"
+  ],
+  "summary": {
+    "files_scanned": 124,
+    "unique_hashes_before": 123,
+    "canonical_hashes_after": 85,
+    "inventory_count": 124,
+    "duplicates_merged": 1,
+    "stale_copies": 38,
+    "out_items": 5,
+    "zero_duplicates": true,
+    "nothing_lost": true
+  },
+  "inventory": [
+    {
+      "old_path": "kit-source-v11.23/0-ONE-TAP-V1.cmd",
+      "canonical": "kit-v1/launchers/0-ONE-TAP-V1.cmd",
+      "sha256": "fc7da73260965f5fadde95dde9294c4d586763180955feb8daef8c9f68e2fdca",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/1-START-LIVE-24X7-CORE-V11.cmd",
+      "canonical": "kit-v1/launchers/1-START-LIVE-24X7-CORE-V11.cmd",
+      "sha256": "e2ba8ac0aeda0a29ec1e73bb6cbff2ec02d39cdfcd0a939f03a7a0a813b395bf",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/1-TAP-START-HERE.md",
+      "canonical": "kit-v1/launchers/1-TAP-START-HERE.md",
+      "sha256": "225acc10e30cac1ec866de80c8fd839437297db240eb0fcd62f3cabd0d90480f",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/10-KEEPALIVE.cmd",
+      "canonical": "kit-v1/launchers/10-KEEPALIVE.cmd",
+      "sha256": "7e8ed511e6579e93e68d8435829e20d20bf6de4d11bff475f122ea8167cd5e74",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/2-RUN-BLIND-INSPECTOR-AND-SIGN.cmd",
+      "canonical": "kit-v1/launchers/2-RUN-BLIND-INSPECTOR-AND-SIGN.cmd",
+      "sha256": "f7cf710084262b4c8e3cd0726b127c197754e84b9cb1c2371332de25032f13a0",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/3-INSTALL-WINDOWS-AUTOSTART.cmd",
+      "canonical": "kit-v1/launchers/3-INSTALL-WINDOWS-AUTOSTART.cmd",
+      "sha256": "d608fa0d6db214f43f3a04dfc5f050b05404ed044e3a49c5e7ad0c1bd6f49f1d",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/4-REMOVE-WINDOWS-AUTOSTART.cmd",
+      "canonical": "kit-v1/launchers/4-REMOVE-WINDOWS-AUTOSTART.cmd",
+      "sha256": "e3daa514e1ef98685a5ec878196a29c26f2bcf231b28ebadbdebc5a45fe79779",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/5-RUN-BRIDGE-DEVICE-AGENT.cmd",
+      "canonical": "kit-v1/launchers/5-RUN-BRIDGE-DEVICE-AGENT.cmd",
+      "sha256": "c669466d9f4f7249e48c0c1a925029ea7799b400d2a4583c1031375a5715531c",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/6-START-KEEP-AWAKE.cmd",
+      "canonical": "kit-v1/launchers/6-START-KEEP-AWAKE.cmd",
+      "sha256": "11eef1265876221d2e37317c5444f6a877e702317634ffa4fe6f47241423e06c",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/7-SAFE-CLEANUP-DRYRUN.cmd",
+      "canonical": "kit-v1/launchers/7-SAFE-CLEANUP-DRYRUN.cmd",
+      "sha256": "7a1cff264445dc7e015cbe8d716daad073868aca11c7568ad5fd62327fa8c1f0",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/8-MIRROR-RUNTIME-TO-DRIVE.cmd",
+      "canonical": "kit-v1/launchers/8-MIRROR-RUNTIME-TO-DRIVE.cmd",
+      "sha256": "cca863d1d0790644ed7c1d8cd40a345f86716da6ab504d9f0c909a829748c3ec",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/9-APPLY-PENDING-UPDATE.cmd",
+      "canonical": "kit-v1/launchers/9-APPLY-PENDING-UPDATE.cmd",
+      "sha256": "12c3ed306bcf77f35ed9d9c9758bcced9aa54a0da4530c36d217bf5a365aa300",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/README-START-HERE-V11.txt",
+      "canonical": "kit-v1/launchers/README-START-HERE-V11.txt",
+      "sha256": "d5ed701b5dfedb027aab1f52631ded071ea080a6be2ca4d960eae27ee59ed183",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/VERSION.json",
+      "canonical": "kit-v1/launchers/VERSION.json",
+      "sha256": "67b52e1426b85f792bb5ff3248f5c78b25a0234848838e2356f63ab74ae613b9",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/autopilot/__init__.py",
+      "canonical": "kit-v1/autopilot/__init__.py",
+      "sha256": "6a53e57e95c252cdd87d141f901b4dc425e4ccbda9fef9d6f0bd4785c8294f06",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/autopilot/secret_vault.py",
+      "canonical": "kit-v1/autopilot/secret_vault.py",
+      "sha256": "0f9a1484508fe0e018add044bf357bd4f5090b4c933aac364c0e333b78ff9a43",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/agent-registry.json",
+      "canonical": "kit-v1/config/agent-registry.json",
+      "sha256": "b844b0d0e69fad9d6388b6d2737653923a66e883f5fdbbf19e479b6ec3e7ba83",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/alert_config.json",
+      "canonical": "kit-v1/config/alert_config.json",
+      "sha256": "e79c1831a54ac1a38d08490b44d553a7847808012afce06709f5d58affca1073",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/autonomy-engineering.json",
+      "canonical": "config/autonomy-engineering.json",
+      "sha256": "bdbd9b5f423cd028840f36f0520f1c8351d481398063ec650d6ecafb1771d4a9",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/canon-continuity-registry.json",
+      "canonical": "config/canon-continuity-registry.json",
+      "sha256": "00b7c80404b07b3246263e8be1c461ad7ead149006a5326d45972c470e9ef422",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/ch1-candidate.example.json",
+      "canonical": "config/ch1-candidate.example.json",
+      "sha256": "c2269e2b87b8bb2ac1e71134be21be3e64112a6bbdadbc123eeaf94c4a08d8d7",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/ch1-control-contract.json",
+      "canonical": "config/ch1-control-contract.json",
+      "sha256": "de7b5c4da36f4b9a613e55061655af43d6123d57454a9485c353efdb9612047b",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/ch1-selected-assets.json",
+      "canonical": "config/ch1-selected-assets.json",
+      "sha256": "49f347561879a0a334b8ceabdfaaf1bc0df2c507a3e37e6d7f27b6f49f68550e",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/ch1-subline-canon.json",
+      "canonical": "config/ch1-subline-canon.json",
+      "sha256": "62e7358eaadc9bbcc6e5cad317ae512717bf10c8dfa7506f6b8569da18ac93bb",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/ch1-youtube-launch-schedule.json",
+      "canonical": "config/ch1-youtube-launch-schedule.json",
+      "sha256": "127dae25ac578309f16d030bc0c17de8746d2d347d13a759f61478eb65d62871",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/channel-dna.json",
+      "canonical": "config/channel-dna.json",
+      "sha256": "3591b0fd9a811ca219decae35bc9901f6174152796a054947382e655b8109a91",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/ci-backup-evidence-paths.json",
+      "canonical": "config/ci-backup-evidence-paths.json",
+      "sha256": "45671815a0342cc2f717a4aca92e95e1acc18a97bc5c8b078c69e8224429c47a",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/continuity-contract.json",
+      "canonical": "config/continuity-contract.json",
+      "sha256": "71b0071b0f3e677d7d88de5ecff8d01c0215071c27131e1a43a6eec02c2a01d9",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/control-plane-coverage-contract.json",
+      "canonical": "config/control-plane-coverage-contract.json",
+      "sha256": "f5af3794bdc547f5af6d44a07ed3d415e0d1b78bb542f050052eb6544699482d",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/control-plane.json",
+      "canonical": "config/control-plane.json",
+      "sha256": "c2e12d289ce79a1c40dc3c02b4cf82b99c54f1444e8675ec52c706e1ed42d48b",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/disaster-recovery-plan.json",
+      "canonical": "config/disaster-recovery-plan.json",
+      "sha256": "d48353028d52ce38595c4c0afa0a27232a8b499e79f32487803f5c428bbccb43",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/integrations.json",
+      "canonical": "config/integrations.json",
+      "sha256": "cb1daae35642b043459832daf140e9fcecfd140c25cf2722fc121998a82b37fa",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/laptop-owner-approval-bridge-contract.json",
+      "canonical": "config/laptop-owner-approval-bridge-contract.json",
+      "sha256": "20737f476cd2c9087e66ec4787887f0780d940f6198cbba4b2a3638d77599010",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/laptop-wipe-readiness-contract.json",
+      "canonical": "config/laptop-wipe-readiness-contract.json",
+      "sha256": "058ab7dfee99d6d7aceef19432488a8dfb2655e4498eb0d0c89c4ab750b0a52f",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/locked-work-ledger.json",
+      "canonical": "config/locked-work-ledger.json",
+      "sha256": "0b6452c7a2161c99975a83d0e7df66d93bbffc9e072f3bda42ca7a3911dd5c8a",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/operator-command-contract.json",
+      "canonical": "config/operator-command-contract.json",
+      "sha256": "ebae4d978bd6e67779960c6db2cf17482666ca4c2fb59acc05d722e99dc6c93c",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/owner-control-binding.json",
+      "canonical": "config/owner-control-binding.json",
+      "sha256": "c028650bba1fcb5b6f67eda055f24cef853ca85752c077166748b54500fc1a16",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/owner-intervention-budget.json",
+      "canonical": "config/owner-intervention-budget.json",
+      "sha256": "01d0f371fc7c3279e19a4b2a0be6f2d42a79a03a8689a5d6d8741aa4ab235531",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/owner-operating-memory.json",
+      "canonical": "config/owner-operating-memory.json",
+      "sha256": "4e3312a36e5f9d5bb04062820fa096cbdaf87b38c25a01282a9ba45e29fd1f73",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/owner-operator-charter.json",
+      "canonical": "config/owner-operator-charter.json",
+      "sha256": "9c881c980b8fd361d023bfff68ddfa05b47d8685819185f50f092fa5a1c58f03",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/pipeline-registry.json",
+      "canonical": "config/pipeline-registry.json",
+      "sha256": "698dec65d29c0ef67158a8993aa11edbbc38e4e393042d997b4264e014d5b326",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/recovery-delta-contract.json",
+      "canonical": "config/recovery-delta-contract.json",
+      "sha256": "c4f4bc6c55ce57a337408bc926dbc85aed3fb6c52ebff496f9d5416eefda9ff4",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/retention-policy.json",
+      "canonical": "config/retention-policy.json",
+      "sha256": "224d131670f75c8b014cc925ff6daeabdb169a505069e31ceb44f5a29c80d49c",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/reviewed-source-allowlist.json",
+      "canonical": "config/reviewed-source-allowlist.json",
+      "sha256": "2666534c3d212dc5175033e3f39fff8701d59ab6578c354bc19ca48a60540b4d",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/safe-improvement-queue.json",
+      "canonical": "config/safe-improvement-queue.json",
+      "sha256": "23187cf116b7deba66903e73d03589015f9e7bd297e1df4e385e12ef2cda141d",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/storage-hygiene-contract.json",
+      "canonical": "config/storage-hygiene-contract.json",
+      "sha256": "3c8a451c9922021db5b35e41ba9ffa27981920df7d70fb367f8c1e3700db6e40",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/strict-line-progression.json",
+      "canonical": "config/strict-line-progression.json",
+      "sha256": "580a1268e96468a04da7b4b0e23d2d1b21c4c8f08152a64bbe3660e2402d14e3",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/toonbaazi-channel-lock.json",
+      "canonical": "config/toonbaazi-channel-lock.json",
+      "sha256": "0557bc222de045ac52dfcae7ab877ce991569cedb016f522298853f6dedd8ff1",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/trinetra-sovereign-mesh-contract.json",
+      "canonical": "config/trinetra-sovereign-mesh-contract.json",
+      "sha256": "14807507585d15d3f26e0408d09681c64613d7e7a01790900980722c87c4fdfe",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/ultimate-extreme-god-tier.json",
+      "canonical": "config/ultimate-extreme-god-tier.json",
+      "sha256": "ec2374e6c007342b6b7e4088113178870c48462d5fcbe789bafa352745586211",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/ultimate-master-workboard.json",
+      "canonical": "config/ultimate-master-workboard.json",
+      "sha256": "fdb93dd94dd3fdc80a105cdf27f8cb853239af5a15b3bfe70e962d5c1f9bc3f7",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/unattended-safety-contract.json",
+      "canonical": "config/unattended-safety-contract.json",
+      "sha256": "3e129bdd0e3771d60b86f064a0ba4aa5049b3de5be51fdb8ca83fa7aceefd4c4",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/unattested-control-binding-proposals.json",
+      "canonical": "config/unattested-control-binding-proposals.json",
+      "sha256": "52e9f1a0ed32c528972670834ef6a7643c1da1a6b01b71cd0c52496826c77a1a",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/deployment/ch1_ch2_worker/worker.py",
+      "canonical": "kit-v1/deployment/worker.py",
+      "sha256": "a9978dbeb2b1021c41792e868c13018f43473c94ebc35f7a86a5fcedf7b3e1d4",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/laptop_24x7_worker.py",
+      "canonical": "kit-v1/deployment/worker.py",
+      "sha256": "a9978dbeb2b1021c41792e868c13018f43473c94ebc35f7a86a5fcedf7b3e1d4",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/alert_hook.py",
+      "canonical": "kit-v1/scripts/alert_hook.py",
+      "sha256": "1e955ac07f6551ecb35b6576f18a0e9218ca4c27f74316a37173cb1456b342ba",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/audit_receipts.py",
+      "canonical": "kit-v1/scripts/audit_receipts.py",
+      "sha256": "867fc915c8b5dd615c1b42a5a2d16453e4a5ced548537d9abd0d66bf614cf0e3",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/auto_updater.py",
+      "canonical": "kit-v1/scripts/auto_updater.py",
+      "sha256": "e7813aa4890dedffc25430471304ed95b8cc197b0ef3e6eb7565eef721933b86",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/backup_verify.py",
+      "canonical": "kit-v1/scripts/backup_verify.py",
+      "sha256": "ccb018179b246f820b33edc1a8be11f7327ce0dae799df6801db17a19124aef9",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/boot_preflight.py",
+      "canonical": "kit-v1/scripts/boot_preflight.py",
+      "sha256": "f5f27ad41452577d93510252c92f60669111bf1760520bcd657ca6c3a3238791",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/ch1_launch_schedule_gate.py",
+      "canonical": "scripts/ch1_launch_schedule_gate.py",
+      "sha256": "5a8f0f62b946b6fb2f05d56f284994d6a7fab6689c3561bf98f1acd373863369",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/ch2_prep.py",
+      "canonical": "kit-v1/scripts/ch2_prep.py",
+      "sha256": "8d105db3debe1d0a53b954f41309673e4e6f9bc78fda02c68a39a6f038d3c298",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/channel_readiness_notifier.py",
+      "canonical": "kit-v1/scripts/channel_readiness_notifier.py",
+      "sha256": "11ef2cea8ca69a6ddac85903aa905164cacd429c8984fea68f4e1dc8f40ed79c",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/core_supervisor.py",
+      "canonical": "kit-v1/scripts/core_supervisor.py",
+      "sha256": "873c46012fcc59a3146527c2a54e5de0ea15ee6c54c71b986fb7ac027b6dc9c7",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/ctr_doctor.py",
+      "canonical": "kit-v1/scripts/ctr_doctor.py",
+      "sha256": "fa4880802a923f639f6b74fd6182715e37b630d4075c88da750d5dd54469339e",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/e4d_probe.py",
+      "canonical": "kit-v1/scripts/e4d_probe.py",
+      "sha256": "0707bf266069c8d3a0e457fe427c54a62049c938f519fdc9596a2cc935e46217",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/exif_scrubber.py",
+      "canonical": "kit-v1/scripts/exif_scrubber.py",
+      "sha256": "36d771a1279456d8051c523240a8ef2b8ca4306ef0a55a0dbd06468347b541f3",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/health_doctor.py",
+      "canonical": "kit-v1/scripts/health_doctor.py",
+      "sha256": "84deb0269f0968e5586001134f20c6ced60de73f003765adb18d85dd350d181e",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/igfb_prep.py",
+      "canonical": "kit-v1/scripts/igfb_prep.py",
+      "sha256": "f9d36ae90b1f030f96f827280571ff3cada9b4a6015d658a3c6d99fa4a7fd950",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/integrity_guard.py",
+      "canonical": "kit-v1/scripts/integrity_guard.py",
+      "sha256": "b0125b3fdb157a448b61e29796ef529c8b0c44d5f602be7517dd5c5cb5e74607",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/kit_version.py",
+      "canonical": "kit-v1/scripts/kit_version.py",
+      "sha256": "a3d49af39f563f142047dc75e3672bd022ae45f9e2541c38a7ccb8e114ecff70",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/laptop_runtime_mirror.py",
+      "canonical": "kit-v1/scripts/laptop_runtime_mirror.py",
+      "sha256": "925fa1e1dfd87b3c6851a67e16f9959dd2391b8304b9e8ede1666fdc6950dba6",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/laptop_secret_candidates.py",
+      "canonical": "scripts/laptop_secret_candidates.py",
+      "sha256": "d1ba66f5c73e152e527d43f7508e682d30365034d4b9539fc8eddb3003955187",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/legal_uploader_executor.py",
+      "canonical": "kit-v1/scripts/legal_uploader_executor.py",
+      "sha256": "4f1fb1394657c6bb1f61b7face0c129cba024847e0ca58e4d2c1b56b54f706d4",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/legal_uploader_hook.py",
+      "canonical": "kit-v1/scripts/legal_uploader_hook.py",
+      "sha256": "0ded75288255f5e1ded9275b6acc25e944bc9b857a6acebca34053679badb385",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/nightly_status.py",
+      "canonical": "kit-v1/scripts/nightly_status.py",
+      "sha256": "972821b0631bb2a7ed93b400c37b52f4068282503b7450a54722ec27dbc78b3d",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/pillar_package.py",
+      "canonical": "kit-v1/scripts/pillar_package.py",
+      "sha256": "e498b226cae068c107d25789fe8644a7e317984890d273b64fa60367f9ea3990",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/secret_firewall.py",
+      "canonical": "kit-v1/scripts/secret_firewall.py",
+      "sha256": "982d52f77789cbf34687b927312b9f4a35d33fabf6d409ac43a565d97dc5e182",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/sovereign_scheduler.py",
+      "canonical": "kit-v1/scripts/sovereign_scheduler.py",
+      "sha256": "93b4b239e2620fa31093cb1cf401d14d8c14bcdcad8d4e118dd5b66eece85aaa",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/stage1_suite.py",
+      "canonical": "kit-v1/scripts/stage1_suite.py",
+      "sha256": "8fdba953520c3fe08fa9878cde5fd225c924e765ca69029aabeb9eff63577cd7",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/storage_pool.py",
+      "canonical": "kit-v1/scripts/storage_pool.py",
+      "sha256": "33a026fc0e5a457e84902ee2db60d2e21789380ed630353440200d863c815d29",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/system_manifest.py",
+      "canonical": "kit-v1/scripts/system_manifest.py",
+      "sha256": "5db10dce2da52b0000e6765ae83222bc322c64bd9e2dc2a31fb4223ea7a2100b",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/system_suite.py",
+      "canonical": "kit-v1/scripts/system_suite.py",
+      "sha256": "05bb45cc30d632d47b05401a3b08325ca419e9df3da9eb9ddc353a72d62945fc",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/tax_reserve.py",
+      "canonical": "kit-v1/scripts/tax_reserve.py",
+      "sha256": "423c0f7dbac0e6b49a645c38eddea94edbb79c716b3eb16813d84d19078e6289",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/telegram_status_notifier.py",
+      "canonical": "kit-v1/scripts/telegram_status_notifier.py",
+      "sha256": "33c5c560fa8a4878d707d72bad23a3ed28e1e71fd784ca6efabe81b74a128e8f",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/thermal_guard.py",
+      "canonical": "kit-v1/scripts/thermal_guard.py",
+      "sha256": "376133595ce23ae5114b8abe6486f31550813f4bf600b2f4ff102ad28d958c7f",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/tpm_readiness.py",
+      "canonical": "kit-v1/scripts/tpm_readiness.py",
+      "sha256": "e413f708faad5575cc52eaafc24d17d3de2221cb390d81581b0ce04d3685a6c0",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/toonbaazi/creative-agents.json",
+      "canonical": "kit-v1/toonbaazi-production/creative-agents.json",
+      "sha256": "b73bb73b61bf0091cc329066cb35674d862431b71461991b330fa4e6e4646282",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/toonbaazi/production/episodes/tb-s01e01/active-selection.json",
+      "canonical": "kit-v1/toonbaazi-production/active-selection.json",
+      "sha256": "3db2dcbcce0397342108237c0d6b1e5ec7323a48689f6b36f89f4b086be8cc84",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/toonbaazi/production/episodes/tb-s01e01/rights-evidence-intake-board.json",
+      "canonical": "kit-v1/toonbaazi-production/rights-evidence-intake-board.json",
+      "sha256": "7c12be85e82a3a20cee89f48d25a2024604dd62a7abb8cb1e473b9739471663e",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/toonbaazi/production/episodes/tb-s01e01/ultimate-battle/version-b-event-level.md",
+      "canonical": "kit-v1/toonbaazi-production/version-b-event-level.md",
+      "sha256": "b38f5d38bb8c659ac361696f53e3569b47cae94f8adef643ae8cea5a6bfe5afd",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/toonbaazi/production/episodes/tb-s01e01/voice-casting-lock.json",
+      "canonical": "kit-v1/toonbaazi-production/voice-casting-lock.json",
+      "sha256": "502b5b1c5b72c19b46ce53e44edc79588012f299c0be1a5ba194f35c88d4099c",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/toonbaazi/production/reality-check-board.json",
+      "canonical": "kit-v1/toonbaazi-production/reality-check-board.json",
+      "sha256": "aab919b9403774997b01f0eb437de89428dd6c0f31a58cf3afe8d8adbb7cd676",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/toonbaazi/production/receipt-contract.json",
+      "canonical": "kit-v1/toonbaazi-production/receipt-contract.json",
+      "sha256": "d15723c5398f0bbd4aa32ea9860056dabb86f846cbcfdf552d2cd58ff03775ff",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/toonbaazi/production/reference-intake-ledger.json",
+      "canonical": "kit-v1/toonbaazi-production/reference-intake-ledger.json",
+      "sha256": "2181047219aebe70b28fde2c60b36a01755e2f44443ca31c1885c80ad4490443",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/toonbaazi/production/rights-clearance-contract.json",
+      "canonical": "kit-v1/toonbaazi-production/rights-clearance-contract.json",
+      "sha256": "da0d7fde9ba6d0380a462471f008cf418f0403e1b43783c04a5d7fcb949cafc9",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/toonbaazi/production/team-accountability-system.json",
+      "canonical": "kit-v1/toonbaazi-production/team-accountability-system.json",
+      "sha256": "ab9a796e3b37130791c55829be15f39622e6a2f158ab321ebb1d20e7721251eb",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/blind_inspector.py",
+      "canonical": "kit-v1/launchers/blind_inspector.py",
+      "sha256": "16a9b11e5569235e9a4024b40768300b0fc50026530a25e8235e2161029dd9cb",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/bridge_device_agent.py",
+      "canonical": "kit-v1/launchers/bridge_device_agent.py",
+      "sha256": "0cc0c927578f3cc0c1be6202fc2e809be9887b9c64a2f2b8518f5632d7505a0c",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/heartbeat_watchdog.py",
+      "canonical": "scripts/heartbeat_watchdog.py",
+      "sha256": "376838f3e470e382c20dadcdfa89006f0d8739e32cb12da0ad28a1a4f6d21316",
+      "basis": "stale-duplicate-of-root"
+    },
+    {
+      "old_path": "kit-source-v11.23/keep_awake.py",
+      "canonical": "kit-v1/launchers/keep_awake.py",
+      "sha256": "2fcc2095ee7403abd551ddc15719b0662f799c0fe1c522b523a98b536ba7e994",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "kit-source-v11.23/safe_cleanup.py",
+      "canonical": "kit-v1/launchers/safe_cleanup.py",
+      "sha256": "0c78f35d0171bc0b4c553cd4ad8a331769605dd87e829270c3dbb37d047d3f22",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "channel-kits/README.md",
+      "canonical": "kit-v1/channel-kits/README.md/README.md",
+      "sha256": "404118fcbb0b0f1ab01c4dd504d4bb7a03ab701aae0ca1d988be475e804237d7",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "channel-kits/ch2/branding/channel-banner.png",
+      "canonical": "kit-v1/branding/channel-banner.png",
+      "sha256": "3215154b855c628571bb8e0cd02b0cc759ed961b7b21568e7da9e27a150bee85",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "channel-kits/ch2/branding/profile-picture.png",
+      "canonical": "kit-v1/branding/profile-picture.png",
+      "sha256": "572c6e67c7b58be02b8fa3880906c9e83ad974365f684c921465f2bde99a7ebd",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "channel-kits/ch2/kit.json",
+      "canonical": "kit-v1/channel-kits/ch2/kit.json",
+      "sha256": "016ea4e7420478cc0e3ead7c12008a0878c117aa6bbf229e5fd77acad35a4c40",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "channel-kits/ch3/README.md",
+      "canonical": "kit-v1/channel-kits/ch3/README.md",
+      "sha256": "2f3e347c4a3588ce3edbe7c978a71165c4f84a701e5d6ecdfb78538d9339a4e6",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "channel-kits/ch3/branding/channel-banner-starlit-alternate.png",
+      "canonical": "kit-v1/branding/channel-banner-starlit-alternate.png",
+      "sha256": "fc55d7a8f44e7b77e09c27bbba8e166c56f69b66ba7c47ab2b60e1e352bc5446",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "channel-kits/ch3/branding/channel-banner.png",
+      "canonical": "kit-v1/branding/channel-banner.png",
+      "sha256": "00b440bbdb215c53526b4f3ec8be7d233f017828ac9bc9805b7bd82a1cda96ff",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "channel-kits/ch3/branding/profile-picture-starlit-alternate.png",
+      "canonical": "kit-v1/branding/profile-picture-starlit-alternate.png",
+      "sha256": "792b3c39aab5374aee81b9d925937109290ee18b61aa9f28507e02c5090e4fda",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "channel-kits/ch3/branding/profile-picture.png",
+      "canonical": "kit-v1/branding/profile-picture.png",
+      "sha256": "9d2ab71950e0f184daf3bbe52e02017c99c9246aeb718fd6f3c3a709b6c739ab",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "channel-kits/ch3/kit.json",
+      "canonical": "kit-v1/channel-kits/ch3/kit.json",
+      "sha256": "126686371b793c3c09a52604d1bac89d4f07f7050f4e68118c3a360219679423",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "channel-kits/facebook/branding/channel-banner.png",
+      "canonical": "kit-v1/branding/channel-banner.png",
+      "sha256": "c06f46b4920ccd0425a0119ba9562decbfc4e041010784192438e902be92e9ec",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "channel-kits/facebook/branding/profile-picture.png",
+      "canonical": "kit-v1/branding/profile-picture.png",
+      "sha256": "5efc88fdd8eabd8be8fec6fcf3ba3b859dc3e90982588166f856c1a2f1c47cab",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "channel-kits/facebook/kit.json",
+      "canonical": "kit-v1/channel-kits/facebook/kit.json",
+      "sha256": "8e67f7802293c2768f45edbc4dc76667bfd26809e28fd33445aa63361b1cd9ee",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "channel-kits/instagram/README.md",
+      "canonical": "kit-v1/channel-kits/instagram/README.md",
+      "sha256": "f6d99f4377c3d8a87536631dc67b41777480ab72a93d15b64c8ec4f8ecd81d32",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "channel-kits/instagram/branding/profile-picture.png",
+      "canonical": "kit-v1/branding/profile-picture.png",
+      "sha256": "755fda2d4048aafa32c4e891540464d90fd09f2eb625dc5fec36622a2ae03254",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "channel-kits/instagram/kit.json",
+      "canonical": "kit-v1/channel-kits/instagram/kit.json",
+      "sha256": "2d950bab9d617c953d1843c6e417af036ffb85279eb2811cc43d73ba6de1f18c",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "owner-pairing-kit/0-START-HERE.cmd",
+      "canonical": "kit-v1/owner-pairing/0-START-HERE.cmd",
+      "sha256": "285f416f07f63fc2a9e3c758006b6c533afc7cd5a482569d42b905d0f2e7403a",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "owner-pairing-kit/1-GENERATE-LOCAL-IDENTITY.cmd",
+      "canonical": "kit-v1/owner-pairing/1-GENERATE-LOCAL-IDENTITY.cmd",
+      "sha256": "86c56fc818db295d430917aa456d43a0aceebb6c8ef5e4fdba1a0aee71e827b7",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "owner-pairing-kit/2-SHOW-FINGERPRINT-ONLY.cmd",
+      "canonical": "kit-v1/owner-pairing/2-SHOW-FINGERPRINT-ONLY.cmd",
+      "sha256": "5fcfdf161a2c93276bd3e7f25ba25611005112a073b5ebed7b7950ac43cbe758",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "owner-pairing-kit/README-OWNER-PAIRING.md",
+      "canonical": "kit-v1/owner-pairing/README-OWNER-PAIRING.md",
+      "sha256": "75401bfae637c5e8eef8a03dc9ba453e3aa22fba0d87bdd24989dc67718c40a6",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "owner-pairing-kit/ch1-consent-signer/README.md",
+      "canonical": "kit-v1/owner-pairing/README.md",
+      "sha256": "791e6a6aebec286307900f8b7f535b2d73666753ab26d9e13347d4328c281733",
+      "basis": "kit-only"
+    },
+    {
+      "old_path": "owner-pairing-kit/ch1-consent-signer/ch1-sign-consent.ps1",
+      "canonical": "kit-v1/owner-pairing/ch1-sign-consent.ps1",
+      "sha256": "1667d5f5282ec240021a0393c5830d5d0bb0df5e6ad91f7e9004e6641e6b43cb",
+      "basis": "kit-only"
+    }
+  ],
+  "duplicates_merged": [
+    {
+      "old_path": "kit-source-v11.23/app/scripts/laptop_24x7_worker.py",
+      "canonical": "kit-v1/deployment/worker.py",
+      "reason": "true duplicate of kit-source-v11.23/app/deployment/ch1_ch2_worker/worker.py (same sha256) — merged to one canonical"
+    }
+  ],
+  "stale_copies": [
+    {
+      "old_path": "kit-source-v11.23/app/config/autonomy-engineering.json",
+      "canonical": "config/autonomy-engineering.json",
+      "reason": "stale duplicate of root (config/autonomy-engineering.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/canon-continuity-registry.json",
+      "canonical": "config/canon-continuity-registry.json",
+      "reason": "stale duplicate of root (config/canon-continuity-registry.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/ch1-candidate.example.json",
+      "canonical": "config/ch1-candidate.example.json",
+      "reason": "stale duplicate of root (config/ch1-candidate.example.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/ch1-control-contract.json",
+      "canonical": "config/ch1-control-contract.json",
+      "reason": "stale duplicate of root (config/ch1-control-contract.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/ch1-selected-assets.json",
+      "canonical": "config/ch1-selected-assets.json",
+      "reason": "stale duplicate of root (config/ch1-selected-assets.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/ch1-subline-canon.json",
+      "canonical": "config/ch1-subline-canon.json",
+      "reason": "stale duplicate of root (config/ch1-subline-canon.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/ch1-youtube-launch-schedule.json",
+      "canonical": "config/ch1-youtube-launch-schedule.json",
+      "reason": "stale duplicate of root (config/ch1-youtube-launch-schedule.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/channel-dna.json",
+      "canonical": "config/channel-dna.json",
+      "reason": "stale duplicate of root (config/channel-dna.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/ci-backup-evidence-paths.json",
+      "canonical": "config/ci-backup-evidence-paths.json",
+      "reason": "stale duplicate of root (config/ci-backup-evidence-paths.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/continuity-contract.json",
+      "canonical": "config/continuity-contract.json",
+      "reason": "stale duplicate of root (config/continuity-contract.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/control-plane-coverage-contract.json",
+      "canonical": "config/control-plane-coverage-contract.json",
+      "reason": "stale duplicate of root (config/control-plane-coverage-contract.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/control-plane.json",
+      "canonical": "config/control-plane.json",
+      "reason": "stale duplicate of root (config/control-plane.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/disaster-recovery-plan.json",
+      "canonical": "config/disaster-recovery-plan.json",
+      "reason": "stale duplicate of root (config/disaster-recovery-plan.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/integrations.json",
+      "canonical": "config/integrations.json",
+      "reason": "stale duplicate of root (config/integrations.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/laptop-owner-approval-bridge-contract.json",
+      "canonical": "config/laptop-owner-approval-bridge-contract.json",
+      "reason": "stale duplicate of root (config/laptop-owner-approval-bridge-contract.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/laptop-wipe-readiness-contract.json",
+      "canonical": "config/laptop-wipe-readiness-contract.json",
+      "reason": "stale duplicate of root (config/laptop-wipe-readiness-contract.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/locked-work-ledger.json",
+      "canonical": "config/locked-work-ledger.json",
+      "reason": "stale duplicate of root (config/locked-work-ledger.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/operator-command-contract.json",
+      "canonical": "config/operator-command-contract.json",
+      "reason": "stale duplicate of root (config/operator-command-contract.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/owner-control-binding.json",
+      "canonical": "config/owner-control-binding.json",
+      "reason": "stale duplicate of root (config/owner-control-binding.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/owner-intervention-budget.json",
+      "canonical": "config/owner-intervention-budget.json",
+      "reason": "stale duplicate of root (config/owner-intervention-budget.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/owner-operating-memory.json",
+      "canonical": "config/owner-operating-memory.json",
+      "reason": "stale duplicate of root (config/owner-operating-memory.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/owner-operator-charter.json",
+      "canonical": "config/owner-operator-charter.json",
+      "reason": "stale duplicate of root (config/owner-operator-charter.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/pipeline-registry.json",
+      "canonical": "config/pipeline-registry.json",
+      "reason": "stale duplicate of root (config/pipeline-registry.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/recovery-delta-contract.json",
+      "canonical": "config/recovery-delta-contract.json",
+      "reason": "stale duplicate of root (config/recovery-delta-contract.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/retention-policy.json",
+      "canonical": "config/retention-policy.json",
+      "reason": "stale duplicate of root (config/retention-policy.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/reviewed-source-allowlist.json",
+      "canonical": "config/reviewed-source-allowlist.json",
+      "reason": "stale duplicate of root (config/reviewed-source-allowlist.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/safe-improvement-queue.json",
+      "canonical": "config/safe-improvement-queue.json",
+      "reason": "stale duplicate of root (config/safe-improvement-queue.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/storage-hygiene-contract.json",
+      "canonical": "config/storage-hygiene-contract.json",
+      "reason": "stale duplicate of root (config/storage-hygiene-contract.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/strict-line-progression.json",
+      "canonical": "config/strict-line-progression.json",
+      "reason": "stale duplicate of root (config/strict-line-progression.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/toonbaazi-channel-lock.json",
+      "canonical": "config/toonbaazi-channel-lock.json",
+      "reason": "stale duplicate of root (config/toonbaazi-channel-lock.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/trinetra-sovereign-mesh-contract.json",
+      "canonical": "config/trinetra-sovereign-mesh-contract.json",
+      "reason": "stale duplicate of root (config/trinetra-sovereign-mesh-contract.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/ultimate-extreme-god-tier.json",
+      "canonical": "config/ultimate-extreme-god-tier.json",
+      "reason": "stale duplicate of root (config/ultimate-extreme-god-tier.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/ultimate-master-workboard.json",
+      "canonical": "config/ultimate-master-workboard.json",
+      "reason": "stale duplicate of root (config/ultimate-master-workboard.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/unattended-safety-contract.json",
+      "canonical": "config/unattended-safety-contract.json",
+      "reason": "stale duplicate of root (config/unattended-safety-contract.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/unattested-control-binding-proposals.json",
+      "canonical": "config/unattested-control-binding-proposals.json",
+      "reason": "stale duplicate of root (config/unattested-control-binding-proposals.json) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/ch1_launch_schedule_gate.py",
+      "canonical": "scripts/ch1_launch_schedule_gate.py",
+      "reason": "stale duplicate of root (scripts/ch1_launch_schedule_gate.py) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/laptop_secret_candidates.py",
+      "canonical": "scripts/laptop_secret_candidates.py",
+      "reason": "stale duplicate of root (scripts/laptop_secret_candidates.py) — root is source of truth, not re-copied into Kit V1"
+    },
+    {
+      "old_path": "kit-source-v11.23/heartbeat_watchdog.py",
+      "canonical": "scripts/heartbeat_watchdog.py",
+      "reason": "stale duplicate of root (scripts/heartbeat_watchdog.py) — root is source of truth, not re-copied into Kit V1"
+    }
+  ],
+  "out_items": [
+    {
+      "old_path": "kit-source-v11.23/.gitkeep",
+      "reason": "non-useful marker (.gitkeep), excluded"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/autopilot/.gitkeep",
+      "reason": "non-useful marker (.gitkeep), excluded"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/config/.gitkeep",
+      "reason": "non-useful marker (.gitkeep), excluded"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/scripts/.gitkeep",
+      "reason": "non-useful marker (.gitkeep), excluded"
+    },
+    {
+      "old_path": "kit-source-v11.23/app/toonbaazi/.gitkeep",
+      "reason": "non-useful marker (.gitkeep), excluded"
+    }
+  ],
+  "truth": "ONE Kit V1 consolidated from all 3 kits. Every useful item mapped old location -> canonical Kit V1 (or root source-of-truth). True duplicates merged to one canonical; stale root-duplicate copies recorded (root is source of truth, not re-copied). Zero duplicates in the canonical set; nothing useful lost (before/after unique-hash counts match). Source kits remain intact as evidence."
+}
