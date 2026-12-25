@@ -72,7 +72,10 @@ class LiveTruthTests(unittest.TestCase):
 
     def test_success_with_fresh_evidence_is_live_and_a_running_job_does_not_hide_it(self):
         self.assertEqual(self.status([run(0, None), run(1)])["status"], "LIVE")
-        self.assertEqual(self.status([run(1)], fresh=False)["status"], "WIRED-IDLE")
+        # Poller lanes rewrite their state file only on events; a successful
+        # finished run inside 24h is itself fresh evidence.
+        self.assertEqual(self.status([run(1)], fresh=False)["status"], "LIVE")
+        self.assertEqual(self.status([run(30)], fresh=False)["status"], "WIRED-IDLE")
 
     def test_unreadable_history_is_unconfirmed_not_live(self):
         def broken(_wf):

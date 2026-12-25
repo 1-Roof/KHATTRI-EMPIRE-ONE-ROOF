@@ -13,6 +13,10 @@ run history and rewrites the same two files:
   WIRED-IDLE    a cron exists but there is no fresh evidence
   UNCONFIRMED   the run history could not be read; never counted as live
 
+Fresh evidence means a state-file timestamp inside 24h OR a finished run inside
+24h: poller lanes (e.g. CH1 publish approvals) rewrite their state file only
+when something changes, so their successful runs are the tick evidence.
+
 It also records the longest silence of every lane in the last 24 hours, because
 GitHub drops most scheduled ticks and "scheduled" is not the same as "ran".
 Read-only on GitHub. Publishes nothing.
@@ -167,6 +171,13 @@ def amend(doc: dict[str, Any], fetch: Callable[[str], list[dict[str, Any]]],
             if row["lane"] in EXTRA:
                 row["age_hours"] = facts["last_run_age_hours"]
                 row["fresh"] = row["age_hours"] is not None and row["age_hours"] <= 24
+            elif facts["last_run_age_hours"] is not None and facts["last_run_age_hours"] <= 24:
+                # A finished run inside the window is fresh evidence even when
+                # the lane's state file only changes on events (the CH1
+                # publish poller succeeds every tick but rewrites its
+                # approvals file only when approvals change). age_hours keeps
+                # showing the state file's own age.
+                row["fresh"] = True
         gate_blocked = False
         if facts and facts["last_result"] == "failure" and blocked_probe \
                 and facts.get("last_run_id") is not None:
@@ -180,7 +191,8 @@ def amend(doc: dict[str, Any], fetch: Callable[[str], list[dict[str, Any]]],
                lanes_total=len(rows), percent=round(100.0 * live / len(rows), 1),
                run_history_checked_at_utc=now.isoformat(timespec="seconds"))
     doc["truth"] = (
-        "LIVE needs a fresh state file and a last finished run that succeeded. Runs start on a "
+        "LIVE needs fresh evidence (a state file timestamp inside 24h, or a finished run inside "
+        "24h) and a last finished run that succeeded. Runs start on a "
         "free, best-effort schedule, so longest_silence_24h_hours is the real cadence. This is "
         "schedule plus heartbeat plus catch-up, not guaranteed 24/7.")
     return doc
