@@ -1,0 +1,26 @@
+{
+  "agent": "agent_registration_integrity",
+  "version": 1,
+  "generated_at_utc": "2026-12-25T17:16:33.598189+00:00",
+  "done": true,
+  "controls_wired": [
+    "team_agents_collected",
+    "registry_complete",
+    "authority_matrix_bound",
+    "live_artifacts_exist",
+    "no_unregistered_agent",
+    "panel_contract_intact"
+  ],
+  "controls_passed": [
+    "team_agents_collected",
+    "registry_complete",
+    "authority_matrix_bound",
+    "live_artifacts_exist",
+    "no_unregistered_agent",
+    "panel_contract_intact"
+  ],
+  "controls_failed": [],
+  "controls_passed_count": 6,
+  "controls_total": 6,
+  "truth": "Every running channel-team agent is registered in agent-registry, bounded in agent-authority-matrix, and wired into channel teams. No agent runs without registration. Publish/spend/trade/secrets are False for every derived bound (owner-gated). Master Control Panel contract left intact."
+}
