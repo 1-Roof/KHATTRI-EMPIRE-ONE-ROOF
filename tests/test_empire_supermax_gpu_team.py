@@ -25,13 +25,14 @@ class ReportTests(unittest.TestCase):
                          {"CH1", "CH2", "CH3", "Instagram", "Facebook"})
         # CH1/CH2/CH3 + IG + FB is five Crew lanes plus Trading is tracked elsewhere.
 
-    def test_the_nvenc_channel_count_matches_the_report(self):
-        self.assertEqual(self.doc["nvenc_60fps_wired_channels"], len(self.doc["channels"]))
+    def test_the_gpu_profile_channel_count_matches_the_report(self):
+        self.assertEqual(self.doc["gpu_profile_channels"], len(self.doc["channels"]))
 
-    def test_every_channel_has_a_60fps_gpu_profile(self):
+    def test_every_channel_has_a_gpu_profile(self):
         for name, row in self.doc["channels"].items():
             with self.subTest(channel=name):
-                self.assertIn("60fps", row["gpu_profile"])
+                self.assertIn("h264_gpu_render", row["gpu_profile"])
+                self.assertNotIn("60fps", row["gpu_profile"])
 
     def test_every_channel_has_a_team_lead(self):
         for name, row in self.doc["channels"].items():

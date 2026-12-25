@@ -168,8 +168,8 @@ So the repo has a **quality** ladder (10X craft), not a **view-count** ladder. A
 
 | Channel | FPS | Loudness | Must-have polish |
 |---|---|---|---|
-| **CH1** Unfortunately Human | 60 | -14 LUFS | 5-sec pattern-interrupt hook, parallax depth, binaural suspense bed, highlighted keyword captions, high-contrast thumbnail |
-| **CH2** Toonbaazi | 30 cpu / **60 gpu** | -14 LUFS | 43/43 painted keyframes, LivePortrait blinking+eyebrow acting, MuseTalk ms lip-sync, RIFE 60fps, Chatterbox expressive voice + cafe-rain foley |
+| **CH1** Unfortunately Human | 24 measured (60 target) | -14 LUFS | 5-sec pattern-interrupt hook, parallax depth, binaural suspense bed, highlighted keyword captions, high-contrast thumbnail |
+| **CH2** Toonbaazi | 24 measured (30 cpu / 60 gpu targets) | -14 LUFS | 43/43 painted keyframes, LivePortrait blinking+eyebrow acting, MuseTalk ms lip-sync, smooth motion at measured 24 fps, Chatterbox expressive voice + cafe-rain foley |
 | **CH3** Research Desk | 6 | -14 LUFS | verified high-RPM tech/AI explainer shorts |
 
 Engine entrypoints that would produce this:
@@ -305,7 +305,7 @@ The hygiene gate checks some of this. When it drifts, CI fails. This is why smal
 
 Not "everything". Six concrete things:
 
-1. **Render EP01** — run `scripts/ch2_video_assembler.py` (CPU preview) or `toonbaazi/colab/ch2_free_gpu_studio.ipynb` (GPU master with lip-sync + 60fps).
+1. **Render EP01** — run `scripts/ch2_video_assembler.py` (CPU preview) or `toonbaazi/colab/ch2_free_gpu_studio.ipynb` (GPU studio notebook exists but has never been run in this repo; measured renders are 24 fps).
 2. **Generate 6 receipts** — the gate scripts exist; they need to be executed against the final render.
 3. **Owner approval** — the 7th receipt. Owner-only, by design.
 4. **Flip the publish flag** — owner-only, by design.

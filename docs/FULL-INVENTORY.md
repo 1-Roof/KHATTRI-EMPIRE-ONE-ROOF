@@ -65,7 +65,7 @@ Generated from the repository by `scripts/full_inventory.py`. Read-only: no publ
 | 8 | `ch2_daily_autopilot.py` | CH2 (Toonbaazi) autopilot -- chains the pieces of the publish pipeline | **LIVE** | imported and called by `ch2_quality_gate_runner.py`, `ch2_video_assembler.py` |
 | 9 | `ch2_master_ingest.py` | Bring the owner's finished CH2 master into the pipeline — the one missing link. | **LIVE** | workflow runs it: `ch2-master-release.yml` |
 | 10 | `ch2_metadata_builder.py` | CH2 (Toonbaazi) metadata builder -- episode package -> title/description/tags | **LIVE** | imported and called by `ch2_daily_autopilot.py` |
-| 11 | `ch2_neural_animate.py` | CH2 Toonbaazi Neural Face / Lip-Sync Animation Engine (LivePortrait + MuseTalk + RIFE). | **LIVE** | imported and called by `ch2_quality_gate_runner.py` |
+| 11 | `ch2_neural_animate.py` | CH2 Toonbaazi Neural Face / Lip-Sync Animation Engine (LivePortrait + MuseTalk; RIFE presence-checked only, never invoked). | **LIVE** | imported and called by `ch2_quality_gate_runner.py` |
 | 12 | `ch2_owner_unlist_executor.py` | Owner-ordered CH2 (Toon Baazi) legacy-content unlist executor — fail-closed, never-delete. | **LIVE** | workflow runs it: `unlist-approval.yml` |
 | 13 | `ch2_prevoice_board_gate.py` | Verify the line-wise CH2 blueprint-to-voice board without score inflation. | **LIVE** | workflow runs it: `control-plane.yml` |
 | 14 | `ch2_publish_authority_gate.py` | Fail-closed CH2 publishing authority check for this local gate only. | **BUILT-IDLE** | unit-tested in `test_ch2_publish_authority_gate.py`, nothing executes it |

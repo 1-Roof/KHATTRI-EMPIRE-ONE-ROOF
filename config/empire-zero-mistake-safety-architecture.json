@@ -29,7 +29,7 @@
       {
         "layer": 4,
         "name": "Craft Quality & Audio Loudness (-14 LUFS)",
-        "action": "Verify 100/100 PREMIUM_100 rubric, -14 LUFS integrated loudness, 60fps render standards, and dynamic subtitle visibility.",
+        "action": "Verify 100/100 PREMIUM_100 rubric, -14 LUFS integrated loudness, measured render-fps standards (24 fps current; 60 fps target only), and dynamic subtitle visibility.",
         "fail_action": "Route to auto-healing parameter adjustment; halt if quality score < 100."
       },
       {

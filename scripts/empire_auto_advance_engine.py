@@ -75,7 +75,7 @@ def evaluate(root: Path = ROOT) -> dict[str, Any]:
             "quality_10x_5ch": q10x.get("ok"),
             "tight_sync_score": tight_sync.get("tight_sync_score"),
             "allocated_crew_sum": tight_sync.get("allocated_crew_sum"),
-            "supermax_60fps_channels": supermax.get("nvenc_60fps_wired_channels"),
+            "supermax_gpu_profile_channels": supermax.get("gpu_profile_channels"),
             "ch2_animatic_qc": animatic_qc.get("verdict"),
             "vault_170_layers_ok": vaults.get("ok"),
             "self_repair_channels_wired": f"{growth.get('channels_wired')}/{growth.get('total_channels')}",

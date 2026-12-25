@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Supermax Fast GPU Render & Publish-Progression Team Pod (All 5 Channels).
 
-Monitors and advances pre-publish render readiness, 60fps NVENC acceleration,
+Monitors and advances pre-publish render readiness with per-channel GPU-profile labeling (this pod runs no NVENC/render execution; measured Empire renders are 24 fps),
 audio/viseme polish, and gate progression across CH1, CH2, CH3, Instagram, and
 Facebook without ever bypassing owner safety gates or RULE 40.
 """
@@ -36,14 +36,14 @@ def evaluate(root: Path = ROOT) -> dict[str, Any]:
 
     channels = {
         "CH1": {
-            "gpu_profile": "h264_nvenc_60fps_dark_psych",
+            "gpu_profile": "h264_gpu_render_dark_psych",
             "team_lead": "ch1_parallax_editor",
             "readiness": "100/100_AUTO_LIVE",
             "uploads_today": ch1_quota.get("uploads_today", 0),
             "next_auto_advance": "Continuous 5/day pure-English pipeline",
         },
         "CH2": {
-            "gpu_profile": "h264_nvenc_60fps_plus_optional_liveportrait_musetalk",
+            "gpu_profile": "h264_gpu_render_plus_optional_liveportrait_musetalk",
             "team_lead": "ch2_motion_smoothness_editor",
             "notebook": "toonbaazi/colab/ch2_free_gpu_studio.ipynb",
             "keyframes_locked": "43/43",
@@ -51,19 +51,19 @@ def evaluate(root: Path = ROOT) -> dict[str, Any]:
             "next_auto_advance": "Run Colab 25s export -> add CH2 YouTube secrets -> unlock publish",
         },
         "CH3": {
-            "gpu_profile": "h264_nvenc_60fps_kinetic_cards",
+            "gpu_profile": "h264_gpu_render_kinetic_cards",
             "team_lead": "ch3_kinetic_data_card_animator",
             "readiness": f"{ch3.get('earned', 0)}/100",
             "next_auto_advance": "Feed live verified trend signals -> replace placeholder draft",
         },
         "Instagram": {
-            "gpu_profile": "h264_nvenc_60fps_9x16_reels",
+            "gpu_profile": "h264_gpu_render_9x16_reels",
             "team_lead": "ig_vertical_viseme_animator",
             "readiness": f"{ig.get('earned', 0)}/100",
             "next_auto_advance": "Replace IG-DRAFT-001 placeholder with live Reel + Graph API token",
         },
         "Facebook": {
-            "gpu_profile": "h264_nvenc_60fps_3s_muted_hook",
+            "gpu_profile": "h264_gpu_render_3s_muted_hook",
             "team_lead": "fb_muted_autoplay_hook_editor",
             "readiness": f"{fb.get('earned', 0)}/100",
             "next_auto_advance": "Bind hash-released CH2 clip -> produce first-post-manifest (100/100)",
@@ -76,7 +76,7 @@ def evaluate(root: Path = ROOT) -> dict[str, Any]:
         and (root / "toonbaazi" / "colab" / "ch2_free_gpu_studio.ipynb").is_file(),
         "team_pod": "supermax_gpu_render_and_publish_progression_pod",
         "allocated_workforce_total": crew_cfg.get("total_empire_workforce", 200),
-        "nvenc_60fps_wired_channels": len(channels),
+        "gpu_profile_channels": len(channels),
         "channels": channels,
         "honesty_boundaries": {
             "bypasses_rule_40_or_owner_gates": False,

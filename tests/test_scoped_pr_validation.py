@@ -1187,6 +1187,7 @@ class ScopedMetadataTests(unittest.TestCase):
             'toonbaazi/output/tb-s01e01/evidence/ep01-voice-readback.json',
             'toonbaazi/output/tb-s01e01/evidence/ep01-voiced-timeline.json',
             'toonbaazi/output/tb-s01e01/evidence/generated-concepts-private-manifest-20261225.json',
+            'docs/PER-CHANNEL-STYLE-MATRIX-2026-12-25.md',
             'toonbaazi/output/tb-s01e01/evidence/render-technical-qc-strict-v2-20261225.json',
             'toonbaazi/output/tb-s01e01/evidence/v2-render-receipt-20261225.json',
             'toonbaazi/production/episodes/tb-s01e01/mouth-rig.json',

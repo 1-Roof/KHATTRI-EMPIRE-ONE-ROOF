@@ -49,7 +49,7 @@
         "voice_and_multi_speaker_mix": ["voice_performance", "ch2_4cast_dialogue_mixer"],
         "audio_foley_and_rain_sfx": ["sound_director", "ch2_monsoon_cafe_foley_engineer"],
         "lip_sync_and_blinking": ["animation_director", "ch2_musetalk_viseme_director", "ch2_liveportrait_blink_lead"],
-        "motion_and_60fps": ["cinematic_director", "ch2_motion_smoothness_editor"],
+        "motion_at_render_fps": ["cinematic_director", "ch2_motion_smoothness_editor"],
         "script_comedy_and_subtitles": ["showrunner", "comedy_room", "dark_comedy_editor", "localization_accessibility_editor"],
         "packaging_and_continuity": ["packaging_lab", "continuity_editor", "costume_design"],
         "rights_and_qc": ["rights_agent", "originality_guard", "red_team", "final_editor"],

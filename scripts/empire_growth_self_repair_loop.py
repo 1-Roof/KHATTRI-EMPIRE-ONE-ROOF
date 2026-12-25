@@ -180,7 +180,7 @@ def evaluate(root: Path = ROOT) -> dict[str, Any]:
         },
         "supermax_gpu_team": {
             "ok": bool(supermax_team.get("ok")),
-            "nvenc_60fps_wired_channels": supermax_team.get("nvenc_60fps_wired_channels"),
+            "gpu_profile_channels": supermax_team.get("gpu_profile_channels"),
             "team_pod": supermax_team.get("team_pod"),
         },
         "video_self_improve": {

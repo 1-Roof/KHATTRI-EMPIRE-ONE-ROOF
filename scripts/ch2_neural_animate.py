@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CH2 Toonbaazi Neural Face / Lip-Sync Animation Engine (LivePortrait + MuseTalk + RIFE).
+"""CH2 Toonbaazi Neural Face / Lip-Sync Animation Engine (LivePortrait + MuseTalk; RIFE presence-checked only, never invoked).
 
 Bridges the 43 locked V4 cinema keyframes (`generated-concepts/`) and cloned
 Hindi character audio (`voice-cues/{cue_id}.wav`) into neural-animated per-cue
@@ -16,6 +16,10 @@ Key fixes over naive full-frame / static-coordinate cropping:
      AND `MuseTalk` (audio-driven lip-sync) on a Free T4 GPU runtime.
   3. Feathered elliptical alpha composite (`_composite_crop_feathered`) back
      onto the full 1920x1080 painted keyframe so there are no hard square seams.
+  4. Honesty boundary (2026-12-25): this engine never applies RIFE
+     interpolation and never changes frame rate. `rife_installed` in
+     `detect_neural_engines` is a presence probe only. Empire renders are
+     measured at render fps (CH2 assembler = 24 fps, ffprobe-proven).
 """
 from __future__ import annotations
 

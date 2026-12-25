@@ -118,7 +118,7 @@
         "wired_in_repo": false
       }
     ],
-    "tier_3_free_gpu_ai_lipsync_tts_and_60fps": [
+    "tier_3_free_gpu_ai_lipsync_tts": [
       {
         "repo": "TMElyralab/MuseTalk",
         "stars": 7137,
@@ -151,9 +151,9 @@
         "stars": 1148,
         "license": "MIT",
         "pushed_at": "2024-01-02",
-        "role": "AI frame-interpolation to smooth 60fps (wired into ch2_free_gpu_studio.ipynb)",
+        "role": "AI frame-interpolation candidate for smooth motion (NOT wired or run in this repo; the studio notebook contains no RIFE code and Empire renders are measured at 24 fps)",
         "commercial_safe": true,
-        "wired_in_repo": true
+        "wired_in_repo": false
       },
       {
         "repo": "resemble-ai/chatterbox",

@@ -6,7 +6,8 @@
     "CH1": {
       "channel_name": "Unfortunately Human",
       "theme": "Dark Psychology, Unexplained Mysteries & Human Behavior Deep-Dives",
-      "fps": 60,
+      "target_fps": 60,
+      "measured_fps": 24,
       "audio_loudness_lufs": -14,
       "must_have_polish": [
         "5_second_pattern_interrupt_hook",
@@ -20,14 +21,16 @@
     "CH2": {
       "channel_name": "Toonbaazi",
       "theme": "Hinglish Monsoon Cafe Comedy-Thriller 2D/2.5D Anime",
-      "fps_cpu_preview": 30,
-      "fps_gpu_master": 60,
+      "target_fps_cpu_preview": 30,
+      "measured_fps_cpu": 24,
+      "target_fps_gpu_master": 60,
+      "measured_fps": 24,
       "audio_loudness_lufs": -14,
       "must_have_polish": [
         "cinematic_v4_painted_keyframes_43_of_43_locked",
         "liveportrait_natural_blinking_head_and_eyebrow_acting",
         "musetalk_millisecond_character_lipsync_on_gpu",
-        "rife_60fps_smooth_frame_interpolation",
+        "smooth_motion_at_measured_render_fps_24",
         "chatterbox_expressive_hinglish_voice_and_cafe_rain_foley"
       ],
       "engine_entrypoint": "scripts/ch2_video_assembler.py",
@@ -36,7 +39,9 @@
     "CH3": {
       "channel_name": "CH3 Research Desk",
       "theme": "Verified High-RPM Tech, AI & Global Mystery Explainer Shorts",
-      "fps": 60,
+      "target_fps": 60,
+      "measured_fps": 12,
+      "measured_fps_note": "engine DEFAULT_FPS=12 in code (scripts/ch3_asset_render_engine.py); 60 is target only",
       "audio_loudness_lufs": -14,
       "must_have_polish": [
         "3_second_shock_fact_hook",
@@ -49,7 +54,9 @@
     "Instagram": {
       "channel_name": "Instagram Reels",
       "theme": "Ultra-Snappy 9:16 Scroll-Stopping Comedy, Relatable & Visual Hook Reels",
-      "fps": 60,
+      "target_fps": 60,
+      "measured_fps": 24,
+      "measured_fps_note": "FPS=24 code constant in scripts/ig_2_5d_engine.py",
       "aspect_ratio": "9:16",
       "audio_loudness_lufs": -14,
       "must_have_polish": [
@@ -63,7 +70,9 @@
     "Facebook": {
       "channel_name": "Facebook Video & Crosspost",
       "theme": "High-Retention Story-First Clips & Toonbaazi Highlight Cuts",
-      "fps": 60,
+      "target_fps": 60,
+      "measured_fps": null,
+      "measured_fps_note": "no fps constant in FB engine code; output fps = source clip fps (CH2 measured 24)",
       "audio_loudness_lufs": -14,
       "must_have_polish": [
         "3_second_muted_autoplay_visual_hook",

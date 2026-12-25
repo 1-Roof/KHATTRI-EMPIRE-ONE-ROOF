@@ -35,7 +35,7 @@
           "43 of 43 locked cinematic character keyframes",
           "LivePortrait natural eye-blinking and expressive eyebrow acting",
           "MuseTalk millisecond phoneme-viseme lip-sync alignment",
-          "RIFE 60fps smooth neural frame interpolation"
+          "smooth motion at measured render fps (24 fps CPU pipeline proven; RIFE interpolation not wired, 60 fps GPU target-only)"
         ],
         "engine_entrypoint": "scripts/ch2_video_assembler.py",
         "gpu_notebook": "toonbaazi/colab/ch2_free_gpu_studio.ipynb"

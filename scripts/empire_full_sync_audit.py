@@ -2,7 +2,7 @@
 """Strict Fail-Closed Full Tight-Sync Auditor across ALL 5 Channels.
 
 Verifies every micro-dimension (voice, audio mastering, lip-sync/visemes,
-motion/60fps, scripts/hooks, quality gate, daily cron, GPU studio, 200-crew
+motion/render-fps, scripts/hooks, quality gate, daily cron, GPU studio, 200-crew
 assignment, 10X theme standard, air-gap, and self-repair/vault sync) across
 CH1, CH2, CH3, Instagram, and Facebook.
 """

@@ -235,7 +235,7 @@ class Ch2VideoAssemblerTests(unittest.TestCase):
         rejected_names = {row["name"] for row in stack["rejected_tools"]}
         self.assertIn("Wav2Lip", rejected_names)
         self.assertTrue(any("Open-Higgsfield" in name for name in rejected_names))
-        tier3_repos = {row["repo"] for row in stack["tiers"]["tier_3_free_gpu_ai_lipsync_tts_and_60fps"]}
+        tier3_repos = {row["repo"] for row in stack["tiers"]["tier_3_free_gpu_ai_lipsync_tts"]}
         self.assertIn("TMElyralab/MuseTalk", tier3_repos)
         self.assertIn("KwaiVGI/LivePortrait", tier3_repos)
         self.assertIn("resemble-ai/chatterbox", tier3_repos)

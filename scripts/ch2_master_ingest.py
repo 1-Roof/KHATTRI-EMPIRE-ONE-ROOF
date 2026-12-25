@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 """Bring the owner's finished CH2 master into the pipeline — the one missing link.
 
-The owner's real EP01 master already exists (7m29s, 1920x1080, 60fps) in Google
-Drive, but nothing in this repository could read it, so every CH2 lane stayed
-blocked for a reason that had nothing to do with the video.
+An owner-supplied EP01 master is fetched from Google Drive by file id and
+proven at runtime (byte size, sha256, ffprobe duration/resolution/audio).
+No fps or duration is asserted in advance. Measured 2026-12-25: the
+previously recorded file id returns Drive 404 and no `ep01-full` file is
+found by name search (only the 90 MB `tb-s01e01-10x-60fps-sample.mp4`
+sample exists), so the master must be re-supplied/confirmed by id before
+ingest -- this script verifies whatever it downloads and never trusts a
+filename.
 
 What this does
 --------------

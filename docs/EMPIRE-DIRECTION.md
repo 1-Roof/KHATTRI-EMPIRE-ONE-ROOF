@@ -537,7 +537,7 @@ actions; no paid resources used anywhere in this chain.
 - **Telegram:** Notifications only; delivery verify.
 - **Safety:** Holds, permissions, useful work, branches aur safeguards preserve.
 - **Current Status:** GitHub Actions free runners active; CPU ffmpeg with cached GPU keyframes fallback; SHA-256 state persistence (`[skip ci]`).
-- **Pending Work:** Maximizing CPU render speed through optimized multithreaded FFmpeg filters while keeping quality at 1080p/60fps.
+- **Pending Work:** Maximizing CPU render speed through optimized multithreaded FFmpeg filters while keeping quality at measured 24 fps (1080p/60fps is an unproven future target).
 
 ### 14. 🛡️ SAFETY & ZERO-WIPE
 - **Canon Continuity:** Zero wipe, zero destructive deletes, all holds preserved.
@@ -614,7 +614,7 @@ Codified in `config/empire-universal-tier-bar-architecture.json` on Owner Direct
 1. **Hook & First 5s Tier Bar:** 0–3s pattern interrupt, cognitive friction question or visual shock, audio duck/riser, retention benchmark >70% at 5s mark. Generic greetings ("Hello guys", "Welcome back") strictly banned and rejected.
 2. **Script & Research Tier Bar:** 100% verified primary sources, dark psychology / monsoon narrative arc, 0 hallucination, word count strictly matched to target duration (CH1 130 WPM, CH2 140 WPM, CH3 150 WPM). Zero Wikimedia primary or fallback.
 3. **Voice, Audio & Sound Design Tier Bar:** EBU R128 loudness normalized to -14 LUFS, true peak <= -1.0 dBFS, voice mastered with 80Hz high-pass and de-esser, music ducked -18dB under speech, zero clipping or robotic artifacts.
-4. **Visuals, Rigging & Render Tier Bar:** 60 FPS frame rate (RIFE neural interpolation), 43/43 keyframes locked, LivePortrait facial acting & natural blinking, MuseTalk GPU lip-sync, cubic Bezier zoom/easing. Static slideshows and Ken Burns zoom-pan banned.
+4. **Visuals, Rigging & Render Tier Bar:** 60 FPS frame rate (RIFE neural interpolation) [TARGET ONLY — measured Empire renders are 24 fps and no RIFE path is wired (2026-12-25)], 43/43 keyframes locked, LivePortrait facial acting & natural blinking, MuseTalk GPU lip-sync, cubic Bezier zoom/easing. Static slideshows and Ken Burns zoom-pan banned.
 5. **Packaging, SEO & Metadata Tier Bar:** Curiosity gap title (<60 chars), 3 distinct high-contrast thumbnail variants with CTR expectation >10%, universal 7-part description blueprint, 30 algorithmic tags, 1st-hour pinned comment velocity booster.
 6. **Post-Publish Algorithmic Watchdog Tier Bar:** Real-time retention monitoring. 1-hour view velocity, 24-hour retention (>60% AVD). If retention falls below baseline, auto-unlist within 48h to preserve channel ranking.
 7. **Mobile UI Safe Zones Tier Bar:** Strict 9:16 vertical safe margins. Top 15% clear of essential text (reserved for channel header/search), Bottom 20% clear of subtitles (reserved for platform caption gradient/sound title), Right 15% clear (reserved for like/share/comment action rail). Subtitles & key visual action strictly bound to middle 65% vertical and 85% horizontal box.

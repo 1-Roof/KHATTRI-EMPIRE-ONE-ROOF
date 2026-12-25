@@ -69,7 +69,7 @@
       "enforcement_gate": "Voice audition registry gate, ffmpeg loudnorm pass, spectral analyzer."
     },
     "visuals_rigging_and_render": {
-      "tier_1_requirement": "60 FPS frame rate (RIFE neural interpolation), 43/43 keyframes locked, LivePortrait facial acting & natural blinking, MuseTalk GPU lip-sync, cubic Bezier zoom/easing.",
+      "tier_1_requirement": "TARGET ONLY (unproven; measured Empire renders are 24 fps and no RIFE path is wired): 60 FPS frame rate (RIFE neural interpolation), 43/43 keyframes locked, LivePortrait facial acting & natural blinking, MuseTalk GPU lip-sync, cubic Bezier zoom/easing.",
       "banned_elements": [
         "Static slideshows / Ken Burns zoom-pan",
         "Wikimedia / CC-BY static photo dumps",
@@ -199,7 +199,7 @@
     "multiplier_10x_craft_filter": {
       "channels": {
         "CH1": "Noir chiaroscuro visual metaphor, binaural suspense bed, dark psychology retention arc, dynamic highlighted captions",
-        "CH2": "43/43 keyframes locked, LivePortrait facial acting, MuseTalk GPU lip-sync, RIFE 60fps, monsoon cafe rain foley",
+        "CH2": "43/43 keyframes locked, LivePortrait facial acting, MuseTalk GPU lip-sync, smooth motion at measured 24 fps (60 fps/RIFE target unproven), monsoon cafe rain foley",
         "CH3": "3-second shock-fact hook, kinetic data cards, on-screen primary source citation badges, zero unverified claim",
         "Instagram": "1.5s visual pattern reset cuts, bold centered Hinglish word highlights, seamless loop, beat-synced whoosh/sfx",
         "Facebook": "3-second muted autoplay visual hook, high readability story header, emotional payoff ending",

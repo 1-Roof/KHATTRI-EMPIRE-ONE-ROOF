@@ -267,7 +267,7 @@ class TreasuryAndSelfImproverTests(unittest.TestCase):
     def test_supermax_gpu_team_covers_all_5_channels_respecting_gates(self) -> None:
         rep = empire_supermax_gpu_team.evaluate()
         self.assertTrue(rep["ok"])
-        self.assertEqual(rep["nvenc_60fps_wired_channels"], 5)
+        self.assertEqual(rep["gpu_profile_channels"], 5)
         self.assertIs(rep["honesty_boundaries"]["bypasses_rule_40_or_owner_gates"], False)
         self.assertIs(rep["honesty_boundaries"]["authorizes_publish"], False)
 
@@ -276,7 +276,7 @@ class TreasuryAndSelfImproverTests(unittest.TestCase):
         self.assertTrue(adv["ok"])
         self.assertEqual(adv["owner_loyalty"], "100%_OWNER_KHATTRI_PRIORITY_LOCKED")
         self.assertEqual(adv["machine_gates"]["tight_sync_score"], "75/75")
-        self.assertEqual(adv["machine_gates"]["supermax_60fps_channels"], 5)
+        self.assertEqual(adv["machine_gates"]["supermax_gpu_profile_channels"], 5)
         self.assertTrue(adv["machine_gates"]["instagram_airgap_clean"])
         self.assertIs(adv["honesty_boundaries"]["forges_human_approvals_or_secrets"], False)
         self.assertIs(adv["honesty_boundaries"]["authorizes_publish"], False)
