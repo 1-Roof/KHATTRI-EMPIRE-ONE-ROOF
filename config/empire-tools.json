@@ -486,6 +486,38 @@
       "why": "the skill texts are public and their techniques are adapted into Empire's own local skills, but running them on Digen costs credits after the signup allowance and free exports carry a watermark with no commercial rights, so no Empire video is made there",
       "licence": "platform terms: free exports watermarked, no commercial rights",
       "proof": false
+    },
+    {
+      "id": "liteparse",
+      "name": "LiteParse with OCRia-nano-1 (LlamaIndex document OCR)",
+      "status": "available",
+      "why": "CPU document OCR with table/layout recovery for scanned pages agents must read; the whole download is about 60-75 MB and needs no GPU. The 4B OCRia-1 teacher model needs a GPU, so it stays out. Weights are free for personal use and organisations under US$2M revenue and funding; Empire would only read its own documents internally and sells no OCR, but the threshold is re-checked before any wider use",
+      "licence": "Apache-2.0 (LiteParse); weights modified Open RAIL-M",
+      "pin": "2.26.0",
+      "proof": true
+    },
+    {
+      "id": "forma",
+      "name": "Forma 3D engine (code-to-3D for agents)",
+      "status": "available",
+      "why": "a 0.8 MB WASM/headless 3D engine driven by declarative pipe scripts: fast watertight GLB/STL props and zero-GPU studio previews for review frames, with an MCP door for agents. Blender remains the full suite; Forma is the quick prop path. The reel's 77x cold-start figure is its own illustrative chart, not our measurement",
+      "licence": "GPL-3.0-or-later",
+      "pin": "0.4.6",
+      "proof": true
+    },
+    {
+      "id": "frontend-design",
+      "name": "Frontend Design (Anthropic skills)",
+      "status": "added",
+      "why": "the design-audit skill behind pages people actually want to look at; it joins impeccable and ui-ux-pro-max in the dashboard/phone-page design lane",
+      "licence": "Apache-2.0",
+      "pin": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "skill": {
+        "repo": "anthropics/skills",
+        "path": "skills/frontend-design"
+      },
+      "proof": true,
+      "proved_by": "skills"
     }
   ]
 }

@@ -268,6 +268,11 @@ Khaali karne ke baad bhi: Actions ke log public rahenge; 844 purani PR ki copy G
 
 | 35 | FreeAI proof runner par pehle run mein fail | Wajah: "card nahi lagta" wali line homepage par hai, models page par nahi; proof sirf models page padh raha tha. Ab proof dono page padhta hai (388/63 models page se, no-card wada homepage se) aur mock test bhi dono page deta hai. Isi tools-proof run ([51711814054](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51711814054)) mein router proof bhi 429 fail hua — free key 24 ghante paused; yeh purana upar-neeche wala masla hai, is badlav se nahi | 2026-12-25 |
 
+| 36 | Workboard ka CH1 score 83 jhootha tha | pre_ch2 gate ki wajah mili: owner receipt verified nahi, to sach score 47 hai (83 sirf verified par). Builder ab unverified par 47 likhta hai; board, kit mirror aur dashboard dobara bane (Overall 59→48, CH1 25/30→14/30). Era-test helpers naye honest variant ko dono env (owner files ho ya na ho) mein compare karte hain. pre_ch2 gate ab `ok:true`, failures [] | 2026-12-25 |
+| 37 | OCRia / FORMA / Claude-list ki jaanch | OCRia-nano LiteParse ke saath catalog mein `available` (code Apache-2.0; weights modified Open RAIL-M, $2M threshold tak free — Empire sirf apne kagaz andar padhega). 4B OCRia-1 GPU maangta hai, free runner par nahi. FORMA (GPL-3.0-or-later, npm forma-3d 0.4.6) `available`: sandbox mein asal test pass — eval 31 ms, GLB 5284 bytes watertight, preview PNG 17088 bytes. Reel ka 77x uska apna illustrative chart hai, hamara claim nahi. Claude 24-list se sirf frontend-design (Apache-2.0) catalog skill bana; baaki subscription/account maangte hain ya pehle se catalog mein hain (hyperframes, humanizer) | 2026-12-25 |
+| 38 | Repo-khaali prerequisites ka taaza saboot + identity report | (1) Backup/restore: [51715078327](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51715078327) restore test pass, 1715 files tree barabar. (2) Private rehearsal: CH3 [51715081481](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51715081481) 1671 private files se chala, video 42.282 s bana, publish lock ne roka. Login [51715071541](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51715071541) "saved login chal raha hai". (3) Rollback plan Section 8 ke neeche likha hai. Identity: purani 59 commits (55+4) mein personal Gmail author naam mila — sirf report hai, rename/history badlav nahi kiya; aage ka kaam noreply identity se hi hoga. Token rotate sirf plan hai (neeche), kuch rotate nahi hua | 2026-12-25 |
+| 39 | Golu voice-46/22 takraav — migration plan, abhi nahi kiya | Canon baseline CANON-GOLU voice-46 kehta hai (2026-11-18 lock); owner ne 2026-11-30 ko voice-22 final kiya (`voice-casting-lock.json`). Baseline sha-pin hai, seedha badlav canon gate tod dega. Sahi raasta owner-approved audited migration hai: registry statement + supersession_history + gate ka BASELINE_SHA256 + voice-46 pin karne wale tests/kit mirror, sab ek saath. Exact takes aur rights abhi bhi owner ke paas hain, isliye CH2 render un par hi ruka hai; yeh migration gate ko akela green nahi karega | 2026-12-25 |
+
 
 ## 8. Rukavat — sirf owner kar sakta hai
 
@@ -277,6 +282,29 @@ Khaali karne ke baad bhi: Actions ke log public rahenge; 844 purani PR ki copy G
 | 5 | Public repo khaali karna aur Gmail hatana | "repo khaali GO" kehna. Yeh wapas nahi hota: main, 257 branch, artifacts badlenge |
 | 3 | CodeRabbit | GitHub par app ko Allow karna (chahiye toh) |
 | 4 | Groq free key invalid (401) | groq.com par nayi free key, GitHub Secret `GROQ_API_KEY` mein (chahiye toh) |
+
+### Rollback plan (repo khaali karne se pehle ka saboot #3)
+
+1. Khaali karna kabhi seedha main par nahi hoga: pehle alag branch par skeleton (51 files) banega, saare workflows usi branch par private files se chalenge, phir PR merge hoga. Jab tak merge nahi, main par poora tree salamat hai — rukna hi sabse bada rollback hai.
+2. Merge se pehle maujooda main par ek `pre-skeleton-backup` tag lagega (ek commit, koi file nahi badlegi), taaki us point par wapas jaana ek command ho.
+3. Merge ke baad kuch bhi bigde (workflow Load fail, gates laal) to rollback = Drive pack se poora tree wapas laana. Restore pehle se proven hai (1715 files, tree barabar, run 51715078327) — wapas laana bhi restore test se hi hoga, pehle branch par karke dikhega, tab main par.
+4. Git history archive Drive mein hai (5670 commits); poori history kabhi bhi archive se rebuild ho sakti hai.
+5. Secrets aur access is sab mein nahi badlenge; publish lock waise ka waisa band rahega. Rollback ke liye koi delete nahi chahiye — yeh plan sirf wapas laane ka hai, hatane ka nahi.
+
+### Token rotate plan (sirf plan — kuch rotate nahi hua)
+
+Secret scan mein asli secret 0 mila, isliye turant rotate zaroori nahi. Agar kabhi karna pade to kram yeh hoga, ek lane ek baar, purana token naye ke verify hone tak chalta rahega:
+
+| Token | Owner step (ek hi baar) | Agent verification |
+|---|---|---|
+| Facebook/Instagram (Meta) | Meta app mein naya long-lived token banana; password mat badalna (login tootega) | Token lifecycle run: 6/6 healthy |
+| Google (YouTube/Drive OAuth) | Google Cloud mein naya refresh token; testing-mode token 7 din mein expire hota hai, isliye production mode dhyan se | Login check run + ek dry lane run |
+| Dropbox | Naya offline refresh token banana | Dropbox sync dry run |
+| Drive service account (`GOOGLE_DRIVE_SA_JSON`) | Nayi key banana, purani baad mein band karna | Private-workspace run: restore test pass |
+| GitHub (`GH_TOKEN` workflows mein) | Actions khud deta hai, ghumane ko kuch nahi | Agla koi bhi run |
+| Telegram bot | BotFather se naya token (sirf tab jab purana leak lage) | Ek diagnostic message run |
+
+Secret ki asal value GitHub Secrets UI mein owner hi daalega; agent kabhi secret list nahi karta aur value chat/repo mein kabhi nahi aati.
 
 ## 9. Next actions
 

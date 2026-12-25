@@ -49,18 +49,23 @@ def _owner_files_absent():
  # The owner's verified receipt and channel pin are private and ignored by Git.
  return not any((ROOT/'state'/n).exists() for n in ('ch1-owner-control-receipt.json','ch1-independent-channel-pin.json'))
 def _board_with_owner_files(board):
- # The committed board was built where those two files exist: CH1 25/30. Without
- # them the same builder honestly gives 14/30, and 11 points less overall. Only
- # that exact difference is translated; any other CH1 score stays a failure.
+ # The committed board is the honest clean-checkout variant: without the
+ # owner's private receipt files the builder scores CH1 14/30 = 47 and the
+ # overall mission 11 points less than the owner-files variant (25/30 = 83).
+ # A board built where those files exist legitimately shows the higher
+ # variant, so normalize exactly that variant back before comparing. Any
+ # other CH1 score stays a failure.
  lines={r['name']:r for r in board['score_lines']};ch1=lines['CH1 Unfortunately Human readiness']
  owner=next(r for r in board['work_lines'] if r['name']=='CH1 Owner Control')
- if _owner_files_absent() and (ch1['earned'],ch1['weighted_points'],owner['score'])==(47,'14/30',47):
-  ch1.update(earned=83,weighted_points='25/30');owner['score']=83;lines['Overall mission completion']['earned']+=11
+ if (ch1['earned'],ch1['weighted_points'],owner['score'])==(83,'25/30',83):
+  ch1.update(earned=47,weighted_points='14/30');owner['score']=47;lines['Overall mission completion']['earned']-=11
  return board
 def _status_with_owner_files(status):
+ # Normalize a status built with the owner files (CH1 25/30) to the clean
+ # 14/30 basis the committed board uses, so scores compare like-for-like.
  ch1=status['mission_breakdown']['ch1']
- if _owner_files_absent() and (ch1['earned'],ch1['possible'])==(14,30):
-  ch1['earned']=25;status['mission_completion_score']+=11
+ if (ch1['earned'],ch1['possible'])==(25,30):
+  ch1['earned']=14;status['mission_completion_score']-=11
  return status
 class UltimateWorkboardTests(unittest.TestCase):
  def _assert_receipt_era_variant(self,built_bytes,committed_bytes):
@@ -79,7 +84,7 @@ class UltimateWorkboardTests(unittest.TestCase):
   for x,label in ((built,'built'),(committed,'committed')):
    lines={r['name']:r for r in x['score_lines']};work={r['name']:r for r in x['work_lines']}
    triple=(lines['Overall mission completion']['earned'],lines['Backend integrity']['earned'],work['Backend Safety']['score'])
-   self.assertIn(triple,((49,89,89),(59,100,100)),label+' board is not a documented receipt era')
+   self.assertIn(triple,((38,89,89),(48,100,100),(49,89,89),(59,100,100)),label+' board is not a documented receipt era')
    self.assertEqual(('✅' in work['Backend Safety']['evidence_label']),triple[2]==100,label+' evidence label conflicts with its score')
    self.assertEqual(lines['Backend integrity']['weighted_points'],'10/10' if triple[1]==100 else '0/10',label+' backend weighted points drift')
  def test_builder_and_gate(self):
