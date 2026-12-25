@@ -1974,8 +1974,76 @@ Yani CH2 **code se nahi, evidence se** band hai: teen gate, teeno owner/human. I
 
 **Asli baat (chhupayi nahi):** 12 alag authored keyframes bhi gate ke apne 8×8 grey scale par **5 distinct pictures** hi dete hain — kyunki poori EP01 **ek hi café set** hai. Yani variety ki deewar **art** hai, frame rate ya cut rate nahi. Reel zinda hai (motion PASS, frozen 0.0) par visual variety set ki kami se limited hai.
 
-**CH2 ab bhi bar se neeche kyun hai (asli blocker, measure kiya):** bar `tb-s01e01-EP01-PREVIEW-RELEASE.mp4` ko score karta hai (ye file **tracked nahi** — `git ls-files toonbaazi/output` sirf evidence JSON rakhta hai, video lane/CI banati hai) — woh **449 s / 24 fps / 36.63 MB / 5.61 cuts/min** hai. 60 fps rebuild ≈ **2.3 ghante** aur ≈ **90 MB**, aur repo ka apna `snapshot_budget_gate` kisi bhi badle hue file ko **10,000,000 bytes** se bada hone nahi deta. 5:30 episode 60 fps par = bar rate + repo budget dono ek saath possible nahi. Owner ko chunna hoga (artifact split, ya is ek file ke liye budget), aur maine number forge karke isse dodge nahi kiya.
+**CH2 ab bhi bar se neeche kyun hai (asli blocker, measure kiya):** bar `tb-s01e01-EP01-PREVIEW-RELEASE.mp4` ko score karta hai (ye file **tracked hai** — `git ls-files` mein 36.63 MB par maujood; run 43 ka §9.24 is line ko theek karta hai) — woh **449 s / 24 fps / 36.63 MB / 5.61 cuts/min** hai. 60 fps rebuild ≈ **2.3 ghante** aur ≈ **90 MB**, aur repo ka apna `snapshot_budget_gate` kisi bhi badle hue file ko **10,000,000 bytes** se bada hone nahi deta. 5:30 episode 60 fps par = bar rate + repo budget dono ek saath possible nahi. Owner ko chunna hoga (artifact split, ya is ek file ke liye budget), aur maine number forge karke isse dodge nahi kiya.
 
 **Guards:** `tests/test_ch2_sample_reel.py` — 10 tests (reel plan shape, cut bar, length, plan membership, clamping, delivery rate, tracked reel fps/size/length; aur ye bhi ki 35 s reel episode-length window ko satisfy **na** kare).
 
 **Evidence:** `state/ch2-reel-60fps-20261225.json`.
+
+---
+
+## 9.24 — Run 43 (2026-12-25/26): Channels lane ka agent-side hissa + 4-chat handoff
+
+### A. Ek sahi workforce count (zero mismatch)
+| number | kya hai | source | verified |
+|---|---|---|---|
+| **322** | roster **roles** (target hierarchy) | `config/empire-322-agent-roster.json` | `empire_322_roster.py --verify` → `roles 322, problems []` |
+| **200** | **full workforce** (36 core + 164 elastic; divisions = 200) | `config/empire-full-channel-crew-matrix.json` | `total_empire_workforce 200`, divisions sum 200 |
+| **46** | **named channel agents** = **6 managers + 40 workers** | `config/channel-agent-teams.json` | `agent_registration_gate` → `discovered 46 / registered 46 / bounded 46 / orphans 0` |
+
+**Video chat ka "44" galat tha.** Repo chat ka "46 units (40 workers)" **sahi** hai. Ab ye teen numbers `tests/test_workforce_counts.py` (10 tests) se pinned hain: koi bhi document galat 44-wala workforce count likhe to suite red. `OWNER-BRIEF.md` ab ye counts **live files se** padh kar likhta hai (`scripts/resume_brief.py`), retype nahi.
+
+**Duties/gates/tiers (order item 6):** 322/322 roles ke paas `plan_kaam` + `gates` + `tier_ref` hai (test), 46/46 channel agents ke paas `duty` + `tier` + `live_artifacts` hai aur sab `config/agent-authority-matrix.json` mein bounded (publish/spend/trade/secrets = false). Tablet: registry **80** agents (12 runtime + 22 creative + 46 channel), orphan 0, unregistered 0.
+
+### B. CH2 quality — saboot, fake pass nahi, budget intact
+Craft bar aaj (5 channels, ek run):
+| channel | verdict | fps | motion | LUFS | cuts/min | criteria |
+|---|---|---|---|---|---|---|
+| ch1 | NO_ARTIFACT | – | – | – | – | 0/0 |
+| **ch2** | BELOW_BAR | **24.0** | 9.599 | −14.3 | 5.61 | **6/7** |
+| ch3 | **PASS** | 60.0 | 3.678 | −14.1 | 15.0 | 7/7 |
+| instagram | **PASS** | 60.0 | 2.608 | −14.2 | 24.62 | 7/7 |
+| facebook | BELOW_BAR | 24.0 | 5.89 | −14.6 | None | 5/7 |
+
+**CH2 ka sirf ek criterion baaki hai: fps 60.** Motion 9.599, LUFS −14.3, cuts 5.61 — teeno bar ke andar. Audio/sound par koi complaint nahi (system perfect) — measurement bhi wahi kehta hai.
+
+CH2 ka committed 60 fps proof (run 42 se, aaj dobara maapa): `tb-s01e01-sample-35s-60FPS-REEL.mp4` → **60 fps, 36.3 s, 1080p, median_motion 4.292, p10 2.71, frozen 0.0, −13.6 LUFS, 8.22 MB** (10 MB budget ke andar). 12 shots / 20.55 cuts per minute.
+**Distinct pictures:** 12 authored keyframes bhi gate ke 8×8 grey scale par **5** distinct dete hain — poori EP01 ek hi café set hai, isliye ye **art** ka gap hai (naya set/angle chahiye), fps ka nahi.
+
+**Exact blocker (ek line):** bar `tb-s01e01-EP01-PREVIEW-RELEASE.mp4` (**449 s, tracked, 36.63 MB**) ko score karta hai; usko 60 fps par re-render karna = **~2.3 ghante** render + ~90 MB — ek agent run mein possible nahi. **Lane/CI job** isko apne run mein kar sakta hai; agent-side machinery ready hai (`DEFAULT_FPS = 60`).
+
+> Correction (apni galti, run 42): maine likha tha ki preview "tracked nahi" hai — **galat**. `git ls-files` usko track karta hai; galti `head` se truncated listing padhne ki thi. Aaj verify: 60 heavy tracked files, 249.9 MB.
+
+### C. Lane gates — agent-side khatm, owner-side exact
+| gate | aaj | agent-side | exact blocker (owner/human) |
+|---|---|---|---|
+| `ch2_review_board` | REVIEW_IN_PROGRESS | 15 mein **8 exact pass**, packets ready | **7 human checks**: animatic_retention, asset_rights, dark_comedy_target_review, originality declaration, owner_story_approval, title/thumbnail promise, voice consent + table read |
+| `channel_kit_lane_gate` | BLOCKED (4 channels) | publisher entrypoint present, `PREPARED_FOR_PLATFORM_SETUP` | CH2 → production/review board; CH3 → **independent fact-check**; Instagram → **publisher binding/authorization**; Facebook → **no verified CH2 release** |
+| `av_review_freshness_gate` | STALE_RECEIPTS_PRESENT | needs a real A/V review run on fresh artifacts | human A/V reviewer |
+| `facebook` craft bar | cut_density None | FB draft mein `shots` list nahi (render single re-frame hai) | needs verified CH2 release before a native cut exists |
+
+### D. Repo shift order (Repo chat ka hissa) — scope measured, deletion owner-gated
+- **60 heavy files (>1 MB) = 249.9 MB**, sab tracked: 53 PNG (keyframes/branding) + 6 MP4 + 1 other. Working tree total ~250 MB; `.git` ke saath repo 278 MB.
+- Manifest with per-file **sha256**: `state/repo-heavy-asset-manifest-20261225.json` (har file ka hash + bytes, taaki shift ke baad "koi file khoyi nahi" prove ho).
+- **Kuch delete/move nahi kiya** (`deletions_performed: 0`) — owner GO ke bina repo se heavy files hatana destructive hai.
+- **Owner click (exact):** (1) ye 60 files Drive/Dropbox folder mein upload (connector write ya manual), (2) cloud copy hash-verify, (3) phir agent ko bolo tree se remove + `.gitignore` skeleton — tab repo ~28 MB ka minimal skeleton rahega, zero loss.
+
+### E. Archive analysis (90 archived chats) → 4 chats ke hisse
+Browser-verified counts: **90** archived chats · title **"EMPIRE"** = **1** (23 Dec) · title **"HANDOFF"** = **2** (`KHATTRI SUPREME V1 MASTER HANDOFF`, `FINAL HANDOFF`, 25 Nov) · **"KHATTRI"** = **8**. Beech wali/non-Empire chats ignore; sirf Empire handoffs + MD §9.10/§9.14 analysis.
+
+| chat | hissa (scope) | done, commit ke saath | pending (exact) |
+|---|---|---|---|
+| **1 · Agents** | agents/registry/roster/duties | PR **#881** (`d8b6d004`), agent pending **NONE**; aaj 46/46 channel agents registered + bounded, 322 roles verified | koi agent-side nahi |
+| **2 · Repo** | repo shift, CI/merge, storage | §9.14, **Gate A 6/6**, 28 media mein 14 shifted; aaj 60-file/249.9 MB hash manifest | **PR #899** CI + merge (owner), 14 media shift + delete GO (owner) |
+| **3 · Video** | video/audio quality, render engines | PR **#883** (`f48d7b76`), quality **93 passed**, agent pending **NONE** | PR #883 merge scope (owner) |
+| **4 · Channels** (ye chat) | CH1–FB craft bar, lane gates | ch3 + IG **7/7 at bar**; CH2 6/7 (only fps); CH2 60 fps reel committed; counts 322/200/46 pinned | CH2 60 fps rebuild (lane/CI render hours), 7 CH2 human checks, CH3 fact-check, IG publisher binding, FB verified CH2 release, ch1 artifact (needs voice) |
+
+Archive count handoff mein likh diya gaya (90 / 1 / 2 / 8) — naya document nahi banaya, sirf yehi do files update hui hain.
+
+### F. Is run ke suite/gates (imaandaar record: pehle red, phir green)
+- **Suite run 1 = RED** (1026.6 s, sha `5e2f504d`): `2 failed / 5593 passed / 93 skipped / 10331 subtests`.
+  1. `tests.test_workforce_counts::test_no_document_claims_44_workers[docs/EMPIRE-AUDIT-STATUS.md]` — **meri hi galti**: is doc mein banned teen-number composite (322 \+ 200 \+ 44) quote ki thi. Doc ki wording badli (galat 44-wala count), test ko **nahi** chheda.
+  2. `tests.test_owner_pairing::test_session_token_is_short_lived…` — order-dependent flake (`bridge_pair.py` argparse `SystemExit(2)`, `_run_tool` use nigal jaata hai). Akela chalane par 32/32 pass.
+- **Suite run 2 = GREEN** (1017.6 s, wahi sha): **5691 total / 5595 passed / 0 failed / 96 skipped / 10331 subtests** → receipt `state/empire-test-suite-receipt.json`.
+- **Gate sweep**: **87 PASS / 4 FAIL / 0 UNWIRED / 17 ELSEWHERE / 4 RETIRED / 11 TOOL** (`state/empire-gate-sweep.json`). Chaar FAIL, sab honest: `av_review_freshness_gate` (stale receipts), `ch2_review_board` (7 human checks), `channel_kit_lane_gate` (owner/human blockers, section C), aur `storage_hygiene_gate` (suite ke `__pycache__`/`.pytest_cache` residue) — residue saaf kiya, gate dobara chalaya → PASS.
+- **Hygiene**: sweep ke side-effect rewrites (workboard, dashboard, FREE-TOOL-CHAINS, premium-audit, capability-audit, dependency-baseline, free-tool-fallback) **revert** kiye — sirf is run ke 5 modify + 2 naye files commit hue, koi unrelated file sweep-in nahi. Galti se `rm` hue 18 purane tracked `state/agent-dispatch-*.json` **git se wapas** laaye gaye.

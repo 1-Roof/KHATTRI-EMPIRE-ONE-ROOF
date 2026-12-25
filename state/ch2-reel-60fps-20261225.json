@@ -69,7 +69,7 @@
       "cuts_per_minute": 5.61
     },
     "blocker": "the bar scores the 449 s EP01 preview. Re-rendering it at 60 fps is a ~2.3 h rebuild that produces roughly 90 MB, and scripts/snapshot_budget_gate.py refuses any changed file over 10,000,000 bytes. A 5:30 episode at 60 fps cannot be both at the bar rate and inside the repo's own size rule; the owner has to choose (split the artifact, or raise the budget for this one file). Nothing was faked to dodge this.",
-    "artifact_is_not_tracked": "git ls-files shows toonbaazi/output only holds evidence JSON, not the mp4s: the preview is produced by the lane (CI), not committed. So the 10 MB rule blocks *committing* a 60 fps rebuild, not producing one in CI; locally the same rebuild is ~2.3 h of render. Either way this sandbox cannot both render and commit it, and faking the bar number was not an option."
+    "corrected_2026_12_25": "Correction: an earlier version of this receipt said the preview is untracked. It is tracked (git ls-files lists it) at 36.63 MB; the mistake came from reading a truncated `head` listing. So the 10 MB snapshot rule blocks committing a 60 fps rebuild, and locally the rebuild is ~2.3 h."
   },
   "guards": [
     "tests/test_ch2_sample_reel.py (10 tests: reel plan shape, cut bar, length, plan membership, clamping, delivery rate, tracked reel fps/size/length)"

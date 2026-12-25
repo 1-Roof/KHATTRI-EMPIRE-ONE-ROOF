@@ -133,6 +133,44 @@ def render() -> str:
     ]
     for lane, state in sorted((n["lanes"] or {}).items()):
         out.append(f"- {lane}: `{state}`")
+    # One workforce count, read from the files instead of retyped. Three numbers
+    # used to be quoted (322 / 200 / 44 and 46): they are three different things
+    # and 44 was simply wrong. Guarded by tests/test_workforce_counts.py.
+    workforce: list[str] = []
+    try:
+        teams = json.loads((ROOT / "config" / "channel-agent-teams.json").read_text(encoding="utf-8"))["teams"]
+        managers = [t["manager"]["id"] for t in teams.values()]
+        workers = [w["id"] for t in teams.values() for w in (t.get("workers") or [])]
+        roster = json.loads((ROOT / "config" / "empire-322-agent-roster.json").read_text(encoding="utf-8"))
+        crew = json.loads((ROOT / "config" / "empire-full-channel-crew-matrix.json").read_text(encoding="utf-8"))
+        registry = json.loads((ROOT / "config" / "agent-registry.json").read_text(encoding="utf-8"))
+        workforce = [
+            f"- **322** roster roles (`config/empire-322-agent-roster.json`): {len(roster['roles'])}",
+            f"- **200** full workforce (`config/empire-full-channel-crew-matrix.json`): {crew['total_empire_workforce']}",
+            f"- **46** named channel agents: {len(managers)} managers + {len(workers)} workers, all registered "
+            f"(`agent-registry.json#channel_agents` = {len(registry.get('channel_agents') or {})}) — 44 was wrong",
+        ]
+    except (OSError, ValueError, KeyError) as exc:
+        workforce = [f"- workforce counts unreadable: {type(exc).__name__}"]
+    out += [
+        "",
+        "## Handoff — 4 chats, one scope each (as of 2026-12-25; detail in `docs/EMPIRE-AUDIT-STATUS.md` §9.24)",
+        "",
+        "- **Chat 1 · Agents** — registry/roster/duties. PR #881 (`d8b6d004`), agent pending NONE. "
+        "322 roster roles, 200 workforce, 46 named channel agents (6 managers + 40 workers) all registered and bounded.",
+        "- **Chat 2 · Repo** — repo shift + CI/merge. §9.14, Gate A 6/6, 28 media of which 14 shifted; "
+        "60 heavy tracked files (249.9 MB) hashed in `state/repo-heavy-asset-manifest-20261225.json`. "
+        "Pending: PR #899 CI + merge (owner), 14 media shift + delete GO (owner).",
+        "- **Chat 3 · Video** — render/audio quality. PR #883 (`f48d7b76`), quality 93 passed, agent pending NONE. "
+        "Pending: PR #883 merge scope (owner).",
+        "- **Chat 4 · Channels** — CH1–FB craft bar + lane gates. ch3 and Instagram 7/7 at bar; CH2 6/7 "
+        "(only fps 60 missing, needs a ~2.3 h lane/CI rebuild); CH2 60 fps reel committed at 8.22 MB. "
+        "Pending: 7 CH2 human review checks, CH3 independent fact-check, Instagram publisher binding, "
+        "Facebook verified CH2 release, CH1 artifact (needs a voice).",
+        "- **Archive analysis:** 90 archived chats; title EMPIRE = 1 (23 Dec); title HANDOFF = 2 "
+        "(`KHATTRI SUPREME V1 MASTER HANDOFF`, `FINAL HANDOFF`, 25 Nov); KHATTRI = 8. Only Empire handoffs used.",
+    ]
+    out += ["", "## Workforce (one count, read live)", ""] + workforce
     out += [
         "",
         f"- Inventory: {inv.get('modules', '?')} modules, {inv.get('live', '?')} live, "
