@@ -1,0 +1,42 @@
+{
+  "agent": "av_reference_study_fps_saboot",
+  "version": 1,
+  "generated_at_utc": "2026-12-25T20:47:45.931496+00:00",
+  "done": true,
+  "controls_wired": [
+    "fps_galti_identified",
+    "fps_target_corrected",
+    "fps_saboot_real",
+    "fps_gap_honest",
+    "av_study_agents_built",
+    "av_agents_registered",
+    "panel_contract_intact"
+  ],
+  "controls_passed": [
+    "fps_galti_identified",
+    "fps_target_corrected",
+    "fps_saboot_real",
+    "fps_gap_honest",
+    "av_study_agents_built",
+    "av_agents_registered",
+    "panel_contract_intact"
+  ],
+  "controls_failed": [],
+  "controls_passed_count": 7,
+  "controls_total": 7,
+  "copy_policy": "FORBIDDEN",
+  "fps_directive": {
+    "CH1_UNFORTUNATELY_HUMAN": null,
+    "CH2_TOONBAAZI": 60,
+    "CH3_STARLIT_BEYOND_ORBIT": null,
+    "FACEBOOK": 60,
+    "INSTAGRAM": null
+  },
+  "av_study_dimensions": [
+    "duration_minutes",
+    "audio_awaaz",
+    "style",
+    "overall"
+  ],
+  "truth": "FPS galti pakki+sahi: STYLE_TARGETS had a uniform fake 24 fps for all channels — contradicting the owner's CH2/Facebook 60 fps hand-drawn directive. Corrected to owner directive (CH2/FB=60); fps saboot = render engine REAL capability read from source; where engine < owner target the gap is recorded honestly (pakdo), never faked. A/V reference-study agents built + registered for CH1/CH2 (duration/audio/style/overall), dekh-sun ke seekhne, copy FORBIDDEN. Live YouTube fetch owner-gated, honestly NOT_FETCHED."
+}

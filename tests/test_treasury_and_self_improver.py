@@ -130,7 +130,18 @@ class TreasuryAndSelfImproverTests(unittest.TestCase):
 
         hiring = agent_hiring_board.evaluate()
         self.assertEqual(hiring["total_empire_workforce"], 200)
-        self.assertEqual(hiring["effective_ready_roster"], 36)
+        # effective_ready_roster = runtime + creative agents + vetted pass count.
+        # The roster grows as running channel-team agents are registered +
+        # bounded. Derive the expected value dynamically from the hiring board
+        # itself instead of hardcoding a count that drifts with every agent
+        # added (recurring hardcoded-count galti class — fixed).
+        import json as _json
+        from pathlib import Path as _P
+        _reg = _json.loads((_P(__file__).resolve().parents[1] / "config" / "agent-registry.json").read_text())
+        _active = len(_reg.get("runtime_agents", [])) + len(_reg.get("creative_agents", []))
+        _expected = _active + hiring["vetted_bench_ready"]
+        self.assertEqual(hiring["effective_ready_roster"], _expected)
+        self.assertEqual(_active, hiring["active_allowlisted_agents"])
 
         with tempfile.TemporaryDirectory() as td:
             res = autonomous_unlist_quorum.run_quorum_batch(
