@@ -686,6 +686,88 @@ def apply_active_identity(asset: dict) -> dict:
     return migrated
 
 
+AMBIENT_BREATH_DEPTH = 0.024   # +-2.4% exposure breathing, film-gate subtlety
+AMBIENT_BREATH_PERIOD = 2.6    # seconds per breath
+AMBIENT_HAZE_BANDS = 3
+AMBIENT_MOTES = 26
+
+
+def _draw_ambient_living_light(
+    img: Any,
+    *,
+    width: int,
+    height: int,
+    current_time_s: float,
+    accent: tuple[int, int, int],
+    is_nostalgia: bool,
+    energy: float,
+) -> Any:
+    """Keep the procedural plate alive without moving a single keyframe.
+
+    Owner complaint (audit line 63): the Reel reads as a slideshow because the
+    softbox gradient is a still. Ken Burns / zoom-pan on keyframes stays banned
+    (owner 2026-12-16/2026-12-20), so the motion here is generated light, not a
+    camera move: drifting haze bands, rising dust motes, and a slow exposure
+    breath. Nothing is scaled, cropped or panned; a frame at t2 differs from t1
+    only because the light itself moved.
+
+    Measured on a real encode by `scripts/instagram_slideshow_gate.py`.
+    """
+    from PIL import Image, ImageDraw
+
+    t = max(0.0, float(current_time_s))
+    unit = width / 1080.0
+
+    layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer, "RGBA")
+
+    # 1. Travelling haze bands: soft ellipses on their own slow cycles, so a
+    #    0.45s sample pair never lands on the same phase.
+    for b in range(AMBIENT_HAZE_BANDS):
+        phase = t / (7.5 + 2.1 * b) + b * 0.37
+        cx = int(width * (0.30 + 0.40 * math.sin(phase * math.tau)))
+        cy = int(height * (0.18 + 0.55 * (0.5 + 0.5 * math.cos(phase * math.tau * 0.73 + b))))
+        rx = int(min(width, height) * (0.42 + 0.10 * b))
+        ry = int(rx * (0.34 if is_nostalgia else 0.22))
+        alpha = int(9 + 5 * math.sin(phase * math.tau * 1.4 + b))
+        tint = (255, 226, 190) if is_nostalgia else accent
+        draw.ellipse((cx - rx, cy - ry, cx + rx, cy + ry),
+                     fill=(tint[0], tint[1], tint[2], max(4, alpha)))
+
+    # 2. Rising dust motes: deterministic seeds, each with its own drift.
+    for m in range(AMBIENT_MOTES):
+        seed = (m * 7919) % 1000 / 1000.0
+        seed2 = (m * 104729) % 1000 / 1000.0
+        speed = 0.045 + 0.05 * seed2
+        x = int(width * ((seed + 0.05 * math.sin(t * 0.6 + m)) % 1.0))
+        y = int(height * ((seed2 - speed * t) % 1.0))
+        r = max(1, int((1.4 + 2.6 * seed2) * unit))
+        pulse = 0.5 + 0.5 * math.sin(t * (1.1 + 0.9 * seed) + m)
+        alpha = int((26 + 60 * pulse) * (0.55 + 0.45 * max(0.0, min(1.0, energy))))
+        draw.ellipse((x - r, y - r, x + r, y + r),
+                     fill=(255, 248, 232, max(10, alpha)))
+
+    # 3. Nostalgia-only sun bloom, breathing on the light-source side.
+    if is_nostalgia:
+        bx = int(width * 0.72)
+        by = int(height * 0.24)
+        br = int(min(width, height) * (0.16 + 0.02 * math.sin(t / 3.1 * math.tau)))
+        for ring in range(3, 0, -1):
+            r = int(br * ring / 3)
+            draw.ellipse((bx - r, by - r, bx + r, by + r),
+                         fill=(255, 236, 205, 8 + 4 * (3 - ring)))
+
+    img = Image.alpha_composite(img.convert("RGBA"), layer)
+
+    # 4. Slow exposure breath across the whole plate -- the thing a held card
+    #    cannot do, and why every window now measures real interframe change.
+    breath = 1.0 + AMBIENT_BREATH_DEPTH * math.sin(t / AMBIENT_BREATH_PERIOD * math.tau)
+    img = img.convert("RGB")
+    lut = [min(255, max(0, int(v * breath))) for v in range(256)]
+    img = img.point(lut * 3)
+    return img.convert("RGBA")
+
+
 def _render_cinema_frame(
     *,
     width: int,
@@ -968,6 +1050,18 @@ def _render_cinema_frame(
             radius=max(2, bar_w // 3),
             fill=(accent[0], accent[1], accent[2], 210),
         )
+
+    # 6. Ambient living light: the plate keeps breathing after the card settles
+    #    (procedural only -- no keyframe camera move, owner ban intact).
+    img = _draw_ambient_living_light(
+        img,
+        width=width,
+        height=height,
+        current_time_s=current_time_s,
+        accent=accent,
+        is_nostalgia=is_nostalgia,
+        energy=energy,
+    )
 
     return img.convert("RGB").tobytes()
 

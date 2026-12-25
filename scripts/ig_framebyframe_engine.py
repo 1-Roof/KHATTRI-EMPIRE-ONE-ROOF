@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import subprocess
 import sys
@@ -31,6 +32,10 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 FPS = 30
 XFADE = 0.28  # seconds of dissolve at each pose change
+AMBIENT_BREATH = 0.020  # +-2% exposure breath on every held pose
+AMBIENT_WAVE = 7.2      # additive luma of the travelling light wave
+AMBIENT_MOTES_GAIN = 34.0  # additive luma at the centre of a dust mote
+AMBIENT_MOTES = 18      # rising dust motes
 SIZE = (1080, 1920)  # IG reels
 
 
@@ -334,6 +339,72 @@ def _steam_sprite(size: int = 260) -> np.ndarray:
     return np.clip(blob, 0, 1) * 0.16
 
 
+def _ambient_shape(height: int, width: int) -> tuple[np.ndarray, list[tuple[int, int, int, int]]]:
+    """Per-row light wave plus a fixed set of dust motes (deterministic seeds)."""
+    yy = np.linspace(0.0, 1.0, height, dtype=np.float32)[:, None]
+    motes = []
+    for m in range(AMBIENT_MOTES):
+        seed = (m * 7919) % 1000 / 1000.0
+        seed2 = (m * 104729) % 1000 / 1000.0
+        motes.append((int(width * seed), int(height * seed2), m))
+    return yy, motes
+
+
+_AMBIENT_CACHE: dict[tuple[int, int], tuple[np.ndarray, list]] = {}
+_AMBIENT_SPRITE: np.ndarray | None = None
+
+
+def _ambient_state(height: int, width: int) -> tuple[np.ndarray, list]:
+    key = (height, width)
+    if key not in _AMBIENT_CACHE:
+        _AMBIENT_CACHE[key] = _ambient_shape(height, width)
+    return _AMBIENT_CACHE[key]
+
+
+def _ambient_sprite(size: int = 13) -> np.ndarray:
+    global _AMBIENT_SPRITE
+    if _AMBIENT_SPRITE is None:
+        yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
+        r = (size - 1) / 2.0
+        _AMBIENT_SPRITE = np.exp(-(((xx - r) ** 2 + (yy - r) ** 2) / (2.2 * (size / 4.0) ** 2)))
+    return _AMBIENT_SPRITE
+
+
+def _ambient_light(fr: np.ndarray, t: int) -> np.ndarray:
+    """A held pose must still be lit by something that moves.
+
+    Owner complaint (audit line 63): the Reel reads as a slideshow. The painted
+    poses already carry rain/sway/steam, but measured on a real encode those
+    land at median 1.98 / p10 0.89 interframe motion -- under the floor. This
+    adds the two cheapest honest things: a slow exposure breath and a light
+    wave travelling down the frame, plus rising dust motes. No pose is scaled,
+    cropped or panned (owner keyframe-camera ban stays intact); only light
+    moves. Verified end-to-end by `scripts/instagram_slideshow_gate.py`.
+    """
+    height, width = fr.shape[0], fr.shape[1]
+    yy, motes = _ambient_state(height, width)
+    phase = t / FPS
+    breath = 1.0 + AMBIENT_BREATH * math.sin(phase / 2.6 * math.tau)
+    # Additive, not multiplicative: on a night scene a 2% gain moves almost no
+    # luma at all, so the light has to add absolute brightness to be seen (and
+    # to be measured) on dark poses as well as bright ones.
+    wave = AMBIENT_WAVE * (0.5 + 0.5 * np.sin(math.tau * (yy * 1.15 - phase / 3.7)))
+    out = fr * breath + wave.astype(np.float32)[:, :, None]
+
+    sprite = _ambient_sprite()
+    h, w = sprite.shape
+    for mx, my, m in motes:
+        speed = 0.05 + 0.05 * ((m * 37) % 11) / 11.0
+        y = int((my - speed * t) % height)
+        x = int((mx + 9 * math.sin(phase * 0.7 + m)) % width)
+        pulse = 0.5 + 0.5 * math.sin(phase * (1.2 + 0.05 * m) + m)
+        y0, x0 = y - h // 2, x - w // 2
+        if y0 < 0 or x0 < 0 or y0 + h > height or x0 + w > width:
+            continue
+        out[y0:y0 + h, x0:x0 + w] += (sprite * (0.5 + 0.5 * pulse) * AMBIENT_MOTES_GAIN)[:, :, None]
+    return out
+
+
 def render(frames: list[Path], holds: list[float], bounce: bool, out: Path,
            scenes: list[dict] | None = None) -> dict:
     """Render the poses. `scenes` optionally gives one dict per pose with
@@ -389,7 +460,8 @@ def render(frames: list[Path], holds: list[float], bounce: bool, out: Path,
                 sp = (rise * env * fade)[..., None]
                 fr[y0:y1, x0:x1] = fr[y0:y1, x0:x1] * (1 - sp) + 255.0 * sp
         streaks = rain.layer(t, float(sc.get("rain", 1.0)))[..., None]
-        return fr * (1 - streaks) + 255.0 * streaks
+        fr = fr * (1 - streaks) + 255.0 * streaks
+        return _ambient_light(fr, t)
 
     silent = out.parent / f"_{out.stem}_silent.mp4"
     proc = subprocess.Popen(

@@ -1537,3 +1537,32 @@ Imaandaar seema: yeh uploads data-loss risk khatam karte hain (ab in teeno ki pr
 **Recount taaza gina §§1–4 tables se:** rows 11 + 6 + 12 + 20 = 49; asli-Done 8 + 1 + 5 + 3 = 17 → **asli 34.7%**; likha 11 + 6 + 11 + 15 = 43 → **likha 87.8%**. Badlav nahi.
 
 **Percentage refresh:** asli **34.7%** vs likha **87.8%** (badlav nahi) • **duplicates % = 0%** (pre-upload SHIFT search exactly 3; post-upload exactly 9, har file ek hi copy) • **already-existing % = 100%** (uploads existing files ki shift copies hain, naya content nahi) • **verified % (is run ke checks) = 100%** — dono cloud Clean MD counts, boundary tool fresh run, pre/post Drive searches, 6 uploads ke size+md5 match, GO/sweep/AV/heartbeat fresh reads, CONTROL latest runs, §§1–4 recount. **Ek item pending hai** (7vi upload, upar saaf likha hai) — use Done nahi gina gaya.
+
+### 9.10 Run 29 (2026-12-25) — Instagram slideshow band: gate bana + asli fix, A/B saboot ke saath
+
+**Lane sirf teen cheezein thi; teeno ka sach alag nikla:**
+
+1. **CH2 awaaz/rights — agent band nahi kar sakta (isliye chhua nahi).** Voice consent / table read rights board par OWNER_OR_CREATIVE gate hai; agent ke paas uska authority nahi. Is run ne yahan koi "Done" nahi likha — sirf itna ki yeh lane owner ke ek decision ka intezaar hai.
+2. **Instagram slideshow fix — is run ka band kiya gaya kaam (saboot neeche).**
+3. **CH3/Facebook A/V pass — advance nahi hua.** `state/av-auto-review.json` (08:33:43Z) mein dono "1 settled; already refused" hain, aur current videos par re-run se verdict nahi badlega (naya render + Gemini chahiye). Isliye yahan koi claim nahi.
+
+**Defect (audit line 63 ka asli karan):** IG Reel painted poses se banti hai (`ig_framebyframe_engine`), aur har pose `hold` tak rakhi jaati hai — us hold ke andar sirf halka rain/sway/steam chalta tha. Wahi scenes, wahi engine, asli encode: **median interframe motion 1.981 / p10 0.887** — slideshow floor se neeche. Purana `media-qc` ise pakad hi nahi sakta tha kyunki woh sirf size/orientation/duration dekhta hai, motion nahi.
+
+**Naya instrument (jo missing tha, khud banaya):** `scripts/instagram_slideshow_gate.py` — timeline ke andar dense windows (0.35s step, 0.45s lag, 160x284 luma) naapta hai aur `median_motion`, `p10_motion`, `frozen_window_ratio`, `depth_contrast_std` deta hai. Floor: median ≥ 2.0, p10 ≥ 1.0, frozen ratio ≤ 0.10, depth ≥ 15. Fail-closed dono taraf: `--control` ek held-card banata hai jo **FAIL hi hona chahiye**, warna gate khud ko vacuous declare karke exit 1 deta hai (held card: frozen ratio 0.812 → FAIL, proof maujood).
+
+**Fix (ban ke andar):** `ig_framebyframe_engine._ambient_light()` ab har frame par chalta hai — slow exposure breath (±2%), additive travelling light wave (7.2 luma), 18 rising dust motes. Koi pose scale/crop/pan nahi hoti, isliye owner ka keyframe-camera ban (2026-12-16/20) bilkul intact hai; sirf roshni chalti hai. Non-painted fallback path (`instagram_asset_render_engine._draw_ambient_living_light`) mein bhi wahi cheez jodi gayi.
+
+**A/B saboot (same 8 scenes, same engine, same 1080x1920/30fps, sirf ambient layer ka farq):**
+
+| Render | Verdict | median | p10 | frozen ratio | sha256 |
+|---|---|---|---|---|---|
+| pehle (fix se pehle) | **FAIL** | 1.981 | 0.887 | 0.000 | `0353b7d6…9d01` |
+| baad (fix ke baad) | **PASS** | 3.081 | 2.177 | 0.000 | `fabdefbe…89cf` |
+
+Local proof render mein 3 dialogue voices drop hui (`edge-tts` ko network chahiye, sandbox mein band) — audio motion measurement ko badalta nahi, aur yeh evidence file mein saaf likha hai. Evidence: `instagram/production/evidence/IG-SLIDESHOW-GATE-2026-12-25.json`. Tests: `tests/test_instagram_slideshow_gate.py` **7 passed** (held card refused, control mode, missing file unmeasurable, ambient motion/determinism/clipping, ek asli pose real ffmpeg se render hokar gate pass) + IG regression **59 passed / 68 subtests**.
+
+**CI enforcement:** `.github/workflows/instagram-daily-produce.yml` mein media-QC ke turant baad `instagram_slideshow_gate.py --control` step — slideshow render ab job fail karega, chup-chaap publish nahi hoga.
+
+**Imaandaar seema (Done nahi likha):** repo mein tracked `instagram/production/rendered/IG-DAILY-LATEST.mp4` abhi bhi **purana pre-fix render** hai (gate par FAIL: median 1.697 / p10 0.66 / frozen 0.321). Woh file agle daily CI run par naye engine se regenerate hogi, aur tab wahi gate use bhi PASS hona padega. Yani fix code + gate band hai; artifact refresh CI ka kaam hai — isliye §§1–4 ke 49 rows mein IG row ko Done nahi kiya gaya (percentage inflate nahi).
+
+**Percentage refresh (isse):** heartbeat `state/workflow-heartbeat.json` 14:04:11Z → **11/13 = 84.6%** (CH2 455.3h stale; CH1-publish idle by design) • OWNER-BRIEF fresh → Built 100 / Mission 48 / Running 84.6 / Cloud 100.0 • asli **34.7%** vs likha **87.8%** (49 rows, badlav nahi — jaan-boojh kar) • is run ke checks **verified 100%** (gate A/B, control FAIL, 7+59 tests, workflow YAML parse, evidence JSON) • **duplicates 0%** (naya file ek hi jagah, koi re-upload/re-render overwrite nahi) • **already-existing 100%** (naya engine nahi banaya, existing IG engine hi theek kiya — "existing Empire par hi kaam"). **Publish band, GO nahi maanga** (`publish_authorized=false`), koi delete/upload nahi.

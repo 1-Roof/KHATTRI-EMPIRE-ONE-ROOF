@@ -221,6 +221,16 @@ jobs:
           cat runtime/instagram-autopilot/render.json
           python3 scripts/ch2_render_technical_qc.py "$VIDEO_PATH" --channel-media-qc --orientation vertical --min-duration-sec 10 --max-duration-sec 180 > runtime/instagram-autopilot/media-qc.json || { cat runtime/instagram-autopilot/media-qc.json || true; exit 1; }
           cat runtime/instagram-autopilot/media-qc.json
+          # Owner rejection (audit line 63): "slideshow jaisa, hilna-dulna kam".
+          # Media-QC only checks size/orientation, so a held card passed it. This
+          # gate measures dense within-timeline interframe motion and refuses a
+          # render that is mostly frozen, however many cuts it has.
+          python3 scripts/instagram_slideshow_gate.py "$VIDEO_PATH" --control --json runtime/instagram-autopilot/slideshow-gate.json > runtime/instagram-autopilot/slideshow-gate.log 2>&1 || {
+            cat runtime/instagram-autopilot/slideshow-gate.json || cat runtime/instagram-autopilot/slideshow-gate.log || true
+            echo "::error::Instagram render is a slideshow (frozen plate) — see slideshow-gate.json"
+            exit 1
+          }
+          cat runtime/instagram-autopilot/slideshow-gate.json
           set +e
           python3 scripts/telegram_render_dedup.py --check --channel instagram --video "$VIDEO_PATH" --draft "$DRAFT_PATH" > runtime/instagram-autopilot/dedup.json
           DEDUP_RC=$?

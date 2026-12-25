@@ -1,0 +1,67 @@
+{
+  "gate": "scripts/instagram_slideshow_gate.py",
+  "owner_complaint_source": "docs/EMPIRE-AUDIT-STATUS.md line 63 (Instagram Picture FAIL: 'slideshow jaisa, hilna-dulna kam')",
+  "measured_at": "2026-12-25",
+  "defect": "painted poses were held with only low-contrast rain/sway/steam; dense within-timeline interframe motion sat under the slideshow floor",
+  "fix": {
+    "file": "scripts/ig_framebyframe_engine.py",
+    "function": "_ambient_light() called by living() for every rendered frame",
+    "what": "slow exposure breath (+-2%), additive travelling light wave (7.2 luma), 18 rising dust motes; no pose is scaled, cropped or panned so the owner keyframe-camera ban (2026-12-16/2026-12-20) stays intact",
+    "also": "scripts/instagram_asset_render_engine.py: _draw_ambient_living_light() for the non-painted cinema fallback path"
+  },
+  "proof": {
+    "method": "same 8 painted scenes (instagram/production/keyframes/ig-healing-paperboat-01/scenes.json) rendered through the real engine at 1080x1920/30fps by the same code, only the ambient layer added",
+    "voices_dropped": 3,
+    "voices_dropped_reason": "edge-tts needs network, unavailable in this sandbox; audio does not change motion measurement",
+    "before": {
+      "render_sha256": "0353b7d6a90646a46622ce9d2fb44e047b482e5afa2b8ce360394dc931de9d01",
+      "bytes": 14926253,
+      "verdict": "FAIL",
+      "median_motion": 1.981,
+      "p10_motion": 0.887,
+      "frozen_window_ratio": 0.0,
+      "failures": [
+        "low_median_motion:1.98<2.0",
+        "low_p10_motion:0.89<1.0"
+      ]
+    },
+    "after": {
+      "render_sha256": "fabdefbe9b87af0c1dbb9ccacf353b207394bfb676360cdbfe5b5c10805689cf",
+      "bytes": 17675863,
+      "verdict": "PASS",
+      "median_motion": 3.081,
+      "p10_motion": 2.177,
+      "frozen_window_ratio": 0.0,
+      "depth_contrast_std": 37.7,
+      "failures": []
+    },
+    "gate_vacuous_control": {
+      "held_card_verdict": "FAIL",
+      "held_card_frozen_window_ratio": 0.812,
+      "note": "a held card must fail the gate, so the thresholds cannot be rubber-stamped"
+    },
+    "shipped_artifact_before_fix": {
+      "file": "instagram/production/rendered/IG-DAILY-LATEST.mp4",
+      "sha256": "4aa2a8413a9ef08c3e71f28ef29752223090f364a31d69843631c08f45cfcc5e",
+      "median_motion": 1.697,
+      "p10_motion": 0.66,
+      "frozen_window_ratio": 0.321,
+      "verdict": "FAIL"
+    },
+    "shipped_artifact_status": "the tracked IG-DAILY-LATEST.mp4 is still the PRE-fix render; the next instagram-daily-produce run re-renders with the fix and the new CI gate refuses it if it is a slideshow"
+  },
+  "tests": [
+    "tests/test_instagram_slideshow_gate.py (7 passed)",
+    "tests/test_instagram_asset_render_engine.py + test_instagram_cinema_and_resumable.py + test_instagram_readiness_gate.py + test_instagram_quality_gate.py (59 passed)"
+  ],
+  "ci_enforcement": ".github/workflows/instagram-daily-produce.yml \u2014 gates after media-QC with --control",
+  "thresholds": {
+    "min_median_motion": 2.0,
+    "min_p10_motion": 1.0,
+    "max_frozen_window_ratio": 0.1,
+    "min_depth_contrast_std": 15.0,
+    "frozen_delta": 0.8
+  },
+  "authorizes_publish": false,
+  "publish": "banned; boundaries.publish=false \u2014 this evidence does not authorise any upload"
+}
