@@ -1370,6 +1370,11 @@ class ScopedMetadataTests(unittest.TestCase):
             'toonbaazi/UNIFIED-CH1-CH2-MASTER/MASTER-INDEX.json',
             'toonbaazi/production/voice-production-system.json',
         }
+        expected_changes |= {
+            # Bootstrap #857: Run 13 CH3 handoff wired.
+            'scripts/ch3_independent_review_handoff.py',
+            'tests/test_ch3_independent_review_handoff.py',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.

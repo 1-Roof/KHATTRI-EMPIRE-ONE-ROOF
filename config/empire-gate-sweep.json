@@ -66,8 +66,11 @@
    ]
   },
   "ch3_independent_review_handoff": {
-   "kind": "unwired",
-   "why": "Accepts only a CH3_RESEARCH_DRAFT_V1; the daily CH3 lane writes another format, so no workflow calls it yet."
+   "args": [
+    [
+     "ch3/production/daily/CH3-DAILY-LATEST.json"
+    ]
+   ]
   },
   "ch3_quality_gate": {
    "args": [
