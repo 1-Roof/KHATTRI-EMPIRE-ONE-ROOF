@@ -1,27 +1,27 @@
 {
   "schema": "EMPIRE_TEST_SUITE_RECEIPT_V1",
-  "started_at_utc": "2026-12-25T16:21:02.473314+00:00",
-  "finished_at_utc": "2026-12-25T16:37:27.862002+00:00",
-  "duration_s": 985.4,
+  "started_at_utc": "2026-12-25T17:26:59.000899+00:00",
+  "finished_at_utc": "2026-12-25T17:49:29.601801+00:00",
+  "duration_s": 1350.6,
   "command": "/tmp/emp-venv/bin/python -B -m pytest -q -p no:cacheprovider tests",
   "python": "3.11.2",
   "xdist_workers": 0,
-  "git_sha": "ea64bf0256099e22f6ee208263093f0cca95b163",
+  "git_sha": "0a5c51cbc9a56eee2ac54fd3db611ef1f9932f22",
   "counts": {
-    "total": 5634,
-    "passed": 5538,
+    "total": 5642,
+    "passed": 5546,
     "failed": 0,
     "skipped": 96,
     "subtests_passed": 10101,
     "source": "pytest_summary"
   },
   "exit_code": 0,
-  "junit_sha256": "7b400d3bcf320b64e8a7bdf2011a4ba63dc0ecf1da10d9255c23907ece0107fd",
+  "junit_sha256": "dd709ec6794fbe4c1b3dd983a2509eb9321788de60393c7991d9f640fe0660a4",
   "ok": true,
   "verdict": "SUITE_GREEN",
   "min_passed_for_score": 5000,
   "max_age_days_for_score": 7,
   "authorizes_publish": false,
   "publish_authorized": false,
-  "truth": "The whole suite ran in this repository at 2026-12-25T16:21:02.473314+00:00: 5538 passed, 0 failed, 96 skipped. That is evidence of a green tree today, not a promise about tomorrow -- the receipt expires after 7 days and a red run overwrites it."
+  "truth": "The whole suite ran in this repository at 2026-12-25T17:26:59.000899+00:00: 5546 passed, 0 failed, 96 skipped. That is evidence of a green tree today, not a promise about tomorrow -- the receipt expires after 7 days and a red run overwrites it."
 }

@@ -1,0 +1,58 @@
+{
+  "schema": "CH1_LONG_FORM_TRUTH_RECEIPT_V1",
+  "generated_at_utc": "2026-12-25T17:24:59.779072+00:00",
+  "defect": "scripts/ch1_script_writer.py claimed a ~900-1500 word long-form script in its own docstring, but the composer only assembles the words a human already wrote into the topic brief. Measured on 2026-12-25 every one of the 91 bank topics produced 207-290 words, and the shipped draft was 290 words. Padding it with template sentences was tried and rejected: that is filler, not writing.",
+  "fix": [
+    "the composer still writes the brief, and now reports length_status against LONG_FORM_BAR (900/1500) so a thin source is visible instead of being counted as a finished script",
+    "the long-form script that ships is authored and committed at ch1/production/drafts/CH1-<topic>-scripts.json",
+    "load_authored_long() prefers that file only when it matches the topic and is >= 900 words, so a short draft can never masquerade as a long one",
+    "build_scripts_for_topic() returns the authored script and keeps the brief's word count and BRIEF_BELOW_BAR status visible on the same document"
+  ],
+  "before": {
+    "bank_topics": 91,
+    "brief_words_min": 207,
+    "brief_words_median": 237,
+    "brief_words_max": 290,
+    "shipped_draft_words": 290,
+    "topics_meeting_bar": 0
+  },
+  "after": {
+    "authored_drafts": {
+      "CH1-moving-goalposts-scripts.json": {
+        "words": 929,
+        "status": "MEETS_BAR",
+        "source": "authored",
+        "shorts": [
+          75,
+          83
+        ]
+      },
+      "CH1-selective-memory-scripts.json": {
+        "words": 931,
+        "status": "MEETS_BAR",
+        "source": "authored",
+        "shorts": [
+          95,
+          70
+        ]
+      }
+    },
+    "topics_meeting_bar": 2,
+    "briefs_still_labelled_below_bar": 91
+  },
+  "delivery_path": "scripts/ch1_daily_autopilot.py -> ch1_script_writer.run() -> build_scripts_for_topic(), so the next CH1 render narrates the authored script, not the 250-word brief (verified: writer CLI returned source=authored_draft, words=929).",
+  "gates": {
+    "anchor_style_gate": "None (pass) on both authored scripts",
+    "long_form_truth_tests": "8 passed",
+    "ch1_suite": "225 passed / 43 subtests"
+  },
+  "honesty": {
+    "counts_only_existing_evidence": true,
+    "invented_facts": false,
+    "statistics_used": false,
+    "clinical_claims": false,
+    "authorizes_publish": false,
+    "publish_authorized": false
+  },
+  "truth": "The flagship channel's long-form scripts now exist at the channel's own length bar, and the writer no longer claims a length it cannot reach. Nothing was padded, and no percentage in the empire score moves from this: every remaining scored cell needs owner or human evidence."
+}

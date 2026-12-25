@@ -11,10 +11,15 @@ that are already written by a human into config/ch1-topic-bank.json. If a
 topic is missing a required field, the topic is skipped and reported, never
 silently patched with an invented fact.
 
-Produces one long-form script (all mechanism points, ~900-1500 words) and
-two short-form scripts (one mechanism point each, ~110-170 words) per topic,
-so one topic maps to exactly "1 long video + 2 shorts" -- matching the
-channel's daily cadence.
+Produces, per topic, a long-form BRIEF (the topic's own mechanism points in
+order, ~230-300 words) plus two short-form scripts (~110-170 words each).
+Honesty about length: the composer assembles only the words a human already
+wrote into the topic, so it cannot reach the channel's 900-1500 word long-form
+bar without padding, and padding is not writing. A topic is a brief; the
+long-form script is authored on top of it and committed as
+`ch1/production/drafts/CH1-<topic>-scripts.json`, which is what the lane
+ships. Every brief now reports `length_status` against LONG_FORM_BAR so a thin
+source is visible instead of being counted as a finished 900-word script.
 
 Zero network. Deterministic: the same topic bank + the same rotation state
 always produce the same next topic, so a GitHub Actions cron run is
@@ -104,6 +109,11 @@ YOU_ADDRESS_HOOKS: dict[str, str] = {
 }
 
 CHANNEL_INTRO = "This is Unfortunately Human."
+# The channel's own long-form bar. A brief composed from four mechanism points
+# cannot reach it, so the brief reports the gap instead of pretending.
+LONG_FORM_BAR = (900, 1500)
+AUTHORED_SCRIPT_DIR_REL = Path("ch1/production/drafts")
+
 LONG_OUTRO = (
     "That is the mechanism. Once you can name it, it loses a lot of its "
     "power over you. Subscribe for the next one."
@@ -1010,12 +1020,15 @@ def build_long_script(topic: dict[str, Any]) -> dict[str, Any]:
         f"{text}\n\n{body_points}\n\n"
         f"{synthesis} {LONG_OUTRO}"
     )
+    words = len(full_text.split())
     return {
         "kind": "long",
         "topic_id": topic["id"],
         "title": topic["title"],
         "narration_text": full_text,
-        "word_count": len(full_text.split()),
+        "word_count": words,
+        "length_status": "MEETS_BAR" if words >= LONG_FORM_BAR[0] else "BRIEF_BELOW_BAR",
+        "length_bar": {"min_words": LONG_FORM_BAR[0], "max_words": LONG_FORM_BAR[1]},
     }
 
 
@@ -1079,6 +1092,40 @@ def build_short_script(topic: dict[str, Any], mechanism_point: str, index: int) 
     }
 
 
+def load_authored_long(root: Path, topic_id: str) -> dict[str, Any] | None:
+    """Return the committed, authored long-form script for a topic, if any.
+
+    The deterministic composer only assembles words a human already wrote into
+    the brief, so it cannot carry the channel's 900-1500 word bar. The real
+    long-form script is authored (by the creative agent) and committed as
+    `ch1/production/drafts/CH1-<topic>-scripts.json`; this reads that file back
+    only when it is long enough and matches the topic, so a thin brief can never
+    masquerade as a finished script.
+    """
+    path = Path(root) / AUTHORED_SCRIPT_DIR_REL / f"CH1-{topic_id}-scripts.json"
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    long_doc = doc.get("long") if isinstance(doc, dict) else None
+    if not isinstance(long_doc, dict) or long_doc.get("topic_id") != topic_id:
+        return None
+    text = str(long_doc.get("narration_text") or "").strip()
+    if len(text.split()) < LONG_FORM_BAR[0]:
+        return None
+    return {
+        "kind": "long",
+        "topic_id": topic_id,
+        "title": str(long_doc.get("title") or topic_id),
+        "narration_text": text,
+        "word_count": len(text.split()),
+        "length_status": "MEETS_BAR",
+        "length_bar": {"min_words": LONG_FORM_BAR[0], "max_words": LONG_FORM_BAR[1]},
+        "source": "authored_draft",
+        "authored_path": str((AUTHORED_SCRIPT_DIR_REL / f"CH1-{topic_id}-scripts.json").as_posix()),
+    }
+
+
 def build_scripts_for_topic(topic: dict[str, Any]) -> dict[str, Any]:
     points = topic["mechanism_points"]
     # Two shorts drawn from two different mechanism points so they are not
@@ -1095,11 +1142,18 @@ def build_scripts_for_topic(topic: dict[str, Any]) -> dict[str, Any]:
         concept = str(topic.get("core_concept") or "").strip()
         second = concept if concept and concept != str(points[0]).strip() else points[0]
         short_points = [points[0], second]
+    brief = build_long_script(topic)
+    authored = load_authored_long(ROOT, str(topic["id"]))
+    long_doc = authored or brief
+    if authored:
+        # Keep the brief's length status visible instead of hiding the gap.
+        long_doc = {**authored, "brief_word_count": brief["word_count"],
+                    "brief_length_status": brief["length_status"]}
     return {
         "schema": SCHEMA,
         "topic_id": topic["id"],
         "topic_title": topic["title"],
-        "long": build_long_script(topic),
+        "long": long_doc,
         "shorts": [
             build_short_script(topic, point, i)
             for i, point in enumerate(short_points)

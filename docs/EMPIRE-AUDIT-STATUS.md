@@ -1849,3 +1849,37 @@ Yani CH2 **code se nahi, evidence se** band hai: teen gate, teeno owner/human. I
 **Starting point (verify, duplicate nahi):** Clean MD Drive **1** (`1rOuahUcmEjPVha5nis78E3UZesalMEre`, 570,808 B, md5 `95b6d425…7275`) + Dropbox **1** (rev `016636efacbbd8a000000033cc3ff71`, 570,808 B, `d48a2fbd…48fbb`) — zero naya upload. Owner brief padha.
 
 **Percentage refresh (isse):** heartbeat fresh **11/13 = 84.6%** (CH2 idle — owner evidence) • OWNER-BRIEF → Built 100 / Mission 48 / Running 84.6 / Cloud 100.0 • **Empire score 57.9 → 62.1**, platform **42.9 → 57.1**, content **64.3** (yahi authoritative) • **duplicates 0%** • **existing Empire**: koi naya system nahi — maujooda scorer + ek receipt lane. **Publish band, GO nahi maanga, koi delete nahi.**
+
+---
+
+## §9.20 — Run 39 (2026-12-25): CH1 long-form scripts asli bar par, aur writer ka apna jhooth band
+
+**Pehle galti pakdi (apni hi):** `scripts/ch1_script_writer.py` ke apne docstring mein likha tha "long-form ~900-1500 words", lekin **poore 91 topic bank par maapa** to har script **207-290 words** thi — chaar mechanism point, ek-ek line, plus intro aur closer. Run 37 ne jo draft ship kiya tha woh **290 words** ka tha. Yani flagship channel ka long-form product apne hi bar se **3-4x chhota** tha, aur kisi gate ne yeh nahi pakda kyunki gate sirf "≥120 words" dekhta tha.
+
+**Pehla attempt jo maine khud reject kiya:** composer mein beat templates daal ke 900+ words pohanchna — 91/91 topics 900-938 words ban gaye, par text **filler** tha (ek hi sentence 3-4 baar). Woh "likhna" nahi, padding hai — owner ne yahi ban kiya hai. Woh code **revert** kar diya.
+
+**Asli fix (do hisse):**
+1. **Writer jhooth nahi bolta:** composer ab brief likhta hai aur `length_status` deta hai (`MEETS_BAR` / `BRIEF_BELOW_BAR`) `LONG_FORM_BAR=(900,1500)` ke against. Aaj **91/91 briefs `BRIEF_BELOW_BAR`** hain — gap dikhta hai, chhupta nahi. Docstring bhi sach ke hisaab se badla.
+2. **Jo script ship hoti hai woh authored hai:** `ch1/production/drafts/CH1-<topic>-scripts.json`. `load_authored_long()` us file ko sirf tab maanta hai jab topic match kare aur **≥900 words** ho (chhoti draft reject). `build_scripts_for_topic()` authored script deta hai aur brief ka word count + `BRIEF_BELOW_BAR` status **usi document par** rakhta hai.
+
+**Naya asli content (original, koi statistic/clinical claim nahi, koi copy nahi):**
+- `CH1-moving-goalposts-scripts.json` — **290 → 929 words** (4 mechanism, tell, counter-move, insight closer).
+- `CH1-selective-memory-scripts.json` — **naya topic, 931 words** (bank mein pehle se tha, kabhi authored nahi hua).
+- Dono par `ch1_daily_autopilot._anchor_style_failure` = **None** (you/your opening hook, no banned CTA, insight closer, 5,113 / 5,1xx chars).
+- **Delivery proof:** writer CLI `--topic moving-goalposts` → `source=authored_draft, words=929`; lane `ch1_daily_autopilot.run()` → `build_scripts_for_topic()`, yani agla CH1 render authored script hi narrate karega, 250-word brief nahi.
+
+**Percentage (imaandaari se):** **62.1 / 64.3 / 57.1 — wahi**. Is run ne **koi score cell nahi badla**, kyunki bacha hua har cell owner/human evidence par khada hai, aur woh maine is run mein machine se dobara verify kiya:
+- `production_gate` (CH2 receipts): 7 mein se **1 verified, 6 PENDING** — table-read/animatic-qc/originality ko human review chahiye (`packet_preparation_alone_sufficient:false`), rights + owner-approval owner ke.
+- `ultimate_status` mission 48 breakdown: ch1 owner receipts **16 pts**, toonbaazi rights/release **8 pts**, recovery real-restore **7 pts** (protected backup padhne ki owner permission).
+- `watchdog`: 17 mein **1 unhealthy = ch2-daily-produce** (pre_render_gates: auditions/rights/originality).
+- `_gate_rate` 97.3: sirf `ch2_control_gate` — "CH2 external_publish_authorized is false".
+- `secrets`: 15 mein **5 missing** (CH2/CH3 YT tokens, Kaggle, Drive folder id, Render).
+- craft bar **0/5 at bar**: ch1 ka koi artifact nahi; ch2 60 fps rebuild ~2.3 ghante render (sample 60s = 18m41s maapa); ch3/IG ko narration chahiye aur kokoro model download is sandbox ke network par blocked hai (github release → objects.githubusercontent.com 302, blocked); FB ko CH2 ka verified source chahiye (owner rights).
+
+**Gates (sab chalaye):** sweep **122 found → 87 PASS / 3 FAIL / 17 ELSEWHERE / 4 RETIRED / 11 TOOL** (wahi teen: `av_review_freshness_gate`, `ch2_review_board`, `channel_kit_lane_gate`) • `hygiene_gate` **ok** • `storage_hygiene_gate` **ok** • **poora suite 5,546 passed / 0 failed / 96 skipped / 10,101 subtests (1,350 s)** aur wahi suite receipt (`state/empire-test-suite-receipt.json`, `SUITE_GREEN`) refresh hui • CH1 suites **225 passed / 43 subtests** • naye guards `tests/test_ch1_long_form_truth.py` **8 passed**.
+
+**Evidence:** `state/ch1-long-form-20261225.json` (defect, rejected padding attempt, before/after, delivery path, gates, `authorizes_publish:false`).
+
+**Starting point (verify, duplicate nahi):** Clean MD Drive **1** + Dropbox **1** — zero naya upload. Owner brief padha, koi naya system nahi banaya, koi delete nahi kiya, duplicates 0.
+
+**Percentage refresh (isse):** heartbeat fresh **11/13 = 84.6%** • OWNER-BRIEF → Built 100 / Mission 48 / Running 84.6 / Cloud 100.0 • **Empire score 62.1**, content **64.3**, platform **57.1** (is run se koi cell nahi hila — sab owner/human gate par) • **duplicates 0%** • **Publish band, GO nahi maanga.**

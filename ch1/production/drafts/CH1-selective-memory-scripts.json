@@ -1,0 +1,40 @@
+{
+  "schema": "KHATTRI_CH1_SCRIPTS_V1",
+  "topic_id": "selective-memory",
+  "topic_title": "Selective Memory",
+  "long": {
+    "kind": "long",
+    "topic_id": "selective-memory",
+    "title": "Selective Memory",
+    "narration_text": "This is Unfortunately Human. Their memory is excellent about your mistakes and blank about their own. You have noticed it, and you have spent months assuming the problem is your own recall.\n\nSelective memory is not ordinary forgetting. Ordinary forgetting has no direction, and no favourite. This one always bends the same way, and it bends toward whoever is holding the conversation.\n\nStart with the first move: the detail arrives vivid when it costs you, and goes soft when it costs them.\n\nThey can quote your sentence from months ago, including the tone you used and the room you were standing in. But the evening they promised to be there, the money, the thing they said about your family -- that half is suddenly fuzzy, and the fuzziness is offered to you as a shared problem. \"You know how these things get muddled.\" And because you are a fair person, you agree that memories are unreliable in general, which is exactly the frame that makes one unreliable memory look like two.\n\nThe vividness is doing the work. Detail is how a version of events proves it is real, so whoever supplies the detail first wins the argument about whether the argument happened at all. You are not being asked to remember better. You are being asked to accept a record that was written by the person it protects.\n\nThe second move is quieter, and it is the one that traps careful people: your confidence gets used against you from both directions.\n\nSay it plainly, and you are rewriting history. Say it hesitantly, and you do not even remember. There is no tone of voice that survives both tests, because the tests were never designed to be passed -- they were designed to keep the record in one person's hands. And so you start prefacing. You say \"I think\" where you used to say \"you did\". You add cushioning to your own memory of your own life, and every cushion is a small withdrawal from your own account of what happened.\n\nThat is the cost nobody names. You do not lose the argument. You lose the habit of trusting what you saw. And once that habit is gone, the other person does not need to win anything again, because you will do the checking for them.\n\nThe third move is the social one: a version of the story is placed with other people before yours has a chance to exist.\n\nIt is rarely dramatic. A short message, a tired sigh, an aside to a friend at the right moment. By the time you describe what happened, you are not adding information -- you are correcting an impression, and correcting an impression always sounds like defensiveness. The room already has a version, and versions that arrive first have a home advantage that no amount of accuracy fully cancels.\n\nWatch how fast it happens. The version was not written down anywhere; it was distributed. Distribution is what makes it sturdy. A memory that other people confirm does not need to be accurate; it only needs to be shared, and then repeated back to you in a sympathetic voice.\n\nThe fourth move closes the shape, and it happens inside you: you start keeping a record for yourself.\n\nNot to prove anything to them. To check yourself. A screenshot, a note, a message you save because you want to be sure you are not the one who is confused. That folder is uncomfortable to look at, because keeping it feels like becoming someone you do not want to be.\n\nBut look at what it actually says. You are not collecting evidence; you are building a floor. Somewhere underneath all of this, you already know that the version you are being given is not the version you lived, and a person does not build a floor unless the ground has already moved.\n\nHere is the tell you can use, and it is gentler than it sounds.\n\nAsk for the detail in the same week, not the same month. Not as a challenge -- as an ordinary sentence. \"What did we agree on Saturday?\" Watch whether the answer has specifics or atmosphere. A real memory has texture: the time, the place, the thing that was said first. A managed version has mood and no edges, and it gets smoother the more often it is told.\n\nThen stop arguing about the past for a moment and notice what happens to the present. A person who cares about the record will be interested in getting it right, even when getting it right costs them something. A person who cares about winning it will be interested in how you sound while you ask.\n\nYou do not need to win the memory contest. You need to stop handing over the pen.\n\nBecause the mechanism needs one thing to survive: your doubt about your own account. Take that away and the rest collapses on its own. You do not have to accuse anyone of lying, and you do not have to produce a file. You only have to stop agreeing that your own memory is the unreliable one in the room.\n\nKeep the notes if you need them. Trust the version you lived. Let clarity do the arguing, and let the other person explain why the record keeps changing.\n\nThat is the mechanism. Once you can name it, it loses a lot of its power over you. A fair disagreement leaves both people with the same record; a managed one leaves you wondering whether you were even there. That is your real answer.",
+    "word_count": 931,
+    "authored_by": "agent (run 39; original prose, no statistics, no clinical claims)",
+    "length_bar": {
+      "min_words": 900,
+      "max_words": 1500
+    },
+    "length_status": "MEETS_BAR",
+    "brief_word_count": 264,
+    "brief_length_status": "BRIEF_BELOW_BAR"
+  },
+  "shorts": [
+    {
+      "kind": "short",
+      "index": 0,
+      "topic_id": "selective-memory",
+      "title": "Selective Memory",
+      "hook": "Their memory is excellent about your mistakes and blank about their own.",
+      "narration_text": "Their memory is excellent about your mistakes and blank about their own. Events that show the other person badly are remembered in vivid detail, and events that show you badly are suddenly unclear. You have started saving messages or screenshots mostly to check yourself. Trusting your own record is not paranoia. Keep it kindly, and let clarity do the arguing. Selective memory is a pattern where one person's recall reliably bends toward whichever version protects them, while everyone else's recall is treated as unreliable. It is not ordinary forgetting; the direction is always the same.",
+      "word_count": 95
+    },
+    {
+      "kind": "short",
+      "index": 1,
+      "topic_id": "selective-memory",
+      "title": "Selective Memory",
+      "hook": "Their memory is excellent about your mistakes and blank about their own.",
+      "narration_text": "Once you can name Selective Memory, you can predict its next move on you. Their memory is excellent about your mistakes and blank about their own. Your confidence is used against you: certainty is 'rewriting history', uncertainty is 'you do not even remember'. You have started saving messages or screenshots mostly to check yourself. Trusting your own record is not paranoia. Keep it kindly, and let clarity do the arguing.",
+      "word_count": 70
+    }
+  ]
+}
