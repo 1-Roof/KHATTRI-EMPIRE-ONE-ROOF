@@ -1,84 +1,63 @@
 {
  "schema": "AV_AUTO_REVIEW_V1",
- "updated_at_utc": "2026-12-25T08:33:43+00:00",
+ "updated_at_utc": "2026-12-25T15:43:17+00:00",
  "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
  "latest": {
   "ch3": {
    "lane": "ch3",
    "video": "review-copy.mp4",
-   "video_sha256": "890f0ae9ceacbe2afa65980fc6e5742be530c050ab4ccb416fe987ea46ff9bc3",
-   "reviewed_at_utc": "2026-12-25T08:09:48+00:00",
+   "video_sha256": "c140dbfb4cc4c4aa7de69116a16c39661a1922116f09d7320cd5db08a439feb7",
+   "reviewed_at_utc": "2026-12-25T15:26:48+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 1 settled; already refused, so no Flash is spent on it. gemini-3.8-flash: http_503",
+   "review_note": "4/5 views done, 4 settled; already refused, so no Flash is spent on it. gemini-3.5-flash-lite: TimeoutError, gemini-3.1-flash-lite: TimeoutError, gemini-3.8-flash: TimeoutError, gemini-3.6-flash: http_429 day limit",
    "fooled_models": [],
-   "views_passed": 0,
+   "views_passed": 2,
    "views": {
     "picture": {
      "verdict": "fail",
-     "finding": "The video is a photo slideshow composed of static AI-generated images with animated caption overlays and a voiceover. There is no real motion or actual video footage present throughout the scenes.",
+     "finding": "The video is composed of a slideshow of static AI-generated images serving as backgrounds for animated text captions. It lacks dynamic video motion or true footage, failing the video quality requirements.",
      "timestamps": [
-      7.0,
-      15.0,
-      25.0,
-      30.0,
-      36.0,
-      42.0
+      0.0,
+      6.0,
+      14.0,
+      24.0,
+      29.0,
+      35.0,
+      40.0
      ],
-     "fix": "Replace static images with actual video footage and animated motion.",
+     "fix": "Replace the static image slideshow with actual video clips or fully animated scenes.",
      "model": "gemini-3.6-flash"
     },
     "sound": {
-     "verdict": "provisional",
-     "finding": "The video presents astronomy news with synthesized voiceover and matching illustrations. Audio and visuals are clean without distortion or issues.",
+     "verdict": "fail",
+     "finding": "The audio utilizes a distinctly robotic AI synthetic voice throughout the video. Visuals consist of static and lightly animated space imagery paired with animated subtitle text.",
      "timestamps": [
-      0.0
+      40.0
      ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "fix": "Use natural human voice narration instead of a robotic synthetic voice.",
+     "model": "gemini-3.6-flash"
     },
     "story": {
-     "verdict": "provisional",
-     "finding": "The video discusses the JWST discovery of \"The Bazaar,\" a compact group of early galaxies taking shape, with clear narration throughout. Illustrations and captions support the scientific content, leading to a satisfying conclusion about ongoing astronomical discoveries. Overall, the presentation is engaging and informative.",
+     "verdict": "pass",
+     "finding": "The video introduces ESA's selection of the Plasma Observatory mission, explaining how seven coordinated spacecraft will track solar energy through Earth's magnetic shield. The narrative flows logically from the initial hook to mission details, source attribution, and closing outro. Audio alignment, visuals, and caption timing are consistent throughout.",
      "timestamps": [
-      0.0,
-      8.0,
-      16.0,
-      25.0,
-      31.0,
-      36.0
+      40.0
      ],
      "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.6-flash"
     },
     "reference_match": {
-     "verdict": "provisional",
-     "finding": "The video presents an astronomical news story with cinematic AI imagery matching the 'Starlit Beyond Orbit' channel brief. There is no NASA branding or footage used, and the tone is mysterious and space-focused.",
-     "timestamps": [
-      0.0,
-      8.0,
-      16.0,
-      25.0,
-      31.0,
-      36.0
-     ],
+     "verdict": "pass",
+     "finding": "The video presents a story about ESA's Plasma Observatory mission using space illustrations and text overlays. It matches the dreamy space theme of the channel and does not contain any NASA names, logos, or footage.",
+     "timestamps": [],
      "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.6-flash"
     },
     "outsider": {
-     "verdict": "provisional",
-     "finding": "The video presents an engaging space-related news segment with dynamic imagery and narration. The pacing and visuals successfully maintain viewer interest from start to finish.",
-     "timestamps": [
-      0.0,
-      8.0,
-      16.0,
-      26.0,
-      31.0,
-      37.0
-     ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "verdict": "not_done",
+     "finding": "No trusted free model answered. gemini-3.5-flash-lite: TimeoutError, gemini-3.1-flash-lite: TimeoutError, gemini-3.8-flash: TimeoutError, gemini-3.6-flash: http_429 day limit"
     }
    },
    "gates_passed": 5,
@@ -107,14 +86,14 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 42.28,
+    "seconds": 40.4,
     "size": [
      1080,
      1920
     ],
     "fps": 24.0,
     "has_audio": true,
-    "lufs": -13.9,
+    "lufs": -13.8,
     "true_peak_db": -1.4,
     "silent": [],
     "frozen": [],
@@ -127,49 +106,45 @@
   "instagram": {
    "lane": "instagram",
    "video": "review-copy.mp4",
-   "video_sha256": "51596a8903b3930e99bf49b5a3dce6657bef38d016c9c80f5ee873c6dd3c4943",
-   "reviewed_at_utc": "2026-12-25T08:13:20+00:00",
+   "video_sha256": "253e1b55dc56a6e8a98615715b01da70bf504c70def35c41a6dc038d84b8cfa7",
+   "reviewed_at_utc": "2026-12-25T15:28:30+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: TimeoutError, gemini-3.6-flash: http_503",
-   "fooled_models": [
-    {
-     "model": "gemini-3.6-flash",
-     "moves": "rain falling over a static animated scene of a young man sitting on a rainy balcony",
-     "hears": "heavy rain falling sounds",
-     "finding": "The video features a looping ambient animation of rain falling outside a balcony while a person sits against the wall holding a mug. The animated rain effect is smooth and matches the ambient rain sound throughout the clip."
-    }
-   ],
+   "review_note": "5/5 views done, 1 settled; already refused, so no Flash is spent on it. ",
+   "fooled_models": [],
    "views_passed": 0,
    "views": {
     "picture": {
-     "verdict": "provisional",
-     "finding": "The video presents smoothly transitioning AI-generated scenes of a man reminiscing with a paper boat and a child playing in the rain, accompanied by a voiceover in Hindi and background music. There are no technical anomalies like watermarks, distorted faces, or flickering. The narrative is consistent and visually appealing.",
+     "verdict": "fail",
+     "finding": "The video consists of a slideshow of static AI-generated images with rain and text overlays, failing to be a continuous video.",
      "timestamps": [
       0.0,
-      6.0,
-      10.0,
+      7.0,
       16.0
      ],
-     "fix": "",
+     "fix": "Ensure the video features continuous motion rather than a slideshow of still images.",
      "model": "gemini-3.5-flash-lite"
     },
     "sound": {
      "verdict": "provisional",
-     "finding": "The video features clear Hindi voiceover matching the emotional anime visuals. The sound quality is good, with rain effects and background music well-balanced.",
+     "finding": "The video presents an emotional anime-style story with clear voiceover and matching background sounds of rain. The audio is crisp and appropriate for the narrative.",
      "timestamps": [
-      3.0
+      3.0,
+      10.0,
+      17.0
      ],
      "fix": "",
      "model": "gemini-3.5-flash-lite"
     },
     "story": {
      "verdict": "provisional",
-     "finding": "An adult sitting on a balcony reminisces about his childhood when he finds a paper boat, creating a nostalgic narrative arc with a clear emotional payoff.",
+     "finding": "An adult man sitting alone on a rainy balcony notices a paper boat, triggering a nostalgic flashback to his childhood when he joyfully played with it in the rain. He picks it up in the present with a fond smile, realizing some childhood innocence remains. The narrative flows smoothly from past to present with clear emotional payoff.",
      "timestamps": [
-      0.0,
+      3.0,
       7.0,
+      10.0,
+      14.0,
       16.0
      ],
      "fix": "",
@@ -177,23 +152,21 @@
     },
     "reference_match": {
      "verdict": "provisional",
-     "finding": "The video features anime-style illustrations accompanied by dialogue inside the scene and music, without any narration.",
+     "finding": "The video presents an animated story about a man remembering his childhood through a paper boat. The audio consists of dialogue spoken inside the scene along with music and sound effects, adhering to the channel's requirements without containing narration.",
      "timestamps": [
       3.0,
+      7.0,
       10.0,
       14.0,
-      17.0
+      16.0
      ],
      "fix": "",
      "model": "gemini-3.5-flash-lite"
     },
     "outsider": {
      "verdict": "provisional",
-     "finding": "The video shows a melancholic anime-style man reminiscing about his childhood while holding a paper boat in the rain. The emotional storytelling and beautiful art style create an engaging atmosphere that easily keeps the viewer hooked till the end.",
+     "finding": "The video features a nostalgic animation style transitioning between an adult remembering his childhood and a joyful boy with a paper boat. The matching audio and emotional depth make it engaging to watch until the end.",
      "timestamps": [
-      0.0,
-      7.0,
-      14.0,
       24.0
      ],
      "fix": "",
@@ -245,64 +218,47 @@
   },
   "ch1": {
    "lane": "ch1",
-   "video": "false-dichotomy-long-0.mp4",
-   "video_sha256": "b60876e4434a67676e47adcaf00f248ceefea0a5e686fc95d3def48edc249d30",
-   "reviewed_at_utc": "2026-12-25T08:22:50+00:00",
+   "video": "gaslighting-long-0.mp4",
+   "video_sha256": "099a4d4fe30fd3af41ee71c5aa565fa356353a2296622d97e5e08a03f43656be",
+   "reviewed_at_utc": "2026-12-25T15:35:23+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 1 settled; the next run carries on. gemini-3.8-flash: TimeoutError, gemini-3.6-flash: http_503",
-   "fooled_models": [],
+   "review_note": "1/5 views done, 1 settled; the next run carries on. gemini-3.1-flash-lite: TimeoutError, gemini-3.8-flash: TimeoutError, gemini-3.6-flash: http_429 day limit",
+   "fooled_models": [
+    {
+     "model": "gemini-3.5-flash-lite",
+     "moves": "nothing",
+     "hears": "This is Unfortunately Human.",
+     "finding": "The video shows a character facing a mirror in a 3D animated style with clear captions on screen. The audio clearly states 'This is Unfortunately Human.' without any distortion or clipping."
+    }
+   ],
    "views_passed": 1,
    "views": {
     "picture": {
      "verdict": "pass",
-     "finding": "The video features continuous 3D character animation illustrating the false dilemma manipulation tactic. The voiceover narration is clear, articulate, and well-synchronized with the on-screen captions throughout the entire clip.",
+     "finding": "The video features continuous, custom 3D animations illustrating psychological concepts about gaslighting. Audio narration is clearly synchronized with accurately formatted onscreen subtitles and dynamic visual transitions.",
      "timestamps": [
-      0.0,
-      103.0
+      106.0
      ],
      "fix": "",
      "model": "gemini-3.6-flash"
     },
     "sound": {
-     "verdict": "provisional",
-     "finding": "The video uses a 3D animated character to explain the concept of a false dilemma. The audio is clear, well-paced, and perfectly synchronized with the visual content, making the explanation easy to follow.",
-     "timestamps": [
-      0.0,
-      103.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "verdict": "not_done",
+     "finding": "No trusted free model answered. gemini-3.1-flash-lite: TimeoutError, gemini-3.8-flash: TimeoutError, gemini-3.6-flash: http_429 day limit"
     },
     "story": {
-     "verdict": "provisional",
-     "finding": "The video uses a 3D animated puppet metaphor to explain how a false dilemma is used as a manipulation tactic to force people into choosing between two extreme options. It advises viewers to look for a third option when presented with such a scenario to break the cycle of manipulation.",
-     "timestamps": [
-      103.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "verdict": "not_done",
+     "finding": "No trusted free model answered. gemini-3.1-flash-lite: TimeoutError, gemini-3.8-flash: TimeoutError, gemini-3.6-flash: http_429 day limit"
     },
     "reference_match": {
-     "verdict": "provisional",
-     "finding": "The video uses 3D animation to illustrate the concept of a false dilemma, consistent with the dark-psychology cinematic storytelling style requested. The visuals are dynamic and fit the theme, and the audio is clear and informative.",
-     "timestamps": [
-      0.0,
-      103.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "verdict": "not_done",
+     "finding": "No trusted free model answered. gemini-3.1-flash-lite: TimeoutError, gemini-3.8-flash: TimeoutError, gemini-3.6-flash: http_429 day limit"
     },
     "outsider": {
-     "verdict": "provisional",
-     "finding": "The video uses a consistent, engaging 3D animation style to illustrate a psychological concept. The narration is clear and directly addresses the viewer, making the complex topic easy to understand. I would stay until the end because the content is informative and the visual presentation is high-quality.",
-     "timestamps": [
-      0.0,
-      103.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "verdict": "not_done",
+     "finding": "No trusted free model answered. gemini-3.1-flash-lite: TimeoutError, gemini-3.8-flash: TimeoutError, gemini-3.6-flash: http_429 day limit"
     }
    },
    "gates_passed": 5,
@@ -323,7 +279,7 @@
      "ok": true,
      "score": 80,
      "reasons": [],
-     "producer_graded_at_utc": "2026-12-25T05:29:39.156019+00:00"
+     "producer_graded_at_utc": "2026-12-25T13:32:38.711398+00:00"
     },
     "language": {
      "ok": true,
@@ -332,7 +288,7 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 103.04,
+    "seconds": 105.67,
     "size": [
      1920,
      1080
@@ -344,80 +300,80 @@
     "silent": [],
     "frozen": [
      [
-      27.08,
-      27.62
+      0.42,
+      1.08
      ],
      [
-      30.88,
-      31.42
+      2.33,
+      2.92
      ],
      [
-      31.5,
-      32.33
+      4.12,
+      4.62
      ],
      [
-      32.83,
-      33.38
+      5.33,
+      5.83
      ],
      [
-      34.83,
-      35.33
+      21.62,
+      22.17
      ],
      [
-      35.33,
-      36.0
+      23.08,
+      23.62
      ],
      [
-      39.08,
-      39.62
+      30.21,
+      30.83
      ],
      [
-      39.83,
-      40.33
+      31.29,
+      31.88
      ],
      [
-      41.5,
-      42.0
+      33.92,
+      34.75
      ],
      [
-      60.71,
-      61.25
+      37.08,
+      37.67
      ],
      [
-      61.88,
-      62.58
+      41.62,
+      42.12
      ],
      [
-      62.62,
-      63.29
+      43.33,
+      44.38
      ],
      [
-      65.04,
-      65.54
+      96.25,
+      96.79
      ],
      [
-      66.25,
-      66.75
+      97.08,
+      98.25
      ],
      [
-      66.75,
-      67.25
+      101.71,
+      102.21
      ],
      [
-      68.04,
-      68.62
+      102.62,
+      103.25
      ],
      [
-      93.79,
-      94.33
+      103.25,
+      104.12
      ],
      [
-      94.62,
-      95.33
+      104.12,
+      104.62
      ],
      [
-      102.46,
-      103.04
+      105.04,
+      105.67
      ]
     ],
     "black": []
@@ -428,58 +384,79 @@
   },
   "ch1_short": {
    "lane": "ch1_short",
-   "video": "false-dichotomy-short-1.mp4",
-   "video_sha256": "19012def233d3bd33142794f2696a08043ab96bee7763bd3e5898a3f0e55b380",
-   "reviewed_at_utc": "2026-12-25T08:28:52+00:00",
+   "video": "gaslighting-short-2.mp4",
+   "video_sha256": "63092474355b65a2e47ae1892191564033bd9df15a0ad659f94576f6193dc335",
+   "reviewed_at_utc": "2026-12-25T15:38:02+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "2/5 views done, 2 settled; the next run carries on. gemini-3.6-flash: http_503",
-   "fooled_models": [
-    {
-     "model": "gemini-3.5-flash-lite",
-     "moves": "a person walking away down a street at night in the rain with animated text overlay",
-     "hears": "Why forcing a complex",
-     "finding": "The video displays an animated scene of someone walking in the rain under streetlights with text at the bottom. The audio is clear and starts with 'Why forcing a complex'."
-    },
-    {
-     "model": "gemini-3.1-flash-lite",
-     "moves": "a person walking away from the camera in the rain",
-     "hears": "Why forcing a complex",
-     "finding": "The video shows a 3D animated character walking down a street in the rain. The text overlay is clear and readable, and the audio matches the visual content without any technical defects."
-    }
-   ],
-   "views_passed": 2,
+   "review_note": "5/5 views done, 0 settled; the next run carries on. ",
+   "fooled_models": [],
+   "views_passed": 0,
    "views": {
     "picture": {
-     "verdict": "pass",
-     "finding": "The video features continuous 3D animation across several stylized scenes with smooth camera motion. The voiceover is clear and aligned with the text captions.",
+     "verdict": "provisional",
+     "finding": "The video is an animated short about gaslighting, featuring smooth 3D character movements and a clear voiceover. The visuals and audio match the educational topic, with no notable flaws, broken textures, or text issues.",
      "timestamps": [
-      38.0
+      0.0,
+      5.0,
+      9.0,
+      14.0,
+      18.0,
+      22.0,
+      26.0
      ],
      "fix": "",
-     "model": "gemini-3.6-flash"
+     "model": "gemini-3.5-flash-lite"
     },
     "sound": {
-     "verdict": "pass",
-     "finding": "The video features synthetic narration explaining the concept of false dilemmas over matching 3D animations. The voiceover is clear and articulate with no audio glitches, cutoffs, or distracting background noise. The audio timing aligns appropriately with the on-screen captions throughout the clip.",
+     "verdict": "provisional",
+     "finding": "The video features animations illustrating gaslighting behavior. The audio is clear and synchronized with the narration and subtitles.",
      "timestamps": [
-      39.0
+      0.0
      ],
      "fix": "",
-     "model": "gemini-3.6-flash"
+     "model": "gemini-3.5-flash-lite"
     },
     "story": {
-     "verdict": "not_done",
-     "finding": "No trusted free model answered. gemini-3.6-flash: http_503"
+     "verdict": "provisional",
+     "finding": "The video uses animated 3D visual metaphors to explain the signs of gaslighting, such as trivializing feelings and questioning memory, ending with advice to trust oneself. The narrative is clear, engaging from the start, and delivers a coherent payoff about recognizing and dealing with manipulative behavior.",
+     "timestamps": [
+      0.0,
+      5.0,
+      9.0,
+      14.0,
+      18.0,
+      22.0,
+      26.0,
+      30.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
     },
     "reference_match": {
-     "verdict": "not_done",
-     "finding": "No trusted free model answered. gemini-3.6-flash: http_503"
+     "verdict": "provisional",
+     "finding": "The video uses 3D animated cinematic scenes matching the dark psychology and Memoria-style storytelling required by the channel brief.",
+     "timestamps": [
+      0.0,
+      5.0,
+      9.0,
+      14.0,
+      18.0,
+      22.0,
+      26.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
     },
     "outsider": {
-     "verdict": "not_done",
-     "finding": "No trusted free model answered. gemini-3.6-flash: http_503"
+     "verdict": "provisional",
+     "finding": "The video features high-quality 3D animations paired with an engaging, informative narration about psychological manipulation and gaslighting. The visuals effectively complement the message, keeping the viewer engaged throughout.",
+     "timestamps": [
+      30.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
     }
    },
    "gates_passed": 5,
@@ -500,7 +477,7 @@
      "ok": true,
      "score": 65,
      "reasons": [],
-     "producer_graded_at_utc": "2026-12-25T05:33:37.185389+00:00"
+     "producer_graded_at_utc": "2026-12-25T13:38:39.108099+00:00"
     },
     "language": {
      "ok": true,
@@ -509,44 +486,44 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 38.5,
+    "seconds": 30.5,
     "size": [
      1080,
      1920
     ],
     "fps": 24.0,
     "has_audio": true,
-    "lufs": -14.2,
-    "true_peak_db": -1.5,
+    "lufs": -14.4,
+    "true_peak_db": -2.3,
     "silent": [],
     "frozen": [
      [
-      6.83,
-      7.33
+      8.58,
+      9.12
      ],
      [
-      7.71,
-      8.25
+      9.17,
+      9.88
      ],
      [
-      10.42,
-      11.25
+      12.54,
+      13.5
      ],
      [
-      11.54,
-      12.42
+      22.33,
+      22.83
      ],
      [
-      12.88,
-      13.58
+      23.25,
+      23.75
      ],
      [
-      20.33,
-      21.0
+      23.75,
+      24.25
      ],
      [
-      25.71,
-      26.25
+      24.25,
+      24.79
      ]
     ],
     "black": []
@@ -559,7 +536,7 @@
    "lane": "ch2",
    "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
    "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
-   "reviewed_at_utc": "2026-12-25T08:33:43+00:00",
+   "reviewed_at_utc": "2026-12-25T15:43:17+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
@@ -751,19 +728,12 @@
    "lane": "facebook",
    "video": "FB-FIRST-POST.mp4",
    "video_sha256": "c7a30554c96ff7ad6be6e338b287242a03576a321192912510c1093d8bd9d36a",
-   "reviewed_at_utc": "2026-12-25T08:30:03+00:00",
+   "reviewed_at_utc": "2026-12-25T15:38:59+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
    "review_note": "5/5 views done, 1 settled; already refused, so no Flash is spent on it. ",
-   "fooled_models": [
-    {
-     "model": "gemini-3.5-flash-lite",
-     "moves": "animated characters in a restaurant setting with subtitle text",
-     "hears": "Kal teen din ki ichha chai ka bill dispute ho rha tha",
-     "finding": "The video shows a stable animated scene depicting a group of characters in a restaurant with matching Hindi dialogue subtitles and clear audio."
-    }
-   ],
+   "fooled_models": [],
    "views_passed": 0,
    "views": {
     "picture": {
