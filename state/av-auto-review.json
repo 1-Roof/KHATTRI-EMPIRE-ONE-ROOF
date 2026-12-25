@@ -1,23 +1,23 @@
 {
  "schema": "AV_AUTO_REVIEW_V1",
- "updated_at_utc": "2026-12-25T01:16:07+00:00",
+ "updated_at_utc": "2026-12-25T01:52:50+00:00",
  "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
  "latest": {
   "ch3": {
    "lane": "ch3",
    "video": "review-copy.mp4",
-   "video_sha256": "15b57af36bb3645f984e5ac69fe502a1e04822da2d498c1f39f38a1dc2598884",
-   "reviewed_at_utc": "2026-12-25T01:06:16+00:00",
+   "video_sha256": "4fb0a1ba73e8b442e406635c6ebb2611c5e2e33332e8ab86b40fda584a8171d7",
+   "reviewed_at_utc": "2026-12-25T01:39:49+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
+   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.5-flash-lite: http_503, gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
    "fooled_models": [],
    "views_passed": 0,
    "views": {
     "picture": {
      "verdict": "provisional",
-     "finding": "The video is a well-produced, informative short about the James Webb Space Telescope's discovery of a galaxy cluster. The AI-generated imagery is consistent with the theme, and the text is clear and readable.",
+     "finding": "The video is a well-produced, informative slideshow about the JWST's discovery of 'The Bazaar'. The images are high-quality, and the text is clear and easy to read.",
      "timestamps": [
       0.0,
       42.0
@@ -27,7 +27,7 @@
     },
     "sound": {
      "verdict": "provisional",
-     "finding": "The video is a well-produced, informative short about the James Webb Space Telescope's discovery of a galaxy group. The AI-generated voiceover is clear and professional, and the background music is appropriate for the subject matter.",
+     "finding": "The video features a clear, AI-generated voiceover that is easy to understand and well-synchronized with the text on the screen. The background music is appropriate for the scientific theme and does not overpower the narration.",
      "timestamps": [
       0.0,
       42.0
@@ -37,7 +37,7 @@
     },
     "story": {
      "verdict": "provisional",
-     "finding": "The video presents a concise overview of the James Webb Space Telescope's discovery of a compact group of five early galaxies, nicknamed 'The Bazaar,' which are forming a brightest cluster galaxy. The narrative is clear, well-paced, and provides a satisfying conclusion by directing viewers to the source for more information.",
+     "finding": "The video provides a clear and engaging overview of the discovery of a compact group of early galaxies, known as 'The Bazaar,' by the James Webb Space Telescope. It effectively uses visuals and narration to explain the significance of this finding in the context of the early universe.",
      "timestamps": [
       0.0,
       42.0
@@ -47,9 +47,8 @@
     },
     "reference_match": {
      "verdict": "provisional",
-     "finding": "The video is a short, cinematic presentation about space exploration, consistent with the 'Starlit Beyond Orbit' theme. It uses AI-generated imagery and does not contain any NASA logos, names, or footage.",
+     "finding": "The video maintains a dreamy and cinematic tone, consistent with the 'Starlit Beyond Orbit' channel brief. It avoids using any NASA names, logos, or footage, adhering to the specified restrictions.",
      "timestamps": [
-      0.0,
       42.0
      ],
      "fix": "",
@@ -57,7 +56,7 @@
     },
     "outsider": {
      "verdict": "provisional",
-     "finding": "The video is an informative and visually engaging short about space exploration. The AI-generated imagery is high-quality and complements the narration well, making it an interesting watch for anyone curious about astronomy.",
+     "finding": "The video is a well-produced, short-form educational piece about astronomy, specifically the 'Bazaar' galaxy group. The visuals are engaging and the narration is clear and informative, making it a compelling watch for anyone interested in space.",
      "timestamps": [
       0.0,
       42.0
@@ -92,7 +91,7 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 42.25,
+    "seconds": 42.27,
     "size": [
      1080,
      1920
@@ -112,62 +111,75 @@
   "instagram": {
    "lane": "instagram",
    "video": "review-copy.mp4",
-   "video_sha256": "c93e8b270a122fcfa6c4ef6453be963e2f387b7b06519b75c14c8eff00c9a890",
-   "reviewed_at_utc": "2026-12-25T01:07:34+00:00",
+   "video_sha256": "7378435f83f5400406a77862cb7ee6e4a93565d02a2c13d2da542ed6242edd00",
+   "reviewed_at_utc": "2026-12-25T01:42:35+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
    "review_note": "5/5 views done, 1 settled; already refused, so no Flash is spent on it. ",
-   "fooled_models": [],
+   "fooled_models": [
+    {
+     "model": "gemini-3.5-flash-lite",
+     "moves": "rain falls and water ripples on the balcony floor",
+     "hears": "ambient rain sounds and gentle music",
+     "finding": "The video shows a looped animated scene of a young man sitting on a rainy balcony holding a cup, accompanied by realistic rain sound effects. The animation is smooth with falling rain and ambient lighting, and the audio fits the melancholic mood of the scene well."
+    }
+   ],
    "views_passed": 0,
    "views": {
     "picture": {
      "verdict": "fail",
-     "finding": "The video is a slideshow of AI-generated or animated illustrations depicting scenes of a power outage in a neighborhood. It relies heavily on static images with panning and zooming, and includes overlaid text captions matching the voiceover.",
+     "finding": "The video is a slideshow of static images rather than a fluid animation. The transitions between scenes are abrupt, and there is no actual movement within the frames themselves, which is a common issue with AI-generated slideshows.",
      "timestamps": [
       0.0,
-      5.0,
-      9.0,
-      16.0,
-      20.0
+      7.0,
+      13.0,
+      16.0
      ],
-     "fix": "Ensure videos contain actual motion and video footage rather than a slideshow of still illustrations.",
-     "model": "gemini-3.5-flash-lite"
+     "fix": "Use animation software to add motion to the characters and environment, such as rain falling, water flowing, or subtle character movements, to make the video feel more dynamic and less like a static slideshow.",
+     "model": "gemini-3.1-flash-lite"
     },
     "sound": {
      "verdict": "provisional",
-     "finding": "The video features clear voice acting accompanying animated illustrations that tell a cohesive story. The sound is high quality, well-synced, and free from any noticeable defects.",
+     "finding": "The video uses static images to tell a story about a man reflecting on his childhood. The audio is clear and fits the mood of the video. The transitions between the images are smooth and help to convey the passage of time.",
      "timestamps": [
-      0.0
+      0.0,
+      7.0,
+      14.0,
+      16.0
      ],
      "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.1-flash-lite"
     },
     "story": {
      "verdict": "provisional",
-     "finding": "The video depicts a nostalgic contrast between a community enjoying a power outage together and a modern, isolated individual who longs for the same experience. It effectively uses voiceover and changing scenes to tell a story about the loss of human connection in the modern world.",
+     "finding": "The video depicts a man reflecting on a childhood memory of playing with a paper boat in the rain, which is then brought back to the present as he holds the same boat. The transition between the past and present is smooth, and the emotional narrative is clear and engaging.",
      "timestamps": [
       0.0,
-      27.0
+      7.0,
+      14.0,
+      16.0,
+      24.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "reference_match": {
      "verdict": "provisional",
-     "finding": "The video consists of a series of still images with dialogue from the characters in the scenes, accompanied by background music. There is no narration or voice-over telling the story, which complies with the channel brief.",
+     "finding": "The video presents a nostalgic narrative through a series of static images with subtle animations, accompanied by dialogue and background music. The dialogue is integrated into the scene, and there is no external narration, adhering to the channel's guidelines.",
      "timestamps": [
       0.0,
-      27.0
+      24.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "outsider": {
      "verdict": "provisional",
-     "finding": "The video uses a series of evocative, AI-generated illustrations to tell a short, relatable story about the nostalgia of power outages and the sense of community they once fostered. The contrast between the lively, candlelit scenes of the past and the lonely, modern apartment setting effectively conveys the message.",
+     "finding": "The video is a nostalgic and emotional short film that uses animation to tell a story about childhood memories. The transition between the man's present and his past is smooth and effective. I would watch the entire video because it is well-crafted and evokes a strong sense of sentimentality.",
      "timestamps": [
-      27.0
+      0.0,
+      24.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
@@ -199,14 +211,14 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 27.5,
+    "seconds": 24.37,
     "size": [
      1080,
      1920
     ],
     "fps": 30.0,
     "has_audio": true,
-    "lufs": -13.6,
+    "lufs": -13.5,
     "true_peak_db": -2.1,
     "silent": [],
     "frozen": [],
@@ -220,7 +232,7 @@
    "lane": "ch1",
    "video": "framing-effect-long-0.mp4",
    "video_sha256": "c195810e5eff3212bf5aa626a95d38bee590c4082a37866a9f31d6ef1a99d4e9",
-   "reviewed_at_utc": "2026-12-25T01:10:41+00:00",
+   "reviewed_at_utc": "2026-12-25T01:46:18+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
@@ -428,7 +440,7 @@
    "lane": "ch1_short",
    "video": "framing-effect-short-1.mp4",
    "video_sha256": "3cf745e31d77ebc0589f2ff8ec22b69d80ee57cab6125e3bdf3efa8187d3bd3d",
-   "reviewed_at_utc": "2026-12-25T01:12:35+00:00",
+   "reviewed_at_utc": "2026-12-25T01:48:33+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
@@ -541,7 +553,7 @@
    "lane": "ch2",
    "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
    "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
-   "reviewed_at_utc": "2026-12-25T01:16:07+00:00",
+   "reviewed_at_utc": "2026-12-25T01:52:50+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
