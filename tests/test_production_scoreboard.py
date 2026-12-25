@@ -207,6 +207,42 @@ class ProductionScoreboardTests(unittest.TestCase):
                 self.assertEqual(fb["only_owner_can_clear"], "agent")
                 self.assertFalse(fb["publish_authorized"])
 
+    def test_ch2_blocker_counts_review_status_live(self):
+        review_rel = "toonbaazi/production/episodes/tb-s01e01/review-status.json"
+
+        def _review(root: Path, checks: dict) -> None:
+            _write(root / review_rel, {"episode": "tb-s01e01", "checks": checks})
+
+        passed = {f"check_{i}": "pass" for i in range(8)}
+        creative_pending = {
+            "animatic_retention": "waiting-evidence",
+            "asset_rights": "waiting-evidence",
+            "owner_story_approval": "not-approved",
+        }
+        cases = [
+            ("tech passed, 3 creative pending",
+             {**passed, **creative_pending, "render_technical_qc": "pass"},
+             "3 creative/owner checks pending (technical QC passed)"),
+            ("tech pending counted separately",
+             {**passed, **creative_pending, "render_technical_qc": "waiting-evidence"},
+             "3 creative/owner checks pending + 1 technical QC pending"),
+            ("all pass", {**passed, "render_technical_qc": "pass"},
+             "no review checks pending (technical QC passed)"),
+            ("missing review file falls back to static", None,
+             "7 creative/owner checks + 1 technical QC pending"),
+        ]
+        for name, checks, expected in cases:
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                root = self._root(Path(tmp))
+                if checks is not None:
+                    _review(root, checks)
+                with mock.patch.object(sb, "_run_ultimate", return_value={}):
+                    score = sb.build(root)
+                ch2 = next(row for row in score["lanes"] if row["lane"] == "CH2")
+                self.assertEqual(ch2["blocker"], expected)
+                self.assertEqual(ch2["only_owner_can_clear"], "mixed")
+                self.assertFalse(ch2["publish_authorized"])
+
 
 if __name__ == "__main__":
     unittest.main()

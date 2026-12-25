@@ -264,6 +264,44 @@ def _facebook_blocker(root: Path) -> str:
             "pass recorded); released CH2 master, page binding and publish GO pending")
 
 
+def _ch2_blocker(root: Path) -> str:
+    """Evidence-driven CH2 blocker, counted from review-status.json live.
+
+    The static text hardcodes "7 creative/owner checks + 1 technical QC
+    pending". The review file today says otherwise: 7 checks pending
+    (independent/platform/mobile reviews, waiting-evidence items and the
+    owner story approval) and ``render_technical_qc`` already ``pass``
+    with a measurement receipt bound. Counting live keeps the line true
+    when checks clear; an unreadable review file falls back to static.
+    """
+    static = LANE_BLOCKERS["ch2"]["blocker"]
+    counts = ch2_review_counts(root)
+    if counts.get("checks_total") is None:
+        return static
+    pending = list(counts.get("pending") or [])
+    tech_pending = "render_technical_qc" in pending
+    creative_n = len(pending) - (1 if tech_pending else 0)
+    try:
+        review = json.loads(
+            (root / "toonbaazi" / "production" / "episodes" / "tb-s01e01"
+             / "review-status.json").read_text(encoding="utf-8"))
+        tech_value = str((review.get("checks") or {}).get("render_technical_qc") or "")
+    except (OSError, ValueError, AttributeError):
+        tech_value = ""
+    if tech_pending or (tech_value and tech_value != "pass"):
+        if creative_n:
+            return (f"{creative_n} creative/owner checks pending "
+                    "+ 1 technical QC pending")
+        return "1 technical QC pending"
+    if tech_value == "pass":
+        if creative_n:
+            return f"{creative_n} creative/owner checks pending (technical QC passed)"
+        return "no review checks pending (technical QC passed)"
+    if creative_n:
+        return f"{creative_n} creative/owner checks pending"
+    return "no review checks pending"
+
+
 VIDEO_SUFFIXES = (".mp4", ".mov", ".mkv", ".webm")
 
 
@@ -404,6 +442,8 @@ def build(root: Path = ROOT, *, generated_at: str | None = None) -> dict[str, An
             row["blocker"] = _instagram_content_blocker(root)
         elif str(row.get("lane", "")).upper() == "FACEBOOK":
             row["blocker"] = _facebook_blocker(root)
+        elif str(row.get("lane", "")).upper() == "CH2":
+            row["blocker"] = _ch2_blocker(root)
     media = ch2_master_media(root)
     review = ch2_review_counts(root)
     lanes_blocked = blocked_lane_count()

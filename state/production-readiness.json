@@ -38,7 +38,7 @@
     "state": "ONE_ROOF_CONTRACTS_VALID_NOT_LIVE",
     "total": 10
   },
-  "generated_at_utc": "2026-12-25T14:06:37+00:00",
+  "generated_at_utc": "2026-12-25T14:07:30+00:00",
   "lane_states": {
     "ch1": "OWNER_PROTECTED_STATUS_ONLY",
     "ch2": "BLOCKED_PRODUCTION_NOT_READY",
@@ -60,7 +60,7 @@
       "state_file": "state/ch1-publish-approvals.json"
     },
     {
-      "blocker": "7 creative/owner checks + 1 technical QC pending",
+      "blocker": "7 creative/owner checks pending (technical QC passed)",
       "evidence": "stage=render_dedup at 2026-12-06T14:45:03.222554+00:00",
       "label": "YouTube \u2014 Toonbaazi",
       "lane": "CH2",
