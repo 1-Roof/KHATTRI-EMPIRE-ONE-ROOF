@@ -38,7 +38,7 @@
     "state": "ONE_ROOF_CONTRACTS_VALID_NOT_LIVE",
     "total": 10
   },
-  "generated_at_utc": "2026-12-25T13:26:27+00:00",
+  "generated_at_utc": "2026-12-25T14:25:40+00:00",
   "lane_states": {
     "ch1": "OWNER_PROTECTED_STATUS_ONLY",
     "ch2": "BLOCKED_PRODUCTION_NOT_READY",
@@ -150,7 +150,7 @@
   },
   "numbers": {
     "build_percent": 100,
-    "live_24x7_percent": 84.2,
+    "live_24x7_percent": 89.5,
     "mission_percent": 48
   },
   "numbers_stale_from": {},
