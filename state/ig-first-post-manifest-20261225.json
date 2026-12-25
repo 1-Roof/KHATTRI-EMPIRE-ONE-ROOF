@@ -1,0 +1,45 @@
+{
+  "what": "Instagram first-post manifest is bound to the render it describes",
+  "channel_gap_source": "docs/EMPIRE-AUDIT-STATUS.md section 2 (Channels): Instagram Missing = 'asli 60 fps, pehli post ka naya manifest'",
+  "defect": "the manifest carried caption + duration only: no sha256, no fps, no size, so it could describe any cut and still read as true",
+  "before": {
+    "had_sha256": false,
+    "had_fps": false,
+    "check_failures": [
+      "video_sha256 does not match the artifact (None vs 4aa2a8413a9e)",
+      "fps missing"
+    ]
+  },
+  "after": {
+    "manifest": "instagram/production/first-post-manifest.json",
+    "generator": "instagram_first_post_manifest_v1",
+    "video_sha256": "4aa2a8413a9ef08c3e71f28ef29752223090f364a31d69843631c08f45cfcc5e",
+    "video_bytes": 1523638,
+    "fps": 30.0,
+    "duration_seconds": 19.5,
+    "frame_count_derived": 585,
+    "disclosed_as_ai": true,
+    "bound": true,
+    "check_ok": true
+  },
+  "instrument": {
+    "script": "scripts/instagram_first_post_manifest.py",
+    "modes": "--write (measure + rewrite) and --check (fail-closed when unbound)",
+    "checks": [
+      "video_sha256",
+      "video_bytes",
+      "duration_seconds +-0.15s",
+      "fps +-0.05",
+      "disclosed_as_ai is true",
+      "caption present"
+    ],
+    "no_network": "reads the file locally; never renders, uploads or publishes"
+  },
+  "ci": ".github/workflows/instagram-daily-produce.yml: --write then --check straight after the slideshow gate; first-post-manifest.json is persisted",
+  "tests": [
+    "tests/test_instagram_first_post_manifest.py (9 passed)",
+    "IG manifest + slideshow + 60fps + coverage + dispatch regression (all passed)"
+  ],
+  "next_run_note": "after the 60 fps engine change, the next produce run rewrites this manifest with fps 60 and the new hash; --check refuses a manifest that lags behind",
+  "authorizes_publish": false
+}

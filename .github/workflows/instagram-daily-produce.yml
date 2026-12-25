@@ -233,6 +233,15 @@ jobs:
             exit 1
           }
           cat runtime/instagram-autopilot/slideshow-gate.json
+          # The manifest a reviewer reads has to describe this exact file: bound by
+          # SHA-256, size, fps and duration, then checked straight after writing.
+          python3 scripts/instagram_first_post_manifest.py --write --json runtime/instagram-autopilot/first-post-manifest-write.json
+          python3 scripts/instagram_first_post_manifest.py --check --json runtime/instagram-autopilot/first-post-manifest-check.json || {
+            cat runtime/instagram-autopilot/first-post-manifest-check.json || true
+            echo "::error::Instagram first-post manifest is not bound to the rendered file"
+            exit 1
+          }
+          cat runtime/instagram-autopilot/first-post-manifest-check.json
           set +e
           python3 scripts/telegram_render_dedup.py --check --channel instagram --video "$VIDEO_PATH" --draft "$DRAFT_PATH" > runtime/instagram-autopilot/dedup.json
           DEDUP_RC=$?
@@ -366,7 +375,7 @@ jobs:
           python3 scripts/git_persist_state.py \
             --branch "${{ github.ref_name }}" \
             --message "Instagram autopilot: persist topic rotation & dedup state [skip ci]" \
-            --files state/instagram-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json instagram/production/drafts/IG-DRAFT-001.json state/instagram-publish-latest.json
+            --files state/instagram-topic-rotation.json state/telegram-render-dedup.json state/telegram-event-dedup.json state/premium-audit.json instagram/production/drafts/IG-DRAFT-001.json instagram/production/first-post-manifest.json state/instagram-publish-latest.json
 
       # Premium audit entries MUST reach main even on dry-run dispatches; without
       # this the gate scores recorded by the preflight step die on the runner.

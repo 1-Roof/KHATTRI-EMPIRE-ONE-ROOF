@@ -1649,3 +1649,28 @@ Yeh sirf report ki galti nahi thi: refusal ke baad us video par **aage Flash cal
 **Starting point (verify, duplicate nahi):** Clean MD Drive **1** (`1rOuahUcmEjPVha5nis78E3UZesalMEre`, 570,808 B, md5 `95b6d425…7275`) + Dropbox **1** (rev `016636efacbbd8a000000033cc3ff71`, 570,808 B, hash `d48a2fbd…48fbb`) — zero naya upload. Owner brief padha.
 
 **Percentage refresh (isse):** heartbeat fresh **11/13 = 84.6%** • OWNER-BRIEF → Built 100 / Mission 48 / Running 84.6 / Cloud 100.0 • asli **34.7%** vs likha **87.8%** (49 rows, badlav nahi — IG ka 60fps cell engine-level par band hua, shipped file agle run par) • is run ke checks **verified 100%** (real render probe, frames/s count, unique-ratio control, 4+91 tests, workflow YAML parse, evidence JSON) • **duplicates 0%** • **existing Empire**: naya engine nahi, maujooda IG engine ka FPS. **Publish band, GO nahi maanga, koi delete nahi.**
+
+### 9.14 Run 33 (2026-12-25) — Instagram "pehli post ka naya manifest" band: manifest ab **file se bandha** (sha256 + fps + size)
+
+**Lane:** channel, Instagram. Channel table (§2) ke Missing column mein IG ke saamne do cheezein thi: "asli 60 fps" (Run 32 mein engine-level par band) aur **"pehli post ka naya manifest"**. Yeh run doosri cheez ka hai.
+
+**Defect (naapa gaya):** `instagram/production/first-post-manifest.json` mein caption aur `duration_seconds` the, par **sha256 nahi, fps nahi, size nahi**. Yani woh manifest kisi bhi cut ka ho sakta tha aur phir bhi sach lagta. Pehla `--check` chalaya to saaf fail hua:
+
+```
+"failures": ["video_sha256 does not match the artifact (None vs 4aa2a8413a9e)", "fps missing"]
+```
+
+**Kya banaya:**
+1. `scripts/instagram_first_post_manifest.py` — asli file ko naap kar manifest banata hai (`--write`) aur usi file se tulna karke fail-closed check karta hai (`--check`). Bind: `video_sha256`, `video_bytes`, `duration_seconds` (±0.15s), `fps` (±0.05), `disclosed_as_ai` true, caption maujood. File local padhta hai — koi render, upload, publish, network nahi.
+2. `instagram/production/first-post-manifest.json` regenerate: **sha256 `4aa2a8413a9e…`**, **1,523,638 bytes**, **fps 30**, **duration 19.5s**, **585 frames (derived)**, `disclosed_as_ai: true`, `authorizes_publish: false`. `--check` ab **PASS** (`bound: true`).
+3. CI: `instagram-daily-produce` mein slideshow gate ke turant baad `--write` phir `--check` (fail-closed), aur manifest ab persist list mein — yani agla 60 fps render apne aap naya manifest likhega, aur purana manifest job fail karayega.
+
+**Tests:** `tests/test_instagram_first_post_manifest.py` — **9 passed** (asli encode se manifest banti hai, fresh manifest PASS, **same duration par alag bytes FAIL**, missing artifact unmeasurable, purana bina-hash manifest refused, `disclosed_as_ai: false` refused, shipped manifest bound + authorised false). Regression: manifest + slideshow + 60fps + coverage + dispatch **30 passed / 23 subtests**.
+
+**Evidence:** `state/ig-first-post-manifest-20261225.json` (before/after, check failures, bound sha, tests, `authorizes_publish: false`).
+
+**Imaandaar seema:** manifest abhi **30 fps render** ko bind karta hai (kyunki repo mein wahi file hai). Agla produce run 60 fps file banayega aur manifest khud ko 60 fps + naye hash par rewrite karega — `--check` us waqt tak fail karega jab tak rewrite na ho. Isliye "60 fps manifest ho gaya" ka dawa nahi.
+
+**Starting point (verify, duplicate nahi):** Clean MD Drive **1** (`1rOuahUcmEjPVha5nis78E3UZesalMEre`, 570,808 B, md5 `95b6d425…7275`) + Dropbox **1** (rev `016636efacbbd8a000000033cc3ff71`, 570,808 B, hash `d48a2fbd…48fbb`) — zero naya upload. Owner brief padha.
+
+**Percentage refresh (isse):** heartbeat fresh **11/13 = 84.6%** • OWNER-BRIEF → Built 100 / Mission 48 / Running 84.6 / Cloud 100.0 • asli **34.7%** vs likha **87.8%** (49 rows, badlav nahi) • is run ke checks **verified 100%** (check ne defect pakda, write+check PASS, 9+30 tests, workflow YAML parse, evidence JSON) • **duplicates 0%** (ek hi manifest file update hui, koi second copy nahi) • **existing Empire**: naya pipeline nahi — maujooda IG manifest ko instrument diya. **Publish band, GO nahi maanga, koi delete nahi.**
