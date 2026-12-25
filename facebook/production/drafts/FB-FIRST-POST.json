@@ -1,34 +1,34 @@
 {
   "schema": "FACEBOOK_FIRST_POST_DRAFT_V1",
   "slot_id": "FB-FIRST-POST",
-  "generated_by": "arena_run14_first_post_from_ch2_ep01",
+  "generated_by": "arena_run15_fb_native_cut_from_ch2_ep01",
   "draft_placeholder": false,
   "source_channel": "CH2",
   "source_asset": "toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
   "source_segment": {
     "offset_seconds": 180,
-    "duration_seconds": 60,
-    "note": "EP01 preview release ka 180s-240s segment; audio +30dB mastered, keyframe har 1s (QC seek-freeze fix), 1280x720."
+    "duration_seconds": 45,
+    "note": "EP01 preview release ka 180s-225s segment; Facebook native cut: vertical_safe_reframe (blurred-pad 1080x1920), captions burned-in + sidecar SRT, TOONBAAZI branding overlay; audio: low-shelf ducking + loudnorm + oversampled limiter (true peak -1.6 dBFS, -14.6 LUFS measured), keyframe har 1s."
   },
   "source_rights_cleared": true,
   "source_rights_note": "Source CH2 ki apni original in-house production hai (EP01 preview release); koi third-party asset istemal nahi hua. CH2 par public release ki owner approval abhi pending hai; ye draft publish authorize nahi karta.",
   "source_qc_state": "pass",
   "source_qc_receipt": {
-    "gate": "ch2_render_technical_qc.evaluate_channel_media_qc",
+    "gate": "ch2_render_technical_qc.evaluate_channel_media_qc (orientation=vertical)",
     "verdict": "PASS_CHANNEL_MEDIA_QC",
     "ok": true,
     "failures": [],
     "audio_stats": {
-      "mean_volume_db": -16.7,
-      "max_volume_db": 0.0,
-      "integrated_lufs": -14.7
+      "mean_volume_db": -16.5,
+      "max_volume_db": -1.6,
+      "integrated_lufs": -14.6
     },
     "motion_and_depth": {
       "sampled_frames": 4,
-      "interframe_motion_variance": 30.4,
-      "avg_interframe_motion": 10.778,
-      "scene_diversity_variance": 46.337,
-      "depth_contrast_std": 38.787,
+      "interframe_motion_variance": 44.606,
+      "avg_interframe_motion": 22.927,
+      "scene_diversity_variance": 41.343,
+      "depth_contrast_std": 41.811,
       "static_stretch_seconds": 0.0,
       "freeze_events": 0,
       "detector": "ffmpeg-freezedetect",
@@ -38,23 +38,23 @@
     },
     "picture_variety": {
       "ok": true,
-      "sampled": 240,
-      "distinct_pictures": 8,
-      "duration_seconds": 60.0
+      "sampled": 180,
+      "distinct_pictures": 10,
+      "duration_seconds": 45.0
     },
-    "rendered_sha256": "5fb4f5644bbc7ec7b1bf9da5142a6b8a2bfdbae147c91d5214ba23f1bfa8c12c",
-    "measured_at_utc": "2026-12-25T06:45:52Z"
+    "rendered_sha256": "c7a30554c96ff7ad6be6e338b287242a03576a321192912510c1093d8bd9d36a",
+    "measured_at_utc": "2026-12-25T07:49:58Z"
   },
   "rendered_video_path": "facebook/production/rendered/FB-FIRST-POST.mp4",
-  "rendered_sha256": "5fb4f5644bbc7ec7b1bf9da5142a6b8a2bfdbae147c91d5214ba23f1bfa8c12c",
-  "rendered_size_bytes": 1551006,
-  "rendered_duration_seconds": 60,
-  "rendered_resolution": "1280x720",
+  "rendered_sha256": "c7a30554c96ff7ad6be6e338b287242a03576a321192912510c1093d8bd9d36a",
+  "rendered_size_bytes": 1783767,
+  "rendered_duration_seconds": 45,
+  "rendered_resolution": "1080x1920",
   "captions_attached": true,
   "captions_srt_path": "facebook/production/rendered/FB-FIRST-POST.srt",
-  "captions_srt_sha256": "d2b81d3a37d50629a3400432e9b6193086a67f3fc9fb93f3038771781e7ce051",
-  "captions_source": "toonbaazi/production/episodes/tb-s01e01/active-subtitles.srt (180s offset par rebased, 5 cues)",
-  "subtitle_text": "Golu: Prank hai toh bol de. Hurt main\ncrowd ke baad ho jaunga.\nKhattri: Kal tum dono ki chhe chai ka bill\ndispute kar raha tha.\nRocky: Privacy issue mein accounts mat la.\nGolu: Main special nahi tha.\nKhattri: Message special nahi tha. Tera\nanswer tha.",
+  "captions_srt_sha256": "f1d0ab1c21c175bd81ceb0c7958df70755722975b24328f048480aa46f259d35",
+  "captions_source": "toonbaazi/production/episodes/tb-s01e01/active-subtitles.srt (180s offset par rebased, 45s window, 4 cues; frame mein burned-in bhi hain)",
+  "subtitle_text": "Golu: Prank hai toh bol de. Hurt main\ncrowd ke baad ho jaunga.\nKhattri: Kal tum dono ki chhe chai ka bill\ndispute kar raha tha.\nRocky: Privacy issue mein accounts mat la.\nGolu: Main special nahi tha.",
   "studio_brand": "TOONBAAZI",
   "page_post_hook": "Pyaar maanga tha… democracy on ho gayi?! 😂 Toonbaazi EP01 ka scene dekho!",
   "muted_hook": "Pyaar maanga tha… democracy on ho gayi?! 😂 Toonbaazi EP01 ka scene dekho!",
@@ -65,7 +65,7 @@
   "visual_text_gate": {
     "ok": true,
     "failures": [],
-    "scanned_fields": 2,
+    "scanned_fields": 3,
     "disclosure_surfaces": [
       "caption",
       "description",
@@ -84,5 +84,39 @@
     "verdict": "PREMIUM_100",
     "score": 100,
     "criteria": "base pass 30/30, muted hook 25/25, source rights 20/20, disclosure 15/15, post text 10/10"
-  }
+  },
+  "native_cut": {
+    "strategy": "FACEBOOK_NATIVE_CUT_V1 (config/facebook-content-strategy.json)",
+    "vertical_safe_reframe": "blurred-pad 1280x720 -> 1080x1920",
+    "burned_in_native_captions": true,
+    "facebook_branding_overlay": "TOONBAAZI",
+    "differs_visibly_from_source": true
+  },
+  "source_av_machine_receipt": {
+    "gate": "av_full_video_review_gate.evaluate (lane=facebook)",
+    "machine_failures": [],
+    "measured": {
+      "size": [
+        1080,
+        1920
+      ],
+      "seconds": 45.0,
+      "fps": 24.0,
+      "loudness_lufs": -14.6,
+      "true_peak_db": -1.6,
+      "silent": [],
+      "frozen": [],
+      "black": []
+    },
+    "audio_intelligibility": {
+      "gate": "audio_intelligibility_gate.py",
+      "ok": true,
+      "speech_ratio": 0.573,
+      "level_db": -16.5
+    },
+    "note": "Five-view Gemini review INCOMPLETE hai (free quota day-limit, 2026-12-25); machine + audio gates asal file par pass hain. Settled pass ka daava nahi.",
+    "measured_at_utc": "2026-12-25T07:49:58Z"
+  },
+  "captions_burned_in": true,
+  "watermark": "TOONBAAZI"
 }

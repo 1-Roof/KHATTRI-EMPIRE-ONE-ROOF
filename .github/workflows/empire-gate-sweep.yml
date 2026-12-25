@@ -94,7 +94,7 @@ jobs:
             av "$RUNNER_TEMP/av/ch3" --lane ch3 --draft ch3/production/daily/CH3-DAILY-LATEST.json
             av "$RUNNER_TEMP/av/instagram" --lane instagram --draft instagram/production/drafts/IG-DRAFT-001.json
             av "$RUNNER_TEMP/av/ch1" --lane ch1
-            av "$RUNNER_TEMP/av/facebook" --lane facebook
+            av facebook/production/rendered/FB-FIRST-POST.mp4 --lane facebook --draft facebook/production/drafts/FB-FIRST-POST.json
             av toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4 --lane ch2
           } | tee "$RUNNER_TEMP/av.txt"
           { echo '### A/V'; echo '```'; cat "$RUNNER_TEMP/av.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
