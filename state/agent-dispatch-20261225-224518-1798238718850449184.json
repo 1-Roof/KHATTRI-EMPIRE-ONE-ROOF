@@ -1,21 +1,21 @@
 {
   "schema": "EMPIRE_AGENT_DISPATCH_V1",
-  "ts": "2026-12-25T22:17:45Z",
+  "ts": "2026-12-25T22:45:18Z",
   "fast": false,
   "execution_scope": "LOCAL_CONTROL_CHECKS_NOT_INDEPENDENT_AGENT_EXECUTION",
   "agent_workers_verified": 87,
-  "lanes_ok": 6,
+  "lanes_ok": 7,
   "lanes_total": 7,
   "results": {
     "master_control": {
       "checks": {
-        "coverage": null,
-        "coverage_ok": null,
+        "coverage": 377,
+        "coverage_ok": true,
         "git_status_available": true,
         "worktree_clean": false
       },
-      "ok": false,
-      "detail": ",\n  \"departments\": 23,\n  \"components_scanned\": 376,\n  \"covered\": 375\n}\nFAIL: uncovered component: agent_handoff_gate.py\n",
+      "ok": true,
+      "detail": "{\n  \"ok\": true,\n  \"departments\": 23,\n  \"components_scanned\": 377,\n  \"covered\": 377\n}\n",
       "seconds": 0.07
     },
     "content": {
@@ -55,8 +55,8 @@
         "executioner_tests_count": 28
       },
       "ok": true,
-      "detail": "....                                                                     [100%]\n4 passed in 0.05s\n; ............................                                                                 [100%]\n28 passed, 52 subtests passed in 0.21s\n",
-      "seconds": 0.61
+      "detail": "....                                                                     [100%]\n4 passed in 0.05s\n; ............................                                                                 [100%]\n28 passed, 52 subtests passed in 0.20s\n",
+      "seconds": 0.56
     },
     "channel_teams": {
       "checks": {
@@ -107,7 +107,7 @@
         }
       },
       "detail": "{}",
-      "seconds": 0.04
+      "seconds": 0.03
     },
     "hygiene_sync": {
       "checks": {
@@ -118,7 +118,7 @@
       },
       "ok": true,
       "detail": [],
-      "seconds": 0.32
+      "seconds": 0.34
     }
   }
 }

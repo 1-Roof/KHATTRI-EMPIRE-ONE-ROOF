@@ -99,6 +99,11 @@
     ]
    ]
   },
+    "agent_brain_free_execution_gate": {
+      "kind": "run",
+      "args": [["--record"]],
+      "proves": "Master Brain free-execution status proven HONEST: all 5 free providers probed (WIRED_NO_KEY, no key in env), keyless local runner (llama.cpp/Qwen) attempted with bounded probe to allowed hosts (TLS-blocked, recorded not faked), brain=WIRED_NOT_EXECUTING, free tier only, no credentials leaked"
+    },
     "agent_handoff_gate": {
       "kind": "run",
       "args": [["--record"]],

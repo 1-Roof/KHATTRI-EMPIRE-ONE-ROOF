@@ -2,10 +2,10 @@
   "controls": [
     {
       "detail": {
-        "commit": "ea9b183e fix(dispatch+coverage): master_",
-        "coverage": 376,
+        "commit": "7df8932a fix(sweep self-consistency): sw",
+        "coverage": 377,
         "dispatch": "7/7",
-        "sweep_total": 0
+        "sweep_total": 123
       },
       "gate_id": "state_sources_real",
       "ok": "OPEN"
@@ -55,7 +55,12 @@
     {
       "detail": {
         "agent_side_fails": [],
-        "sweep_fails": []
+        "self_excluded": "agent_handoff_gate",
+        "sweep_fails": [
+          "agent_zero_leak_gate",
+          "ch2_review_board",
+          "channel_kit_lane_gate"
+        ]
       },
       "gate_id": "agent_gates_pass",
       "ok": true
@@ -72,7 +77,7 @@
   "lane": "agents_master_brain",
   "lead": "agent_handoff_gate",
   "ok": true,
-  "run_at": "2026-12-25T22:18:48.385089+00:00",
+  "run_at": "2026-12-25T22:47:31.032918+00:00",
   "schema": "AGENT_HANDOFF_UPDATER_V1",
   "state": "HANDOFF_UPDATED",
   "summary": {

@@ -38,7 +38,7 @@
       "name": "Production, review, publishing gates",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "70 gate/lock modules present incl. quality_mandate_gate, publish_lock_publisher"
+      "evidence": "71 gate/lock modules present incl. quality_mandate_gate, publish_lock_publisher"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -182,7 +182,7 @@
       "name": "Verified agent handoffs",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 105x e.g. ch1_owner_control_handoff.py:2"
+      "evidence": "matched 107x e.g. ch1_owner_control_handoff.py:2"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -390,7 +390,7 @@
       "name": "Version history and preservation",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "git history intact: ea9b183e fix(dispatch+coverage): master_control excludes own dispatch receipt files from worktree-clean check (no self-penalty, no fragmentation); add handoff token to governance_policy coverage map so agent_handoff_gate is bound (376/376). Remove stale duplicate evidence files. Dispatch 7/7 restored."
+      "evidence": "git history intact: 7df8932a fix(sweep self-consistency): sweep cleans reproducible cache residue at start (idempotent); agent_handoff_gate excludes itself from agent_gates_pass control (circular self-judgement removed). Sweep now converges: 122 gates, only 3 owner-gated FAILs (agent_zero_leak_gate media gap + ch2_review_board + channel_kit_lane_gate). Stable across consecutive runs."
     },
     {
       "checklist": "CHECKLIST-1",
@@ -702,7 +702,7 @@
       "name": "Timeouts for hanging actions",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 392x e.g. archive_provenance_gate.py:25"
+      "evidence": "matched 397x e.g. archive_provenance_gate.py:25"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -710,7 +710,7 @@
       "name": "Safe cancellation/cleanup of interrupted work",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 146x e.g. analytics_import.py:151"
+      "evidence": "matched 147x e.g. analytics_import.py:151"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -726,7 +726,7 @@
       "name": "Controlled concurrency",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 1815x e.g. agent_authority_gate.py:5"
+      "evidence": "matched 1850x e.g. agent_authority_gate.py:5"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -750,7 +750,7 @@
       "name": "Safe handling of service/network failures",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 79x e.g. autonomy_control_gate.py:66"
+      "evidence": "matched 80x e.g. autonomy_control_gate.py:66"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -814,7 +814,7 @@
       "name": "Avoidance of endless retries/duplicate uploads/notifications",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 26x e.g. ch1_telegram_unlist_gate.py:109"
+      "evidence": "matched 28x e.g. ch1_telegram_unlist_gate.py:109"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -838,7 +838,7 @@
       "name": "Tests for changed + related paths",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.25s"
+      "evidence": "pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.23s"
     },
     {
       "checklist": "CHECKLIST-2",

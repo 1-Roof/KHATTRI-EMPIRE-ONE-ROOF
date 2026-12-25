@@ -1545,17 +1545,17 @@ Imaandaar seema: yeh uploads data-loss risk khatam karte hain (ab in teeno ki pr
 <!-- HANDOFF-CANONICAL-START -->
 ## Canonical Handoff — Agents & Master Brain (auto-updated by `scripts/agent_handoff_gate.py`)
 
-_Generated 2026-12-25 22:18 UTC from verified state files. Single source of truth. Overwritten in place — no duplicate status file._
+_Generated 2026-12-25 22:47 UTC from verified state files. Single source of truth. Overwritten in place — no duplicate status file._
 
 ### 1. DONE kaam + saboot (commit / PR / control counts)
 
-- **Coverage**: 376/376 components mapped to Master Brain departments — ok=True.
+- **Coverage**: 377/377 components mapped to Master Brain departments — ok=True.
 - **Dispatch**: 7/7 lanes OK (master_control, content, paper_trading, engineering_security, council, channel_teams, hygiene_sync).
 - **Registration**: 7 controls PASS (done=True).
 - **Execution-proof**: 8 controls PASS (done=True); 89/89 workers, 0 paper-only.
 - **Zero-leak bot**: 7/8 controls PASS; 0 real secret hits; copy-resistant licence (PolyForm Strict).
-- **Gate sweep**: 0 gates; remaining FAILs = owner-gated only ().
-- **Commit**: `ea9b183e fix(dispatch+coverage): master_control excludes own dispatch receipt files from worktree-clean check (no self-penalty, no fragmentation); add handoff token to governance_policy coverage map so agent_handoff_gate is bound (376/376). Remove stale duplicate evidence files. Dispatch 7/7 restored.`
+- **Gate sweep**: 123 gates; remaining FAILs = owner-gated only (agent_zero_leak_gate, ch2_review_board, channel_kit_lane_gate).
+- **Commit**: `7df8932a fix(sweep self-consistency): sweep cleans reproducible cache residue at start (idempotent); agent_handoff_gate excludes itself from agent_gates_pass control (circular self-judgement removed). Sweep now converges: 122 gates, only 3 owner-gated FAILs (agent_zero_leak_gate media gap + ch2_review_board + channel_kit_lane_gate). Stable across consecutive runs.`
 - **PR**: #881 OPEN — https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/pull/881
 - **Kit V1**: one consolidated index from 3 kits; 124 scanned, 1 dup merged, zero_duplicates=true, nothing_lost=true (`kit-v1/KIT-V1-INDEX.json`).
 - **Unlist quorum**: fail-closed; publish OFF; queue 0 pending; YT creds absent (honest blocker, not faked).
