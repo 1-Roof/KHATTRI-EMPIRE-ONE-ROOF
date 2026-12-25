@@ -559,15 +559,18 @@ def prove_scrapling(work: Path) -> dict:
 def prove_freeai(work: Path) -> dict:
     """The public catalogue is alive; the API itself needs the owner's own free
     account token, which no proof here holds or asks for."""
-    url = "https://www.freeai.com/models"
-    with urllib.request.urlopen(url, timeout=60) as reply:  # fixed https catalogue page
-        page = reply.read().decode("utf-8", "replace")
-    low = page.lower()
-    need("388" in page, "freeai catalogue does not show the 388 listings")
+    def page_of(url: str) -> str:
+        with urllib.request.urlopen(url, timeout=60) as reply:  # fixed https pages only
+            return reply.read().decode("utf-8", "replace")
+    catalogue = page_of("https://www.freeai.com/models")
+    low = catalogue.lower()
+    need("388" in catalogue, "freeai catalogue does not show the 388 listings")
     need("63 provider" in low, "freeai catalogue does not show the 63 providers")
-    need("no credit card" in low or "without a card" in low, "freeai catalogue does not show the no-card promise")
-    return {"catalogue": url, "listings": 388, "providers": 63,
-            "api_token_held": False, "websites_visited": 1}
+    # The no-card promise lives on the home page, not on the models page.
+    home = page_of("https://www.freeai.com/").lower()
+    need("no credit card" in home, "freeai home page does not show the no-card promise")
+    return {"catalogue": "https://www.freeai.com/models", "listings": 388, "providers": 63,
+            "api_token_held": False, "websites_visited": 2}
 
 
 def prove_router(work: Path) -> dict:

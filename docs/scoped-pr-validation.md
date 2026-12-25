@@ -612,3 +612,10 @@ Pinned to PR #852, branch `arena/d436ed1d-khattri-empire-one-roof`, exact base
 `d41a08f9ccce39292432f3706f2c96fe82222740`. FreeAI catalogue entry, Digen refused, and two lane skills from public Digen techniques.
 It adds 2 scoped path(s): `.claude/skills/ch2-anime-fight-direction/SKILL.md`, `.claude/skills/faceless-story-hooks/SKILL.md`.
 No publish, protected-read or history authority is added.
+
+## Bootstrap #853 — FreeAI proof reads the home page
+
+Pinned to PR #853, branch `arena/d436ed1d-khattri-empire-one-roof`, exact base
+`3cab0fc7c8420ec599a2c9da0540ce51f9a0e075`. FreeAI proof reads the home page for the no-card promise.
+It adds 0 scoped path(s): .
+No publish, protected-read or history authority is added.
