@@ -1407,6 +1407,7 @@ class ScopedMetadataTests(unittest.TestCase):
             'OVERALL-AUTO-AUDIT-STATUS.md',
             'EXACT-HEAD-CONTROL-REVIEW-ATTESTATION.md',
             'PINNED-PATH-POLICY-REVIEW-VERIFIED-METADATA.md',
+            'toonbaazi/colab/ch2_iphone_oauth_token.ipynb',
         }))
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.
