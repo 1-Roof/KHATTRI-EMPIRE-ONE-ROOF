@@ -1899,6 +1899,9 @@ class ScopedMetadataTests(unittest.TestCase):
             'scripts/empire_audit_recount.py',
             'tests/test_empire_audit_recount.py',
             'state/council-record-2026-12-25.json',
+            'scripts/agent_registration_audit.py',
+            'tests/test_agent_registration_audit.py',
+            'state/agent-registration-audit.json',
         }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         self.assertEqual(scoped.BOOTSTRAP_REMOVABLE_PATHS, frozenset({

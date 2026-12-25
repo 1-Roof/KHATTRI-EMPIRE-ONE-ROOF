@@ -1,0 +1,782 @@
+{
+  "schema": "AGENT_REGISTRATION_AUDIT_V1",
+  "generated_at_utc": "2026-12-25T17:25:52Z",
+  "checker": {
+    "duties_total": 46,
+    "duties_with_artifacts": 46,
+    "named_agents_total": 34,
+    "named_agents_backed": 34,
+    "workflows_total": 48,
+    "workflows_registered": 48,
+    "empire_skills_total": 9,
+    "empire_skills_registered": 9,
+    "roster_roles": 322,
+    "roster_unique_ids": 322,
+    "findings": []
+  },
+  "lane_evidence": {
+    "CH1": {
+      "workflow": "ch1-daily-produce.yml",
+      "run_id": 51791811287,
+      "conclusion": "success",
+      "run_at": "2026-12-25T13:23:27Z",
+      "note": "scheduled produce"
+    },
+    "CH2": {
+      "workflow": "ch2-daily-produce.yml",
+      "run_id": 51786802512,
+      "conclusion": "failure",
+      "run_at": "2026-12-25T12:42:18Z",
+      "note": "lane executed; concluded at owner-approval gate by design (publish locked)"
+    },
+    "CH3": {
+      "workflow": "ch3-daily-produce.yml",
+      "run_id": 51814535738,
+      "conclusion": "success",
+      "run_at": "2026-12-25T16:27:58Z",
+      "note": "produce"
+    },
+    "IG": {
+      "workflow": "instagram-daily-produce.yml",
+      "run_id": 51814538487,
+      "conclusion": "success",
+      "run_at": "2026-12-25T16:27:59Z",
+      "note": "produce"
+    },
+    "FB": {
+      "workflow": "facebook-daily-produce.yml",
+      "run_id": 51821109635,
+      "conclusion": "success",
+      "run_at": "2026-12-25T17:21:25Z",
+      "note": "produce"
+    },
+    "SHARED": {
+      "workflow": "empire-gate-sweep.yml",
+      "run_id": 51805783617,
+      "conclusion": "success",
+      "run_at": "2026-12-25T15:17:17Z",
+      "note": "gate sweep (shared lane proof)"
+    }
+  },
+  "duties": [
+    {
+      "id": "ch1_content_director",
+      "team": "CH1_UNFORTUNATELY_HUMAN",
+      "artifacts": [
+        "scripts/ch1_daily_autopilot.py",
+        ".github/workflows/ch1-daily-produce.yml"
+      ],
+      "lane": "CH1",
+      "lane_run": {
+        "workflow": "ch1-daily-produce.yml",
+        "run_id": 51791811287,
+        "conclusion": "success",
+        "run_at": "2026-12-25T13:23:27Z",
+        "note": "scheduled produce"
+      }
+    },
+    {
+      "id": "ch1_story_smith",
+      "team": "CH1_UNFORTUNATELY_HUMAN",
+      "artifacts": [
+        "scripts/ch1_script_writer.py"
+      ],
+      "lane": "CH1",
+      "lane_run": {
+        "workflow": "ch1-daily-produce.yml",
+        "run_id": 51791811287,
+        "conclusion": "success",
+        "run_at": "2026-12-25T13:23:27Z",
+        "note": "scheduled produce"
+      }
+    },
+    {
+      "id": "ch1_hook_smith",
+      "team": "CH1_UNFORTUNATELY_HUMAN",
+      "artifacts": [
+        "scripts/ch1_metadata_builder.py"
+      ],
+      "lane": "CH1",
+      "lane_run": {
+        "workflow": "ch1-daily-produce.yml",
+        "run_id": 51791811287,
+        "conclusion": "success",
+        "run_at": "2026-12-25T13:23:27Z",
+        "note": "scheduled produce"
+      }
+    },
+    {
+      "id": "ch1_voice_director",
+      "team": "CH1_UNFORTUNATELY_HUMAN",
+      "artifacts": [
+        "scripts/ch1_voiceover.py"
+      ],
+      "lane": "CH1",
+      "lane_run": {
+        "workflow": "ch1-daily-produce.yml",
+        "run_id": 51791811287,
+        "conclusion": "success",
+        "run_at": "2026-12-25T13:23:27Z",
+        "note": "scheduled produce"
+      }
+    },
+    {
+      "id": "ch1_visual_assembler",
+      "team": "CH1_UNFORTUNATELY_HUMAN",
+      "artifacts": [
+        "scripts/ch1_video_assembler.py"
+      ],
+      "lane": "CH1",
+      "lane_run": {
+        "workflow": "ch1-daily-produce.yml",
+        "run_id": 51791811287,
+        "conclusion": "success",
+        "run_at": "2026-12-25T13:23:27Z",
+        "note": "scheduled produce"
+      }
+    },
+    {
+      "id": "ch1_ctr_doctor",
+      "team": "CH1_UNFORTUNATELY_HUMAN",
+      "artifacts": [
+        "scripts/ch1_ctr_doctor.py"
+      ],
+      "lane": "CH1",
+      "lane_run": {
+        "workflow": "ch1-daily-produce.yml",
+        "run_id": 51791811287,
+        "conclusion": "success",
+        "run_at": "2026-12-25T13:23:27Z",
+        "note": "scheduled produce"
+      }
+    },
+    {
+      "id": "ch1_qc_gatekeeper",
+      "team": "CH1_UNFORTUNATELY_HUMAN",
+      "artifacts": [
+        "scripts/ch1_control_gate.py"
+      ],
+      "lane": "CH1",
+      "lane_run": {
+        "workflow": "ch1-daily-produce.yml",
+        "run_id": 51791811287,
+        "conclusion": "success",
+        "run_at": "2026-12-25T13:23:27Z",
+        "note": "scheduled produce"
+      }
+    },
+    {
+      "id": "ch1_copyright_guard",
+      "team": "CH1_UNFORTUNATELY_HUMAN",
+      "artifacts": [
+        "scripts/ch1_exif_scrubber.py",
+        "scripts/ch1_launch_schedule_gate.py"
+      ],
+      "lane": "CH1",
+      "lane_run": {
+        "workflow": "ch1-daily-produce.yml",
+        "run_id": 51791811287,
+        "conclusion": "success",
+        "run_at": "2026-12-25T13:23:27Z",
+        "note": "scheduled produce"
+      }
+    },
+    {
+      "id": "ch1_publisher",
+      "team": "CH1_UNFORTUNATELY_HUMAN",
+      "artifacts": [
+        "scripts/ch1_youtube_publish.py",
+        "scripts/ch1_publish_quota.py"
+      ],
+      "lane": "CH1",
+      "lane_run": {
+        "workflow": "ch1-daily-produce.yml",
+        "run_id": 51791811287,
+        "conclusion": "success",
+        "run_at": "2026-12-25T13:23:27Z",
+        "note": "scheduled produce"
+      }
+    },
+    {
+      "id": "ch1_reviewer",
+      "team": "CH1_UNFORTUNATELY_HUMAN",
+      "artifacts": [
+        "scripts/video_performance_self_improver.py",
+        "scripts/published_content_review.py",
+        "scripts/ch1_telegram_unlist_gate.py"
+      ],
+      "lane": "SHARED",
+      "lane_run": {
+        "workflow": "empire-gate-sweep.yml",
+        "run_id": 51805783617,
+        "conclusion": "success",
+        "run_at": "2026-12-25T15:17:17Z",
+        "note": "gate sweep (shared lane proof)"
+      }
+    },
+    {
+      "id": "ch2_content_director",
+      "team": "CH2_TOONBAAZI",
+      "artifacts": [
+        "scripts/ch2_daily_autopilot.py",
+        ".github/workflows/ch2-daily-produce.yml"
+      ],
+      "lane": "CH2",
+      "lane_run": {
+        "workflow": "ch2-daily-produce.yml",
+        "run_id": 51786802512,
+        "conclusion": "failure",
+        "run_at": "2026-12-25T12:42:18Z",
+        "note": "lane executed; concluded at owner-approval gate by design (publish locked)"
+      }
+    },
+    {
+      "id": "ch2_story_smith",
+      "team": "CH2_TOONBAAZI",
+      "artifacts": [
+        "scripts/ch2_automated_table_read.py"
+      ],
+      "lane": "CH2",
+      "lane_run": {
+        "workflow": "ch2-daily-produce.yml",
+        "run_id": 51786802512,
+        "conclusion": "failure",
+        "run_at": "2026-12-25T12:42:18Z",
+        "note": "lane executed; concluded at owner-approval gate by design (publish locked)"
+      }
+    },
+    {
+      "id": "ch2_animatic_director",
+      "team": "CH2_TOONBAAZI",
+      "artifacts": [
+        "scripts/ch2_automated_animatic_qc.py"
+      ],
+      "lane": "CH2",
+      "lane_run": {
+        "workflow": "ch2-daily-produce.yml",
+        "run_id": 51786802512,
+        "conclusion": "failure",
+        "run_at": "2026-12-25T12:42:18Z",
+        "note": "lane executed; concluded at owner-approval gate by design (publish locked)"
+      }
+    },
+    {
+      "id": "ch2_rig_engineer",
+      "team": "CH2_TOONBAAZI",
+      "artifacts": [
+        "scripts/ch2_2d_rig_engine.py",
+        "scripts/ch2_3d_blender_rig.py"
+      ],
+      "lane": "CH2",
+      "lane_run": {
+        "workflow": "ch2-daily-produce.yml",
+        "run_id": 51786802512,
+        "conclusion": "failure",
+        "run_at": "2026-12-25T12:42:18Z",
+        "note": "lane executed; concluded at owner-approval gate by design (publish locked)"
+      }
+    },
+    {
+      "id": "ch2_motion_engineer",
+      "team": "CH2_TOONBAAZI",
+      "artifacts": [
+        "scripts/ch2_neural_animate.py"
+      ],
+      "lane": "CH2",
+      "lane_run": {
+        "workflow": "ch2-daily-produce.yml",
+        "run_id": 51786802512,
+        "conclusion": "failure",
+        "run_at": "2026-12-25T12:42:18Z",
+        "note": "lane executed; concluded at owner-approval gate by design (publish locked)"
+      }
+    },
+    {
+      "id": "ch2_rights_guard",
+      "team": "CH2_TOONBAAZI",
+      "artifacts": [
+        "scripts/ch2_asset_provenance_ledger.py"
+      ],
+      "lane": "CH2",
+      "lane_run": {
+        "workflow": "ch2-daily-produce.yml",
+        "run_id": 51786802512,
+        "conclusion": "failure",
+        "run_at": "2026-12-25T12:42:18Z",
+        "note": "lane executed; concluded at owner-approval gate by design (publish locked)"
+      }
+    },
+    {
+      "id": "ch2_qc_gatekeeper",
+      "team": "CH2_TOONBAAZI",
+      "artifacts": [
+        "scripts/ch2_prevoice_board_gate.py",
+        "scripts/ch2_render_technical_qc.py",
+        "scripts/ch2_quality_gate_runner.py"
+      ],
+      "lane": "CH2",
+      "lane_run": {
+        "workflow": "ch2-daily-produce.yml",
+        "run_id": 51786802512,
+        "conclusion": "failure",
+        "run_at": "2026-12-25T12:42:18Z",
+        "note": "lane executed; concluded at owner-approval gate by design (publish locked)"
+      }
+    },
+    {
+      "id": "ch2_review_board",
+      "team": "CH2_TOONBAAZI",
+      "artifacts": [
+        "scripts/ch2_review_board.py"
+      ],
+      "lane": "CH2",
+      "lane_run": {
+        "workflow": "ch2-daily-produce.yml",
+        "run_id": 51786802512,
+        "conclusion": "failure",
+        "run_at": "2026-12-25T12:42:18Z",
+        "note": "lane executed; concluded at owner-approval gate by design (publish locked)"
+      }
+    },
+    {
+      "id": "ch2_publisher",
+      "team": "CH2_TOONBAAZI",
+      "artifacts": [
+        "scripts/ch2_upload_scheduler.py",
+        "scripts/ch2_publish_authority_gate.py",
+        "scripts/ch2_youtube_publish.py"
+      ],
+      "lane": "CH2",
+      "lane_run": {
+        "workflow": "ch2-daily-produce.yml",
+        "run_id": 51786802512,
+        "conclusion": "failure",
+        "run_at": "2026-12-25T12:42:18Z",
+        "note": "lane executed; concluded at owner-approval gate by design (publish locked)"
+      }
+    },
+    {
+      "id": "ch2_reviewer",
+      "team": "CH2_TOONBAAZI",
+      "artifacts": [
+        "scripts/video_performance_self_improver.py",
+        "scripts/published_content_review.py"
+      ],
+      "lane": "SHARED",
+      "lane_run": {
+        "workflow": "empire-gate-sweep.yml",
+        "run_id": 51805783617,
+        "conclusion": "success",
+        "run_at": "2026-12-25T15:17:17Z",
+        "note": "gate sweep (shared lane proof)"
+      }
+    },
+    {
+      "id": "ch3_content_director",
+      "team": "CH3_STARLIT_BEYOND_ORBIT",
+      "artifacts": [
+        "scripts/ch3_decision_engine.py",
+        ".github/workflows/ch3-daily-produce.yml"
+      ],
+      "lane": "CH3",
+      "lane_run": {
+        "workflow": "ch3-daily-produce.yml",
+        "run_id": 51814535738,
+        "conclusion": "success",
+        "run_at": "2026-12-25T16:27:58Z",
+        "note": "produce"
+      }
+    },
+    {
+      "id": "ch3_researcher",
+      "team": "CH3_STARLIT_BEYOND_ORBIT",
+      "artifacts": [
+        "scripts/ch3_trend_research.py",
+        "scripts/ch3_live_feed.py"
+      ],
+      "lane": "CH3",
+      "lane_run": {
+        "workflow": "ch3-daily-produce.yml",
+        "run_id": 51814535738,
+        "conclusion": "success",
+        "run_at": "2026-12-25T16:27:58Z",
+        "note": "produce"
+      }
+    },
+    {
+      "id": "ch3_story_smith",
+      "team": "CH3_STARLIT_BEYOND_ORBIT",
+      "artifacts": [
+        "scripts/ch3_asset_render_engine.py"
+      ],
+      "lane": "CH3",
+      "lane_run": {
+        "workflow": "ch3-daily-produce.yml",
+        "run_id": 51814535738,
+        "conclusion": "success",
+        "run_at": "2026-12-25T16:27:58Z",
+        "note": "produce"
+      }
+    },
+    {
+      "id": "ch3_fact_checker",
+      "team": "CH3_STARLIT_BEYOND_ORBIT",
+      "artifacts": [
+        "scripts/ch3_fact_check_gate.py"
+      ],
+      "lane": "CH3",
+      "lane_run": {
+        "workflow": "ch3-daily-produce.yml",
+        "run_id": 51814535738,
+        "conclusion": "success",
+        "run_at": "2026-12-25T16:27:58Z",
+        "note": "produce"
+      }
+    },
+    {
+      "id": "ch3_qc_gatekeeper",
+      "team": "CH3_STARLIT_BEYOND_ORBIT",
+      "artifacts": [
+        "scripts/ch3_quality_gate.py",
+        "scripts/ch3_readiness_gate.py"
+      ],
+      "lane": "CH3",
+      "lane_run": {
+        "workflow": "ch3-daily-produce.yml",
+        "run_id": 51814535738,
+        "conclusion": "success",
+        "run_at": "2026-12-25T16:27:58Z",
+        "note": "produce"
+      }
+    },
+    {
+      "id": "ch3_independent_reviewer",
+      "team": "CH3_STARLIT_BEYOND_ORBIT",
+      "artifacts": [
+        "scripts/ch3_independent_review_handoff.py"
+      ],
+      "lane": "CH3",
+      "lane_run": {
+        "workflow": "ch3-daily-produce.yml",
+        "run_id": 51814535738,
+        "conclusion": "success",
+        "run_at": "2026-12-25T16:27:58Z",
+        "note": "produce"
+      }
+    },
+    {
+      "id": "ch3_publisher",
+      "team": "CH3_STARLIT_BEYOND_ORBIT",
+      "artifacts": [
+        "scripts/ch3_publish_authority_gate.py",
+        "scripts/ch3_youtube_publish.py"
+      ],
+      "lane": "CH3",
+      "lane_run": {
+        "workflow": "ch3-daily-produce.yml",
+        "run_id": 51814535738,
+        "conclusion": "success",
+        "run_at": "2026-12-25T16:27:58Z",
+        "note": "produce"
+      }
+    },
+    {
+      "id": "ch3_post_reviewer",
+      "team": "CH3_STARLIT_BEYOND_ORBIT",
+      "artifacts": [
+        "scripts/video_performance_self_improver.py",
+        "scripts/published_content_review.py"
+      ],
+      "lane": "SHARED",
+      "lane_run": {
+        "workflow": "empire-gate-sweep.yml",
+        "run_id": 51805783617,
+        "conclusion": "success",
+        "run_at": "2026-12-25T15:17:17Z",
+        "note": "gate sweep (shared lane proof)"
+      }
+    },
+    {
+      "id": "ig_content_director",
+      "team": "INSTAGRAM",
+      "artifacts": [
+        "scripts/instagram_content_pipeline.py"
+      ],
+      "lane": "IG",
+      "lane_run": {
+        "workflow": "instagram-daily-produce.yml",
+        "run_id": 51814538487,
+        "conclusion": "success",
+        "run_at": "2026-12-25T16:27:59Z",
+        "note": "produce"
+      }
+    },
+    {
+      "id": "ig_researcher",
+      "team": "INSTAGRAM",
+      "artifacts": [
+        "scripts/empire_growth_self_repair_loop.py"
+      ],
+      "lane": "SHARED",
+      "lane_run": {
+        "workflow": "empire-gate-sweep.yml",
+        "run_id": 51805783617,
+        "conclusion": "success",
+        "run_at": "2026-12-25T15:17:17Z",
+        "note": "gate sweep (shared lane proof)"
+      }
+    },
+    {
+      "id": "ig_render_engineer",
+      "team": "INSTAGRAM",
+      "artifacts": [
+        "scripts/instagram_asset_render_engine.py"
+      ],
+      "lane": "IG",
+      "lane_run": {
+        "workflow": "instagram-daily-produce.yml",
+        "run_id": 51814538487,
+        "conclusion": "success",
+        "run_at": "2026-12-25T16:27:59Z",
+        "note": "produce"
+      }
+    },
+    {
+      "id": "ig_prep_router",
+      "team": "INSTAGRAM",
+      "artifacts": [
+        "scripts/ch1_igfb_prep.py"
+      ],
+      "lane": "CH1",
+      "lane_run": {
+        "workflow": "ch1-daily-produce.yml",
+        "run_id": 51791811287,
+        "conclusion": "success",
+        "run_at": "2026-12-25T13:23:27Z",
+        "note": "scheduled produce"
+      }
+    },
+    {
+      "id": "ig_publisher",
+      "team": "INSTAGRAM",
+      "artifacts": [
+        "scripts/instagram_graph_publish.py"
+      ],
+      "lane": "IG",
+      "lane_run": {
+        "workflow": "instagram-daily-produce.yml",
+        "run_id": 51814538487,
+        "conclusion": "success",
+        "run_at": "2026-12-25T16:27:59Z",
+        "note": "produce"
+      }
+    },
+    {
+      "id": "ig_reviewer",
+      "team": "INSTAGRAM",
+      "artifacts": [
+        "scripts/video_performance_self_improver.py",
+        "scripts/published_content_review.py"
+      ],
+      "lane": "SHARED",
+      "lane_run": {
+        "workflow": "empire-gate-sweep.yml",
+        "run_id": 51805783617,
+        "conclusion": "success",
+        "run_at": "2026-12-25T15:17:17Z",
+        "note": "gate sweep (shared lane proof)"
+      }
+    },
+    {
+      "id": "fb_content_director",
+      "team": "FACEBOOK",
+      "artifacts": [
+        "scripts/facebook_content_pipeline.py",
+        "scripts/facebook_posting_automation.py"
+      ],
+      "lane": "FB",
+      "lane_run": {
+        "workflow": "facebook-daily-produce.yml",
+        "run_id": 51821109635,
+        "conclusion": "success",
+        "run_at": "2026-12-25T17:21:25Z",
+        "note": "produce"
+      }
+    },
+    {
+      "id": "fb_clip_smith",
+      "team": "FACEBOOK",
+      "artifacts": [
+        "scripts/facebook_asset_render_engine.py"
+      ],
+      "lane": "FB",
+      "lane_run": {
+        "workflow": "facebook-daily-produce.yml",
+        "run_id": 51821109635,
+        "conclusion": "success",
+        "run_at": "2026-12-25T17:21:25Z",
+        "note": "produce"
+      }
+    },
+    {
+      "id": "fb_crossposter",
+      "team": "FACEBOOK",
+      "artifacts": [
+        "scripts/facebook_crosspost_engine.py"
+      ],
+      "lane": "FB",
+      "lane_run": {
+        "workflow": "facebook-daily-produce.yml",
+        "run_id": 51821109635,
+        "conclusion": "success",
+        "run_at": "2026-12-25T17:21:25Z",
+        "note": "produce"
+      }
+    },
+    {
+      "id": "fb_qc_gatekeeper",
+      "team": "FACEBOOK",
+      "artifacts": [
+        "scripts/facebook_quality_gate.py",
+        "scripts/facebook_readiness_gate.py"
+      ],
+      "lane": "FB",
+      "lane_run": {
+        "workflow": "facebook-daily-produce.yml",
+        "run_id": 51821109635,
+        "conclusion": "success",
+        "run_at": "2026-12-25T17:21:25Z",
+        "note": "produce"
+      }
+    },
+    {
+      "id": "fb_publisher",
+      "team": "FACEBOOK",
+      "artifacts": [
+        "scripts/facebook_graph_publish.py"
+      ],
+      "lane": "FB",
+      "lane_run": {
+        "workflow": "facebook-daily-produce.yml",
+        "run_id": 51821109635,
+        "conclusion": "success",
+        "run_at": "2026-12-25T17:21:25Z",
+        "note": "produce"
+      }
+    },
+    {
+      "id": "fb_reviewer",
+      "team": "FACEBOOK",
+      "artifacts": [
+        "scripts/video_performance_self_improver.py",
+        "scripts/published_content_review.py"
+      ],
+      "lane": "SHARED",
+      "lane_run": {
+        "workflow": "empire-gate-sweep.yml",
+        "run_id": 51805783617,
+        "conclusion": "success",
+        "run_at": "2026-12-25T15:17:17Z",
+        "note": "gate sweep (shared lane proof)"
+      }
+    },
+    {
+      "id": "one_roof_core",
+      "team": "SHARED_ONE_ROOF",
+      "artifacts": [
+        "scripts/empire_24x7_watchdog.py",
+        ".github/workflows/empire-24x7-watchdog.yml"
+      ],
+      "lane": "SHARED",
+      "lane_run": {
+        "workflow": "empire-gate-sweep.yml",
+        "run_id": 51805783617,
+        "conclusion": "success",
+        "run_at": "2026-12-25T15:17:17Z",
+        "note": "gate sweep (shared lane proof)"
+      }
+    },
+    {
+      "id": "analytics_director",
+      "team": "SHARED_ONE_ROOF",
+      "artifacts": [
+        "scripts/empire_analytics_sync.py"
+      ],
+      "lane": "SHARED",
+      "lane_run": {
+        "workflow": "empire-gate-sweep.yml",
+        "run_id": 51805783617,
+        "conclusion": "success",
+        "run_at": "2026-12-25T15:17:17Z",
+        "note": "gate sweep (shared lane proof)"
+      }
+    },
+    {
+      "id": "music_supervisor",
+      "team": "SHARED_ONE_ROOF",
+      "artifacts": [
+        "scripts/music_vault.py"
+      ],
+      "lane": "SHARED",
+      "lane_run": {
+        "workflow": "empire-gate-sweep.yml",
+        "run_id": 51805783617,
+        "conclusion": "success",
+        "run_at": "2026-12-25T15:17:17Z",
+        "note": "gate sweep (shared lane proof)"
+      }
+    },
+    {
+      "id": "unlist_quorum_judge",
+      "team": "SHARED_ONE_ROOF",
+      "artifacts": [
+        "scripts/autonomous_unlist_quorum.py",
+        "scripts/ghatiya_auto_unlist_agent.py"
+      ],
+      "lane": "SHARED",
+      "lane_run": {
+        "workflow": "empire-gate-sweep.yml",
+        "run_id": 51805783617,
+        "conclusion": "success",
+        "run_at": "2026-12-25T15:17:17Z",
+        "note": "gate sweep (shared lane proof)"
+      }
+    },
+    {
+      "id": "security_gatekeeper",
+      "team": "SHARED_ONE_ROOF",
+      "artifacts": [
+        "scripts/public_surface_scan.py",
+        "scripts/ci_artifact_secret_gate.py",
+        "scripts/hygiene_gate.py"
+      ],
+      "lane": "SHARED",
+      "lane_run": {
+        "workflow": "empire-gate-sweep.yml",
+        "run_id": 51805783617,
+        "conclusion": "success",
+        "run_at": "2026-12-25T15:17:17Z",
+        "note": "gate sweep (shared lane proof)"
+      }
+    },
+    {
+      "id": "trading_desk_manager",
+      "team": "SHARED_ONE_ROOF",
+      "artifacts": [
+        "scripts/trading_paper_desk.py",
+        "scripts/council_department_roster.py",
+        "scripts/position_sizer.py"
+      ],
+      "lane": "SHARED",
+      "lane_run": {
+        "workflow": "empire-gate-sweep.yml",
+        "run_id": 51805783617,
+        "conclusion": "success",
+        "run_at": "2026-12-25T15:17:17Z",
+        "note": "gate sweep (shared lane proof)"
+      }
+    }
+  ],
+  "method": "Each team duty maps to its live_artifacts (all exist, checker-verified) and to the lane that executes them; lane_run is that lane latest run on 2026-12-25 fetched via GitHub API this run. CH2 conclusion is failure by design (owner-approval gate); the lane executed its scripts.",
+  "publish_authorized": false
+}
