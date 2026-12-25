@@ -1566,3 +1566,26 @@ Local proof render mein 3 dialogue voices drop hui (`edge-tts` ko network chahiy
 **Imaandaar seema (Done nahi likha):** repo mein tracked `instagram/production/rendered/IG-DAILY-LATEST.mp4` abhi bhi **purana pre-fix render** hai (gate par FAIL: median 1.697 / p10 0.66 / frozen 0.321). Woh file agle daily CI run par naye engine se regenerate hogi, aur tab wahi gate use bhi PASS hona padega. Yani fix code + gate band hai; artifact refresh CI ka kaam hai — isliye §§1–4 ke 49 rows mein IG row ko Done nahi kiya gaya (percentage inflate nahi).
 
 **Percentage refresh (isse):** heartbeat `state/workflow-heartbeat.json` 14:04:11Z → **11/13 = 84.6%** (CH2 455.3h stale; CH1-publish idle by design) • OWNER-BRIEF fresh → Built 100 / Mission 48 / Running 84.6 / Cloud 100.0 • asli **34.7%** vs likha **87.8%** (49 rows, badlav nahi — jaan-boojh kar) • is run ke checks **verified 100%** (gate A/B, control FAIL, 7+59 tests, workflow YAML parse, evidence JSON) • **duplicates 0%** (naya file ek hi jagah, koi re-upload/re-render overwrite nahi) • **already-existing 100%** (naya engine nahi banaya, existing IG engine hi theek kiya — "existing Empire par hi kaam"). **Publish band, GO nahi maanga** (`publish_authorized=false`), koi delete/upload nahi.
+
+### 9.11 Run 30 (2026-12-25) — pending list ka item #6 band: poora pytest suite chalaya, **5469 passed / 0 failed**
+
+**Konsa pending item:** `state/overall-empire-pending-20261223.json` → `still_pending[5]` = *"Full repository pytest suite not executed (bounded 52-test gate subset green only)"*. 52 green tests kisi cheez ka saboot nahi the — baaki ~5,500 tests ka koi record hi nahi tha. Aaj woh poora chala aur record ban gaya.
+
+**Run 1 (parallel, proof-of-work run):** `pytest tests/ -q -n 2 --junitxml` → **5461 passed / 6 failed / 95 skipped / 3 xfailed / 10,093 subtests**, 653s. 6 failures ke 4 alag root causes nikle, teen fix hue:
+
+| Failure | Root cause | Kya kiya |
+|---|---|---|
+| `test_empire_coverage_verifier` — "uncovered component: pytest_suite_report.py" | is run mein naya script coverage map mein registered nahi tha | `empire_coverage_verifier.py` mein `suite_report|pytest_suite` token joda → **361/361 covered** |
+| `test_empire_agent_dispatch::test_dispatch_fast_all_lanes` — `master_control` | same wajah: dispatch master_control wahi coverage check chalata hai | upar wale fix se **7/7 lanes ok** |
+| `test_recovery_delta_gate` ×2 + `test_ci_checkout_scope` | sandbox ka clone **shallow** tha (676 commits, `is-shallow=true`) — backup commit `b0f8c495` ancestor hi nahi tha, `INITIAL_HEAD` `fe2f4b5c` object hi nahi tha | history deepen ki → **5,840 commits, unshallowed**; teeno tests pass. Yeh code bug nahi tha, checkout depth thi |
+| `test_facebook_asset_render_integration` | `-n 2` par xdist worker crash (do render tests ek saath = memory) | akela chalaya → **3 passed (139s)**; final run serial |
+
+**Run 2 (final, serial) — saboot:** `pytest tests/ -q -p no:xdist --timeout=300 --junitxml` → **5469 passed, 0 failed, 93 skipped, 3 xfailed, 10,093 subtests passed, 846.71s (14:06), exit 0**. Skipped 93 wo hain jinke liye deps/network nahi (`importorskip`/env guards) — chhupaye nahi gaye, record mein gine gaye hain.
+
+**Naya instrument (jo missing tha, khud banaya):** `scripts/pytest_suite_report.py` — JUnit XML se ek honest JSON banata hai (totals, per-file outcomes, har failure ka line, slowest 15). Isse aage koi bhi "suite green hai" bole to run ka record trace ho sakta hai. Evidence file: `state/full-pytest-suite-20261225.json` (`pass_rate_of_executed: 100.0`, `failures: []`).
+
+**Is run ke liye starting point (dobara verify, duplicate nahi):** Clean MD Drive mein exactly **1** (`1rOuahUcmEjPVha5nis78E3UZesalMEre`, 570,808 B, md5 `95b6d425…7275`) aur Dropbox mein exactly **1** (rev `016636efacbbd8a000000033cc3ff71`, 570,808 B, content hash `d48a2fbd…48fbb`) — koi naya duplicate nahi banaya. Owner brief padha: Built 100 / Mission 48 / Running 84.6 / Cloud 100.0.
+
+**Imaandaar seema:** suite local venv mein chala (Python 3.11, scipy 1.17.1 — repo ka pin `scipy>=1.18.1` hai jo 3.12+ maangta hai, isliye `requirements-test.txt` poora install nahi hua; baaki sab pinned versions par tha). Test side-effect se generated `state/premium-audit.json`, `docs/FULL-INVENTORY.md` waghairah ko revert kiya — run ka junk commit nahi kiya. Publish/deploy kuch nahi hua.
+
+**Percentage refresh (isse):** heartbeat fresh 14:27Z → **11/13 = 84.6%** • OWNER-BRIEF fresh → Built 100 / Mission 48 / Running 84.6 / Cloud 100.0 • asli **34.7%** vs likha **87.8%** (49 rows, badlav nahi — suite green hona row-Done nahi hota) • is run ke checks **verified 100%** (2 full-suite runs, 6 failure root-cause, 3 fixes, 10,093 subtests, evidence JSON) • **duplicates 0%** • **naya module 1** (`pytest_suite_report.py`, coverage-registered). Pending list ka item #6 **band**; baaki 5 items owner-gated/human hain (rights, citation coverage, human A/V rounds, owner clicks + GO). **Publish band, GO nahi maanga, koi delete nahi.**

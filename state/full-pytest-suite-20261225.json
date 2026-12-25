@@ -1,0 +1,83 @@
+{
+  "schema": "ONE_ROOF_FULL_PYTEST_SUITE_V1",
+  "generated_at_utc": "2026-12-25T14:33:32Z",
+  "source_xml": "/tmp/full-suite-final.xml",
+  "totals": {
+    "collected": 5565,
+    "executed": 5469,
+    "passed": 5469,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 96,
+    "pass_rate_of_executed": 100.0,
+    "wall_seconds_summed": 840.1
+  },
+  "failures": [],
+  "failures_by_file": {},
+  "files_with_failures": [],
+  "slowest_tests": [
+    {
+      "test": "tests.test_facebook_asset_render_integration::test_a_real_edit_renders_a_variant_that_passes_measured_media_qc",
+      "seconds": 140.99
+    },
+    {
+      "test": "tests.test_overall_empire_score.EmpireScoreTests::test_all_six_channels_are_present",
+      "seconds": 54.59
+    },
+    {
+      "test": "tests.test_ch3_asset_render_engine.TestProduceFirstAsset::test_qc_passing_draft_renders_and_writes_manifest",
+      "seconds": 43.08
+    },
+    {
+      "test": "tests.test_secret_vault.SecretVaultTests::test_peak_crypto_stress_50_entries_ind_cpa_and_zero_plaintext_leakage",
+      "seconds": 42.99
+    },
+    {
+      "test": "tests.test_overall_empire_score_wiring.GateRateTests::test_the_rate_is_a_percentage",
+      "seconds": 28.49
+    },
+    {
+      "test": "tests.test_ch3_asset_render_engine.TheFallbackAudioIsLevelledLikeTheNarratedOneTests::test_a_fallback_pad_is_normalised_before_it_is_returned",
+      "seconds": 28.35
+    },
+    {
+      "test": "tests.test_ch2_render_technical_qc.LuxuryTierMeasuresTheEncodedFileTests::test_channel_media_qc_passes_the_form_through",
+      "seconds": 28.09
+    },
+    {
+      "test": "tests.test_ch3_asset_render_engine.TheFallbackAudioIsLevelledLikeTheNarratedOneTests::test_the_silent_fallback_still_produces_a_playable_file",
+      "seconds": 27.57
+    },
+    {
+      "test": "tests.test_ch2_render_technical_qc.LuxuryTierMeasuresTheEncodedFileTests::test_a_real_edit_with_six_compositions_reaches_luxury",
+      "seconds": 25.11
+    },
+    {
+      "test": "tests.test_ch2_render_technical_qc.LuxuryTierMeasuresTheEncodedFileTests::test_every_measurement_is_a_real_number",
+      "seconds": 23.95
+    },
+    {
+      "test": "tests.test_ch2_render_technical_qc.LuxuryTierMeasuresTheEncodedFileTests::test_long_form_tier_is_measured_and_reports_its_form",
+      "seconds": 23.74
+    },
+    {
+      "test": "tests.test_empire_auto_updater.EmpireAutoUpdaterTests::test_offline_auto_update_reports_75_sync_tests_and_expanded_counts",
+      "seconds": 22.71
+    },
+    {
+      "test": "tests.test_ch1_video_assembler.AssembleVideoTests::test_short_orientation_produces_vertical_video",
+      "seconds": 14.49
+    },
+    {
+      "test": "tests.test_ch1_daily_autopilot.SinglePictureGateTests::test_the_old_measurement_would_have_passed_the_single_still",
+      "seconds": 11.54
+    },
+    {
+      "test": "tests.test_ch2_video_assembler.SampleSceneVarietyTests::test_channel_media_qc_now_catches_the_single_picture",
+      "seconds": 10.13
+    }
+  ],
+  "honesty": "Counts come from the JUnit XML this run wrote; skipped includes pytest.importorskip and environment guards. A green subset elsewhere in the repo does not override anything here.",
+  "authorizes_publish": false,
+  "ok": true
+}
