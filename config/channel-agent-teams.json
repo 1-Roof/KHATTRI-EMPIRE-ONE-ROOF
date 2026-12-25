@@ -102,7 +102,7 @@
         },
         {
           "id": "ch1_style_discipline",
-          "duty": "CH1 style discipline: own the cinematic CGI 2.5D target at 60 fps — real camera motion, parallax depth, 2.5D composites; block any render that does not meet the owner style bar.",
+          "duty": "CH1 style discipline: own the cinematic 3D documentary target — dark-psychology narrative over original lit 3D scenes, kinetic captions, real camera moves; block any render that does not meet the owner style bar.",
           "live_artifacts": [
             "scripts/ch1_video_assembler.py",
             "scripts/cinematic_scene_engine.py"
@@ -199,7 +199,7 @@
         },
         {
           "id": "ch2_style_discipline",
-          "duty": "CH2 style discipline: own the hand-drawn, frame-by-frame, 60 fps target — drawn every frame with boil; block any render that does not meet the owner style bar.",
+          "duty": "CH2 style discipline: own the 2.5D hand-drawn animation target — Blender Grease Pencil 2.5D + frame-by-frame hand-drawn mix with boil (toonbaazi story); block any render that does not meet the owner style bar.",
           "live_artifacts": [
             "scripts/blender_gp_25d.py",
             "scripts/ch2_video_assembler.py"
@@ -273,7 +273,7 @@
         },
         {
           "id": "ch3_style_discipline",
-          "duty": "CH3 style discipline: own the cinematic CGI 2.5D target at 60 fps — real camera motion, parallax depth, 2.5D composites; block any render that does not meet the owner style bar.",
+          "duty": "CH3 style discipline: own the cinematic anime-style target — motivational space/sci-fi storytelling, eased camera motion, on-screen text with citations; block any render that does not meet the owner style bar.",
           "live_artifacts": [
             "scripts/ch3_asset_render_engine.py",
             "scripts/cinematic_scene_engine.py"
@@ -330,7 +330,7 @@
         },
         {
           "id": "instagram_style_discipline",
-          "duty": "Instagram style discipline: own the cinematic CGI 2.5D target at 60 fps — real camera motion, parallax depth, 2.5D composites; block any render that does not meet the owner style bar.",
+          "duty": "Instagram style discipline: own the 2.5D multiplane + hand-drawn parallax target — depth-separated planes over owner photos with living environment, 9:16 vertical; block any render that does not meet the owner style bar.",
           "live_artifacts": [
             "scripts/ig_framebyframe_engine.py",
             "scripts/ig_2_5d_engine.py"
@@ -388,7 +388,7 @@
         },
         {
           "id": "facebook_style_discipline",
-          "duty": "Facebook style discipline: own the hand-drawn, frame-by-frame, 60 fps target — drawn every frame with boil; block any render that does not meet the owner style bar.",
+          "duty": "Facebook style discipline: own the CH2-sourced 2.5D hand-drawn crosspost target — native sound-off captions + Facebook branding overlay, must differ visibly from CH2 source; block any render that does not meet the owner style bar.",
           "live_artifacts": [
             "scripts/blender_gp_25d.py"
           ]

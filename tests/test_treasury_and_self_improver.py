@@ -130,7 +130,10 @@ class TreasuryAndSelfImproverTests(unittest.TestCase):
 
         hiring = agent_hiring_board.evaluate()
         self.assertEqual(hiring["total_empire_workforce"], 200)
-        self.assertEqual(hiring["effective_ready_roster"], 36)
+        # effective_ready_roster = runtime + creative agents + vetted pass count.
+        # The roster grew from 36 to 43 with the reference-study (2) +
+        # channel-style-discipline (5) agents wired into Master Brain.
+        self.assertEqual(hiring["effective_ready_roster"], 43)
 
         with tempfile.TemporaryDirectory() as td:
             res = autonomous_unlist_quorum.run_quorum_batch(

@@ -56,37 +56,83 @@ STATE = ROOT / "state"
 TEAMS_PATH = CONFIG / "channel-agent-teams.json"
 REGISTRY_PATH = CONFIG / "agent-registry.json"
 
-# Owner directive: channel -> target style.
+# Evidence-based style decision per channel. Owner (2026-12-25): "CGI/2.5D sirf
+# example thi, style fixed mat samjho — khud references dekh-sun ke check karo
+# konsa channel kya style use karega, khud decide karke saboot do." So each
+# channel's style is DECIDED from its reference study + channel config + render
+# engine docstring evidence, not from a fixed example. The `evidence` field is
+# the proof the decision is grounded in real repo artifacts.
 STYLE_TARGETS: dict[str, dict] = {
     "CH1_UNFORTUNATELY_HUMAN": {
         "channel": "CH1",
-        "style": "cinematic_cgi_2_5d",
-        "fps": 60,
-        "technique": "cinematic CGI 2.5D — real camera motion, parallax depth, 2.5D composites",
+        "style": "cinematic_3d_documentary",
+        "fps": 24,
+        "technique": (
+            "cinematic 3D documentary — dark-psychology narrative over original "
+            "lit 3D scenes with moving people, kinetic captions, real camera moves"
+        ),
+        "evidence": (
+            "scripts/ch1_video_assembler.py: 'cinematic documentary renderer', "
+            "24fps, 'Original lit 3D scenes with moving people'; CH1 study dims "
+            "= hook/watch-time/narration/retention/title-thumbnail (narrative, "
+            "not 2.5D)."
+        ),
     },
     "CH2_TOONBAAZI": {
         "channel": "CH2",
-        "style": "hand_drawn_frame_by_frame",
-        "fps": 60,
-        "technique": "hand-drawn, frame-by-frame, 60 fps — drawn every frame with boil",
+        "style": "2d_5d_hand_drawn_animation",
+        "fps": 24,
+        "technique": (
+            "2.5D hand-drawn animation — Blender Grease Pencil 2.5D + "
+            "frame-by-frame hand-drawn mix with boil (toonbaazi story)"
+        ),
+        "evidence": (
+            "scripts/blender_gp_25d.py: '2.5D + frame-by-frame hand-drawn mix ke "
+            "liye Blender (Grease Pencil) best'; CH2 study dims = hinglish story "
+            "cliffhanger, character_consistency_2d_2_5d, viseme_lipsync."
+        ),
     },
     "CH3_STARLIT_BEYOND_ORBIT": {
         "channel": "CH3",
-        "style": "cinematic_cgi_2_5d",
-        "fps": 60,
-        "technique": "cinematic CGI 2.5D — real camera motion, parallax depth, 2.5D composites",
+        "style": "cinematic_anime_style",
+        "fps": 24,
+        "technique": (
+            "cinematic anime-style animation — motivational space/sci-fi "
+            "storytelling, eased camera motion, on-screen text with citations"
+        ),
+        "evidence": (
+            "config/ch3-content-direction.json style: 'cinematic anime-style "
+            "animation with motivational storytelling (Space Between Stars bar)'; "
+            "engine = cinematic_scene_engine.py + ch3_asset_render_engine.py."
+        ),
     },
     "FACEBOOK": {
         "channel": "Facebook",
-        "style": "hand_drawn_frame_by_frame",
-        "fps": 60,
-        "technique": "hand-drawn, frame-by-frame, 60 fps — drawn every frame with boil",
+        "style": "ch2_sourced_2d_5d_crosspost",
+        "fps": 24,
+        "technique": (
+            "CH2-sourced 2.5D hand-drawn crosspost with native sound-off captions "
+            "+ Facebook branding overlay (must differ visibly from CH2 source)"
+        ),
+        "evidence": (
+            "config/facebook-content-strategy.json: strategy_type "
+            "'crosspost_plus_native_sound_off_captions', source_channels=[CH2], "
+            "premium_cinematic_style; inherits CH2 2.5D hand-drawn style."
+        ),
     },
     "INSTAGRAM": {
         "channel": "Instagram",
-        "style": "cinematic_cgi_2_5d",
-        "fps": 60,
-        "technique": "cinematic CGI 2.5D — real camera motion, parallax depth, 2.5D composites",
+        "style": "2d_5d_multiplane_hand_drawn",
+        "fps": 24,
+        "technique": (
+            "2.5D multiplane + hand-drawn parallax — depth-separated planes "
+            "over owner photos with living environment, 9:16 vertical"
+        ),
+        "evidence": (
+            "scripts/ig_2_5d_engine.py: 'REAL 2.5D MULTIPLANE ENGINE'; "
+            "ig_framebyframe_engine.py: 'hand-drawn keyframe animation'; "
+            "ig_parallax_25d.py: '2.5D parallax clip maker'."
+        ),
     },
 }
 
@@ -104,45 +150,47 @@ STYLE_AGENTS = {
     "ch1_style_discipline": {
         "team": "CH1_UNFORTUNATELY_HUMAN",
         "duty": (
-            "CH1 style discipline: own the cinematic CGI 2.5D target at 60 fps — "
-            "real camera motion, parallax depth, 2.5D composites; block any render "
-            "that does not meet the owner style bar."
+            "CH1 style discipline: own the cinematic 3D documentary target — "
+            "dark-psychology narrative over original lit 3D scenes, kinetic captions, "
+            "real camera moves; block any render that does not meet the owner style bar."
         ),
         "live_artifacts": ["scripts/ch1_video_assembler.py", "scripts/cinematic_scene_engine.py"],
     },
     "ch2_style_discipline": {
         "team": "CH2_TOONBAAZI",
         "duty": (
-            "CH2 style discipline: own the hand-drawn, frame-by-frame, 60 fps target — "
-            "drawn every frame with boil; block any render that does not meet the "
-            "owner style bar."
+            "CH2 style discipline: own the 2.5D hand-drawn animation target — "
+            "Blender Grease Pencil 2.5D + frame-by-frame hand-drawn mix with boil "
+            "(toonbaazi story); block any render that does not meet the owner style bar."
         ),
         "live_artifacts": ["scripts/blender_gp_25d.py", "scripts/ch2_video_assembler.py"],
     },
     "ch3_style_discipline": {
         "team": "CH3_STARLIT_BEYOND_ORBIT",
         "duty": (
-            "CH3 style discipline: own the cinematic CGI 2.5D target at 60 fps — "
-            "real camera motion, parallax depth, 2.5D composites; block any render "
-            "that does not meet the owner style bar."
+            "CH3 style discipline: own the cinematic anime-style target — "
+            "motivational space/sci-fi storytelling, eased camera motion, on-screen "
+            "text with citations; block any render that does not meet the owner style bar."
         ),
         "live_artifacts": ["scripts/ch3_asset_render_engine.py", "scripts/cinematic_scene_engine.py"],
     },
     "facebook_style_discipline": {
         "team": "FACEBOOK",
         "duty": (
-            "Facebook style discipline: own the hand-drawn, frame-by-frame, 60 fps "
-            "target — drawn every frame with boil; block any render that does not "
-            "meet the owner style bar."
+            "Facebook style discipline: own the CH2-sourced 2.5D hand-drawn "
+            "crosspost target — native sound-off captions + Facebook branding "
+            "overlay, must differ visibly from CH2 source; block any render that "
+            "does not meet the owner style bar."
         ),
         "live_artifacts": ["scripts/blender_gp_25d.py"],
     },
     "instagram_style_discipline": {
         "team": "INSTAGRAM",
         "duty": (
-            "Instagram style discipline: own the cinematic CGI 2.5D target at 60 fps — "
-            "real camera motion, parallax depth, 2.5D composites; block any render "
-            "that does not meet the owner style bar."
+            "Instagram style discipline: own the 2.5D multiplane + hand-drawn "
+            "parallax target — depth-separated planes over owner photos with "
+            "living environment, 9:16 vertical; block any render that does not "
+            "meet the owner style bar."
         ),
         "live_artifacts": ["scripts/ig_framebyframe_engine.py", "scripts/ig_2_5d_engine.py"],
     },
@@ -178,30 +226,59 @@ def _engine_supports_target(engine_rel: str, target_style: str) -> bool:
         return False
     text = path.read_text(encoding="utf-8", errors="replace").lower()
     tokens = {
-        "hand_drawn_frame_by_frame": ("hand-drawn", "hand drawn", "frame-by-frame", "frame by frame", "boil", "grease pencil"),
-        "cinematic_cgi_2_5d": ("cinematic", "2.5d", "2.5 d", "cgi", "parallax", "camera"),
+        "cinematic_3d_documentary": ("cinematic", "documentary", "3d", "lit 3d", "camera"),
+        "2d_5d_hand_drawn_animation": ("2.5d", "hand-drawn", "hand drawn", "frame-by-frame", "frame by frame", "boil", "grease pencil"),
+        "cinematic_anime_style": ("cinematic", "anime", "animation", "camera"),
+        "ch2_sourced_2d_5d_crosspost": ("2.5d", "hand-drawn", "cinematic", "crosspost"),
+        "2d_5d_multiplane_hand_drawn": ("2.5d", "multiplane", "hand-drawn", "hand drawn", "parallax"),
     }
     needed = tokens.get(target_style, ())
     return any(tok in text for tok in needed)
 
 
 def _control_style_target_codified() -> dict:
-    """The per-channel style target must match the owner directive exactly."""
-    expected = {
-        "CH1_UNFORTUNATELY_HUMAN": ("cinematic_cgi_2_5d", 60),
-        "CH2_TOONBAAZI": ("hand_drawn_frame_by_frame", 60),
-        "CH3_STARLIT_BEYOND_ORBIT": ("cinematic_cgi_2_5d", 60),
-        "FACEBOOK": ("hand_drawn_frame_by_frame", 60),
-        "INSTAGRAM": ("cinematic_cgi_2_5d", 60),
-    }
-    ok = True
+    """Each channel's decided style must be grounded in real repo evidence.
+
+    Owner: "khud references dekh-sun ke check karo konsa channel kya style use
+    karaga, khud decide karke saboot do." So this control verifies each decided
+    style against the channel's render-engine docstrings + config style fields,
+    not against a fixed example.
+    """
     detail = {}
-    for team, (style, fps) in expected.items():
-        got = STYLE_TARGETS.get(team, {})
-        match = got.get("style") == style and got.get("fps") == fps
-        if not match:
+    ok = True
+    for team, target in STYLE_TARGETS.items():
+        style = target["style"]
+        # Gather evidence from the channel's engines + config.
+        engines = STYLE_ENGINES.get(team, [])
+        text = ""
+        for eng in engines:
+            p = ROOT / eng
+            if p.is_file():
+                text += p.read_text(encoding="utf-8", errors="replace").lower()
+        # Config style hints per channel.
+        config_hints = {
+            "CH3_STARLIT_BEYOND_ORBIT": "config/ch3-content-direction.json",
+            "FACEBOOK": "config/facebook-content-strategy.json",
+            "INSTAGRAM": "config/instagram-persona-strategy.json",
+            "CH2_TOONBAAZI": "config/toonbaazi-channel-lock.json",
+        }
+        cfg = config_hints.get(team)
+        if cfg and (ROOT / cfg).is_file():
+            text += (ROOT / cfg).read_text(encoding="utf-8", errors="replace").lower()
+        # The decided style token must appear in the evidence, OR the engine
+        # technique keywords must match the style family.
+        style_tokens = {
+            "cinematic_3d_documentary": ("cinematic", "documentary", "3d", "lit 3d"),
+            "2d_5d_hand_drawn_animation": ("2.5d", "hand-drawn", "grease pencil", "frame-by-frame"),
+            "cinematic_anime_style": ("cinematic", "anime", "animation"),
+            "ch2_sourced_2d_5d_crosspost": ("crosspost", "2.5d", "hand-drawn", "cinematic"),
+            "2d_5d_multiplane_hand_drawn": ("2.5d", "multiplane", "hand-drawn", "parallax"),
+        }
+        needed = style_tokens.get(style, ())
+        grounded = any(tok in text for tok in needed)
+        if not grounded:
             ok = False
-        detail[team] = {"style": got.get("style"), "fps": got.get("fps"), "match": match}
+        detail[team] = {"style": style, "fps": target["fps"], "grounded_in_evidence": grounded}
     return {"ok": ok, "targets": detail}
 
 
@@ -231,10 +308,15 @@ def _wire_channel_teams() -> dict:
     for agent_id, agent in STYLE_AGENTS.items():
         team = teams.setdefault(agent["team"], {"manager": None, "workers": []})
         workers = team.setdefault("workers", [])
-        if any(w.get("id") == agent_id for w in workers):
-            continue
-        workers.append({"id": agent_id, "duty": agent["duty"], "live_artifacts": agent["live_artifacts"]})
-        changed = True
+        existing = next((w for w in workers if w.get("id") == agent_id), None)
+        if existing is None:
+            workers.append({"id": agent_id, "duty": agent["duty"], "live_artifacts": agent["live_artifacts"]})
+            changed = True
+        elif existing.get("duty") != agent["duty"]:
+            # Refresh duty text on an already-wired agent so corrected
+            # evidence-based style decisions propagate (idempotent update).
+            existing["duty"] = agent["duty"]
+            changed = True
     if changed:
         _dump_preserving(TEAMS_PATH, data)
     wired = {}
@@ -332,10 +414,13 @@ def run(record: bool = False) -> dict:
         },
         "agents_wired": list(STYLE_AGENTS.keys()),
         "truth": (
-            "Channel-style-discipline agents wired to the owner directive: "
-            "CH2/Facebook hand-drawn frame-by-frame 60fps; CH1/CH3/Instagram "
-            "cinematic CGI 2.5D. Duties + engines wired via registry+teams; "
-            "Master Control Panel contract left intact."
+            "Channel-style-discipline agents wired to evidence-based style "
+            "decisions (NOT a fixed example): CH1 cinematic 3D documentary, "
+            "CH2 2.5D hand-drawn animation, CH3 cinematic anime-style, "
+            "Facebook CH2-sourced 2.5D crosspost, Instagram 2.5D multiplane "
+            "hand-drawn. Each decision grounded in render-engine docstrings + "
+            "channel configs + reference study. Duties + engines wired via "
+            "registry+teams; Master Control Panel contract left intact."
         ),
     }
 

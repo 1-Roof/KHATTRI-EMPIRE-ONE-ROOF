@@ -1,0 +1,60 @@
+{
+  "agent": "channel_style_discipline",
+  "version": 1,
+  "generated_at_utc": "2026-12-25T17:10:55.736347+00:00",
+  "done": true,
+  "controls_wired": [
+    "style_target_codified",
+    "engines_support_target",
+    "channel_teams_wired",
+    "registry_wired",
+    "artifacts_exist",
+    "wiring_verified"
+  ],
+  "controls_passed": [
+    "style_target_codified",
+    "engines_support_target",
+    "channel_teams_wired",
+    "registry_wired",
+    "artifacts_exist",
+    "wiring_verified"
+  ],
+  "controls_failed": [],
+  "controls_passed_count": 6,
+  "controls_total": 6,
+  "style_targets": {
+    "CH1_UNFORTUNATELY_HUMAN": {
+      "style": "cinematic_3d_documentary",
+      "fps": 24,
+      "technique": "cinematic 3D documentary — dark-psychology narrative over original lit 3D scenes with moving people, kinetic captions, real camera moves"
+    },
+    "CH2_TOONBAAZI": {
+      "style": "2d_5d_hand_drawn_animation",
+      "fps": 24,
+      "technique": "2.5D hand-drawn animation — Blender Grease Pencil 2.5D + frame-by-frame hand-drawn mix with boil (toonbaazi story)"
+    },
+    "CH3_STARLIT_BEYOND_ORBIT": {
+      "style": "cinematic_anime_style",
+      "fps": 24,
+      "technique": "cinematic anime-style animation — motivational space/sci-fi storytelling, eased camera motion, on-screen text with citations"
+    },
+    "FACEBOOK": {
+      "style": "ch2_sourced_2d_5d_crosspost",
+      "fps": 24,
+      "technique": "CH2-sourced 2.5D hand-drawn crosspost with native sound-off captions + Facebook branding overlay (must differ visibly from CH2 source)"
+    },
+    "INSTAGRAM": {
+      "style": "2d_5d_multiplane_hand_drawn",
+      "fps": 24,
+      "technique": "2.5D multiplane + hand-drawn parallax — depth-separated planes over owner photos with living environment, 9:16 vertical"
+    }
+  },
+  "agents_wired": [
+    "ch1_style_discipline",
+    "ch2_style_discipline",
+    "ch3_style_discipline",
+    "facebook_style_discipline",
+    "instagram_style_discipline"
+  ],
+  "truth": "Channel-style-discipline agents wired to evidence-based style decisions (NOT a fixed example): CH1 cinematic 3D documentary, CH2 2.5D hand-drawn animation, CH3 cinematic anime-style, Facebook CH2-sourced 2.5D crosspost, Instagram 2.5D multiplane hand-drawn. Each decision grounded in render-engine docstrings + channel configs + reference study. Duties + engines wired via registry+teams; Master Control Panel contract left intact."
+}
