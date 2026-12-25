@@ -1,6 +1,6 @@
 {
  "schema": "OWNER_GO_READINESS_V1",
- "checked_at_utc": "2026-12-25T00:23:15+00:00",
+ "checked_at_utc": "2026-12-25T01:16:38+00:00",
  "go_record": "NOT_GIVEN",
  "ready": false,
  "may_ask_owner": false,
@@ -27,7 +27,6 @@
   "every_gate_passes": {
    "ok": false,
    "open": [
-    "canon_continuity_gate",
     "ch2_review_board",
     "ch3_independent_review_handoff",
     "channel_kit_lane_gate",

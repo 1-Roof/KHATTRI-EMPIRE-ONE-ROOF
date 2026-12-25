@@ -1,25 +1,18 @@
 {
  "schema": "AV_AUTO_REVIEW_V1",
- "updated_at_utc": "2026-12-25T00:22:42+00:00",
+ "updated_at_utc": "2026-12-25T01:16:07+00:00",
  "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
  "latest": {
   "ch3": {
    "lane": "ch3",
    "video": "review-copy.mp4",
    "video_sha256": "15b57af36bb3645f984e5ac69fe502a1e04822da2d498c1f39f38a1dc2598884",
-   "reviewed_at_utc": "2026-12-25T00:08:59+00:00",
+   "reviewed_at_utc": "2026-12-25T01:06:16+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
    "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
-   "fooled_models": [
-    {
-     "model": "gemini-3.5-flash-lite",
-     "moves": "a person standing near an observatory looking at a large swirling galaxy in the starry sky",
-     "hears": "what is the dark",
-     "finding": "The video displays a static space illustration with overlaid text about JWST spotting early galaxies. The voiceover starts clearly with the words 'what is the dark'."
-    }
-   ],
+   "fooled_models": [],
    "views_passed": 0,
    "views": {
     "picture": {
@@ -120,7 +113,7 @@
    "lane": "instagram",
    "video": "review-copy.mp4",
    "video_sha256": "c93e8b270a122fcfa6c4ef6453be963e2f387b7b06519b75c14c8eff00c9a890",
-   "reviewed_at_utc": "2026-12-25T00:10:27+00:00",
+   "reviewed_at_utc": "2026-12-25T01:07:34+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
@@ -227,27 +220,61 @@
    "lane": "ch1",
    "video": "framing-effect-long-0.mp4",
    "video_sha256": "c195810e5eff3212bf5aa626a95d38bee590c4082a37866a9f31d6ef1a99d4e9",
-   "reviewed_at_utc": "2026-12-25T00:16:07+00:00",
+   "reviewed_at_utc": "2026-12-25T01:10:41+00:00",
    "review_rule": 2,
    "ok": false,
-   "review_state": "REVIEWER_NOT_TRUSTED",
-   "review_note": "Every model that answered passed a still picture without sound. No answer: gemini-3.5-flash-lite: http_503, gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
-   "fooled_models": [
-    {
-     "model": "gemini-3.1-flash-lite",
-     "moves": "two characters sitting at a table, one gesturing with their hand",
-     "hears": "This is Unfortunately Human.",
-     "finding": "The video shows a static 3D animation of two characters sitting at a table. The animation is smooth and the audio is clear and synchronized with the on-screen text."
-    },
-    {
-     "model": "gemini-3.5-flash-lite",
-     "moves": "two figures sitting across a table with text on the screen",
-     "hears": "This is Unfortunately Human.",
-     "finding": "The video shows an animated scene with two figures sitting at a table and subtitles reading 'This is Unfortunately Human'. The animation and audio are clear and synchronized without any noticeable defects."
-    }
-   ],
+   "review_state": "INCOMPLETE",
+   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
+   "fooled_models": [],
    "views_passed": 0,
-   "views": {},
+   "views": {
+    "picture": {
+     "verdict": "provisional",
+     "finding": "The video is a well-produced 3D animation that effectively illustrates the concept of the framing effect. The animation is smooth, the voiceover is clear, and the text overlays are easy to read and relevant to the content.",
+     "timestamps": [
+      103.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    },
+    "sound": {
+     "verdict": "provisional",
+     "finding": "The video features a clear, well-paced voiceover that explains the framing effect. The audio is consistent, easy to understand, and matches the visual content perfectly.",
+     "timestamps": [
+      103.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    },
+    "story": {
+     "verdict": "provisional",
+     "finding": "The video explains the framing effect, a cognitive bias where the presentation of information influences decision-making, by using animated characters to illustrate how changing the wording of a statement can alter one's perception of the same underlying facts. It encourages viewers to mentally reframe information in neutral terms to make more informed choices and reduce the influence of manipulative framing.",
+     "timestamps": [
+      103.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    },
+    "reference_match": {
+     "verdict": "provisional",
+     "finding": "The video features high-quality 3D animation that aligns with the dark psychology theme. It uses cinematic storytelling techniques and avoids static photo slideshows, adhering to the channel's style.",
+     "timestamps": [
+      0.0,
+      103.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    },
+    "outsider": {
+     "verdict": "provisional",
+     "finding": "The video is an informative and well-produced explanation of a psychological concept. The animation is clear and effectively illustrates the points being made, making it engaging to watch until the end.",
+     "timestamps": [
+      103.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    }
+   },
    "gates_passed": 5,
    "quality_gates": {
     "technical": {
@@ -401,19 +428,12 @@
    "lane": "ch1_short",
    "video": "framing-effect-short-1.mp4",
    "video_sha256": "3cf745e31d77ebc0589f2ff8ec22b69d80ee57cab6125e3bdf3efa8187d3bd3d",
-   "reviewed_at_utc": "2026-12-25T00:18:29+00:00",
+   "reviewed_at_utc": "2026-12-25T01:12:35+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
    "review_note": "5/5 views done, 0 settled; the next run carries on. ",
-   "fooled_models": [
-    {
-     "model": "gemini-3.5-flash-lite",
-     "moves": "two characters sitting at a table with subtitle text at the bottom",
-     "hears": "How identical facts can",
-     "finding": "The video shows a 3D animated scene of two people sitting at a table under a lamp with subtitle text visible at the bottom. The audio clearly speaks the opening words without distortion."
-    }
-   ],
+   "fooled_models": [],
    "views_passed": 0,
    "views": {
     "picture": {
@@ -521,7 +541,7 @@
    "lane": "ch2",
    "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
    "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
-   "reviewed_at_utc": "2026-12-25T00:22:42+00:00",
+   "reviewed_at_utc": "2026-12-25T01:16:07+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
