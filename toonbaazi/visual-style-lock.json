@@ -204,5 +204,10 @@
   "honesty_boundaries": {
     "authorizes_external_publish": false,
     "claims_creative_quality": false
+  },
+  "private_media_shift_2026_12_25": {
+    "archive": "gc-private-20261225.tar.gz (2 parts, Drive + Dropbox /KHATTRI-EMPIRE-FREE-BACKUPS/GC-PRIVATE-20261225)",
+    "manifest": "toonbaazi/output/tb-s01e01/evidence/generated-concepts-private-manifest-20261225.json",
+    "note": "51 generated-concepts media files shifted out of the public repo (skeleton only). master_character_sheet path/sha256 pins below still describe the private bytes; restore from the archive to re-run local renders."
   }
 }

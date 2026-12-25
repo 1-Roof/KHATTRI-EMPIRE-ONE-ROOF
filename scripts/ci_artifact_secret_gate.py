@@ -63,7 +63,7 @@ COMMIT_FIELDS = {('reports/disaster-recovery-gate.json', ('source_commit',)),
 BACKUP_EVIDENCE = frozenset((*FIXED, *CONTINUITY, *DIGEST_EVIDENCE.values(), *LINEAGE_EVIDENCE.values()))
 BACKUP_EVIDENCE_LIST = 'config/ci-backup-evidence-paths.json'
 # Domain-separated commitment to the reviewed source-path inventory, not a file digest candidate.
-BACKUP_EVIDENCE_LIST_COMMITMENT = 'fe2ab78684ea1871abdf8121259e9acc0fe6e9b80ba5e6c21e5aa93514b88205'
+BACKUP_EVIDENCE_LIST_COMMITMENT = '38e6701cc481c23ebc37385131d2d37d84c639376cfd9fba60b4750e459f6c38'
 RESTRICTED_EVIDENCE = re.compile(
     r'(finance|financial|trading|money|bank|tax|jarvis|personal|vault|credentials|tokens|oauth|password|private|__pycache__|\.zip$|\.log$)',
     re.IGNORECASE,

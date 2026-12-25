@@ -107,3 +107,9 @@ live-readiness.json
 .xstubs/
 # security fence (PR #750): trading-named paths must stay out of the tracked public surface
 config/trading-progression-policy.json
+
+# EP01 generated-concepts media is private (verified Drive+Dropbox archive
+# gc-private-20261225; manifest in repo evidence). Public repo = skeleton;
+# the two JSON receipts in this dir stay tracked.
+toonbaazi/production/episodes/tb-s01e01/generated-concepts/*.jpg
+toonbaazi/production/episodes/tb-s01e01/generated-concepts/*.png
