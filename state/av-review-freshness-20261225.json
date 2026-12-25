@@ -1,0 +1,89 @@
+{
+ "schema": "AV_REVIEW_FRESHNESS_V1",
+ "generated_at_utc": "2026-12-25T14:38:42Z",
+ "ok": false,
+ "verdict": "STALE_RECEIPTS_PRESENT",
+ "av_state": "/home/user/KHATTRI-EMPIRE-ONE-ROOF/state/av-auto-review.json",
+ "av_updated_at_utc": "2026-12-25T08:33:43+00:00",
+ "counts": {
+  "CURRENT": 2,
+  "STALE": 2,
+  "UNVERIFIABLE": 2
+ },
+ "stale_lanes": [
+  "ch3",
+  "instagram"
+ ],
+ "resolvable_lanes": [
+  "ch1",
+  "ch1_short",
+  "ch2",
+  "facebook"
+ ],
+ "rows": [
+  {
+   "lane": "ch1",
+   "tracked_artifact": null,
+   "reviewed_sha256": "b60876e4434a67676e47adcaf00f248ceefea0a5e686fc95d3def48edc249d30",
+   "review_state": "INCOMPLETE",
+   "receipt_ok": false,
+   "verdict": "UNVERIFIABLE",
+   "why": "lane has no tracked artifact, so a receipt cannot be bound to a shipped file"
+  },
+  {
+   "lane": "ch1_short",
+   "tracked_artifact": null,
+   "reviewed_sha256": "19012def233d3bd33142794f2696a08043ab96bee7763bd3e5898a3f0e55b380",
+   "review_state": "INCOMPLETE",
+   "receipt_ok": false,
+   "verdict": "UNVERIFIABLE",
+   "why": "lane has no tracked artifact, so a receipt cannot be bound to a shipped file"
+  },
+  {
+   "lane": "ch2",
+   "tracked_artifact": "toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
+   "reviewed_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
+   "review_state": "INCOMPLETE",
+   "receipt_ok": false,
+   "verdict": "CURRENT",
+   "tracked_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
+   "tracked_bytes": 36626993,
+   "why": "receipt is about the tracked artifact"
+  },
+  {
+   "lane": "ch3",
+   "tracked_artifact": "ch3/production/rendered/CH3-DAILY-LATEST.mp4",
+   "reviewed_sha256": "890f0ae9ceacbe2afa65980fc6e5742be530c050ab4ccb416fe987ea46ff9bc3",
+   "review_state": "INCOMPLETE",
+   "receipt_ok": false,
+   "verdict": "STALE",
+   "tracked_sha256": "dad74088057673dfc1db05e30d70ef89317c91aeb7c7f80e4fe099f9abc0d2a4",
+   "tracked_bytes": 1063979,
+   "why": "receipt is about a different cut; a refusal here may not be quoted for this channel and the tracked file still needs a review"
+  },
+  {
+   "lane": "facebook",
+   "tracked_artifact": "facebook/production/rendered/FB-FIRST-POST.mp4",
+   "reviewed_sha256": "c7a30554c96ff7ad6be6e338b287242a03576a321192912510c1093d8bd9d36a",
+   "review_state": "INCOMPLETE",
+   "receipt_ok": false,
+   "verdict": "CURRENT",
+   "tracked_sha256": "c7a30554c96ff7ad6be6e338b287242a03576a321192912510c1093d8bd9d36a",
+   "tracked_bytes": 1783767,
+   "why": "receipt is about the tracked artifact"
+  },
+  {
+   "lane": "instagram",
+   "tracked_artifact": "instagram/production/rendered/IG-DAILY-LATEST.mp4",
+   "reviewed_sha256": "51596a8903b3930e99bf49b5a3dce6657bef38d016c9c80f5ee873c6dd3c4943",
+   "review_state": "INCOMPLETE",
+   "receipt_ok": false,
+   "verdict": "STALE",
+   "tracked_sha256": "4aa2a8413a9ef08c3e71f28ef29752223090f364a31d69843631c08f45cfcc5e",
+   "tracked_bytes": 1523638,
+   "why": "receipt is about a different cut; a refusal here may not be quoted for this channel and the tracked file still needs a review"
+  }
+ ],
+ "why_it_matters": "A refused video is deliberately given no further Flash calls, so a receipt bound to the wrong cut does not just mislead a report -- it stops the shipped file from ever being reviewed.",
+ "authorizes_publish": false
+}

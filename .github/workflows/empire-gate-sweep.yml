@@ -91,13 +91,27 @@ jobs:
           set -uo pipefail
           av() { timeout 1200 python3 scripts/av_auto_review.py "$@" || echo "::warning title=AV::$* did not finish"; }
           {
-            av "$RUNNER_TEMP/av/ch3" --lane ch3 --draft ch3/production/daily/CH3-DAILY-LATEST.json
-            av "$RUNNER_TEMP/av/instagram" --lane instagram --draft instagram/production/drafts/IG-DRAFT-001.json
+            # Review the file the channel actually ships. On 2026-12-25 these two
+            # lanes were reviewed from a downloaded run artifact whose SHA-256
+            # differed from the tracked render, so "already refused" was a verdict
+            # about a cut nobody ships (and, because a refused video gets no more
+            # Flash calls, the real file was never watched).
+            av ch3/production/rendered/CH3-DAILY-LATEST.mp4 --lane ch3 --draft ch3/production/daily/CH3-DAILY-LATEST.json
+            av instagram/production/rendered/IG-DAILY-LATEST.mp4 --lane instagram --draft instagram/production/drafts/IG-DRAFT-001.json
             av "$RUNNER_TEMP/av/ch1" --lane ch1
             av facebook/production/rendered/FB-FIRST-POST.mp4 --lane facebook --draft facebook/production/drafts/FB-FIRST-POST.json
             av toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4 --lane ch2
           } | tee "$RUNNER_TEMP/av.txt"
           { echo '### A/V'; echo '```'; cat "$RUNNER_TEMP/av.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Bind every A/V verdict to the tracked artifact
+        run: |-
+          set -euo pipefail
+          python3 scripts/av_review_freshness_gate.py --json state/av-review-freshness.json || {
+            python3 scripts/av_review_freshness_gate.py --allow-stale --json state/av-review-freshness.json || true
+            echo "::error::A/V receipt is bound to a different cut than the tracked render; it may not be quoted as this channel's verdict"
+            exit 1
+          }
 
       - name: May the owner be asked for his one GO?
         env:
@@ -118,7 +132,7 @@ jobs:
         run: |
           set -euo pipefail
           files=()
-          for f in state/empire-gate-sweep.json state/av-auto-review.json state/owner-go-readiness.json; do
+          for f in state/empire-gate-sweep.json state/av-auto-review.json state/av-review-freshness.json state/owner-go-readiness.json; do
             [ -f "$f" ] && files+=("$f")
           done
           [ "${#files[@]}" -gt 0 ] || exit 0

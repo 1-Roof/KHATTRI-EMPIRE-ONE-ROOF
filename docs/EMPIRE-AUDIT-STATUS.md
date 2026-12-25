@@ -1589,3 +1589,34 @@ Local proof render mein 3 dialogue voices drop hui (`edge-tts` ko network chahiy
 **Imaandaar seema:** suite local venv mein chala (Python 3.11, scipy 1.17.1 — repo ka pin `scipy>=1.18.1` hai jo 3.12+ maangta hai, isliye `requirements-test.txt` poora install nahi hua; baaki sab pinned versions par tha). Test side-effect se generated `state/premium-audit.json`, `docs/FULL-INVENTORY.md` waghairah ko revert kiya — run ka junk commit nahi kiya. Publish/deploy kuch nahi hua.
 
 **Percentage refresh (isse):** heartbeat fresh 14:27Z → **11/13 = 84.6%** • OWNER-BRIEF fresh → Built 100 / Mission 48 / Running 84.6 / Cloud 100.0 • asli **34.7%** vs likha **87.8%** (49 rows, badlav nahi — suite green hona row-Done nahi hota) • is run ke checks **verified 100%** (2 full-suite runs, 6 failure root-cause, 3 fixes, 10,093 subtests, evidence JSON) • **duplicates 0%** • **naya module 1** (`pytest_suite_report.py`, coverage-registered). Pending list ka item #6 **band**; baaki 5 items owner-gated/human hain (rights, citation coverage, human A/V rounds, owner clicks + GO). **Publish band, GO nahi maanga, koi delete nahi.**
+
+### 9.12 Run 31 (2026-12-25) — channel A/V receipts file se bandhe: CH3 aur Instagram ke "refused" verdict **galat cut** par the
+
+**Lane:** sirf channel (CH1/CH2/CH3/IG/FB). Pending item: *A/V verdicts ka channel videos se bandhna* — channel table ka "Missing" column har channel par "aaj ki poori A/V review" maangta hai, aur `state/av-auto-review.json` wo review record karta hai. Sawal ye tha: jo verdict likha hai, wo usi file ka hai jo Empire ship karta hai?
+
+**Jawab: nahi, do lane par nahi.** Fresh gate ne har receipt ko tracked render se hash-match kiya:
+
+| Lane | Receipt ka video SHA-256 | Tracked render SHA-256 | Verdict |
+|---|---|---|---|
+| CH3 | `890f0ae9ceac…` | `dad740880576…` | **STALE** |
+| Instagram | `51596a8903b3…` | `4aa2a8413a9e…` | **STALE** |
+| Facebook | `c7a30554c96f…` | `c7a30554c96f…` | CURRENT (refusal asli hai) |
+| CH2 | `74af04be2603…` | `74af04be2603…` | CURRENT |
+| CH1 / CH1-short | receipt hai | repo mein tracked artifact hi nahi | UNVERIFIABLE |
+
+Yeh sirf report ki galti nahi thi: refusal ke baad us video par **aage Flash calls kharch nahi hote** (`av_auto_review.py` ka rule), yani galat cut ka "already refused" asli file ko dobara dekhne se hi rok deta tha. CH3 par jo finding likhi thi — "photo slideshow, no real motion" — wo `890f0ae9…` (purana review copy) ki thi, ch3 ka tracked render `dad74088…` hai.
+
+**Kya banaya/fix kiya:**
+1. `config/av-review-lane-artifacts.json` — har lane ka canonical tracked artifact (naya config, ek hi jagah sach).
+2. `scripts/av_review_freshness_gate.py` — per-lane CURRENT / STALE / MISSING / UNVERIFIABLE / NO_RECEIPT; STALE par exit 1 (fail-closed), aur `--allow-stale` sirf report ke liye. Kabhi review nahi karta, koi model call kharch nahi karta, kuch publish nahi karta.
+3. `scripts/av_auto_review.py` — har naye receipt mein `artifact_binding` likha jaata hai; STALE hone par `review_note` "WARNING stale artifact" se shuru hota hai. Verdict ko pass nahi banaya jaata — sirf sach record hota hai.
+4. `.github/workflows/empire-gate-sweep.yml` — CH3 aur Instagram ab **tracked render** se review hote hain (pehle downloaded run-artifact se), plus A/V ke baad naya step `Bind every A/V verdict to the tracked artifact` jo stale receipt par job fail karta hai; `state/av-review-freshness.json` bhi evidence ke saath persist hota hai.
+5. `tests/test_av_review_freshness_gate.py` — **8 tests** (same-cut CURRENT, dusre cut par STALE, missing artifact, lane bina artifact, no-receipt, CLI exit codes, shipped record par asli drift dikhta rehna). Regression: `test_av_full_video_review_gate` + `coverage_verifier` + `empire_agent_dispatch` **23 passed / 23 subtests**.
+
+**Evidence:** `state/av-review-freshness-20261225.json` → `verdict: STALE_RECEIPTS_PRESENT`, `counts {CURRENT: 2, STALE: 2, UNVERIFIABLE: 2}`, `stale_lanes: [ch3, instagram]`, `authorizes_publish: false`.
+
+**Imaandaar seema:** is run ne koi channel video pass nahi karaya — Gemini local mein nahi hai, isliye naya A/V call nahi hua. Jo hua wo ye: do galat verdict **disqualify** hue (wo channel ke pass nahi gine jayenge) aur agla sweep ab unhi tracked files ko review karega. CH3/IG ke pass hone ka dawa nahi; Facebook/CH2 ka refusal **valid** hai (sha match) — unke liye naya render chahiye.
+
+**Starting point (dobara verify):** Clean MD Drive **1** (`1rOuahUcmEjPVha5nis78E3UZesalMEre`, 570,808 B, md5 `95b6d425…7275`) + Dropbox **1** (rev `016636efacbbd8a000000033cc3ff71`, content hash `d48a2fbd…48fbb`) — zero naya duplicate. Owner brief padha.
+
+**Percentage refresh (isse):** heartbeat fresh **11/13 = 84.6%** • OWNER-BRIEF → Built 100 / Mission 48 / Running 84.6 / Cloud 100.0 • asli **34.7%** vs likha **87.8%** (49 rows, badlav nahi — ek galat verdict hatana "video pass" nahi hota) • is run ke checks **verified 100%** (6 lanes hashed, 8 naye tests + 23 regression, workflow YAML parse, evidence JSON) • **duplicates 0%** (naya config/gate ek-ek, koi second copy nahi) • **existing Empire**: naya pipeline nahi banaya, maujooda A/V lane ko hi theek kiya. **Publish band, GO nahi maanga, koi delete nahi.**

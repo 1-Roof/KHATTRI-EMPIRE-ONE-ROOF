@@ -44,6 +44,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts import av_full_video_review_gate as av  # noqa: E402
+from scripts import av_review_freshness_gate as freshness  # noqa: E402
 from scripts import free_llm_adapter  # noqa: E402
 from scripts.empire_gate_sweep import desk, lane_of  # noqa: E402
 
@@ -427,6 +428,21 @@ def one(video: Path, lane: str, draft: Path | None, state_file: Path) -> None:
         row = review(video, lane, draft, earlier=old)
     else:
         row = review(video, lane, draft)
+    # Bind the receipt to the file the channel actually ships. On 2026-12-25
+    # CH3 and Instagram receipts were about a different cut than the tracked
+    # render, and a "refused" verdict on the wrong cut also stops the real file
+    # from being reviewed (a refused video is given no further Flash calls).
+    try:
+        binding = freshness.classify(lane, row, freshness.load_config()["lanes"])
+    except (OSError, ValueError, json.JSONDecodeError) as exc:  # noqa: PERF203
+        binding = {"lane": lane, "verdict": "UNREADABLE",
+                   "why": f"{type(exc).__name__}: {exc}"}
+    row["artifact_binding"] = binding
+    if binding.get("verdict") == "STALE":
+        row["review_note"] = (f"WARNING stale artifact: reviewed {str(row.get('video_sha256'))[:12]} "
+                              f"but the tracked render is {str(binding.get('tracked_sha256'))[:12]}. "
+                              + str(row.get("review_note") or ""))
+
     state = {
         "schema": "AV_AUTO_REVIEW_V1",
         "updated_at_utc": row["reviewed_at_utc"],
@@ -437,6 +453,8 @@ def one(video: Path, lane: str, draft: Path | None, state_file: Path) -> None:
     state_file.write_text(json.dumps(state, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({k: row[k] for k in ("lane", "video", "video_sha256", "ok", "review_state", "review_note",
                                           "views_passed", "gates_passed")}))
+    print(f"  artifact binding: {row['artifact_binding'].get('verdict')} "
+          f"- {row['artifact_binding'].get('why', '')}")
     for name, view in row["views"].items():
         print(f"  {name}: {view['verdict']} — {view['finding'][:220]}")
     for name, gate in row["quality_gates"].items():

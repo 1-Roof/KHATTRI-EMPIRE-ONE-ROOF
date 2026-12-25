@@ -1,0 +1,32 @@
+{
+  "schema": "AV_REVIEW_LANE_ARTIFACTS_V1",
+  "why": "An A/V verdict only means something about the video the Empire currently ships. This binds each lane to the file in the repository the verdict must be about.",
+  "rule": "A receipt whose reviewed SHA-256 differs from the tracked artifact is STALE: it may not be quoted as 'already refused' or as a pass for that channel.",
+  "lanes": {
+    "ch1": {
+      "artifact": null,
+      "note": "CH1 renders live only as producer-run artifacts; no tracked daily MP4 in the repository yet (audit section 2, CH1)."
+    },
+    "ch1_short": {
+      "artifact": null,
+      "note": "Same as ch1: shorts exist only inside producer runs."
+    },
+    "ch2": {
+      "artifact": "toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
+      "note": "The preview release is what the CH2 lane has actually rendered; the pre-render gate still blocks a new episode."
+    },
+    "ch3": {
+      "artifact": "ch3/production/rendered/CH3-DAILY-LATEST.mp4",
+      "note": "The tracked CH3 daily render is the file the channel ships."
+    },
+    "instagram": {
+      "artifact": "instagram/production/rendered/IG-DAILY-LATEST.mp4",
+      "note": "The tracked IG daily render is the file the channel ships."
+    },
+    "facebook": {
+      "artifact": "facebook/production/rendered/FB-FIRST-POST.mp4",
+      "note": "Facebook is reviewed straight from the tracked file, so its verdict is already bound."
+    }
+  },
+  "authorizes_publish": false
+}
