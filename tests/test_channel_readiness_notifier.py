@@ -143,7 +143,11 @@ class TestChannelReadinessNotifier(unittest.TestCase):
         # 2026-12-25: real first post produced again (render + draft + manifest
         # on disk), so the honest line is now 100/100 [GOD_TIER_100].
         self.assertIn("Instagram: 100/100 [GOD_TIER_100]", msg)
-        self.assertIn("Facebook: 80/100 [IN_PROGRESS]", msg)
+        # 2026-12-25 (Run 14): Facebook's first post was produced from the
+        # committed CH2 EP01 preview release (clip + QC-pass draft +
+        # first-post manifest on disk), so the honest live line is now
+        # 100/100 [GOD_TIER_100]. Publishing remains locked.
+        self.assertIn("Facebook: 100/100 [GOD_TIER_100]", msg)
         self.assertIn(
             "Trading: RESERVED_PENDING_OWNER_CONCEPT "
             "[CANON-FINANCE LOCKED - no agent trading/finance action, ever]",

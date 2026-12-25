@@ -56,14 +56,14 @@ CONTROL_PATHS = frozenset({
 #
 # Re-pinned for PR #854: Honest workboard score, three tool checks, rollback and token plans.
 # No control loosening; publishing stays LOCKED by the owner file.
-BOOTSTRAP_PR = 857
+BOOTSTRAP_PR = 858
 BOOTSTRAP_BRANCH = 'arena/d436ed1d-khattri-empire-one-roof'
-BOOTSTRAP_BASE = '1fcb49979fc1af12b5a09f1a6c1a6af655be172d'
+BOOTSTRAP_BASE = 'f12cc450c730001cbf2c6dd9e2bbcdf0aee88078'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', '9c9473d309216dc81256f14c77815ec3b7469056'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '7d037093d313d3c48ef9ed54deb2ca636ae749cb'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'de77e738fab6798703904a0aee80b9eab349f01d'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'b333eb829faafa3772d3100dc874171a373688d8'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '42c89b162f3f0134a9c963af5b886845e36c8fe1'),
     'config/scoped-pr-test-support.json': ('100644', 'blob', 'c9f6755cfb833eaa37a6100997b39cdc897eb85a'),
 }
@@ -628,6 +628,12 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'tests/test_voice_system_gate.py',
     'toonbaazi/UNIFIED-CH1-CH2-MASTER/MASTER-INDEX.json',
     'toonbaazi/production/voice-production-system.json',
+    # Bootstrap #858: Run 14 Facebook first post.
+    'facebook/production/drafts/FB-FIRST-POST.json',
+    'facebook/production/first-post-manifest.json',
+    'facebook/production/rendered/FB-FIRST-POST.mp4',
+    'facebook/production/rendered/FB-FIRST-POST.srt',
+    'tests/test_facebook_readiness_gate.py',
     # Bootstrap #857: Run 13 CH3 handoff wired.
     'scripts/ch3_independent_review_handoff.py',
     'tests/test_ch3_independent_review_handoff.py',
@@ -1425,6 +1431,12 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'tests/test_voice_system_gate.py',
     'toonbaazi/UNIFIED-CH1-CH2-MASTER/MASTER-INDEX.json',
     'toonbaazi/production/voice-production-system.json',
+    # Bootstrap #858: Run 14 Facebook first post.
+    'facebook/production/drafts/FB-FIRST-POST.json',
+    'facebook/production/first-post-manifest.json',
+    'facebook/production/rendered/FB-FIRST-POST.mp4',
+    'facebook/production/rendered/FB-FIRST-POST.srt',
+    'tests/test_facebook_readiness_gate.py',
     # Bootstrap #857: Run 13 CH3 handoff wired.
     'scripts/ch3_independent_review_handoff.py',
     'tests/test_ch3_independent_review_handoff.py',

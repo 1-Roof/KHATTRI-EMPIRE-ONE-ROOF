@@ -647,3 +647,10 @@ Pinned to PR #857, branch `arena/d436ed1d-khattri-empire-one-roof`, exact base
 `1fcb49979fc1af12b5a09f1a6c1a6af655be172d`. Run 13: CH3 handoff wired to daily draft shape.
 It adds 2 scoped path(s): `scripts/ch3_independent_review_handoff.py`, `tests/test_ch3_independent_review_handoff.py`.
 No publish, protected-read or history authority is added.
+
+## Bootstrap #858 — Run 14 Facebook first post
+
+Pinned to PR #858, branch `arena/d436ed1d-khattri-empire-one-roof`, exact base
+`f12cc450c730001cbf2c6dd9e2bbcdf0aee88078`. Run 14: Facebook first post from CH2 EP01.
+It adds 5 scoped path(s): `facebook/production/drafts/FB-FIRST-POST.json`, `facebook/production/first-post-manifest.json`, `facebook/production/rendered/FB-FIRST-POST.mp4`, `facebook/production/rendered/FB-FIRST-POST.srt`, `tests/test_facebook_readiness_gate.py`.
+No publish, protected-read or history authority is added.
