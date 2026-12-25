@@ -56,14 +56,14 @@ CONTROL_PATHS = frozenset({
 #
 # Re-pinned for PR #892: duplicates safai complete (voice08 audition copy removed via
 # Ordinary lane unchanged; publishing stays LOCKED by the owner file.
-BOOTSTRAP_PR = 892
+BOOTSTRAP_PR = 895
 BOOTSTRAP_BRANCH = 'arena/d436ed1d-khattri-empire-one-roof'
-BOOTSTRAP_BASE = '223dfea202223dbb36f4fe2bba502c0e5c3c0f9d'
+BOOTSTRAP_BASE = '4c54c9175b6f4ba5fb0a5ffcb266c4a952877057'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', 'ac798c57ab7160d17f3dbf0624985e3098eea8bc'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '03751dc58b5eb66d3f028de0d2103c31c9e82c3c'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'f15aea47afa99c4bafe53a2698046b1ff838cede'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', '1fef0b74c700b9ca116e15651f0156891291e2ac'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '42c89b162f3f0134a9c963af5b886845e36c8fe1'),
     'config/scoped-pr-test-support.json': ('100644', 'blob', 'c9f6755cfb833eaa37a6100997b39cdc897eb85a'),
 }
@@ -1629,6 +1629,7 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'tests/test_main_scoped_audit.py',
 
     'toonbaazi/production/episodes/tb-s01e01/voice-casting-lock.json',
+    'state/unlist-register.json',
 })
 
 # Single-use removables for the currently pinned bootstrap PR only: these
@@ -3444,6 +3445,7 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     '.claude/skills/anthropics-THIRD-PARTY-NOTICES.md',
 
     'toonbaazi/production/episodes/tb-s01e01/voice-casting-lock.json',
+    'state/unlist-register.json',
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.

@@ -2381,6 +2381,7 @@ class ScopedMetadataTests(unittest.TestCase):
             '.claude/skills/anthropics-skills-PROVENANCE.txt',
             '.claude/skills/anthropics-THIRD-PARTY-NOTICES.md',
             'tests/test_main_scoped_audit.py',
+            'state/unlist-register.json',
         }
         expected_changes |= {
             'toonbaazi/production/episodes/tb-s01e01/voice-casting-lock.json',
