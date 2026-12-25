@@ -598,3 +598,10 @@ Pinned to PR #849, branch `arena/d436ed1d-khattri-empire-one-roof`, exact base
 `7d7f807406aaf97c68de63340cf44ba65a5ec779`. The canon gate reads past commits that do not hold the registry.
 It adds 2 scoped path(s): `scripts/canon_continuity_gate.py`, `tests/test_canon_continuity_gate.py`.
 No publish, protected-read or history authority is added.
+
+## Bootstrap #850 — thumbnail lock, red-video isolation, private publish records
+
+Pinned to PR #850, branch `arena/d436ed1d-khattri-empire-one-roof`, exact base
+`d951918e4f631896405e9da9fc2fac02c26758f2`. Thumbnail lock, red-video isolation and a private home for publish records.
+It adds 2 scoped path(s): `scripts/channel_thumbnail_toolkit.py`, `tests/test_channel_thumbnail_toolkit.py`.
+No publish, protected-read or history authority is added.

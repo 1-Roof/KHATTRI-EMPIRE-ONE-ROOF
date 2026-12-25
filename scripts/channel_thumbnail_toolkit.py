@@ -143,8 +143,25 @@ def compose_thumbnail(frame_jpg: Path, out_jpg: Path, *, focal_text: str, channe
 
 
 def upload_thumbnail(video_id: str, jpg_path: Path, *, client_id: str,
-                     client_secret: str, refresh_token: str) -> dict:
-    """POST to YouTube thumbnails.set with the standard OAuth refresh flow."""
+                     client_secret: str, refresh_token: str,
+                     channel: str = "CH3") -> dict:
+    """POST to YouTube thumbnails.set with the standard OAuth refresh flow.
+
+    Fail-closed like every other publisher: this function reaches the upload
+    endpoint itself, so it reads the owner publish lock itself instead of
+    trusting its caller to have done so. A locked or unknown lane (or an
+    unreadable lock file) raises before any network call is made.
+    """
+    try:
+        from scripts import owner_publish_lock
+    except ImportError:  # run as a plain script inside scripts/
+        import owner_publish_lock  # type: ignore[no-redef]
+    lane = str(channel).strip().lower()
+    verdict = owner_publish_lock.evaluate(lane)
+    if verdict.get("authorized") is not True:
+        raise RuntimeError(
+            f"owner publish lock refuses {lane}: {verdict.get('state')} "
+            f"({verdict.get('reason')})")
     import urllib.parse
     data = urllib.parse.urlencode({
         "client_id": client_id,

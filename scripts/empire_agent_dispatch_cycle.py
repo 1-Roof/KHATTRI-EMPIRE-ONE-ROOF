@@ -107,29 +107,51 @@ def validate_recommendation(text: str, roles: list[dict[str, Any]]) -> dict[str,
 
 
 def red_gates(path: Path = ROOT / "state" / "empire-gate-sweep.json") -> list[dict[str, str]]:
-    """The gate sweep's open tickets, so a red gate reaches the agent who must fix it."""
+    """The gate sweep's open tickets, so a red gate reaches the agent who must fix it.
+
+    A malformed row is skipped, never fatal: one bad row must not hide every
+    other open ticket behind an empty list that looks like "nothing is red".
+    """
     try:
         rows = json.loads(path.read_text(encoding="utf-8"))["rows"]
-        return [{"gate": str(r["gate"])[:60], "maker": str(r["maker"])[:60], "checker": str(r["checker"])[:60]}
-                for r in rows if r["verdict"] == "FAIL"][:40]
     except (OSError, ValueError, KeyError, TypeError):
         return []
+    tickets = []
+    for row in rows or []:
+        try:
+            if row["verdict"] != "FAIL":
+                continue
+            tickets.append({"gate": str(row["gate"])[:60], "maker": str(row["maker"])[:60],
+                            "checker": str(row["checker"])[:60]})
+        except (KeyError, TypeError, AttributeError):
+            continue
+    return tickets[:40]
 
 
 def red_videos(path: Path = ROOT / "state" / "av-auto-review.json") -> list[dict[str, Any]]:
-    """What the five reviews and five quality gates refused on each lane's newest video."""
+    """What the five reviews and five quality gates refused on each lane's newest video.
+
+    Per-lane isolation: a lane whose entry is not a review row yet (for
+    example the plain text "no review" for facebook) is skipped. Before this,
+    that one entry raised inside the single try block and the whole function
+    returned [], so every other lane's refusal vanished and the orchestrator
+    saw "nothing red" instead of the real tickets.
+    """
     try:
         latest = json.loads(path.read_text(encoding="utf-8"))["latest"]
-        rows = []
-        for lane, row in latest.items():
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
+    rows = []
+    for lane, row in (latest or {}).items():
+        try:
             failed = [n for n, v in row["views"].items() if v["verdict"] != "pass"]
             failed += [n + "_gate" for n, g in row["quality_gates"].items() if not g["ok"]]
             if failed:
-                rows.append({"video_of": str(lane)[:20], "failed": failed[:10], "maker": str(row["maker"])[:60],
-                             "checker": str(row["checker"])[:60]})
-        return rows
-    except (OSError, ValueError, KeyError, TypeError, AttributeError):
-        return []
+                rows.append({"video_of": str(lane)[:20], "failed": failed[:10],
+                             "maker": str(row["maker"])[:60], "checker": str(row["checker"])[:60]})
+        except (KeyError, TypeError, AttributeError):
+            continue
+    return rows
 
 
 def run_cycle(*, out_path: Path, fast: bool = True) -> dict[str, Any]:
