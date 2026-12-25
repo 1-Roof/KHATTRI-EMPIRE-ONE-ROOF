@@ -573,6 +573,40 @@ def prove_freeai(work: Path) -> dict:
             "api_token_held": False, "websites_visited": 2}
 
 
+def prove_liteparse(work: Path) -> dict:
+    """One scanned-style page in, the same words out — on CPU, with the nano
+    models LiteParse pins by sha256. The 4B OCRia-1 teacher needs a GPU and
+    is not what runs here."""
+    pip("liteparse==" + catalog()["liteparse"]["pin"], "Pillow")
+    from PIL import Image, ImageDraw, ImageFont
+    img = Image.new("RGB", (1800, 440), "white")
+    try:
+        font = ImageFont.load_default(size=64)
+    except TypeError:
+        font = ImageFont.load_default()
+    ImageDraw.Draw(img).text((40, 180), "EMPIRE OCR PROOF 42", fill="black", font=font)
+    shot = work / "proof.png"; img.save(shot)
+    lit = str(Path(sys.executable).parent / "lit")
+    run(lit, "models", "pull", "ocria-nano", cwd=work, timeout=900)
+    out = run(lit, "parse", str(shot), "--format", "markdown", cwd=work, timeout=600)
+    need("EMPIRE OCR PROOF" in out.upper(), f"liteparse read {out[:160]!r}")
+    return {"ocr_found": True, "models": "ocria-nano", "cpu": True}
+
+
+def prove_forma(work: Path) -> dict:
+    """One Forma-Pipe script in, a watertight GLB and a studio preview out."""
+    pin = catalog()["forma"]["pin"]
+    npm(work, f"forma-3d@{pin}")
+    (work / "part.forma").write_text("flange = box(4, 2, 0.4) | cut(cyl(0.5, 1))\n", encoding="utf-8")
+    run("npx", "-y", f"forma-3d@{pin}", "eval", "--strict", "--out", "part.glb", "part.forma", cwd=work, timeout=300)
+    glb = work / "part.glb"
+    need(glb.is_file() and glb.stat().st_size > 1000, "forma wrote no usable glb")
+    run("npx", "-y", f"forma-3d@{pin}", "render", "--out", "preview.png", "part.forma", cwd=work, timeout=300)
+    png = work / "preview.png"
+    need(png.is_file() and png.stat().st_size > 1000, "forma wrote no preview png")
+    return {"glb_bytes": glb.stat().st_size, "preview_bytes": png.stat().st_size}
+
+
 def prove_router(work: Path) -> dict:
     (work / "job.py").write_text(
         f"import json, os, sys, time\nsys.path.insert(0, {str(ROOT)!r})\n"

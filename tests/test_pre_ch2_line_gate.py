@@ -41,10 +41,12 @@ class PreCh2LineGateTests(unittest.TestCase):
         self.assertEqual(report["pre_ch2_process_completion"], 100)
         self.assertTrue(report["ch2_last_pending"])
 
-    def test_ch1_score_is_refused_without_the_owner_receipt(self):
+    def test_ch1_score_is_the_honest_47_without_the_owner_receipt(self):
+        # The board now publishes the gate's unverified value itself, so the
+        # gate has nothing to refuse: an inflated 83 would fail here instead.
         code, report = self._run_gate(owner_files=False)
-        self.assertEqual(report["ch1_readiness"], 83)
-        self.assertEqual((code, report["failures"]), (1, ["CH1 readiness was inflated"]))
+        self.assertEqual(report["ch1_readiness"], 47)
+        self.assertEqual((code, report["failures"]), (0, []))
 
     def test_process_completion_does_not_inflate_evidence_scores(self):
         board = json.loads(BOARD.read_text(encoding="utf-8"))
