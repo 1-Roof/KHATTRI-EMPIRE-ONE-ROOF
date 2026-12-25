@@ -1,7 +1,7 @@
 {
   "schema": "KHATTRI_EMPIRE_TOOLS_PROOF_V1",
-  "observed_at_utc": "2026-12-25T03:07:46+00:00",
-  "run_id": "51713810197",
+  "observed_at_utc": "2026-12-25T03:38:32+00:00",
+  "run_id": "51717910517",
   "working": [
     "router",
     "ffmpeg",
@@ -34,7 +34,10 @@
     "resolve_mcp",
     "voicestudio",
     "jcode",
-    "freeai"
+    "freeai",
+    "liteparse",
+    "forma",
+    "frontend-design"
   ],
   "failed": [],
   "not_added": [
@@ -69,7 +72,7 @@
           "seconds": 1.2,
           "keys_used": 0
         },
-        "seconds": 18.4
+        "seconds": 16.1
       }
     },
     {
@@ -86,7 +89,7 @@
           "different_frames": 62,
           "packets_unchanged": 62
         },
-        "seconds": 0.9
+        "seconds": 3.3
       }
     },
     {
@@ -102,7 +105,7 @@
           "frames": 24,
           "different_frames": 24
         },
-        "seconds": 6.4
+        "seconds": 5.8
       }
     },
     {
@@ -118,7 +121,7 @@
           "frames": 30,
           "different_frames": 30
         },
-        "seconds": 28.1
+        "seconds": 29.0
       }
     },
     {
@@ -134,7 +137,7 @@
           "frames": 60,
           "different_frames": 60
         },
-        "seconds": 60.3
+        "seconds": 60.1
       }
     },
     {
@@ -150,7 +153,7 @@
           "frames": 60,
           "different_frames": 60
         },
-        "seconds": 60.3
+        "seconds": 60.1
       }
     },
     {
@@ -174,7 +177,7 @@
           ],
           "last_word_ends": 2.132
         },
-        "seconds": 155.1
+        "seconds": 152.5
       }
     },
     {
@@ -186,9 +189,9 @@
         "proof": "chatterbox",
         "ok": true,
         "facts": {
-          "speech_seconds": 2.12
+          "speech_seconds": 1.96
         },
-        "seconds": 150.4
+        "seconds": 154.1
       }
     },
     {
@@ -203,7 +206,7 @@
           "mcp_tools": 14,
           "picture_bytes": 41185
         },
-        "seconds": 17.1
+        "seconds": 13.2
       }
     },
     {
@@ -218,7 +221,7 @@
           "picture_bytes": 831,
           "gpu": false
         },
-        "seconds": 82.7
+        "seconds": 81.2
       }
     },
     {
@@ -233,7 +236,7 @@
           "read": "one,two",
           "websites_visited": 0
         },
-        "seconds": 2.0
+        "seconds": 2.7
       }
     },
     {
@@ -382,11 +385,16 @@
               "id": "skill-creator",
               "files": 18,
               "sha256": "ad4f350be137206c6cb509aaaccf80960fd216db6ad6ef8e6f1d8920acb860b6"
+            },
+            {
+              "id": "frontend-design",
+              "files": 2,
+              "sha256": "19de668f2da4a0cd78cce1a5e7e10094ac01d0feb80bcc7190fee085ce49df32"
             }
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 7.9
+        "seconds": 13.9
       }
     },
     {
@@ -493,11 +501,16 @@
               "id": "skill-creator",
               "files": 18,
               "sha256": "ad4f350be137206c6cb509aaaccf80960fd216db6ad6ef8e6f1d8920acb860b6"
+            },
+            {
+              "id": "frontend-design",
+              "files": 2,
+              "sha256": "19de668f2da4a0cd78cce1a5e7e10094ac01d0feb80bcc7190fee085ce49df32"
             }
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 7.9
+        "seconds": 13.9
       }
     },
     {
@@ -604,11 +617,16 @@
               "id": "skill-creator",
               "files": 18,
               "sha256": "ad4f350be137206c6cb509aaaccf80960fd216db6ad6ef8e6f1d8920acb860b6"
+            },
+            {
+              "id": "frontend-design",
+              "files": 2,
+              "sha256": "19de668f2da4a0cd78cce1a5e7e10094ac01d0feb80bcc7190fee085ce49df32"
             }
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 7.9
+        "seconds": 13.9
       }
     },
     {
@@ -715,11 +733,16 @@
               "id": "skill-creator",
               "files": 18,
               "sha256": "ad4f350be137206c6cb509aaaccf80960fd216db6ad6ef8e6f1d8920acb860b6"
+            },
+            {
+              "id": "frontend-design",
+              "files": 2,
+              "sha256": "19de668f2da4a0cd78cce1a5e7e10094ac01d0feb80bcc7190fee085ce49df32"
             }
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 7.9
+        "seconds": 13.9
       }
     },
     {
@@ -826,11 +849,16 @@
               "id": "skill-creator",
               "files": 18,
               "sha256": "ad4f350be137206c6cb509aaaccf80960fd216db6ad6ef8e6f1d8920acb860b6"
+            },
+            {
+              "id": "frontend-design",
+              "files": 2,
+              "sha256": "19de668f2da4a0cd78cce1a5e7e10094ac01d0feb80bcc7190fee085ce49df32"
             }
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 7.9
+        "seconds": 13.9
       }
     },
     {
@@ -937,11 +965,16 @@
               "id": "skill-creator",
               "files": 18,
               "sha256": "ad4f350be137206c6cb509aaaccf80960fd216db6ad6ef8e6f1d8920acb860b6"
+            },
+            {
+              "id": "frontend-design",
+              "files": 2,
+              "sha256": "19de668f2da4a0cd78cce1a5e7e10094ac01d0feb80bcc7190fee085ce49df32"
             }
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 7.9
+        "seconds": 13.9
       }
     },
     {
@@ -967,7 +1000,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 28.1
+        "seconds": 16.6
       }
     },
     {
@@ -993,7 +1026,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 28.1
+        "seconds": 16.6
       }
     },
     {
@@ -1019,7 +1052,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 28.1
+        "seconds": 16.6
       }
     },
     {
@@ -1045,7 +1078,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 28.1
+        "seconds": 16.6
       }
     },
     {
@@ -1071,7 +1104,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 28.1
+        "seconds": 16.6
       }
     },
     {
@@ -1097,7 +1130,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 28.1
+        "seconds": 16.6
       }
     },
     {
@@ -1113,7 +1146,7 @@
           "frames": 48,
           "different_frames": 48
         },
-        "seconds": 25.4
+        "seconds": 32.2
       }
     },
     {
@@ -1232,11 +1265,16 @@
               "id": "skill-creator",
               "files": 18,
               "sha256": "ad4f350be137206c6cb509aaaccf80960fd216db6ad6ef8e6f1d8920acb860b6"
+            },
+            {
+              "id": "frontend-design",
+              "files": 2,
+              "sha256": "19de668f2da4a0cd78cce1a5e7e10094ac01d0feb80bcc7190fee085ce49df32"
             }
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 7.9
+        "seconds": 13.9
       }
     },
     {
@@ -1343,11 +1381,16 @@
               "id": "skill-creator",
               "files": 18,
               "sha256": "ad4f350be137206c6cb509aaaccf80960fd216db6ad6ef8e6f1d8920acb860b6"
+            },
+            {
+              "id": "frontend-design",
+              "files": 2,
+              "sha256": "19de668f2da4a0cd78cce1a5e7e10094ac01d0feb80bcc7190fee085ce49df32"
             }
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 7.9
+        "seconds": 13.9
       }
     },
     {
@@ -1454,11 +1497,16 @@
               "id": "skill-creator",
               "files": 18,
               "sha256": "ad4f350be137206c6cb509aaaccf80960fd216db6ad6ef8e6f1d8920acb860b6"
+            },
+            {
+              "id": "frontend-design",
+              "files": 2,
+              "sha256": "19de668f2da4a0cd78cce1a5e7e10094ac01d0feb80bcc7190fee085ce49df32"
             }
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 7.9
+        "seconds": 13.9
       }
     },
     {
@@ -1565,11 +1613,16 @@
               "id": "skill-creator",
               "files": 18,
               "sha256": "ad4f350be137206c6cb509aaaccf80960fd216db6ad6ef8e6f1d8920acb860b6"
+            },
+            {
+              "id": "frontend-design",
+              "files": 2,
+              "sha256": "19de668f2da4a0cd78cce1a5e7e10094ac01d0feb80bcc7190fee085ce49df32"
             }
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 7.9
+        "seconds": 13.9
       }
     },
     {
@@ -1592,7 +1645,7 @@
           "colours_read_back": true,
           "resolve_was_open": false
         },
-        "seconds": 12.8
+        "seconds": 8.4
       }
     },
     {
@@ -1614,7 +1667,7 @@
           "voice": "KittenTTS",
           "heard_back": "The quiet mind sees every hidden door."
         },
-        "seconds": 229.9
+        "seconds": 157.1
       }
     },
     {
@@ -1645,11 +1698,11 @@
         "ok": true,
         "facts": {
           "turns": 1,
-          "seconds": 29.9,
+          "seconds": 21.8,
           "repaired": "def total(prices):\n    return sum(prices)\n",
           "keys_used": 0
         },
-        "seconds": 48.6
+        "seconds": 36.8
       }
     },
     {
@@ -1667,7 +1720,7 @@
           "api_token_held": false,
           "websites_visited": 2
         },
-        "seconds": 0.5
+        "seconds": 0.6
       }
     },
     {
@@ -1675,6 +1728,153 @@
       "name": "Digen AI video agent and its Open Skills",
       "status": "refused",
       "why": "the skill texts are public and their techniques are adapted into Empire's own local skills, but running them on Digen costs credits after the signup allowance and free exports carry a watermark with no commercial rights, so no Empire video is made there"
+    },
+    {
+      "id": "liteparse",
+      "name": "LiteParse with OCRia-nano-1 (LlamaIndex document OCR)",
+      "status": "available",
+      "why": "CPU document OCR with table/layout recovery for scanned pages agents must read; the whole download is about 60-75 MB and needs no GPU. The 4B OCRia-1 teacher model needs a GPU, so it stays out. Weights are free for personal use and organisations under US$2M revenue and funding; Empire would only read its own documents internally and sells no OCR, but the threshold is re-checked before any wider use",
+      "proof": {
+        "proof": "liteparse",
+        "ok": true,
+        "facts": {
+          "ocr_found": true,
+          "models": "ocria-nano",
+          "cpu": true
+        },
+        "seconds": 7.4
+      }
+    },
+    {
+      "id": "forma",
+      "name": "Forma 3D engine (code-to-3D for agents)",
+      "status": "available",
+      "why": "a 0.8 MB WASM/headless 3D engine driven by declarative pipe scripts: fast watertight GLB/STL props and zero-GPU studio previews for review frames, with an MCP door for agents. Blender remains the full suite; Forma is the quick prop path. The reel's 77x cold-start figure is its own illustrative chart, not our measurement",
+      "proof": {
+        "proof": "forma",
+        "ok": true,
+        "facts": {
+          "glb_bytes": 5284,
+          "preview_bytes": 17088
+        },
+        "seconds": 2.0
+      }
+    },
+    {
+      "id": "frontend-design",
+      "name": "Frontend Design (Anthropic skills)",
+      "status": "added",
+      "why": "the design-audit skill behind pages people actually want to look at; it joins impeccable and ui-ux-pro-max in the dashboard/phone-page design lane",
+      "proof": {
+        "proof": "skills",
+        "ok": true,
+        "facts": {
+          "installed": [
+            {
+              "id": "ponytail",
+              "files": 1,
+              "sha256": "665a575a8987e0bafe6b3e3dbafe03794a013d51ff34bd3d91a924940e2b0767"
+            },
+            {
+              "id": "impeccable",
+              "files": 62,
+              "sha256": "7d23da8e32358d3cdb5a78c9ca893f615de2ce205fd51f5dfb110e43600d135d"
+            },
+            {
+              "id": "ui-ux-pro-max",
+              "files": 93,
+              "sha256": "ca3c713cea55c93522d16509642180efb0d99b843e72638400d21ef4538867ba"
+            },
+            {
+              "id": "diagram-design",
+              "files": 349,
+              "sha256": "936499b8e22dd673365d962d78e825f81baebd3715d0c50736102ee4fadcce8b"
+            },
+            {
+              "id": "hallmark",
+              "files": 187,
+              "sha256": "44e40dbb4552ae84b87e5aa5f54f39a8d720af030a4fdba621110a9cbd0e8269"
+            },
+            {
+              "id": "humanizer",
+              "files": 1,
+              "sha256": "3fbbaa4495570ff6203fe570d3b104a5a904356a1925984ee40ec75ccfee317d"
+            },
+            {
+              "id": "motion-design",
+              "files": 18,
+              "sha256": "4df70ef98b4580ceb80e15f3da806a240de062d419784b7cf8c35f78735d2f47"
+            },
+            {
+              "id": "animation-principles",
+              "files": 9,
+              "sha256": "b53a75ad9c87224a280ba43ec756bbb6a8827300390f1e33bea9d8298945ef3e"
+            },
+            {
+              "id": "motion-art-direction",
+              "files": 7,
+              "sha256": "bc60545ff6e70df25bb39f03a02624a21d40e851b55a0268199ce756f1340f63"
+            },
+            {
+              "id": "javascript-animation",
+              "files": 10,
+              "sha256": "839a97d380fff063eebfda7ba25f4d80699df5bc3bf7c11d2e6c53f56430e285"
+            },
+            {
+              "id": "blender-director",
+              "files": 2,
+              "sha256": "b5f6d30a89ec62b3b1fa42df1312cd68fbbafd1ed14c421a92d814377a3f9337"
+            },
+            {
+              "id": "animation",
+              "files": 3,
+              "sha256": "d11d58f2bb04f939f6ae98730d9039d56b98c633f64a55d3dbd930bc53ac3469"
+            },
+            {
+              "id": "camera-cinematography",
+              "files": 4,
+              "sha256": "2500e5560fe86986e1bbd7a75cc27b97659da7bd2c8a515011992d8614746734"
+            },
+            {
+              "id": "lighting",
+              "files": 3,
+              "sha256": "f44ed8d62938d13a1c6ecc517fcae80d50c6c78c39ae572c6535ee7e74c61686"
+            },
+            {
+              "id": "rigging",
+              "files": 3,
+              "sha256": "01ce7f9d182c81b19c838a284b5431cc48158eb6f0e743eb1ca26590fc3d28c5"
+            },
+            {
+              "id": "cartoon-style",
+              "files": 2,
+              "sha256": "80d9169679b66fe9a4d29b2550515e37f9c945ab8d8f64d23575fee90673141f"
+            },
+            {
+              "id": "noir-style",
+              "files": 2,
+              "sha256": "7f6dbdd9c583a21446b3130f666a1c59a6ee50b445126149bca732f6d2bf066d"
+            },
+            {
+              "id": "webapp-testing",
+              "files": 6,
+              "sha256": "564acfdb5fc84463905a3c4e2562cb325ae6ffaf2a4bac92d93777373363501f"
+            },
+            {
+              "id": "skill-creator",
+              "files": 18,
+              "sha256": "ad4f350be137206c6cb509aaaccf80960fd216db6ad6ef8e6f1d8920acb860b6"
+            },
+            {
+              "id": "frontend-design",
+              "files": 2,
+              "sha256": "19de668f2da4a0cd78cce1a5e7e10094ac01d0feb80bcc7190fee085ce49df32"
+            }
+          ],
+          "ui_ux_search_characters": 1666
+        },
+        "seconds": 13.9
+      }
     }
   ],
   "ok": true
