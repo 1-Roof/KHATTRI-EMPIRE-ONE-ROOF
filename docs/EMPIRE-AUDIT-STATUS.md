@@ -138,8 +138,8 @@ Owner → AI brain / assistant → orchestrator → agents.
 
 | Cheez | Likha hua | Asli | Saboot | Missing cheezein | Status | % (asli) |
 |---|---|---|---|---|---|---|
-| Superpowers | Haan | Repo mein nahi mila | `grep -rniI superpowers .` khaali | Install | Missing | 0 |
-| GSD Core | Haan | Repo mein nahi mila | `grep -rniI gsd .` khaali | Install | Missing | 0 |
+| Superpowers | Haan | **Install (Run 40):** 15 skills vendored `.claude/skills/` mein (upstream `obra/superpowers` @main tarball 2026-12-25, MIT, 81 files + LICENSE) | `.claude/skills/` tree; `verification-before-completion` checklist is install PR par; CI scoped+full pass | — | Done | 100 |
+| GSD Core | Haan | **Install (Run 40):** core vendored `.claude/gsd/` mein (upstream `gsd-build/get-shit-done` @main tarball 2026-12-25, MIT — agents/commands/get-shit-done/hooks/bin, 417 files + LICENSE) + `.planning/STATE.md` state file | `.claude/gsd/README-PROVENANCE.md` + `.planning/STATE.md`; CI pass | — | Done | 100 |
 | CodeRabbit | Haan | Config nahi mila | `.coderabbit*` nahi hai | Owner ki app permission | Missing | 0 |
 | Awesome Skills | Haan | 5 apni skill hain, alag collection nahi | `.claude/skills/` | Collection | Partial | 0 |
 | Engine / machine | Haan | 3 channel ke engine code mein, 24 fps | `scripts/ch3_asset_render_engine.py` | Asli 60 fps | Partial | 0 |
