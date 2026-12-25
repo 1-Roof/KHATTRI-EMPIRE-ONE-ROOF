@@ -2372,9 +2372,12 @@ def produce_daily_short(
     out_video: Path | None = None,
     root: Path = ROOT,
     enable_tts: bool = True,
+    fps: int | None = None,
 ) -> dict[str, Any]:
     import os
 
+    if fps is not None and (not isinstance(fps, int) or isinstance(fps, bool) or fps <= 0 or fps > 240):
+        return {"ok": False, "reason": "invalid_fps"}
     draft_path = Path(draft_path)
     try:
         draft = json.loads(draft_path.read_text(encoding="utf-8"))
@@ -2412,6 +2415,7 @@ def produce_daily_short(
         enable_tts=enable_tts,
         exact_voice_id=expected_voice_id,
         root=root,
+        **({"fps": fps} if fps is not None else {}),
     )
     if not render.get("ok"):
         return {"ok": False, "reason": "render_failed", "render_error": render}

@@ -1,0 +1,62 @@
+{
+  "schema": "CH3_NATIVE_60FPS_PATH_AND_PILOT_PROOF_20261225",
+  "lane": "CH3 Starlit Beyond Orbit",
+  "generated_at_utc": "2026-12-25T18:25:00+00:00",
+  "owner_order": "Real 60fps with proof; never relabel 24 as 60.",
+  "path_built": {
+    "change": "scripts/ch3_asset_render_engine.py produce_daily_short gains fps passthrough (fps=None -> cinema default CH3_CINEMA_FPS=24; explicit fps forwarded to render_ch3_cinema_short). Invalid fps (0, >240, bool, non-int) fails closed with reason invalid_fps - verified live.",
+    "technique": "Native 60fps render: the cinema renderer computes and encodes 60 distinct frames per second (per-frame t=i/fps animation). NOT frame duplication, NOT fps metadata relabel, NOT interpolation. No RIFE/NVENC involved or claimed.",
+    "production_default_unchanged": 24,
+    "default_switch_note": "Flipping CH3 production default to 60 is a one-line owner decision (CH3_CINEMA_FPS) with ~2.5x render cost; this run proves the path and pilot, default stays 24 until owner says switch."
+  },
+  "pilot_render": {
+    "chain": "produce_daily_short(ch3/production/daily/CH3-DAILY-LATEST.json, enable_tts=False, fps=60) - fact-check gate + quality gate inside passed; cinema render ok=True",
+    "report_fields": {
+      "fps": 60,
+      "frames": 1440,
+      "duration_seconds": 24.0,
+      "bytes": 12340362
+    },
+    "ffprobe_measured": {
+      "stream": "h264 High yuv420p 1080x1920, 60 fps, 60 tbr",
+      "audio": "aac LC 48000 Hz stereo",
+      "duration": "00:00:24.00"
+    },
+    "packet_frame_count": "frame= 1440 (ffmpeg copy-count, equals 24.0s x 60)",
+    "distinctness_proof": {
+      "consecutive_pairs_accurate_seek": {
+        "2.000000->2.016667": "mean|diff|=0.1181, identical_px=93.900%",
+        "10.000000->10.016667": "mean|diff|=0.3974, identical_px=81.733%",
+        "20.000000->20.016667": "mean|diff|=0.0299, identical_px=98.665%"
+      },
+      "interpretation": "identical_px <100% and mean|diff| >0 at 1/60s steps = genuine per-frame motion (16ms steps are small by nature). Duplicated frames would measure 0.0000 / 100%.",
+      "sampled_unique_hashes": "27/27 sampled frames (1s grid + consecutive pairs) have unique md5"
+    },
+    "sha256": "74a9190967f21f661610fdbcaf810a4dd3ed25f9e81493066a564c52fec137d6",
+    "bytes": 12340362,
+    "boundary": "Scratch pilot at /tmp/ch3-60fps-pilot.mp4 (hash binds bytes); TTS off in sandbox so voice-receipt/media-luxury block inside produce_daily_short skipped by design. Tracked in-repo pilot CH3-DAILY-LATEST.mp4 (24fps) untouched."
+  },
+  "sending_chain_proof": {
+    "publish_authority_gate_fresh_run": {
+      "state": "BLOCKED_OWNER_BINDING_OR_AUTHORIZATION_NOT_PROVISIONED",
+      "ok": true,
+      "publishing_performed": false,
+      "external_network_calls": 0
+    },
+    "boundary": "Publish LOCKED/OFF; sending part proven fail-closed end-to-end; nothing was published."
+  },
+  "claims_state_after_this_run": {
+    "proven_60fps": "CH3 cinema native render path only (this receipt).",
+    "still_target_only": "60fps defaults for all lanes; RIFE interpolation anywhere; NVENC anywhere; CH1/CH2/IG native-60 pilots not yet rendered - no 60fps claim made for them.",
+    "docs_updated": [
+      "docs/PER-CHANNEL-STYLE-MATRIX-2026-12-25.md",
+      "config/empire-10x-theme-quality-standards.json CH3 note"
+    ]
+  },
+  "honesty_boundaries": {
+    "watched_by_a_human": false,
+    "machine_measured_only": true,
+    "authorizes_publish": false,
+    "publish_lock": "config/owner-publish-lock.json LOCKED"
+  }
+}
