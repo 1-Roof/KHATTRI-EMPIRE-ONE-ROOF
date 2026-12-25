@@ -2,40 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-21T21:41:26.427721+00:00",
-   "subject": "phased-artificial-scarcity-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/phased-artificial-scarcity-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "Instagram",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-21T21:42:04.339416+00:00",
-   "subject": "IG-DAILY-LATEST",
-   "failed_criteria": []
-  },
-  {
-   "channel": "CH3",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-21T21:42:50.966220+00:00",
-   "subject": "draft",
-   "failed_criteria": []
-  },
-  {
    "channel": "Instagram",
    "ok": true,
    "score": 100,
@@ -2766,7 +2732,55 @@
     "images_per_shot": 1.0,
     "reuse_suspected": false
    }
+  },
+  {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-25T13:32:38.711398+00:00",
+   "subject": "gaslighting-long-0",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/gaslighting-long-0.mp4",
+    "shots": 17,
+    "distinct_source_images": 17,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
+  },
+  {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-25T13:35:35.286061+00:00",
+   "subject": "gaslighting-short-1",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/gaslighting-short-1.mp4",
+    "shots": 7,
+    "distinct_source_images": 7,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
+  },
+  {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-25T13:38:39.108099+00:00",
+   "subject": "gaslighting-short-2",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/gaslighting-short-2.mp4",
+    "shots": 7,
+    "distinct_source_images": 7,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
   }
  ],
- "updated_at_utc": "2026-12-25T11:36:58.052766+00:00"
+ "updated_at_utc": "2026-12-25T13:38:39.108650+00:00"
 }
