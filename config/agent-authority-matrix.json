@@ -14,7 +14,7 @@
     "agents_bounded_here": 34,
     "target_agents": 36,
     "elastic_workforce_ceiling": 200,
-    "agents": 87
+    "agents": 89
   },
   "tiers": {
     "lead": {
@@ -1418,6 +1418,36 @@
       "draft": false,
       "render": false,
       "review": true,
+      "publish": false,
+      "spend": false,
+      "trade": false,
+      "secrets": false,
+      "max_concurrent_tasks": 3,
+      "max_files_written_per_run": 40
+    },
+    {
+      "agent": "ch1_av_reference_study",
+      "kind": "creative",
+      "tier": "worker",
+      "read": true,
+      "draft": false,
+      "render": false,
+      "review": false,
+      "publish": false,
+      "spend": false,
+      "trade": false,
+      "secrets": false,
+      "max_concurrent_tasks": 3,
+      "max_files_written_per_run": 40
+    },
+    {
+      "agent": "ch2_av_reference_study",
+      "kind": "creative",
+      "tier": "worker",
+      "read": true,
+      "draft": false,
+      "render": false,
+      "review": false,
       "publish": false,
       "spend": false,
       "trade": false,

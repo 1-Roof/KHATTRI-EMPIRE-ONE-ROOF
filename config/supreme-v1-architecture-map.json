@@ -95,8 +95,8 @@
   ],
   "current_agent_inventory": {
     "runtime_agent_names_configured": 12,
-    "creative_agent_names_configured": 75,
-    "configured_name_total": 87,
+    "creative_agent_names_configured": 77,
+    "configured_name_total": 89,
     "target_agent_count": 36,
     "counts_are_live_workers": false,
     "money_or_trading_action_allowed": false,

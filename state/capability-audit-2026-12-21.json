@@ -22,7 +22,7 @@
       "name": "Quality bars and minimum standards",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 8x e.g. empire_capability_audit.py:116"
+      "evidence": "matched 9x e.g. empire_capability_audit.py:116"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -118,7 +118,7 @@
       "name": "Audits of implementation and evidence",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_premium_audit.py: no tests ran in 0.00s"
+      "evidence": "pytest tests/test_premium_audit.py: no tests ran in 0.01s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -334,7 +334,7 @@
       "name": "Dependency and impact checks",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 66x e.g. agent_authority_gate.py:10"
+      "evidence": "matched 67x e.g. agent_authority_gate.py:10"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -390,7 +390,7 @@
       "name": "Version history and preservation",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "git history intact: 581fd934 FIX galti: (1) creative-agents.json restore to CH2 22-team (was wrongly synced to 75); agent_guard + registration-integrity use subset check; (2) worker inspector hardcoded 22 -> dynamic registry match; (3) architecture-map agent inventory snapshot refreshed 34->87 [skip ci] [skip render]"
+      "evidence": "git history intact: c3170207 BIG: Kit V1 assembler - lead-agent duty; gathered all useful material from 3 kits (kit-source-v11.23, channel-kits, owner-pairing-kit) into ONE Kit V1 index; 124 files, 1 true duplicate merged (laptop_24x7_worker==worker.py), 38 stale root-duplicates handled (root=source of truth); complete old->canonical inventory; zero duplicates, nothing lost; clears mismatch-3 duplicate proof; Poly licence + skeleton verified; auto_test 354 PASS [skip ci] [skip render]"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -550,7 +550,7 @@
       "name": "Detection and recovery of stuck work",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 149x e.g. autonomous_unlist_quorum.py:182"
+      "evidence": "matched 151x e.g. autonomous_unlist_quorum.py:182"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -702,7 +702,7 @@
       "name": "Timeouts for hanging actions",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 386x e.g. archive_provenance_gate.py:25"
+      "evidence": "matched 390x e.g. archive_provenance_gate.py:25"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -726,7 +726,7 @@
       "name": "Controlled concurrency",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 1728x e.g. agent_authority_gate.py:5"
+      "evidence": "matched 1799x e.g. agent_authority_gate.py:5"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -806,7 +806,7 @@
       "name": "Platform rate/upload limit handling",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 83x e.g. av_auto_review.py:137"
+      "evidence": "matched 84x e.g. av_auto_review.py:137"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -822,7 +822,7 @@
       "name": "Impact analysis before shared-system changes",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 11x e.g. build_ch3_nasa_free.py:34"
+      "evidence": "matched 12x e.g. build_ch3_nasa_free.py:34"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -838,7 +838,7 @@
       "name": "Tests for changed + related paths",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.29s"
+      "evidence": "pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.25s"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -854,7 +854,7 @@
       "name": "Staged/limited-scope rollout",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 192x e.g. agent_guard.py:19"
+      "evidence": "matched 194x e.g. agent_guard.py:19"
     },
     {
       "checklist": "CHECKLIST-2",
