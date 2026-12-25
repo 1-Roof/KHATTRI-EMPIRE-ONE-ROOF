@@ -1,65 +1,76 @@
 {
  "schema": "AV_AUTO_REVIEW_V1",
- "updated_at_utc": "2026-12-25T01:52:50+00:00",
+ "updated_at_utc": "2026-12-25T02:45:26+00:00",
  "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
  "latest": {
   "ch3": {
    "lane": "ch3",
    "video": "review-copy.mp4",
-   "video_sha256": "4fb0a1ba73e8b442e406635c6ebb2611c5e2e33332e8ab86b40fda584a8171d7",
-   "reviewed_at_utc": "2026-12-25T01:39:49+00:00",
+   "video_sha256": "84192c3397f48cc3b05d46711973e8b9d56399a5a3fa3d8392feda31c00d016b",
+   "reviewed_at_utc": "2026-12-25T02:29:27+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.5-flash-lite: http_503, gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
-   "fooled_models": [],
+   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
+   "fooled_models": [
+    {
+     "model": "gemini-3.5-flash-lite",
+     "moves": "a control room with screens displaying the moon and people working",
+     "hears": "have you ever looked",
+     "finding": "The video shows a futuristic control room with people working in front of large screens displaying the moon. The audio clearly starts with the words 'Have you ever looked' accompanying text on screen."
+    }
+   ],
    "views_passed": 0,
    "views": {
     "picture": {
      "verdict": "provisional",
-     "finding": "The video is a well-produced, informative slideshow about the JWST's discovery of 'The Bazaar'. The images are high-quality, and the text is clear and easy to read.",
+     "finding": "The video is a well-produced slideshow of AI-generated images that are relevant to the topic of space exploration. The narration is clear and the text overlays are easy to read.",
      "timestamps": [
       0.0,
-      42.0
+      6.0,
+      19.0,
+      25.0,
+      30.0,
+      36.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "sound": {
      "verdict": "provisional",
-     "finding": "The video features a clear, AI-generated voiceover that is easy to understand and well-synchronized with the text on the screen. The background music is appropriate for the scientific theme and does not overpower the narration.",
+     "finding": "The video features a clear, professional narration that matches the content of the images. The audio quality is consistent throughout, with no distracting background noise or technical issues.",
      "timestamps": [
-      0.0,
-      42.0
+      0.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "story": {
      "verdict": "provisional",
-     "finding": "The video provides a clear and engaging overview of the discovery of a compact group of early galaxies, known as 'The Bazaar,' by the James Webb Space Telescope. It effectively uses visuals and narration to explain the significance of this finding in the context of the early universe.",
+     "finding": "This video uses AI-generated imagery and a voiceover to explain how the James Webb Space Telescope has discovered that some early galaxies stopped forming stars. The narrative is clear, informative, and provides a concise overview of the scientific findings.",
      "timestamps": [
       0.0,
-      42.0
+      41.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "reference_match": {
      "verdict": "provisional",
-     "finding": "The video maintains a dreamy and cinematic tone, consistent with the 'Starlit Beyond Orbit' channel brief. It avoids using any NASA names, logos, or footage, adhering to the specified restrictions.",
+     "finding": "The video is a cinematic, space-themed story that aligns with the channel's 'dreamy, mysterious' aesthetic. It does not contain any NASA names, logos, or footage, adhering to the channel's restrictions.",
      "timestamps": [
-      42.0
+      0.0,
+      41.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "outsider": {
      "verdict": "provisional",
-     "finding": "The video is a well-produced, short-form educational piece about astronomy, specifically the 'Bazaar' galaxy group. The visuals are engaging and the narration is clear and informative, making it a compelling watch for anyone interested in space.",
+     "finding": "The video is an informative, well-produced short about space exploration. It uses engaging visuals and clear narration to explain complex scientific topics in an accessible way.",
      "timestamps": [
       0.0,
-      42.0
+      41.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
@@ -91,7 +102,7 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 42.27,
+    "seconds": 41.58,
     "size": [
      1080,
      1920
@@ -111,78 +122,75 @@
   "instagram": {
    "lane": "instagram",
    "video": "review-copy.mp4",
-   "video_sha256": "7378435f83f5400406a77862cb7ee6e4a93565d02a2c13d2da542ed6242edd00",
-   "reviewed_at_utc": "2026-12-25T01:42:35+00:00",
+   "video_sha256": "96d2107fa085c03cbcb5cc43257478cb4e7f5af3f28d983c8d465c365641c0f8",
+   "reviewed_at_utc": "2026-12-25T02:33:41+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 1 settled; already refused, so no Flash is spent on it. ",
+   "review_note": "5/5 views done, 1 settled; already refused, so no Flash is spent on it. gemini-3.5-flash-lite: http_503, gemini-3.1-flash-lite: TimeoutError, gemini-3.8-flash: http_429 day limit",
    "fooled_models": [
     {
-     "model": "gemini-3.5-flash-lite",
-     "moves": "rain falls and water ripples on the balcony floor",
-     "hears": "ambient rain sounds and gentle music",
-     "finding": "The video shows a looped animated scene of a young man sitting on a rainy balcony holding a cup, accompanied by realistic rain sound effects. The animation is smooth with falling rain and ambient lighting, and the audio fits the melancholic mood of the scene well."
+     "model": "gemini-3.6-flash",
+     "moves": "rain animation overlay falling over a still illustration of a man sitting on a balcony",
+     "hears": "sound of falling rain",
+     "finding": "The video features an illustration of a young man sitting on a rainy balcony with animated rain streaks falling continuously. The audio consists of natural ambient rain sound that matches the visual scene perfectly."
     }
    ],
    "views_passed": 0,
    "views": {
     "picture": {
-     "verdict": "fail",
-     "finding": "The video is a slideshow of static images rather than a fluid animation. The transitions between scenes are abrupt, and there is no actual movement within the frames themselves, which is a common issue with AI-generated slideshows.",
+     "verdict": "provisional",
+     "finding": "The video shows a series of touching illustrated scenes depicting a man reminiscing about his childhood with a paper boat in the rain. The audio features gentle rain effects paired with a nostalgic voiceover in Hindi. The visual and audio components blend smoothly, creating a coherent narrative.",
      "timestamps": [
-      0.0,
+      3.0,
       7.0,
-      13.0,
+      10.0,
+      14.0,
       16.0
      ],
-     "fix": "Use animation software to add motion to the characters and environment, such as rain falling, water flowing, or subtle character movements, to make the video feel more dynamic and less like a static slideshow.",
-     "model": "gemini-3.1-flash-lite"
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
     },
     "sound": {
      "verdict": "provisional",
-     "finding": "The video uses static images to tell a story about a man reflecting on his childhood. The audio is clear and fits the mood of the video. The transitions between the images are smooth and help to convey the passage of time.",
+     "finding": "The video shows a poignant story of a man remembering his childhood with a paper boat, accompanied by clear and expressive voiceover and fitting ambient rain sound effects. The audio is well-synchronized and of good quality without any noticeable flaws.",
      "timestamps": [
-      0.0,
-      7.0,
+      3.0,
+      10.0,
       14.0,
-      16.0
+      17.0
      ],
      "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "model": "gemini-3.5-flash-lite"
     },
     "story": {
      "verdict": "provisional",
-     "finding": "The video depicts a man reflecting on a childhood memory of playing with a paper boat in the rain, which is then brought back to the present as he holds the same boat. The transition between the past and present is smooth, and the emotional narrative is clear and engaging.",
+     "finding": "A man reminisces about his childhood after finding a paper boat on a rainy balcony, showing a clear emotional narrative with a satisfying payoff. The video flows logically from the present to the past memory and back.",
      "timestamps": [
-      0.0,
+      3.0,
       7.0,
-      14.0,
-      16.0,
-      24.0
+      16.0
      ],
      "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "model": "gemini-3.5-flash-lite"
     },
     "reference_match": {
-     "verdict": "provisional",
-     "finding": "The video presents a nostalgic narrative through a series of static images with subtle animations, accompanied by dialogue and background music. The dialogue is integrated into the scene, and there is no external narration, adhering to the channel's guidelines.",
+     "verdict": "fail",
+     "finding": "The video violates the negative constraint against narration or voice-over telling the story. The audio features a narrator speaking lines like 'Arre... ye kaagaz ki naav?' as a voice-over rather than dialogue inside the scene.",
      "timestamps": [
-      0.0,
-      24.0
+      3.0,
+      10.0,
+      16.0
      ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "fix": "Remove voice-over narration and replace with on-screen dialogue or text only if needed.",
+     "model": "gemini-3.5-flash-lite"
     },
     "outsider": {
      "verdict": "provisional",
-     "finding": "The video is a nostalgic and emotional short film that uses animation to tell a story about childhood memories. The transition between the man's present and his past is smooth and effective. I would watch the entire video because it is well-crafted and evokes a strong sense of sentimentality.",
-     "timestamps": [
-      0.0,
-      24.0
-     ],
+     "finding": "The video shows a man sitting alone on a balcony while it rains and reminiscing about his childhood. The emotional tone and animation are engaging, encouraging the viewer to watch till the end.",
+     "timestamps": [],
      "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "model": "gemini-3.5-flash-lite"
     }
    },
    "gates_passed": 5,
@@ -219,7 +227,7 @@
     "fps": 30.0,
     "has_audio": true,
     "lufs": -13.5,
-    "true_peak_db": -2.1,
+    "true_peak_db": -2.0,
     "silent": [],
     "frozen": [],
     "black": []
@@ -230,58 +238,66 @@
   },
   "ch1": {
    "lane": "ch1",
-   "video": "framing-effect-long-0.mp4",
-   "video_sha256": "c195810e5eff3212bf5aa626a95d38bee590c4082a37866a9f31d6ef1a99d4e9",
-   "reviewed_at_utc": "2026-12-25T01:46:18+00:00",
+   "video": "moving-the-goalposts-long-0.mp4",
+   "video_sha256": "370f0d29cd8b8da1b31a80e8b63da4edd6faadf8204b6eed0b95837f57a82d0f",
+   "reviewed_at_utc": "2026-12-25T02:38:01+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
    "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
-   "fooled_models": [],
+   "fooled_models": [
+    {
+     "model": "gemini-3.5-flash-lite",
+     "moves": "a character standing in front of a mirror",
+     "hears": "This is Unfortunately Human",
+     "finding": "The video displays a 3D game scene with a character facing a mirror and subtitle text reading 'This is Unfortunately Human'. The audio clearly speaks the opening words matching the text."
+    }
+   ],
    "views_passed": 0,
    "views": {
     "picture": {
      "verdict": "provisional",
-     "finding": "The video is a well-produced 3D animation that effectively illustrates the concept of the framing effect. The animation is smooth, the voiceover is clear, and the text overlays are easy to read and relevant to the content.",
+     "finding": "The video is a well-produced 3D animation that effectively illustrates the concept of 'moving the goalposts'. The animation is smooth, the character movements are natural, and the voiceover is clear and easy to understand. The text overlays are legible and complement the narration well.",
      "timestamps": [
-      103.0
+      0.0,
+      101.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "sound": {
      "verdict": "provisional",
-     "finding": "The video features a clear, well-paced voiceover that explains the framing effect. The audio is consistent, easy to understand, and matches the visual content perfectly.",
+     "finding": "The video features a clear, professional voiceover that is perfectly synchronized with the on-screen animation. The audio quality is consistent throughout, with no distracting background noise or volume fluctuations.",
      "timestamps": [
-      103.0
+      0.0,
+      101.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "story": {
      "verdict": "provisional",
-     "finding": "The video explains the framing effect, a cognitive bias where the presentation of information influences decision-making, by using animated characters to illustrate how changing the wording of a statement can alter one's perception of the same underlying facts. It encourages viewers to mentally reframe information in neutral terms to make more informed choices and reduce the influence of manipulative framing.",
+     "finding": "The video explains the manipulative tactic of 'moving the goalposts,' where standards are constantly shifted to prevent someone from succeeding, and advises naming the behavior to neutralize its power. The animation effectively illustrates these concepts through various metaphorical scenes.",
      "timestamps": [
-      103.0
+      102.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "reference_match": {
      "verdict": "provisional",
-     "finding": "The video features high-quality 3D animation that aligns with the dark psychology theme. It uses cinematic storytelling techniques and avoids static photo slideshows, adhering to the channel's style.",
+     "finding": "The video is a 3D animated storytelling piece that explores the psychological concept of 'moving the goalposts'. It uses cinematic visuals and a voiceover to explain the mechanism behind this behavior and how to identify it.",
      "timestamps": [
-      0.0,
-      103.0
+      101.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
     },
     "outsider": {
      "verdict": "provisional",
-     "finding": "The video is an informative and well-produced explanation of a psychological concept. The animation is clear and effectively illustrates the points being made, making it engaging to watch until the end.",
+     "finding": "The video is an informative, well-produced explanation of a common psychological and social manipulation tactic. The animation is clear and effectively illustrates the narrator's points, making the content easy to follow and understand.",
      "timestamps": [
-      103.0
+      101.0
      ],
      "fix": "",
      "model": "gemini-3.1-flash-lite"
@@ -305,7 +321,7 @@
      "ok": true,
      "score": 80,
      "reasons": [],
-     "producer_graded_at_utc": "2026-12-24T22:45:36.332992+00:00"
+     "producer_graded_at_utc": "2026-12-25T02:03:17.937287+00:00"
     },
     "language": {
      "ok": true,
@@ -314,120 +330,128 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 103.42,
+    "seconds": 101.83,
     "size": [
      1920,
      1080
     ],
     "fps": 24.0,
     "has_audio": true,
-    "lufs": -14.0,
+    "lufs": -13.9,
     "true_peak_db": -1.5,
     "silent": [],
     "frozen": [
      [
-      24.83,
-      25.42
+      0.46,
+      1.38
      ],
      [
-      26.62,
-      27.17
+      3.42,
+      3.92
      ],
      [
-      27.71,
-      28.29
+      5.29,
+      5.79
      ],
      [
-      32.58,
-      33.08
+      24.96,
+      25.54
      ],
      [
-      34.12,
-      34.83
+      26.17,
+      26.71
      ],
      [
-      36.04,
-      36.58
+      28.83,
+      29.38
      ],
      [
-      39.54,
-      40.33
+      31.0,
+      31.62
      ],
      [
-      40.33,
-      40.96
+      31.67,
+      32.33
      ],
      [
-      41.12,
-      41.79
+      32.38,
+      32.96
      ],
      [
-      43.58,
-      44.08
+      32.96,
+      33.5
      ],
      [
-      45.42,
-      46.0
+      34.04,
+      34.67
      ],
      [
-      47.12,
-      47.62
+      35.88,
+      36.5
      ],
      [
-      48.33,
-      48.83
+      37.42,
+      38.0
      ],
      [
-      49.42,
-      49.92
+      38.12,
+      38.88
      ],
      [
-      49.96,
-      50.46
+      39.29,
+      40.04
      ],
      [
-      51.29,
-      52.08
+      45.08,
+      45.75
      ],
      [
-      59.75,
-      60.42
+      57.08,
+      57.67
      ],
      [
-      60.46,
-      61.58
+      59.79,
+      60.58
      ],
      [
-      61.62,
-      62.12
+      76.67,
+      77.33
      ],
      [
-      63.25,
-      63.88
+      78.12,
+      78.62
      ],
      [
-      66.29,
-      66.83
+      83.42,
+      84.0
      ],
      [
-      68.12,
-      68.92
+      84.79,
+      85.67
      ],
      [
-      71.92,
-      72.54
+      88.75,
+      89.25
      ],
      [
-      72.54,
-      73.12
+      89.29,
+      89.92
      ],
      [
-      74.0,
-      74.71
+      90.54,
+      91.38
      ],
      [
-      75.29,
-      76.0
+      91.96,
+      92.75
+     ],
+     [
+      99.5,
+      100.17
+     ],
+     [
+      101.25,
+      101.83
      ]
     ],
     "black": []
@@ -438,64 +462,29 @@
   },
   "ch1_short": {
    "lane": "ch1_short",
-   "video": "framing-effect-short-1.mp4",
-   "video_sha256": "3cf745e31d77ebc0589f2ff8ec22b69d80ee57cab6125e3bdf3efa8187d3bd3d",
-   "reviewed_at_utc": "2026-12-25T01:48:33+00:00",
+   "video": "moving-the-goalposts-short-1.mp4",
+   "video_sha256": "f262fdfe03599335be192105a405019835e198a21163b5efbd5b6296d229d941",
+   "reviewed_at_utc": "2026-12-25T02:40:29+00:00",
    "review_rule": 2,
    "ok": false,
-   "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 0 settled; the next run carries on. ",
-   "fooled_models": [],
-   "views_passed": 0,
-   "views": {
-    "picture": {
-     "verdict": "provisional",
-     "finding": "The video is a well-produced educational animation about the framing effect. The visuals are consistent, the text is clear and readable, and there are no technical errors like flickering or broken assets.",
-     "timestamps": [
-      0.0,
-      37.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
+   "review_state": "REVIEWER_NOT_TRUSTED",
+   "review_note": "Every model that answered passed a still picture without sound. No answer: none",
+   "fooled_models": [
+    {
+     "model": "gemini-3.5-flash-lite",
+     "moves": "Animated person walking down a rainy street under streetlights",
+     "hears": "Why clearing every requirement",
+     "finding": "The video shows an animated person walking away down a rainy street with text captions displayed at the bottom. The audio clearly speaks the text shown on screen without any issues."
     },
-    "sound": {
-     "verdict": "provisional",
-     "finding": "The video features a clear, professional voiceover explaining the concept of the framing effect. The audio is well-balanced with the background music, and the visuals effectively illustrate the narration.",
-     "timestamps": [
-      0.0,
-      37.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
-    },
-    "story": {
-     "verdict": "provisional",
-     "finding": "The video uses animated metaphors to explain the framing effect, a cognitive bias where the presentation of identical facts influences decision-making. It effectively demonstrates how changing the wording of information can alter a person's perception and choices.",
-     "timestamps": [
-      37.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
-    },
-    "reference_match": {
-     "verdict": "provisional",
-     "finding": "The video features high-quality 3D animation that aligns with the dark psychology theme. The visual style is consistent with the requested cinematic storytelling aesthetic.",
-     "timestamps": [
-      37.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
-    },
-    "outsider": {
-     "verdict": "provisional",
-     "finding": "The video uses clear, engaging 3D animations to illustrate the concept of the framing effect. The narration is concise and easy to follow, making the complex psychological topic accessible. I would stay until the end because the content is informative and well-presented.",
-     "timestamps": [
-      37.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
+    {
+     "model": "gemini-3.1-flash-lite",
+     "moves": "a person walking down a rainy street",
+     "hears": "Why clearing every requirement",
+     "finding": "The video shows a 3D animated character walking down a street at night in the rain. The text overlay is clear and readable, and the audio matches the visual content."
     }
-   },
+   ],
+   "views_passed": 0,
+   "views": {},
    "gates_passed": 5,
    "quality_gates": {
     "technical": {
@@ -514,7 +503,7 @@
      "ok": true,
      "score": 65,
      "reasons": [],
-     "producer_graded_at_utc": "2026-12-24T22:49:16.078607+00:00"
+     "producer_graded_at_utc": "2026-12-25T02:06:29.776214+00:00"
     },
     "language": {
      "ok": true,
@@ -530,17 +519,33 @@
     ],
     "fps": 24.0,
     "has_audio": true,
-    "lufs": -14.3,
-    "true_peak_db": -1.7,
+    "lufs": -14.2,
+    "true_peak_db": -1.5,
     "silent": [],
     "frozen": [
      [
-      10.71,
-      11.25
+      6.5,
+      7.25
      ],
      [
-      14.25,
-      14.79
+      7.25,
+      7.83
+     ],
+     [
+      8.92,
+      9.71
+     ],
+     [
+      10.0,
+      10.83
+     ],
+     [
+      10.88,
+      11.46
+     ],
+     [
+      11.46,
+      12.0
      ]
     ],
     "black": []
@@ -553,7 +558,7 @@
    "lane": "ch2",
    "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
    "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
-   "reviewed_at_utc": "2026-12-25T01:52:50+00:00",
+   "reviewed_at_utc": "2026-12-25T02:45:26+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
