@@ -7,7 +7,7 @@
   "name": null,
   "username": "memory__flix_"
  },
- "collected_at_utc": "2026-12-25T16:28:22.428576Z",
+ "collected_at_utc": "2026-12-25T18:39:45.554394Z",
  "fix_for": "instagram.com/<handle>/ HTTP 404 login-wall on logged-out fetches",
  "limitations": [
   "read-only: no publish/delete/edit exposed by this module",
