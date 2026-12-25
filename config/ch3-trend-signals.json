@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "bcad6205ce95-1",
-      "topic": "JWST spots 'The Bazaar,' a group of early galaxies taking shape as a galaxy #Shorts",
-      "observed_at_utc": "2026-12-25T01:19:55+00:00",
-      "source_url": "https://phys.org/news/2026-12-jwst-bazaar-group-early-galaxies.html",
+      "signal_id": "3cd5519ceb50-1",
+      "topic": "Two massive galaxies had already stopped forming stars less than a billion #Shorts",
+      "observed_at_utc": "2026-12-25T01:54:19+00:00",
+      "source_url": "https://phys.org/news/2026-12-massive-galaxies-stars-billion-years.html",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "bcad6205ce95fe1122fcda0f0f391eaaf0ee7a94a266c49a13ce51a47d42f2d3",
+      "snapshot_sha256": "3cd5519ceb50e67d74a38dee7d6001f94662f0b8b27340b158c306582f22e983",
       "evidence_state": "hash_bound_snapshot"
     },
     {
