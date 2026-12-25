@@ -366,14 +366,14 @@ jobs:
           #
           # Re-pinned for PR #854: Honest workboard score, three tool checks, rollback and token plans.
           # No control loosening; publishing stays LOCKED by the owner file.
-          BOOTSTRAP_PR = 858
+          BOOTSTRAP_PR = 859
           BOOTSTRAP_BRANCH = 'arena/d436ed1d-khattri-empire-one-roof'
-          BOOTSTRAP_BASE = 'f12cc450c730001cbf2c6dd9e2bbcdf0aee88078'
+          BOOTSTRAP_BASE = 'cea42b8ad74d8c24c33728f5a20acc4d4f4e043d'
           BOOTSTRAP_BASE_CONTROL_BLOBS = {
-              '.github/workflows/control-plane.yml': ('100644', 'blob', '7d037093d313d3c48ef9ed54deb2ca636ae749cb'),
+              '.github/workflows/control-plane.yml': ('100644', 'blob', 'ccc74375426e68d32a3d7988cac06ba4d3505d4b'),
               '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
               '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-              'scripts/scoped_pr_validation.py': ('100644', 'blob', 'b333eb829faafa3772d3100dc874171a373688d8'),
+              'scripts/scoped_pr_validation.py': ('100644', 'blob', '81b22512fcc034376f0a324e85aadd14fa77764d'),
               'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '42c89b162f3f0134a9c963af5b886845e36c8fe1'),
               'config/scoped-pr-test-support.json': ('100644', 'blob', 'c9f6755cfb833eaa37a6100997b39cdc897eb85a'),
           }
@@ -938,6 +938,8 @@ jobs:
               'tests/test_voice_system_gate.py',
               'toonbaazi/UNIFIED-CH1-CH2-MASTER/MASTER-INDEX.json',
               'toonbaazi/production/voice-production-system.json',
+              # Bootstrap #859: Run 15 FB native cut + A/V wiring.
+              'state/facebook-autopilot-state.json',
               # Bootstrap #858: Run 14 Facebook first post.
               'facebook/production/drafts/FB-FIRST-POST.json',
               'facebook/production/first-post-manifest.json',
@@ -1741,6 +1743,8 @@ jobs:
               'tests/test_voice_system_gate.py',
               'toonbaazi/UNIFIED-CH1-CH2-MASTER/MASTER-INDEX.json',
               'toonbaazi/production/voice-production-system.json',
+              # Bootstrap #859: Run 15 FB native cut + A/V wiring.
+              'state/facebook-autopilot-state.json',
               # Bootstrap #858: Run 14 Facebook first post.
               'facebook/production/drafts/FB-FIRST-POST.json',
               'facebook/production/first-post-manifest.json',
@@ -3631,6 +3635,7 @@ jobs:
                                           'state/channel-check-2026-12-21.md',
                                           'state/cloud-sync-attestation.json',
                                           'state/empire-tools-proof.json',
+                                          'state/facebook-autopilot-state.json',
                                           'state/free-lifetime-cloud-backup-receipts.json',
                                           'state/free-lifetime-stack.json',
                                           'state/free-tool-fallback-chains.json',

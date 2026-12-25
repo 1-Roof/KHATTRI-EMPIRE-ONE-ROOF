@@ -1383,6 +1383,10 @@ class ScopedMetadataTests(unittest.TestCase):
             'facebook/production/rendered/FB-FIRST-POST.srt',
             'tests/test_facebook_readiness_gate.py',
         }
+        expected_changes |= {
+            # Bootstrap #859: Run 15 FB native cut + A/V wiring.
+            'state/facebook-autopilot-state.json',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.

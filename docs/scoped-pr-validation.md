@@ -654,3 +654,10 @@ Pinned to PR #858, branch `arena/d436ed1d-khattri-empire-one-roof`, exact base
 `f12cc450c730001cbf2c6dd9e2bbcdf0aee88078`. Run 14: Facebook first post from CH2 EP01.
 It adds 5 scoped path(s): `facebook/production/drafts/FB-FIRST-POST.json`, `facebook/production/first-post-manifest.json`, `facebook/production/rendered/FB-FIRST-POST.mp4`, `facebook/production/rendered/FB-FIRST-POST.srt`, `tests/test_facebook_readiness_gate.py`.
 No publish, protected-read or history authority is added.
+
+## Bootstrap #859 — Run 15 Facebook native cut + A/V wiring
+
+Pinned to PR #859, branch `arena/d436ed1d-khattri-empire-one-roof`, exact base
+`cea42b8ad74d8c24c33728f5a20acc4d4f4e043d`. Run 15: Facebook native vertical cut + A/V lane wiring.
+It adds 1 scoped path(s): `state/facebook-autopilot-state.json`.
+No publish, protected-read or history authority is added.
