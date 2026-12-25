@@ -1943,3 +1943,9 @@ Yani CH2 **code se nahi, evidence se** band hai: teen gate, teeno owner/human. I
 **Evidence:** `state/instagram-at-bar-20261225.json`, `state/channel-craft-bar-20261225.json`.
 
 **Imaandaari:** koi voice synthesize nahi ki (pehla audio master reuse hua, dialogue lines captions hain), koi publish nahi (`authorizes_publish:false`), ch2/facebook ko chhua nahi — woh apne bar se neeche hain aur agle run ka kaam hain.
+
+**Run 41 ke gates:** sweep **123 found → 88 PASS / 3 FAIL** (wahi teen owner-gated: `av_review_freshness_gate`, `ch2_review_board`, `channel_kit_lane_gate`) • `hygiene_gate` **ok** • `storage_hygiene_gate` **ok** • `snapshot_budget_gate` **ok** • poora suite **5,575 passed / 0 failed / 96 skipped / 10,331 subtests (986 s)** = `SUITE_GREEN`.
+
+**Suite ke do imaandaar fix (is run mein milay):** `tests/test_ultimate_workboard.py` ka era map ab **(38 stale / 48 fresh)** pair cover karta hai — sandbox mein 6-hourly CI receipt expire hone se status 38 aata hai, board 48 (fresh era); dono ek hi era hain, aur koi teesra number fail karega. `tests/test_owner_pairing.py` mein `bridge_pair` ka argparse refusal ab crash (`SystemExit: 2`) nahi, **data** (rc + stderr) banta hai.
+
+📊 Note: git history is shallow in a fresh sandbox; `git fetch --unshallow` ke bina `test_ci_checkout_scope` aur `test_recovery_delta_gate` fail hote hain (woh `INITIAL_HEAD` ke commits maangte hain) — ye environment ki baat hai, code ki nahi.
