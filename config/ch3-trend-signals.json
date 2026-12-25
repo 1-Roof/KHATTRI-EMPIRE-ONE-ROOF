@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "4f521822d9fd-1",
-      "topic": "Euclid breaks own quasar record by 40 million years #Shorts",
-      "observed_at_utc": "2026-12-25T08:35:25+00:00",
-      "source_url": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-breaks-own-quasar-record-by-40-million-years",
+      "signal_id": "97c8d8928676-1",
+      "topic": "10 winners welcome BepiColombo to Mercury #Shorts",
+      "observed_at_utc": "2026-12-25T10:28:47+00:00",
+      "source_url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/10-winners-welcome-bepicolombo-to-mercury",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "4f521822d9fda49683dc290d4fe831d3eab0e77002bca9709289db152f47ceea",
+      "snapshot_sha256": "97c8d8928676388df61d4601fb06dd0360eaa459b5a079aa85cc3437acb8671b",
       "evidence_state": "hash_bound_snapshot"
     },
     {
