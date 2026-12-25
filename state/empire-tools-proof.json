@@ -1,9 +1,8 @@
 {
   "schema": "KHATTRI_EMPIRE_TOOLS_PROOF_V1",
-  "observed_at_utc": "2026-12-24T20:47:53+00:00",
-  "run_id": "51662061823",
+  "observed_at_utc": "2026-12-25T02:52:48+00:00",
+  "run_id": "51711814054",
   "working": [
-    "router",
     "ffmpeg",
     "moviepy",
     "manim",
@@ -35,7 +34,10 @@
     "voicestudio",
     "jcode"
   ],
-  "failed": [],
+  "failed": [
+    "router",
+    "freeai"
+  ],
   "not_added": [
     "wan",
     "audiocraft",
@@ -50,7 +52,8 @@
     "editroom",
     "nemotron",
     "infinall",
-    "veoaifree"
+    "veoaifree",
+    "digen"
   ],
   "paid": false,
   "tools": [
@@ -61,13 +64,9 @@
       "why": "one address for many free providers; next brain when the hosted ones refuse",
       "proof": {
         "proof": "router",
-        "ok": true,
-        "facts": {
-          "answer": "GREEN",
-          "seconds": 0.9,
-          "keys_used": 0
-        },
-        "seconds": 19.0
+        "ok": false,
+        "reason": "python3: Traceback (most recent call last): File \"/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/scripts/free_llm_adapter.py\", line 187, in _post_json with urllib.request.urlopen(request, timeout=timeout) as response: ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ File \" ... ine 193, in _post_json raise OSError(f\"http_{exc.code}:{raw[:200]}\") from exc OSError: http_429:{\"error\":{\"message\":\"1 key is paused by provider free limits and comes back in about 24 hours. Add keys from more providers in Keys.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"retryAtMs\"",
+        "seconds": 22.3
       }
     },
     {
@@ -84,7 +83,7 @@
           "different_frames": 62,
           "packets_unchanged": 62
         },
-        "seconds": 0.9
+        "seconds": 0.8
       }
     },
     {
@@ -100,7 +99,7 @@
           "frames": 24,
           "different_frames": 24
         },
-        "seconds": 5.8
+        "seconds": 6.3
       }
     },
     {
@@ -116,7 +115,7 @@
           "frames": 30,
           "different_frames": 30
         },
-        "seconds": 29.3
+        "seconds": 34.0
       }
     },
     {
@@ -132,7 +131,7 @@
           "frames": 60,
           "different_frames": 60
         },
-        "seconds": 61.5
+        "seconds": 59.9
       }
     },
     {
@@ -148,7 +147,7 @@
           "frames": 60,
           "different_frames": 60
         },
-        "seconds": 61.5
+        "seconds": 59.9
       }
     },
     {
@@ -170,9 +169,9 @@
             "sees",
             "the"
           ],
-          "last_word_ends": 2.147
+          "last_word_ends": 2.132
         },
-        "seconds": 134.3
+        "seconds": 138.6
       }
     },
     {
@@ -184,9 +183,9 @@
         "proof": "chatterbox",
         "ok": true,
         "facts": {
-          "speech_seconds": 2.16
+          "speech_seconds": 2.04
         },
-        "seconds": 181.7
+        "seconds": 195.2
       }
     },
     {
@@ -201,7 +200,7 @@
           "mcp_tools": 14,
           "picture_bytes": 41185
         },
-        "seconds": 17.0
+        "seconds": 16.3
       }
     },
     {
@@ -216,7 +215,7 @@
           "picture_bytes": 831,
           "gpu": false
         },
-        "seconds": 82.6
+        "seconds": 69.1
       }
     },
     {
@@ -231,7 +230,7 @@
           "read": "one,two",
           "websites_visited": 0
         },
-        "seconds": 1.2
+        "seconds": 3.4
       }
     },
     {
@@ -384,7 +383,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.0
+        "seconds": 6.9
       }
     },
     {
@@ -495,7 +494,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.0
+        "seconds": 6.9
       }
     },
     {
@@ -606,7 +605,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.0
+        "seconds": 6.9
       }
     },
     {
@@ -717,7 +716,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.0
+        "seconds": 6.9
       }
     },
     {
@@ -828,7 +827,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.0
+        "seconds": 6.9
       }
     },
     {
@@ -939,7 +938,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.0
+        "seconds": 6.9
       }
     },
     {
@@ -965,7 +964,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 30.3
+        "seconds": 10.1
       }
     },
     {
@@ -991,7 +990,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 30.3
+        "seconds": 10.1
       }
     },
     {
@@ -1017,7 +1016,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 30.3
+        "seconds": 10.1
       }
     },
     {
@@ -1043,7 +1042,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 30.3
+        "seconds": 10.1
       }
     },
     {
@@ -1069,7 +1068,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 30.3
+        "seconds": 10.1
       }
     },
     {
@@ -1095,7 +1094,7 @@
           ],
           "loudest_sample": 31914
         },
-        "seconds": 30.3
+        "seconds": 10.1
       }
     },
     {
@@ -1111,7 +1110,7 @@
           "frames": 48,
           "different_frames": 48
         },
-        "seconds": 31.6
+        "seconds": 30.8
       }
     },
     {
@@ -1234,7 +1233,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.0
+        "seconds": 6.9
       }
     },
     {
@@ -1345,7 +1344,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.0
+        "seconds": 6.9
       }
     },
     {
@@ -1456,7 +1455,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.0
+        "seconds": 6.9
       }
     },
     {
@@ -1567,7 +1566,7 @@
           ],
           "ui_ux_search_characters": 1666
         },
-        "seconds": 12.0
+        "seconds": 6.9
       }
     },
     {
@@ -1590,7 +1589,7 @@
           "colours_read_back": true,
           "resolve_was_open": false
         },
-        "seconds": 10.2
+        "seconds": 9.8
       }
     },
     {
@@ -1612,7 +1611,7 @@
           "voice": "KittenTTS",
           "heard_back": "The quiet mind sees every hidden door."
         },
-        "seconds": 157.4
+        "seconds": 126.2
       }
     },
     {
@@ -1643,13 +1642,31 @@
         "ok": true,
         "facts": {
           "turns": 1,
-          "seconds": 13.2,
-          "repaired": "def total(prices):\n    \"\"\"Return the sum of all numeric values in ``prices``.\n\n    The original implementation incorrectly omitted the first element by\n    slicing with ``prices[1:]``.  This caused th",
+          "seconds": 13.6,
+          "repaired": "\"\"\"Utility to compute the total of a list of numeric values.\n\nThe original implementation mistakenly sliced the input list with\n``prices[1:]`` which omitted the first element.  The accompanying test\ne",
           "keys_used": 0
         },
-        "seconds": 27.4
+        "seconds": 33.4
       }
+    },
+    {
+      "id": "freeai",
+      "name": "FreeAI coding agent (388 model listings, 63 providers)",
+      "status": "available",
+      "why": "free and no card, unlimited after a free sign-in; but its API needs the owner's own account token and some free providers may train on prompts, so scheduled agents do not call it, and no secret or private prompt ever goes to it",
+      "proof": {
+        "proof": "freeai",
+        "ok": false,
+        "reason": "freeai catalogue does not show the no-card promise",
+        "seconds": 0.3
+      }
+    },
+    {
+      "id": "digen",
+      "name": "Digen AI video agent and its Open Skills",
+      "status": "refused",
+      "why": "the skill texts are public and their techniques are adapted into Empire's own local skills, but running them on Digen costs credits after the signup allowance and free exports carry a watermark with no commercial rights, so no Empire video is made there"
     }
   ],
-  "ok": true
+  "ok": false
 }
