@@ -1547,3 +1547,42 @@ Imaandaar seema: yeh uploads data-loss risk khatam karte hain (ab in teeno ki pr
 
 **Percentage refresh:** asli **34.7%** vs likha **87.8%** (badlav nahi) • **duplicates % = 0%** (pre-upload SHIFT search exactly 3; post-upload exactly 9, har file ek hi copy) • **already-existing % = 100%** (uploads existing files ki shift copies hain, naya content nahi) • **verified % (is run ke checks) = 100%** — dono cloud Clean MD counts, boundary tool fresh run, pre/post Drive searches, 6 uploads ke size+md5 match, GO/sweep/AV/heartbeat fresh reads, CONTROL latest runs, §§1–4 recount. **Ek item pending hai** (7vi upload, upar saaf likha hai) — use Done nahi gina gaya.
 | 80 | Aakhri token notebook public se gaya: `ch2_iphone_oauth_token.ipynb` delete (allowlist relocation intent poora) — bachi 2 notebooks zinda nikli, nahi chhede | Teeno bachi colab notebooks ki fresh surety: `ch2_free_gpu_studio.ipynb` — blob backup `069fe82b` se SAME par **refs 12 jagah** (autopilot, configs, scripts, tests) → zinda, rakha. `ig_cinema_gpu_studio.ipynb` — blob SAME aur validator ke SCOPED_PATHS/control-plane/test mein referenced → zinda, rakha. **`ch2_iphone_oauth_token.ipynb` — blob `f1247873…` backup se SAME (bytes backup tar + git history mein surakshit, `git revert` se wapas), whole-tree refs sirf ek**: usi ka public-surface allowlist entry — aur entry ka apna reason kehta hai *"R2 bootstrap relocates the notebook to private storage"* — yeh PR wahi recorded intent poora karta hai: notebook delete (`BOOTSTRAP_REMOVABLE_PATHS` mein add, Run 34 lane) + allowlist entry surgical remove (JSON valid). §5 gate is file par: backup ✅ restore ✅ (51715078327) surety ✅ delete ✅ checker = CI absence. Local saboot: scope policy VALID, unittest (scoped validation + main audit + surface scan) OK, `public_surface_scan.py` **clean exit 0**. Clean MD cloud dobara verify: Drive exactly 1 (`1rOuahUcmEjPVha5nis78E3UZesalMEre`, 570,808 B, md5 `95b6d425…e7275`) + Dropbox exactly 1 (rev `016636ef…`, 570,808 B) — koi upload/duplicate nahi. Owner brief padha (13:27:03Z; Built 100 / Mission 48 / Running 89.5); GO 4/8 NOT_GIVEN `may_ask_owner=false` (08:34:20Z) haath se nahi badla; publish band (`publish_authorized=false`). Boundary tool fresh (Run 35 wala, ab repo mein): **SAME 133 / DIFF 9 / MISSING 1** badlav nahi (MISSING 1 = FB-FIRST-POST.mp4, private copy Run 27 mein hai). **Percentage refresh:** asli **34.7%** vs likha **87.8%** (§§1–4 unchanged, Run 28 recount carried); **duplicates % = 0%** (delete hai copy nahi); **already-existing % = 100%**; **verified % (is run) = 100%** (3-notebook surety greps + blob compare, allowlist context, Clean MD 1+1, local tests + scan, policy import). §§1–4 recount badla nahi: asli 34.7 / likha 87.8 | 2026-12-25 |
+
+### 9.10 Chat 3 (Video & Delivery) handoff — 2026-12-25 (Run 29)
+
+**Result: Video lane agent-side pending = NONE.** Owner-gated items exact neeche hain. Publish OFF (`config/owner-publish-lock.json` LOCKED, saare lanes `authorized:false`), free tier only. Owner GO sab agents se upar.
+
+| Area | Verified state (2026-12-25) | Saboot (exact) |
+|---|---|---|
+| Quality gates fail-closed | Readiness gates backup-held milestones honestly rokte hain (CH3/IG 80 IN_PROGRESS skeleton mein); CH1 control branding drift par BLOCKED (2 PNGs private backup mein). Fake pass nahi | Post-purge full suite 5,774 tests: 25 fail + 12 error mile, sab fix (commit `b641f2d9`); har failing file dobara green |
+| 60 fps (supersedes §2 ke Dec-23 "Missing" cells) | CH3 engine default 60; CH1 + IG-2.5D fps overrides; CH2 rig pilot 60 (V2 master 24 by design); FB: koi fps parameter nahi → honestly blocked, upconversion refuse | Commit `2549b68b` (113 tests): ffprobe + frame-distinctness measured pilots. Container metadata akela native 60 nahi gina gaya |
+| Awaaz / audio | CH1 voiceover + IG dialogue-mix tests green; kharab published takes unlist (views preserved) | Is run: fps60 + voiceover + AV-review + hygiene + inventory + wiring = **93 passed, 0 failed**. Unlist register: CH1 35/35 accounted, 13 fetch-verified Unlisted (2026-12-25) |
+| Harness / stall | 13 lanes: 11 fresh-pass (CH1/CH2/CH3/IG/FB produce + keepalive/snapshot/watchdog/token/autoupdate/control LIVE). 2 non-fresh by-design: CH1-publish (publish lock → approvals idle), TELEGRAM notify (schedule deliberately no-op until one-time grant — workflow header) | `state/workflow-heartbeat.json` (11/13, 84.6%) |
+
+**Tools/kits wired (exact counts aaj naape):** scripts **330** (Run 23 registry 328 = 244 live-referenced + 84 parse-verified; +2 naye), workflows **48**, test files **384** (Run 23: 381). Proof is run: hygiene gate + full inventory + one-roof wiring tests green; inventory regenerated is commit mein (`docs/FULL-INVENTORY.md`, `state/full-inventory.json`). Is run mein koi tool/kit delete ya duplicate nahi hua; skeleton wave-2 mein sirf media private backup gaya, code intact.
+
+**Workers exact — ek correction ke saath, zero gap files mein:**
+- Roster (`config/empire-322-agent-roster.json`): **322 roles**; har role par duty text (`plan_kaam`) + gates — **0 empty**; by_lane 50×5 + 72 trading = 322; backing 250 lane + 72 paper.
+- **200 = elastic workforce ceiling** (`config/agent-authority-matrix.json` totals) — ceiling hai, headcount nahi.
+- Channel teams (`config/channel-agent-teams.json`): 6 teams, **44 workers, har worker duty-bearing (0 missing)**. §3 table ka "46 kaam" **correct karke 44** likha gaya (verified 2026-12-25).
+- Registered bounded agents: **34** (12 runtime + 22 creative, `config/agent-registry.json` v2).
+
+**Skeleton (Video media):** wave-2 mein 75 tracked media git se hataye; repo mein ab exactly **6 kept-bound** media files. Verified backup: tar (81 files, sha256 `52aef2f7…bc74`), Drive `1BLFeXU3l0OMZ_lo5uH4xNz5unvpCKHf8` + Dropbox `/KHATTRI-EMPIRE-FREE-BACKUPS/GC-SKELETON81-20261225`, restore-check **0/81 mismatch**. Run 28 ka pending single upload (`state/ch3-frame-evidence/source-first-frame.jpg`) isi verified tar ke andar hai — Chat 2 use verify/close karega (loose SHIFT copy tabhi jab Gate A chain maange).
+
+**Owner-gated pending (exact — Video):**
+1. Publish GO — lock tab tak band jab tak owner GO na de.
+2. PR #883 merge — main history rewritten hai (branch base `c79dacdd` unrelated); `scoped-target-metadata` fail by design; **owner scope-pin only**, owner GO bina merge nahi.
+3. Unlist ref-guard main-only wapas — PR #883 merge ke turant baad (register `pending_honest`).
+4. TELEGRAM notify grant (one-time PR-comment-bound) — tab tak workflow schedule no-op.
+5. Facebook: Page binding + cleared clip + owner GO.
+6. `TAL_WpzGQSq` platform state (unavailable vs private) fetch se alag nahi hota — dono haal mein public nahi.
+
+**Chat 2 (Repo & Private) — exact next steps:**
+1. Run 28 pending close: `source-first-frame.jpg` skeleton81 tar (Drive+Dropbox) mein md5-verify karke §9.11 mein likho; loose SHIFT upload sirf tab jab Gate A chain maange.
+2. Gate A completion chain (quarantine → checker → history) Run 27/28 boundary notes ke hisaab se; history step tak instrument INCOMPLETE dikhayega — honest rahega.
+3. Skeleton kept-bound 6 ka justification + public/private boundary fresh run dobara verify karo.
+4. Phir handoff final 1 chat ko.
+
+**Final 1-chat map (4 → 3 → 2 → 1):** Chat 1 Agents & Master Brain DONE (commit `d8b6d004`, PR #881, coverage 376/376, dispatch 7/7) → Chat 3 Video & Delivery DONE agent-side (yeh section; commits `2549b68b`, `13db7a42`+`4aa844f7`, `b641f2d9`, yeh commit) → Chat 2 Repo & Private NEXT (upar wale steps) → Final 1 chat = consolidation sirf: final brief/audit regen, percentages, aur owner-gated list decision-ready (publish GO, PR #883 pin, FB binding, telegram grant). Koi nayi chat nahi, koi chat delete nahi; final chat par agent-side lane pending zero hona chahiye — bache to sirf upar wale owner-gated exact blockers.
+
+**Percentages (OWNER-BRIEF metrics, is run regen):** Built **100%** · Mission **58%** · Lane readiness NOT LIVE **84.6%** (11/13) · Cloud service image **100%**. (Is doc ke §§1–4 ka "asli 34.7%" Dec-24 setup-audit rows ka alag metric hai — denominator alag, historical record; mismatch nahi.)
