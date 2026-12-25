@@ -1,10 +1,10 @@
 {
  "schema": "OWNER_GO_READINESS_V1",
- "checked_at_utc": "2026-12-25T05:22:11+00:00",
+ "checked_at_utc": "2026-12-25T05:48:21+00:00",
  "go_record": "NOT_GIVEN",
  "ready": false,
  "may_ask_owner": false,
- "passed": 3,
+ "passed": 4,
  "total": 8,
  "checks": {
   "orchestrator_and_every_lane_live": {
@@ -14,11 +14,8 @@
    ]
   },
   "always_on_lanes_silent_under_3h": {
-   "ok": false,
-   "open": [
-    "KEEPALIVE=3.5h",
-    "AUTO-OPS=3.2h"
-   ]
+   "ok": true,
+   "open": []
   },
   "two_free_ai_providers_answered": {
    "ok": true,
