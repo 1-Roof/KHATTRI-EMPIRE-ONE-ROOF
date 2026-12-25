@@ -99,6 +99,11 @@
     ]
    ]
   },
+    "agent_handoff_gate": {
+      "kind": "run",
+      "args": [["--record"]],
+      "proves": "one canonical handoff overwritten in place in docs/EMPIRE-AUDIT-STATUS.md; no duplicate status file; content from verified state; publish OFF; 4->3->2 chat map"
+    },
     "agent_zero_leak_gate": {
       "kind": "run",
       "args": [["--record"]],

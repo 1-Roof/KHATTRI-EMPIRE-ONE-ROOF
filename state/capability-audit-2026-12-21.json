@@ -38,7 +38,7 @@
       "name": "Production, review, publishing gates",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "69 gate/lock modules present incl. quality_mandate_gate, publish_lock_publisher"
+      "evidence": "70 gate/lock modules present incl. quality_mandate_gate, publish_lock_publisher"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -46,7 +46,7 @@
       "name": "Guards against unsafe actions",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -182,7 +182,7 @@
       "name": "Verified agent handoffs",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 65x e.g. ch1_owner_control_handoff.py:2"
+      "evidence": "matched 104x e.g. ch1_owner_control_handoff.py:2"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -246,7 +246,7 @@
       "name": "Retesting after fixes",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_chhota_clean_verify.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_chhota_clean_verify.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -390,7 +390,7 @@
       "name": "Version history and preservation",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "git history intact: 57c0ca44 fix(zero-leak): bot self-scan galti fixed (planted control secret built dynamically, no contiguous credential literal in source); docstring reworded; detector literal acknowledged in public-surface-allowlist. Safety jaanch 5/5 restored, storage CLEAN, public_surface clean. Zero-leak 7/8 (0 real secret hits; 1 honest owner-gated media gap, fail-closed)."
+      "evidence": "git history intact: b13db07d fix(master-brain): wire agent_zero_leak_gate into coverage map (governance_policy: zero_leak|leak token). Coverage 374->375/375, dispatch 7/7 PASS, zero binding gaps. Own new-bot galti caught + fixed."
     },
     {
       "checklist": "CHECKLIST-1",
@@ -550,7 +550,7 @@
       "name": "Detection and recovery of stuck work",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 151x e.g. autonomous_unlist_quorum.py:182"
+      "evidence": "matched 154x e.g. autonomous_unlist_quorum.py:182"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -702,7 +702,7 @@
       "name": "Timeouts for hanging actions",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 391x e.g. archive_provenance_gate.py:25"
+      "evidence": "matched 392x e.g. archive_provenance_gate.py:25"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -726,7 +726,7 @@
       "name": "Controlled concurrency",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 1806x e.g. agent_authority_gate.py:5"
+      "evidence": "matched 1815x e.g. agent_authority_gate.py:5"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -766,7 +766,7 @@
       "name": "Recovery from failed deployments/interrupted sync",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 113x e.g. build_master_workboard.py:40"
+      "evidence": "matched 114x e.g. build_master_workboard.py:40"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -838,7 +838,7 @@
       "name": "Tests for changed + related paths",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.18s"
+      "evidence": "pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.31s"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -862,7 +862,7 @@
       "name": "Verification after deployment",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_chhota_clean_verify.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_chhota_clean_verify.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-2",

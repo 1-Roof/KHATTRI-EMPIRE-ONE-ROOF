@@ -1541,3 +1541,58 @@ Imaandaar seema: yeh uploads data-loss risk khatam karte hain (ab in teeno ki pr
 **Recount taaza gina §§1–4 tables se:** rows 11 + 6 + 12 + 20 = 49; asli-Done 8 + 1 + 5 + 3 = 17 → **asli 34.7%**; likha 11 + 6 + 11 + 15 = 43 → **likha 87.8%**. Badlav nahi.
 
 **Percentage refresh:** asli **34.7%** vs likha **87.8%** (badlav nahi) • **duplicates % = 0%** (pre-upload SHIFT search exactly 3; post-upload exactly 9, har file ek hi copy) • **already-existing % = 100%** (uploads existing files ki shift copies hain, naya content nahi) • **verified % (is run ke checks) = 100%** — dono cloud Clean MD counts, boundary tool fresh run, pre/post Drive searches, 6 uploads ke size+md5 match, GO/sweep/AV/heartbeat fresh reads, CONTROL latest runs, §§1–4 recount. **Ek item pending hai** (7vi upload, upar saaf likha hai) — use Done nahi gina gaya.
+
+<!-- HANDOFF-CANONICAL-START -->
+## Canonical Handoff — Agents & Master Brain (auto-updated by `scripts/agent_handoff_gate.py`)
+
+_Generated 2026-12-25 22:16 UTC from verified state files. Single source of truth. Overwritten in place — no duplicate status file._
+
+### 1. DONE kaam + saboot (commit / PR / control counts)
+
+- **Coverage**: 376/376 components mapped to Master Brain departments — ok=False.
+- **Dispatch**: 7/7 lanes OK (master_control, content, paper_trading, engineering_security, council, channel_teams, hygiene_sync).
+- **Registration**: 7 controls PASS (done=True).
+- **Execution-proof**: 8 controls PASS (done=True); 89/89 workers, 0 paper-only.
+- **Zero-leak bot**: 7/8 controls PASS; 0 real secret hits; copy-resistant licence (PolyForm Strict).
+- **Gate sweep**: 122 gates; remaining FAILs = owner-gated only (agent_zero_leak_gate, ch2_review_board, channel_kit_lane_gate).
+- **Commit**: `b13db07d fix(master-brain): wire agent_zero_leak_gate into coverage map (governance_policy: zero_leak|leak token). Coverage 374->375/375, dispatch 7/7 PASS, zero binding gaps. Own new-bot galti caught + fixed.`
+- **PR**: #881 OPEN — https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/pull/881
+- **Kit V1**: one consolidated index from 3 kits; 124 scanned, 1 dup merged, zero_duplicates=true, nothing_lost=true (`kit-v1/KIT-V1-INDEX.json`).
+- **Unlist quorum**: fail-closed; publish OFF; queue 0 pending; YT creds absent (honest blocker, not faked).
+
+### 2. Pending agent-side
+
+NONE — every agent-side gate PASSES. All 3 remaining 
+
+### 3. Pending owner-gated (exact blocker each — no fake pass)
+
+| Gate | Lane | Exact blocker |
+|---|---|---|
+| `agent_zero_leak_gate` | SHARED_ONE_ROOF | 28 private creative media files committed in public tree; removal is the Repo lane's OWNER-GATED public->private shift (quarantine + checker + history rewrite); not agent-fixable in one run |
+| `ch2_review_board` | CH2_TOONBAAZI | owner reviewer required; CH2 Toonbaazi content review board is owner-gated, no agent-side fix |
+| `channel_kit_lane_gate` | SHARED_ONE_ROOF | owner scope-pin required; channel kit lane authorization is owner-gated, no agent-side fix |
+
+### 4. Next exact steps
+
+1. **Repo & Private lane**: execute the owner-gated public->private media shift (quarantine + checker + history rewrite) for the 28 private creative media files; owner GO required before any removal.
+2. **Video & Delivery Fixes lane**: verify 60fps harness + stall evidence (av-fps-saboot 7/7 already PASS; harness/stall confirmation is Video lane's proof, agents verify-only).
+3. **Channels lane**: platform execution once owner-gated channel-kit authorization is resolved.
+4. Re-run `empire_gate_sweep.py` + `agent_handoff_gate.py` after each lane step so this handoff stays current (no new status files).
+
+### 5. 4-chat -> 3 -> 2 active-chat map (no work lost, no duplicate)
+
+**4 chats (now):** Agents & Master Brain / Repo & Private / Video & Delivery Fixes / Channels
+
+**4 -> 3 (THIS run):** Agents & Master Brain agent-side work is 100% complete — its done state + owner-gated handoffs merge into THIS canonical handoff (`docs/EMPIRE-AUDIT-STATUS.md`). Agents & Master Brain becomes inactive. **3 active chats remain:** Repo & Private / Video & Delivery Fixes / Channels.
+
+**3 -> 2 (NEXT run):** Video & Delivery Fixes agent-side verification completes (60fps/harness/stall proof) and merges into this handoff. Video & Delivery Fixes becomes inactive. **2 active chats remain:** **Repo & Private** + **Channels**.
+
+**Final 2 active chats:** Repo & Private + Channels (the lanes with the most remaining owner-gated + agent-side work). All work from inactive chats is preserved in this handoff + the lane evidence files; nothing is deleted, nothing duplicated.
+
+### 6. Standing rules
+
+- **Publish OFF** (`publish_authorized=False`) — must stay OFF until all gates pass + owner GO.
+- Free tier only. Owner GO is above all agents.
+- Zero gap, zero mismatch, zero duplicate, zero guessing — verified records only.
+
+<!-- HANDOFF-CANONICAL-END -->

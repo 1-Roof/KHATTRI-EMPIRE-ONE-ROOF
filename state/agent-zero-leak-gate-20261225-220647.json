@@ -1,0 +1,163 @@
+{
+  "controls": [
+    {
+      "detail": {
+        "planted_pattern": "github_pat",
+        "real_hits_found": 1,
+        "scanner_caught_real": true
+      },
+      "gate_id": "scanner_effective",
+      "ok": true
+    },
+    {
+      "detail": {
+        "clean_hits": 0
+      },
+      "gate_id": "scanner_no_false_positive",
+      "ok": true
+    },
+    {
+      "detail": {
+        "files_scanned": 1794,
+        "real_hit_examples": [],
+        "real_hits": 0
+      },
+      "gate_id": "repo_secrets_clean",
+      "ok": true
+    },
+    {
+      "detail": {
+        "all_in_detection_context": true,
+        "context_kinds": [
+          "detection_call",
+          "marker_list",
+          "tests_dir"
+        ],
+        "examples": [
+          {
+            "file": "kit-source-v11.23/app/scripts/secret_firewall.py",
+            "kind": "detection_call",
+            "pattern": "private_key_block"
+          },
+          {
+            "file": "main.py",
+            "kind": "marker_list",
+            "pattern": "private_key_block"
+          },
+          {
+            "file": "main.py",
+            "kind": "marker_list",
+            "pattern": "private_key_block"
+          },
+          {
+            "file": "main.py",
+            "kind": "marker_list",
+            "pattern": "private_key_block"
+          },
+          {
+            "file": "main.py",
+            "kind": "marker_list",
+            "pattern": "private_key_block"
+          }
+        ],
+        "test_vector_hits": 12
+      },
+      "gate_id": "test_vectors_documented",
+      "ok": true
+    },
+    {
+      "detail": {
+        ".env_gitignored": true,
+        "allowed_template": ".env.example",
+        "real_env_tracked": []
+      },
+      "gate_id": "env_not_committed",
+      "ok": true
+    },
+    {
+      "detail": {
+        "real_creds_found": 0,
+        "vault_files_checked": [
+          "autopilot/pillar_secret_vault.py",
+          "autopilot/secret_vault.py",
+          "kit-source-v11.23/app/autopilot/secret_vault.py",
+          "tests/test_pillar_secret_vault.py",
+          "tests/test_secret_vault.py"
+        ]
+      },
+      "gate_id": "private_vault_no_real_creds",
+      "ok": true
+    },
+    {
+      "detail": {
+        "copy_resistant": true,
+        "is_polyform_strict": true,
+        "licence_present": true,
+        "version": "1.0.0"
+      },
+      "gate_id": "copy_resistant_licence",
+      "ok": true
+    },
+    {
+      "detail": {
+        "blocker": "private creative media committed in public tree; removal is the Repo lane's OWNER-GATED public->private shift (quarantine + checker + history rewrite) \u2014 not agent-fixable in one run; reported fail-closed, not faked",
+        "media_count": 28,
+        "media_gap_present": true,
+        "note": "vault/credential content must be zero; private creative media is a known owner-gated gap",
+        "private_accounting_files_tracked": [],
+        "private_creative_media_tracked": [
+          "ch3/production/rendered/CH3-DAILY-LATEST.mp4",
+          "facebook/production/rendered/FB-FIRST-POST.mp4",
+          "instagram/production/keyframes/ig-nostalgia-powercut-01/d1.mp3",
+          "instagram/production/keyframes/ig-nostalgia-powercut-01/d2.mp3",
+          "instagram/production/keyframes/ig-nostalgia-powercut-01/d3.mp3",
+          "instagram/production/keyframes/ig-relation-lastseat-01/d1.mp3",
+          "instagram/production/keyframes/ig-relation-lastseat-01/d2.mp3",
+          "instagram/production/keyframes/ig-relation-lastseat-01/d3.mp3",
+          "instagram/production/rendered/IG-DAILY-LATEST.mp4",
+          "toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
+          "toonbaazi/output/tb-s01e01/tb-s01e01-sample-20s-RELEASE.mp4",
+          "toonbaazi/production/episodes/tb-s01e01/table-read-samples/S01-001.mp3",
+          "toonbaazi/production/episodes/tb-s01e01/table-read-samples/S02-003.mp3",
+          "toonbaazi/production/episodes/tb-s01e01/table-read-samples/S02-004.mp3",
+          "toonbaazi/production/episodes/tb-s01e01/table-read-samples/S03-001.mp3",
+          "toonbaazi/production/episodes/tb-s01e01/table-read-samples/S03-005.mp3",
+          "toonbaazi/production/episodes/tb-s01e01/table-read-samples/S08-001.mp3",
+          "toonbaazi/production/episodes/tb-s01e01/table-read-samples/S11-001.mp3",
+          "toonbaazi/production/episodes/tb-s01e01/table-read-samples/S11-003.mp3",
+          "toonbaazi/production/episodes/tb-s01e01/voice-auditions/PROFESSOR-voice02-audition.mp3",
+          "toonbaazi/production/episodes/tb-s01e01/voice-auditions/PROFESSOR-voice03-audition.mp3",
+          "toonbaazi/production/episodes/tb-s01e01/voice-auditions/PROFESSOR-voice04-audition.mp3",
+          "toonbaazi/production/episodes/tb-s01e01/voice-auditions/PROFESSOR-voice05-audition.mp3",
+          "toonbaazi/production/episodes/tb-s01e01/voice-auditions/PROFESSOR-voice08-audition.mp3",
+          "toonbaazi/production/episodes/tb-s01e01/voice-references/GOLU-voice22-locked.mp3",
+          "toonbaazi/production/episodes/tb-s01e01/voice-references/KHATTRI-voice25-locked.mp3",
+          "toonbaazi/production/episodes/tb-s01e01/voice-references/PROFESSOR-voice08-locked.mp3",
+          "toonbaazi/production/episodes/tb-s01e01/voice-references/ROCKY-voice55-locked.mp3"
+        ],
+        "vault_content_clean": true,
+        "vault_credential_files_tracked": []
+      },
+      "gate_id": "drive_private_not_committed",
+      "ok": false
+    }
+  ],
+  "failures": [
+    "drive_private_not_committed: {\"vault_credential_files_tracked\": [], \"private_accounting_files_tracked\": [], \"vault_content_clean\": true, \"private_creative_media_tracked\": [\"ch3/production/rendered/CH3-DAILY-LATEST.mp4\", \"facebook/production/rendered/FB-FIRST-POST.mp4\","
+  ],
+  "lane": "agents_master_brain",
+  "lead": "agent_zero_leak_gate",
+  "ok": false,
+  "run_at": "2026-12-25T22:06:47.967541+00:00",
+  "schema": "AGENT_ZERO_LEAK_GATE_V1",
+  "state": "LEAK_OR_GAP_FOUND",
+  "summary": {
+    "controls_passed_count": 7,
+    "controls_total": 8,
+    "files_scanned": 1794,
+    "ok": false,
+    "real_secret_hits": 0,
+    "result": "LEAK_OR_GAP_FOUND",
+    "truth": "A real leak, gap or missing proof was found \u2014 fail-closed, not clean."
+  }
+}
