@@ -1,21 +1,21 @@
 {
   "found": 120,
   "counts": {
-    "PASS": 86,
-    "FAIL": 3,
+    "PASS": 87,
+    "FAIL": 2,
     "UNWIRED": 0,
     "ELSEWHERE": 16,
     "RETIRED": 4,
     "TOOL": 11
   },
   "all_pass": false,
-  "fix_applied": "storage_hygiene_gate cleaned (FAIL 4 -> 3); prior unshallow fixed 4 history gates",
+  "fix_applied": "free_local_preflight: installed pytest to git-ignored /tmp + user-site .pth (PASS 532 passed,4 skipped,791 subtests + worker PASS); storage_hygiene_gate re-cleaned",
   "fixed_gates": [
+    "free_local_preflight",
     "storage_hygiene_gate"
   ],
-  "remaining_fails_are_content_or_test_blockers": [
+  "remaining_fails_are_content_blockers": [
     "ch2_review_board",
-    "channel_kit_lane_gate",
-    "free_local_preflight"
+    "channel_kit_lane_gate"
   ]
 }
