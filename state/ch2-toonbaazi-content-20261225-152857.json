@@ -1,0 +1,92 @@
+{
+  "schema": "KHATTRI_CH2_TOONBAAZI_REFERENCE_QUALITY_V1",
+  "generated_at_utc": "2026-12-25T15:28:57+00:00",
+  "ok": false,
+  "done": false,
+  "framework_complete": true,
+  "copy_policy": "FORBIDDEN",
+  "framework": {
+    "channel": "CH2 Toonbaazi",
+    "references": {
+      "HardToonz": "https://youtube.com/@hardtoonz22",
+      "battlegroundsmobile_in": "https://youtube.com/@battlegroundsmobile_in"
+    },
+    "reference_quality_bar": {
+      "hardtoonz": [
+        "toon_animation_fluidity_and_rig_cleanliness",
+        "character_design_distinctness_and_consistency",
+        "story_cliffhanger_pacing_per_episode",
+        "voice_characterization_and_emotional_range",
+        "retention_hook_in_first_30_seconds"
+      ],
+      "battlegroundsmobile_in": [
+        "high_energy_editing_and_cut_density",
+        "narration_punch_and_sound_design_impact",
+        "visual_spectacle_and_motion_composition",
+        "short_form_retention_loop_discipline",
+        "audience_engagement_and_call_backs"
+      ]
+    },
+    "original_script_beats": [
+      "hook_0_30s: current-moment comedy sting + character in trouble (retention opener)",
+      "setup_beat: establish Golu + supporting cast in a relatable Hinglish situation",
+      "escalation_beat: stakes rise with a comedic twist, character tries a plan",
+      "midpoint_cliffhanger: plan backfires, leaves a hook that pulls to next beat",
+      "payoff_beat: original resolution with a punchline, NOT copied from reference",
+      "tail_callback: tie back to the opening sting for a retention loop"
+    ],
+    "original_story_arc": [
+      "character_consistency: Golu's voice, motivations and relationships stay stable across episodes",
+      "episodic_cliffhanger: each episode ends on an unresolved hook that pays off later",
+      "original_plot: story beats are original Toonbaazi, never transcribed from HardToonz",
+      "tone_discipline: dark-comedy Hinglish tone, clean viseme timing, no borrowed dialogue"
+    ],
+    "original_awaaz_direction": [
+      "voice_casting: distinct original voice for Golu + each supporting character",
+      "emotional_range: comedy timing, surprise, warmth — original delivery, not copied",
+      "clear_viseme: clean lip-sync timing for 2D/2.5D animation",
+      "narration_punch: Hinglish narration with energy, original lines only"
+    ],
+    "original_creation_rules": [
+      "absorb_quality_not_content: reference ka QUALITY seekhna hai, content nahi copy karna",
+      "no_transcribe_no_reproduce: HardToonz/BGMI ka koi dialog/shot/scene reproduction nahi",
+      "original_assets_only: apna original Toonbaazi banao, reference assets reuse nahi",
+      "own_voice_own_story: apni story, apni awaaz, apni style mein banao"
+    ],
+    "copy_policy": "FORBIDDEN",
+    "script_beats_count": 6,
+    "story_arc_count": 4,
+    "awaaz_direction_count": 4
+  },
+  "controls_wired": [
+    "ch2_control_gate",
+    "ch2_prevoice_board_gate",
+    "ch2_quality_gate_runner",
+    "ch2_review_board"
+  ],
+  "controls_passed": [
+    "ch2_prevoice_board_gate"
+  ],
+  "controls_failed": [
+    "ch2_control_gate",
+    "ch2_quality_gate_runner",
+    "ch2_review_board"
+  ],
+  "controls_total": 4,
+  "controls_passed_count": 1,
+  "fetch_state": {
+    "third_party_stream_downloaded": false,
+    "captions_downloaded": false,
+    "frames_extracted": false,
+    "note": "Reference QUALITY absorbed structurally; live watching is owner-gated."
+  },
+  "honesty_boundaries": {
+    "downloads_third_party_stream": false,
+    "claims_references_watched": false,
+    "authorizes_publish": false,
+    "permits_copy": false,
+    "gate_skipped": false
+  },
+  "truth": "CH2 Toonbaazi original content framework (script/story/awaaz) calibrated to the HardToonz + BGMI reference quality bar. Copy FORBIDDEN. done=true only when framework is complete and every wired CH2 quality gate passes.",
+  "content_sha256": "0eb771bb4e6f13da80981494d1b6aaf0deabfadfced6ef03c6b28adb3d501b4c"
+}
