@@ -167,14 +167,14 @@ Owner → AI brain / assistant → orchestrator → agents.
 - [x] **Checker alag** — fresh packet pass (Run 33) + is PR ki CI absence-check (Run 34). Purana 'baaki' note: Run 22: poore tracked tree par `git grep` se 10/10 candidates ke references 0 (status doc chhod kar) — repo-side absence-safety saboot poora; CI absence-check (scoped-pr + full-tests) delete wale gated PR par hoga
 - [x] **Owner GO rule update** — 25 Dec 2026 (Run 21): owner ne kaha — delete verified hote hi agents khud karein, alag GO ka wait nahi, alag se mat poochho. Shartein waise hi laagu: fresh backup + restore test + surety + quarantine + alag checker. Quarantine aur checker abhi baaki hain, isliye final delete pending
 
-Kuch delete nahi hua. `AGENTS.md` = `CLAUDE.md` aur CH3 ke 2 draft jaan-boojh kar ek jaise hain, inhe safai mein mat ginna.
+Repo-side kuch delete nahi hua (gated PR flow baaki hai); cloud extras rows 3-4 mein 2026-12-25 ko recoverable trash ho gaye. `AGENTS.md` = `CLAUDE.md` aur CH3 ke 2 draft jaan-boojh kar ek jaise hain, inhe safai mein mat ginna.
 
 | # | Duplicate | Asli copy | Extra copy | Fresh backup | Guarantee surety | Quarantine | Checker | Owner GO | Final delete |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | CH3 banner | `channel-kits/ch3/branding/channel-banner.png` | `proposed-banners/deeptrace-premium-banner.png` | Haan | Hash barabar | Nahi | Nahi | Nahi | Pending |
 | 2 | PROFESSOR voice08 | `…/voice-references/PROFESSOR-voice08-locked.mp3` | `…/voice-auditions/PROFESSOR-voice08-audition.mp3` | Haan | Hash barabar; audition record bhi hai | Nahi | Nahi | Nahi | Pending |
-| 3 | Drive EP01 + 20 s sample | Drive folder `1ps0u7SJSpErgdK3UhVO7trSQ6H3bGS3v` | Drive sync folder `1uq4h_nQxzrhWU5opYs84MmPjQVOyVSyw` | Haan (repo tar mein) | Sync ne dobara banayi | Nahi | Nahi | Nahi | Pending |
-| 4 | Dropbox EP01 + 20 s sample | `/KHATTRI-EMPIRE-ONE-ROOF` | `/Apps/1-Roof/KHATTRI-EMPIRE-ONE-ROOF` | Haan (repo tar mein) | Sync ne dobara banayi | Nahi | Nahi | Nahi | Pending |
+| 3 | Drive EP01 + 20 s sample | Drive folder `1ps0u7SJSpErgdK3UhVO7trSQ6H3bGS3v` | Drive sync folder `1uq4h_nQxzrhWU5opYs84MmPjQVOyVSyw` | Haan (repo tar mein) | Sync ne dobara banayi; md5 canonical se barabar | Haan (cloud trash 2026-12-25, recoverable) | Haan (post-verify: sync folder 0 active, canonical 8 files md5 same) | Haan (25 Dec rule) | Done (cloud trash; sync dobara bana sakta hai) |
+| 4 | Dropbox EP01 + 20 s sample | `/KHATTRI-EMPIRE-ONE-ROOF` | `/Apps/1-Roof/KHATTRI-EMPIRE-ONE-ROOF` | Haan (repo tar mein) | Sync ne dobara banayi; content_hash canonical se barabar | Haan (Dropbox trash 2026-12-25, recoverable 30d) | Haan (post-verify: app folder 0 entries, canonical hashes same) | Haan (25 Dec rule) | Done (cloud trash; sync dobara bana sakta hai) |
 
 ### Teen list (2026-12-24)
 

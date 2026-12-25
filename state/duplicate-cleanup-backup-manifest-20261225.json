@@ -1,0 +1,139 @@
+{
+  "schema": "ONE_ROOF_DUPLICATE_CLEANUP_BACKUP_V1",
+  "created_at_utc": "2026-12-25T15:42:57+00:00",
+  "owner_order": "Duplicate safai karo, backup ke baad. Asli kabhi mat hatao, sirf extra copy hatao. (owner order 2026-12-23; rule update 2026-12-25: delete verified hote hi agents khud karein, alag GO ka wait nahi)",
+  "policy": "Backup verified before deletion; recoverable trash only; never permanent purge; canonical originals untouched; repo gated-flow duplicates (EMPIRE-AUDIT-STATUS rows 1-2) untouched pending gated PR",
+  "backup_verified": {
+    "dropbox_folder": "/KHATTRI-EMPIRE-FREE-BACKUPS/DUPLICATE-CLEANUP-BACKUP-20261223",
+    "verified_at_utc": "2026-12-25T15:42:57+00:00",
+    "note": "Re-listed this session before any deletion; both mp4 backups intact with hashes matching the 2026-12-23 manifest",
+    "files": [
+      {
+        "name": "Apps-1-Roof-sample-20s-RELEASE.mp4",
+        "id": "id:n8Xhts0JH7UAAAAAAAAFag",
+        "rev": "016634926ebd580000000033cc3ff71",
+        "size_bytes": 10089558,
+        "content_hash": "3c67ae20ba9c461ce26ecfa4858d51370e987ec1631815855fd9f18cdc6be173"
+      },
+      {
+        "name": "Apps-1-Roof-EP01-PREVIEW-RELEASE.mp4",
+        "id": "id:n8Xhts0JH7UAAAAAAAAFaw",
+        "rev": "016634926f13ae1000000033cc3ff71",
+        "size_bytes": 36626993,
+        "content_hash": "7e5a35c0810cc4d32a6b8dfef35f1f7c877d163b0a0a04ad96d0319f43ad67ff"
+      },
+      {
+        "name": "BACKUP-MANIFEST-20261223.json",
+        "id": "id:n8Xhts0JH7UAAAAAAAAFbA",
+        "size_bytes": 5688
+      }
+    ]
+  },
+  "canonical_originals_preserved": {
+    "google_drive": {
+      "folder_name": "KHATTRI-EMPIRE-ONE-ROOF",
+      "folder_id": "1ps0u7SJSpErgdK3UhVO7trSQ6H3bGS3v",
+      "files": [
+        {
+          "name": "tb-s01e01-sample-20s-RELEASE.mp4",
+          "id": "1csyuHztD2rpd1LzJORrtM-10ps3qpL3s",
+          "md5_checksum": "4b60ca91d46d4e39a2f8e41fcc380bae",
+          "size_bytes": 10089558
+        },
+        {
+          "name": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
+          "id": "12tojinw8j78XGBlR2VYUMQEBzDCpS6cW",
+          "md5_checksum": "094c2f34cc81aee30d5217193528d611",
+          "size_bytes": 36626993
+        }
+      ]
+    },
+    "dropbox": {
+      "folder_path": "/KHATTRI-EMPIRE-ONE-ROOF",
+      "files": [
+        {
+          "name": "tb-s01e01-sample-20s-RELEASE.mp4",
+          "id": "id:n8Xhts0JH7UAAAAAAAAFZA",
+          "rev": "0166341222c0cd3000000033cc3ff71",
+          "content_hash": "3c67ae20ba9c461ce26ecfa4858d51370e987ec1631815855fd9f18cdc6be173"
+        },
+        {
+          "name": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
+          "id": "id:n8Xhts0JH7UAAAAAAAAFZQ",
+          "rev": "016634122809771000000033cc3ff71",
+          "content_hash": "7e5a35c0810cc4d32a6b8dfef35f1f7c877d163b0a0a04ad96d0319f43ad67ff"
+        }
+      ]
+    }
+  },
+  "extra_copies_targeted": [
+    {
+      "provider": "google_drive",
+      "folder": "KHATTRI-EMPIRE-ONE-ROOF-AUTO-SYNC",
+      "folder_id": "1uq4h_nQxzrhWU5opYs84MmPjQVOyVSyw",
+      "name": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
+      "id": "1vPQS09lq-qVXF65gt86x759plCzm--2h",
+      "size_bytes": 36626993,
+      "md5_checksum": "094c2f34cc81aee30d5217193528d611",
+      "identity_proof": "md5 == canonical Drive md5",
+      "modified_time": "2026-12-23T13:42:48.626Z",
+      "action": "trashed (recoverable)"
+    },
+    {
+      "provider": "google_drive",
+      "folder": "KHATTRI-EMPIRE-ONE-ROOF-AUTO-SYNC",
+      "folder_id": "1uq4h_nQxzrhWU5opYs84MmPjQVOyVSyw",
+      "name": "tb-s01e01-sample-20s-RELEASE.mp4",
+      "id": "17MzehmrtZrTJ46JCSHF2lGofgh_Vztxc",
+      "size_bytes": 10089558,
+      "md5_checksum": "4b60ca91d46d4e39a2f8e41fcc380bae",
+      "identity_proof": "md5 == canonical Drive md5",
+      "modified_time": "2026-12-23T13:42:45.616Z",
+      "action": "trashed (recoverable)"
+    },
+    {
+      "provider": "dropbox",
+      "path": "/Apps/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
+      "size_bytes": 36626993,
+      "content_hash": "7e5a35c0810cc4d32a6b8dfef35f1f7c877d163b0a0a04ad96d0319f43ad67ff",
+      "identity_proof": "content_hash == canonical Dropbox content_hash",
+      "rev": "016634dd4f440be0000000356bccaa1",
+      "action": "deleted to Dropbox trash (recoverable 30 days)"
+    },
+    {
+      "provider": "dropbox",
+      "path": "/Apps/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/tb-s01e01-sample-20s-RELEASE.mp4",
+      "size_bytes": 10089558,
+      "content_hash": "3c67ae20ba9c461ce26ecfa4858d51370e987ec1631815855fd9f18cdc6be173",
+      "identity_proof": "content_hash == canonical Dropbox content_hash",
+      "rev": "016634dd50cc1cc0000000356bccaa1",
+      "action": "deleted to Dropbox trash (recoverable 30 days)"
+    }
+  ],
+  "ambiguous_duplicates_left_untouched": [
+    {
+      "provider": "google_drive",
+      "name": "voiceover_sample_script1.mp3",
+      "size_bytes": 138780,
+      "sha256": "a88622ab2c0fcff89f9b79f204695b7e62d661356c7f674a89a1f24fcb739d07",
+      "reason": "Two legacy folders with no canonical original designation; preserving provenance (unchanged from the 2026-12-23 call)"
+    }
+  ],
+  "repo_side_left_pending_gated_pr": [
+    "docs/EMPIRE-AUDIT-STATUS.md row 1: proposed-banners/deeptrace-premium-banner.png (hash-verified twin of channel-kits/ch3/branding/channel-banner.png) \u2014 repo final delete waits for the gated delete PR + CI absence-check per the doc's own flow",
+    "docs/EMPIRE-AUDIT-STATUS.md row 2: PROFESSOR voice08 audition copy \u2014 voice-gate bound paths, untouched",
+    "delete-verified list (proposed-dps/deeptrace-premium-dp.png, image-search unused photos) \u2014 same gated PR flow"
+  ],
+  "sync_refill_note": "Auto-sync re-created the Drive AUTO-SYNC and Dropbox App-folder extras on 2026-12-23 after the first safai (20261223 manifest post_action showed 0 active). It may refill again; canonical folders are the safeguard and repeat safai is hash-verified each time.",
+  "restore_instructions": "Drive: untrash_file by id. Dropbox: restore from trash within 30 days, or copy from canonical /KHATTRI-EMPIRE-ONE-ROOF or the FREE-BACKUPS folder listed above.",
+  "post_action_verified_at_utc": "2026-12-25T15:42:57+00:00",
+  "post_action_verification": {
+    "drive_auto_sync_active_files": 0,
+    "dropbox_app_folder_active_files": 0,
+    "drive_canonical_files": 8,
+    "drive_canonical_md5_unchanged": true,
+    "dropbox_canonical_content_hash_unchanged": true,
+    "dropbox_canonical_revs_unchanged": true,
+    "backup_folder_intact": true
+  }
+}
