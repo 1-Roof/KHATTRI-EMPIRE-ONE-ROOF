@@ -1,42 +1,42 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "7a3d07230d13",
-  "edition_index": 99,
-  "title": "Giant galaxies may grow in popcorn-like bursts, radio images suggest #Shorts",
-  "source_headline": "Giant galaxies may grow in popcorn-like bursts, radio images suggest",
-  "source_domain": "PHYS.ORG",
+  "topic_id": "fbd0af55f6c5",
+  "edition_index": 100,
+  "title": "Euclid lays the foundation for its best-ever 3D map of the Universe #Shorts",
+  "source_headline": "Euclid lays the foundation for its best-ever 3D map of the Universe",
+  "source_domain": "ESA.INT",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-25T16:28:44+00:00",
+  "generated_at": "2026-12-25T18:43:01+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "If you could drift past Earth, would you see: Giant galaxies may grow in popcorn-like bursts, radio images suggest?",
-  "logline": "AI-assisted Starlit Beyond Orbit story based on primary-source reporting from Phys.org on: Giant galaxies may grow in popcorn-like bursts, radio images suggest. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "If you could drift past Earth, would you see: Giant galaxies may grow in popcorn-like bursts, radio images suggest?\n\nAn international team of astronomers, led by emeritus professor George Miley of Leiden Observatory, has discovered that large galaxies grow in bursts. In a paper published in Astronomy & Astrophysics, they compare these growth spurts to popcorn popping.\n\nSource: https://phys.org/news/2026-12-giant-galaxies-popcorn-radio-images.html\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
+  "hook": "What is the dark sky telling you: Euclid lays the foundation for its best-ever 3D map of the Universe?",
+  "logline": "AI-assisted Starlit Beyond Orbit story based on primary-source reporting from ESA on: Euclid lays the foundation for its best-ever 3D map of the Universe. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What is the dark sky telling you: Euclid lays the foundation for its best-ever 3D map of the Universe?\n\nThe European Space Agency’s Euclid mission has released its first major batch of data. With this release, which captures the light of more than a billion objects and covers an area of sky as big as 9500 full Moons, ESA’s dark Universe detective lays the foundation for its largest-ever 3D map of the cosmos.\n\nSource: https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-lays-the-foundation-for-its-best-ever-3d-map-of-the-universe\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "Giant galaxies may grow in popcorn-like bursts, radio images suggest #Shorts",
-    "hook": "If you could drift past Earth, would you see: Giant galaxies may grow in popcorn-like bursts, radio images suggest?",
-    "caption": "If you could drift past Earth, would you see: Giant galaxies may grow in popcorn-like bursts, radio images suggest?\n\nAn international team of astronomers, led by emeritus professor George Miley of Leiden Observatory, has discovered that large galaxies grow in bursts. In a paper published in Astronomy & Astrophysics, they compare these growth spurts to popcorn popping.\n\nSource: https://phys.org/news/2026-12-giant-galaxies-popcorn-radio-images.html\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "galaxies",
+    "seo_title": "Euclid lays the foundation for its best-ever 3D map of the Universe #Shorts",
+    "hook": "What is the dark sky telling you: Euclid lays the foundation for its best-ever 3D map of the Universe?",
+    "caption": "What is the dark sky telling you: Euclid lays the foundation for its best-ever 3D map of the Universe?\n\nThe European Space Agency’s Euclid mission has released its first major batch of data. With this release, which captures the light of more than a billion objects and covers an area of sky as big as 9500 full Moons, ESA’s dark Universe detective lays the foundation for its largest-ever 3D map of the cosmos.\n\nSource: https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-lays-the-foundation-for-its-best-ever-3d-map-of-the-universe\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Euclid",
     "search_terms": [
-      "galaxies",
-      "grow",
-      "bursts",
-      "Giant",
-      "may",
-      "popcorn-like",
-      "radio",
-      "images",
-      "suggest",
-      "drift",
-      "past",
-      "Earth"
+      "Euclid",
+      "lays",
+      "foundation",
+      "map",
+      "Universe",
+      "dark",
+      "sky",
+      "best-ever",
+      "Space",
+      "cosmos",
+      "telling",
+      "European"
     ],
     "hashtags": [
       "#Shorts",
@@ -46,7 +46,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "db8cce5ed3b5fa29d36f2e14c2ac60c2fcc9b5cb5cc93e023b854bb8ef802cc2",
+    "source_sha256": "487664690fd5edf6844b03de147dfd8d21a096b2e0489b39d3e432fbec3f251b",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -66,38 +66,38 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "GIANT GALAXIES MAY GROW IN POPCORN-LIKE BURSTS, RADIO IMAGES SUGGEST",
-      "caption": "If you could drift past Earth, would you see: Giant galaxies may grow in popcorn-like bursts, radio images suggest?",
-      "narration": "If you could drift past Earth, would you see: Giant galaxies may grow in popcorn-like bursts, radio images suggest?",
-      "image_prompt": "Dramatic documentary opening shot visualizing Giant galaxies may grow in popcorn-like bursts, radio images suggest, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "Giant galaxies may grow in popcorn-like bursts, radio images suggest"
+      "on_screen": "EUCLID LAYS THE FOUNDATION FOR ITS BEST-EVER 3D MAP OF THE UNIVERSE",
+      "caption": "What is the dark sky telling you: Euclid lays the foundation for its best-ever 3D map of the Universe?",
+      "narration": "What is the dark sky telling you: Euclid lays the foundation for its best-ever 3D map of the Universe?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Euclid lays the foundation for its best-ever 3D map of the Universe, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Euclid lays the foundation for its best-ever 3D map of the Universe"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "AN INTERNATIONAL TEAM OF ASTRONOMERS LED",
-      "caption": "An international team of astronomers, led by emeritus professor George Miley of Leiden Observatory, has discovered that large galaxies grow in bursts.",
-      "narration": "An international team of astronomers, led by emeritus professor George Miley of Leiden Observatory, has discovered that large galaxies grow in bursts.",
-      "image_prompt": "Close-up visual scene depicting An international team of astronomers, led by emeritus professor George Miley of Leiden Observatory, has discovered that large galaxies grow in bursts., crisp modern science and technology documentary photography",
-      "editorial_query": "Giant galaxies may grow in popcorn-like bursts, radio images suggest An international team of astronomers, led by emeritus professor George Miley of Leiden Observatory, has discovered that large galaxies grow in bursts."
+      "on_screen": "THE EUROPEAN SPACE AGENCY’S EUCLID MISSION",
+      "caption": "The European Space Agency’s Euclid mission has released its first major batch of data.",
+      "narration": "The European Space Agency’s Euclid mission has released its first major batch of data.",
+      "image_prompt": "Close-up visual scene depicting The European Space Agency’s Euclid mission has released its first major batch of data., crisp modern science and technology documentary photography",
+      "editorial_query": "Euclid lays the foundation for its best-ever 3D map of the Universe The European Space Agency’s Euclid mission has released its first major batch of data."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "IN A PAPER PUBLISHED IN ASTRONOMY",
-      "caption": "In a paper published in Astronomy & Astrophysics, they compare these growth spurts to popcorn popping.",
-      "narration": "In a paper published in Astronomy & Astrophysics, they compare these growth spurts to popcorn popping.",
-      "image_prompt": "Wide atmospheric documentary frame showing In a paper published in Astronomy & Astrophysics, they compare these growth spurts to popcorn popping., high contrast natural lighting, 8k",
-      "editorial_query": "Giant galaxies may grow in popcorn-like bursts, radio images suggest In a paper published in Astronomy & Astrophysics, they compare these growth spurts to popcorn popping."
+      "on_screen": "WITH THIS RELEASE WHICH CAPTURES",
+      "caption": "With this release, which captures the light of more than a billion objects and covers an area of sky as big as 9500 full Moons, ESA’s dark Universe detective lays the foundation for its largest-ever 3D map of the cosmos.",
+      "narration": "With this release, which captures the light of more than a billion objects and covers an area of sky as big as 9500 full Moons, ESA’s dark Universe detective lays the foundation for its largest-ever 3D map of the cosmos.",
+      "image_prompt": "Wide atmospheric documentary frame showing With this release, which captures the light of more than a billion objects and covers an area of sky as big as 9500 full Moons, ESA’s dark Universe detective lays the foundation for its largest-ever 3D map of the cosmos., high contrast natural lighting, 8k",
+      "editorial_query": "Euclid lays the foundation for its best-ever 3D map of the Universe With this release, which captures the light of more than a billion objects and covers an area of sky as big as 9500 full Moons, ESA’s dark Universe detective lays the foundation for its largest-ever 3D map of the cosmos."
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "SOURCE LINKED BELOW",
-      "caption": "This comes from Phys.org. The original is linked in the description.",
-      "narration": "This comes from Phys.org. The original is linked in the description.",
-      "image_prompt": "Futuristic cinematic perspective on Giant galaxies may grow in popcorn-like bursts, radio images suggest, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "Giant galaxies may grow in popcorn-like bursts, radio images suggest This comes from Phys.org. The original is linked in the description."
+      "caption": "This comes from ESA. The original is linked in the description.",
+      "narration": "This comes from ESA. The original is linked in the description.",
+      "image_prompt": "Futuristic cinematic perspective on Euclid lays the foundation for its best-ever 3D map of the Universe, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "Euclid lays the foundation for its best-ever 3D map of the Universe This comes from ESA. The original is linked in the description."
     },
     {
       "shot_id": 5,
@@ -105,8 +105,8 @@
       "on_screen": "NO GUESSING",
       "caption": "Beyond this, the source we read falls silent. Anything more would be a guess.",
       "narration": "Beyond this, the source we read falls silent. Anything more would be a guess.",
-      "image_prompt": "Detailed macro analytical lens on Giant galaxies may grow in popcorn-like bursts, radio images suggest, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "Giant galaxies may grow in popcorn-like bursts, radio images suggest Beyond this, the source we read falls silent. Anything more would be a guess."
+      "image_prompt": "Detailed macro analytical lens on Euclid lays the foundation for its best-ever 3D map of the Universe, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Euclid lays the foundation for its best-ever 3D map of the Universe Beyond this, the source we read falls silent. Anything more would be a guess."
     },
     {
       "shot_id": 6,
@@ -114,8 +114,8 @@
       "on_screen": "STARLIT BEYOND ORBIT",
       "caption": "Keep looking up. Follow Starlit Beyond Orbit for the next story from the dark.",
       "narration": "Keep looking up. Follow Starlit Beyond Orbit for the next story from the dark.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Giant galaxies may grow in popcorn-like bursts, radio images suggest, cinematic 9:16",
-      "editorial_query": "Giant galaxies may grow in popcorn-like bursts, radio images suggest If you could drift past Earth, would you see: Giant galaxies may grow in popcorn-like bursts, radio images suggest?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Euclid lays the foundation for its best-ever 3D map of the Universe, cinematic 9:16",
+      "editorial_query": "Euclid lays the foundation for its best-ever 3D map of the Universe What is the dark sky telling you: Euclid lays the foundation for its best-ever 3D map of the Universe?"
     }
   ],
   "voice_roles": [
@@ -128,17 +128,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "Giant galaxies may grow in popcorn-like bursts, radio images suggest",
-        "url": "https://phys.org/news/2026-12-giant-galaxies-popcorn-radio-images.html",
-        "captured_at_utc": "2026-12-25T16:28:44+00:00",
-        "snapshot_text": "Giant galaxies may grow in popcorn-like bursts, radio images suggest — An international team of astronomers, led by emeritus professor George Miley of Leiden Observatory, has discovered that large galaxies grow in bursts. In a paper published in Astronomy & Astrophysics, they compare these growth spurts to popcorn popping. (Reported via Phys.org Space: https://phys.org/news/2026-12-giant-galaxies-popcorn-radio-images.html)",
-        "content_sha256": "7a3d07230d138372fda81313a494eb8d2a284c68ad59121dc9c4b664812f7767"
+        "title": "Euclid lays the foundation for its best-ever 3D map of the Universe",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-lays-the-foundation-for-its-best-ever-3d-map-of-the-universe",
+        "captured_at_utc": "2026-12-25T18:43:01+00:00",
+        "snapshot_text": "Euclid lays the foundation for its best-ever 3D map of the Universe — The European Space Agency’s Euclid mission has released its first major batch of data. With this release, which captures the light of more than a billion objects and covers an area of sky as big as 9500 full Moons, ESA’s dark Universe detective lays the foundation for its largest-ever 3D map of the cosmos. (Reported via ESA Science: https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-lays-the-foundation-for-its-best-ever-3d-map-of-the-universe)",
+        "content_sha256": "fbd0af55f6c532054993a694b889c127ee72e71b1f8e2de1d8d4b38a050ebc66"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "An international team of astronomers, led by emeritus professor George Miley of Leiden Observatory, has discovered that large galaxies grow in bursts. In a paper published in Astronomy & Astrophysics, they compare these growth spurts to popcorn popping.",
+        "text": "The European Space Agency’s Euclid mission has released its first major batch of data. With this release, which captures the light of more than a billion objects and covers an area of sky as big as 9500 full Moons, ESA’s dark Universe detective lays the foundation for its largest-ever 3D map of the cosmos.",
         "source_ids": [
           "SRC-LIVE-001"
         ]
