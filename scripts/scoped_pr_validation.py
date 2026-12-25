@@ -633,7 +633,6 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     # Bootstrap #858: Run 14 Facebook first post.
     'facebook/production/drafts/FB-FIRST-POST.json',
     'facebook/production/first-post-manifest.json',
-    'facebook/production/rendered/FB-FIRST-POST.mp4',
     'facebook/production/rendered/FB-FIRST-POST.srt',
     'tests/test_facebook_readiness_gate.py',
     # Bootstrap #857: Run 13 CH3 handoff wired.
@@ -1660,6 +1659,7 @@ BOOTSTRAP_REMOVABLE_PATHS = frozenset({
     'toonbaazi/production/episodes/tb-s01e01/voice-auditions/PROFESSOR-voice08-audition.mp3',
     'toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4',
     'toonbaazi/output/tb-s01e01/tb-s01e01-sample-20s-RELEASE.mp4',
+    'facebook/production/rendered/FB-FIRST-POST.mp4',
 })
 
 # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
@@ -2459,7 +2459,6 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     # Bootstrap #858: Run 14 Facebook first post.
     'facebook/production/drafts/FB-FIRST-POST.json',
     'facebook/production/first-post-manifest.json',
-    'facebook/production/rendered/FB-FIRST-POST.mp4',
     'facebook/production/rendered/FB-FIRST-POST.srt',
     'tests/test_facebook_readiness_gate.py',
     # Bootstrap #857: Run 13 CH3 handoff wired.

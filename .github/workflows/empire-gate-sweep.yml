@@ -84,15 +84,15 @@ jobs:
           done
           find "$RUNNER_TEMP/av" -type f \( -name '*.mp4' -o -name '*.json' \) -printf '%s %P\n' | sort -k2 | head -80
 
-      # Run 51 skeleton: the EP01 render lives only in private Drive storage.
-      - name: Fetch the EP01 release render from private Drive (md5-verified)
+      # Run 51/53 skeleton: release renders live only in private Drive storage.
+      - name: Fetch the release renders from private Drive (md5-verified)
         env:
           GOOGLE_DRIVE_SA_JSON: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
           DRIVE_OAUTH_TOKEN: ${{ secrets.DRIVE_OAUTH_TOKEN }}
           GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
         run: |
           python3 -m pip install --quiet --disable-pip-version-check "cryptography>=42"
-          python3 -B scripts/drive_media_fetch.py --file tb-s01e01-EP01-PREVIEW-RELEASE.mp4=toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4
+          python3 -B scripts/drive_media_fetch.py --file tb-s01e01-EP01-PREVIEW-RELEASE.mp4=toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4 --file facebook__production__rendered__FB-FIRST-POST.mp4=facebook/production/rendered/FB-FIRST-POST.mp4
 
       - name: Five A/V reviews and five quality gates per lane
         env:
