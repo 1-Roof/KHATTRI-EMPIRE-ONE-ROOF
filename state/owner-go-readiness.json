@@ -1,6 +1,6 @@
 {
  "schema": "OWNER_GO_READINESS_V1",
- "checked_at_utc": "2026-12-25T15:43:51+00:00",
+ "checked_at_utc": "2026-12-25T17:36:08+00:00",
  "go_record": "NOT_GIVEN",
  "ready": false,
  "may_ask_owner": false,
@@ -34,7 +34,7 @@
     "ch1=1",
     "ch1_short=0",
     "ch2=0",
-    "ch3=2",
+    "ch3=0",
     "instagram=0",
     "facebook=0"
    ]
