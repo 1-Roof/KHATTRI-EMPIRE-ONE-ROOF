@@ -1,10 +1,10 @@
 {
  "schema": "EMPIRE_GATE_SWEEP_V1",
- "generated_at_utc": "2026-12-25T00:06:28+00:00",
+ "generated_at_utc": "2026-12-25T00:36:57+00:00",
  "found": 120,
  "counts": {
-  "PASS": 79,
-  "FAIL": 9,
+  "PASS": 80,
+  "FAIL": 8,
   "UNWIRED": 1,
   "ELSEWHERE": 16,
   "RETIRED": 4,
@@ -21,7 +21,7 @@
   {
    "gate": "agent_authority_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -33,7 +33,7 @@
   {
    "gate": "animatic_preflight",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -57,7 +57,7 @@
   {
    "gate": "autonomy_control_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -99,11 +99,8 @@
   {
    "gate": "canon_continuity_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.2,
-   "verdict": "FAIL",
-   "reason": "exit=1: canon registry invalid, ambiguous, overwritten, unsafe or inconsistent with existing contracts",
-   "maker": "one_roof_core",
-   "checker": "security_gatekeeper"
+   "seconds": 0.4,
+   "verdict": "PASS"
   },
   {
    "gate": "ch1_control_gate",
@@ -120,13 +117,13 @@
   {
    "gate": "ch1_launch_schedule_gate",
    "lane": "CH1_UNFORTUNATELY_HUMAN",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
    "gate": "ch1_owner_receipt_gate",
    "lane": "CH1_UNFORTUNATELY_HUMAN",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -144,7 +141,7 @@
   {
    "gate": "ch1_v10_package_gate",
    "lane": "CH1_UNFORTUNATELY_HUMAN",
-   "seconds": 0.2,
+   "seconds": 0.3,
    "verdict": "PASS"
   },
   {
@@ -209,7 +206,7 @@
   {
    "gate": "ch3_fact_check_gate",
    "lane": "CH3_STARLIT_BEYOND_ORBIT",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -227,7 +224,7 @@
   {
    "gate": "ch3_publish_authority_gate",
    "lane": "CH3_STARLIT_BEYOND_ORBIT",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -239,13 +236,13 @@
   {
    "gate": "ch3_readiness_gate",
    "lane": "CH3_STARLIT_BEYOND_ORBIT",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
    "gate": "channel_kit_lane_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.3,
+   "seconds": 0.5,
    "verdict": "FAIL",
    "reason": "--channel CH2 exit=0: BLOCKED_PRODUCTION_NOT_READY | --channel CH3 exit=0: BLOCKED_INDEPENDENT_FACT_CHECK | --channel Instagram exit=0: BLOCKED_PUBLISHER_BINDING_OR_AUTHORIZATION | --channel Facebook exit=0: BLOCKED_NO_VERIFIED_CH2_RELEASE",
    "maker": "one_roof_core",
@@ -266,7 +263,7 @@
   {
    "gate": "control_plane_coverage_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
@@ -290,7 +287,7 @@
   {
    "gate": "dependency_review_baseline",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -323,7 +320,7 @@
   {
    "gate": "empire_capability_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 11.2,
+   "seconds": 14.8,
    "verdict": "PASS"
   },
   {
@@ -335,7 +332,7 @@
   {
    "gate": "empire_full_sync_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -347,7 +344,7 @@
   {
    "gate": "ep01_active_preflight",
    "lane": "CH2_TOONBAAZI",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -359,13 +356,13 @@
   {
    "gate": "ep01_stage_score",
    "lane": "CH2_TOONBAAZI",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
    "gate": "evidence_readiness",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -386,7 +383,7 @@
   {
    "gate": "facebook_readiness_gate",
    "lane": "FACEBOOK",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "FAIL",
    "reason": "exit=0: IN_PROGRESS",
    "maker": "fb_content_director",
@@ -413,7 +410,7 @@
   {
    "gate": "free_local_preflight",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 38.2,
+   "seconds": 39.4,
    "verdict": "PASS"
   },
   {
@@ -425,13 +422,13 @@
   {
    "gate": "go_readiness_alert",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
    "gate": "hygiene_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -470,7 +467,7 @@
   {
    "gate": "locked_work_ledger",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -482,7 +479,7 @@
   {
    "gate": "master_control_panel_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -494,37 +491,37 @@
   {
    "gate": "originality_review_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
    "gate": "overall_empire_score",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 44.5,
+   "seconds": 48.0,
    "verdict": "PASS"
   },
   {
    "gate": "owner_intervention_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
    "gate": "owner_memory_lock",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
    "gate": "owner_priority_loyalty_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
    "gate": "owner_publish_lock",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.2,
+   "seconds": 0.3,
    "proves": "publishing is refused on all five lanes",
    "verdict": "PASS"
   },
@@ -537,19 +534,19 @@
   {
    "gate": "pillar_security_contract_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
    "gate": "platform_policy_review_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
    "gate": "pre_ch2_line_gate",
    "lane": "CH2_TOONBAAZI",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "FAIL",
    "reason": "exit=1: CH1 readiness was inflated",
    "maker": "ch2_content_director",
@@ -558,25 +555,25 @@
   {
    "gate": "pre_voice_readiness",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
    "gate": "production_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
    "gate": "publish_exposure_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
    "gate": "publish_gate_drift_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 2.1,
+   "seconds": 3.5,
    "verdict": "PASS"
   },
   {
@@ -612,7 +609,7 @@
   {
    "gate": "resume_ledger_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.4,
+   "seconds": 0.5,
    "verdict": "PASS"
   },
   {
@@ -672,7 +669,7 @@
   {
    "gate": "snapshot_budget_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 1.2,
+   "seconds": 1.6,
    "verdict": "PASS"
   },
   {
@@ -690,7 +687,7 @@
   {
    "gate": "strict_line_progression_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.6,
+   "seconds": 0.9,
    "verdict": "FAIL",
    "reason": "exit=1: contract Golu identity drift; Golu identity differs from owner casting lock; Golu exact take was silently selected",
    "maker": "one_roof_core",
@@ -699,13 +696,13 @@
   {
    "gate": "supreme_v1_system_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
    "gate": "table_read_review_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
@@ -717,7 +714,7 @@
   {
    "gate": "toonbaazi_channel_lock",
    "lane": "CH2_TOONBAAZI",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -735,19 +732,19 @@
   {
    "gate": "unattended_safety_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
    "gate": "v1_delete_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
    "gate": "voice_audition_registry_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
