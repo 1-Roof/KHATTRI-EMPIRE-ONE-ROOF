@@ -129,7 +129,7 @@
       "reason": "Detector pattern table literal for the R1 project-number gate; not secret material (identifiers only).",
       "acknowledged_by": "2026-12-18 R1 public-surface gate extension"
     },
-    {"path": ".claude/gsd/get-shit-done/templates/user-setup.md", "type": "email", "sha256": "78b7d718b6e8d67c399aaa353ec84b4dcbd4ae5fb096476740f02b208df50c8f", "reason": "Vendored GSD template example: placeholder 'your@email.com' inside a curl test-email example; no real address. Run 40 vendored install.", "acknowledged_by": "2026-12-25 Run 40 vendored-install acknowledgement"},
-    {"path": ".claude/gsd/get-shit-done/workflows/manager.md", "type": "aadhaar_formatted", "sha256": "7dc8bb5fdce69670e71383fc25edbf0e97ace166433c1bd2a7463e89eadc94ec", "reason": "Vendored GSD workflow text: SDK fix version trio '2495-2496-2497' matches the 4-4-4 digit shape; not an identity document number. Run 40 vendored install.", "acknowledged_by": "2026-12-25 Run 40 vendored-install acknowledgement"}
+    {"path": ".claude/gsd/get-shit-done/templates/user-setup.md", "type": "email", "sha256": "97af051a28d9808c72ba34c39e22223ddd0d9166eab7eb13dd6621228976e0e3", "reason": "Vendored GSD template example: placeholder test-email address inside a curl example; no real address. Run 40 vendored install.", "acknowledged_by": "2026-12-25 Run 40 vendored-install acknowledgement"},
+    {"path": ".claude/gsd/get-shit-done/workflows/manager.md", "type": "aadhaar_formatted", "sha256": "7000ed13707612acc1d10f14eb7c7803c4540997f2c0eb73b111dc16b768aed3", "reason": "Vendored GSD workflow text: an SDK fix version trio matches the 4-4-4 digit shape; not an identity document number. Run 40 vendored install.", "acknowledged_by": "2026-12-25 Run 40 vendored-install acknowledgement"}
   ]
 }
