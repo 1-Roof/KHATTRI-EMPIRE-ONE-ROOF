@@ -396,5 +396,65 @@ class TestCH1VisualPromptMemoriaStyling(unittest.TestCase):
         self.assertIn("chiaroscuro", tail)
 
 
+
+class AssemblerFps60Tests(unittest.TestCase):
+    """Run 47: asli 60fps. At fps>=48 the assembler draws a new scene
+    picture every frame (step=1/fps) instead of the on-twos 12Hz cadence,
+    so 60fps means 60 drawn pictures per second, measured on the file."""
+
+    def test_fps_resolution_order(self):
+        import os
+        from scripts import ch1_video_assembler as assembler
+
+        saved = os.environ.pop("CH1_RENDER_FPS", None)
+        try:
+            self.assertEqual(assembler._ch1_resolve_fps(None, 1920, 1080), 24)
+            self.assertEqual(assembler._ch1_resolve_fps(None, 360, 640), 8)
+            self.assertEqual(assembler._ch1_resolve_fps(60, 360, 640), 60)
+            os.environ["CH1_RENDER_FPS"] = "60"
+            self.assertEqual(assembler._ch1_resolve_fps(None, 360, 640), 60)
+            self.assertEqual(assembler._ch1_resolve_fps(30, 360, 640), 30)
+            os.environ["CH1_RENDER_FPS"] = "garbage"
+            self.assertEqual(assembler._ch1_resolve_fps(None, 1920, 1080), 24)
+        finally:
+            if saved is None:
+                os.environ.pop("CH1_RENDER_FPS", None)
+            else:
+                os.environ["CH1_RENDER_FPS"] = saved
+
+    def test_assemble_at_60fps_draws_every_frame(self):
+        import hashlib as _hashlib
+        import math as _math
+        import struct as _struct
+        import wave as _wave
+        from scripts import ch1_video_assembler as assembler
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            wav = root / "voice.wav"
+            with _wave.open(str(wav), "wb") as wf:
+                wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(22050)
+                wf.writeframes(b"".join(
+                    _struct.pack("<h", int(8000 * _math.sin(2 * _math.pi * 220 * i / 22050)))
+                    for i in range(22050 * 2)))
+            out = root / "ch1-60.mp4"
+            text = ("The corridor remembers every footstep long after the building "
+                    "empties at night and the quietest rooms keep the loudest secrets")
+            result = assembler.assemble_video(wav, text, out, size=(270, 480), fps=60)
+            self.assertTrue(result["ok"], result)
+            self.assertEqual(result["fps"], 60)
+            ffmpeg = assembler._ffmpeg_exe()
+            probe = subprocess.run([ffmpeg, "-i", str(out)], capture_output=True,
+                                   text=True, timeout=120)
+            self.assertIn("60 fps", probe.stderr, probe.stderr[-400:])
+            raw = subprocess.run([ffmpeg, "-i", str(out), "-vf", "scale=90:160,format=gray",
+                                  "-f", "rawvideo", "-"], capture_output=True, timeout=300)
+            fs = 90 * 160
+            hashes = [_hashlib.sha256(raw.stdout[i * fs:(i + 1) * fs]).hexdigest()[:12]
+                      for i in range(len(raw.stdout) // fs)]
+            self.assertEqual(len(hashes), 120)  # 2s x 60
+            distinct = sum(1 for a, b in zip(hashes, hashes[1:]) if a != b)
+            self.assertGreaterEqual(distinct / (len(hashes) - 1), 0.95)
+
 if __name__ == "__main__":
     unittest.main()

@@ -1564,11 +1564,35 @@ def _collect(shot: dict[str, Any], job: Any) -> Iterator[bytes]:
         yield picture
 
 
+def _ch1_resolve_fps(fps: int | None, width: int, height: int) -> int:
+    """Resolve assembler fps: explicit arg wins, then CH1_RENDER_FPS env,
+    then the historical heuristic (24 at full size, 8 at test size).
+
+    Run 47: asli 60fps. At fps>=48 assemble_video draws a NEW scene picture
+    every frame (step = 1/fps) instead of the on-twos 12Hz cadence, so a
+    60fps render is 60 genuinely drawn pictures per second -- not a 60fps
+    container over 12Hz drawings. Default behavior unchanged.
+    """
+    import os as _os
+
+    for raw in (fps, _os.environ.get("CH1_RENDER_FPS")):
+        if raw is None:
+            continue
+        try:
+            val = int(raw)
+        except (TypeError, ValueError):
+            continue
+        if 1 <= val <= 120:
+            return val
+    return 24 if min(width, height) >= 700 else 8
+
+
 def assemble_video(
     audio_path: Path,
     narration_text: str,
     out_path: Path,
     size: tuple[int, int] = LONG_SIZE,
+    fps: int | None = None,
 ) -> dict[str, Any]:
     if not audio_path.exists():
         raise AssemblyError(f"audio file not found: {audio_path}")
@@ -1579,7 +1603,7 @@ def assemble_video(
     duration = max(1.0, probe_duration_seconds(audio_path))
     width, height = size
     is_vertical = height > width
-    fps = 24 if min(width, height) >= 700 else 8
+    fps = _ch1_resolve_fps(fps, width, height)
 
     scenes = _split_scenes(cleaned, is_vertical=is_vertical)
     scene_weights = [max(4.0, float(len(s.split()))) for s in scenes]
@@ -1604,7 +1628,8 @@ def assemble_video(
     exe = _ffmpeg_exe()
     out_path.parent.mkdir(parents=True, exist_ok=True)
     n_frames = max(1, int(round(duration * fps)))
-    step = max(SECONDS_PER_DRAWING, 1 / fps)
+    # True high-fps: draw every frame (on-twos only below 48fps, as before).
+    step = (1.0 / fps) if fps >= 48 else max(SECONDS_PER_DRAWING, 1.0 / fps)
     pictures = _pictures(shots, size, duration, step)
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -1727,12 +1752,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--text-file", required=True)
     parser.add_argument("--out", required=True)
     parser.add_argument("--orientation", choices=("long", "short"), default="long")
+    parser.add_argument("--fps", type=int, default=None, help="Render fps (default: CH1_RENDER_FPS env or 24/8 heuristic)")
     args = parser.parse_args(argv)
 
     text = Path(args.text_file).read_text(encoding="utf-8")
     size = LONG_SIZE if args.orientation == "long" else SHORT_SIZE
     try:
-        result = assemble_video(Path(args.audio), text, Path(args.out), size=size)
+        result = assemble_video(Path(args.audio), text, Path(args.out), size=size, fps=args.fps)
     except AssemblyError as exc:
         print(json.dumps({"ok": False, "reason": str(exc)}))
         return 1

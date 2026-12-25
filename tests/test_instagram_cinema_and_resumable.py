@@ -808,3 +808,73 @@ class PatternLanguagePolicyPins(unittest.TestCase):
         self.assertIn("final name", stage)
         self.assertIn("last", stage)
         self.assertIn("owner", stage)
+
+
+class IgFps60Tests(unittest.TestCase):
+    """Run 47: asli 60fps. render_cinema_reel draws every frame from
+    continuous time, so fps=60 must be 60 distinct pictures per second."""
+
+    def test_fps_resolution_order(self):
+        import os
+        from scripts import instagram_asset_render_engine as engine
+
+        saved = os.environ.pop("IG_RENDER_FPS", None)
+        try:
+            self.assertEqual(engine._ig_resolve_fps(None), 24)
+            self.assertEqual(engine._ig_resolve_fps(60), 60)
+            self.assertEqual(engine._ig_resolve_fps(2), 2)  # existing tests use fps=1/2
+            os.environ["IG_RENDER_FPS"] = "60"
+            self.assertEqual(engine._ig_resolve_fps(None), 60)
+            self.assertEqual(engine._ig_resolve_fps(30), 30)
+            os.environ["IG_RENDER_FPS"] = "garbage"
+            self.assertEqual(engine._ig_resolve_fps(None), 24)
+        finally:
+            if saved is None:
+                os.environ.pop("IG_RENDER_FPS", None)
+            else:
+                os.environ["IG_RENDER_FPS"] = saved
+
+    def test_cinema_reel_at_60fps_is_fully_distinct(self):
+        import hashlib as _hashlib
+        import re as _re
+        import subprocess as _sp
+        from scripts import instagram_asset_render_engine as engine
+
+        if engine._ffmpeg_exe() is None:
+            self.skipTest("ffmpeg is unavailable")
+        result = instagram_content_pipeline.build_daily_production_draft(
+            topic_id="ig-nostalgia-pov-01", advance_rotation=False,
+        )
+        self.assertIsNotNone(result)
+        asset = dict(result["asset"])
+        asset["shots"] = asset["shots"][:2]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "config").mkdir()
+            (root / "config" / "ig-reel-playbook.json").write_text(
+                (ROOT / "config" / "ig-reel-playbook.json").read_text(encoding="utf-8"),
+                encoding="utf-8",
+            )
+            output = root / "ig60.mp4"
+            windows = [(0.0, 2.0), (2.0, 4.0)]
+            with patch.object(engine, "_synthesize_reel_audio",
+                              return_value=(None, windows, False, "none")):
+                rendered = engine.render_cinema_reel(
+                    asset, output, root=root, width=270, height=480,
+                    fps=60, enable_tts=False, seconds_per_shot=2.0,
+                )
+            self.assertTrue(rendered["ok"], rendered)
+            self.assertEqual(rendered["fps"], 60)
+            self.assertEqual(rendered["frames"], 240)  # 4s x 60
+            ffmpeg = engine._ffmpeg_exe()
+            probe = _sp.run([ffmpeg, "-i", str(output)], capture_output=True, text=True, timeout=120)
+            self.assertIn("60 fps", probe.stderr, probe.stderr[-400:])
+            raw = _sp.run([ffmpeg, "-i", str(output), "-vf", "scale=90:160,format=gray",
+                           "-f", "rawvideo", "-"], capture_output=True, timeout=300)
+            fs = 90 * 160
+            hashes = [_hashlib.sha256(raw.stdout[i * fs:(i + 1) * fs]).hexdigest()[:12]
+                      for i in range(len(raw.stdout) // fs)]
+            self.assertEqual(len(hashes), 240)
+            distinct = sum(1 for a, b in zip(hashes, hashes[1:]) if a != b)
+            self.assertGreaterEqual(distinct / (len(hashes) - 1), 0.95)
+            self.assertIsNotNone(_re.search(r"\d+ fps", probe.stderr))
