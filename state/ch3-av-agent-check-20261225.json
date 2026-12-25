@@ -1,0 +1,79 @@
+{
+ "schema": "ONE_ROOF_CH3_REAL_AV_AGENT_CHECK_V2",
+ "generated_at_utc": "2026-12-25T14:36:55Z",
+ "lane": "ch3",
+ "agent": "scripts/av_review_agent.py + scripts/av_full_video_review_gate.py (machine measure; five-view statuses recorded by the Arena agent from genuinely viewed sheets)",
+ "canonical_original_preserved": {
+  "path": "ch3/production/rendered/CH3-DAILY-LATEST.mp4",
+  "sha256": "dad74088057673dfc1db05e30d70ef89317c91aeb7c7f80e4fe099f9abc0d2a4",
+  "size_bytes": 1063979,
+  "untouched": true,
+  "why_540p": "workflow persist step transcodes a 540x960 CRF-31 repo review copy; the 1080x1920 cinema master ships only as a CI run artifact (ch3-daily-produce.yml persist step)"
+ },
+ "preview_edition_binding": {
+  "manifest": "ch3/production/first-asset-manifest.json",
+  "edition_index": 94,
+  "produced_at_utc": "2026-12-24T20:12:38Z",
+  "manifest_duration_seconds": 39.645,
+  "measured_duration_seconds": 39.63,
+  "current_draft_edition_index": 98,
+  "current_draft_generated_at": "2026-12-25T11:09:05+00:00",
+  "note": "Repo preview lags the daily draft BY DESIGN: the draft persists every run while preview+manifest+frame strips rotate only when manifest age >=20h (workflow persist step). Same-name files therefore describe different editions until rotation; nothing in the scoreboard claims they match."
+ },
+ "machine_gate_on_canonical_preview": {
+  "video_sha256": "dad74088057673dfc1db05e30d70ef89317c91aeb7c7f80e4fe099f9abc0d2a4",
+  "verdict": "FAIL_MACHINE",
+  "machine_failures": [
+   "size_[540, 960]_expected_[1080, 1920]"
+  ],
+  "measured": {
+   "decoded": true,
+   "seconds": 39.63,
+   "size": [
+    540,
+    960
+   ],
+   "fps": 24.0,
+   "has_audio": true,
+   "lufs": -14.0,
+   "true_peak_db": -1.1,
+   "silent": [],
+   "frozen": [
+    [
+     21.04,
+     21.67
+    ]
+   ],
+   "black": []
+  },
+  "note": "Only failure is the by-design 540p repo review copy against the 1080x1920 cinema rule; duration, fps, loudness, true peak and silent/frozen/black spans are all inside lane limits (one 0.63s frozen span at 21.04-21.67s against a 2.0s limit)."
+ },
+ "visual_observations": {
+  "sheets_viewed": 4,
+  "frames_viewed": 56,
+  "coverage": "all sheets t=0.0s through t=38.9s of the 39.63s preview",
+  "content": "Edition-94 preview story: desk-analyst intro ('A HISTORIC DECISION: EUROPE PUSHING FOR GREATER AUTONOMY IN SPACE'), Space.com report framing, Russia/Ukraine invasion and doubts about America's reliability argument, SOURCE LINKED BELOW outro ('This comes from Space.com'), NO GUESSING boundary, READ THE ORIGINAL disclaimer, FOLLOW DEEP TRACE rocket outro with DEEPTPACE SPACE branding. This is NOT the current edition-98 ESA Plasma Observatory draft (different topic, template wording and branding) - expected under the >=20h preview rotation, recorded here so the preview is never mistaken for the current draft's render."
+ },
+ "audio_observations": "Full-waveform and spectrogram images viewed: narration energy bursts across the full 39.6s with inter-phrase gaps and no long dead-air stretches (machine silent spans []); nobody listened, so dialogue, music and mix quality remain unverified.",
+ "five_view_status": {
+  "picture": "PARTIAL_OBSERVED_56_FRAMES_NOT_CONTINUOUS",
+  "sound": "SPECTROGRAM_AND_MEASURE_ONLY_HUMAN_LISTEN_REQUIRED",
+  "story": "PARTIAL_OBSERVED_FROM_SHEETS",
+  "reference_match": "PENDING_SOURCE_CHECK_FOR_PREVIEW_EDITION",
+  "outsider": "PENDING_INDEPENDENT_REVIEWER"
+ },
+ "verdict": {
+  "machine_gate_on_preview": "FAIL_MACHINE_SIZE_ONLY_BY_DESIGN",
+  "overall": "HOLD_NOT_RELEASE_READY",
+  "publish_authorized": false,
+  "reason": "Repo preview is edition 94 (540p review copy, older Space.com story, DEEPTPACE branding) while the current edition-98 ESA draft renders only in CI artifacts; continuous human A/V watch/listen, human independent review of the current draft, and Owner GO remain pending."
+ },
+ "publish_flags": {
+  "publish_authorized": false
+ },
+ "evidence_bundle": {
+  "runtime_evidence_json_sha256": "6548dc76c3c76eea5218369c5a72830335dcc25ddcc92130d9f4c17c0db98bf0",
+  "note": "Sheets and spectrogram were runtime artifacts genuinely viewed this session; their bundle hash is recorded here before cleanup. Canonical mp4 untouched."
+ },
+ "truth": "Full decode + 56 genuinely viewed frames + full audio waveform/spectrogram of the committed CH3 540p preview (edition 94). Sheets and spectrograms are NOT continuous watching or listening. The preview lags the current draft by workflow design (>=20h rotation); this record binds the preview identity and measurements so it is never confused with the current edition-98 render. No publication authority is created."
+}
