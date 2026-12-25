@@ -46,7 +46,7 @@
       "name": "Guards against unsafe actions",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -198,7 +198,7 @@
       "name": "Learning from mistakes and preserving lessons",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_mistake_ledger.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_mistake_ledger.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -246,7 +246,7 @@
       "name": "Retesting after fixes",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_chhota_clean_verify.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_chhota_clean_verify.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -390,7 +390,7 @@
       "name": "Version history and preservation",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "git history intact: bf46fc47 Autonomy control gate agent duty: 6 controls verified, 5 deferred honest, fail-closed, no auto-merge [skip ci] [skip render]"
+      "evidence": "git history intact: ce0115f1 Duplicate cleanup: verify + recoverable-trash 2 redundant Clean MD.md copies (canonical kept, byte-identical) [skip ci] [skip render]"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -862,7 +862,7 @@
       "name": "Verification after deployment",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_chhota_clean_verify.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_chhota_clean_verify.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -1174,7 +1174,7 @@
       "name": "Tracking claimed fixes remain effective later",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_mistake_ledger.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_mistake_ledger.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-2",

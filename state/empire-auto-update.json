@@ -1,24 +1,24 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-25T07:03:39+00:00",
-  "ok": true,
+  "updated_at_utc": "2026-12-25T16:20:32+00:00",
+  "ok": false,
   "repository_ok": true,
   "cloud_host": {
-    "state": "ATTESTED",
-    "ok": true,
-    "reason": null
+    "state": "NOT_ATTESTED",
+    "ok": false,
+    "reason": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
   },
   "empire_progress": {
-    "production_avg_pct": 91,
+    "production_avg_pct": 95,
     "infra_pct": 100,
-    "overall_pct": 96,
+    "overall_pct": 98,
     "overall_level": "L4 AUTO-PRO"
   },
-  "view_only_summary": "96% L4 AUTO-PRO \u2022 354 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
+  "view_only_summary": "98% L4 AUTO-PRO \u2022 354 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud NOT_ATTESTED",
   "render_probe": {
-    "ok": true,
+    "ok": false,
     "skipped": false,
-    "cloud_percent": 90.0,
+    "cloud_percent": null,
     "source": null,
     "evidence_age_hours": null
   },
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-25T07:03:32.905592+00:00",
+    "generated_at_utc": "2026-12-25T16:20:32.023474+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -81,40 +81,11 @@
   },
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
-    "tracked_videos": 51,
-    "total_video_views": 2588
+    "tracked_videos": 0,
+    "total_video_views": 0
   },
-  "live_signal_count": 7,
-  "top_live_signals": [
-    {
-      "source": "Space.com",
-      "title": "Astronauts on Christmas Eve spacewalk begin ISS cooling system fix but are thwarted by stuck fluid line"
-    },
-    {
-      "source": "Phys.org Space",
-      "title": "JWST spots 'The Bazaar,' a group of early galaxies taking shape as a galaxy cluster core"
-    },
-    {
-      "source": "ESA Science",
-      "title": "Latest updates: BepiColombo's arrival at Mercury"
-    },
-    {
-      "source": "BBC Technology",
-      "title": "Sale of Meta smart glasses banned in Netherlands"
-    },
-    {
-      "source": "Hacker News",
-      "title": "Amazon Makes Its Pregnant Workers Hoist, Haul, and Strain in Violation"
-    },
-    {
-      "source": "Ars Technica",
-      "title": "PBS station learned \u201cimportant lessons\u201d after losing access to 50TB of data"
-    },
-    {
-      "source": "Space.com",
-      "title": "'A historic decision': Europe pushing for greater autonomy in space, less reliance on the US"
-    }
-  ],
+  "live_signal_count": 0,
+  "top_live_signals": [],
   "honesty_boundaries": {
     "exposes_secrets": false,
     "authorizes_publish": false,

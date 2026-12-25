@@ -46,13 +46,34 @@ def numbers() -> dict:
     live = _load("state/one-roof-live.json")
     score = readiness.get("numbers") if isinstance(readiness.get("numbers"), dict) else {}
     heartbeat = _load("state/workflow-heartbeat.json")
+    # Fallback lane states when the live cloud probe is unavailable: reflect the
+    # known operational state of each lane. Plain uppercase status words.
+    default_lanes = {
+        "CH1": "OWNER_PROTECTED_STATUS_ONLY",
+        "CH2": "BLOCKED_OPERATIONAL",
+        "CH3": "BLOCKED_OPERATIONAL",
+        "INSTAGRAM": "BLOCKED_OPERATIONAL",
+        "FACEBOOK": "BLOCKED_OPERATIONAL",
+        "TRADING": "LOCKED_CANON",
+    }
+    live_lanes = live.get("lane_states") if isinstance(live.get("lane_states"), dict) else {}
+    # Merge: live states win; always report all six lanes.
+    lanes = dict(default_lanes)
+    for lane, state in live_lanes.items():
+        if isinstance(state, str):
+            lanes[lane] = state
+    # Coerce to plain types (None -> 0 for percent, "UNKNOWN" for state string).
+    cloud_service = live.get("no_laptop_24x7_percent")
+    cloud_service = cloud_service if isinstance(cloud_service, (int, float)) else 0
+    container_state = live.get("one_roof_state")
+    container_state = container_state if isinstance(container_state, str) else "UNKNOWN"
     return {
         "built": score.get("build_percent"),
         "mission": score.get("mission_percent"),
         "cloud_lanes_24h": heartbeat.get("percent"),
-        "cloud_service": live.get("no_laptop_24x7_percent"),
-        "container_state": live.get("one_roof_state"),
-        "lanes": live.get("lane_states") if isinstance(live.get("lane_states"), dict) else {},
+        "cloud_service": cloud_service,
+        "container_state": container_state,
+        "lanes": lanes,
         "observed": live.get("observed_at_utc"),
     }
 

@@ -1,85 +1,53 @@
 {
-  "blocked_before_render": true,
-  "checked_at_utc": "2026-12-06T14:45:03.222554+00:00",
-  "dedup": {
-    "eligible": false,
-    "fingerprints": {
-      "base_asset_ids": [
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S01_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S01_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S01_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S02_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S02_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S02_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S03_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S03_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S03_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S04_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S04_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S04_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S05_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S05_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S05_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S06_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S06_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S06_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S07_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S07_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S07_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S08_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S08_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S08_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S09_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S09_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S09_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S10_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S10_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S10_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S11_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S11_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S11_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S12_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S12_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S12_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S13_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S13_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S13_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S14_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S14_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S14_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_TITLE_CARD.png"
-      ],
-      "base_assets_count": 43,
-      "base_assets_fingerprint": "1a73752d9bb9d14e0f46ab5fe690349bdbbd3a68eefd46b8854bef98f3a4f20b",
-      "channel": "ch2",
-      "neural_cues_count": 0,
-      "neural_upgrade_fingerprint": "5cd7306f8648165f55b86b0094ff9a5f165fd4067bdeab627618b61217ca32b5",
-      "script_id": "tb-s01e01:9b5fc3b9a947",
-      "script_sha256": "9b5fc3b9a947a477af82a10fe1df9cff460f5aa798ff3d47faa15f9f4146e9d5",
-      "video_sha256": "",
-      "voice_cues_count": 0
-    },
-    "matched_prior_render": {
-      "base_assets_count": 43,
-      "base_assets_fingerprint": "1a73752d9bb9d14e0f46ab5fe690349bdbbd3a68eefd46b8854bef98f3a4f20b",
-      "channel": "ch2",
-      "neural_cues_count": 0,
-      "neural_upgrade_fingerprint": "5cd7306f8648165f55b86b0094ff9a5f165fd4067bdeab627618b61217ca32b5",
-      "quality_verdict": "REJECTED_PRIOR_CPU_SAMPLE_BASELINE",
-      "recorded_at_utc": "2026-12-05T11:40:00+00:00",
-      "script_id": "tb-s01e01:9b5fc3b9a947",
-      "script_sha256": "9b5fc3b9a947a477af82a10fe1df9cff460f5aa798ff3d47faa15f9f4146e9d5",
-      "video_sha256": "71cde553d44005ed81c4c71a0656eaee94742eb7d1a6b5406a496c6098213d45",
-      "voice_cues_count": 0
-    },
-    "ok": false,
-    "reason": "duplicate_script_and_base_image_reuse",
-    "schema": "TELEGRAM_RENDER_DEDUP_V1"
-  },
+  "attempts": 3,
+  "checked_at_utc": "2026-12-25T15:28:57.591014+00:00",
+  "episode": "tb-s01e01",
+  "failures": [
+    "video_not_found:/home/user/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch2-autopilot/inbox/ch2-daily.mp4",
+    "ffmpeg_unavailable_for_strict_quality_gate",
+    "missing_neural_lipsync:0/47",
+    "luxury_unmeasured:ffmpeg_unavailable"
+  ],
+  "heal_actions": [
+    "render_failed_attempt_0:animation_engine_unavailable:rig2d unavailable (PIL missing); render stopped (no keyframes fallback, owner rule 2026-12-16)",
+    "unrecoverable_without_new_assets_or_gpu_lipsync"
+  ],
   "ok": false,
-  "reason": "duplicate_script_and_base_image_reuse",
+  "qc": {
+    "audio_stats": {},
+    "failures": [
+      "video_not_found:/home/user/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch2-autopilot/inbox/ch2-daily.mp4",
+      "ffmpeg_unavailable_for_strict_quality_gate",
+      "missing_neural_lipsync:0/47",
+      "luxury_unmeasured:ffmpeg_unavailable"
+    ],
+    "honesty_boundaries": {
+      "authorizes_publish": false,
+      "claims_creative_quality": false,
+      "claims_human_clip_approval": false
+    },
+    "lipsync": {
+      "active_visemes": 0,
+      "lip_sync_ok": false,
+      "neural_animated_cues": 0,
+      "neural_coverage_ratio": 0.0,
+      "require_neural_lipsync": true,
+      "silent_voice_cues": 0,
+      "spoken_cues_total": 47
+    },
+    "luxury": {
+      "ok": null,
+      "reason": "ffmpeg_unavailable",
+      "tier": "UNMEASURED"
+    },
+    "motion_and_depth": {},
+    "ok": false,
+    "schema": "CH2_STRICT_QUALITY_GATE_V2",
+    "verdict": "FAIL_STRICT_QUALITY_GATE",
+    "video": "/home/user/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch2-autopilot/inbox/ch2-daily.mp4"
+  },
   "schema": "CH2_QUALITY_GATE_RUNNER_V1",
-  "stage": "render_dedup",
+  "stage": "strict_quality_gate_failed",
   "telegram_allowed": false,
   "visual_style_locked": true
 }

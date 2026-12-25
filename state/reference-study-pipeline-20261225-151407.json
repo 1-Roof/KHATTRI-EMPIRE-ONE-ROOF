@@ -1,0 +1,71 @@
+{
+  "schema": "KHATTRI_REFERENCE_STUDY_MASTER_PIPELINE_V1",
+  "generated_at_utc": "2026-12-25T15:14:07+00:00",
+  "ok": false,
+  "done": false,
+  "channels": [
+    "CH1",
+    "CH2"
+  ],
+  "references": {
+    "CH1": [
+      "https://youtu.be/0ue0fLWOUj8",
+      "https://youtu.be/6s9pwv_tI6A",
+      "https://youtube.com/@dwhaad",
+      "https://youtube.com/@madartistpublishingfilms"
+    ],
+    "CH2": [
+      "https://youtube.com/@hardtoonz22",
+      "https://youtube.com/@battlegroundsmobile_in"
+    ]
+  },
+  "copy_policy": "FORBIDDEN",
+  "original_creation_rules": [
+    "absorb_quality_not_content",
+    "no_transcribe_no_reproduce",
+    "original_assets_only",
+    "no_license_to_copy",
+    "own_voice_own_story"
+  ],
+  "controls_wired": [
+    "reference_registration",
+    "quality_standards_10x",
+    "premium_grade_gate",
+    "growth_self_repair_loop",
+    "sovereign_vault_pillars",
+    "treasury_100_layers",
+    "audio_intelligibility_gate",
+    "av_full_video_review_gate",
+    "gate_sweep"
+  ],
+  "controls_passed": [
+    "reference_registration",
+    "quality_standards_10x",
+    "sovereign_vault_pillars"
+  ],
+  "controls_failed": [
+    "premium_grade_gate",
+    "growth_self_repair_loop",
+    "treasury_100_layers",
+    "audio_intelligibility_gate",
+    "av_full_video_review_gate",
+    "gate_sweep"
+  ],
+  "controls_total": 9,
+  "controls_passed_count": 3,
+  "fetch_state": {
+    "third_party_stream_downloaded": false,
+    "captions_downloaded": false,
+    "frames_extracted": false,
+    "note": "Structural + wired-control pipeline only; live reference watching is owner-gated."
+  },
+  "honesty_boundaries": {
+    "downloads_third_party_stream": false,
+    "claims_references_watched": false,
+    "authorizes_publish": false,
+    "permits_copy": false,
+    "gate_skipped": false
+  },
+  "truth": "done=true only when every wired gate/bar/A-V/quality/layer/pillar control passes. Copy is forbidden; the reference's quality is the only learning target.",
+  "content_sha256": "8b68720019f112954e6fff782768153ddb3c638ed1d28240b572fe2e56b2567d"
+}
