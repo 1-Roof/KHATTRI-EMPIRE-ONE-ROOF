@@ -1,6 +1,6 @@
 {
  "schema": "OWNER_GO_READINESS_V1",
- "checked_at_utc": "2026-12-25T05:48:21+00:00",
+ "checked_at_utc": "2026-12-25T06:21:08+00:00",
  "go_record": "NOT_GIVEN",
  "ready": false,
  "may_ask_owner": false,
@@ -25,7 +25,6 @@
    "ok": false,
    "open": [
     "ch2_review_board",
-    "ch3_independent_review_handoff",
     "channel_kit_lane_gate",
     "facebook_quality_gate",
     "facebook_readiness_gate"

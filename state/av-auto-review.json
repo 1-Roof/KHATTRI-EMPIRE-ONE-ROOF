@@ -1,17 +1,17 @@
 {
  "schema": "AV_AUTO_REVIEW_V1",
- "updated_at_utc": "2026-12-25T05:47:49+00:00",
+ "updated_at_utc": "2026-12-25T06:20:32+00:00",
  "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
  "latest": {
   "ch3": {
    "lane": "ch3",
    "video": "review-copy.mp4",
    "video_sha256": "890f0ae9ceacbe2afa65980fc6e5742be530c050ab4ccb416fe987ea46ff9bc3",
-   "reviewed_at_utc": "2026-12-25T05:36:23+00:00",
+   "reviewed_at_utc": "2026-12-25T06:09:23+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: TimeoutError, gemini-3.6-flash: http_429 day limit",
+   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
    "fooled_models": [],
    "views_passed": 0,
    "views": {
@@ -128,7 +128,7 @@
    "lane": "instagram",
    "video": "review-copy.mp4",
    "video_sha256": "96d2107fa085c03cbcb5cc43257478cb4e7f5af3f28d983c8d465c365641c0f8",
-   "reviewed_at_utc": "2026-12-25T05:37:55+00:00",
+   "reviewed_at_utc": "2026-12-25T06:10:50+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
@@ -236,64 +236,29 @@
   },
   "ch1": {
    "lane": "ch1",
-   "video": "moving-the-goalposts-long-0.mp4",
-   "video_sha256": "370f0d29cd8b8da1b31a80e8b63da4edd6faadf8204b6eed0b95837f57a82d0f",
-   "reviewed_at_utc": "2026-12-25T05:41:30+00:00",
+   "video": "false-dichotomy-long-0.mp4",
+   "video_sha256": "b60876e4434a67676e47adcaf00f248ceefea0a5e686fc95d3def48edc249d30",
+   "reviewed_at_utc": "2026-12-25T06:14:31+00:00",
    "review_rule": 2,
    "ok": false,
-   "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
-   "fooled_models": [],
-   "views_passed": 0,
-   "views": {
-    "picture": {
-     "verdict": "provisional",
-     "finding": "The video is a well-produced 3D animation that effectively illustrates the concept of 'moving the goalposts'. The animation is smooth, the character movements are natural, and the voiceover is clear and easy to understand. The text overlays are legible and complement the narration well.",
-     "timestamps": [
-      0.0,
-      101.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
+   "review_state": "REVIEWER_NOT_TRUSTED",
+   "review_note": "Every model that answered passed a still picture without sound. No answer: gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
+   "fooled_models": [
+    {
+     "model": "gemini-3.5-flash-lite",
+     "moves": "a puppet character hanging from strings on a stage with animated captions",
+     "hears": "This is Unfortunately Human",
+     "finding": "The video displays an animated puppet on strings with captions on a stage background and clear voiceover stating the text."
     },
-    "sound": {
-     "verdict": "provisional",
-     "finding": "The video features a clear, professional voiceover that is perfectly synchronized with the on-screen animation. The audio quality is consistent throughout, with no distracting background noise or volume fluctuations.",
-     "timestamps": [
-      0.0,
-      101.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
-    },
-    "story": {
-     "verdict": "provisional",
-     "finding": "The video explains the manipulative tactic of 'moving the goalposts,' where standards are constantly shifted to prevent someone from succeeding, and advises naming the behavior to neutralize its power. The animation effectively illustrates these concepts through various metaphorical scenes.",
-     "timestamps": [
-      102.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
-    },
-    "reference_match": {
-     "verdict": "provisional",
-     "finding": "The video is a 3D animated storytelling piece that explores the psychological concept of 'moving the goalposts'. It uses cinematic visuals and a voiceover to explain the mechanism behind this behavior and how to identify it.",
-     "timestamps": [
-      101.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
-    },
-    "outsider": {
-     "verdict": "provisional",
-     "finding": "The video is an informative, well-produced explanation of a common psychological and social manipulation tactic. The animation is clear and effectively illustrates the narrator's points, making the content easy to follow and understand.",
-     "timestamps": [
-      101.0
-     ],
-     "fix": "",
-     "model": "gemini-3.1-flash-lite"
+    {
+     "model": "gemini-3.1-flash-lite",
+     "moves": "a puppet character standing on a stage",
+     "hears": "This is Unfortunately Human.",
+     "finding": "The video shows a static image of a puppet on a stage with text overlays. The audio is clear and matches the text displayed on the screen."
     }
-   },
+   ],
+   "views_passed": 0,
+   "views": {},
    "gates_passed": 5,
    "quality_gates": {
     "technical": {
@@ -312,7 +277,7 @@
      "ok": true,
      "score": 80,
      "reasons": [],
-     "producer_graded_at_utc": "2026-12-25T02:03:17.937287+00:00"
+     "producer_graded_at_utc": "2026-12-25T05:29:39.156019+00:00"
     },
     "language": {
      "ok": true,
@@ -321,128 +286,92 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 101.83,
+    "seconds": 103.04,
     "size": [
      1920,
      1080
     ],
     "fps": 24.0,
     "has_audio": true,
-    "lufs": -13.9,
+    "lufs": -14.0,
     "true_peak_db": -1.5,
     "silent": [],
     "frozen": [
      [
-      0.46,
-      1.38
+      27.08,
+      27.62
      ],
      [
-      3.42,
-      3.92
+      30.88,
+      31.42
      ],
      [
-      5.29,
-      5.79
-     ],
-     [
-      24.96,
-      25.54
-     ],
-     [
-      26.17,
-      26.71
-     ],
-     [
-      28.83,
-      29.38
-     ],
-     [
-      31.0,
-      31.62
-     ],
-     [
-      31.67,
+      31.5,
       32.33
      ],
      [
-      32.38,
-      32.96
+      32.83,
+      33.38
      ],
      [
-      32.96,
-      33.5
+      34.83,
+      35.33
      ],
      [
-      34.04,
-      34.67
+      35.33,
+      36.0
      ],
      [
-      35.88,
-      36.5
+      39.08,
+      39.62
      ],
      [
-      37.42,
-      38.0
+      39.83,
+      40.33
      ],
      [
-      38.12,
-      38.88
+      41.5,
+      42.0
      ],
      [
-      39.29,
-      40.04
+      60.71,
+      61.25
      ],
      [
-      45.08,
-      45.75
+      61.88,
+      62.58
      ],
      [
-      57.08,
-      57.67
+      62.62,
+      63.29
      ],
      [
-      59.79,
-      60.58
+      65.04,
+      65.54
      ],
      [
-      76.67,
-      77.33
+      66.25,
+      66.75
      ],
      [
-      78.12,
-      78.62
+      66.75,
+      67.25
      ],
      [
-      83.42,
-      84.0
+      68.04,
+      68.62
      ],
      [
-      84.79,
-      85.67
+      93.79,
+      94.33
      ],
      [
-      88.75,
-      89.25
+      94.62,
+      95.33
      ],
      [
-      89.29,
-      89.92
-     ],
-     [
-      90.54,
-      91.38
-     ],
-     [
-      91.96,
-      92.75
-     ],
-     [
-      99.5,
-      100.17
-     ],
-     [
-      101.25,
-      101.83
+      102.46,
+      103.04
      ]
     ],
     "black": []
@@ -453,9 +382,9 @@
   },
   "ch1_short": {
    "lane": "ch1_short",
-   "video": "moving-the-goalposts-short-1.mp4",
-   "video_sha256": "f262fdfe03599335be192105a405019835e198a21163b5efbd5b6296d229d941",
-   "reviewed_at_utc": "2026-12-25T05:43:39+00:00",
+   "video": "false-dichotomy-short-1.mp4",
+   "video_sha256": "19012def233d3bd33142794f2696a08043ab96bee7763bd3e5898a3f0e55b380",
+   "reviewed_at_utc": "2026-12-25T06:16:39+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "REVIEWER_NOT_TRUSTED",
@@ -463,15 +392,15 @@
    "fooled_models": [
     {
      "model": "gemini-3.5-flash-lite",
-     "moves": "an animated character stands in the rain on a street under streetlights with text overlaid",
-     "hears": "why clearing every requirement",
-     "finding": "The video shows a 3D animated character standing in the rain under streetlights with clear caption text at the bottom. The audio starts immediately with the spoken words matching the caption. No visual glitches, watermarks, or cut-off text are present."
+     "moves": "a person walking down a street in the rain with text overlay",
+     "hears": "why forcing a complex",
+     "finding": "The video shows a 3D animated person walking down a rainy street at night with text overlaid at the bottom. The audio clearly asks why forcing a complex, matching the visuals."
     },
     {
      "model": "gemini-3.1-flash-lite",
-     "moves": "a character walking down a rainy street",
-     "hears": "Why clearing every requirement",
-     "finding": "The video shows a 3D animated character walking down a street at night in the rain. The text on the screen is clear and readable, and the audio matches the visual content."
+     "moves": "a person walking away from the camera in the rain",
+     "hears": "Why forcing a complex",
+     "finding": "The video shows a 3D animated character walking down a rainy street at night. The text overlay is clear and readable, and the audio matches the visual content without any technical issues."
     }
    ],
    "views_passed": 0,
@@ -494,7 +423,7 @@
      "ok": true,
      "score": 65,
      "reasons": [],
-     "producer_graded_at_utc": "2026-12-25T02:06:29.776214+00:00"
+     "producer_graded_at_utc": "2026-12-25T05:33:37.185389+00:00"
     },
     "language": {
      "ok": true,
@@ -503,7 +432,7 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 37.29,
+    "seconds": 38.5,
     "size": [
      1080,
      1920
@@ -515,28 +444,32 @@
     "silent": [],
     "frozen": [
      [
-      6.5,
-      7.25
+      6.83,
+      7.33
      ],
      [
-      7.25,
-      7.83
+      7.71,
+      8.25
      ],
      [
-      8.92,
-      9.71
+      10.42,
+      11.25
      ],
      [
-      10.0,
-      10.83
+      11.54,
+      12.42
      ],
      [
-      10.88,
-      11.46
+      12.88,
+      13.58
      ],
      [
-      11.46,
-      12.0
+      20.33,
+      21.0
+     ],
+     [
+      25.71,
+      26.25
      ]
     ],
     "black": []
@@ -549,7 +482,7 @@
    "lane": "ch2",
    "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
    "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
-   "reviewed_at_utc": "2026-12-25T05:47:49+00:00",
+   "reviewed_at_utc": "2026-12-25T06:20:32+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
