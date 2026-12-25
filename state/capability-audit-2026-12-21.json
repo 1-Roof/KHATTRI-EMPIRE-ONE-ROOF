@@ -3,8 +3,8 @@
   "total_items": 150,
   "counts": {
     "PRESENT_UNVERIFIED": 71,
-    "WORKING": 29,
-    "PARTIAL": 37,
+    "WORKING": 28,
+    "PARTIAL": 38,
     "BLOCKED": 8,
     "MISSING": 4,
     "NA": 1
@@ -390,7 +390,7 @@
       "name": "Version history and preservation",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "git history intact: 648a9e27 FIX galti: decouple CH1 video production from Telegram creds - produce no longer stalls when TELEGRAM_* unset; approval send fail-soft (telegram_creds_absent); 132 tests pass [skip ci] [skip render]"
+      "evidence": "git history intact: 581fd934 FIX galti: (1) creative-agents.json restore to CH2 22-team (was wrongly synced to 75); agent_guard + registration-integrity use subset check; (2) worker inspector hardcoded 22 -> dynamic registry match; (3) architecture-map agent inventory snapshot refreshed 34->87 [skip ci] [skip render]"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -702,7 +702,7 @@
       "name": "Timeouts for hanging actions",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 385x e.g. archive_provenance_gate.py:25"
+      "evidence": "matched 386x e.g. archive_provenance_gate.py:25"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -726,7 +726,7 @@
       "name": "Controlled concurrency",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 1721x e.g. agent_authority_gate.py:5"
+      "evidence": "matched 1728x e.g. agent_authority_gate.py:5"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -814,7 +814,7 @@
       "name": "Avoidance of endless retries/duplicate uploads/notifications",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 22x e.g. ch1_telegram_unlist_gate.py:109"
+      "evidence": "matched 26x e.g. ch1_telegram_unlist_gate.py:109"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -830,15 +830,15 @@
       "name": "Compatibility checks for channels/dependencies",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "agent_guard registry/kit-sync compatibility tests: 6 passed"
+      "evidence": "agent_guard registry/kit-sync compatibility tests: 5 passed"
     },
     {
       "checklist": "CHECKLIST-2",
       "id": 28,
       "name": "Tests for changed + related paths",
       "probe": "test",
-      "status": "WORKING",
-      "evidence": "pytest tests/test_agent_guard.py: 6 passed on real paths"
+      "status": "PARTIAL",
+      "evidence": "pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.29s"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -1022,7 +1022,7 @@
       "name": "Verification findings fixed and retested",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_rejection_learning.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_rejection_learning.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-2",

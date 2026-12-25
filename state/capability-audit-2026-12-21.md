@@ -8,9 +8,9 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 - **BLOCKED**: 8
 - **MISSING**: 4
 - **NA**: 1
-- **PARTIAL**: 37
+- **PARTIAL**: 38
 - **PRESENT_UNVERIFIED**: 71
-- **WORKING**: 29
+- **WORKING**: 28
 
 ## Per-item results
 
@@ -62,7 +62,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --44 | Least-privilege access | PRESENT_UNVERIFIED | exists: config/owner-publish-lock.json |
 | --45 | Intended-use licence verification | PRESENT_UNVERIFIED | exists: docs/rights/canon.md |
 | --46 | Asset source and rights provenance | PRESENT_UNVERIFIED | exists: docs/rights/ |
-| --47 | Version history and preservation | WORKING | git history intact: 648a9e27 FIX galti: decouple CH1 video production from Telegram creds - produce no longer stalls when TELEGRAM_* unset; approval s |
+| --47 | Version history and preservation | WORKING | git history intact: 581fd934 FIX galti: (1) creative-agents.json restore to CH2 22-team (was wrongly synced to 75); agent_guard + registration-integri |
 | --48 | Protection of approved originals | PRESENT_UNVERIFIED | matched 19x e.g. autocut.py:60 |
 | --49 | Copy-based creative work | PRESENT_UNVERIFIED | matched 7x e.g. ch1_ep001_probe.py:2 |
 | --50 | Detection of character/direction drift | PARTIAL | 5 drift/continuity modules; behavioral detection depth UNVERIFIED (T3 lesson applies) |
@@ -101,10 +101,10 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --8 | Evidence-based handoff/continuation after interruptions | WORKING | session-memory handoff discipline verified this session: interrupted turns resumed exact pending state (render process continued; no rebuild) |
 | --9 | Identification of stale/abandoned/deferred tasks | PRESENT_UNVERIFIED | exists: scripts/adhura_audit.py |
 | --10 | Automatic reassignment where authorized | NA | Single-agent sandbox — no agent pool to reassign; covered by monitoring/handoff duty |
-| --11 | Timeouts for hanging actions | PRESENT_UNVERIFIED | matched 385x e.g. archive_provenance_gate.py:25 |
+| --11 | Timeouts for hanging actions | PRESENT_UNVERIFIED | matched 386x e.g. archive_provenance_gate.py:25 |
 | --12 | Safe cancellation/cleanup of interrupted work | PRESENT_UNVERIFIED | matched 145x e.g. analytics_import.py:151 |
 | --13 | Checkpoints for long work to resume | PARTIAL | audio bed cached pre-encode in rig; frame-level checkpointing not implemented (render restart = full re-run) |
-| --14 | Controlled concurrency | PRESENT_UNVERIFIED | matched 1721x e.g. agent_authority_gate.py:5 |
+| --14 | Controlled concurrency | PRESENT_UNVERIFIED | matched 1728x e.g. agent_authority_gate.py:5 |
 | --15 | Resource limits | PRESENT_UNVERIFIED | exists: config/owner-intervention-budget.json |
 | --16 | Detection of partial/corrupt outputs | PARTIAL | decode-verification step used on every delivery encode (v23/v3/v4 deliveries all decode-verified before upload) |
 | --17 | Safe handling of service/network failures | PRESENT_UNVERIFIED | matched 79x e.g. autonomy_control_gate.py:66 |
@@ -115,10 +115,10 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --22 | Scheduled vs started vs completed vs delivered distinction | WORKING | 2+ docs track IN_PROGRESS/BLOCKED/PENDING states distinctly |
 | --23 | Successful workflow produced intended real result | WORKING | MANDATE-14 lesson enforced: auto-unlist quorum requires full_av_review_evidence artifacts; counts/docs/green != proof (tests/test_autonomous_unlist_qu |
 | --24 | Platform rate/upload limit handling | PRESENT_UNVERIFIED | matched 83x e.g. av_auto_review.py:137 |
-| --25 | Avoidance of endless retries/duplicate uploads/notifications | PRESENT_UNVERIFIED | matched 22x e.g. ch1_telegram_unlist_gate.py:109 |
+| --25 | Avoidance of endless retries/duplicate uploads/notifications | PRESENT_UNVERIFIED | matched 26x e.g. ch1_telegram_unlist_gate.py:109 |
 | --26 | Impact analysis before shared-system changes | PRESENT_UNVERIFIED | matched 11x e.g. build_ch3_nasa_free.py:34 |
-| --27 | Compatibility checks for channels/dependencies | WORKING | agent_guard registry/kit-sync compatibility tests: 6 passed |
-| --28 | Tests for changed + related paths | WORKING | pytest tests/test_agent_guard.py: 6 passed on real paths |
+| --27 | Compatibility checks for channels/dependencies | WORKING | agent_guard registry/kit-sync compatibility tests: 5 passed |
+| --28 | Tests for changed + related paths | PARTIAL | pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.29s |
 | --29 | Reversible changes / verified rollback | WORKING | all work committed per-change on session branch (rebase+push verified each turn); copies rule protects originals |
 | --30 | Staged/limited-scope rollout | PRESENT_UNVERIFIED | matched 192x e.g. agent_guard.py:19 |
 | --31 | Verification after deployment | PARTIAL | pytest tests/test_chhota_clean_verify.py: no tests ran in 0.00s |
@@ -141,7 +141,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --48 | Thumbnails/titles/captions match content | PRESENT_UNVERIFIED | exists: scripts/owner_publish_lock.py |
 | --49 | Review of complete actual video+audio | BLOCKED | Local renders: dense-grid + audio review DONE per version; published-platform media: BLOCKED (hosts unreachable) |
 | --50 | Five additional independent evidence-based rounds | PARTIAL | 34 R1-R5 round markers present; genuine independence UNVERIFIED (single reviewer; distinct-evidence rule added 2026-12-20) |
-| --51 | Verification findings fixed and retested | PARTIAL | pytest tests/test_rejection_learning.py: no tests ran in 0.01s |
+| --51 | Verification findings fixed and retested | PARTIAL | pytest tests/test_rejection_learning.py: no tests ran in 0.00s |
 | --52 | Learning record linking rejection->root cause->changes->resu | WORKING | 1 ledger entries with root_cause+lesson+blocked_patterns; rejection-learning tests enforce retrieval |
 | --53 | Rights records for asset/usage/account/platform | PRESENT_UNVERIFIED | exists: docs/rights/character-research.md |
 | --54 | Licence-expiry/permission-change checks | PRESENT_UNVERIFIED | matched 68x e.g. ch1_daily_autopilot.py:1991 |
