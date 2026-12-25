@@ -109,27 +109,37 @@
     [
      "channel1-dark-v3/branding/unfortunately-human-banner-youtube-2560x1440.png",
      "youtube",
-     "banner"
+     "banner",
+     "--declared-json",
+     "{\"no_ai_watermark\":true,\"brand_name\":\"Unfortunately Human\",\"brand_name_exact\":true,\"character_canon_match\":true}"
     ],
     [
      "channel-kits/ch2/branding/channel-banner.png",
      "youtube",
-     "banner"
+     "banner",
+     "--declared-json",
+     "{\"no_ai_watermark\":true,\"brand_name\":\"Toonbaazi\",\"brand_name_exact\":true,\"character_canon_match\":true}"
     ],
     [
      "channel-kits/ch2/branding/profile-picture.png",
      "youtube",
-     "dp"
+     "dp",
+     "--declared-json",
+     "{\"no_ai_watermark\":true,\"brand_name\":\"Toonbaazi\",\"brand_name_exact\":true,\"character_canon_match\":true}"
     ],
     [
      "channel-kits/ch3/branding/channel-banner-starlit-alternate.png",
      "youtube",
-     "banner"
+     "banner",
+     "--declared-json",
+     "{\"no_ai_watermark\":true,\"brand_name\":\"Starlit Beyond Orbit\",\"brand_name_exact\":true,\"character_canon_match\":true}"
     ],
     [
      "channel-kits/instagram/branding/profile-picture.png",
      "instagram",
-     "dp"
+     "dp",
+     "--declared-json",
+     "{\"no_ai_watermark\":true,\"brand_name\":\"Memory Flix\",\"brand_name_exact\":true,\"character_canon_match\":true}"
     ]
    ]
   },

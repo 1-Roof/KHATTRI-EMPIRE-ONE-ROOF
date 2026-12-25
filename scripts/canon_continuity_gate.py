@@ -16,7 +16,7 @@ if __package__ in (None, ''):
 from scripts.v1_release_evidence import _read as _read_bounded, _object as _strict_object
 REGISTRY = ROOT / 'config/canon-continuity-registry.json'
 BASELINE_COUNT = 14
-BASELINE_SHA256 = '4641cdafade9c99bc316fea6aef3cab4059ffab2cb6108b73ecb10dda616cc25'
+BASELINE_SHA256 = '0a4da2fd6b71f3bf9b79328f9296994136f9e1c7c2f4320a57002a605218f6e0'
 MAX_BYTES = 200_000
 MAX_FUTURE = 500
 FUTURE_STATES = {'DRAFT', 'OWNER_PROPOSED', 'PENDING_OWNER_APPROVAL', 'SUPERSEDED', 'REJECTED', 'RESERVED', 'NOT_AUTHORIZED'}

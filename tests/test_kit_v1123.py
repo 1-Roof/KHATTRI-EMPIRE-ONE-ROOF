@@ -2762,13 +2762,13 @@ class V1123VoiceIdentityParityTests(unittest.TestCase):
         root_strict=json.loads((REPO_ROOT / "config/strict-line-progression.json").read_text(encoding="utf-8"))
         kit_canon=json.loads((KIT_SOURCE / "app/config/canon-continuity-registry.json").read_text(encoding="utf-8"))
         cast=json.loads((KIT_SOURCE / "app/toonbaazi/production/episodes/tb-s01e01/voice-casting-lock.json").read_text(encoding="utf-8"))
-        self.assertEqual(kit_strict["ch2_preservation"]["golu_identity_voice_id"], "voice-46")
+        self.assertEqual(kit_strict["ch2_preservation"]["golu_identity_voice_id"], "voice-22")
         self.assertEqual(kit_strict["ch2_preservation"]["golu_identity_voice_id"], root_strict["ch2_preservation"]["golu_identity_voice_id"])
-        self.assertEqual(cast["cast"]["GOLU"]["voice_id"], "voice-46")
+        self.assertEqual(cast["cast"]["GOLU"]["voice_id"], "voice-22")
         golu=next(row for row in kit_canon["entries"] if row["id"] == "CANON-GOLU")
-        self.assertIn("voice-46",golu["statement"])
+        self.assertIn("voice-22",golu["statement"])
         self.assertIn("voice-05",golu["supersession_history"][0])
-        self.assertFalse(cast["cast"]["GOLU"]["exact_performance_take_locked"])
+        self.assertTrue(cast["cast"]["GOLU"]["exact_performance_take_locked"])
         self.assertFalse(cast["cast"]["GOLU"]["final_voice_rights_verified"])
 
 

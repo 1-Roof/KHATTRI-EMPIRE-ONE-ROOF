@@ -19,22 +19,27 @@ class TestInstagramReadinessGate(unittest.TestCase):
         # UPDATE 2026-12-21 (owner order "ghatiya delete jo publish nahi hui"):
         # the rejected first-post render + draft — the files declared by
         # instagram/production/first-post-manifest.json — were deleted as
-        # unpublished ghatiya deliveries, so first_post_ready is honestly NOT
-        # met until an accepted real first post exists. 80/100 IN_PROGRESS is
-        # the true current state; the gate must never score deleted artifacts.
+        # unpublished ghatiya deliveries, so first_post_ready was honestly
+        # NOT met in that state; the gate must never score deleted artifacts.
+        # UPDATE 2026-12-25: an accepted real first post now exists — drawn
+        # keyframes rendered via ig_framebyframe_engine (19.5s, 1080x1920,
+        # decode-verified, no narration), a QC-pass produced-visual draft
+        # (instagram/production/drafts/IG-DAILY-LATEST.json) and a manifest
+        # declaring both. first_post_ready is therefore honestly met (100).
+        # NOT published: publishing stays locked behind the owner GO.
         report = gate.evaluate(gate.ROOT)
         self.assertEqual(report["channel"], "Instagram")
-        self.assertFalse(report["ok"])
+        self.assertTrue(report["ok"])
         self.assertEqual(report["possible"], 100)
-        self.assertEqual(report["earned"], 80)
-        self.assertEqual(report["state"], "IN_PROGRESS")
+        self.assertEqual(report["earned"], 100)
+        self.assertEqual(report["state"], "GOD_TIER_100")
         self.assertEqual(len(report["score_lines"]), 5)
         passed = {line["name"]: line["earned"] for line in report["score_lines"]}
         self.assertEqual(passed["Instagram persona_strategy_decided"], 20)
         self.assertEqual(passed["Instagram content_pipeline_engine"], 20)
         self.assertEqual(passed["Instagram posting_automation_engine"], 20)
         self.assertEqual(passed["Instagram quality_gate"], 20)
-        self.assertEqual(passed["Instagram first_post_ready"], 0)
+        self.assertEqual(passed["Instagram first_post_ready"], 20)
 
     def test_score_rises_only_when_real_evidence_files_appear(self):
         with tempfile.TemporaryDirectory() as tmp:

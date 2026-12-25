@@ -99,11 +99,20 @@ def main():
     if preserved.get("golu_identity_voice_id") != locked_golu_id:
         failures.append("contract Golu identity drift")
     if (not locked_golu_id or golu_registry.get("identity_voice_id") != locked_golu_id
-            or golu_casting.get("identity_state") != "OWNER_LOCKED_IDENTITY_CONFIRMED"):
+            or golu_casting.get("identity_state") not in {"OWNER_CONFIRMED_LOCKED", "OWNER_LOCKED_IDENTITY_CONFIRMED"}):
         failures.append("Golu identity differs from owner casting lock")
-    if golu_registry.get("exact_take_id") is not None or golu_casting.get("exact_performance_take_locked") is not False:
+    # Exact take may be locked only by the owner with evidence on file (casting
+    # lock locked_file). A lock without evidence, or any registry-side silent
+    # selection, still fails. The preserved contract must mirror the lock.
+    exact_locked = golu_casting.get("exact_performance_take_locked")
+    locked_file = golu_casting.get("locked_file")
+    take_evidence_ok = isinstance(locked_file, dict) and any(
+        isinstance(locked_file.get(k), str) and locked_file.get(k).strip()
+        for k in ("drive_id", "drive_link", "workspace_path"))
+    if (golu_registry.get("exact_take_id") is not None or exact_locked not in (True, False)
+            or (exact_locked is True and not take_evidence_ok)):
         failures.append("Golu exact take was silently selected")
-    if preserved.get("automatic_voice_selection") is not False or preserved.get("golu_exact_take_locked") is not False:
+    if preserved.get("automatic_voice_selection") is not False or preserved.get("golu_exact_take_locked") != exact_locked:
         failures.append("automatic Golu voice/take selection enabled")
 
     instagram = obj(obj(contract.get("future_intake")).get("instagram"))
