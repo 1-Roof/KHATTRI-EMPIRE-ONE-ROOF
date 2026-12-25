@@ -1,36 +1,11 @@
 {
-  "container_image_packaged": true,
-  "container_live": true,
-  "contracts_valid": true,
+  "container_live": false,
   "endpoint": "https://youtube-uploader-qbs4.onrender.com/one-roof",
-  "http_status": 200,
-  "lane_states": {
-    "CH1": "OWNER_PROTECTED_STATUS_ONLY",
-    "CH2": "BLOCKED_OPERATIONAL",
-    "CH3": "BLOCKED_OPERATIONAL",
-    "FACEBOOK": "BLOCKED_OPERATIONAL",
-    "INSTAGRAM": "BLOCKED_OPERATIONAL",
-    "TRADING": "LOCKED_CANON"
-  },
-  "local_evidence": {
-    "live_cloud_host_heartbeat_attested": {
-      "age_hours": 0.02,
-      "attested": true,
-      "checkpoint": "live_cloud_host_heartbeat_attested",
-      "committed_at_utc": "2026-12-25T13:25:12Z",
-      "reason": "host answered 200 in a fresh keepalive commit",
-      "source": "state/one-roof-keepalive.json"
-    }
-  },
-  "missing_checkpoints": [],
-  "no_laptop_24x7_passed": 10,
-  "no_laptop_24x7_percent": 100.0,
-  "no_laptop_24x7_total": 10,
-  "observed_at_utc": "2026-12-25T13:26:25.941129Z",
-  "one_roof_state": "ONE_ROOF_CONTRACTS_VALID_NOT_LIVE",
+  "http_status": null,
+  "observed_at_utc": "2026-12-25T14:37:08.571884Z",
   "publish_authorized": false,
   "schema": "ONE_ROOF_LIVE_STATE_V1",
-  "truth": "Live probe mirror only. It proves the container answered and reports what it could verify; it does not authorize publishing, prove uptime between probes, or wire cloud storage.",
-  "uploads_performed": 0,
-  "worker_cycle": 169
+  "truth": "The 24/7 worker did not answer this probe. That is downtime evidence, not a reason to publish anything. Nothing was authorized or changed.",
+  "unavailable_reason": "URLError",
+  "uploads_performed": 0
 }
