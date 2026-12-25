@@ -364,16 +364,16 @@ jobs:
           # Single-use bootstrap. Only this exact pull_request identity may update scoped
           # controls and the identity-bearing files listed below.
           #
-          # Re-pinned for PR #891: official skills collection vendored (479 new scoped paths).
+          # Re-pinned for PR #892: duplicates safai complete (voice08 audition copy removed via
           # Ordinary lane unchanged; publishing stays LOCKED by the owner file.
-          BOOTSTRAP_PR = 891
+          BOOTSTRAP_PR = 892
           BOOTSTRAP_BRANCH = 'arena/d436ed1d-khattri-empire-one-roof'
-          BOOTSTRAP_BASE = 'c62ab4053f10e8586002d033a084eca8a8f014f3'
+          BOOTSTRAP_BASE = '223dfea202223dbb36f4fe2bba502c0e5c3c0f9d'
           BOOTSTRAP_BASE_CONTROL_BLOBS = {
-              '.github/workflows/control-plane.yml': ('100644', 'blob', 'b4e3fa1c8c0b32c7c68c070ce3ead745931e76f2'),
+              '.github/workflows/control-plane.yml': ('100644', 'blob', 'ac798c57ab7160d17f3dbf0624985e3098eea8bc'),
               '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
               '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-              'scripts/scoped_pr_validation.py': ('100644', 'blob', '4a905d1537f535d696ed45e1b967438dac75d041'),
+              'scripts/scoped_pr_validation.py': ('100644', 'blob', 'f15aea47afa99c4bafe53a2698046b1ff838cede'),
               'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '42c89b162f3f0134a9c963af5b886845e36c8fe1'),
               'config/scoped-pr-test-support.json': ('100644', 'blob', 'c9f6755cfb833eaa37a6100997b39cdc897eb85a'),
           }
@@ -1938,6 +1938,7 @@ jobs:
               '.claude/skills/anthropics-THIRD-PARTY-NOTICES.md',
               'tests/test_main_scoped_audit.py',
 
+              'toonbaazi/production/episodes/tb-s01e01/voice-casting-lock.json',
           })
 
           # Single-use removables for the currently pinned bootstrap PR only: these
@@ -1959,6 +1960,7 @@ jobs:
               'PINNED-PATH-POLICY-REVIEW-VERIFIED-METADATA.md',    'toonbaazi/colab/ch2_iphone_oauth_token.ipynb',
               'proposed-banners/deeptrace-premium-banner.png',
 
+              'toonbaazi/production/episodes/tb-s01e01/voice-auditions/PROFESSOR-voice08-audition.mp3',
           })
 
           # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
@@ -3751,6 +3753,7 @@ jobs:
               '.claude/skills/anthropics-skills-PROVENANCE.txt',
               '.claude/skills/anthropics-THIRD-PARTY-NOTICES.md',
 
+              'toonbaazi/production/episodes/tb-s01e01/voice-casting-lock.json',
           })
           # Names are used only for tree metadata and absence/alias checks, not for blob
           # reads. Unknown historical aliases cannot be ruled out by this list.
@@ -6842,6 +6845,7 @@ jobs:
                                           '.claude/skills/xlsx/scripts/recalc.py',
                                           '.claude/skills/anthropics-skills-PROVENANCE.txt',
                                           '.claude/skills/anthropics-THIRD-PARTY-NOTICES.md',
+                                          'toonbaazi/production/episodes/tb-s01e01/voice-casting-lock.json',
               # END MAIN SCOPED PATHS
           )
           def fail(msg):
