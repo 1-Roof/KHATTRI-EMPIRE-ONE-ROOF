@@ -54,16 +54,16 @@ CONTROL_PATHS = frozenset({
 # Single-use bootstrap. Only this exact pull_request identity may update scoped
 # controls and the identity-bearing files listed below.
 #
-# Re-pinned for PR #878: move lane opened (BOOTSTRAP_REMOVABLE_PATHS) + 10 verified files deleted.
+# Re-pinned for PR #879: boundary-audit tool registered (scripts/public_private_boundary_audit.py).
 # Ordinary lane unchanged; publishing stays LOCKED by the owner file.
-BOOTSTRAP_PR = 878
+BOOTSTRAP_PR = 879
 BOOTSTRAP_BRANCH = 'arena/d436ed1d-khattri-empire-one-roof'
-BOOTSTRAP_BASE = 'c79dacdd389fa62e09a9add7a7f32f43c8e47655'
+BOOTSTRAP_BASE = '62b60b76b4d0c85610a040cdf1cbc92ef134f138'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', '7b8e51514905e1c49e0b983979442f5320d3dd37'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '2d1651ce651cdc4e20440717717b5a8f894eb196'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'beed4e48c89f426d2f17d07e04fccd71ad87f5c5'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', '8016d30aaf31bc5d496b7bddfe5153336afcd1dd'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '42c89b162f3f0134a9c963af5b886845e36c8fe1'),
     'config/scoped-pr-test-support.json': ('100644', 'blob', 'c9f6755cfb833eaa37a6100997b39cdc897eb85a'),
 }
@@ -639,6 +639,7 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     # Bootstrap #857: Run 13 CH3 handoff wired.
     'scripts/ch3_independent_review_handoff.py',
     'tests/test_ch3_independent_review_handoff.py',    'docs/EMPIRE-AUDIT-STATUS.md',
+    'scripts/public_private_boundary_audit.py',
 
 })
 
@@ -1463,7 +1464,8 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'tests/test_facebook_readiness_gate.py',
     # Bootstrap #857: Run 13 CH3 handoff wired.
     'scripts/ch3_independent_review_handoff.py',
-    'tests/test_ch3_independent_review_handoff.py',
+    'tests/test_ch3_independent_review_handoff.py',    'scripts/public_private_boundary_audit.py',
+
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.

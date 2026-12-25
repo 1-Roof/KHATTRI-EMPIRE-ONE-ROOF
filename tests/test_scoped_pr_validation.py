@@ -1393,6 +1393,7 @@ class ScopedMetadataTests(unittest.TestCase):
         expected_changes |= {
             # Bootstrap #878: delete lane opened (Run 34); status row records it.
             'docs/EMPIRE-AUDIT-STATUS.md',
+            'scripts/public_private_boundary_audit.py',
         }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         self.assertEqual(scoped.BOOTSTRAP_REMOVABLE_PATHS, frozenset({
