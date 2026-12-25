@@ -390,7 +390,7 @@
       "name": "Version history and preservation",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "git history intact: ac07ec49 Storage hygiene cleanup + gate sweep refresh (FAIL 4->3) [skip ci] [skip render]"
+      "evidence": "git history intact: 042c2555 Production scoreboard agent duty: refreshed readiness + scoreboard from live verifiers [skip ci] [skip render]"
     },
     {
       "checklist": "CHECKLIST-1",
