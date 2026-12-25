@@ -69,6 +69,7 @@ TARGET_VIDEO_IDS = frozenset({
     "4NZIV44rObE",
     "rSKE8yP1mH4",
     "TAL_WpzGQSq",
+    "sfgfzPJPLJ0",  # Run 49: published 2026-12-13 (state/ch1-published-takes.json); owner called it garbage (scripts/empire_studio_assets.py note); already in unlist-approval menu - executor/TARGET alignment
     "k1ku4h14FOY",
     "rNgR4a5RaR8",
     "9l1_gG0DRJU",
