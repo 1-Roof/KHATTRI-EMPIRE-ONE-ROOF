@@ -50,7 +50,9 @@ jobs:
   produce:
     if: ${{ (github.event_name == 'workflow_dispatch' || vars.INSTAGRAM_AUTOPILOT_ENABLED == 'true') && inputs.inventory_only != true }}
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # 60 fps native rendering doubles the frame count the painted engine writes
+    # (FPS 30 -> 60), so the produce job needs room; 25 minutes was the 30 fps budget.
+    timeout-minutes: 40
     env:
       PYTHONDONTWRITEBYTECODE: "1"
       DRAFT_PATH: ${{ inputs.draft_path || 'instagram/production/daily/IG-DAILY-LATEST.json' }}

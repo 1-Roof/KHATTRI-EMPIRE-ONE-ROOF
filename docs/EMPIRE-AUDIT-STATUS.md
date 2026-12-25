@@ -1620,3 +1620,32 @@ Yeh sirf report ki galti nahi thi: refusal ke baad us video par **aage Flash cal
 **Starting point (dobara verify):** Clean MD Drive **1** (`1rOuahUcmEjPVha5nis78E3UZesalMEre`, 570,808 B, md5 `95b6d425…7275`) + Dropbox **1** (rev `016636efacbbd8a000000033cc3ff71`, content hash `d48a2fbd…48fbb`) — zero naya duplicate. Owner brief padha.
 
 **Percentage refresh (isse):** heartbeat fresh **11/13 = 84.6%** • OWNER-BRIEF → Built 100 / Mission 48 / Running 84.6 / Cloud 100.0 • asli **34.7%** vs likha **87.8%** (49 rows, badlav nahi — ek galat verdict hatana "video pass" nahi hota) • is run ke checks **verified 100%** (6 lanes hashed, 8 naye tests + 23 regression, workflow YAML parse, evidence JSON) • **duplicates 0%** (naya config/gate ek-ek, koi second copy nahi) • **existing Empire**: naya pipeline nahi banaya, maujooda A/V lane ko hi theek kiya. **Publish band, GO nahi maanga, koi delete nahi.**
+
+### 9.13 Run 32 (2026-12-25) — Instagram ab **asli 60 fps** (native, interpolation nahi) — channel table ka "60 FPS Missing" band
+
+**Lane:** channel, Instagram. Channel table (§2) ne har channel ke saamne "Asli 60 fps Missing" likha hua tha, aur rule saaf tha: *"Interpolation ko asli 60 fps nahi gina."* Isliye yahan frame-rate ko upscale nahi kiya — engine ko sach mein 60 alag frames per second banane par lagaya.
+
+**Kya badla:** `scripts/ig_framebyframe_engine.py` — `FPS = 30` → **`FPS = 60`**. Is file ka har motion (rain, steam, sway, ripple, lamp, float, ambient light) seconds se chalta hai (`t / FPS`), isliye screen par speed bilkul same rehti hai — sirf smoothness double hoti hai. Frame count double hone se CI budget bhi badha: `instagram-daily-produce` produce job `timeout-minutes 25 → 40`.
+
+**Saboot (asli render, 8 painted scenes, 1080x1920, local):**
+
+| Naap | Pehle (tracked) | Ab (native) |
+|---|---|---|
+| Container fps | 30.0 | **60.0** |
+| Duration | 19.5 s | 19.5 s (barsabar) |
+| 1 second mein frames | 30 | **60** (naapa gaya) |
+| Adjacent frames jo sach mein alag hain | 1.0 | **1.0** (60/60 unique) |
+| Median adjacent-frame delta | 0.31 | 0.61 |
+| Slideshow gate | PASS | **PASS** (failures `[]`) |
+
+**Anti-vacuity control (sabse zaroori):** wahi measurement ek **30→60 duplicated** file par chalayi (jo interpolation karta hai) — woh bhi 60 frames/second dikhata hai, par unique pairs **0.0** aur woh check **FAIL** hota hai. Yani test "60 label" par pass nahi hota, sach mein 60 alag frames par hota hai.
+
+**Naye tests:** `tests/test_ig_native_60fps.py` — **4 passed** (engine constant 60, asli render probe 60/1, 60 distinct frames/s, aur frame-doubled control ka fail hona). Regression: IG + coverage + scoped-pr **91 passed / 689 subtests**.
+
+**Evidence:** `state/ig-native-60fps-20261225.json` — render ka sha256, fps 60.0, measured frames/s 60.0, unique ratio 1.0, gate PASS, control ka 0.0, `authorizes_publish: false`.
+
+**Imaandaar seema:** repo mein tracked `IG-DAILY-LATEST.mp4` **abhi bhi 30 fps** hai (purana render). Agla `instagram-daily-produce` run usi engine se **60 fps** file likhega, aur wahi slideshow gate + A/V binding uspar bhi lagega. Isliye "shipped file 60 fps ho gayi" ka dawa nahi kiya — engine + proof + gate band hua hai. Local proof render mein 3 dialogue voices drop hui (edge-tts ko network chahiye); audio frame rate nahi badalta.
+
+**Starting point (verify, duplicate nahi):** Clean MD Drive **1** (`1rOuahUcmEjPVha5nis78E3UZesalMEre`, 570,808 B, md5 `95b6d425…7275`) + Dropbox **1** (rev `016636efacbbd8a000000033cc3ff71`, 570,808 B, hash `d48a2fbd…48fbb`) — zero naya upload. Owner brief padha.
+
+**Percentage refresh (isse):** heartbeat fresh **11/13 = 84.6%** • OWNER-BRIEF → Built 100 / Mission 48 / Running 84.6 / Cloud 100.0 • asli **34.7%** vs likha **87.8%** (49 rows, badlav nahi — IG ka 60fps cell engine-level par band hua, shipped file agle run par) • is run ke checks **verified 100%** (real render probe, frames/s count, unique-ratio control, 4+91 tests, workflow YAML parse, evidence JSON) • **duplicates 0%** • **existing Empire**: naya engine nahi, maujooda IG engine ka FPS. **Publish band, GO nahi maanga, koi delete nahi.**

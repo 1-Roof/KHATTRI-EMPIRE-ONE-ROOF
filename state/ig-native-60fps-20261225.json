@@ -1,0 +1,42 @@
+{
+  "what": "Instagram painted reel is now rendered at native 60 fps, not interpolation",
+  "channel_gap_source": "docs/EMPIRE-AUDIT-STATUS.md section 2 (Channels): Instagram 'Video 60 FPS' = '30 fps file ... asli 60 fps Missing'",
+  "change": {
+    "file": "scripts/ig_framebyframe_engine.py",
+    "diff": "FPS 30 -> 60; every motion is driven by seconds (t / FPS) so on-screen speed is unchanged, frame count doubles",
+    "ci": "instagram-daily-produce produce job timeout 25 -> 40 minutes (framecount doubled)"
+  },
+  "proof": {
+    "render": "same 8 painted scenes, same engine, rendered locally at 1080x1920",
+    "voices_dropped": 3,
+    "voices_dropped_reason": "edge-tts needs network (unavailable in the sandbox); audio does not change frame rate",
+    "sha256": "23bceb36902bbb797bcedc63ddc5132caf7467bad4889184d6f8859a740ec6f4",
+    "bytes": 22118430,
+    "fps": 60.0,
+    "duration_seconds": 19.5,
+    "frames_per_second_measured": 60.0,
+    "unique_adjacent_frame_ratio": 1.0,
+    "median_adjacent_frame_delta": 0.61,
+    "slideshow_gate": {
+      "verdict": "PASS",
+      "failures": []
+    },
+    "controls": {
+      "tracked_artifact_before": {
+        "path": "instagram/production/rendered/IG-DAILY-LATEST.mp4",
+        "fps": 30.0,
+        "sha256": "4aa2a8413a9ef08c3e71f28ef29752223090f364a31d69843631c08f45cfcc5e"
+      },
+      "frame_doubled_60_control": {
+        "unique_adjacent_frame_ratio": 0.0,
+        "note": "a 30->60 duplicated file keeps 60 frames per second but almost no unique pairs, and it fails the same measurement -- the check is not vacuous"
+      }
+    }
+  },
+  "tests": [
+    "tests/test_ig_native_60fps.py (4 passed)",
+    "IG + coverage + scoped-pr regression (91 passed, 689 subtests)"
+  ],
+  "honest_limit": "the tracked IG-DAILY-LATEST.mp4 is still the 30 fps render; the next instagram-daily-produce run writes a 60 fps file with the same gate set",
+  "authorizes_publish": false
+}

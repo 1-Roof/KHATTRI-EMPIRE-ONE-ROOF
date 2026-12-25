@@ -30,7 +30,12 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-FPS = 30
+# Native 60 fps, not interpolation. The channel table has carried "asli 60 fps
+# Missing" for every channel and the owner banned counting interpolated frames
+# as 60: so the engine renders sixty distinct painted frames per second. Every
+# motion in this file is driven by seconds (t / FPS), so the speed the owner
+# sees is unchanged -- only the smoothness doubles.
+FPS = 60
 XFADE = 0.28  # seconds of dissolve at each pose change
 AMBIENT_BREATH = 0.020  # +-2% exposure breath on every held pose
 AMBIENT_WAVE = 7.2      # additive luma of the travelling light wave
