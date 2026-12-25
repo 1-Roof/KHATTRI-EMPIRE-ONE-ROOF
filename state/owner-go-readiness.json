@@ -1,6 +1,6 @@
 {
  "schema": "OWNER_GO_READINESS_V1",
- "checked_at_utc": "2026-12-25T17:36:08+00:00",
+ "checked_at_utc": "2026-12-25T19:14:21+00:00",
  "go_record": "NOT_GIVEN",
  "ready": false,
  "may_ask_owner": false,
@@ -31,7 +31,7 @@
   "five_av_reviews_pass_on_every_lane": {
    "ok": false,
    "open": [
-    "ch1=1",
+    "ch1=0",
     "ch1_short=0",
     "ch2=0",
     "ch3=0",

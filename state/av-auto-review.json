@@ -1,88 +1,79 @@
 {
  "schema": "AV_AUTO_REVIEW_V1",
- "updated_at_utc": "2026-12-25T17:35:33+00:00",
+ "updated_at_utc": "2026-12-25T19:13:47+00:00",
  "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
  "latest": {
   "ch3": {
    "lane": "ch3",
    "video": "review-copy.mp4",
-   "video_sha256": "ad54af4725ad6b45f80d538bf6820fd507e9505d8286cfdfd7d1eb6b7e1cf4a2",
-   "reviewed_at_utc": "2026-12-25T17:14:40+00:00",
+   "video_sha256": "cdd57b618e42552ec4849fd0fd729af0ee33162fac863490ef5634793bc6c20c",
+   "reviewed_at_utc": "2026-12-25T19:00:58+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.5-flash-lite: http_503, gemini-3.1-flash-lite: TimeoutError, gemini-3.8-flash: TimeoutError, gemini-3.6-flash: http_429 day limit",
-   "fooled_models": [],
+   "review_note": "5/5 views done, 1 settled; already refused, so no Flash is spent on it. gemini-3.8-flash: http_503",
+   "fooled_models": [
+    {
+     "model": "gemini-3.5-flash-lite",
+     "moves": "Zoom and pan on a composite image of a galaxy and an observatory.",
+     "hears": "What is the dark",
+     "finding": "The video displays a still image with subtle zoom and pan effects showing a galaxy and an observatory, accompanied by readable captions and a clear voiceover starting with 'What is the dark'. No technical flaws such as flickering or broken elements were observed."
+    }
+   ],
    "views_passed": 0,
    "views": {
     "picture": {
-     "verdict": "provisional",
-     "finding": "The video shows a sequence of AI-generated images with captions and voiceover about a recent astronomical discovery. The visuals are consistent with the narration, and the text captions are clear and readable.",
+     "verdict": "fail",
+     "finding": "The video is a slideshow of completely static AI-generated images with captions superimposed on top. Because none of the background visuals contain any real video movement, it fails for being a photo slideshow.",
      "timestamps": [
-      0.0,
-      8.0,
-      19.0,
-      26.0,
-      32.0,
-      37.0
+      6.0,
+      13.0,
+      30.0,
+      35.0,
+      41.0,
+      47.0
      ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "fix": "Incorporate animated footage or video clips instead of using static images.",
+     "model": "gemini-3.6-flash"
     },
     "sound": {
      "verdict": "provisional",
-     "finding": "The video has clear voice narration that matches the text overlays discussing astronomical findings. The sound is balanced and legible without robotic artifacts or distortion.",
+     "finding": "The video features a clear, professional voiceover that is well-paced and easy to understand. The audio quality is consistent throughout the video, with no noticeable background noise or technical issues.",
      "timestamps": [
       0.0,
-      8.0,
-      19.0,
-      26.0,
-      32.0,
-      38.0
+      47.0
      ],
      "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.1-flash-lite"
     },
     "story": {
      "verdict": "provisional",
-     "finding": "The video starts with a compelling hook about giant galaxies and guides the viewer through an explanation of how astronomers discovered their popcorn-like growth spurts. Each step is clear and accompanied by relevant visuals, leading to a satisfying conclusion about current astronomical findings. The narration and text overlays flow smoothly without contradiction or abrupt stops, making it a well-structured short.",
+     "finding": "The video provides an informative overview of the European Space Agency's Euclid mission, which aims to map the universe in 3D by capturing data from over a billion objects. It effectively uses AI-generated imagery to illustrate the narrative, concluding with a call to action for viewers to follow the channel for more space-related content.",
      "timestamps": [
       0.0,
-      9.0,
-      20.0,
-      27.0,
-      33.0,
-      38.0
+      47.0
      ],
      "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.1-flash-lite"
     },
     "reference_match": {
      "verdict": "provisional",
-     "finding": "The video maintains a dreamy, cinematic space story atmosphere fitting the Starlit Beyond Orbit channel brief. It uses AI-generated imagery and a professional voiceover with no prohibited NASA names, logos, or footage.",
+     "finding": "The video is a cinematic, mysterious presentation about space exploration, fitting the 'Starlit Beyond Orbit' channel brief. It contains no NASA branding or footage, adhering to the channel's restrictions.",
      "timestamps": [
       0.0,
-      9.0,
-      20.0,
-      27.0,
-      33.0,
-      38.0
+      47.0
      ],
      "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.1-flash-lite"
     },
     "outsider": {
      "verdict": "provisional",
-     "finding": "The video discusses a recent discovery about how large galaxies grow in popcorn-like bursts based on radio images. It presents information clearly with AI-generated visuals and subtitles. The narration is steady and informative throughout the short clip.",
+     "finding": "The video is a well-produced, informative short about the European Space Agency's Euclid mission. The AI-generated visuals are high-quality and complement the narration, making it engaging to watch until the end.",
      "timestamps": [
-      0.0,
-      9.0,
-      20.0,
-      27.0,
-      38.0
+      47.0
      ],
      "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.1-flash-lite"
     }
    },
    "gates_passed": 5,
@@ -111,7 +102,7 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 44.0,
+    "seconds": 47.42,
     "size": [
      1080,
      1920
@@ -119,7 +110,7 @@
     "fps": 24.0,
     "has_audio": true,
     "lufs": -13.9,
-    "true_peak_db": -1.5,
+    "true_peak_db": -1.4,
     "silent": [],
     "frozen": [],
     "black": []
@@ -131,74 +122,70 @@
   "instagram": {
    "lane": "instagram",
    "video": "review-copy.mp4",
-   "video_sha256": "1a81d96c8982aa09c19701b32ae5e2d81608b4cdc6d8dc0167916c6373f67f95",
-   "reviewed_at_utc": "2026-12-25T17:20:15+00:00",
+   "video_sha256": "f01e90cd0ebe6fdd707958fbf5402790797c8393c77b7333cb4f554fe81ce151",
+   "reviewed_at_utc": "2026-12-25T19:03:17+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
    "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: TimeoutError, gemini-3.6-flash: http_429 day limit",
-   "fooled_models": [],
+   "fooled_models": [
+    {
+     "model": "gemini-3.5-flash-lite",
+     "moves": "rain falling continuously and water rippling on the balcony floor",
+     "hears": "ambient rain sounds",
+     "finding": "The video shows an animated scene of a young man sitting on a balcony during a rainy night while holding a cup. Rain falls steadily with realistic ambient sound effects fitting the visual atmosphere."
+    }
+   ],
    "views_passed": 0,
    "views": {
     "picture": {
      "verdict": "provisional",
-     "finding": "The video shows a melancholic man on a balcony during a rainy night reminiscing about his childhood. The visuals transition smoothly between past and present, accompanied by emotional voiceover and sound effects.",
+     "finding": "The video is a well-crafted animation that uses static images with subtle motion effects to tell a nostalgic story. The transitions are smooth, and the audio complements the visual narrative effectively.",
      "timestamps": [
-      3.0,
-      7.0,
-      10.0,
-      14.0,
-      16.0
+      0.0,
+      24.0
      ],
      "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.1-flash-lite"
     },
     "sound": {
      "verdict": "provisional",
-     "finding": "The video has clear audio with Hindi voiceover that matches the animated visual content. Sound quality is good and words are distinct.",
+     "finding": "The video uses a series of still images with subtle animations to tell a nostalgic story. The audio is clear, well-paced, and fits the emotional tone of the visuals perfectly.",
      "timestamps": [
-      3.0
+      0.0,
+      24.0
      ],
      "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.1-flash-lite"
     },
     "story": {
      "verdict": "provisional",
-     "finding": "An adult man sits on a rainy balcony reminiscing about his childhood after finding a paper boat, reflecting on cherished memories as the story transitions smoothly between past and present. The video effectively builds an emotional narrative about nostalgia and longing.",
+     "finding": "A man on a rainy balcony discovers a paper boat, triggering a nostalgic flashback of himself as a child playing with the same boat in a sunlit street, before returning to the present where he holds the boat again. The transition between the man's adult melancholy and his childhood joy creates a poignant narrative about the passage of time and lost innocence.",
      "timestamps": [
       0.0,
-      3.0,
-      7.0,
-      10.0,
-      14.0,
-      16.0
+      24.0
      ],
      "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.1-flash-lite"
     },
     "reference_match": {
      "verdict": "provisional",
-     "finding": "The video shows a man reminiscing about his childhood while looking at a paper boat in the rain. It features in-scene dialogue and music without any narration, perfectly matching the channel brief.",
+     "finding": "The video successfully incorporates dialogue within the scenes as required by the channel brief. It avoids any narration, adhering to the ban on voice-over storytelling.",
      "timestamps": [
-      3.0,
-      10.0,
-      17.0
+      0.0,
+      24.0
      ],
      "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.1-flash-lite"
     },
     "outsider": {
      "verdict": "provisional",
-     "finding": "The video shows a poignant animation about childhood nostalgia and growing up, accompanied by expressive Hindi voiceover and atmospheric music. The transition between the adult man in the rain and his childhood memory is smooth and emotionally engaging. I watched until the end because the storytelling was evocative and visually appealing.",
+     "finding": "The video tells a nostalgic story about childhood memories using a paper boat as a symbol. The animation style is beautiful and the emotional tone is well-conveyed through the voiceover and visuals. I would watch until the end because the narrative is engaging and the aesthetic is very soothing.",
      "timestamps": [
-      3.0,
-      7.0,
-      10.0,
-      14.0,
-      16.0
+      24.0
      ],
      "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "model": "gemini-3.1-flash-lite"
     }
    },
    "gates_passed": 5,
@@ -246,47 +233,70 @@
   },
   "ch1": {
    "lane": "ch1",
-   "video": "gaslighting-long-0.mp4",
-   "video_sha256": "099a4d4fe30fd3af41ee71c5aa565fa356353a2296622d97e5e08a03f43656be",
-   "reviewed_at_utc": "2026-12-25T17:28:38+00:00",
+   "video": "love-bombing-long-0.mp4",
+   "video_sha256": "4c06ee711248111c589dacf7a9bfaea3375f69779cac062266c65942aec09402",
+   "reviewed_at_utc": "2026-12-25T19:07:40+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "1/5 views done, 1 settled; the next run carries on. gemini-3.1-flash-lite: TimeoutError, gemini-3.8-flash: TimeoutError, gemini-3.6-flash: http_429 day limit",
+   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: TimeoutError, gemini-3.6-flash: http_429 day limit",
    "fooled_models": [
     {
      "model": "gemini-3.5-flash-lite",
-     "moves": "a character standing in front of a mirror",
+     "moves": "nothing",
      "hears": "This is Unfortunately Human.",
-     "finding": "The video shows a character standing in front of a mirror with accompanying text and clear narration stating the title. The visuals are consistent and the audio matches the content without defects."
+     "finding": "The video displays a still animated scene with a character sitting and holding a phone. Subtitles appear at the bottom while a narrator speaks clearly."
     }
    ],
-   "views_passed": 1,
+   "views_passed": 0,
    "views": {
     "picture": {
-     "verdict": "pass",
-     "finding": "The video features continuous, custom 3D animations illustrating psychological concepts about gaslighting. Audio narration is clearly synchronized with accurately formatted onscreen subtitles and dynamic visual transitions.",
+     "verdict": "provisional",
+     "finding": "The video uses 3D animation to illustrate the concept of love bombing. The visuals are clear and consistent with the narration, and the text overlays are readable and well-placed.",
      "timestamps": [
-      106.0
+      0.0,
+      103.0
      ],
      "fix": "",
-     "model": "gemini-3.6-flash"
+     "model": "gemini-3.1-flash-lite"
     },
     "sound": {
-     "verdict": "not_done",
-     "finding": "No trusted free model answered. gemini-3.1-flash-lite: TimeoutError, gemini-3.8-flash: TimeoutError, gemini-3.6-flash: http_429 day limit"
+     "verdict": "provisional",
+     "finding": "The video is a well-produced, informative piece about love bombing. The audio is clear and consistent throughout, with no issues such as robotic voices, mumbling, or sound that doesn't fit the visuals. The narration is professional and easy to understand.",
+     "timestamps": [
+      103.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
     },
     "story": {
-     "verdict": "not_done",
-     "finding": "No trusted free model answered. gemini-3.1-flash-lite: TimeoutError, gemini-3.8-flash: TimeoutError, gemini-3.6-flash: http_429 day limit"
+     "verdict": "provisional",
+     "finding": "The video explains the psychological concept of love bombing, describing it as an excessive display of affection used to create intense attachment before trust is earned. It outlines how this manipulation works step-by-step and advises viewers to slow down to recognize and neutralize its power.",
+     "timestamps": [
+      103.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
     },
     "reference_match": {
-     "verdict": "not_done",
-     "finding": "No trusted free model answered. gemini-3.1-flash-lite: TimeoutError, gemini-3.8-flash: TimeoutError, gemini-3.6-flash: http_429 day limit"
+     "verdict": "provisional",
+     "finding": "The video is a 3D animated cinematic piece that explores the psychological concept of love bombing. It uses a consistent, dark, and minimalist aesthetic that aligns with the requested 'dark-psychology' theme and 'MEMORIA' style.",
+     "timestamps": [
+      0.0,
+      103.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
     },
     "outsider": {
-     "verdict": "not_done",
-     "finding": "No trusted free model answered. gemini-3.1-flash-lite: TimeoutError, gemini-3.8-flash: TimeoutError, gemini-3.6-flash: http_429 day limit"
+     "verdict": "provisional",
+     "finding": "The video uses simple 3D animations to illustrate the concept of love bombing, which is a form of manipulation in relationships. The narrator's voice is clear, and the visual metaphors, like the puppet strings, effectively convey the feeling of being controlled. I would stay until the end because the topic is informative and the presentation is engaging.",
+     "timestamps": [
+      0.0,
+      103.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
     }
    },
    "gates_passed": 5,
@@ -307,7 +317,7 @@
      "ok": true,
      "score": 80,
      "reasons": [],
-     "producer_graded_at_utc": "2026-12-25T13:32:38.711398+00:00"
+     "producer_graded_at_utc": "2026-12-25T18:40:38.419909+00:00"
     },
     "language": {
      "ok": true,
@@ -316,92 +326,116 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 105.67,
+    "seconds": 103.38,
     "size": [
      1920,
      1080
     ],
     "fps": 24.0,
     "has_audio": true,
-    "lufs": -14.0,
+    "lufs": -13.9,
     "true_peak_db": -1.5,
     "silent": [],
     "frozen": [
      [
       0.42,
-      1.08
+      1.17
      ],
      [
-      2.33,
-      2.92
+      6.42,
+      6.92
      ],
      [
-      4.12,
-      4.62
+      7.25,
+      8.0
      ],
      [
-      5.33,
-      5.83
+      8.04,
+      8.71
      ],
      [
-      21.62,
-      22.17
+      8.75,
+      9.25
      ],
      [
-      23.08,
-      23.62
+      9.42,
+      10.17
      ],
      [
-      30.21,
-      30.83
+      10.21,
+      11.0
      ],
      [
-      31.29,
-      31.88
+      11.17,
+      11.75
      ],
      [
-      33.92,
-      34.75
+      12.71,
+      13.5
      ],
      [
-      37.08,
-      37.67
+      17.21,
+      17.88
      ],
      [
-      41.62,
-      42.12
+      20.25,
+      20.83
      ],
      [
-      43.33,
-      44.38
+      42.75,
+      43.58
      ],
      [
-      96.25,
-      96.79
+      58.67,
+      59.42
      ],
      [
-      97.08,
-      98.25
+      62.54,
+      63.58
      ],
      [
-      101.71,
-      102.21
+      63.62,
+      64.17
      ],
      [
-      102.62,
-      103.25
+      66.67,
+      67.17
      ],
      [
-      103.25,
-      104.12
+      70.79,
+      71.33
      ],
      [
-      104.12,
-      104.62
+      94.08,
+      94.62
      ],
      [
-      105.04,
-      105.67
+      94.88,
+      96.04
+     ],
+     [
+      98.04,
+      98.54
+     ],
+     [
+      99.46,
+      99.96
+     ],
+     [
+      100.33,
+      101.0
+     ],
+     [
+      101.0,
+      101.83
+     ],
+     [
+      101.83,
+      102.38
+     ],
+     [
+      102.79,
+      103.38
      ]
     ],
     "black": []
@@ -412,81 +446,29 @@
   },
   "ch1_short": {
    "lane": "ch1_short",
-   "video": "gaslighting-short-2.mp4",
-   "video_sha256": "63092474355b65a2e47ae1892191564033bd9df15a0ad659f94576f6193dc335",
-   "reviewed_at_utc": "2026-12-25T17:30:16+00:00",
+   "video": "love-bombing-short-2.mp4",
+   "video_sha256": "e9cb2b463657ae1546982a083726fe759fc97da47352dd8dfaae6faedf9651af",
+   "reviewed_at_utc": "2026-12-25T19:09:14+00:00",
    "review_rule": 2,
    "ok": false,
-   "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 0 settled; the next run carries on. ",
-   "fooled_models": [],
-   "views_passed": 0,
-   "views": {
-    "picture": {
-     "verdict": "provisional",
-     "finding": "The video is an animated short about gaslighting, featuring smooth 3D character movements and a clear voiceover. The visuals and audio match the educational topic, with no notable flaws, broken textures, or text issues.",
-     "timestamps": [
-      0.0,
-      5.0,
-      9.0,
-      14.0,
-      18.0,
-      22.0,
-      26.0
-     ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
+   "review_state": "REVIEWER_NOT_TRUSTED",
+   "review_note": "Every model that answered passed a still picture without sound. No answer: none",
+   "fooled_models": [
+    {
+     "model": "gemini-3.5-flash-lite",
+     "moves": "a person standing in the rain on a street under streetlights with falling raindrops and animated visual effects",
+     "hears": "Once you can name",
+     "finding": "The video shows an animated character standing on a rainy street with text captions displayed at the bottom. The audio is clear and starts with the words Once you can name."
     },
-    "sound": {
-     "verdict": "provisional",
-     "finding": "The video features animations illustrating gaslighting behavior. The audio is clear and synchronized with the narration and subtitles.",
-     "timestamps": [
-      0.0
-     ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
-    },
-    "story": {
-     "verdict": "provisional",
-     "finding": "The video uses animated 3D visual metaphors to explain the signs of gaslighting, such as trivializing feelings and questioning memory, ending with advice to trust oneself. The narrative is clear, engaging from the start, and delivers a coherent payoff about recognizing and dealing with manipulative behavior.",
-     "timestamps": [
-      0.0,
-      5.0,
-      9.0,
-      14.0,
-      18.0,
-      22.0,
-      26.0,
-      30.0
-     ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
-    },
-    "reference_match": {
-     "verdict": "provisional",
-     "finding": "The video uses 3D animated cinematic scenes matching the dark psychology and Memoria-style storytelling required by the channel brief.",
-     "timestamps": [
-      0.0,
-      5.0,
-      9.0,
-      14.0,
-      18.0,
-      22.0,
-      26.0
-     ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
-    },
-    "outsider": {
-     "verdict": "provisional",
-     "finding": "The video features high-quality 3D animations paired with an engaging, informative narration about psychological manipulation and gaslighting. The visuals effectively complement the message, keeping the viewer engaged throughout.",
-     "timestamps": [
-      30.0
-     ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
+    {
+     "model": "gemini-3.1-flash-lite",
+     "moves": "a person walking in the rain",
+     "hears": "Once you can name",
+     "finding": "The video shows a 3D animated character walking down a street in the rain. The text overlay is clear and readable, and the audio matches the visual content."
     }
-   },
+   ],
+   "views_passed": 0,
+   "views": {},
    "gates_passed": 5,
    "quality_gates": {
     "technical": {
@@ -505,7 +487,7 @@
      "ok": true,
      "score": 65,
      "reasons": [],
-     "producer_graded_at_utc": "2026-12-25T13:38:39.108099+00:00"
+     "producer_graded_at_utc": "2026-12-25T18:46:26.424140+00:00"
     },
     "language": {
      "ok": true,
@@ -514,44 +496,48 @@
    },
    "measured": {
     "decoded": true,
-    "seconds": 30.5,
+    "seconds": 30.9,
     "size": [
      1080,
      1920
     ],
     "fps": 24.0,
     "has_audio": true,
-    "lufs": -14.4,
-    "true_peak_db": -2.3,
+    "lufs": -14.2,
+    "true_peak_db": -1.5,
     "silent": [],
     "frozen": [
      [
+      5.62,
+      6.42
+     ],
+     [
+      7.96,
+      8.58
+     ],
+     [
       8.58,
-      9.12
+      9.67
      ],
      [
-      9.17,
-      9.88
+      10.08,
+      10.71
      ],
      [
-      12.54,
-      13.5
+      11.83,
+      12.62
      ],
      [
-      22.33,
-      22.83
+      14.92,
+      15.5
      ],
      [
-      23.25,
-      23.75
+      15.5,
+      16.08
      ],
      [
-      23.75,
-      24.25
-     ],
-     [
-      24.25,
-      24.79
+      20.58,
+      21.12
      ]
     ],
     "black": []
@@ -564,7 +550,7 @@
    "lane": "ch2",
    "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
    "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
-   "reviewed_at_utc": "2026-12-25T17:35:33+00:00",
+   "reviewed_at_utc": "2026-12-25T19:13:47+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
@@ -756,7 +742,7 @@
    "lane": "facebook",
    "video": "FB-FIRST-POST.mp4",
    "video_sha256": "c7a30554c96ff7ad6be6e338b287242a03576a321192912510c1093d8bd9d36a",
-   "reviewed_at_utc": "2026-12-25T17:31:13+00:00",
+   "reviewed_at_utc": "2026-12-25T19:10:07+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",

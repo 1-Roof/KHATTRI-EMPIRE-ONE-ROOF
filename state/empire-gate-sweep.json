@@ -1,21 +1,21 @@
 {
  "schema": "EMPIRE_GATE_SWEEP_V1",
- "generated_at_utc": "2026-12-25T17:08:18+00:00",
- "found": 122,
+ "generated_at_utc": "2026-12-25T18:57:55+00:00",
+ "found": 123,
  "counts": {
   "PASS": 87,
   "FAIL": 2,
   "UNWIRED": 0,
   "ELSEWHERE": 16,
   "RETIRED": 4,
-  "TOOL": 13
+  "TOOL": 14
  },
  "all_pass": false,
  "rows": [
   {
    "gate": "adhura_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.2,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -27,8 +27,14 @@
   {
    "gate": "agent_guard",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.2,
+   "seconds": 0.1,
    "verdict": "PASS"
+  },
+  {
+   "gate": "agent_registration_audit",
+   "lane": "SHARED_ONE_ROOF",
+   "verdict": "TOOL",
+   "why": "Read-only registration completeness tripwire (Run 44): team duties backed by existing artifacts, named agents referenced, workflows mentioned in config, empire skills referenced, roster ids unique. Presence is inventoried; execution proof lives in state/agent-registration-audit.json lane runs."
   },
   {
    "gate": "animatic_preflight",
@@ -99,7 +105,7 @@
   {
    "gate": "canon_continuity_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.4,
+   "seconds": 0.3,
    "verdict": "PASS"
   },
   {
@@ -147,7 +153,7 @@
   {
    "gate": "ch2_automated_animatic_qc",
    "lane": "CH2_TOONBAAZI",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -242,7 +248,7 @@
   {
    "gate": "channel_kit_lane_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.4,
+   "seconds": 0.3,
    "verdict": "FAIL",
    "reason": "--channel CH2 exit=0: BLOCKED_PRODUCTION_NOT_READY | --channel CH3 exit=0: BLOCKED_INDEPENDENT_FACT_CHECK | --channel Instagram exit=0: BLOCKED_PUBLISHER_BINDING_OR_AUTHORIZATION | --channel Facebook exit=0: BLOCKED_NO_VERIFIED_CH2_RELEASE",
    "maker": "one_roof_core",
@@ -263,7 +269,7 @@
   {
    "gate": "control_plane_coverage_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.2,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -287,7 +293,7 @@
   {
    "gate": "dependency_review_baseline",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -323,7 +329,7 @@
   {
    "gate": "empire_capability_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 12.0,
+   "seconds": 9.3,
    "verdict": "PASS"
   },
   {
@@ -335,7 +341,7 @@
   {
    "gate": "empire_full_sync_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -347,7 +353,7 @@
   {
    "gate": "ep01_active_preflight",
    "lane": "CH2_TOONBAAZI",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -407,7 +413,7 @@
   {
    "gate": "free_local_preflight",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 36.1,
+   "seconds": 29.5,
    "verdict": "PASS"
   },
   {
@@ -419,13 +425,13 @@
   {
    "gate": "go_readiness_alert",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
    "gate": "hygiene_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -461,7 +467,7 @@
   {
    "gate": "locked_work_ledger",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -473,13 +479,13 @@
   {
    "gate": "master_control_panel_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
    "gate": "mobile_ui_safe_zone_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -491,7 +497,7 @@
   {
    "gate": "overall_empire_score",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 42.9,
+   "seconds": 36.5,
    "verdict": "PASS"
   },
   {
@@ -509,13 +515,13 @@
   {
    "gate": "owner_priority_loyalty_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
    "gate": "owner_publish_lock",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.3,
+   "seconds": 0.2,
    "proves": "publishing is refused on all five lanes",
    "verdict": "PASS"
   },
@@ -570,7 +576,7 @@
   {
    "gate": "publish_gate_drift_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 2.3,
+   "seconds": 2.1,
    "verdict": "PASS"
   },
   {
@@ -606,7 +612,7 @@
   {
    "gate": "resume_ledger_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.5,
+   "seconds": 0.3,
    "verdict": "PASS"
   },
   {
@@ -666,7 +672,7 @@
   {
    "gate": "snapshot_budget_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 1.4,
+   "seconds": 1.2,
    "verdict": "PASS"
   },
   {
@@ -684,13 +690,13 @@
   {
    "gate": "strict_line_progression_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.7,
+   "seconds": 0.6,
    "verdict": "PASS"
   },
   {
    "gate": "supreme_v1_system_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
@@ -720,7 +726,7 @@
   {
    "gate": "ultimate_workboard_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 2.0,
+   "seconds": 1.2,
    "verdict": "PASS"
   },
   {
