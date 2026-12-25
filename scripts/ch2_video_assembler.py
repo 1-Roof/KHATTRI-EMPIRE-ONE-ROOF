@@ -142,7 +142,13 @@ DEFAULT_EPISODE = "tb-s01e01"
 EPISODES_ROOT = ROOT / "toonbaazi" / "production" / "episodes"
 DEFAULT_WIDTH = 1920
 DEFAULT_HEIGHT = 1080
-DEFAULT_FPS = 24
+# Delivery rate for the whole lane. Three numbers used to disagree here: the
+# animatic plan carried 30, this assembler rendered 24, and the craft bar
+# (config/channel-craft-bars.json) asks every channel for 60. The plan's `fps`
+# field is written from this constant, so one number now decides all of it.
+# Nothing else changes: every shot length is authored in seconds, so 60 fps is
+# sixty real frames of the same performance, not a slower or faster cut.
+DEFAULT_FPS = 60
 SAMPLE_CLIP_MAX_SECONDS = 35
 # Owner rule 2026-12-22: "Gap kam karke episode 5:30 ka karo, niyam badal do."
 FULL_EPISODE_TARGET_MIN_SECONDS = 315.0
@@ -1661,7 +1667,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--episode", default=DEFAULT_EPISODE)
     parser.add_argument("--sample-clip", action="store_true", help="Assemble short sample clip only")
     parser.add_argument("--sample-seconds", type=int, default=SAMPLE_CLIP_MAX_SECONDS, help="Target sample clip duration in seconds")
-    parser.add_argument("--fps", type=int, default=DEFAULT_FPS, help="Target render FPS (default 24)")
+    parser.add_argument("--fps", type=int, default=DEFAULT_FPS, help="Target render FPS (default 60, the channel craft bar)")
     parser.add_argument("--rehearsal-tts", action="store_true", help="Use edge-tts rehearsal fallback for unrecorded cues")
     parser.add_argument(
         "--engine",

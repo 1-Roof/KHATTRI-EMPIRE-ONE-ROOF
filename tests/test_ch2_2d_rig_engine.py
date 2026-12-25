@@ -31,7 +31,7 @@ class DeterminismTests(unittest.TestCase):
 
     def test_defaults_are_film_resolution(self):
         self.assertEqual((rig.DEFAULT_WIDTH, rig.DEFAULT_HEIGHT), (1920, 1080))
-        self.assertEqual(rig.DEFAULT_FPS, 24)
+        self.assertGreaterEqual(rig.DEFAULT_FPS, 60)
 
     def test_camera_shot_is_deterministic(self):
         a = rig.pick_camera_shot(0, "GOLU", "tb-s01e01-C-001")

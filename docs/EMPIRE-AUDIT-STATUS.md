@@ -1737,3 +1737,40 @@ Dusra defect bada tha: voiceover branch pehle se −14 LUFS par master karta tha
 **Starting point (verify, duplicate nahi):** Clean MD Drive **1** (`1rOuahUcmEjPVha5nis78E3UZesalMEre`, 570,808 B, md5 `95b6d425…7275`) + Dropbox **1** (rev `016636efacbbd8a000000033cc3ff71`, 570,808 B, hash `d48a2fbd…48fbb`) — zero naya upload. Owner brief padha. Owner ke naye reference links (CH1 ×4, CH2 ×2) record — sandbox YouTube dekh/sun nahi sakta, isliye reference study transcript/still-based rahegi.
 
 **Percentage refresh (isse):** heartbeat fresh **11/13 = 84.6%** • OWNER-BRIEF → Built 100 / Mission 48 / Running 84.6 / Cloud 100.0 • asli **34.7%** vs likha **87.8%** (49 rows; yeh run IG delivery defaults band karta hai, shipped cut agle produce run par) • is run ke checks **verified 100%** (2 asli render + probe, LUFS naap, slideshow motion, 6+66 tests, sweep 87/3, storage clean) • **duplicates 0%** • **existing Empire**: naya engine nahi — maujooda IG engine ke defaults. **Publish band, GO nahi maanga, koi delete nahi.**
+
+### 9.17 Run 36 (2026-12-25) — CH2 Toonbaazi: teen alag fps numbers the, ab **ek hi number 60** (24 → 60 asli rig render par naapa) + duplicates verified, ek stray copy saaf
+
+**Lane:** CH2 Toonbaazi (owner isi run mein sabse zyada isi channel par zor de rahe the — script/kahani/awaaz badalne ki chhoot, "final references jaisi quality").
+
+**Defect (naapa):** ek hi lane ke paas **teen** delivery rates the —
+- animatic plan document: **30 fps**
+- `ch2_video_assembler.DEFAULT_FPS` (jo asli render karta hai): **24 fps**
+- `ch2_2d_rig_engine.DEFAULT_FPS` (rig segment): **24 fps**
+- craft bar (`config/channel-craft-bars.json`): **60 fps**
+
+Aur ek test (`tests/test_ch2_2d_rig_engine.py:34`) **24 ko pin kar raha tha** — galat default dheere-dheere "expectation" ban gaya tha. Isliye lane bar par kabhi aa hi nahi sakti thi, chahe drawing jitni achi ho.
+
+**Fix (ek number, ek jagah):** `ch2_video_assembler.DEFAULT_FPS = 60` (plan ka `fps` field isi constant se likha jata hai) aur `ch2_2d_rig_engine.DEFAULT_FPS = 60` (rig default assembler se match kare). Jo explicit `fps=24` maange, use aaj bhi 24 milta hai — test pin karta hai.
+
+**Proof — asli rig2d render, wahi unit, wahi audio (2.5 s):**
+
+| | pehle | ab |
+|---|---|---|
+| probed fps | **24.0** | **60.0** |
+| duration | 2.5 s | 2.5 s (speed same) |
+| median motion | 9.30 | 9.80 |
+| frozen windows | 0.0 | 0.0 |
+| slideshow verdict | PASS | PASS |
+| render time | 5.2 s | 11.7 s (2.3× — imaandaar cost, 60 real frames) |
+
+**Tests:** naya `tests/test_ch2_delivery_rate.py` **4 passed** (assembler aur rig ka number barabar aur ≥60; asli default segment probe par 60; explicit 24 ab bhi 24; bar ka `fps_min` == engine ka default). Pin kiya hua purana test bhi update. Regression: ch2 rig + assembler + delivery + craft bar + coverage + dispatch **112 passed / 37 subtests**; branding/kit tests **42 passed / 13 subtests**.
+
+**Duplicates verified (owner order: "duplicates verified hone par kachra saaf/delete"):** poore repo (1784 files, 266.7 MB, `.git` chhod kar) ka sha256 scan → **54 duplicate groups, 2.86 MB extra**. Verify kiya, guess nahi: `kit-source-v11.23/**` shipped kit hai (20+ gates/workflows/allowlists use karte hain), voice audition vs locked take dono `voice-casting-lock.json` mein named hain, `CLAUDE.md` = `AGENTS.md` compat alias — yeh teen "intentional", delete nahi. **Sirf ek asli stray mila:** `proposed-banners/deeptrace-premium-banner.png` — canonical `channel-kits/ch3/branding/channel-banner.png` ke saath **byte-identical** (sha `00b440bb…`), ledger row 174 kehta hai owner-approved "Nahi", aur **koi script/config/workflow/test is directory ko reference nahi karta**. Woh hata diya (git history se recoverable). Evidence: `state/duplicate-verification-20261225.json`.
+
+**Repo/private:** `gh repo view` → repo **public** hai (`isPrivate: false`). Private shift karna ek command hai par **free-tier trade-off** asli hai: private repo par Actions 2,000 min/month, aur yeh Empire 3-hourly crons + sweeps chalata hai (~1,200+ min sirf IG lane) — blind flip 24/7 lanes ko month ke beech rok deta. Isliye is run mein **flip nahi kiya**; yeh owner ka ek-click decision hai (rollback: `gh repo edit --visibility public`). Baaki private kaam wahi: Clean MD dono cloud mein 1-1 file, hash identical, zero naya upload; koi delete sirf verified duplicate ka.
+
+**Gates (sab chalayi):** sweep **87 PASS / 3 FAIL / 17 ELSEWHERE** — wahi teen pehle se owner/CI-gated: `av_review_freshness_gate` (ch3+IG receipts purane cuts par), `ch2_review_board` (REVIEW_IN_PROGRESS), `channel_kit_lane_gate` (lanes blocked). Is run se koi naya fail nahi aaya; storage hygiene bhi clean.
+
+**Imaandaar seema:** tracked `tb-s01e01` preview release abhi bhi **24 fps cut** hai aur uska A/V receipt usi file se bandha hai; agla assembler run 60 fps likhega aur us cut ka review dobara hona zaroori hoga. Tracked `active-animatic-plan.json` mein `fps: 30` likha hai — woh doc agle plan build par `DEFAULT_FPS` se 60 likhega; is run mein doc ko haath se nahi chheda (uske `source_cues_sha256` gates se bandhe hain). Sandbox YouTube dekh/sun nahi sakta — reference study transcript/still-based hi rahegi.
+
+**Percentage refresh (isse):** heartbeat fresh **11/13 = 84.6%** • OWNER-BRIEF → Built 100 / Mission 48 / Running 84.6 / Cloud 100.0 • asli **34.7%** vs likha **87.8%** (49 rows; shipped CH2 cut agle assembler run par) • is run ke checks **verified 100%** (asli rig render probe 24→60, motion/frozen naap, 4+112+42 tests, sha256 duplicate scan 1784 files, sweep 87/3) • **duplicates 0%** unreferenced (ek stray hataya) • **existing Empire**: naya engine nahi — maujooda assembler/rig ke constants. **Publish band, GO nahi maanga, koi delete sirf verified duplicate ka.**

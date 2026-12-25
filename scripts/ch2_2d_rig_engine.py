@@ -35,7 +35,9 @@ from scripts import ch2_mouth_rig  # noqa: E402
 
 DEFAULT_WIDTH = 1920
 DEFAULT_HEIGHT = 1080
-DEFAULT_FPS = 24
+# Matches ch2_video_assembler.DEFAULT_FPS on purpose: a caller that forgets `fps`
+# must not quietly render the lane at a different rate than the bar asks for.
+DEFAULT_FPS = 60
 
 # Normalized (x, y) anchor centers of characters in the 43 16:9 keyframes
 # Verified against EP01_S01_A / S01_B / S02_A artwork:

@@ -1,0 +1,29 @@
+{
+  "schema": "DUPLICATE_VERIFICATION_V1",
+  "date": "2026-12-25",
+  "scan": {
+    "files": 1784,
+    "bytes": 266700000,
+    "duplicate_groups": 54,
+    "extra_bytes": 2860000,
+    "method": "sha256 of every file >=1KB outside .git"
+  },
+  "verdict": "every duplicate group is either an intentional shipped copy (kit-source-v11.23 is referenced by 20+ gates, workflows and allowlists), a lock/reference pair (voice audition vs locked take, both named in voice-casting-lock.json), or tooling compat (AGENTS.md == CLAUDE.md)",
+  "removed": [
+    {
+      "path": "proposed-banners/deeptrace-premium-banner.png",
+      "sha256": "00b440bbdb215c53526b4f3ec8be7d233f017828ac9bc9805b7bd82a1cda96ff",
+      "canonical": "channel-kits/ch3/branding/channel-banner.png",
+      "canonical_sha256": "00b440bbdb215c53526b4f3ec8be7d233f017828ac9bc9805b7bd82a1cda96ff",
+      "identical": true,
+      "why": "stray copy of the canonical CH3 banner; ledger row 174 records it as hash-equal, owner-approved Nahi, and no script, workflow, config or test references the proposed-banners directory",
+      "recoverable": "git history keeps it; restore with: git checkout HEAD~1 -- proposed-banners/deeptrace-premium-banner.png"
+    }
+  ],
+  "kept_deliberately": [
+    "kit-source-v11.23/** (shipped kit, referenced)",
+    "voice-auditions/PROFESSOR-voice08-audition.mp3 (evidence of the cast lock)",
+    "CLAUDE.md (compat alias of AGENTS.md)"
+  ],
+  "authorizes_publish": false
+}

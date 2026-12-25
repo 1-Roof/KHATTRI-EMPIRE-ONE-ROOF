@@ -1,0 +1,43 @@
+{
+  "schema": "CH2_DELIVERY_RATE_V1",
+  "date": "2026-12-25",
+  "channel": "ch2_toonbaazi",
+  "why": "the animatic plan said 30 fps, the assembler rendered 24 and the rig defaulted to 24, while the craft bar asks every channel for 60",
+  "before": {
+    "assembler_default_fps": 24,
+    "rig_default_fps": 24,
+    "plan_fps": 30
+  },
+  "after": {
+    "assembler_default_fps": 60,
+    "rig_default_fps": 60,
+    "plan_fps_written_from": "ch2_video_assembler.DEFAULT_FPS"
+  },
+  "renders": {
+    "before_fps24": {
+      "ok": true,
+      "error": "rig2d_keyframe_puppet_ok",
+      "fps": 24.0,
+      "duration": 2.5,
+      "bytes": 525517,
+      "median_motion": 9.304,
+      "frozen": 0.0,
+      "verdict": "PASS",
+      "render_seconds": 5.2
+    },
+    "after_default": {
+      "ok": true,
+      "error": "rig2d_keyframe_puppet_ok",
+      "fps": 60.0,
+      "duration": 2.5,
+      "bytes": 775852,
+      "median_motion": 9.802,
+      "frozen": 0.0,
+      "verdict": "PASS",
+      "render_seconds": 11.7
+    }
+  },
+  "bar_source": "config/channel-craft-bars.json#bars.ch2",
+  "honest_limit": "the tracked tb-s01e01 preview release is still a 24 fps cut and its A/V receipt is bound to that file; the next assembler run writes 60 fps and that cut must be re-reviewed before it can be quoted",
+  "authorizes_publish": false
+}
