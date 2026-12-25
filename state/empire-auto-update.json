@@ -1,6 +1,6 @@
 {
   "schema": "EMPIRE_AUTO_UPDATE_V1",
-  "updated_at_utc": "2026-12-25T07:03:39+00:00",
+  "updated_at_utc": "2026-12-25T13:56:39+00:00",
   "ok": true,
   "repository_ok": true,
   "cloud_host": {
@@ -9,12 +9,12 @@
     "reason": null
   },
   "empire_progress": {
-    "production_avg_pct": 91,
+    "production_avg_pct": 95,
     "infra_pct": 100,
-    "overall_pct": 96,
+    "overall_pct": 98,
     "overall_level": "L4 AUTO-PRO"
   },
-  "view_only_summary": "96% L4 AUTO-PRO \u2022 354 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
+  "view_only_summary": "98% L4 AUTO-PRO \u2022 354 PASS \u2022 75/75 Sync \u2022 CI 11/11 \u2022 PublishLock OK \u2022 Cloud ATTESTED",
   "render_probe": {
     "ok": true,
     "skipped": false,
@@ -46,7 +46,7 @@
   },
   "publish_gate_drift": {
     "schema": "EMPIRE_PUBLISH_GATE_DRIFT_V1",
-    "generated_at_utc": "2026-12-25T07:03:32.905592+00:00",
+    "generated_at_utc": "2026-12-25T13:56:34.269688+00:00",
     "ok": true,
     "gates_checked": 7,
     "locked_lanes": [
@@ -82,13 +82,13 @@
   "analytics_summary": {
     "mode": "LIVE_READONLY_SYNC",
     "tracked_videos": 51,
-    "total_video_views": 2588
+    "total_video_views": 2589
   },
   "live_signal_count": 7,
   "top_live_signals": [
     {
       "source": "Space.com",
-      "title": "Astronauts on Christmas Eve spacewalk begin ISS cooling system fix but are thwarted by stuck fluid line"
+      "title": "5 years of the James Webb Space Telescope! See 5 cosmic gifts NASA's flagship space telescope has given astron"
     },
     {
       "source": "Phys.org Space",
@@ -100,11 +100,11 @@
     },
     {
       "source": "BBC Technology",
-      "title": "Sale of Meta smart glasses banned in Netherlands"
+      "title": "China threatens reprisals as Trump says he'll sign chip controls law"
     },
     {
       "source": "Hacker News",
-      "title": "Amazon Makes Its Pregnant Workers Hoist, Haul, and Strain in Violation"
+      "title": "Object shot down by Finland \"highly likely\" a Russian cruise missile"
     },
     {
       "source": "Ars Technica",
@@ -112,7 +112,7 @@
     },
     {
       "source": "Space.com",
-      "title": "'A historic decision': Europe pushing for greater autonomy in space, less reliance on the US"
+      "title": "Astronauts on Christmas Eve spacewalk begin ISS cooling system fix but are thwarted by stuck fluid line"
     }
   ],
   "honesty_boundaries": {
