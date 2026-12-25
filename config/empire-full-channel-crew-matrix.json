@@ -2,13 +2,14 @@
   "schema": "KHATTRI_EMPIRE_FULL_CHANNEL_CREW_MATRIX_V1",
   "version": 1,
   "total_empire_workforce": 200,
+  "total_empire_workforce_meaning": "Allocated staffing slots across 5 channels (CH1 40 + CH2 60 + CH3 35 + Instagram 35 + Facebook 30 = 200). Not a count of running agents; see registration_audit_2026_12_25.",
   "airgap_law": "RULE_15_STRICT_ZERO_MIX_ACROSS_ALL_FIVE_CHANNELS",
   "micro_specialties_covered": [
     "voice_casting_and_multi_speaker_tts",
     "audio_mastering_14_lufs_and_foley",
     "lip_sync_visemes_and_musetalk",
     "eye_blinks_and_liveportrait_acting",
-    "smooth_eased_motion_and_rife_60fps",
+    "smooth_eased_motion_at_render_fps",
     "script_hook_and_retention_pacing",
     "subtitles_and_kinetic_captions",
     "thumbnail_title_packaging_ctr",
@@ -29,7 +30,7 @@
       "dedicated_micro_specialists": {
         "voice_and_narration": ["voice_performance", "ch1_dark_narration_master"],
         "audio_and_binaural_sfx": ["sound_director", "ch1_binaural_suspense_engineer"],
-        "visuals_and_motion": ["cinematic_director", "ch1_parallax_60fps_editor"],
+        "visuals_and_motion": ["cinematic_director", "ch1_parallax_editor"],
         "script_and_hook": ["mystery_architect", "retention_engineer"],
         "packaging_and_ctr": ["packaging_lab", "ch1_curiosity_thumbnail_designer"],
         "rights_and_qc": ["policy_rights", "originality_guard", "red_team"],
@@ -48,7 +49,7 @@
         "voice_and_multi_speaker_mix": ["voice_performance", "ch2_4cast_dialogue_mixer"],
         "audio_foley_and_rain_sfx": ["sound_director", "ch2_monsoon_cafe_foley_engineer"],
         "lip_sync_and_blinking": ["animation_director", "ch2_musetalk_viseme_director", "ch2_liveportrait_blink_lead"],
-        "motion_and_60fps": ["cinematic_director", "ch2_rife_60fps_interpolator"],
+        "motion_and_60fps": ["cinematic_director", "ch2_motion_smoothness_editor"],
         "script_comedy_and_subtitles": ["showrunner", "comedy_room", "dark_comedy_editor", "localization_accessibility_editor"],
         "packaging_and_continuity": ["packaging_lab", "continuity_editor", "costume_design"],
         "rights_and_qc": ["rights_agent", "originality_guard", "red_team", "final_editor"],
@@ -108,5 +109,103 @@
         "self_repair_and_unlist": ["autonomous_unlist_quorum", "empire_growth_self_repair_loop"]
       }
     }
+  },
+  "registration_audit_2026_12_25":   {
+    "date": "2026-12-25",
+    "truth": "allocated_crew_count = staffing slots, NOT running agents. Live agents are only: runtime registry (config/agent-registry.json runtime_agents, guarded by scripts/agent_guard.py), creative registry (toonbaazi/creative-agents.json, same guard), and channel teams (config/channel-agent-teams.json, artifact-verified LIVE by scripts/channel_agent_manager.py). Specialist names in planned_unregistered have role labels only and no registered artifact - never claimed live.",
+    "allocated_slots_total": 200,
+    "per_channel": {
+      "CH1": {
+        "allocated_slots": 40,
+        "listed_specialists": 15
+      },
+      "CH2": {
+        "allocated_slots": 60,
+        "listed_specialists": 22
+      },
+      "CH3": {
+        "allocated_slots": 35,
+        "listed_specialists": 14
+      },
+      "Instagram": {
+        "allocated_slots": 35,
+        "listed_specialists": 13
+      },
+      "Facebook": {
+        "allocated_slots": 30,
+        "listed_specialists": 12
+      }
+    },
+    "listed_specialist_listings": 76,
+    "unique_specialist_names": 52,
+    "registered_live_unique_among_crew": 23,
+    "registered_live_names": [
+      "animation_director",
+      "autonomous_unlist_quorum",
+      "ch3_publish_authority_guard",
+      "cinematic_director",
+      "comedy_room",
+      "continuity_editor",
+      "costume_design",
+      "dark_comedy_editor",
+      "empire_growth_self_repair_loop",
+      "final_editor",
+      "localization_accessibility_editor",
+      "mystery_architect",
+      "originality_guard",
+      "packaging_lab",
+      "policy_rights",
+      "red_team",
+      "retention_engineer",
+      "rights_agent",
+      "showrunner",
+      "sound_director",
+      "story_architect",
+      "video_performance_self_improver",
+      "voice_performance"
+    ],
+    "planned_unregistered_count": 29,
+    "planned_unregistered_names": [
+      "ch1_binaural_suspense_engineer",
+      "ch1_curiosity_thumbnail_designer",
+      "ch1_dark_narration_master",
+      "ch1_parallax_editor",
+      "ch2_4cast_dialogue_mixer",
+      "ch2_liveportrait_blink_lead",
+      "ch2_monsoon_cafe_foley_engineer",
+      "ch2_motion_smoothness_editor",
+      "ch2_musetalk_viseme_director",
+      "ch3_14lufs_clarity_engineer",
+      "ch3_citation_fact_verifier",
+      "ch3_disclosed_ai_narrator_lead",
+      "ch3_kinetic_data_card_animator",
+      "ch3_rights_ledger_guard",
+      "ch3_trend_radar",
+      "ch3_viseme_sync_operator",
+      "fb_14lufs_story_mixer",
+      "fb_4engine_payout_compliance_guard",
+      "fb_hash_bound_ch2_verifier",
+      "fb_muted_autoplay_hook_editor",
+      "fb_share_payoff_writer",
+      "fb_story_voice_lead",
+      "ig_1_5s_hook_specialist",
+      "ig_ai_disclosure_and_dm_shield",
+      "ig_beat_whoosh_engineer",
+      "ig_bold_hinglish_captioner",
+      "ig_reels_voice_director",
+      "ig_seamless_loop_editor",
+      "ig_vertical_viseme_animator"
+    ],
+    "live_agent_entries_total": {
+      "runtime": 12,
+      "creative": 22,
+      "channel_teams_manager_plus_workers": 50
+    },
+    "renames_2026_12_25": {
+      "ch1_parallax_60fps_editor": "ch1_parallax_editor",
+      "ch2_rife_60fps_interpolator": "ch2_motion_smoothness_editor",
+      "smooth_eased_motion_and_rife_60fps": "smooth_eased_motion_at_render_fps"
+    },
+    "note": "ch1_parallax_60fps_editor and ch2_rife_60fps_interpolator renamed: no 60fps/RIFE render path exists in Empire (CH2 assembler renders at measured 24 fps; see evidence/v2-render-receipt-20261225.json). Smooth motion is claimed only at render fps."
   }
 }

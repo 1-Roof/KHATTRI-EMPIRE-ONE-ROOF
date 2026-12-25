@@ -240,6 +240,13 @@
       "scripts/video_performance_self_improver.py",
       "scripts/published_content_review.py"
      ]
+    },
+    {
+     "id": "ch3_publish_authority_guard",
+     "duty": "Read-only CH3 publish-authority preflight: keeps publishing disabled until real setup exists; never loads secrets or publishes.",
+     "live_artifacts": [
+      "scripts/ch3_publish_authority_gate.py"
+     ]
     }
    ],
    "name_note": "Owner 2026-12-21: channel name = STARLIT BEYOND STAR (supersedes 'Starlit Beyond Orbit' display name; team key kept as legacy machine ID). Space Between Stars = reference only. docs/CHANNEL-IDENTITY-CORRECTION-2026-12-21.md"
@@ -391,6 +398,27 @@
       "scripts/trading_paper_desk.py",
       "scripts/council_department_roster.py",
       "scripts/position_sizer.py"
+     ]
+    },
+    {
+     "id": "empire_growth_self_repair_loop",
+     "duty": "5-channel growth/retention QC + auto-repair and trash-purge loop, fail-closed across CH1/CH2/CH3/Instagram/Facebook.",
+     "live_artifacts": [
+      "scripts/empire_growth_self_repair_loop.py"
+     ]
+    },
+    {
+     "id": "video_performance_self_improver",
+     "duty": "Published-video performance grader (CTR, view duration, retention) classifying MASTERPIECE/SOLID/UNDERPERFORMER and staging unlist gate.",
+     "live_artifacts": [
+      "scripts/video_performance_self_improver.py"
+     ]
+    },
+    {
+     "id": "autonomous_unlist_quorum",
+     "duty": "200-team unlist-vs-keep quorum evaluator, dry-run only; safety-checked, never changes platform visibility.",
+     "live_artifacts": [
+      "scripts/autonomous_unlist_quorum.py"
      ]
     }
    ]

@@ -37,14 +37,14 @@ def evaluate(root: Path = ROOT) -> dict[str, Any]:
     channels = {
         "CH1": {
             "gpu_profile": "h264_nvenc_60fps_dark_psych",
-            "team_lead": "ch1_parallax_60fps_editor",
+            "team_lead": "ch1_parallax_editor",
             "readiness": "100/100_AUTO_LIVE",
             "uploads_today": ch1_quota.get("uploads_today", 0),
             "next_auto_advance": "Continuous 5/day pure-English pipeline",
         },
         "CH2": {
             "gpu_profile": "h264_nvenc_60fps_plus_optional_liveportrait_musetalk",
-            "team_lead": "ch2_rife_60fps_interpolator",
+            "team_lead": "ch2_motion_smoothness_editor",
             "notebook": "toonbaazi/colab/ch2_free_gpu_studio.ipynb",
             "keyframes_locked": "43/43",
             "publish_authorized": bool(ch2_lock.get("external_publish_authorized")),
