@@ -6,7 +6,7 @@
   "sources": [
     "scripts/youtube_unlist_executor.py TARGET_VIDEO_IDS + batch comments",
     "scripts/ch2_owner_unlist_executor.py CH2_OWNER_SET",
-    "state/youtube-unlist-receipts/*.json (44 distinct video_ids, latest per ID)",
+    "state/youtube-unlist-receipts/*.json (46 distinct video_ids as of 2026-12-25T21:13Z (incl. Run 49 executions), latest per ID)",
     "state/youtube-publish-receipts/ch1-2026-12-07-video-ids.json",
     "state/unlist-visibility-reconciliation-2026-12-21.json (24/24 platform-verified 2026-12-20)",
     "state/lane-a-candidates-2026-12-21.md (platform enumeration)",
@@ -533,9 +533,17 @@
       "before_status": "public",
       "quality_or_removal_reason": "them.  Titles match the Dec7-era published-takes records.",
       "title_recorded": "The Forgone Conclusion: Why you already know, and keep asking",
-      "after_status": "PENDING_DISPATCH_POST_MERGE",
-      "execution_plan": "gh workflow run unlist-approval.yml -f video_id=sfgfzPJPLJ0 -f confirm_phrase=UNLIST-CONFIRM-sfgfzPJPLJ0 -f scope=ch1_video (on main, after PR #895 merge adds it to executor TARGET)",
-      "receipt_expected": "state/youtube-unlist-receipts/sfgfzPJPLJ0-<run_id>.json"
+      "after_status": "unlisted",
+      "execution_attempt": {
+        "run_id": "51848687130",
+        "executed_at_utc": "2026-12-25T21:13:33.123786Z",
+        "outcome": "already_unlisted_at_attempt",
+        "privacy_before": "unlisted",
+        "privacy_after": "unlisted",
+        "ok": true,
+        "receipt_file": "state/youtube-unlist-receipts/sfgfzPJPLJ0-51848687130.json",
+        "note": "Post-merge dispatch on main (PR #895); executor API read-back found the video already unlisted - platform-side unlisted confirmed with receipt, 0 writes needed."
+      }
     },
     {
       "video_id": "wsmvgOUfWts",
@@ -938,7 +946,7 @@
   },
   "gaps_and_blockers": [
     "TAL_WpzGQSq: executed attempt refused fail-closed (video_not_found_or_ambiguous, run 51847114409, 0 writes). Platform absence under pinned CH1 channel - channel lane to confirm in YouTube Studio (deleted vs wrong-channel). ID remains in executor allowlist; executor refuses safely if absent.",
-    "sfgfzPJPLJ0: added to executor TARGET_VIDEO_IDS by PR #895 (was already in unlist-approval workflow menu; owner called the video garbage per scripts/empire_studio_assets.py note; published 2026-12-13 per state/ch1-published-takes.json). Execution = post-merge workflow_dispatch on main (job requires refs/heads/main).",
+    "sfgfzPJPLJ0: RESOLVED - added to executor TARGET_VIDEO_IDS by PR #895 (menu mismatch fixed); post-merge dispatch run 51848687130 found it already unlisted platform-side and receipted already_unlisted ok=true (2026-12-25T21:13:33Z).",
     "CH2 foreign @toonbaazi 19: owner identity confirmation pending since 2026-12-21; IDs not persisted in repo.",
     "CH3: ~60 enumerated, 17 IDs persisted; AV review + CH3 credential path pending channel lane.",
     "CH1 duplicate pair HgUTW3OpU6A/tN8YctRpBzs: AV verification pending; not in executor allowlist.",
@@ -951,6 +959,23 @@
     "ch1_not_allowlisted": 2,
     "ch2_foreign_claimed": 19,
     "ch3_candidate_ids_recorded": 17,
-    "fresh_copies_uploaded": 10
-  }
+    "fresh_copies_uploaded": 10,
+    "ch1_after_unlisted": 36,
+    "receipt_distinct_video_ids": 46,
+    "lane_executions_during_run_49": 2
+  },
+  "lane_executions_during_run_49": [
+    {
+      "video_id": "yWFFj2DAuM0",
+      "url": "https://www.youtube.com/watch?v=yWFFj2DAuM0",
+      "receipt_file": "state/youtube-unlist-receipts/yWFFj2DAuM0-51848241636.json",
+      "run_id": "51848241636",
+      "executed_at_utc": "2026-12-25T21:08:51.829945Z",
+      "privacy_before": "public",
+      "privacy_after": "unlisted",
+      "status": "unlisted",
+      "ok": true,
+      "note": "Executed by a lane workflow at 2026-12-25T21:08:51Z during the Run 49 window and committed to main; not part of executor TARGET_VIDEO_IDS (37) - recorded here so the register has zero stale gaps."
+    }
+  ]
 }
