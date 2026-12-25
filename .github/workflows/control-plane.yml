@@ -3880,8 +3880,8 @@ jobs:
                                           'toonbaazi/production/rights-clearance-contract.json',
                                           'toonbaazi/production/voice-production-system.json',
                                           'toonbaazi/series-canon.json',
-                                                        'scripts/public_private_boundary_audit.py',
-# END MAIN SCOPED PATHS
+                                          'scripts/public_private_boundary_audit.py',
+              # END MAIN SCOPED PATHS
           )
           def fail(msg):
               print('Scoped main push guard failed: ' + msg, file=sys.stderr)
