@@ -20,6 +20,7 @@ Outputs (both committed by the scheduled workflow):
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
@@ -220,6 +221,49 @@ def _instagram_content_blocker(root: Path) -> str:
             "rights unverified, publish GO pending")
 
 
+def _facebook_blocker(root: Path) -> str:
+    """Evidence-driven Facebook blocker, checked at build time.
+
+    The static text says FB only "waits on a released CH2 master". That
+    release dependency is real, but it hides finished production: the
+    canonical FB first-post cut is committed with a sha-bound manifest
+    (exact bytes, size and QC pass recorded today) and a bound
+    non-placeholder draft whose rendered sha matches the file on disk.
+    Production is NOT release clearance — the cut's source is the CH2
+    EP01 preview, whose public release still needs owner approval, and
+    page binding + publish GO remain. So when every bind verifies, name
+    what really remains; any mismatch falls back to the static text.
+    """
+    static = LANE_BLOCKERS["facebook"]["blocker"]
+    media = root / "facebook" / "production" / "rendered" / "FB-FIRST-POST.mp4"
+    manifest_path = root / "facebook" / "production" / "first-post-manifest.json"
+    draft_path = root / "facebook" / "production" / "drafts" / "FB-FIRST-POST.json"
+    rel_media = "facebook/production/rendered/FB-FIRST-POST.mp4"
+    try:
+        raw = media.read_bytes()
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        draft = json.loads(draft_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return static
+    if not raw or not isinstance(manifest, dict) or not isinstance(draft, dict):
+        return static
+    actual_sha = hashlib.sha256(raw).hexdigest()
+    if not str(manifest.get("post_id") or "") \
+            or manifest.get("video_path") != rel_media \
+            or manifest.get("video_sha256") != actual_sha \
+            or manifest.get("video_size_bytes") != len(raw) \
+            or manifest.get("qc_state") != "pass":
+        return static
+    if draft.get("draft_placeholder") is not False \
+            or draft.get("rendered_video_path") != rel_media \
+            or draft.get("rendered_sha256") != actual_sha \
+            or draft.get("rendered_size_bytes") != len(raw) \
+            or not str(draft.get("source_asset") or ""):
+        return static
+    return ("FB first-post cut produced from CH2 preview segment (sha-bound QC "
+            "pass recorded); released CH2 master, page binding and publish GO pending")
+
+
 VIDEO_SUFFIXES = (".mp4", ".mov", ".mkv", ".webm")
 
 
@@ -358,6 +402,8 @@ def build(root: Path = ROOT, *, generated_at: str | None = None) -> dict[str, An
             row["blocker"] = _ch3_feed_blocker(root)
         elif str(row.get("lane", "")).upper() == "INSTAGRAM":
             row["blocker"] = _instagram_content_blocker(root)
+        elif str(row.get("lane", "")).upper() == "FACEBOOK":
+            row["blocker"] = _facebook_blocker(root)
     media = ch2_master_media(root)
     review = ch2_review_counts(root)
     lanes_blocked = blocked_lane_count()

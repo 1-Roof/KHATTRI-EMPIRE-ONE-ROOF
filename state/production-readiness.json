@@ -38,7 +38,7 @@
     "state": "ONE_ROOF_CONTRACTS_VALID_NOT_LIVE",
     "total": 10
   },
-  "generated_at_utc": "2026-12-25T14:05:34+00:00",
+  "generated_at_utc": "2026-12-25T14:06:37+00:00",
   "lane_states": {
     "ch1": "OWNER_PROTECTED_STATUS_ONLY",
     "ch2": "BLOCKED_PRODUCTION_NOT_READY",
@@ -82,7 +82,7 @@
       "state_file": "state/ch3-topic-rotation.json"
     },
     {
-      "blocker": "waits on a released CH2 master",
+      "blocker": "FB first-post cut produced from CH2 preview segment (sha-bound QC pass recorded); released CH2 master, page binding and publish GO pending",
       "evidence": "status=ARMED_24X7_FAIL_CLOSED",
       "label": "Facebook",
       "lane": "FACEBOOK",

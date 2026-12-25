@@ -160,6 +160,53 @@ class ProductionScoreboardTests(unittest.TestCase):
                 self.assertEqual(ig["only_owner_can_clear"], "agent")
                 self.assertFalse(ig["publish_authorized"])
 
+    def test_facebook_blocker_follows_sha_bound_production_evidence(self):
+        import hashlib
+
+        rel = "facebook/production/rendered/FB-FIRST-POST.mp4"
+
+        def _fb_files(root: Path, *, qc_state: str = "pass",
+                      manifest_sha_ok: bool = True) -> None:
+            raw = b"fake-fb-render-bytes"
+            sha = hashlib.sha256(raw).hexdigest()
+            media = root / rel
+            media.parent.mkdir(parents=True, exist_ok=True)
+            media.write_bytes(raw)
+            _write(root / "facebook" / "production" / "first-post-manifest.json", {
+                "post_id": "FB-FIRST-POST",
+                "video_path": rel,
+                "video_sha256": sha if manifest_sha_ok else "0" * 64,
+                "video_size_bytes": len(raw),
+                "qc_state": qc_state,
+            })
+            _write(root / "facebook" / "production" / "drafts" / "FB-FIRST-POST.json", {
+                "draft_placeholder": False,
+                "rendered_video_path": rel,
+                "rendered_sha256": sha,
+                "rendered_size_bytes": len(raw),
+                "source_asset": "toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
+            })
+
+        cases = [
+            ("no evidence keeps static text", None, "waits on a released CH2 master"),
+            ("sha-bound QC pass names finished production", {}, "FB first-post cut produced"),
+            ("manifest sha mismatch falls back", {"manifest_sha_ok": False},
+             "waits on a released CH2 master"),
+            ("qc not pass falls back", {"qc_state": "fail"},
+             "waits on a released CH2 master"),
+        ]
+        for name, kwargs, expected in cases:
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                root = self._root(Path(tmp))
+                if kwargs is not None:
+                    _fb_files(root, **kwargs)
+                with mock.patch.object(sb, "_run_ultimate", return_value={}):
+                    score = sb.build(root)
+                fb = next(row for row in score["lanes"] if row["lane"] == "FACEBOOK")
+                self.assertIn(expected, fb["blocker"])
+                self.assertEqual(fb["only_owner_can_clear"], "agent")
+                self.assertFalse(fb["publish_authorized"])
+
 
 if __name__ == "__main__":
     unittest.main()
