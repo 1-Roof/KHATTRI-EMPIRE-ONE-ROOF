@@ -21,6 +21,62 @@ STACK_PATH = ROOT / "toonbaazi" / "production" / "ch2-free-animation-stack.json"
 COLAB_NB = ROOT / "toonbaazi" / "colab" / "ch2_free_gpu_studio.ipynb"
 
 
+def _skeleton_episode_fixture(test_case) -> tuple[Path, Path]:
+    """Temp episode mirroring the real skeleton with dummy restored media.
+
+    The public repo is skeleton-only since 2026-12-25 (generated-concepts
+    media lives in a verified private Drive+Dropbox archive; see
+    evidence/generated-concepts-private-manifest-20261225.json). Plan-logic
+    tests therefore build a temp episode from the real tracked plan/cues
+    plus locally-created dummy media files, instead of assuming private
+    files exist in a fresh clone.
+    """
+    tmp = tempfile.TemporaryDirectory()
+    test_case.addCleanup(tmp.cleanup)
+    root = Path(tmp.name)
+    ep = root / "toonbaazi" / "production" / "episodes" / "tb-s01e01"
+    gc = ep / "generated-concepts"
+    gc.mkdir(parents=True)
+    real_plan = json.loads((EP01_DIR / "active-animatic-plan.json").read_text(encoding="utf-8"))
+    (ep / "active-animatic-plan.json").write_text(json.dumps(real_plan), encoding="utf-8")
+    (ep / "active-dialogue-cues.json").write_text(
+        (EP01_DIR / "active-dialogue-cues.json").read_text(encoding="utf-8"), encoding="utf-8")
+    rig_src = EP01_DIR / "mouth-rig.json"
+    if rig_src.is_file():
+        (ep / "mouth-rig.json").write_text(rig_src.read_text(encoding="utf-8"), encoding="utf-8")
+        rig = json.loads(rig_src.read_text(encoding="utf-8"))
+        for mapping_name in ("shot_image", "cue_image"):
+            for key in (rig.get(mapping_name) or {}).values():
+                dest = gc / f"EP01_{key}_KEYFRAME.jpg"
+                if not dest.is_file():
+                    dest.write_bytes(b"fixture-rig-swap-still")
+    for shot in real_plan.get("shots", []):
+        sid = str(shot.get("id") or "").replace("-", "_")
+        if sid:
+            (gc / f"EP01_{sid}_KEYFRAME.png").write_bytes(b"fixture-keyframe")
+    (gc / "EP01_TITLE_CARD.png").write_bytes(b"fixture-title-card")
+    (gc / "CHAR_TRIO_V4_OWNER_PICK.png").write_bytes(b"fixture-fallback-still")
+    sel_text = (EP01_DIR / "generated-concepts" / "char-trio-v4-owner-selection.json").read_text(encoding="utf-8")
+    (gc / "char-trio-v4-owner-selection.json").write_text(sel_text, encoding="utf-8")
+    def _dummy_for(value) -> None:
+        if isinstance(value, str) and "generated-concepts/" in value and value.endswith((".png", ".jpg")):
+            dest = root / value
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            if not dest.is_file():
+                dest.write_bytes(b"fixture-selected-media")
+        elif isinstance(value, dict):
+            for v in value.values():
+                _dummy_for(v)
+        elif isinstance(value, list):
+            for v in value:
+                _dummy_for(v)
+    _dummy_for(json.loads(sel_text))
+    samples = ep / "table-read-samples"
+    samples.mkdir()
+    (samples / "S01-001.mp3").write_bytes(b"fixture-audio-sample")
+    return root, ep
+
+
 def _premium_100_report() -> dict:
     with mock.patch.object(premium_grade, "_evaluate_criterion", return_value=True):
         return premium_grade.evaluate("CH2")
@@ -28,7 +84,9 @@ def _premium_100_report() -> dict:
 
 class Ch2VideoAssemblerTests(unittest.TestCase):
     def test_full_plan_includes_title_card_and_42_shots(self) -> None:
-        plan = assembler.build_render_plan(EP01_DIR, sample_clip=False)
+        root, ep = _skeleton_episode_fixture(self)
+        with mock.patch.object(assembler, "ROOT", root):
+            plan = assembler.build_render_plan(ep, sample_clip=False)
         self.assertEqual(plan["schema"], "CH2_VIDEO_ASSEMBLER_PLAN_V3")
         self.assertTrue(plan["title_card_present"])
         self.assertEqual(plan["shot_count"], 43)
@@ -38,7 +96,9 @@ class Ch2VideoAssemblerTests(unittest.TestCase):
         self.assertIs(plan["honesty_boundaries"]["authorizes_publish"], False)
 
     def test_sample_clip_plan_caps_around_35_seconds_with_dialogue_and_audio(self) -> None:
-        plan = assembler.build_render_plan(EP01_DIR, sample_clip=True)
+        root, ep = _skeleton_episode_fixture(self)
+        with mock.patch.object(assembler, "ROOT", root):
+            plan = assembler.build_render_plan(ep, sample_clip=True)
         self.assertTrue(plan["sample_clip_mode"])
         self.assertEqual(plan["total_duration_seconds"], 35)
         self.assertGreaterEqual(plan["owner_keyframe_hits"], 3)
@@ -341,7 +401,12 @@ class Ch2VideoAssemblerTests(unittest.TestCase):
     def test_neural_animation_plan_and_colab_liveportrait_musetalk_wiring(self) -> None:
         self.assertLess(neural_anim.SPEAKER_FOCUS_BOXES["GOLU"][0], neural_anim.SPEAKER_FOCUS_BOXES["ROCKY"][0])
         self.assertLess(neural_anim.SPEAKER_FOCUS_BOXES["ROCKY"][0], neural_anim.SPEAKER_FOCUS_BOXES["KHATTRI"][0])
-        plan = neural_anim.build_animation_plan(EP01_DIR)
+        _root, ep = _skeleton_episode_fixture(self)
+        if hasattr(neural_anim, "ROOT"):
+            with mock.patch.object(neural_anim, "ROOT", _root):
+                plan = neural_anim.build_animation_plan(ep)
+        else:
+            plan = neural_anim.build_animation_plan(ep)
         self.assertEqual(plan["schema"], "CH2_NEURAL_ANIMATION_PLAN_V1")
         self.assertGreaterEqual(plan["total_cues"], 40)
         self.assertTrue(all(c["keyframe_exists"] for c in plan["cues"]))
@@ -354,7 +419,9 @@ class Ch2VideoAssemblerTests(unittest.TestCase):
         self.assertIn("lbpcascade_animeface.xml", neural_text)
 
     def test_expanded_7_to_8_min_100_plus_cuts_flow_and_3d_rig_wiring(self) -> None:
-        expanded = assembler.plan_expanded_cuts(EP01_DIR)
+        root, ep = _skeleton_episode_fixture(self)
+        with mock.patch.object(assembler, "ROOT", root):
+            expanded = assembler.plan_expanded_cuts(ep)
         self.assertEqual(expanded["schema"], "CH2_FULL_EPISODE_EXPANDED_FLOW_V1")
         self.assertEqual(expanded["base_images_count"], 43)
         self.assertGreaterEqual(expanded["cut_count"], 100)
@@ -442,12 +509,14 @@ class Ch2VideoAssemblerTests(unittest.TestCase):
         rejected. Each real file must be picked up; a missing one must still fall
         back rather than invent a path.
         """
-        plan = assembler.build_render_plan(EP01_DIR)
+        root, ep = _skeleton_episode_fixture(self)
+        with mock.patch.object(assembler, "ROOT", root):
+            plan = assembler.build_render_plan(ep)
         shots = [e for e in plan["shots"] if e["shot_id"] != "TITLE-CARD"]
         images = {e["image"] for e in shots}
         self.assertEqual(len(images), len(shots), "two shots share one image")
         for entry in shots:
-            self.assertTrue((ROOT / entry["image"]).is_file(), entry["image"])
+            self.assertTrue((root / entry["image"]).is_file(), entry["image"])
             self.assertIn(entry["shot_id"].replace("-", "_"), entry["image"])
 
     def test_a_shot_without_a_keyframe_still_falls_back(self):

@@ -1,0 +1,55 @@
+{
+  "schema": "CH2_STRICT_QUALITY_GATE_V2",
+  "video": "/tmp/tb-s01e01-FINAL-RENDER-V2-720p.mp4",
+  "ok": true,
+  "verdict": "PASS_STRICT_QUALITY_GATE",
+  "size_bytes": 74460107,
+  "sha256": "da119d9eb39ae688f92f5d81523a081a040cdaaf9cd3f18437a84bb69e4a3b62",
+  "mp4_boxes": [
+    "ftyp",
+    "free",
+    "mdat",
+    "moov"
+  ],
+  "probe": {
+    "ffprobe_available": true,
+    "width": 1280,
+    "height": 720,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "duration_seconds": 342.71
+  },
+  "failures": [],
+  "honesty_boundaries": {
+    "claims_creative_quality": false,
+    "claims_human_clip_approval": false,
+    "authorizes_publish": false
+  },
+  "audio_stats": {
+    "mean_volume_db": -20.1,
+    "max_volume_db": -0.8,
+    "integrated_lufs": -14.0
+  },
+  "motion_and_depth": {
+    "sampled_frames": 4,
+    "interframe_motion_variance": 40.243,
+    "avg_interframe_motion": 20.341,
+    "scene_diversity_variance": 38.329,
+    "depth_contrast_std": 37.863,
+    "static_stretch_seconds": 1.0,
+    "freeze_events": 1,
+    "detector": "ffmpeg-freezedetect",
+    "noise": "0.001",
+    "min_event_sec": 1.0,
+    "measured": true
+  },
+  "lipsync": {
+    "lip_sync_ok": true,
+    "require_neural_lipsync": true,
+    "spoken_cues_total": 47,
+    "neural_animated_cues": 47,
+    "neural_coverage_ratio": 1.0,
+    "active_visemes": 0,
+    "silent_voice_cues": 0
+  }
+}

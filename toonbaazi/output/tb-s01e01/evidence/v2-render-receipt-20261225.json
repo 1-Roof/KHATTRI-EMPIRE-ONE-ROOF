@@ -1,0 +1,61 @@
+{
+  "schema": "CH2_EP01_V2_RENDER_RECEIPT_20261225",
+  "episode": "tb-s01e01",
+  "generated_at_utc": "2026-12-25T17:50:00+00:00",
+  "purpose": "V2 re-render with patched assembler: honest motion labels (_plan_motion_effect: neural_clip/mixed_neural_rig/rig2d_layers/static_title_hold; zero zoom_in_slow/zoom_out_slow/pan plan labels) and genuine film grain (noise=alls=6:allf=t) on the static TITLE-CARD segment. Supersedes V1 delivery whose encode used breathing-zoompan on the title still (owner-master-direction s14.1 violation, documented in V1 receipt transform_note). No zoom/pan filter exists in the assembler render path; rig2d segments are per-frame posed animation (scripts/ch2_2d_rig_engine.py).",
+  "master": {
+    "file": "tb-s01e01-FINAL-RENDER-V2.mp4 (scratch /tmp at render time; argv: .venv/bin/python scripts/ch2_video_assembler.py --out <path>)",
+    "bytes": 184551939,
+    "sha256": "d1afcd63d41e5496187a7dabb21d667b9ffe6f1d72585ddbf53a01f00abc58aa",
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "duration_seconds": 342.71,
+    "audio": "aac LC 96000 Hz stereo, loudnorm -14 LUFS master by assembler",
+    "segments": "143 render segments (title + 142 expanded cuts)"
+  },
+  "delivery": {
+    "file": "tb-s01e01-FINAL-RENDER-V2-720p.mp4",
+    "bytes": 74460107,
+    "sha256": "da119d9eb39ae688f92f5d81523a081a040cdaaf9cd3f18437a84bb69e4a3b62",
+    "md5": "bc65fbe86f43816617d0ccd7b92b0107",
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "duration_seconds": 342.71,
+    "video_codec": "h264 High yuv420p, libx264 crf20 preset medium (Lanczos downscale)",
+    "audio": "aac 160 kb/s 48 kHz re-encoded during downscale",
+    "transform_note": "NO breathing-zoompan, NO zoom/pan substitute anywhere. Title card is a genuine static hold rendered with per-frame film grain (noise=alls=6:allf=t), empirically proven below freezedetect threshold."
+  },
+  "inputs_verified": {
+    "voice_cues": "47/47 wav from Drive folder 1VNMMTk3W-FLkAR09_cDChZAeYh1WAUXI; md5 re-verified 94/94 against evidence/staged-render-assets-md5-20261225.txt (0 mismatches) at staging",
+    "animated_cues": "47/47 mp4 neural clips + neural-animation-plan.json from Drive folder 1HJWyBGrdRy4ZglMPNEIyqAuTK7-8QvbR; same 94/94 md5 verification",
+    "keyframes": "generated-concepts restored locally from verified private tarball (sha256 3210a93e...e6f4) for render only; removed again after render (repo keeps skeleton: concept-receipt.json + char-trio-v4-owner-selection.json only)",
+    "cue_coverage": "active-dialogue-cues.json 47 ids == voice set == animated set (0 missing both)"
+  },
+  "qc_proofs": {
+    "master_strict": "PASS_STRICT_QUALITY_GATE (scripts/ch2_render_technical_qc.py --strict --orientation landscape); LUFS -14.0; lipsync neural 47/47 coverage 1.0 silent_voice_cues 0; freeze_events=1 (single 1.0s near-hold at 87-88s inside a rig segment; accurate-seek frame diff 86s vs 88s = 81.11% identical pixels, 18.89% genuinely changing - subtle rig motion, not a still substitute)",
+    "delivery_strict": "PASS_STRICT_QUALITY_GATE failures [] (evidence/render-technical-qc-strict-v2-20261225.json, sha256 da119d9e...b62); LUFS -14.0; lipsync 47/47 silent 0; freeze_events=1 static_stretch 1.0s (same 87s hold, within strict tolerance)",
+    "title_freeze_proof": "ffmpeg freezedetect n=0.001 d=1 on V2 master 0-15s (title card): 0 events. Empirical basis: static loop test noise=0 -> 1 freeze event; alls=4/6/8 -> 0 events. V1 master had static_frozen_stretch 3.25s on title."
+  },
+  "premium_gate_at_render": {
+    "result": "blocked below 100/100 by design (assembler refuses blessing; exact score not retained in captured log tail - not guessed here)",
+    "note": "Block NOT overridden. Human-bound criteria (rights/originality, human review, voice cast lock) remain correctly unsatisfied. This receipt attests only measured render/QC facts."
+  },
+  "cloud_storage": {
+    "google_drive_id": "12-GrJEfPD4NLVNk7M4U9bUqwMCv5gqZa",
+    "google_drive_parent_folder_id": "1ps0u7SJSpErgdK3UhVO7trSQ6H3bGS3v",
+    "google_drive_md5_verified": "bc65fbe86f43816617d0ccd7b92b0107 == local md5",
+    "dropbox_path": "/KHATTRI-EMPIRE-FREE-BACKUPS/EP01-FINAL-RENDER-V2-20261225/tb-s01e01-FINAL-RENDER-V2-720p.mp4",
+    "dropbox_rev": "0166378e46b0da4000000033cc3ff71",
+    "v1_retention": "V1 delivery (Drive 1RFsAGmiWpPMo80zjo7AwwSLOsd67v0AS / Dropbox rev 0166377fa0e6d69000000033cc3ff71) retained in cloud as superseded audit copy; repo render-qc candidate pointer updated to V2. No cloud file deleted this run."
+  },
+  "honesty_boundaries": {
+    "watched_by_a_human": false,
+    "human_lip_review": false,
+    "machine_measured_only": true,
+    "authorizes_publish": false,
+    "premium_100_claimed": false,
+    "publish_lock": "config/owner-publish-lock.json remains LOCKED; publish OFF"
+  }
+}

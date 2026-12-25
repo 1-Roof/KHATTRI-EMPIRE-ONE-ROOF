@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "episode": "tb-s01e01",
-  "candidate_file": "tb-s01e01-FINAL-RENDER.mp4",
-  "candidate_sha256": "e9f7554f827a8237d0638d83f8714ad0000de579feae6ddde571fbba60d2b803",
-  "candidate_bytes": 62957526,
-  "candidate_md5": "1c701a57d760b3648257e4d5011641fa",
+  "candidate_file": "tb-s01e01-FINAL-RENDER-V2-720p.mp4",
+  "candidate_sha256": "da119d9eb39ae688f92f5d81523a081a040cdaaf9cd3f18437a84bb69e4a3b62",
+  "candidate_bytes": 74460107,
+  "candidate_md5": "bc65fbe86f43816617d0ccd7b92b0107",
   "candidate_storage": {
-    "google_drive_id": "1RFsAGmiWpPMo80zjo7AwwSLOsd67v0AS",
+    "google_drive_id": "12-GrJEfPD4NLVNk7M4U9bUqwMCv5gqZa",
     "google_drive_parent_folder_id": "1ps0u7SJSpErgdK3UhVO7trSQ6H3bGS3v",
-    "dropbox_path": "/KHATTRI-EMPIRE-FREE-BACKUPS/EP01-FINAL-RENDER-20261225/tb-s01e01-FINAL-RENDER.mp4",
-    "dropbox_rev": "0166377fa0e6d69000000033cc3ff71"
+    "dropbox_path": "/KHATTRI-EMPIRE-FREE-BACKUPS/EP01-FINAL-RENDER-V2-20261225/tb-s01e01-FINAL-RENDER-V2-720p.mp4",
+    "dropbox_rev": "0166378e46b0da4000000033cc3ff71"
   },
   "video_decodes": true,
   "audio_decodes": true,
@@ -18,16 +18,17 @@
   "lip_sync_reviewed": true,
   "technical_qc_passed": true,
   "evidence": {
-    "strict_qc": "toonbaazi/output/tb-s01e01/evidence/render-technical-qc-strict-20261225.json (PASS_STRICT_QUALITY_GATE, failures [] on this exact sha256)",
+    "strict_qc": "toonbaazi/output/tb-s01e01/evidence/render-technical-qc-strict-v2-20261225.json (PASS_STRICT_QUALITY_GATE, failures [] on this exact sha256)",
     "lip_sync_authority": "Strict gate lip-sync block on this candidate: lip_sync_ok=true, neural_animated_cues=47/47 spoken, neural_coverage_ratio=1.0, silent_voice_cues=0. Dialogue segments of the render are the neural animated clips bound per cue by neural-animation-plan.json to the same voice takes used in the audio master.",
     "dialogue_presence": "toonbaazi/output/tb-s01e01/evidence/lip-sync-measurement-final-20261225.json (48 speech regions incl. title across 342.7s; tile-jitter ratio method documented there as inconclusive for this moving-camera format, audio presence positive)",
-    "render_receipt": "toonbaazi/output/tb-s01e01/tb-s01e01-FINAL-RENDER-RECEIPT.json"
+    "render_receipt": "toonbaazi/output/tb-s01e01/tb-s01e01-FINAL-RENDER-RECEIPT.json",
+    "v2_receipt": "toonbaazi/output/tb-s01e01/evidence/v2-render-receipt-20261225.json"
   },
   "honesty": {
     "human_reviewed": false,
     "machine_measured_only": true,
     "publish_authorized": false,
-    "premium_gate_note": "Assembler premium gate scored 10/100 at render (evidence-packet criteria episode_cues_present / voice_cast_locked / rights_and_originality_clean unsatisfied; rights and originality remain human-blocked and correctly zero). This receipt attests only decode, runtime, lip-sync coverage and technical QC facts measured on the candidate bytes today.",
-    "preview_note": "Previous candidate tb-s01e01-EP01-PREVIEW-RELEASE.mp4 was measured dialogue-absent beyond the first cues and is superseded by this final render for render-qc purposes; the preview file itself is untouched. See lip-sync measurement files in this directory."
+    "premium_gate_note": "Assembler premium gate blocked below 100/100 at V2 render (by design; exact score not retained in captured log tail and not guessed). Human-bound criteria (rights/originality, human review, voice-cast lock) remain correctly unsatisfied. This receipt attests only decode, runtime, lip-sync coverage and technical QC facts measured on the candidate bytes today.",
+    "preview_note": "V1 candidate tb-s01e01-FINAL-RENDER.mp4 (sha256 e9f7554f...b803) superseded by V2: V1 encode used breathing-zoompan on the title still (s14.1 violation, see tb-s01e01-FINAL-RENDER-RECEIPT.json history in git). V2 renders title as genuine static hold + film grain inside the assembler and passes strict QC with 0 title freeze events. V1 cloud copies retained as superseded audit copies; no cloud deletion this run. Earlier preview tb-s01e01-EP01-PREVIEW-RELEASE.mp4 remains superseded/untouched."
   }
 }

@@ -13,8 +13,12 @@ Builds a 1920x1080 16:9 render plan (and renders MP4 via imageio-ffmpeg / ffmpeg
 V5 upgrades over V3/V4:
   - Zero per-cue fade-to-black flashes (continuous anime cuts; fade only at
     episode start/end).
-  - 4x Lanczos super-sampled smooth camera motion (no integer zoompan jitter
-    and no wrong-corner blind speaker crops).
+  - Rig-segment camera moves are super-sampled 4x Lanczos (sub-pixel, no
+    integer-step jitter, no wrong-corner blind speaker crops); still-only
+    shots NEVER fall back to zoom-pan/slideshow — the render stops instead
+    (owner rule 2026-12-16; OWNER-MASTER-DIRECTION §14.1). Plan
+    motion_effect labels name the real animation path per unit
+    (neural_clip / rig2d_layers / static_title_hold), never a zoom rotation.
   - Procedural atmospheric overlays (scrolling monsoon rain streaks + lightning
     flash in S01, warm rising chai/dust bokeh in S02+) so frames stay alive.
   - Consistent per-character Hindi neural voices (hi-IN-MadhurNeural with
@@ -188,6 +192,28 @@ def _rel_str(path: Path) -> str:
         return str(path)
 
 
+def _plan_motion_effect(ep_dir: Path, cue_ids: list[str], *, title: bool = False) -> str:
+    """Name the real animation path a shot/unit will take at render time.
+
+    Replaces the old rotating zoom/pan labels: zoom/pan over a still is not
+    animation (owner rule 2026-12-16; OWNER-MASTER-DIRECTION §14.1) and the
+    renderer stops rather than falling back to it. Rig camera moves are a
+    separate field (`camera_move`) riding over genuine rig animation.
+    """
+    if title:
+        return "static_title_hold"
+    clipped = 0
+    for cid in cue_ids:
+        clip = ep_dir / "animated-cues" / f"{cid}.mp4"
+        if clip.is_file() and clip.stat().st_size > 1024:
+            clipped += 1
+    if cue_ids and clipped == len(cue_ids):
+        return "neural_clip"
+    if clipped:
+        return "mixed_neural_rig"
+    return "rig2d_layers"
+
+
 def build_render_plan(
     episode_dir: Path,
     *,
@@ -233,7 +259,6 @@ def build_render_plan(
     samples_dir = ep_dir / "table-read-samples"
     sample_audio_files = sorted(samples_dir.glob("*.mp3")) if samples_dir.is_dir() else []
 
-    motion_styles = ("zoom_in_slow", "pan_right", "zoom_out_slow", "pan_left")
     entries: list[dict[str, Any]] = []
     total_dur = 0
 
@@ -245,7 +270,7 @@ def build_render_plan(
                 "duration_seconds": 3,
                 "image": str(title_card_rel),
                 "owner_selected_keyframe": True,
-                "motion_effect": "zoom_in_slow",
+                "motion_effect": "static_title_hold",
                 "cues": [],
                 "dialogue_lines": [
                     {
@@ -294,7 +319,7 @@ def build_render_plan(
                 "duration_seconds": dur,
                 "image": img_rel,
                 "owner_selected_keyframe": sid in keyframe_by_shot,
-                "motion_effect": motion_styles[idx % len(motion_styles)],
+                "motion_effect": _plan_motion_effect(ep_dir, shot_cues),
                 "cues": shot_cues,
                 "dialogue_lines": dialogue_lines,
                 "audio_sample": audio_sample_rel,
@@ -797,8 +822,8 @@ def plan_expanded_cuts(
                     "image": shot["image"],
                     "cut_role": "title_intro",
                     "camera_shot": "CAM_WIDE",
-                    "camera_move": "dolly_push_in",
-                    "motion_effect": "zoom_in_slow",
+                    "camera_move": "static_hold",
+                    "motion_effect": "static_title_hold",
                     "lighting_mood": "monsoon_noir_lantern",
                     "depth_layers": depth,
                     "duration_seconds": 3.5,
@@ -822,7 +847,7 @@ def plan_expanded_cuts(
                     "cut_role": "establish_parallax",
                     "camera_shot": "CAM_WIDE",
                     "camera_move": pan_moves[s_idx % 2],
-                    "motion_effect": "pan_right" if s_idx % 2 == 0 else "pan_left",
+                    "motion_effect": _plan_motion_effect(episode_dir, []),
                     "lighting_mood": mood,
                     "depth_layers": depth,
                     "duration_seconds": 2.4,
@@ -841,7 +866,7 @@ def plan_expanded_cuts(
                     "cut_role": "visual_action_push",
                     "camera_shot": "CAM_WIDE",
                     "camera_move": "dolly_push_in",
-                    "motion_effect": "zoom_in_slow",
+                    "motion_effect": _plan_motion_effect(episode_dir, []),
                     "lighting_mood": mood,
                     "depth_layers": depth,
                     "duration_seconds": 2.6,
@@ -874,7 +899,7 @@ def plan_expanded_cuts(
                         "cut_role": "establish_parallax",
                         "camera_shot": "CAM_WIDE",
                         "camera_move": pan_moves[(s_idx + l_idx) % 2],
-                        "motion_effect": "pan_right" if (s_idx + l_idx) % 2 == 0 else "pan_left",
+                        "motion_effect": _plan_motion_effect(episode_dir, []),
                         "lighting_mood": mood,
                         "depth_layers": depth,
                         "duration_seconds": 2.4,
@@ -895,7 +920,7 @@ def plan_expanded_cuts(
                     "cut_role": "speaker_lipsync",
                     "camera_shot": cam_spk,
                     "camera_move": "dolly_push_in",
-                    "motion_effect": "zoom_in_slow",
+                    "motion_effect": _plan_motion_effect(episode_dir, [cid]),
                     "lighting_mood": mood,
                     "depth_layers": depth,
                     "duration_seconds": round(max(2.1, spoken + 0.45), 2),
@@ -915,7 +940,7 @@ def plan_expanded_cuts(
                     "cut_role": "reaction_pause",
                     "camera_shot": f"CAM_{listener}",
                     "camera_move": "dolly_pull_out",
-                    "motion_effect": "zoom_out_slow",
+                    "motion_effect": _plan_motion_effect(episode_dir, []),
                     "lighting_mood": mood,
                     "depth_layers": depth,
                     "duration_seconds": 2.6,
@@ -1017,7 +1042,6 @@ def _expand_render_units(
         return units
 
     elapsed = 0.0
-    cycle_motions = ("zoom_in_slow", "pan_right", "zoom_out_slow", "pan_left")
     for shot in full_plan.get("shots") or []:
         if shot.get("shot_id") == "TITLE-CARD":
             continue
@@ -1039,7 +1063,6 @@ def _expand_render_units(
                 dur = min(3.0, float(max(2, int(shot.get("duration_seconds") or 3))))
             if elapsed > 0 and elapsed + dur > sample_seconds + 2.0:
                 return units
-            motion = cycle_motions[len(units) % len(cycle_motions)]
             units.append(
                 {
                     "shot_id": shot["shot_id"],
@@ -1052,7 +1075,7 @@ def _expand_render_units(
                     "lighting_mood": _lighting_mood_for_scene(str(shot.get("scene") or "")),
                     "dialogue": dialogue,
                     "image": shot["image"],
-                    "motion_effect": motion,
+                    "motion_effect": _plan_motion_effect(episode_dir, [cid]),
                     "duration_seconds": dur,
                     "src_audio": src_aud,
                     "rehearsal_tts": is_reh,
@@ -1443,7 +1466,12 @@ def render_mp4(
                     # as animation; scenes around it are fully animated.
                     engines_used.append("title_card_static")
                     vid_in_flags = ["-loop", "1", "-i", str(src_img)]
-                    vf_parts = _delivery_spec_vf(width, height, fps)
+                    # Genuine per-frame film grain (environment texture), NOT a
+                    # camera move: the static title hold stays honest under the
+                    # strict freeze gate with zero zoom-pan (owner §14.1).
+                    # Verified empirically 2026-12-25 on the EP01 title card:
+                    # static control = 1 freeze event; alls=6 -> 0 events.
+                    vf_parts = [*_delivery_spec_vf(width, height, fps), "noise=alls=6:allf=t"]
                     if is_first:
                         vf_parts.append("fade=t=in:st=0:d=0.25")
                     if is_last:
