@@ -1,6 +1,6 @@
 # Scoreboard — one page, no black boxes
 
-Generated: `2026-12-25T14:13:00+00:00`
+Generated: `2026-12-25T14:17:41+00:00`
 
 ## Three numbers, three different questions
 
@@ -44,7 +44,7 @@ CH2 review: **8/15** checks pass · master videos in repo: **0**
 | Channel | Live state | Reason if blocked | Evidence |
 |---|---|---|---|
 | YouTube — unfortunately human | `OWNER_PROTECTED_STATUS_ONLY` | — | approved=328 pending=0 rejected=0 |
-| YouTube — Toonbaazi | `BLOCKED_OPERATIONAL` | duplicate_script_and_base_image_reuse | stage=render_dedup at 2026-12-06T14:45:03.222554+00:00 |
+| YouTube — Toonbaazi | `BLOCKED_OPERATIONAL` | existing_pre_render_gate_pending_or_failed | stage=pre_render_gates at 2026-12-25T14:16:49.680621+00:00 |
 | YouTube — CH3 shorts | `BLOCKED_OPERATIONAL` | — | status=CH3_TOPIC_ROTATION_V1 |
 | Facebook | `BLOCKED_OPERATIONAL` | — | status=ARMED_24X7_FAIL_CLOSED |
 | Instagram | `BLOCKED_OPERATIONAL` | — | status=INSTAGRAM_TOPIC_ROTATION_V1 |

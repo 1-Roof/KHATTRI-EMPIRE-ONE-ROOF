@@ -586,7 +586,7 @@ def _d14_preflight(episode_dir: Path) -> dict[str, Any]:
     }
 
 
-def run_d14_full_auto_pipeline(
+def _run_d14_full_auto_pipeline_inner(
     *,
     episode: str = "tb-s01e01",
     out_mp4: Path,
@@ -747,6 +747,52 @@ def run_d14_full_auto_pipeline(
             "authorizes_publish": False,
         },
     }
+
+
+def run_d14_full_auto_pipeline(
+    *,
+    episode: str = "tb-s01e01",
+    out_mp4: Path,
+    render_engine: str = "auto",
+    neural_engine: str = "flap2d",
+    fps: int = 24,
+    max_retries: int = 2,
+    state_path: Path = DEFAULT_STATE_PATH,
+    dedup_state_path: Path = render_dedup.DEFAULT_STATE_PATH,
+) -> dict[str, Any]:
+    """Run the D14 chain and stamp EVERY verdict into the lane state file.
+
+    The scheduled workflow's persist step commits
+    ``state/ch2-autopilot-state.json`` back to the repo, but the inner
+    pipeline returned its early gate verdicts (episode lookup,
+    pre-render gates, neural preflight) without ever writing that file —
+    so the committed state froze at its last manual-run timestamp while
+    the lane kept running hourly. The wrapper stamps each terminal
+    report (fresh ``checked_at_utc``; ``blocked_before_render`` unless a
+    render actually started) through the same ``_persist_state`` the
+    non-D14 runner already uses. A stamp failure never masks the gate
+    verdict itself.
+    """
+    report = _run_d14_full_auto_pipeline_inner(
+        episode=episode,
+        out_mp4=out_mp4,
+        render_engine=render_engine,
+        neural_engine=neural_engine,
+        fps=fps,
+        max_retries=max_retries,
+        state_path=state_path,
+        dedup_state_path=dedup_state_path,
+    )
+    state = {
+        **report,
+        "blocked_before_render": report.get("render_started") is not True,
+        "checked_at_utc": datetime.now(timezone.utc).isoformat(),
+    }
+    try:
+        _persist_state(state_path, state)
+    except OSError:
+        pass  # the verdict already happened; stamping must not mask it
+    return report
 
 
 def _persist_state(state_path: Path, report: dict[str, Any]) -> None:

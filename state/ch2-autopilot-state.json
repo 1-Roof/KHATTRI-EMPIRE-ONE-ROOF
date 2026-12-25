@@ -1,85 +1,650 @@
 {
+  "authorizes_publish": false,
   "blocked_before_render": true,
-  "checked_at_utc": "2026-12-06T14:45:03.222554+00:00",
-  "dedup": {
-    "eligible": false,
-    "fingerprints": {
-      "base_asset_ids": [
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S01_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S01_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S01_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S02_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S02_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S02_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S03_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S03_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S03_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S04_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S04_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S04_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S05_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S05_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S05_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S06_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S06_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S06_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S07_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S07_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S07_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S08_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S08_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S08_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S09_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S09_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S09_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S10_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S10_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S10_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S11_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S11_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S11_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S12_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S12_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S12_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S13_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S13_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S13_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S14_A_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S14_B_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_S14_C_KEYFRAME.png",
-        "toonbaazi/production/episodes/tb-s01e01/generated-concepts/EP01_TITLE_CARD.png"
-      ],
-      "base_assets_count": 43,
-      "base_assets_fingerprint": "1a73752d9bb9d14e0f46ab5fe690349bdbbd3a68eefd46b8854bef98f3a4f20b",
-      "channel": "ch2",
-      "neural_cues_count": 0,
-      "neural_upgrade_fingerprint": "5cd7306f8648165f55b86b0094ff9a5f165fd4067bdeab627618b61217ca32b5",
-      "script_id": "tb-s01e01:9b5fc3b9a947",
-      "script_sha256": "9b5fc3b9a947a477af82a10fe1df9cff460f5aa798ff3d47faa15f9f4146e9d5",
-      "video_sha256": "",
-      "voice_cues_count": 0
+  "blocked_gates": [
+    "voice_exact_take_coverage",
+    "rights_clearance",
+    "originality_review"
+  ],
+  "checked_at_utc": "2026-12-25T14:16:49.680621+00:00",
+  "episode": "tb-s01e01",
+  "neural_animation_started": false,
+  "ok": false,
+  "preflight": {
+    "blocked_gates": [
+      "voice_exact_take_coverage",
+      "rights_clearance",
+      "originality_review"
+    ],
+    "boundaries": {
+      "authorizes_publish": false,
+      "claims_human_animatic_review": false,
+      "claims_human_table_read": false,
+      "claims_rights_without_receipt": false
     },
-    "matched_prior_render": {
-      "base_assets_count": 43,
-      "base_assets_fingerprint": "1a73752d9bb9d14e0f46ab5fe690349bdbbd3a68eefd46b8854bef98f3a4f20b",
-      "channel": "ch2",
-      "neural_cues_count": 0,
-      "neural_upgrade_fingerprint": "5cd7306f8648165f55b86b0094ff9a5f165fd4067bdeab627618b61217ca32b5",
-      "quality_verdict": "REJECTED_PRIOR_CPU_SAMPLE_BASELINE",
-      "recorded_at_utc": "2026-12-05T11:40:00+00:00",
-      "script_id": "tb-s01e01:9b5fc3b9a947",
-      "script_sha256": "9b5fc3b9a947a477af82a10fe1df9cff460f5aa798ff3d47faa15f9f4146e9d5",
-      "video_sha256": "71cde553d44005ed81c4c71a0656eaee94742eb7d1a6b5406a496c6098213d45",
-      "voice_cues_count": 0
+    "episode": "tb-s01e01",
+    "expected_voice_roles": [
+      "GOLU",
+      "KHATTRI",
+      "PROFESSOR",
+      "ROCKY"
+    ],
+    "gates": {
+      "automated_animatic_qc": {
+        "episode": "tb-s01e01",
+        "failures": [],
+        "honesty_boundaries": {
+          "authorizes_publish": false,
+          "claims_final_render_qc": false,
+          "claims_human_observation": false,
+          "claims_rendered_animatic": false,
+          "note": "Checks deterministic blueprint, timeline continuity, SHA-256 bindings, dialogue cue coverage, and watchpoint integrity only. Human visual observation of a rendered MP4 remains required by animatic-qc-review-contract.json."
+        },
+        "metrics": {
+          "assets_created_count": 0,
+          "assets_referenced_in_shots": 63,
+          "dialogue_cues_mapped": 47,
+          "dialogue_cues_total": 47,
+          "fps": 30,
+          "max_shot_seconds": 17,
+          "min_shot_seconds": 6,
+          "required_assets_declared": 63,
+          "retention_watchpoints_count": 25,
+          "runtime_seconds": 510,
+          "shot_count": 42,
+          "timeline_covered_seconds": 510
+        },
+        "ok": true,
+        "schema": "CH2_AUTOMATED_ANIMATIC_QC_V1",
+        "source_artifacts": {
+          "active_animatic_plan": "toonbaazi/production/episodes/tb-s01e01/active-animatic-plan.json",
+          "active_animatic_plan_sha256": "9a780d40bfd1fadd136e4d814a1afe11ed954cbc0add7ae8a017727c86da41e8",
+          "active_dialogue_cues_sha256": "a6197fef86a9966fa1db257cb785800b8b4c28eb80ed513ad679feebd63bf6aa",
+          "active_scene_board_sha256": "5feafaced1650376c728f300f3c76a873d6c649430e2a5dcdf2325eebc71e3ea"
+        },
+        "verdict": "PASS_DETERMINISTIC_BLUEPRINT_QC"
+      },
+      "automated_table_read": {
+        "automated_table_read_passed": true,
+        "boundaries": {
+          "authorizes_publish": false,
+          "claims_final_voice_quality": false,
+          "claims_human_listened": false,
+          "claims_owner_approval": false,
+          "claims_release_ready": false,
+          "claims_rights_clearance": false
+        },
+        "candidate_sha256": "b38f5d38bb8c659ac361696f53e3569b47cae94f8adef643ae8cea5a6bfe5afd",
+        "cue_count": 47,
+        "cues": [
+          {
+            "cue_id": "S01-001",
+            "evidence_duration_sec": 4.728,
+            "evidence_kind": "measured_real_tts_audio",
+            "over_target_pct": -25.8,
+            "scene": "S01",
+            "speaker": "ROCKY",
+            "target_duration": 6.374,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S01-002",
+            "evidence_duration_sec": 4.113,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S01",
+            "speaker": "GOLU",
+            "target_duration": 4.113,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S01-003",
+            "evidence_duration_sec": 2.261,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S01",
+            "speaker": "KHATTRI",
+            "target_duration": 2.261,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S02-001",
+            "evidence_duration_sec": 2.889,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S02",
+            "speaker": "GOLU",
+            "target_duration": 2.889,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S02-002",
+            "evidence_duration_sec": 2.889,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S02",
+            "speaker": "ROCKY",
+            "target_duration": 2.889,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S02-003",
+            "evidence_duration_sec": 0.696,
+            "evidence_kind": "measured_real_tts_audio",
+            "over_target_pct": -53.6,
+            "scene": "S02",
+            "speaker": "GOLU",
+            "target_duration": 1.5,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S02-004",
+            "evidence_duration_sec": 0.792,
+            "evidence_kind": "measured_real_tts_audio",
+            "over_target_pct": -47.2,
+            "scene": "S02",
+            "speaker": "ROCKY",
+            "target_duration": 1.5,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S02-005",
+            "evidence_duration_sec": 3.705,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S02",
+            "speaker": "KHATTRI",
+            "target_duration": 3.705,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S03-001",
+            "evidence_duration_sec": 0.6,
+            "evidence_kind": "measured_real_tts_audio",
+            "over_target_pct": -60.0,
+            "scene": "S03",
+            "speaker": "ROCKY",
+            "target_duration": 1.5,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S03-002",
+            "evidence_duration_sec": 0.628,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": -58.1,
+            "scene": "S03",
+            "speaker": "GOLU",
+            "target_duration": 1.5,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S03-003",
+            "evidence_duration_sec": 1.444,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": -3.7,
+            "scene": "S03",
+            "speaker": "ROCKY",
+            "target_duration": 1.5,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S03-004",
+            "evidence_duration_sec": 2.261,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S03",
+            "speaker": "KHATTRI",
+            "target_duration": 2.261,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S03-005",
+            "evidence_duration_sec": 2.256,
+            "evidence_kind": "measured_real_tts_audio",
+            "over_target_pct": -9.1,
+            "scene": "S03",
+            "speaker": "GOLU",
+            "target_duration": 2.481,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S04-001",
+            "evidence_duration_sec": 1.853,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S04",
+            "speaker": "ROCKY",
+            "target_duration": 1.853,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S04-002",
+            "evidence_duration_sec": 4.93,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S04",
+            "speaker": "KHATTRI",
+            "target_duration": 4.93,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S05-001",
+            "evidence_duration_sec": 1.444,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": -3.7,
+            "scene": "S05",
+            "speaker": "PROFESSOR",
+            "target_duration": 1.5,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S05-002",
+            "evidence_duration_sec": 3.705,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S05",
+            "speaker": "KHATTRI",
+            "target_duration": 3.705,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S06-001",
+            "evidence_duration_sec": 3.485,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S06",
+            "speaker": "ROCKY",
+            "target_duration": 3.485,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S06-002",
+            "evidence_duration_sec": 5.338,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S06",
+            "speaker": "GOLU",
+            "target_duration": 5.338,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S06-003",
+            "evidence_duration_sec": 5.118,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S06",
+            "speaker": "KHATTRI",
+            "target_duration": 5.118,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S06-004",
+            "evidence_duration_sec": 2.669,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S06",
+            "speaker": "ROCKY",
+            "target_duration": 2.669,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S07-001",
+            "evidence_duration_sec": 1.853,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S07",
+            "speaker": "GOLU",
+            "target_duration": 1.853,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S07-002",
+            "evidence_duration_sec": 3.297,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S07",
+            "speaker": "KHATTRI",
+            "target_duration": 3.297,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S07-003",
+            "evidence_duration_sec": 3.485,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S07",
+            "speaker": "GOLU",
+            "target_duration": 3.485,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S08-001",
+            "evidence_duration_sec": 3.408,
+            "evidence_kind": "measured_real_tts_audio",
+            "over_target_pct": -17.1,
+            "scene": "S08",
+            "speaker": "ROCKY",
+            "target_duration": 4.113,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S08-002",
+            "evidence_duration_sec": 1.853,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S08",
+            "speaker": "KHATTRI",
+            "target_duration": 1.853,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S08-003",
+            "evidence_duration_sec": 3.297,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S08",
+            "speaker": "KHATTRI",
+            "target_duration": 3.297,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S09-001",
+            "evidence_duration_sec": 1.444,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": -3.7,
+            "scene": "S09",
+            "speaker": "ROCKY",
+            "target_duration": 1.5,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S09-002",
+            "evidence_duration_sec": 5.338,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S09",
+            "speaker": "GOLU",
+            "target_duration": 5.338,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S09-003",
+            "evidence_duration_sec": 1.444,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": -3.7,
+            "scene": "S09",
+            "speaker": "KHATTRI",
+            "target_duration": 1.5,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S09-004",
+            "evidence_duration_sec": 3.705,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S09",
+            "speaker": "GOLU",
+            "target_duration": 3.705,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S10-001",
+            "evidence_duration_sec": 2.889,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S10",
+            "speaker": "KHATTRI",
+            "target_duration": 2.889,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S10-002",
+            "evidence_duration_sec": 4.522,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S10",
+            "speaker": "KHATTRI",
+            "target_duration": 4.522,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S11-001",
+            "evidence_duration_sec": 6.936,
+            "evidence_kind": "measured_real_tts_audio",
+            "over_target_pct": -26.6,
+            "scene": "S11",
+            "speaker": "GOLU",
+            "target_duration": 9.451,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S11-002",
+            "evidence_duration_sec": 4.113,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S11",
+            "speaker": "GOLU",
+            "target_duration": 4.113,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S11-003",
+            "evidence_duration_sec": 7.656,
+            "evidence_kind": "measured_real_tts_audio",
+            "over_target_pct": -18.7,
+            "scene": "S11",
+            "speaker": "GOLU",
+            "target_duration": 9.42,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S11-004",
+            "evidence_duration_sec": 3.705,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S11",
+            "speaker": "ROCKY",
+            "target_duration": 3.705,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S11-005",
+            "evidence_duration_sec": 5.966,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S11",
+            "speaker": "KHATTRI",
+            "target_duration": 5.966,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S11-006",
+            "evidence_duration_sec": 1.853,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S11",
+            "speaker": "GOLU",
+            "target_duration": 1.853,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S11-007",
+            "evidence_duration_sec": 1.664,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S11",
+            "speaker": "KHATTRI",
+            "target_duration": 1.664,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S11-008",
+            "evidence_duration_sec": 3.705,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S11",
+            "speaker": "ROCKY",
+            "target_duration": 3.705,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S12-001",
+            "evidence_duration_sec": 3.893,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": 0.0,
+            "scene": "S12",
+            "speaker": "ROCKY",
+            "target_duration": 3.893,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S13-001",
+            "evidence_duration_sec": 0.628,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": -58.1,
+            "scene": "S13",
+            "speaker": "GOLU",
+            "target_duration": 1.5,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S13-002",
+            "evidence_duration_sec": 1.036,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": -30.9,
+            "scene": "S13",
+            "speaker": "KHATTRI",
+            "target_duration": 1.5,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S14-001",
+            "evidence_duration_sec": 0.628,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": -58.1,
+            "scene": "S14",
+            "speaker": "GOLU",
+            "target_duration": 1.5,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S14-002",
+            "evidence_duration_sec": 0.628,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": -58.1,
+            "scene": "S14",
+            "speaker": "KHATTRI",
+            "target_duration": 1.5,
+            "timing_risk": false
+          },
+          {
+            "cue_id": "S14-003",
+            "evidence_duration_sec": 1.444,
+            "evidence_kind": "estimated_text_heuristic",
+            "over_target_pct": -3.7,
+            "scene": "S14",
+            "speaker": "ROCKY",
+            "target_duration": 1.5,
+            "timing_risk": false
+          }
+        ],
+        "cues_with_real_audio_measurement": 8,
+        "cues_with_text_estimate_only": 39,
+        "episode": "tb-s01e01",
+        "generated_at": "2026-12-25T14:16:49.678156+00:00",
+        "listener": "AUTOMATED_AI_NOT_A_HUMAN",
+        "packet_sha256": "7a1a954cfcad567269ecea0a06a83695f2eebaf42db6339eac4c81b0b6b088fa",
+        "state": "AUTOMATED_TIMING_QC_PASSED",
+        "timing_risk_cues": [],
+        "tolerance_pct": 10.0,
+        "truth": "This checks only whether the WRITTEN dialogue plausibly fits the timing window the script itself already budgeted per cue, using either a real synthesized-audio measurement or a deterministic text-length estimate (never a human listener). It says nothing about comedic delivery, final character voice quality, rights, owner approval or release readiness. Per the owner's own 2026-12-01 instruction, the owner's own listening happens at voice-selection time and at the final sample-clip review, not as a separate per-episode table-read step.",
+        "version": 1
+      },
+      "originality_review": {
+        "candidate_sha256": "b38f5d38bb8c659ac361696f53e3569b47cae94f8adef643ae8cea5a6bfe5afd",
+        "episode": "tb-s01e01",
+        "failures": [],
+        "generated_at": "2026-12-25T14:16:49.679974+00:00",
+        "independent_originality_passed": false,
+        "ok": true,
+        "present": false,
+        "publish_authorized": false,
+        "state": "PENDING_INDEPENDENT_REVIEW",
+        "truth": "The intake contract is ready, but no independent review receipt exists. Missing evidence is pending, not a pass.",
+        "version": 1
+      },
+      "platform_policy_review": {
+        "assessments_passed": 6,
+        "candidate_sha256": "b38f5d38bb8c659ac361696f53e3569b47cae94f8adef643ae8cea5a6bfe5afd",
+        "current_official_policy_passed": true,
+        "episode": "tb-s01e01",
+        "failures": [],
+        "generated_at": "2026-12-25T14:16:49.679997+00:00",
+        "monetization_guaranteed": false,
+        "ok": true,
+        "present": true,
+        "publish_authorized": false,
+        "sources_verified": 5,
+        "state": "VERIFIED",
+        "truth": "VERIFIED proves only a dated review against the recorded official policy pages. It does not guarantee monetization, rights, final quality, owner approval or publishing authority.",
+        "unresolved_conflicts": 0,
+        "version": 1
+      },
+      "rights_clearance": {
+        "candidate_sha256": "b38f5d38bb8c659ac361696f53e3569b47cae94f8adef643ae8cea5a6bfe5afd",
+        "episode": "tb-s01e01",
+        "failures": [],
+        "full_rights_cleared": false,
+        "generated_at": "2026-12-25T14:16:49.679255+00:00",
+        "items_verified": 0,
+        "ok": true,
+        "present": false,
+        "publish_authorized": false,
+        "state": "PENDING",
+        "truth": "No exact-asset rights receipt exists. Missing evidence remains pending, not clearance.",
+        "version": 1
+      },
+      "visual_style_lock": {
+        "ok": true,
+        "sample_preview_loop_enabled": false,
+        "visual_style_locked": true
+      },
+      "voice_exact_take": {
+        "candidate_sha256": "b38f5d38bb8c659ac361696f53e3569b47cae94f8adef643ae8cea5a6bfe5afd",
+        "failures": [],
+        "final_voice_score": null,
+        "ok": true,
+        "rejected_voice_ids": [
+          "voice-06",
+          "voice-07",
+          "voice-08",
+          "voice-09",
+          "voice-10",
+          "voice-11"
+        ],
+        "roles": {
+          "GOLU": "OWNER_CONFIRMED_LOCKED",
+          "KHATTRI": "OWNER_CONFIRMED_LOCKED",
+          "PROFESSOR": "OWNER_CONFIRMED_LOCKED",
+          "ROCKY": "OWNER_LOCKED_IDENTITY_CONFIRMED"
+        },
+        "state": "FULL_CAST_IDENTITY_LOCK_AUDITIONS_PENDING",
+        "takes_present": 0,
+        "takes_verified": 0,
+        "truth": "This gate proves preservation metadata and owner-selection boundaries only. It cannot select a speaker, recreate a lost take, establish performance quality or authorize cloning/publishing.",
+        "verified_exact_take_roles": [],
+        "version": 1
+      }
     },
     "ok": false,
-    "reason": "duplicate_script_and_base_image_reuse",
-    "schema": "TELEGRAM_RENDER_DEDUP_V1"
+    "schema": "CH2_D14_PREFLIGHT_V1",
+    "verified_voice_roles": []
   },
-  "ok": false,
-  "reason": "duplicate_script_and_base_image_reuse",
-  "schema": "CH2_QUALITY_GATE_RUNNER_V1",
-  "stage": "render_dedup",
-  "telegram_allowed": false,
-  "visual_style_locked": true
+  "publisher_invoked": false,
+  "publishing_enabled": false,
+  "reason": "existing_pre_render_gate_pending_or_failed",
+  "render_started": false,
+  "schema": "CH2_D14_FULL_AUTO_PIPELINE_V1",
+  "stage": "pre_render_gates",
+  "telegram_allowed": false
 }
