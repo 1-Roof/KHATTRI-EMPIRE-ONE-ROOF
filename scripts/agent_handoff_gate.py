@@ -372,12 +372,18 @@ def _control_publish_off_verified(s: dict) -> dict:
 
 def _control_agent_gates_pass(s: dict) -> dict:
     # Every agent-side gate PASSes. The only sweep FAILs must be owner-gated.
-    # Agent-side gates are those NOT in the owner-gated set.
+    # Agent-side gates are those NOT in the owner-gated set. This gate is the
+    # handoff writer, not a gate to be judged by itself — exclude it from the
+    # agent-side-fail check (circular: it runs during the sweep and reads the
+    # previous sweep json, which already lists it; judging itself would be
+    # self-referential and always fail).
     owner_gated = {"agent_zero_leak_gate", "ch2_review_board", "channel_kit_lane_gate"}
+    self_gate = "agent_handoff_gate"
     fails = set(s.get("sweep_fails", []))
-    agent_side_fails = fails - owner_gated
+    agent_side_fails = fails - owner_gated - {self_gate}
     ok = len(agent_side_fails) == 0
     return {"ok": ok, "detail": {"sweep_fails": sorted(fails),
+                                 "self_excluded": self_gate,
                                  "agent_side_fails": sorted(agent_side_fails)}}
 
 

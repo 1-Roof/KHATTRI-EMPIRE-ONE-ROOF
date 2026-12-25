@@ -126,9 +126,41 @@ def run_one(name: str, rule: dict[str, Any]) -> dict[str, Any]:
     return dict(row, verdict="FAIL", reason=" | ".join(failures)[:600], **desk(row["lane"]))
 
 
+def _clean_cache_residue(root: Path = ROOT) -> int:
+    """Remove reproducible cache residue (.pyc/__pycache__/.pytest_cache) before
+    the sweep runs. This makes the sweep self-consistent and idempotent: the
+    storage_hygiene_gate (a first gate) judges the checkout's source tree, and
+    prior runs' cache residue must not make it fail. Cache is reproducible
+    artifact, never source/evidence/backup — safe to remove. Returns count of
+    items removed.
+    """
+    removed = 0
+    for pat in ("**/__pycache__", "**/.pytest_cache"):
+        for p in root.glob(pat):
+            if p.is_dir() and ".git" not in p.parts:
+                for f in p.rglob("*"):
+                    if f.is_file():
+                        removed += 1
+                try:
+                    import shutil
+                    shutil.rmtree(p)
+                except OSError:
+                    pass
+    # also stray .pyc files outside __pycache__
+    for p in root.rglob("*.pyc"):
+        if ".git" not in p.parts:
+            try:
+                p.unlink()
+                removed += 1
+            except OSError:
+                pass
+    return removed
+
+
 def sweep(jobs: int = 4) -> dict[str, Any]:
     rules = load_rules()
     names = discover()
+    _clean_cache_residue()  # idempotent: sweep judges a clean source tree
     # Gates that look at the checkout itself go first, before others write to it.
     done = {n: run_one(n, rules[n]) for n in names if rules.get(n, {}).get("first")}
     with ThreadPoolExecutor(jobs) as pool:
