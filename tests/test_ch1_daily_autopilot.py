@@ -138,11 +138,26 @@ class ProduceTests(unittest.TestCase):
             p.start()
             self.addCleanup(p.stop)
 
-    def test_refuses_without_telegram_env(self):
-        with mock.patch.dict("os.environ", {}, clear=True):
+    def test_production_decoupled_from_telegram_env(self):
+        """Video production must NOT be blocked by absent Telegram credentials.
+
+        The old code refused the whole produce cycle when TELEGRAM_BOT_TOKEN /
+        TELEGRAM_CHAT_ID were unset, which stalled both "video banane wala" and
+        "bhejane wala". Production (script -> voice -> render -> premium QC) is
+        now decoupled: renders are still produced and graded, the approval send
+        is recorded as skipped (telegram_creds_absent), and the result is
+        ok=true because no real send failure occurred.
+        """
+        with _owner_open(), mock.patch.dict("os.environ", {}, clear=True):
             result = autopilot.produce(FakeVoiceover(), FakeVideoAssembler())
-        self.assertFalse(result["ok"])
-        self.assertIn("TELEGRAM", result["reason"])
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(result["reason"], "produced_telegram_creds_absent")
+        self.assertEqual(len(result["requested"]), 0,
+                         "no approval was sent when creds are absent")
+        self.assertEqual(len(result["approval_failures"]), 3)
+        self.assertTrue(all(
+            f["reason"] == "telegram_creds_absent"
+            for f in result["approval_failures"]))
 
     def test_produces_three_videos_and_requests_three_approvals(self):
         env = {"TELEGRAM_BOT_TOKEN": "tok", "TELEGRAM_CHAT_ID": "chat"}
