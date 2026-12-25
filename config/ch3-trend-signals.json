@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "97c8d8928676-1",
-      "topic": "10 winners welcome BepiColombo to Mercury #Shorts",
-      "observed_at_utc": "2026-12-25T10:28:47+00:00",
-      "source_url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/10-winners-welcome-bepicolombo-to-mercury",
+      "signal_id": "16564930e942-1",
+      "topic": "Seven-spacecraft observatory to study plasma universe #Shorts",
+      "observed_at_utc": "2026-12-25T11:09:05+00:00",
+      "source_url": "https://www.esa.int/articles/about-us/directorates/science/seven-spacecraft-observatory-to-study-plasma-universe",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "97c8d8928676388df61d4601fb06dd0360eaa459b5a079aa85cc3437acb8671b",
+      "snapshot_sha256": "16564930e9428dd2010a2e557a20e646e41db068459cf76af618e63456ac2a28",
       "evidence_state": "hash_bound_snapshot"
     },
     {
