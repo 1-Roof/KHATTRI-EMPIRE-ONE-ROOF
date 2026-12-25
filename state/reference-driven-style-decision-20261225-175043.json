@@ -1,0 +1,50 @@
+{
+  "agent": "reference_driven_style_decision",
+  "version": 1,
+  "generated_at_utc": "2026-12-25T17:50:43.467184+00:00",
+  "done": true,
+  "controls_wired": [
+    "reference_study_registered",
+    "ch1_style_reference_driven",
+    "ch2_style_reference_driven",
+    "engine_supports_style",
+    "decision_recorded",
+    "no_fixed_style_example",
+    "panel_contract_intact"
+  ],
+  "controls_passed": [
+    "reference_study_registered",
+    "ch1_style_reference_driven",
+    "ch2_style_reference_driven",
+    "engine_supports_style",
+    "decision_recorded",
+    "no_fixed_style_example",
+    "panel_contract_intact"
+  ],
+  "controls_failed": [],
+  "controls_passed_count": 7,
+  "controls_total": 7,
+  "decisions": {
+    "CH1_UNFORTUNATELY_HUMAN": {
+      "style": "cinematic_3d_documentary",
+      "basis": "reference_study"
+    },
+    "CH2_TOONBAAZI": {
+      "style": "2d_5d_hand_drawn_animation",
+      "basis": "reference_study"
+    },
+    "CH3_STARLIT_BEYOND_ORBIT": {
+      "style": "cinematic_anime_style",
+      "basis": "config_engine_evidence"
+    },
+    "FACEBOOK": {
+      "style": "ch2_sourced_2d_5d_crosspost",
+      "basis": "config_engine_evidence"
+    },
+    "INSTAGRAM": {
+      "style": "2d_5d_multiplane_hand_drawn",
+      "basis": "config_engine_evidence"
+    }
+  },
+  "truth": "Channel style is REFERENCE-DRIVEN, not a fixed example: CH1 + CH2 decided styles are verified to cover every capability their owner-supplied reference study dimensions demand. CH3/Facebook/Instagram (no owner references) decided from render-engine + config evidence, recorded honestly. Decision record with reference proof written to config/channel-style-decisions.json. Copy forbidden; Master Control Panel contract left intact."
+}

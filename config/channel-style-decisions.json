@@ -1,0 +1,116 @@
+{
+  "schema": "KHATTRI_REFERENCE_DRIVEN_STYLE_DECISION_V1",
+  "generated_at_utc": "2026-12-25T17:50:43.466768+00:00",
+  "decisions": {
+    "CH1_UNFORTUNATELY_HUMAN": {
+      "channel": "CH1",
+      "style": "cinematic_3d_documentary",
+      "decision_basis": "reference_study",
+      "proof": {
+        "reference_channel": "CH1",
+        "study_dimensions": [
+          "hook_strength_first_30s",
+          "watch_time_pacing_8_12min",
+          "narration_voice_clarity",
+          "retention_structure_loops",
+          "title_thumbnail_click_discipline"
+        ],
+        "required_capabilities": [
+          "hook",
+          "narration",
+          "narrative",
+          "retention",
+          "title_thumbnail"
+        ],
+        "style_capabilities": [
+          "3d",
+          "cinematic",
+          "hook",
+          "narration",
+          "narrative",
+          "retention",
+          "title_thumbnail"
+        ],
+        "covers_all_reference_requirements": true,
+        "missing_capabilities": []
+      },
+      "copy_policy": "FORBIDDEN"
+    },
+    "CH2_TOONBAAZI": {
+      "channel": "CH2",
+      "style": "2d_5d_hand_drawn_animation",
+      "decision_basis": "reference_study",
+      "proof": {
+        "reference_channel": "CH2",
+        "study_dimensions": [
+          "toonbaazi_hinglish_story_cliffhanger",
+          "character_consistency_2d_2_5d",
+          "30s_hook_timing",
+          "clean_viseme_lipsync",
+          "short_form_retention_loops"
+        ],
+        "required_capabilities": [
+          "2_5d",
+          "2d",
+          "character_consistency",
+          "hinglish_story",
+          "hook",
+          "retention",
+          "viseme_lipsync"
+        ],
+        "style_capabilities": [
+          "2_5d",
+          "2d",
+          "animation",
+          "character_consistency",
+          "hand_drawn",
+          "hinglish_story",
+          "hook",
+          "retention",
+          "viseme_lipsync"
+        ],
+        "covers_all_reference_requirements": true,
+        "missing_capabilities": []
+      },
+      "copy_policy": "FORBIDDEN"
+    },
+    "CH3_STARLIT_BEYOND_ORBIT": {
+      "channel": "CH3",
+      "style": "cinematic_anime_style",
+      "decision_basis": "config_engine_evidence",
+      "proof": {
+        "note": "No owner reference supplied for this channel; style decided from render-engine + config evidence, recorded honestly (NOT reference-gated, NOT faked).",
+        "engines": [
+          "scripts/ch3_asset_render_engine.py",
+          "scripts/cinematic_scene_engine.py"
+        ]
+      },
+      "copy_policy": "FORBIDDEN"
+    },
+    "FACEBOOK": {
+      "channel": "FACEBOOK",
+      "style": "ch2_sourced_2d_5d_crosspost",
+      "decision_basis": "config_engine_evidence",
+      "proof": {
+        "note": "No owner reference supplied for this channel; style decided from render-engine + config evidence, recorded honestly (NOT reference-gated, NOT faked).",
+        "engines": [
+          "scripts/blender_gp_25d.py"
+        ]
+      },
+      "copy_policy": "FORBIDDEN"
+    },
+    "INSTAGRAM": {
+      "channel": "INSTAGRAM",
+      "style": "2d_5d_multiplane_hand_drawn",
+      "decision_basis": "config_engine_evidence",
+      "proof": {
+        "note": "No owner reference supplied for this channel; style decided from render-engine + config evidence, recorded honestly (NOT reference-gated, NOT faked).",
+        "engines": [
+          "scripts/ig_framebyframe_engine.py",
+          "scripts/ig_2_5d_engine.py"
+        ]
+      },
+      "copy_policy": "FORBIDDEN"
+    }
+  }
+}
