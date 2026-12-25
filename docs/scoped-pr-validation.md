@@ -591,3 +591,10 @@ Pinned to PR #848, branch `arena/d436ed1d-khattri-empire-one-roof`, exact base
 `f0b160485bc03d15d4b81298064645d096660214`. Keeps results and old commits in private storage, and makes the deep-JSON tests hold on Python 3.12.
 It adds 3 scoped path(s): `tests/test_rights_clearance_gate.py`, `tests/test_v1_vision_prep.py`, `tests/test_voice_audition_registry.py`.
 No publish, protected-read or history authority is added.
+
+## Bootstrap #849 — the canon gate
+
+Pinned to PR #849, branch `arena/d436ed1d-khattri-empire-one-roof`, exact base
+`7d7f807406aaf97c68de63340cf44ba65a5ec779`. The canon gate reads past commits that do not hold the registry.
+It adds 2 scoped path(s): `scripts/canon_continuity_gate.py`, `tests/test_canon_continuity_gate.py`.
+No publish, protected-read or history authority is added.

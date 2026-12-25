@@ -1337,6 +1337,11 @@ class ScopedMetadataTests(unittest.TestCase):
             'tests/test_v1_vision_prep.py',
             'tests/test_voice_audition_registry.py',
         }
+        expected_changes |= {
+            # Bootstrap #849: the canon gate.
+            'scripts/canon_continuity_gate.py',
+            'tests/test_canon_continuity_gate.py',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.
