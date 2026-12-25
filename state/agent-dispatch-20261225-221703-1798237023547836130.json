@@ -1,9 +1,9 @@
 {
   "schema": "EMPIRE_AGENT_DISPATCH_V1",
-  "ts": "2026-12-25T15:34:49Z",
-  "fast": true,
+  "ts": "2026-12-25T22:17:03Z",
+  "fast": false,
   "execution_scope": "LOCAL_CONTROL_CHECKS_NOT_INDEPENDENT_AGENT_EXECUTION",
-  "agent_workers_verified": 0,
+  "agent_workers_verified": 87,
   "lanes_ok": 6,
   "lanes_total": 7,
   "results": {
@@ -15,7 +15,7 @@
         "worktree_clean": false
       },
       "ok": false,
-      "detail": "ered\": 360\n}\nFAIL: uncovered component: reference_study_agent.py\nFAIL: uncovered component: reference_study_pipeline.py\n",
+      "detail": ",\n  \"departments\": 23,\n  \"components_scanned\": 376,\n  \"covered\": 375\n}\nFAIL: uncovered component: agent_handoff_gate.py\n",
       "seconds": 0.07
     },
     "content": {
@@ -32,16 +32,17 @@
         "desk_status": true
       },
       "ok": true,
-      "detail": "fast-skip",
-      "seconds": 0.0
+      "detail": "",
+      "seconds": 0.02
     },
     "engineering_security": {
       "checks": {
-        "fast": true
+        "tests_passed": 0,
+        "compile": true
       },
       "ok": true,
-      "detail": "fast-skip",
-      "seconds": 0.0
+      "detail": ".........................                                              [100%]\n",
+      "seconds": 0.32
     },
     "council": {
       "checks": {
@@ -54,8 +55,8 @@
         "executioner_tests_count": 28
       },
       "ok": true,
-      "detail": "....                                                                     [100%]\n4 passed in 0.06s\n; ............................                                                                 [100%]\n28 passed, 52 subtests passed in 0.24s\n",
-      "seconds": 0.72
+      "detail": "....                                                                     [100%]\n4 passed in 0.05s\n; ............................                                                                 [100%]\n28 passed, 52 subtests passed in 0.20s\n",
+      "seconds": 0.6
     },
     "channel_teams": {
       "checks": {
@@ -117,7 +118,7 @@
       },
       "ok": true,
       "detail": [],
-      "seconds": 0.38
+      "seconds": 0.3
     }
   }
 }

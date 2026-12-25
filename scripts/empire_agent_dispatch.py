@@ -65,7 +65,16 @@ def master_control(fast: bool) -> dict[str, Any]:
     except Exception:  # noqa: BLE001
         pass
     status_ok, status_output = _run(["git", "status", "--porcelain"], 30)
-    clean = status_ok and not status_output.strip()
+    # Worktree-clean means no uncommitted SOURCE changes. The dispatch's own
+    # per-run receipt files (state/agent-dispatch-*.json) are legitimate run
+    # output, not source changes — exclude them so the dispatch does not
+    # penalize itself for writing its own receipt (owner: no new status files
+    # fragmenting the tree).
+    dirty_lines = [
+        ln for ln in status_output.splitlines()
+        if ln.strip() and "agent-dispatch-" not in ln
+    ]
+    clean = status_ok and not dirty_lines
     return {"checks": {"coverage": cov.get("covered"), "coverage_ok": cov.get("ok"),
                         "git_status_available": status_ok, "worktree_clean": clean},
             "ok": bool(cov.get("ok")) and status_ok, "detail": o1[-120:]}
