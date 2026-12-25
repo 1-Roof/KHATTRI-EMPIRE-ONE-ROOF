@@ -1,0 +1,67 @@
+{
+  "schema": "CH3_FPS_INVESTIGATION_AND_PILOT_PROOF_20261225",
+  "episode_lane": "CH3 Starlit Beyond Orbit",
+  "generated_at_utc": "2026-12-25T18:15:00+00:00",
+  "question": "CH3 engine DEFAULT_FPS=12 vs audit-measured pilot 24fps - which is production truth?",
+  "findings": {
+    "two_render_paths": {
+      "legacy_render_shots_video": {
+        "fps_default_before": "12 (DEFAULT_FPS)",
+        "called_by": "produce_first_asset (original draft-001 flow) + tests with explicit fps"
+      },
+      "cinema_render_ch3_cinema_short": {
+        "fps_default": "CH3_CINEMA_FPS=24",
+        "called_by": "produce_daily_short (production entrypoint; also ch3_youtube_publish voice-repair path)"
+      }
+    },
+    "existing_pilot_file": "ch3/production/rendered/CH3-DAILY-LATEST.mp4 ffprobe 2026-12-25: 540x960, 24 fps, 39.63s (cinema path output)",
+    "viseme_coupling": "viseme_timing_engine WINDOW_SECONDS=0.08 (~12.5 cues/s) is a cue-resolution window, not a render fps; at 24fps it resolves every ~2 frames - compatible, no coupling break",
+    "verdict": "Production truth = 24 fps cinema. 12 fps was a stale legacy default + stale test comment, already wrongly copied into theme-standards measured_fps by the 2026-12-25 claims sweep - corrected by this run."
+  },
+  "fix": {
+    "scripts/ch3_asset_render_engine.py": "DEFAULT_FPS 12 -> 24 (legacy render_shots_video aligned; verified in-process: both paths default 24)",
+    "tests/test_ch3_asset_render_engine.py": "stale comment 'production defaults (1080x1920 @ 12fps)' -> '@ 24fps cinema' (tests pass explicit fps, unaffected)",
+    "config/empire-10x-theme-quality-standards.json": "CH3 measured_fps 12 -> 24 + note rewritten",
+    "docs/PER-CHANNEL-STYLE-MATRIX-2026-12-25.md": "CH3 row corrected to 24fps production + proof index updated",
+    "toonbaazi/production/ch2-free-animation-stack.json": "header goal/honest_capability_note present-tense 60fps-RIFE claims corrected (found by final sweep)"
+  },
+  "pilot_render_proof": {
+    "command_equivalent": "produce_daily_short(ch3/production/daily/CH3-DAILY-LATEST.json, out=/tmp/ch3-fps-pilot-20261225.mp4, enable_tts=False) - fact-check gate + quality gate inside produce_daily_short passed (ok=True)",
+    "report": {
+      "ok": true,
+      "render_fps_reported": 24,
+      "frames": 576,
+      "duration_seconds_reported": 24.0
+    },
+    "ffprobe_measured": {
+      "video": "h264 High yuv420p 1080x1920 24 fps 24 tbr",
+      "audio": "aac LC 48000 Hz stereo",
+      "duration": "00:00:24.00"
+    },
+    "bytes": 12016834,
+    "sha256": "b6225cf884f5f41101a7c066006f3528f029256780bc67eb70e0bd9974d51617",
+    "boundary": "enable_tts=False in sandbox (edge-tts unavailable): voice-lock receipt + luxury media-QC block inside produce_daily_short are skipped by design when TTS is off; render/gate chain otherwise end-to-end. Pilot kept in scratch /tmp; hash above binds the bytes. Tracked in-repo pilot CH3-DAILY-LATEST.mp4 untouched."
+  },
+  "sending_chain_proof": {
+    "publish_authority_gate": {
+      "ok": true,
+      "state": "BLOCKED_OWNER_BINDING_OR_AUTHORIZATION_NOT_PROVISIONED",
+      "publishing_performed": false,
+      "external_network_calls": 0
+    },
+    "readiness_gate": {
+      "ok": true,
+      "earned": "100/100",
+      "state": "GOD_TIER_100",
+      "caveat": "artifact-existence score only (files on disk), not a publish authorization"
+    },
+    "boundary": "Publish remains LOCKED/OFF. Sending part proven fail-closed end-to-end; nothing was published."
+  },
+  "claims_sweep_after_fix": "grep 60fps|RIFE|NVENC over scripts/config/docs/stack: remaining hits are all truth-statements (corrections, TARGET ONLY labels, probe-only notes, historical rename records, honest missing-claims in EMPIRE-AUDIT-STATUS/ONE-ROOF-TRUTH). No present-tense false capability claim remains.",
+  "honesty_boundaries": {
+    "watched_by_a_human": false,
+    "machine_measured_only": true,
+    "authorizes_publish": false,
+    "publish_lock": "config/owner-publish-lock.json LOCKED"
+  }
+}

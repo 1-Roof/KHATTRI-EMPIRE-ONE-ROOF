@@ -40,8 +40,8 @@
       "channel_name": "CH3 Research Desk",
       "theme": "Verified High-RPM Tech, AI & Global Mystery Explainer Shorts",
       "target_fps": 60,
-      "measured_fps": 12,
-      "measured_fps_note": "engine DEFAULT_FPS=12 in code (scripts/ch3_asset_render_engine.py); 60 is target only",
+      "measured_fps": 24,
+      "measured_fps_note": "production cinema path CH3_CINEMA_FPS=24 (scripts/ch3_asset_render_engine.py), pilot ffprobe 24 fps; legacy renderer default aligned to 24 on 2026-12-25; 60 is target only",
       "audio_loudness_lufs": -14,
       "must_have_polish": [
         "3_second_shock_fact_hook",

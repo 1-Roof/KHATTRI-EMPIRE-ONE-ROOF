@@ -13,7 +13,7 @@ measured renders. This matrix records that re-verification.
 |---|---|---|---|
 | CH1 Unfortunately Human | Dark psychological memory piece; chiaroscuro metaphor visuals, binaural suspense bed | `scripts/ch1_video_assembler.py` | **24 fps** — code constant `fps = 24` (line 1582); 60 fps was a standards-doc claim, retired 2026-12-25 |
 | CH2 Toonbaazi | Hand-drawn-feel 2D, bold ink, flat cel, gesture-first comedy-thriller (V4 painted keyframes + rig + neural clips) | `scripts/ch2_video_assembler.py` + `scripts/ch2_2d_rig_engine.py` | **24 fps** — `DEFAULT_FPS = 24`; EP01 V2 master ffprobe 24 fps, sha256 `d1afcd63…c58aa` (see `toonbaazi/output/tb-s01e01/evidence/v2-render-receipt-20261225.json`) |
-| CH3 Starlit Beyond Orbit | Painted 2D environments + dimensional characters; indigo/cyan with warm accent | `scripts/ch3_asset_render_engine.py` | **12 fps engine default** — `DEFAULT_FPS = 12` (code); rendered pilot measured 24 fps per `docs/EMPIRE-AUDIT-STATUS.md`. Either way 60 fps in standards was false |
+| CH3 Starlit Beyond Orbit | Painted 2D environments + dimensional characters; indigo/cyan with warm accent | `scripts/ch3_asset_render_engine.py` | **24 fps production** — cinema path `CH3_CINEMA_FPS = 24` via `produce_daily_short`; existing pilot ffprobe 24 fps (540x960, 39.6s) and fresh pilot render proof 2026-12-25. Legacy `render_shots_video` default was 12 — aligned to 24 on 2026-12-25 |
 | Instagram Memory Flix | 2.5D painterly flat-cel multiplane, never 3D-CGI (style example, not mandate) | `scripts/ig_2_5d_engine.py` | **24 fps** — `FPS = 24` code constant (line 27) |
 | Facebook | Platform-native vertical cutdowns of CH2 renders (muted-autoplay first) | `scripts/facebook_asset_render_engine.py` | **No fps constant in code** — output fps = source clip fps (CH2 measured 24) |
 
@@ -70,4 +70,5 @@ Targets may stay in standards documents only when labeled `target_*`.
 - EP01 V2 measured 24 fps: `toonbaazi/output/tb-s01e01/evidence/v2-render-receipt-20261225.json`
 - Strict QC (24 fps renders pass): `toonbaazi/output/tb-s01e01/evidence/render-technical-qc-strict-v2-20261225.json`
 - Drive measurements 2026-12-25: name search `60fps` → sample + 2 slot clips only; `ep01-full` → 0 files; recorded master id → 404
-- Code constants: `scripts/ch1_video_assembler.py:1582`, `scripts/ch2_video_assembler.py` (`DEFAULT_FPS`), `scripts/ch3_asset_render_engine.py:48`, `scripts/ig_2_5d_engine.py:27`
+- Code constants: `scripts/ch1_video_assembler.py:1582`, `scripts/ch2_video_assembler.py` (`DEFAULT_FPS`), `scripts/ch3_asset_render_engine.py` (`CH3_CINEMA_FPS=24`, `DEFAULT_FPS=24`), `scripts/ig_2_5d_engine.py:27`
+- CH3 fps pilot proof 2026-12-25: `ch3/production/evidence/ch3-fps-pilot-proof-20261225.json`

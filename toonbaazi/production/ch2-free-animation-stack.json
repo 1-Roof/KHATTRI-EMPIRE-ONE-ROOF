@@ -3,8 +3,8 @@
   "channel": "CH2 Toonbaazi",
   "verified_at": "2026-12-04",
   "source": "live api.github.com deep search + requirements-render.txt",
-  "goal": "Lifetime $0 commercial-safe 2D cartoon animation, AI lip-sync, expressive voice TTS, and 60fps interpolation stack across GitHub CPU cloud, Google Colab/Kaggle free GPU, and local 2D studio.",
-  "honest_capability_note": "Free GitHub CPU cloud renders 1080p motion-comics (Ken-Burns camera + viseme lip-sync HUD + speaker badges + burned Hinglish subtitles + ambient audio bed + table-read/rehearsal audio). Top-level expressive facial animation, blinking, phoneme lip-sync, and 60fps smoothness run on free Google Colab/Kaggle T4 GPU via toonbaazi/colab/ch2_free_gpu_studio.ipynb (MuseTalk + LivePortrait + Chatterbox + RIFE) and sync via Google Drive / Dropbox.",
+  "goal": "Lifetime $0 commercial-safe 2D cartoon animation, AI lip-sync, expressive voice TTS, and smooth-motion interpolation stack across GitHub CPU cloud, Google Colab/Kaggle free GPU, and local 2D studio. (60fps/RIFE interpolation is a TARGET only: no RIFE path is wired in this repo and measured renders are 24 fps.)",
+  "honest_capability_note": "Free GitHub CPU cloud renders 1080p motion-comics (rig camera over genuine per-frame animation + viseme lip-sync HUD + speaker badges + burned Hinglish subtitles + ambient audio bed + table-read/rehearsal audio) at measured 24 fps. Expressive facial animation, blinking and phoneme lip-sync target free Google Colab/Kaggle T4 GPU via toonbaazi/colab/ch2_free_gpu_studio.ipynb (MuseTalk + LivePortrait + Chatterbox listed there; RIFE is NOT in the notebook and NOT wired) and sync via Google Drive / Dropbox. The GPU studio has never been run from this repo, so GPU-path capabilities remain unproven here.",
   "tiers": {
     "tier_1_free_cpu_cloud_wired": [
       {

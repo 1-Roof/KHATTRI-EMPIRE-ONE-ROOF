@@ -45,7 +45,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CHANNEL = "CH3"
 DEFAULT_WIDTH = 1080
 DEFAULT_HEIGHT = 1920
-DEFAULT_FPS = 12  # matches viseme_timing_engine's ~12.5 fps cue resolution
+DEFAULT_FPS = 24  # production fps (cinema path CH3_CINEMA_FPS); legacy shots renderer aligned 2026-12-25 so no render path defaults to 12. Viseme window 0.08s (~12.5 cues/s) still resolves every ~2 frames at 24 fps.
 SECONDS_PER_SHOT = 6.0
 
 if __package__ in (None, ""):
