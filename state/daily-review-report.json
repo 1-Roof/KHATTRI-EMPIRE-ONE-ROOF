@@ -1,6 +1,6 @@
 {
  "schema": "DAILY_REVIEW_REPORT_V1",
- "generated_at_utc": "2026-12-21T14:52:57.459841Z",
+ "generated_at_utc": "2026-12-25T17:07:07.242279Z",
  "reviews": {
   "evaluated": 51,
   "masterpieces": 0,
@@ -8,32 +8,32 @@
   "measured_for_quorum": 0,
   "quorum_unlist_candidates": 0,
   "auto_unlisted": 0,
-  "updated_at": "2026-12-21T06:26:33+00:00",
+  "updated_at": "2026-12-25T13:56:34+00:00",
   "mode": "LIVE_READONLY_SYNC"
  },
  "unlist": {
-  "run_id": "gha-50738951185",
-  "generated_at": "2026-12-21T05:56:11.845151Z",
+  "run_id": "gha-51740180684",
+  "generated_at": "2026-12-25T06:32:42.490753Z",
   "executed": 0,
   "skipped": 0,
   "deletes_performed": false,
   "receipts_on_disk": 50
  },
  "trading": {
-  "ledger_rows": 3,
-  "last_session": "paper-20261221-0007",
+  "ledger_rows": 7,
+  "last_session": "paper-20261225-0005",
   "quorum_ok": true,
   "oos": {
-   "evaluated": 562,
+   "evaluated": 1058,
    "target": 1000,
-   "forward": 3,
+   "forward": 7,
    "state": "ACCUMULATING"
   },
   "readiness": {
-   "paper_track_days": 3,
+   "paper_track_days": 7,
    "needs_days": 14,
    "track_ready": false,
-   "quorum_passed": 2
+   "quorum_passed": 6
   }
  },
  "army": {
