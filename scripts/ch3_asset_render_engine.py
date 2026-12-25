@@ -45,7 +45,12 @@ ROOT = Path(__file__).resolve().parents[1]
 CHANNEL = "CH3"
 DEFAULT_WIDTH = 1080
 DEFAULT_HEIGHT = 1920
-DEFAULT_FPS = 12  # matches viseme_timing_engine's ~12.5 fps cue resolution
+# 12 was viseme_timing_engine's cue resolution, not a delivery rate -- and because
+# this is the *default*, any caller that omitted fps silently shipped 12 fps
+# (instagram_asset_render_engine's cinema fallback did exactly that). The craft
+# bar in config/channel-craft-bars.json asks every channel for 60, so the default
+# is 60 now and a caller that wants less has to say so out loud.
+DEFAULT_FPS = 60
 SECONDS_PER_SHOT = 6.0
 
 if __package__ in (None, ""):

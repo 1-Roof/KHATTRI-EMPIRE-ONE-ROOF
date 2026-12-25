@@ -1,0 +1,100 @@
+{
+  "schema": "CHANNEL_CRAFT_BARS_V1",
+  "why": "The owner asked for the reference's quality level on every channel, each channel in its own style, without copying. A level that is only written in a doc cannot be met or missed, so this file states the level as numbers per channel.",
+  "do_not_copy": "Craft fundamentals only (rate, motion, sound, length, cut density). Never copy a reference: no character, plot, line, joke, voice, composition or branding is taken. Learn the level, build the channel's own original in its own style.",
+  "measured_by": "scripts/channel_craft_bar.py",
+  "bars": {
+    "ch1": {
+      "style": "CH1 Unfortunately Human - dark psychological memory, 3D walking scene, English",
+      "artifact": null,
+      "artifact_note": "no tracked daily MP4; CH1 renders only inside producer runs",
+      "fps_min": 60,
+      "median_motion_min": 2.0,
+      "frozen_ratio_max": 0.1,
+      "audio_required": true,
+      "integrated_lufs_target": [
+        -16,
+        -12
+      ],
+      "duration_seconds": [
+        20,
+        120
+      ],
+      "cuts_per_minute_min": 6
+    },
+    "ch2": {
+      "style": "CH2 Toonbaazi - original Indian cartoon comedy, dense conversational rhythm with quiet gaps",
+      "artifact": "toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
+      "fps_min": 60,
+      "median_motion_min": 2.0,
+      "frozen_ratio_max": 0.1,
+      "audio_required": true,
+      "integrated_lufs_target": [
+        -16,
+        -12
+      ],
+      "duration_seconds": [
+        300,
+        600
+      ],
+      "cuts_per_minute_min": 4,
+      "draft": "toonbaazi/production/episodes/tb-s01e01/active-animatic-plan.json",
+      "draft_note": "the preview release is the rendered animatic: 42 planned shots over its runtime"
+    },
+    "ch3": {
+      "style": "CH3 Starlit Beyond Orbit - painted 2D space wonder, one cool hue plus one warm accent",
+      "artifact": "ch3/production/rendered/CH3-DAILY-LATEST.mp4",
+      "fps_min": 60,
+      "median_motion_min": 2.0,
+      "frozen_ratio_max": 0.1,
+      "audio_required": true,
+      "integrated_lufs_target": [
+        -16,
+        -12
+      ],
+      "duration_seconds": [
+        20,
+        120
+      ],
+      "cuts_per_minute_min": 6,
+      "draft": "ch3/production/daily/CH3-DAILY-LATEST.json"
+    },
+    "instagram": {
+      "style": "Instagram Memory Flix - painterly 2.5D memory POV, one colour script per mood, dialogue optional",
+      "artifact": "instagram/production/rendered/IG-DAILY-LATEST.mp4",
+      "fps_min": 60,
+      "median_motion_min": 2.0,
+      "frozen_ratio_max": 0.1,
+      "audio_required": true,
+      "integrated_lufs_target": [
+        -16,
+        -12
+      ],
+      "duration_seconds": [
+        10,
+        90
+      ],
+      "cuts_per_minute_min": 6,
+      "draft": "instagram/production/drafts/IG-DAILY-LATEST.json"
+    },
+    "facebook": {
+      "style": "Facebook Toonbaazi - platform-native short cut with its own framing and captions, not a repost",
+      "artifact": "facebook/production/rendered/FB-FIRST-POST.mp4",
+      "fps_min": 60,
+      "median_motion_min": 2.0,
+      "frozen_ratio_max": 0.1,
+      "audio_required": true,
+      "integrated_lufs_target": [
+        -16,
+        -12
+      ],
+      "duration_seconds": [
+        20,
+        120
+      ],
+      "cuts_per_minute_min": 6,
+      "draft": "facebook/production/drafts/FB-FIRST-POST.json"
+    }
+  },
+  "authorizes_publish": false
+}

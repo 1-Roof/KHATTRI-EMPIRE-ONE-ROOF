@@ -1,0 +1,257 @@
+{
+ "schema": "CHANNEL_CRAFT_BAR_REPORT_V1",
+ "generated_at_utc": "2026-12-25T15:06:42Z",
+ "config": "/home/user/KHATTRI-EMPIRE-ONE-ROOF/config/channel-craft-bars.json",
+ "channels": [
+  {
+   "lane": "ch1",
+   "style": "CH1 Unfortunately Human - dark psychological memory, 3D walking scene, English",
+   "artifact": null,
+   "verdict": "NO_ARTIFACT",
+   "criteria": {},
+   "failures": [
+    "no tracked artifact for this channel yet"
+   ]
+  },
+  {
+   "lane": "ch2",
+   "style": "CH2 Toonbaazi - original Indian cartoon comedy, dense conversational rhythm with quiet gaps",
+   "artifact": "toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
+   "verdict": "BELOW_BAR",
+   "criteria": {
+    "fps": {
+     "ok": false,
+     "detail": "24.0 < 60"
+    },
+    "median_motion": {
+     "ok": true,
+     "detail": "9.599 < 2.0"
+    },
+    "frozen_windows": {
+     "ok": true,
+     "detail": "0.0 > 0.1"
+    },
+    "audio_track": {
+     "ok": true,
+     "detail": "no audio stream"
+    },
+    "loudness": {
+     "ok": true,
+     "detail": "-14.3 LUFS outside -16..-12"
+    },
+    "duration": {
+     "ok": true,
+     "detail": "449.04s outside 300..600s"
+    },
+    "cut_density": {
+     "ok": true,
+     "detail": "5.61 cuts/min < 4"
+    }
+   },
+   "failures": [
+    "fps: 24.0 < 60"
+   ],
+   "facts": {
+    "fps": 24.0,
+    "duration_seconds": 449.04,
+    "has_audio": true,
+    "width": 1280,
+    "height": 720,
+    "integrated_lufs": -14.3,
+    "measured": true,
+    "cuts_per_minute": 5.61,
+    "shots": 42,
+    "median_motion": 9.599,
+    "p10_motion": 3.839,
+    "frozen_window_ratio": 0.0,
+    "depth_contrast_std": 42.38
+   },
+   "criteria_passed": 6,
+   "criteria_total": 7
+  },
+  {
+   "lane": "ch3",
+   "style": "CH3 Starlit Beyond Orbit - painted 2D space wonder, one cool hue plus one warm accent",
+   "artifact": "ch3/production/rendered/CH3-DAILY-LATEST.mp4",
+   "verdict": "BELOW_BAR",
+   "criteria": {
+    "fps": {
+     "ok": false,
+     "detail": "24.0 < 60"
+    },
+    "median_motion": {
+     "ok": true,
+     "detail": "2.289 < 2.0"
+    },
+    "frozen_windows": {
+     "ok": true,
+     "detail": "0.054 > 0.1"
+    },
+    "audio_track": {
+     "ok": true,
+     "detail": "no audio stream"
+    },
+    "loudness": {
+     "ok": true,
+     "detail": "-14.1 LUFS outside -16..-12"
+    },
+    "duration": {
+     "ok": true,
+     "detail": "39.63s outside 20..120s"
+    },
+    "cut_density": {
+     "ok": true,
+     "detail": "9.08 cuts/min < 6"
+    }
+   },
+   "failures": [
+    "fps: 24.0 < 60"
+   ],
+   "facts": {
+    "fps": 24.0,
+    "duration_seconds": 39.63,
+    "has_audio": true,
+    "width": 540,
+    "height": 960,
+    "integrated_lufs": -14.1,
+    "measured": true,
+    "cuts_per_minute": 9.08,
+    "shots": 6,
+    "median_motion": 2.289,
+    "p10_motion": 1.117,
+    "frozen_window_ratio": 0.054,
+    "depth_contrast_std": 55.79
+   },
+   "criteria_passed": 6,
+   "criteria_total": 7
+  },
+  {
+   "lane": "instagram",
+   "style": "Instagram Memory Flix - painterly 2.5D memory POV, one colour script per mood, dialogue optional",
+   "artifact": "instagram/production/rendered/IG-DAILY-LATEST.mp4",
+   "verdict": "BELOW_BAR",
+   "criteria": {
+    "fps": {
+     "ok": false,
+     "detail": "30.0 < 60"
+    },
+    "median_motion": {
+     "ok": false,
+     "detail": "1.697 < 2.0"
+    },
+    "frozen_windows": {
+     "ok": false,
+     "detail": "0.321 > 0.1"
+    },
+    "audio_track": {
+     "ok": true,
+     "detail": "no audio stream"
+    },
+    "loudness": {
+     "ok": true,
+     "detail": "-14.2 LUFS outside -16..-12"
+    },
+    "duration": {
+     "ok": true,
+     "detail": "19.5s outside 10..90s"
+    },
+    "cut_density": {
+     "ok": true,
+     "detail": "24.62 cuts/min < 6"
+    }
+   },
+   "failures": [
+    "fps: 30.0 < 60",
+    "median_motion: 1.697 < 2.0",
+    "frozen_windows: 0.321 > 0.1"
+   ],
+   "facts": {
+    "fps": 30.0,
+    "duration_seconds": 19.5,
+    "has_audio": true,
+    "width": 1080,
+    "height": 1920,
+    "integrated_lufs": -14.2,
+    "measured": true,
+    "cuts_per_minute": 24.62,
+    "shots": 8,
+    "median_motion": 1.697,
+    "p10_motion": 0.66,
+    "frozen_window_ratio": 0.321,
+    "depth_contrast_std": 37.44
+   },
+   "criteria_passed": 4,
+   "criteria_total": 7
+  },
+  {
+   "lane": "facebook",
+   "style": "Facebook Toonbaazi - platform-native short cut with its own framing and captions, not a repost",
+   "artifact": "facebook/production/rendered/FB-FIRST-POST.mp4",
+   "verdict": "BELOW_BAR",
+   "criteria": {
+    "fps": {
+     "ok": false,
+     "detail": "24.0 < 60"
+    },
+    "median_motion": {
+     "ok": true,
+     "detail": "5.89 < 2.0"
+    },
+    "frozen_windows": {
+     "ok": true,
+     "detail": "0.0 > 0.1"
+    },
+    "audio_track": {
+     "ok": true,
+     "detail": "no audio stream"
+    },
+    "loudness": {
+     "ok": true,
+     "detail": "-14.6 LUFS outside -16..-12"
+    },
+    "duration": {
+     "ok": true,
+     "detail": "45.0s outside 20..120s"
+    },
+    "cut_density": {
+     "ok": false,
+     "detail": "None cuts/min < 6"
+    }
+   },
+   "failures": [
+    "fps: 24.0 < 60",
+    "cut_density: None cuts/min < 6"
+   ],
+   "facts": {
+    "fps": 24.0,
+    "duration_seconds": 45.0,
+    "has_audio": true,
+    "width": 1080,
+    "height": 1920,
+    "integrated_lufs": -14.6,
+    "measured": true,
+    "cuts_per_minute": null,
+    "shots": null,
+    "median_motion": 5.89,
+    "p10_motion": 2.261,
+    "frozen_window_ratio": 0.0,
+    "depth_contrast_std": 41.83
+   },
+   "criteria_passed": 5,
+   "criteria_total": 7
+  }
+ ],
+ "at_bar": [],
+ "below_bar": [
+  "ch2",
+  "ch3",
+  "facebook",
+  "instagram"
+ ],
+ "unmeasurable": [
+  "ch1"
+ ],
+ "ok": false,
+ "do_not_copy": "These are craft fundamentals (rate, motion, sound, length, cut density). No character, plot, line, joke, voice, composition or branding is taken from any reference.",
+ "authorizes_publish": false
+}

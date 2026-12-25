@@ -1674,3 +1674,33 @@ Yeh sirf report ki galti nahi thi: refusal ke baad us video par **aage Flash cal
 **Starting point (verify, duplicate nahi):** Clean MD Drive **1** (`1rOuahUcmEjPVha5nis78E3UZesalMEre`, 570,808 B, md5 `95b6d425…7275`) + Dropbox **1** (rev `016636efacbbd8a000000033cc3ff71`, 570,808 B, hash `d48a2fbd…48fbb`) — zero naya upload. Owner brief padha.
 
 **Percentage refresh (isse):** heartbeat fresh **11/13 = 84.6%** • OWNER-BRIEF → Built 100 / Mission 48 / Running 84.6 / Cloud 100.0 • asli **34.7%** vs likha **87.8%** (49 rows, badlav nahi) • is run ke checks **verified 100%** (check ne defect pakda, write+check PASS, 9+30 tests, workflow YAML parse, evidence JSON) • **duplicates 0%** (ek hi manifest file update hui, koi second copy nahi) • **existing Empire**: naya pipeline nahi — maujooda IG manifest ko instrument diya. **Publish band, GO nahi maanga, koi delete nahi.**
+
+### 9.15 Run 34 (2026-12-25) — Har channel ka apna craft bar: "HardToonz-level" ab **naapne wala** number, aur silent 12 fps default band
+
+**Lane:** channel — CH1, CH2, CH3, Instagram, Facebook (ek hi rule set, paanch alag style).
+
+**Asli problem:** "HardToonz jaisi quality, apna style, copy mat" ab tak niyam tha, **naap nahi**. Isliye har lane apne aap ko "theek hai" keh sakti thi. Aaj bar ko numbers mein likha aur chalaya — natija bahut साफ: **koi bhi lane bar par nahi thi.**
+
+| lane | fps | median motion | frozen | LUFS | cuts/min | verdict |
+|---|---|---|---|---|---|---|
+| ch1 | — | — | — | — | — | NO_ARTIFACT (koi tracked daily MP4 hi nahi) |
+| ch2 | 24 | 9.599 | ok | −14.3 | 5.61 | BELOW_BAR **6/7** |
+| ch3 | 24 | 2.289 | ok | −14.1 | 9.08 | BELOW_BAR **6/7** |
+| instagram | 30 | 1.697 | 0.321 | −14.2 | 24.62 | BELOW_BAR **4/7** |
+| facebook | 24 | 5.890 | ok | −14.6 | n/a | BELOW_BAR **5/7** |
+
+Aggregate: `{"ok": false, "at_bar": [], "below_bar": ["ch2","ch3","facebook","instagram"], "unmeasurable": ["ch1"]}`.
+
+**Bar (numbers):** fps ≥ **60**, median motion ≥ **2.0**, frozen windows ≤ **0.10**, audio zaroori + integrated **−16..−12 LUFS**, duration band **IG 10–90s / CH1·CH3·FB 20–120s / CH2 300–600s**, cuts/min ≥ **6** (CH2 ≥ **4**). Har lane ka apna `style` + `do_not_copy`: sirf craft fundamentals — **character, plot, line, joke, voice, composition, branding zero**. `authorizes_publish: false`.
+
+**Defect jo isi naap ne pakda (asli fix):** `scripts/ch3_asset_render_engine.py` mein `DEFAULT_FPS = 12` tha — 12 viseme cue rate hai, delivery rate nahi. Aur `instagram_asset_render_engine.py:1438` ka cinema fallback `fps` paas hi nahi karta, yani default use hota tha. Isliye "default render" chupchaap 12 fps ho sakta tha. Ab **`DEFAULT_FPS = 60`**, aur jo 12 chahta hai use likhna padega (`fps=12`). `CH3_CINEMA_FPS = 24` ko jaan-boojh kar chhoda — woh tracked daily render ka apna decision hai, is run mein nahi badla.
+
+**Nayi files:** `config/channel-craft-bars.json` (bar as data), `scripts/channel_craft_bar.py` (`--gate` = exit 1, `--json`, `--lane`; probe + motion + LUFS + cut density; verdict PASS/BELOW_BAR/NO_ARTIFACT/UNMEASURABLE), `state/channel-craft-bar-20261225.json` (yeh evidence). `empire-gate-sweep` mein **report-only** step (blocking nahi — warna purane 24/30 fps renders sweep ko laal kar dete), bar file persist list mein. `channel_craft_bar` coverage map mein register (`craft` → quality_scoring_system), coverage **364/364**.
+
+**Tests:** `tests/test_channel_craft_bar.py` **10 passed** (paanch lane maujood, numbers lane-dar-lane alag, do_not_copy rule, 60 fps PASS, 30 fps naam ke saath FAIL, silent file audio bar FAIL, duration band FAIL, NO_ARTIFACT, gate exit code, publish honesty) + `tests/test_ch3_default_fps.py` **3 passed** (default ≥60, asli render probe par 60 fps, explicit 12 ab bhi maanta hai). Regression: coverage + craft + ch3 render + IG render engine + IG manifest + dispatch = **90 passed / 23 subtests**.
+
+**Imaandaar seema:** bar **naapa** gaya hai, **paaya** nahi gaya — repo ke tracked renders abhi bhi 24/30 fps hain, sirf default theek hua hai. Agli asli 60 fps delivery tab hogi jab lane producers dobara render karenge. CH1 ka koi tracked MP4 hi nahi, isliye uska verdict NO_ARTIFACT hai — usko "pass" nahi likha. FB ka koi shot list nahi, isliye cut density `None` — fake nahi kiya. Sandbox YouTube dekh/sun nahi sakta; reference study transcript/still-based hi rahegi (HardToonz channel link record hai).
+
+**Starting point (verify, duplicate nahi):** Clean MD Drive **1** (`1rOuahUcmEjPVha5nis78E3UZesalMEre`, 570,808 B, md5 `95b6d425…7275`) + Dropbox **1** (rev `016636efacbbd8a000000033cc3ff71`, 570,808 B, hash `d48a2fbd…48fbb`) — zero naya upload. Owner brief padha.
+
+**Percentage refresh (isse):** heartbeat fresh **11/13 = 84.6%** • OWNER-BRIEF → Built 100 / Mission 48 / Running 84.6 / Cloud 100.0 • asli **34.7%** vs likha **87.8%** (49 rows; yeh run quality ko *naapne* wala tha, renders ko upar nahi kiya — isliye score nahi badhaya) • is run ke checks **verified 100%** (asli ffmpeg probe 5 lane, 13 tests + 90 regression, coverage 364/364, workflow YAML parse, evidence JSON) • **duplicates 0%** • **existing Empire**: naya system nahi — maujooda engines ke upar bar. **Publish band, GO nahi maanga, koi delete nahi.**

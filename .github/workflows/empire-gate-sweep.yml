@@ -113,6 +113,19 @@ jobs:
             exit 1
           }
 
+      - name: Channel craft bar — the quality level as numbers (report only)
+        run: |-
+          set -uo pipefail
+          # Report only until every lane is re-rendered up to the bar. This step
+          # exists so the gap is visible on every sweep instead of being argued
+          # about; when the lanes are actually at 60 fps this becomes a gate.
+          timeout 1500 python3 scripts/channel_craft_bar.py --json state/channel-craft-bar.json \
+            | tee "$RUNNER_TEMP/craft.txt" || echo "::warning title=CRAFT-BAR::measurement did not finish"
+          { echo '### Channel craft bar'; echo '```'; cat "$RUNNER_TEMP/craft.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if grep -q '"ok": false' "$RUNNER_TEMP/craft.txt" 2>/dev/null; then
+            echo "::notice title=CRAFT-BAR::one or more lanes are below the bar (report only, not blocking)"
+          fi
+
       - name: May the owner be asked for his one GO?
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -132,7 +145,7 @@ jobs:
         run: |
           set -euo pipefail
           files=()
-          for f in state/empire-gate-sweep.json state/av-auto-review.json state/av-review-freshness.json state/owner-go-readiness.json; do
+          for f in state/empire-gate-sweep.json state/av-auto-review.json state/av-review-freshness.json state/owner-go-readiness.json state/channel-craft-bar.json; do
             [ -f "$f" ] && files+=("$f")
           done
           [ "${#files[@]}" -gt 0 ] || exit 0
