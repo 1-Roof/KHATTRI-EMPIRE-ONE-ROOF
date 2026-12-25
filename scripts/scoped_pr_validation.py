@@ -54,16 +54,16 @@ CONTROL_PATHS = frozenset({
 # Single-use bootstrap. Only this exact pull_request identity may update scoped
 # controls and the identity-bearing files listed below.
 #
-# Re-pinned for PR #880: ch2_iphone_oauth_token.ipynb deleted (verified dead).
+# Re-pinned for PR #882: proposed-banners premium banner deleted (verified orphan).
 # Ordinary lane unchanged; publishing stays LOCKED by the owner file.
-BOOTSTRAP_PR = 880
+BOOTSTRAP_PR = 882
 BOOTSTRAP_BRANCH = 'arena/d436ed1d-khattri-empire-one-roof'
-BOOTSTRAP_BASE = '97f37110cfc116f432bbf9a33999f873e1e3427a'
+BOOTSTRAP_BASE = 'cd6fd8a596b3c6065ab76fc8b22e5ca8c73a8036'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', '97cfbb1c4ce4241a2c517f45b989e97160db44aa'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '61e4f0dd412806246cd635e7f5d3543ebc33c3d8'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', '3b8ff92abdc163b75b7cd037f942fc11a10fe3a2'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', '2e12f18d03762c956a221720bee81e6f09ea477e'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '42c89b162f3f0134a9c963af5b886845e36c8fe1'),
     'config/scoped-pr-test-support.json': ('100644', 'blob', 'c9f6755cfb833eaa37a6100997b39cdc897eb85a'),
 }
