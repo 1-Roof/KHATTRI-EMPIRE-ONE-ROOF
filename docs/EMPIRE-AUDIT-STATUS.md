@@ -1586,3 +1586,16 @@ Imaandaar seema: yeh uploads data-loss risk khatam karte hain (ab in teeno ki pr
 **Final 1-chat map (4 → 3 → 2 → 1):** Chat 1 Agents & Master Brain DONE (commit `d8b6d004`, PR #881, coverage 376/376, dispatch 7/7) → Chat 3 Video & Delivery DONE agent-side (yeh section; commits `2549b68b`, `13db7a42`+`4aa844f7`, `b641f2d9`, yeh commit) → Chat 2 Repo & Private NEXT (upar wale steps) → Final 1 chat = consolidation sirf: final brief/audit regen, percentages, aur owner-gated list decision-ready (publish GO, PR #883 pin, FB binding, telegram grant). Koi nayi chat nahi, koi chat delete nahi; final chat par agent-side lane pending zero hona chahiye — bache to sirf upar wale owner-gated exact blockers.
 
 **Percentages (OWNER-BRIEF metrics, is run regen):** Built **100%** · Mission **58%** · Lane readiness NOT LIVE **84.6%** (11/13) · Cloud service image **100%**. (Is doc ke §§1–4 ka "asli 34.7%" Dec-24 setup-audit rows ka alag metric hai — denominator alag, historical record; mismatch nahi.)
+
+### 9.11 Run 28 pending CLOSE — `source-first-frame.jpg` skeleton81 tar mein verified (2026-12-25)
+
+Run 28 ki eklauti pending cheez thi: `state/ch3-frame-evidence/source-first-frame.jpg` (181,499 B) ki loose Drive SHIFT upload rate-limit par ruk gayi thi. Aaj usi file ki verified chain dobara naapi:
+
+| Check | Record | Aaj naapa | Match |
+|---|---|---|---|
+| Backup tar sha256 | `52aef2f7…bc74` (89,754,530 B) | `52aef2f73e84e8c3314b0ce528f3c897eb859815451b073e7d71242dde89bc74` | ✅ |
+| File md5 (Run 28 local) | `a01f08889f5d910f2018ec3c2e9686b3` | `a01f08889f5d910f2018ec3c2e9686b3` | ✅ |
+| File sha256 (manifest) | `a5df41e5…e6bb66` (`state/skeleton81-backup-manifest-20261225.json`) | `a5df41e5edeaf37c375844a3d7997d635197f51a7d87820b39d01bd0e9e6bb66` | ✅ |
+| Size | 181,499 B | 181,499 B | ✅ |
+
+Yeh tar pehle se Drive (`1BLFeXU3l0OMZ_lo5uH4xNz5unvpCKHf8`) + Dropbox (`GC-SKELETON81-20261225`) verified hai, restore-check 0/81 mismatch. **Status: CLOSED** — data-safety ke liye alag loose upload nahi chahiye. seema imandaari se: Gate A instrument loose uploads ko nahi ginta (Run 27/28 note), isliye Gate A chain (quarantine → checker → history) Chat 2 ka alag bada step abhi baaki hai; yeh closure sirf is ek pending file ka hai. Baaki pending wahi owner-gated list (§9.10) — koi badlav nahi. Publish OFF.
