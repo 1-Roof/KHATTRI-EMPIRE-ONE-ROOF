@@ -302,7 +302,7 @@ def _publish_video_core(
                 up = upload_thumbnail(video_id, Path(comp["thumbnail"]),
                                       client_id=client_id,
                                       client_secret=client_secret,
-                                      refresh_token=refresh_token)
+                                      refresh_token=refresh_token, channel="CH3")
                 thumb_note = "thumbnail:uploaded"
                 print(json.dumps({"thumbnail_upload": up}, default=str), file=sys.stderr)
         except Exception as exc:

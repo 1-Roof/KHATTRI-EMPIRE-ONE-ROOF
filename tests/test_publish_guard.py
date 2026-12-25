@@ -116,6 +116,56 @@ class FakeInternet:
         raise AssertionError(f"unexpected request: {url}")
 
 
+class TestPrivateLedger(unittest.TestCase):
+    """Private mode: records are files committed to the private origin."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        root = Path(self.tmp.name)
+        self.bare = root / "origin.git"
+        self.work = root / "work"
+        import subprocess
+        def git(*args, cwd):
+            subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True)
+        git("init", "-q", "-b", "main", "--bare", str(self.bare), cwd=root)
+        git("clone", "-q", str(self.bare), str(self.work), cwd=root)
+        git("-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-q",
+            "--allow-empty", "-m", "base", cwd=self.work)
+        git("push", "-q", "origin", "HEAD:main", cwd=self.work)
+        env = mock.patch.dict(os.environ, {
+            "PRIVATE_WORKSPACE_ORIGIN": str(self.bare),
+            "PUBLISH_LEDGER_ROOT": str(self.work),
+            "GITHUB_RUN_ID": "4242",
+        })
+        env.start(); self.addCleanup(env.stop)
+
+    def record_path(self):
+        digest = hashlib.sha256(b"private-video").hexdigest()
+        return self.work / "state" / "publish-attempts" / "ch3" / f"file-{digest}.json"
+
+    def test_claim_writes_commits_and_blocks_the_second_claim(self):
+        import subprocess
+        with publish_guard.claim("ch3", video_sha256=hashlib.sha256(b"private-video").hexdigest()) as attempt:
+            attempt.ref = "yt:vid1"
+            attempt.sent()
+        saved = json.loads(self.record_path().read_text(encoding="utf-8"))
+        self.assertEqual(saved["state"], "SENT")
+        self.assertEqual(saved["provider_ref"], "yt:vid1")
+        # The commit reached the bare private origin: the post-step can save it.
+        log = subprocess.run(["git", "-C", str(self.bare), "log", "--format=%s", "main"],
+                             capture_output=True, text=True, check=True).stdout
+        self.assertIn("publish record: ch3 SENT", log)
+        with self.assertRaises(publish_guard.AlreadySent):
+            publish_guard.claim("ch3", video_sha256=hashlib.sha256(b"private-video").hexdigest())
+        # The refused second claim did not rewrite the settled record.
+        self.assertEqual(json.loads(self.record_path().read_text()).get("state"), "SENT")
+
+    def test_record_path_cannot_escape_the_ledger_root(self):
+        with self.assertRaises(publish_guard.PublishRefused):
+            publish_guard._read("../outside.json")
+
+
 class Case(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()

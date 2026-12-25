@@ -222,6 +222,23 @@ class GateSweepTests(unittest.TestCase):
             self.assertEqual(cycle.red_videos(path), [
                 {"video_of": "ch3", "failed": ["story", "audio_gate"], "maker": "m", "checker": "c"}])
 
+    def test_one_bad_lane_hides_no_other_refusal(self):
+        row = {"views": {"story": {"verdict": "fail"}}, "quality_gates": {}, "maker": "m", "checker": "c"}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "av.json"
+            path.write_text(json.dumps({"latest": {"facebook": "no review", "ch3": row}}), encoding="utf-8")
+            self.assertEqual(cycle.red_videos(path), [
+                {"video_of": "ch3", "failed": ["story"], "maker": "m", "checker": "c"}])
+
+    def test_one_malformed_gate_row_hides_no_other_ticket(self):
+        rows = [{"verdict": "FAIL"},
+                {"gate": "g", "verdict": "FAIL", "maker": "m", "checker": "c"},
+                {"gate": "h", "verdict": "PASS"}]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sweep.json"
+            path.write_text(json.dumps({"rows": rows}), encoding="utf-8")
+            self.assertEqual(cycle.red_gates(path), [{"gate": "g", "maker": "m", "checker": "c"}])
+
     def test_the_registry_tells_the_real_schedule(self):
         registry = json.loads((ROOT / "config/pipeline-registry.json").read_text(encoding="utf-8"))
         cron = r"[\d*,/-]+(?: [\d*,/-]+){4}"

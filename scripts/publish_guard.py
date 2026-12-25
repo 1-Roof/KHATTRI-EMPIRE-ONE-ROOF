@@ -22,7 +22,14 @@ at the channel and record what they saw:
   python3 scripts/publish_guard.py resolve <record path> sent --evidence "..."
   python3 scripts/publish_guard.py resolve <record path> not-sent --evidence "..."
 
-This module never uploads a video and never opens the owner lock.
+In the private workspace the public repository holds no records, so they
+live as files in the loaded tree instead: each write is committed and pushed
+to the job's private origin, and the workspace post-step carries that commit
+to the owner's Drive like every other saved change. A record that cannot be
+committed there refuses the claim exactly like a failed GitHub write.
+Honest limit: two runners claiming the same video at the same moment each
+have their own private origin, so the file alone cannot stop that pair the
+way GitHub's create-only file can; sequential runs are fully protected.
 """
 from __future__ import annotations
 
@@ -32,6 +39,7 @@ import hashlib
 import http.client
 import json
 import os
+import subprocess
 import sys
 import time
 import urllib.error
@@ -39,6 +47,7 @@ import urllib.parse
 import urllib.request
 import uuid
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any
 
 SCHEMA = "PUBLISH_ATTEMPT_V1"
@@ -122,10 +131,73 @@ def _now() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
+def _private_mode() -> bool:
+    """True when running on the private files loaded from the owner's Drive."""
+    return bool(os.environ.get("PRIVATE_WORKSPACE_ORIGIN", "").strip())
+
+
+def _ledger_root() -> Path:
+    """Where local (private-mode) records live; tests point this at a temp repo."""
+    override = os.environ.get("PUBLISH_LEDGER_ROOT", "").strip()
+    if override:
+        return Path(override).resolve()
+    return Path(__file__).resolve().parents[1]
+
+
+def _local_record_path(path: str) -> Path:
+    root = _ledger_root()
+    target = (root / path).resolve()
+    if not target.is_relative_to(root):
+        raise PublishRefused(f"publish record escapes the ledger root: {path}")
+    return target
+
+
+def _git(args: list[str], root: Path) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, timeout=120)
+
+
+def _read_local(path: str) -> tuple[dict[str, Any] | None, str | None]:
+    target = _local_record_path(path)
+    if not target.is_file():
+        return None, None
+    try:
+        record = json.loads(target.read_text(encoding="utf-8"))
+        if record["schema"] != SCHEMA:
+            raise ValueError("schema")
+        return record, hashlib.sha256(target.read_bytes()).hexdigest()
+    except (KeyError, TypeError, ValueError, OSError):
+        raise PublishRefused(f"publish record is unreadable: {path}") from None
+
+
+def _write_local(path: str, record: dict[str, Any], blob: str | None) -> str:
+    """Write the record file, then commit it to the private origin.
+
+    The workspace post-step saves only what reached that origin ("nothing was
+    pushed, nothing to save"), so the commit+push is part of the write: if it
+    fails, the claim fails closed and nothing is uploaded.
+    """
+    target = _local_record_path(path)
+    root = _ledger_root()
+    data = (json.dumps(record, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(data)
+    if _git(["add", "--", path], root).returncode != 0:
+        raise _Retry("local ledger git-add failed")
+    staged = _git(["diff", "--cached", "--quiet", "--", path], root)
+    if staged.returncode == 1:
+        message = f"publish record: {record['lane']} {record['state']} [skip ci]"
+        committed = _git(["-c", "user.name=publish-guard", "-c", "user.email=publish-guard@localhost",
+                          "commit", "-q", "-m", message, "--", path], root)
+        if committed.returncode != 0:
+            raise _Retry("local ledger commit failed")
+    elif staged.returncode != 0:
+        raise _Retry("local ledger diff failed")
+    if _git(["push", "-q", "origin", "HEAD:main"], root).returncode != 0:
+        raise _Retry("local ledger push to private origin failed")
+    return hashlib.sha256(data).hexdigest()
+
+
 def _github(method: str, path: str, body: dict[str, Any] | None = None) -> dict[str, Any] | None:
-    if os.environ.get("PRIVATE_WORKSPACE_ORIGIN"):
-        # The records are not in the public repository there, so "no record" proves nothing.
-        raise PublishRefused("publish records have no home in the private workspace yet; nothing was uploaded")
     token = os.environ.get("GH_TOKEN", "").strip()
     repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
     if not token or not repo:
@@ -160,6 +232,8 @@ def _github(method: str, path: str, body: dict[str, Any] | None = None) -> dict[
 
 
 def _read(path: str) -> tuple[dict[str, Any] | None, str | None]:
+    if _private_mode():
+        return _read_local(path)
     document = _github("GET", path)
     if document is None:
         return None, None
@@ -173,6 +247,8 @@ def _read(path: str) -> tuple[dict[str, Any] | None, str | None]:
 
 
 def _write(path: str, record: dict[str, Any], blob: str | None) -> str:
+    if _private_mode():
+        return _write_local(path, record, blob)
     body: dict[str, Any] = {
         "message": f"publish record: {record['lane']} {record['state']} [skip ci]",
         "branch": LEDGER_BRANCH,
