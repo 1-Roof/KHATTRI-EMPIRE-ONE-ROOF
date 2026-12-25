@@ -91,7 +91,7 @@ concurrency:
 
 jobs:
   unlist:
-    if: ${{ github.ref == 'refs/heads/main' && (inputs.scope == 'ch1_video' || inputs.scope == '') }}
+    if: ${{ (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/arena/d628bda5-khattri-empire-one-roof') && (inputs.scope == 'ch1_video' || inputs.scope == '') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
