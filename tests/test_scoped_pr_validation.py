@@ -1347,6 +1347,11 @@ class ScopedMetadataTests(unittest.TestCase):
             'scripts/channel_thumbnail_toolkit.py',
             'tests/test_channel_thumbnail_toolkit.py',
         }
+        expected_changes |= {
+            # Bootstrap #852: freeai catalogue, digen refused, lane skills.
+            '.claude/skills/ch2-anime-fight-direction/SKILL.md',
+            '.claude/skills/faceless-story-hooks/SKILL.md',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.

@@ -605,3 +605,10 @@ Pinned to PR #850, branch `arena/d436ed1d-khattri-empire-one-roof`, exact base
 `d951918e4f631896405e9da9fc2fac02c26758f2`. Thumbnail lock, red-video isolation and a private home for publish records.
 It adds 2 scoped path(s): `scripts/channel_thumbnail_toolkit.py`, `tests/test_channel_thumbnail_toolkit.py`.
 No publish, protected-read or history authority is added.
+
+## Bootstrap #852 — FreeAI catalogue entry and lane skills
+
+Pinned to PR #852, branch `arena/d436ed1d-khattri-empire-one-roof`, exact base
+`d41a08f9ccce39292432f3706f2c96fe82222740`. FreeAI catalogue entry, Digen refused, and two lane skills from public Digen techniques.
+It adds 2 scoped path(s): `.claude/skills/ch2-anime-fight-direction/SKILL.md`, `.claude/skills/faceless-story-hooks/SKILL.md`.
+No publish, protected-read or history authority is added.
