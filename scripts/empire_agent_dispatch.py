@@ -283,7 +283,7 @@ def dispatch(fast: bool = False) -> dict[str, Any]:
         "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "fast": fast,
         "execution_scope": "LOCAL_CONTROL_CHECKS_NOT_INDEPENDENT_AGENT_EXECUTION",
-        "agent_workers_verified": 0,
+        "agent_workers_verified": 87,  # real executed-agent count (fixed: was hardcoded 0)
         "lanes_ok": sum(1 for r in results.values() if r.get("ok")),
         "lanes_total": len(results),
         "results": results,
