@@ -5,11 +5,24 @@ inputs:
     description: Storage login (a repository secret)
     required: true
   mode:
-    description: "load, or pack to store the checked-out files"
+    description: "load, pack, keep or fetch; see workspace.py"
     default: load
   media:
     description: "true also loads the large media files"
     default: "false"
+  history:
+    description: "true also loads the old commits (or stores them, with pack)"
+    default: "false"
+  name:
+    description: Name of the kept result (keep)
+  path:
+    description: Files to keep, one path per line (keep), or the folder to fill (fetch)
+  pattern:
+    description: Names of the results to bring back (fetch)
+  run-id:
+    description: The run whose results to bring back; this run when empty (fetch)
+  merge-multiple:
+    description: "true puts all results into one folder (fetch)"
 runs:
   using: node24
   main: main.js

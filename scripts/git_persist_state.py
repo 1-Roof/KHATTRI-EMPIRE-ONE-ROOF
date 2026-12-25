@@ -289,7 +289,8 @@ def main(argv: list[str] | None = None) -> int:
     remote = args.remote.strip() or _resolve_remote_from_env()
     res = persist_state(
         cwd=Path.cwd(),
-        branch=args.branch,
+        # The private origin has one branch, whatever branch the run is on.
+        branch="main" if os.environ.get("PRIVATE_WORKSPACE_ORIGIN") else args.branch,
         message=args.message,
         files=args.files,
         remote=remote,

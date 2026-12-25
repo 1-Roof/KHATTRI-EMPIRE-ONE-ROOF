@@ -50,6 +50,9 @@ class FakeDrive(ws.Drive):
         shutil.copy(self.place / item["id"], path)
         return path
 
+    def room(self):
+        return "1 of 15 GB used"
+
     def shared_with(self, file_id):
         return self.people
 
@@ -92,7 +95,7 @@ class PrivateWorkspaceTests(unittest.TestCase):
     def persist(self, root: Path, env: dict, *files: str) -> None:
         origin = Path(env["GITHUB_ENV"]).read_text().strip().split("=", 1)
         done = subprocess.run(
-            ["python3", "-B", str(root / ws.MERGER), "--branch", "main", "--message", "m", "--files", *files], cwd=root,
+            ["python3", "-B", str(root / ws.MERGER), "--branch", "some/branch", "--message", "m", "--files", *files], cwd=root,
             env={**os.environ, origin[0]: origin[1], "GH_TOKEN": "x", "GITHUB_REPOSITORY": "nobody/nothing"},
             capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
@@ -150,6 +153,43 @@ class PrivateWorkspaceTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "shared"):
             ws.pack(self.drive, self.public)
 
+    def test_old_commits_come_along_when_asked(self):
+        first = ws.git("rev-parse", "HEAD", cwd=self.public).strip()
+        (self.public / "a.txt").write_text("two")
+        ws.git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qam", "y", cwd=self.public)
+        ws.git("config", "uploadpack.allowFilter", "true", cwd=self.public)
+        for _ in range(2):
+            ws.pack_history(self.drive, self.public.as_uri())
+        self.assertEqual(len(self.drive.kind("history")), 1)
+        ws.pack(self.drive, self.public)
+        temp, root = self.tmp / "h", self.tmp / "h/work"
+        root.mkdir(parents=True)
+        env = {"RUNNER_TEMP": str(temp), "GITHUB_ENV": str(temp / "env"), "GITHUB_RUN_ID": "h"}
+        with mock.patch.dict(os.environ, env):
+            ws.load(self.drive, root, False, True)
+        ws.git("merge-base", "--is-ancestor", first, "HEAD", cwd=root)
+        self.assertEqual(ws.git("show", f"{first}:a.txt", cwd=root), "one")
+        (root / "new.json").write_text("{}")
+        self.persist(root, env, "new.json")
+        self.save(env)
+        self.assertTrue((self.runner("after")[0] / "new.json").exists())
+
+    def test_kept_results_come_back_with_the_layout_of_an_artifact(self):
+        for name in ("run/out/a.mp4", "run/out/deep/b.json", "state/log.json"):
+            (self.tmp / name).parent.mkdir(parents=True, exist_ok=True)
+            (self.tmp / name).write_text(name)
+        with mock.patch.dict(os.environ, {"GITHUB_RUN_ID": "7"}):
+            ws.keep(self.drive, self.tmp, "one-7", "run/out/\nstate/log.json\nmissing/")
+            ws.keep(self.drive, self.tmp, "two-7", "run/out/*.mp4")
+            ws.keep(self.drive, self.tmp, "none-7", "nothing/")
+        out = self.tmp / "back"
+        self.assertEqual(ws.bring(self.drive, "7", "*", out, False), 2)
+        self.assertEqual((out / "one-7/run/out/deep/b.json").read_text(), "run/out/deep/b.json")
+        self.assertTrue((out / "two-7/a.mp4").is_file())
+        self.assertEqual(ws.bring(self.drive, "8", "*", out, False), 0)
+        self.assertEqual(ws.bring(self.drive, "7", "one-*", self.tmp / "flat", True), 1)
+        self.assertTrue((self.tmp / "flat/state/log.json").is_file())
+
     def test_a_change_cannot_leave_the_workspace(self):
         for name in ("../x", "/etc/x", ".git/config", "a/../../x"):
             with self.subTest(name), self.assertRaises(SystemExit):
@@ -169,7 +209,9 @@ class PublicSkeletonTests(unittest.TestCase):
                 if path.is_file():
                     self.assertTrue(rel in allowed or rel.startswith(".github/workflows/"), rel)
             for path in (out / ".github/workflows").glob("*.yml"):
+                self.assertNotIn("load-artifact@", path.read_text(encoding="utf-8"), path.name)
                 for job in yaml.safe_load(path.read_text(encoding="utf-8"))["jobs"].values():
+                    self.assertFalse([s for s in job.get("steps", []) if "with" in s and not s["with"]], path.name)
                     uses = [s.get("uses", "") for s in job.get("steps", [])]
                     for i, step in enumerate(uses):
                         if step.startswith("actions/checkout@"):

@@ -7,15 +7,21 @@ load  puts the stored files, plus every change saved since, into the workspace. 
       local bare repository becomes `origin`, so steps that push keep working.
 save  stores what was pushed to that local origin as one small change file. Jobs
       only add change files, so two jobs at once cannot overwrite each other.
+keep  stores result files (videos, reports) as one archive, instead of a public
+      run artifact.
+fetch brings the results of one run back.
 
 Nothing here deletes or overwrites a stored file. Logs show counts and hashes only.
 """
 from __future__ import annotations
 
+import fnmatch
+import glob
 import hashlib
 import importlib.util
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -25,7 +31,8 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 API = "https://www.googleapis.com/drive/v3/files"
@@ -36,6 +43,10 @@ MEDIA_FROM = 2_500_000  # bytes; larger files travel in the media archive
 MIN_FILES = 500  # a skeleton checkout must never replace the real files
 MERGER = "scripts/git_persist_state.py"
 CHANGES = ".workspace-change.json"
+
+
+HISTORY_BLOBS = "400k"  # older versions of larger files stay out of the history archive
+HISTORY_DAYS = 28
 
 
 def git(*args: str, cwd: Path) -> str:
@@ -117,6 +128,10 @@ class Drive:
     def item(self, file_id: str) -> dict:
         return json.loads(self._call(f"{API}/{file_id}?fields=id,name,size,createdTime,appProperties").read())
 
+    def room(self) -> str:
+        doc = json.loads(self._call("https://www.googleapis.com/drive/v3/about?fields=storageQuota").read())["storageQuota"]
+        return f"{int(doc['usage']) / 1e9:.1f} of {int(doc.get('limit', 0)) / 1e9:.1f} GB used"
+
     def shared_with(self, file_id: str) -> list[str]:
         doc = json.loads(self._call(f"{API}/{file_id}?fields=permissions(type,role)").read())
         return sorted(f"{p['type']}:{p['role']}" for p in doc.get("permissions", []))
@@ -190,8 +205,9 @@ def fetch(drive: Drive, folder: Path, media: bool) -> tuple[dict, list[dict]]:
             unpack(drive.get(item, Path(tmp) / "media.tgz"), folder)
         since = [d for d in drive.kind("change") if d["createdTime"] > pack["appProperties"]["asof"][:23] + "Z"]
         merge = merge_tool(folder)
-        for i, change in enumerate(since):
-            apply_change(drive.get(change, Path(tmp) / f"{i}.tgz"), folder, merge)
+        with ThreadPoolExecutor(8) as pool:
+            for path in pool.map(lambda c: drive.get(c, Path(tmp) / f"{c['id']}.change"), since):
+                apply_change(path, folder, merge)
     return pack, since
 
 
@@ -203,7 +219,8 @@ def pack(drive: Drive, root: Path, asof: str = "") -> None:
         raise SystemExit(f"only {len(rows)} files here: this is not the full workspace, nothing stored")
     if git("status", "--porcelain", cwd=root).strip():
         raise SystemExit("the checkout has changes; nothing stored")
-    big = [(meta, name) for meta, name in rows if (root / name).lstat().st_size >= MEDIA_FROM]
+    big = [(meta, name) for meta, name in rows  # a package is evidence for the hygiene gate, so it travels with the code
+           if (root / name).lstat().st_size >= MEDIA_FROM and not name.endswith(".zip")]
     names = {name for _, name in big}
     small = [name for _, name in rows if name not in names]
     tree = git("rev-parse", "HEAD^{tree}", cwd=root).strip()
@@ -231,10 +248,42 @@ def pack(drive: Drive, root: Path, asof: str = "") -> None:
         people = {p for i in (drive.folder, code["id"], media["id"]) for p in drive.shared_with(i)}
     if people != {"user:owner"}:
         raise SystemExit(f"the stored files are shared: {sorted(people)}")
-    report(f"restore test passed: {len(rows)} files, tree {tree[:12]} equal; access: owner only")
+    report(f"restore test passed: {len(rows)} files, tree {tree[:12]} equal; access: owner only; {drive.room()}")
 
 
-def load(drive: Drive, root: Path, media: bool) -> str:
+def pack_history(drive: Drive, source: str) -> None:
+    """Every commit of main with its small files, for the gates that check old commits."""
+    if any(h["createdTime"] > (datetime.now(timezone.utc) - timedelta(days=HISTORY_DAYS)).isoformat() for h in drive.kind("history")):
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        repo = Path(tmp) / "history"
+        git("clone", "-q", "--bare", "--single-branch", "--branch", "main", f"--filter=blob:limit={HISTORY_BLOBS}", source,
+            str(repo), cwd=Path(tmp))
+        tip, count = (git(*q, cwd=repo).strip() for q in (("rev-parse", "main"), ("rev-list", "--count", "main")))
+        git("remote", "remove", "origin", cwd=repo)
+        for mark in (repo / "objects/pack").glob("*.promisor"):
+            mark.unlink()
+        path = Path(tmp) / "history.tgz"
+        write_tar(path, repo, sorted(str(p.relative_to(repo)) for p in repo.rglob("*") if p.is_file() and "hooks" not in p.parts))
+        drive.put(path, f"history-{tip[:12]}.tar.gz", kind="history", tip=tip)
+        report(f"stored the history: {count} commits, {path.stat().st_size / 1e6:.1f} MB")
+
+
+def start_repository(drive: Drive, root: Path, history: bool) -> None:
+    if history:
+        item = drive.kind("history")[-1]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = drive.get(item, Path(tmp) / "history.tgz")
+            (root / ".git").mkdir()
+            unpack(path, root / ".git")
+        for folder in ("refs/heads", "refs/tags", "objects/info"):
+            (root / ".git" / folder).mkdir(parents=True, exist_ok=True)
+        git("config", "core.bare", "false", cwd=root)
+        git("config", "gc.auto", "0", cwd=root)  # tidying up would miss the files left out
+    git("init", "-q", "-b", "main", cwd=root)
+
+
+def load(drive: Drive, root: Path, media: bool, history: bool = False) -> str:
     temp = Path(os.environ["RUNNER_TEMP"])
     with tempfile.TemporaryDirectory(dir=temp) as tmp:
         item, changes = fetch(drive, Path(tmp), media)
@@ -242,11 +291,11 @@ def load(drive: Drive, root: Path, media: bool) -> str:
             shutil.rmtree(old) if old.is_dir() and not old.is_symlink() else old.unlink()
         for new in Path(tmp).iterdir():
             shutil.move(new, root / new.name)
-    git("init", "-q", "-b", "main", cwd=root)
+    start_repository(drive, root, history)
     git("config", "user.name", "github-actions[bot]", cwd=root)
     git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com", cwd=root)
     git("add", "-A", "-f", cwd=root)
-    git("commit", "-q", "-m", "Private workspace", cwd=root)
+    git("commit", "-q", "--allow-empty", "-m", "Private workspace", cwd=root)
     origin = temp / "private-origin.git"
     shutil.rmtree(origin, ignore_errors=True)
     git("clone", "-q", "--bare", str(root), str(origin), cwd=temp)
@@ -280,6 +329,38 @@ def save(login: str) -> None:
     report(f"saved to private storage: {len(info['changed'])} changed, {len(info['deleted'])} deleted")
 
 
+def keep(drive: Drive, root: Path, name: str, wanted: str) -> None:
+    """Same layout as a run artifact: names start below the paths' common folder."""
+    files, bases = set(), []
+    for line in filter(None, map(str.strip, wanted.splitlines())):
+        path = os.path.join(root, line)
+        head = path if not glob.has_magic(path) else path[:re.search(r"[*?[]", path).start()].rpartition("/")[0]
+        bases.append(head if os.path.isdir(head) else os.path.dirname(head))
+        for hit in glob.glob(path, recursive=True):
+            files |= {hit} if os.path.isfile(hit) else {str(p) for p in Path(hit).rglob("*") if p.is_file()}
+    if not files:
+        print(f"::warning title=Private workspace::no files for {name}")
+        return
+    base = Path(os.path.commonpath(bases))
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "result.tgz"
+        write_tar(path, base, sorted(os.path.relpath(f, base) for f in files))
+        drive.put(path, f"result-{name}.tar.gz", kind="result", run=os.environ["GITHUB_RUN_ID"], result=name[:90])
+        report(f"kept {len(files)} result files of {name} in private storage, {path.stat().st_size / 1e6:.1f} MB")
+
+
+def bring(drive: Drive, run: str, pattern: str, out: Path, flat: bool) -> int:
+    newest = {i["appProperties"]["result"]: i for i in drive.kind("result")
+              if i["appProperties"]["run"] == run and fnmatch.fnmatch(i["appProperties"]["result"], pattern)}
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, item in newest.items():
+            place = out if flat else out / name
+            place.mkdir(parents=True, exist_ok=True)
+            unpack(drive.get(item, Path(tmp) / "result.tgz"), place)
+    print(f"brought {len(newest)} results back")
+    return len(newest)
+
+
 def report(text: str) -> None:
     print(f"::notice title=Private workspace::{text}")
 
@@ -296,9 +377,18 @@ def main() -> int:
         drive, asof = Drive(login), ""
         if not (root / MERGER).is_file():  # only the skeleton here: join the stored changes into a new archive
             asof = load(drive, root, True)
+        elif os.environ.get("INPUT_HISTORY") == "true":
+            pack_history(drive, f"https://github.com/{os.environ['GITHUB_REPOSITORY']}.git")
         pack(drive, root, asof)
     elif mode == "load":
-        load(Drive(login), root, os.environ.get("INPUT_MEDIA") == "true")
+        load(Drive(login), root, os.environ.get("INPUT_MEDIA") == "true", os.environ.get("INPUT_HISTORY") == "true")
+    elif mode == "keep":
+        keep(Drive(login), root, os.environ["INPUT_NAME"], os.environ["INPUT_PATH"])
+    elif mode == "fetch":
+        run = os.environ.get("INPUT_RUN-ID") or os.environ["GITHUB_RUN_ID"]
+        flat = os.environ.get("INPUT_MERGE-MULTIPLE") == "true"
+        if not bring(Drive(login), run, os.environ.get("INPUT_PATTERN") or "*", root / os.environ["INPUT_PATH"], flat):
+            raise SystemExit("no kept results for that run")
     else:
         raise SystemExit(f"unknown mode {mode}")
     return 0

@@ -33,11 +33,7 @@ jobs:
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
-          # requirements-render.txt needs numpy 2.5, which has no build for 3.11.
-          # The free preflight needs 3.11; the last version listed is the default.
-          python-version: |
-            3.11
-            3.12
+          python-version: "3.12"
 
       - name: Install checkers
         run: |
@@ -45,7 +41,6 @@ jobs:
           # On 2026-12-24 a stuck download held this step for 30 minutes.
           twice() { timeout -k 10 240 "$@" || { echo "::warning title=INSTALL::retrying $1"; timeout -k 10 240 "$@"; }; }
           twice python3 -m pip install --quiet --disable-pip-version-check -r requirements-render.txt -r requirements-test.txt
-          twice python3.11 -m pip install --quiet --disable-pip-version-check -r requirements-test.txt numpy==2.4.6
           command -v ffmpeg >/dev/null || { twice sudo timeout -k 10 230 apt-get update -qq; twice sudo timeout -k 10 230 apt-get install -y -qq ffmpeg; }
 
       - name: Run every gate (no secrets)
@@ -53,12 +48,12 @@ jobs:
           set -euo pipefail
           # The canon gate reads every old version of this file; fetch them first.
           git log -p --full-history -- config/canon-continuity-registry.json > /dev/null
-          SNAPSHOT_BASE="$GITHUB_SHA" python3 scripts/empire_gate_sweep.py | tee "$RUNNER_TEMP/gates.txt"
+          SNAPSHOT_BASE="$(git rev-parse HEAD)" python3 scripts/empire_gate_sweep.py | tee "$RUNNER_TEMP/gates.txt"
           { echo '### Every gate'; echo '```'; cat "$RUNNER_TEMP/gates.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           echo "::notice title=GATES::$(head -1 "$RUNNER_TEMP/gates.txt")"
           # The preflight only says "tests failed"; name them so an agent can fix them.
           if grep -q '^FAIL free_local_preflight' "$RUNNER_TEMP/gates.txt"; then
-            PYTHONPATH=. python3.11 - <<'PY' | cut -c1-300 | head -8 | sed 's/^/::warning title=PREFLIGHT::/'
+            PYTHONPATH=. python3 - <<'PY' | cut -c1-300 | head -8 | sed 's/^/::warning title=PREFLIGHT::/'
           import subprocess, sys
           from scripts import free_local_preflight as gate
           env = dict(gate._task_environment(), PYTHONPATH=".", PYTEST_DISABLE_PLUGIN_AUTOLOAD="1")
@@ -73,12 +68,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          INPUT_LOGIN: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
         run: |
           set -uo pipefail
+          results() {  # the videos of one run, from private storage when the job works from there
+            if [ -n "${PRIVATE_WORKSPACE_ORIGIN:-}" ]; then
+              env "INPUT_RUN-ID=$1" INPUT_PATH="$2" python3 -B "$RUNNER_TEMP/private-workspace.py" fetch
+            else gh run download "$1" -D "$2"; fi
+          }
           for lane in ch1 ch3 instagram facebook; do
             run=$(gh api "repos/$GH_REPO/actions/workflows/$lane-daily-produce.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id // empty')
             mkdir -p "$RUNNER_TEMP/av/$lane"
-            [ -n "$run" ] && gh run download "$run" -D "$RUNNER_TEMP/av/$lane" \
+            [ -n "$run" ] && results "$run" "$RUNNER_TEMP/av/$lane" \
               || echo "::warning title=AV::$lane has no finished run to review"
           done
           find "$RUNNER_TEMP/av" -type f \( -name '*.mp4' -o -name '*.json' \) -printf '%s %P\n' | sort -k2 | head -80

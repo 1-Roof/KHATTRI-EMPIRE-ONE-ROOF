@@ -27,6 +27,7 @@ jobs:
       - uses: ./.github/actions/private-workspace
         with:
           mode: pack
+          history: true
           login: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
 
   work:

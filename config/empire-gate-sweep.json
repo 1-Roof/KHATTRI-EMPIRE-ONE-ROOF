@@ -167,10 +167,6 @@
    "kind": "retired",
    "why": "One-time script tied to one old file; replaced by av_auto_review.py."
   },
-  "free_local_preflight": {
-   "python": "python3.11",
-   "note": "Its tests expect the nested-JSON limit of 3.11, the version the full test suite uses; 3.12 changed that limit."
-  },
   "git_transport_preflight": {
    "kind": "elsewhere",
    "why": "Needs a pull request's exact commit; control-plane.yml runs it on every pull request."

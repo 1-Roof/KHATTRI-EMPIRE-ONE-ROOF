@@ -99,7 +99,7 @@ Laal gates jo sach mein laal hain: CH2 review adhura; CH2, CH3, Instagram, Faceb
 | 7 | Review points 9–12 | 9 (CH1 auto-approve) aur 11 (README) theek. 10: validator ki copy jaan-boojh kar hai (checkout se pehle chalti hai) aur test dono ko barabar rakhta hai, isliye rehne di. 12: 1.56 GB mein 1.26 GB sirf CH3 ki ek video ke 248 purane version | `scripts/ch1_telegram_publish_gate.py`, `README.md`, `tests/test_scoped_pr_validation.py:1342`, `git rev-list --objects HEAD`. Nayi CH3 copy 28.4 MB se ghatkar 0.9–2.3 MB | 12: purani history chhoti karna = delete, isliye owner GO chahiye | — | Partial | 0 |
 | 8 | Overall % file | Yahi file, Section 6 | `docs/EMPIRE-AUDIT-STATUS.md` | — | — | Done | 100 |
 | 9 | Policy vs code takraav | CH1 auto-approve hataya. NASA feed, plan aur render se pehle ka gate theek. "Not Your Type" reference hata | `scripts/ch3_live_feed.py`, `.github/workflows/ch3-daily-produce.yml`, `config/platform-plan-mapping.json` | CH2 gate EP01 accept ke baad har episode khud approve karta hai (owner ka likha grant), publish lock use rokta hai. `toonbaazi/reference-registry.json` mein purane naam record ke roop mein | — | Done | 100 |
-| 10 | Dependabot #816/#817/#818 | #816 aur #817 ka update main par (#823, #824), dono par 5346 test pass. #818 nahi kiya: naya scipy Python 3.12 maangta hai, tests 3.11 par chalte hain | PR #816, #817, #818 | #818: pehle test ka Python badalna hoga. Channel render 3.12 par hain, unhe naya scipy pehle se milta hai | — | Partial | 0 |
+| 10 | Dependabot #816/#817/#818 | Teeno update main par: #816 (#823), #817 (#824), #818 (#847, #848). scipy 1.18.1 ke liye tests aur agent dispatch Python 3.12 par gaye | PR #823, #824, #847, #848 | — | — | Done | 100 |
 | 11 | Login/token | 6 mein 6 theek (24 Dec 21:30 UTC). Owner ne naya login diya, uske baad do alag jaanch pass. Facebook aur Instagram ka login khud expire nahi hota; password badla toh tootega | [51669563105](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51669563105), [51664650556](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51664650556) (pehle toota tha), `state/` ka token snapshot `4ace8e2` | Facebook ka password na badle | — | Done | 100 |
 
 ## 2. Channels
@@ -198,16 +198,32 @@ Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
 
 | Area | Total | Done (asli) | Partial | Sirf likha | Missing | % (asli) | % (likha hua) |
 |---|---|---|---|---|---|---|---|
-| Kamiyan (Priority) | 11 | 7 | 4 | 0 | 0 | 63.6 | 100.0 |
+| Kamiyan (Priority) | 11 | 8 | 3 | 0 | 0 | 72.7 | 100.0 |
 | Channels | 6 | 1 | 5 | 0 | 0 | 16.7 | 100.0 |
 | Agents / Hierarchy | 12 | 5 | 4 | 2 | 1 | 41.7 | 91.7 |
 | Tooling / Infra | 20 | 3 | 12 | 0 | 5 | 15.0 | 75.0 |
-| **Total** | 49 | 16 | 25 | 2 | 6 | **32.7** | **87.8** |
+| **Total** | 49 | 17 | 24 | 2 | 6 | **34.7** | **87.8** |
 
-24 December ko 4 aur rows judi (licence, private/minimal, jcode, ChatGPT form): 1 Done, 2 Partial, 1 Missing. Isliye asli % 31.1 se 30.6 aur likha hua % 88.9 se 87.8. Uske baad login theek hua: asli % 32.7, likha hua % wahi.
+24 December ko 4 aur rows judi (licence, private/minimal, jcode, ChatGPT form): 1 Done, 2 Partial, 1 Missing. Isliye asli % 31.1 se 30.6 aur likha hua % 88.9 se 87.8. Uske baad login theek hua (asli % 32.7) aur #818 poora hua (asli % 34.7); likha hua % wahi.
 
 - `% (asli) = Done ÷ Total × 100`
 - `% (likha hua) = (Done + Partial + Sirf likha) ÷ Total × 100`
+
+## Public repo ko khaali dhaancha banana (2026-12-24)
+
+Asli files Drive ke private folder `KHATTRI-EMPIRE-PRIVATE-WORKSPACE` mein hain. Public repo se abhi kuch hataya nahi gaya.
+
+| Hissa | Kya saabit hua | Saboot | Status |
+|---|---|---|---|
+| Poora backup + restore test | 1713 files Drive se wapas nikaali, git tree barabar. Access sirf owner | [51685101510](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51685101510) | Done |
+| Purane commits ka backup | main ke 5670 commits, 85.7 MB. 400 KB se badi purani files isme nahi | run "Private workspace", branch par | Partial |
+| Do kaam ek saath | Dono ke result bache, public repo mein kuch nahi likha | [51682693918](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51682693918) | Done |
+| Khaali dhaancha (51 files, 0.4 MB) par asli workflows | CH1, CH3, Instagram, Facebook, watchdog, login check, agent dispatch, market, security sweep, live snapshot, gate sweep, auto-update, auto-ops, 16 tools: pass. CH2 usi purani wajah se laal | [51685436564](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51685436564), [51685440294](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51685440294), [51685443443](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51685443443), [51688950051](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51688950051), [51688956295](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51688956295) | Done |
+| Saare gates private files par | 120 mile, 80 pass, 8 fail: main jaisa hi | branch ka gate sweep | Done |
+| Purane commits se Gmail | Rehearsal: 5881 commits mein 949 par Gmail, badalne ke baad 0, files wahi. 13 purani file copies mein bhi hai | git ki copy par | GO baaki |
+| Public repo khaali karna, 257 branch, 3840 artifacts | Kuch delete nahi hua | — | GO baaki |
+
+Khaali karne ke baad bhi: Actions ke log public rahenge; 844 purani PR ki copy GitHub khud rakhta hai aur hum nahi hata sakte, uske liye GitHub Support ya naya repo chahiye; publish ka record abhi public repo par likha jata hai, isliye private files se upload jaan-boojh kar band hai.
 
 ## 7. Saboot log
 
@@ -238,12 +254,16 @@ Ye is file ki rows ki ginti hai, videos ki quality ka number nahi.
 | 24 | CH3 naam + andaaz, Instagram narration text | CH3 mein ab Starlit Beyond Orbit, aasman ki kahani pehle, policy ki khabar baad mein. Instagram mein sirf bola hua dialogue likha aata hai. Tests: `tests/test_ch3_live_feed.py`, `tests/test_instagram_cinema_and_resumable.py` | 2026-12-24 |
 | 25 | Naya PyNaCl, CH3, Instagram asli run | PR #845, 5438 test pass, 0 fail. Login [51672246697](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51672246697), CH3 [51672250891](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51672250891), Instagram [51672255215](https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/actions/runs/51672255215): teeno pass, kuch publish nahi. CH3 ke is run ne git mein video nahi dali | 2026-12-24 |
 | 11 | #818 fail hota hai | run 51446082456; pip: Python 3.11 ke liye scipy 1.18.1 nahi hai | 2026-12-23 |
+| 26 | Poori git history ka secret scan | 16133 files (400 KB tak ki), saari branch aur PR: asli secret 0, ek hit test ka naqli token. Isliye koi token badalna zaroori nahi mila. Forks 0 | 2026-12-24 |
+| 27 | PR conflicts | #798 `scripts/ch1_daily_autopilot.py`; #806 aur #820 PR gate ki files (`control-plane.yml`, `scripts/scoped_pr_validation.py`, uska doc aur test); #821 CH3 ki `CH3-DAILY-LATEST.json`, `CH3-DRAFT-001.json`. Merge commits `e9101be8`, `12ef261c`, `28402c0c`, `7f046970` | 2026-12-24 |
+| 28 | Python 3.12 par 8 test fail | #847 merge hone ke baad dikhe: gehri JSON ki had 3.12 mein badi hai. #848 mein test ki gehrai badhayi; gate sweep bhi ab 3.12 par | 2026-12-24 |
 
 ## 8. Rukavat — sirf owner kar sakta hai
 
 | # | Rukavat | Ek step |
 |---|---|---|
 | 2 | Duplicates delete | Section 5 dekhkar "delete GO" kehna |
+| 5 | Public repo khaali karna aur Gmail hatana | "repo khaali GO" kehna. Yeh wapas nahi hota: main, 257 branch, artifacts badlenge |
 | 3 | CodeRabbit | GitHub par app ko Allow karna (chahiye toh) |
 | 4 | Groq free key invalid (401) | groq.com par nayi free key, GitHub Secret `GROQ_API_KEY` mein (chahiye toh) |
 
