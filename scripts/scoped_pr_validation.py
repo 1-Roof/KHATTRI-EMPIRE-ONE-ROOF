@@ -54,16 +54,16 @@ CONTROL_PATHS = frozenset({
 # Single-use bootstrap. Only this exact pull_request identity may update scoped
 # controls and the identity-bearing files listed below.
 #
-# Re-pinned for PR #848: Keeps results and old commits in private storage, and makes the deep-JSON tests hold on Python 3.12.
+# Re-pinned for PR #849: The canon gate reads past commits that do not hold the registry.
 # No control loosening; publishing stays LOCKED by the owner file.
-BOOTSTRAP_PR = 848
+BOOTSTRAP_PR = 849
 BOOTSTRAP_BRANCH = 'arena/d436ed1d-khattri-empire-one-roof'
-BOOTSTRAP_BASE = 'f0b160485bc03d15d4b81298064645d096660214'
+BOOTSTRAP_BASE = '7d7f807406aaf97c68de63340cf44ba65a5ec779'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', 'cd4db19990a2de3b3ab9a0ff10d80fad42bc1969'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', 'ce7abbf88113683014fa3f40077459bfe181fca2'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', '781fbfaa77f3e656667fbafb65644eb63dc4a937'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', '2d27b1f3523c55418c1a01ead0650f87be30810a'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '42c89b162f3f0134a9c963af5b886845e36c8fe1'),
     'config/scoped-pr-test-support.json': ('100644', 'blob', 'b556f2a04b10fd3220bbd924f8d085065b7292e0'),
 }
@@ -603,6 +603,9 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'tests/test_rights_clearance_gate.py',
     'tests/test_v1_vision_prep.py',
     'tests/test_voice_audition_registry.py',
+    # Bootstrap #849: the canon gate.
+    'scripts/canon_continuity_gate.py',
+    'tests/test_canon_continuity_gate.py',
 })
 
 # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
@@ -1372,6 +1375,9 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'tests/test_rights_clearance_gate.py',
     'tests/test_v1_vision_prep.py',
     'tests/test_voice_audition_registry.py',
+    # Bootstrap #849: the canon gate.
+    'scripts/canon_continuity_gate.py',
+    'tests/test_canon_continuity_gate.py',
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.

@@ -65,7 +65,14 @@ def check_history(root, current):
         raise ValueError('history review limit reached')
     for commit in commits:
         obj = commit + ':' + rel
-        size = int(git('cat-file', '-s', obj))
+        try:
+            size = int(git('cat-file', '-s', obj))
+        except subprocess.CalledProcessError:
+            # A commit without the file holds no version to compare. Every version that
+            # exists, before and after it, is still compared; any other error still fails.
+            if git('ls-tree', '--name-only', commit, '--', rel).strip():
+                raise
+            continue
         if size > MAX_BYTES:
             raise ValueError('historical registry oversized')
         raw = git('show', obj)

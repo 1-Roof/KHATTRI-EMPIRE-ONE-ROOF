@@ -84,6 +84,29 @@ class CanonContinuityTests(unittest.TestCase):
         amendment = {**self.future, 'id': 'FUTURE-IDEA-2', 'status': 'SUPERSEDED', 'supersession_history': ['FUTURE-IDEA-1']}
         self.data['future_intake'] = [self.future, amendment]; self.save(); self.assertFalse(gate.evaluate(self.root)[1])
 
+    def test_commit_without_the_registry_hides_no_earlier_version(self):
+        def commit(*add):
+            subprocess.run(['git', *add], cwd=self.root, check=True)
+            subprocess.run(['git', '-c', 'user.name=test', '-c', 'user.email=test' + '@' + 'example.invalid', 'commit', '-qm', 'step'], cwd=self.root, check=True)
+        rel = 'config/canon-continuity-registry.json'
+        self.data['future_intake'] = [self.future]; self.save(); commit('add', rel)
+        commit('rm', '-q', '--cached', rel); commit('add', rel)
+        self.assertFalse(gate.evaluate(self.root)[1])
+        # The proposal from before the removal still may not be dropped or rewritten.
+        self.data['future_intake'] = []; self.save(); self.assertTrue(gate.evaluate(self.root)[1])
+        self.data['future_intake'] = [{**self.future, 'statement': 'rewritten'}]; self.save(); self.assertTrue(gate.evaluate(self.root)[1])
+
+    def test_unreadable_historical_version_still_fails(self):
+        from unittest.mock import patch
+        def run(command, **kwargs):
+            if command[1] == 'cat-file':
+                raise subprocess.CalledProcessError(128, command)
+            out = {'rev-parse': b'false', 'log': b'a' * 40 + b'\n', 'ls-tree': b'config/canon-continuity-registry.json\n'}[command[1]]
+            return subprocess.CompletedProcess(command, 0, out, b'')
+        with patch.object(gate.subprocess, 'run', side_effect=run):
+            with self.assertRaises(subprocess.CalledProcessError):
+                gate.check_history(self.root, [])
+
     def test_linked_and_special_canon_inputs_are_refused_before_content_read(self):
         import os
         from unittest.mock import patch
