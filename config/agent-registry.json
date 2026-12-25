@@ -37,7 +37,9 @@
     "localization_accessibility_editor",
     "production_coordinator",
     "red_team",
-    "final_editor"
+    "final_editor",
+    "ch1_reference_study_agent",
+    "ch2_reference_study_agent"
   ],
   "retired_families": [
     "babloo",

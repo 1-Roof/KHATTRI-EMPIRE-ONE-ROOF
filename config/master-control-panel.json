@@ -18,7 +18,9 @@
       "display_name": "Unfortunately Human",
       "lane": "OWNER_PROTECTED_EXISTING_LANE_STATUS_ONLY_NO_WRITE",
       "kit_manifest": null,
-      "source_allowlist": ["CH1"],
+      "source_allowlist": [
+        "CH1"
+      ],
       "status_source": "scripts/ch1_workflow_status.py",
       "work_queue": null,
       "local_preparation_requires_account": null,
@@ -30,7 +32,9 @@
       "display_name": "Toonbaazi",
       "lane": "ISOLATED_PRODUCTION_HOUSE_PREPARATION_ONLY",
       "kit_manifest": "channel-kits/ch2/kit.json",
-      "source_allowlist": ["CH2"],
+      "source_allowlist": [
+        "CH2"
+      ],
       "status_source": "scripts/channel_kit_operations_gate.py",
       "work_queue": "runtime/ch2-autopilot/inbox",
       "local_preparation_requires_account": false,
@@ -42,7 +46,9 @@
       "display_name": "Facebook",
       "lane": "FACEBOOK_OWNED_PRODUCTION_TEAM_CH2_RELEASE_GATED_PREPARATION_ONLY",
       "kit_manifest": "channel-kits/facebook/kit.json",
-      "source_allowlist": ["CH2"],
+      "source_allowlist": [
+        "CH2"
+      ],
       "status_source": "scripts/channel_kit_operations_gate.py",
       "work_queue": "facebook/production/post-queue",
       "local_preparation_requires_account": false,
@@ -66,7 +72,9 @@
       "display_name": "CH3 Research Desk",
       "lane": "ISOLATED_INDEPENDENT_RESEARCH_HOUSE_PREPARATION_ONLY",
       "kit_manifest": "channel-kits/ch3/kit.json",
-      "source_allowlist": ["CH3"],
+      "source_allowlist": [
+        "CH3"
+      ],
       "status_source": "scripts/channel_kit_operations_gate.py",
       "work_queue": null,
       "local_preparation_requires_account": false,
@@ -109,6 +117,21 @@
       "dynamic_loading_enabled": false,
       "plugins_enabled_by_default": false,
       "cross_pillar_inputs_default": false
+    },
+    "reference_study": {
+      "contract": "config/reference-study-brain-contract.json",
+      "agents": [
+        "ch1_reference_study_agent",
+        "ch2_reference_study_agent"
+      ],
+      "channel_teams": [
+        "CH1_UNFORTUNATELY_HUMAN",
+        "CH2_TOONBAAZI"
+      ],
+      "live_artifact": "scripts/reference_study_agent.py",
+      "copy_policy": "FORBIDDEN",
+      "learning_target": "absorb reference QUALITY, produce apna original",
+      "duty": "Reference-study agents study owner references bariki to absorb quality and own the original-creation discipline; no copy, no download, no publish."
     }
   },
   "cloud_roles": {
