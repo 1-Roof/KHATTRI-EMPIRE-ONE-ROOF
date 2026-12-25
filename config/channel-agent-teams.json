@@ -204,6 +204,160 @@
             "scripts/blender_gp_25d.py",
             "scripts/ch2_video_assembler.py"
           ]
+        },
+        {
+          "id": "showrunner",
+          "duty": "CH2 Toonbaazi showrunner: single episode promise and series tone. Must produce: creative brief, trade-offs, rejected directions.",
+          "live_artifacts": [
+            "toonbaazi/creative-agents.json"
+          ]
+        },
+        {
+          "id": "story_architect",
+          "duty": "CH2 Toonbaazi story_architect: causality, setup, reversal and payoff. Must produce: beat map, plant-payoff map, false-resolution logic.",
+          "live_artifacts": [
+            "toonbaazi/creative-agents.json"
+          ]
+        },
+        {
+          "id": "character_director",
+          "duty": "CH2 Toonbaazi character_director: motive, flaw, agency and relationship change. Must produce: agency ledger, character cost, balance exception if any, Khattri dignity and agency audit.",
+          "live_artifacts": [
+            "toonbaazi/creative-agents.json"
+          ]
+        },
+        {
+          "id": "comedy_room",
+          "duty": "CH2 Toonbaazi comedy_room: comic engines and escalation. Must produce: joke functions, status turns, table-read questions.",
+          "live_artifacts": [
+            "toonbaazi/creative-agents.json"
+          ]
+        },
+        {
+          "id": "dark_comedy_editor",
+          "duty": "CH2 Toonbaazi dark_comedy_editor: irony without cruelty substitution. Must produce: target audit, tone risk, safer stronger alternative.",
+          "live_artifacts": [
+            "toonbaazi/creative-agents.json"
+          ]
+        },
+        {
+          "id": "mystery_architect",
+          "duty": "CH2 Toonbaazi mystery_architect: fair clues and changed interpretation. Must produce: clue ledger, misdirection, reveal proof.",
+          "live_artifacts": [
+            "toonbaazi/creative-agents.json"
+          ]
+        },
+        {
+          "id": "cinematic_director",
+          "duty": "CH2 Toonbaazi cinematic_director: blocking, shot intention, light and visual rhythm. Must produce: visual grammar, hero moments, clarity risks.",
+          "live_artifacts": [
+            "toonbaazi/creative-agents.json"
+          ]
+        },
+        {
+          "id": "indian_authenticity_editor",
+          "duty": "CH2 Toonbaazi indian_authenticity_editor: specific social texture without stereotype. Must produce: setting detail, language register, regional authenticity notes.",
+          "live_artifacts": [
+            "toonbaazi/creative-agents.json"
+          ]
+        },
+        {
+          "id": "costume_design",
+          "duty": "CH2 Toonbaazi costume_design: outfit storytelling and silhouette continuity. Must produce: costume purpose, recognition anchors, repetition check.",
+          "live_artifacts": [
+            "toonbaazi/creative-agents.json"
+          ]
+        },
+        {
+          "id": "voice_performance",
+          "duty": "CH2 Toonbaazi voice_performance: original performance, emotional modes and intelligibility. Must produce: performance map, accent review, table-read receipt.",
+          "live_artifacts": [
+            "toonbaazi/creative-agents.json"
+          ]
+        },
+        {
+          "id": "retention_engineer",
+          "duty": "CH2 Toonbaazi retention_engineer: attention hypotheses, information flow and scene compression. Must produce: question ladder, dead-zone risks, animatic tests.",
+          "live_artifacts": [
+            "toonbaazi/creative-agents.json"
+          ]
+        },
+        {
+          "id": "packaging_lab",
+          "duty": "CH2 Toonbaazi packaging_lab: honest titles and thumbnails. Must produce: one-variable hypotheses, mobile read test, promise-match proof.",
+          "live_artifacts": [
+            "toonbaazi/creative-agents.json"
+          ]
+        },
+        {
+          "id": "originality_guard",
+          "duty": "CH2 Toonbaazi originality_guard: similarity and independent authorship. Must produce: reference distance review, phrase search receipt, redesign requests, celebrity-expression distance review, anti-fixation review.",
+          "live_artifacts": [
+            "toonbaazi/creative-agents.json"
+          ]
+        },
+        {
+          "id": "policy_rights",
+          "duty": "CH2 Toonbaazi policy_rights: platform safety and evidence. Must produce: policy checklist, rights manifest, release block or clearance.",
+          "live_artifacts": [
+            "toonbaazi/creative-agents.json"
+          ]
+        },
+        {
+          "id": "audience_calibration",
+          "duty": "CH2 Toonbaazi audience_calibration: comparison of predictions with owner analytics. Must produce: sample size, prediction error, recalibration notes.",
+          "live_artifacts": [
+            "toonbaazi/creative-agents.json"
+          ]
+        },
+        {
+          "id": "animation_director",
+          "duty": "CH2 Toonbaazi animation_director: pose-to-pose acting, motion grammar, timing feasibility and final animation clarity. Must produce: animation approach, pose and transition review, motion continuity risks, animatic-to-final delta.",
+          "live_artifacts": [
+            "toonbaazi/creative-agents.json"
+          ]
+        },
+        {
+          "id": "sound_director",
+          "duty": "CH2 Toonbaazi sound_director: original score, ambience, SFX storytelling, dialogue priority and mix translation. Must produce: sound motif map, rights-clean source ledger, mix plan, speaker and headphone translation receipt.",
+          "live_artifacts": [
+            "toonbaazi/creative-agents.json"
+          ]
+        },
+        {
+          "id": "continuity_editor",
+          "duty": "CH2 Toonbaazi continuity_editor: episode facts, props, geography, relationship state and season plant-payoff continuity. Must produce: continuity delta, prop and geography ledger, season thread update, contradiction disposition.",
+          "live_artifacts": [
+            "toonbaazi/creative-agents.json"
+          ]
+        },
+        {
+          "id": "localization_accessibility_editor",
+          "duty": "CH2 Toonbaazi localization_accessibility_editor: subtitle readability, Hinglish meaning, accessibility and future dubbing intent. Must produce: human subtitle review, reading-speed receipt, cultural meaning notes, accessibility exceptions.",
+          "live_artifacts": [
+            "toonbaazi/creative-agents.json"
+          ]
+        },
+        {
+          "id": "production_coordinator",
+          "duty": "CH2 Toonbaazi production_coordinator: dependencies, asset state, provenance, review routing and truthful schedule risk. Must produce: dependency board, asset and provenance status, blocked-owner decisions, candidate receipt index.",
+          "live_artifacts": [
+            "toonbaazi/creative-agents.json"
+          ]
+        },
+        {
+          "id": "red_team",
+          "duty": "CH2 Toonbaazi red_team: attempting to disprove creative confidence. Must produce: fatal risks, cliche audit, why this may fail, Khattri flattery-versus-dignity challenge, reference-removal test.",
+          "live_artifacts": [
+            "toonbaazi/creative-agents.json"
+          ]
+        },
+        {
+          "id": "final_editor",
+          "duty": "CH2 Toonbaazi final_editor: removal of weak or incompatible material. Must produce: cuts, remaining liabilities, recommendation, evidence-backed final-readiness scorecard, mandatory dissent disposition.",
+          "live_artifacts": [
+            "toonbaazi/creative-agents.json"
+          ]
         }
       ]
     },
@@ -444,6 +598,91 @@
             "scripts/trading_paper_desk.py",
             "scripts/council_department_roster.py",
             "scripts/position_sizer.py"
+          ]
+        },
+        {
+          "id": "audience_calibration_agent",
+          "duty": "One Roof audience calibration: own cross-channel audience prediction calibration against owner analytics.",
+          "live_artifacts": [
+            "scripts/empire_analytics_sync.py"
+          ]
+        },
+        {
+          "id": "content_agent",
+          "duty": "One Roof content: own cross-channel content coordination and original-creation discipline.",
+          "live_artifacts": [
+            "scripts/empire_coverage_verifier.py"
+          ]
+        },
+        {
+          "id": "creative_room_agent",
+          "duty": "One Roof creative room: coordinate cross-channel creative review and original-quality bar.",
+          "live_artifacts": [
+            "scripts/empire_agent_dispatch.py"
+          ]
+        },
+        {
+          "id": "credentials_agent",
+          "duty": "One Roof credentials: own credential/secret boundary enforcement; never expose secrets in artifacts or status.",
+          "live_artifacts": [
+            "scripts/empire_env_attest.py"
+          ]
+        },
+        {
+          "id": "integrations_agent",
+          "duty": "One Roof integrations: own tool/provider integration boundaries within Empire; no external agent control.",
+          "live_artifacts": [
+            "scripts/one_roof_cloud_sync.py"
+          ]
+        },
+        {
+          "id": "integrity_agent",
+          "duty": "One Roof integrity: verify agent registration, authority bounds, and control-plane honesty across all channels.",
+          "live_artifacts": [
+            "scripts/agent_registration_integrity.py",
+            "scripts/agent_guard.py"
+          ]
+        },
+        {
+          "id": "media_agent",
+          "duty": "One Roof media: own media asset provenance and cross-channel media boundary enforcement.",
+          "live_artifacts": [
+            "scripts/channel_thumbnail_toolkit.py"
+          ]
+        },
+        {
+          "id": "monetization_agent",
+          "duty": "One Roof monetization: own monetization boundary; no live money or trading execution.",
+          "live_artifacts": [
+            "scripts/sovereign_treasury_ledger.py"
+          ]
+        },
+        {
+          "id": "policy_agent",
+          "duty": "One Roof policy: own platform policy + safety boundary across all channels.",
+          "live_artifacts": [
+            "scripts/publish_gate_drift_audit.py"
+          ]
+        },
+        {
+          "id": "queue_agent",
+          "duty": "One Roof queue: own cross-channel production queue coordination and ordering.",
+          "live_artifacts": [
+            "scripts/empire_agent_dispatch.py"
+          ]
+        },
+        {
+          "id": "rights_agent",
+          "duty": "One Roof rights: own rights/provenance boundary; no unverified asset or rights claims.",
+          "live_artifacts": [
+            "scripts/ch2_asset_provenance_ledger.py"
+          ]
+        },
+        {
+          "id": "toonbaazi_agent",
+          "duty": "One Roof Toonbaazi lane guardian: own the CH2 Toonbaazi identity lock and production-readiness boundary.",
+          "live_artifacts": [
+            "config/toonbaazi-channel-lock.json"
           ]
         }
       ]
