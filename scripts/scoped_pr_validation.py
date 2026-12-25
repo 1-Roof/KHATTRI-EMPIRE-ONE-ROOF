@@ -56,14 +56,14 @@ CONTROL_PATHS = frozenset({
 #
 # Re-pinned for PR #892: duplicates safai complete (voice08 audition copy removed via
 # Ordinary lane unchanged; publishing stays LOCKED by the owner file.
-BOOTSTRAP_PR = 895
+BOOTSTRAP_PR = 898
 BOOTSTRAP_BRANCH = 'arena/d436ed1d-khattri-empire-one-roof'
-BOOTSTRAP_BASE = '4c54c9175b6f4ba5fb0a5ffcb266c4a952877057'
+BOOTSTRAP_BASE = 'f20035dfb919c911a8933d5124ce42b2ca709194'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', '03751dc58b5eb66d3f028de0d2103c31c9e82c3c'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '22e4e65c4946d06f971b4e84e82bbc579fffb085'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', '1fef0b74c700b9ca116e15651f0156891291e2ac'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', '3f3ee2acb01f8ccf6e6704900c44343e9b9cf580'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '42c89b162f3f0134a9c963af5b886845e36c8fe1'),
     'config/scoped-pr-test-support.json': ('100644', 'blob', 'c9f6755cfb833eaa37a6100997b39cdc897eb85a'),
 }
@@ -1630,6 +1630,12 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
 
     'toonbaazi/production/episodes/tb-s01e01/voice-casting-lock.json',
     'state/unlist-register.json',
+    'scripts/drive_media_fetch.py',
+    'scripts/fix_ep01_av_gate.py',
+    'tests/test_library_media_fetch.py',
+    'state/poor-quality-deletion-audit-2026-12-25.json',
+    'state/storage-cleaning-duty-2026-12-25.json',
+
 })
 
 # Single-use removables for the currently pinned bootstrap PR only: these
@@ -1652,6 +1658,8 @@ BOOTSTRAP_REMOVABLE_PATHS = frozenset({
     'proposed-banners/deeptrace-premium-banner.png',
 
     'toonbaazi/production/episodes/tb-s01e01/voice-auditions/PROFESSOR-voice08-audition.mp3',
+    'toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4',
+    'toonbaazi/output/tb-s01e01/tb-s01e01-sample-20s-RELEASE.mp4',
 })
 
 # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
@@ -3446,6 +3454,12 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
 
     'toonbaazi/production/episodes/tb-s01e01/voice-casting-lock.json',
     'state/unlist-register.json',
+    'scripts/drive_media_fetch.py',
+    'scripts/fix_ep01_av_gate.py',
+    'tests/test_library_media_fetch.py',
+    'state/poor-quality-deletion-audit-2026-12-25.json',
+    'state/storage-cleaning-duty-2026-12-25.json',
+
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.

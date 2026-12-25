@@ -1,0 +1,33 @@
+{
+  "record": "poor-quality OLD video deletion audit (verified records only)",
+  "run": 51,
+  "audited_at_utc": "2026-12-25T21:47:55Z",
+  "assigned_agent": "integrity_agent",
+  "method": [
+    "Repo video inventory: git ls-files shows exactly 5 mp4s (EP01 preview, sample-20s, CH3/IG daily-latest, FB first-post); all are production-wired and proven-good (Run 47 fps proofs, Run 48 bloat audit: deletable 0 proven).",
+    "Verified-record search for file-level quality failures across docs/VIDEO-LEDGER.md, state/ registers and receipts: no file-level quality-fail record exists.",
+    "Cloud candidates checked: Dropbox /Memory-Flix PILOT-premium-smooth-final.mp4 (13,773,443 B) and Drive FINAL-RENDER copies carry no quality-failure record and are referenced final renders; not deletion candidates."
+  ],
+  "file_delete_candidates": [],
+  "files_deleted": 0,
+  "bytes_freed_by_deletion": 0,
+  "published_poor_quality_metadata_only": [
+    {
+      "video_id": "8l4Uoz1_65Y",
+      "channel": "CH1 @unfortunatelyhuman_",
+      "note": "Quality concern recorded in docs/VIDEO-LEDGER.md (line 14). This is a published-video item, not a repo file: there is no file to delete.",
+      "unlist_state": "receipt state/youtube-unlist-receipts/8l4Uoz1_65Y-49013732957.json status=unlisted ok=true; also present in state/unlist-register.json",
+      "action": "Stays unlisted. Never re-publish. Metadata retained here only."
+    }
+  ],
+  "skeleton_shift_not_deletion": {
+    "files_removed_from_public_repo": [
+      "toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4 (36,626,993 B, md5 094c2f34cc81aee30d5217193528d611)",
+      "toonbaazi/output/tb-s01e01/tb-s01e01-sample-20s-RELEASE.mp4 (10,089,558 B, md5 4b60ca91d46d4e39a2f8e41fcc380bae)"
+    ],
+    "why_not_deletion": "These are proven-good masters moved to private Drive storage under the skeleton GO, with md5-verified copies confirmed before removal (Drive sync folder live copies + skeleton tar restore check). Bytes are preserved; only the public-repo copies are removed.",
+    "repo_mp4_count_before": 5,
+    "repo_mp4_count_after": 3
+  },
+  "conclusion": "Verified poor-quality OLD video files: ZERO. Nothing was deleted as poor quality this run; inventing candidates would violate the verified-records rule."
+}

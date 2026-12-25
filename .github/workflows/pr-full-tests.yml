@@ -38,5 +38,15 @@ jobs:
           python -m pip install --quiet --disable-pip-version-check
           -r requirements-test.txt
           pytest-xdist==3.9.0 numpy==2.4.6 cryptography==51.0.1
+      # Run 51 skeleton: release renders live only in private Drive storage.
+      # Fetch them (md5-verified, fail-closed) so media tests run on real files.
+      - name: Fetch private release media from Drive
+        env:
+          GOOGLE_DRIVE_SA_JSON: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+        run: >-
+          python3 -B scripts/drive_media_fetch.py
+          --file tb-s01e01-EP01-PREVIEW-RELEASE.mp4=toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4
+          --file tb-s01e01-sample-20s-RELEASE.mp4=toonbaazi/output/tb-s01e01/tb-s01e01-sample-20s-RELEASE.mp4
       - name: Run every test and block what this pull request broke
         run: python -B scripts/pr_full_tests.py --base HEAD^1 --summary "$GITHUB_STEP_SUMMARY"
