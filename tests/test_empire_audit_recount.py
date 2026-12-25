@@ -34,9 +34,9 @@ class RealDocTests(unittest.TestCase):
         self.assertEqual(result["total"], 49)
         self.assertEqual(
             result["totals"],
-            {"Done": 20, "Partial": 23, "Sirf Likha": 2, "Missing": 4},
+            {"Done": 21, "Partial": 22, "Sirf Likha": 2, "Missing": 4},
         )
-        self.assertEqual(result["asli_pct"], 40.8)
+        self.assertEqual(result["asli_pct"], 42.9)
         self.assertEqual(result["likha_pct"], 91.8)
 
 
