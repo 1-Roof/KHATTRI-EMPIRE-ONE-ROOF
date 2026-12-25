@@ -14,14 +14,16 @@ class AdhuraAuditTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         # Self-healing precondition: the report is a generated artifact (it is
-        # gitignored like every reports/*.json). On a fresh checkout generate
-        # it with the real auditor before asserting over it -- the tests keep
-        # verifying genuine generator output, never a fixture.
+        # gitignored like every reports/*.json). It must be regenerated on every
+        # suite run, not only when absent: a stale report from an older checkout
+        # made test_rerun_keeps_the_same_scope fail on deleted state files that
+        # the committed tree never claimed (run 40, 2026-12-25). Regenerating
+        # always keeps the assertions over genuine generator output, never a
+        # fixture, and makes the "rerun" comparison a comparison of two runs.
         report_path = ROOT / "reports" / "adhura-audit.json"
-        if not report_path.exists():
-            subprocess.run(
-                [sys.executable, str(ROOT / "scripts" / "adhura_audit.py")],
-                check=True, cwd=str(ROOT), capture_output=True)
+        subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "adhura_audit.py")],
+            check=True, cwd=str(ROOT), capture_output=True)
         cls.report = json.loads(report_path.read_text("utf-8"))
 
     def test_schema_and_question(self):

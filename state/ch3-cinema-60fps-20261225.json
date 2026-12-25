@@ -1,0 +1,72 @@
+{
+  "schema": "CH3_CINEMA_RATE_RECEIPT_V1",
+  "generated_at_utc": "2026-12-25T19:40:00Z",
+  "what": "CH3 cinema re-rendered at the craft-bar rate after run 39 reverted the patch with a blanket git checkout.",
+  "mistake_fixed": {
+    "run": 39,
+    "command": "git checkout scripts/ch3_asset_render_engine.py",
+    "effect": "CH3_CINEMA_FPS silently back to 24 while config/channel-craft-bars.json ch3.fps_min = 60; the tracked artifact stayed 24.0 fps.",
+    "why_it_was_invisible": "no test compared the render engines' fps defaults against the craft bar they must satisfy",
+    "guard_now": [
+      "tests/test_ch3_cinema_fps.py (7 tests)",
+      "scripts/ch3_asset_render_engine.py CH3_CINEMA_FPS comment names the revert"
+    ]
+  },
+  "before": {
+    "artifact": "ch3/production/rendered/CH3-DAILY-LATEST.mp4",
+    "fps": 24.0,
+    "duration_seconds": 39.63,
+    "width": 540,
+    "height": 960,
+    "size_mb": 1.06
+  },
+  "after": {
+    "artifact": "ch3/production/rendered/CH3-DAILY-LATEST.mp4",
+    "size_mb": 7.37,
+    "render_command": "PYTHONPATH=. python scripts/ch3_asset_render_engine.py --cinema --no-tts --out ch3/production/rendered/CH3-DAILY-LATEST.mp4",
+    "render_ok": true,
+    "fps_source": "CH3_CINEMA_FPS = 60",
+    "width": 720,
+    "height": 1280,
+    "fps": 60.0,
+    "canvas_note": "first 60 fps render was 1080x1920 and 12.34 MB, which tripped the repo's own snapshot_budget_gate (max_file_bytes 10,000,000, oversized_candidate_files 1). The cinema canvas is now CH3_CINEMA_WIDTH/HEIGHT = 720x1280, measured at 7.37 MB, and snapshot_budget_gate is ok again."
+  },
+  "craft_bar": {
+    "lane": "ch3",
+    "facts": {
+      "fps": 60.0,
+      "duration_seconds": 24.0,
+      "has_audio": true,
+      "width": 720,
+      "height": 1280,
+      "integrated_lufs": -14.1,
+      "measured": true,
+      "cuts_per_minute": 15.0,
+      "shots": 6,
+      "median_motion": 3.678,
+      "p10_motion": 2.0,
+      "frozen_window_ratio": 0.0,
+      "depth_contrast_std": 56.58
+    },
+    "failures": [],
+    "criteria_passed": 7,
+    "criteria_total": 7,
+    "verdict": "PASS",
+    "measured_by": "scripts.channel_craft_bar.measure_channel('ch3', bars['ch3'])"
+  },
+  "not_claimed": [
+    "no TTS/voice was synthesized (kokoro unavailable locally, render used --no-tts)",
+    "audio_required is satisfied by the audio track; no speech-intelligibility claim is made",
+    "the artifact is not published: publishes stay off until the owner authorizes"
+  ],
+  "budget_gate": {
+    "gate": "scripts/snapshot_budget_gate.py",
+    "ok": true,
+    "oversized_candidate_files": 0,
+    "estimated_bytes": 9225946,
+    "max_file_bytes": 10000000
+  },
+  "guards": [
+    "tests/test_ch3_cinema_fps.py (10 tests: fps, canvas, every engine vs its bar)"
+  ]
+}

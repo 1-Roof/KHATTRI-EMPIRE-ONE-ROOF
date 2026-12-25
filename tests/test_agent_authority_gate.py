@@ -27,7 +27,10 @@ class RealTreeTests(unittest.TestCase):
         matrix = json.loads((ROOT / "config" / "agent-authority-matrix.json").read_text())
         registry = json.loads((ROOT / "config" / "agent-registry.json").read_text())
         listed = {row["agent"] for row in matrix["agents"]}
-        expected = set(registry["runtime_agents"]) | set(registry["creative_agents"])
+        # channel-team agents are agents too: 46 of them owned sweep gates while
+        # unbounded until 2026-12-25 (see tests/test_agent_registration.py).
+        expected = (set(registry["runtime_agents"]) | set(registry["creative_agents"])
+                    | set(registry.get("channel_agents") or {}))
         self.assertEqual(listed, expected)
 
     def test_no_agent_may_publish_trade_spend_or_read_secrets(self):

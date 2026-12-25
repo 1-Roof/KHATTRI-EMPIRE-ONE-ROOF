@@ -184,6 +184,9 @@
       "kind": "elsewhere",
       "why": "Needs a pull request's exact commit; control-plane.yml runs it on every pull request."
     },
+    "agent_registration_gate": {
+      "first": true
+    },
     "hygiene_gate": {
       "first": true
     },

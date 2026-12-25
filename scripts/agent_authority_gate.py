@@ -37,6 +37,9 @@ def evaluate(root: Path = ROOT) -> dict[str, Any]:
 
     listed = {row["agent"] for row in matrix.get("agents", [])}
     expected = set(registry.get("runtime_agents", [])) | set(registry.get("creative_agents", []))
+    # The 46 channel-team agents (managers + workers) are agents too: they own gates
+    # in the six-hourly sweep and they had no bounding row before 2026-12-25.
+    expected |= set(registry.get("channel_agents") or {})
     for missing in sorted(expected - listed):
         failures.append(f"agent in registry but not bounded in the matrix: {missing}")
     for extra in sorted(listed - expected):

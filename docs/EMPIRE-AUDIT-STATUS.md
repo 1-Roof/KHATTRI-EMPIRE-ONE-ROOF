@@ -1883,3 +1883,30 @@ Yani CH2 **code se nahi, evidence se** band hai: teen gate, teeno owner/human. I
 **Starting point (verify, duplicate nahi):** Clean MD Drive **1** + Dropbox **1** — zero naya upload. Owner brief padha, koi naya system nahi banaya, koi delete nahi kiya, duplicates 0.
 
 **Percentage refresh (isse):** heartbeat fresh **11/13 = 84.6%** • OWNER-BRIEF → Built 100 / Mission 48 / Running 84.6 / Cloud 100.0 • **Empire score 62.1**, content **64.3**, platform **57.1** (is run se koi cell nahi hila — sab owner/human gate par) • **duplicates 0%** • **Publish band, GO nahi maanga.**
+
+---
+
+## 9.21 — Run 40 (2026-12-25): 46 running agents registered + CH3 ka 60 fps wapas
+
+**Owner ka rule:** "Jo agents bane/running hain unko Empire mein registered karo saboot ke saath, koi agent bina registration na rahe."
+
+**Jo defect mila (asli, gina hua):** `config/channel-agent-teams.json` **46 agents** declare karta tha (6 channel lines × manager + workers). Sabke paas disk par **live artifacts** the, aur sweep unhe already **maker=/checker=** ki tarah chala raha tha (jaise `maker=ch2_content_director`, `checker=ch2_review_board`). Lekin `config/agent-registry.json` sirf **12 runtime + 22 creative** jaanta tha aur `config/agent-authority-matrix.json` mein bhi unki **ek bhi row nahi** thi — yani jo agents channel kaam kar rahe the, unme se **46/46 registry se bahar** the (coverage **34/80 = 42.5%**).
+
+**Fix (doosra hissa bhi, kyunki registration akele adhoora hai):**
+1. `config/agent-registry.json` mein naya `channel_agents` section — har agent ka channel line, kind (manager/worker), duty, live artifacts, tier + `registration_summary` (46 channel, 12 runtime, 22 creative, **total 80**, `unregistered_discovered: 0`) aur saaf likha `registration_is_not_execution`.
+2. `config/agent-authority-matrix.json` mein **46 nayi rows** — sab par `publish/spend/trade/secrets = false` aur concurrency/write limits. Authority gate ab **80 agents** check karta hai.
+3. Naya gate `scripts/agent_registration_gate.py`: team file se agents discover karta hai aur fail karta hai jab (a) koi agent unregistered ho, (b) registration ka channel/kind/duty/artifact drift kare, (c) artifact disk par missing ho, (d) matrix row na ho ya forbidden right de, (e) registered agent team file se gayab ho (orphan). Aaj: **ok=true, discovered 46 / registered 46 / verified 46 / orphans 0 / unregistered 0**.
+4. Sweep rule + coverage map entry + 10 naye guards (`tests/test_agent_registration.py`), aur `tests/test_agent_authority_gate.py` ab **saare 80** bounded hone chahiye.
+
+**Apni galti jo is run mein mili aur fix hui:** run 39 ke end mein `git checkout scripts/ch3_asset_render_engine.py` ne **CH3 ka 60 fps patch chupchap 24 kar diya** tha (bar `ch3.fps_min = 60`). Ab `CH3_CINEMA_FPS = 60`, artifact **re-render** (probe: **60.0 fps, 1080×1920, 24.0 s, −14.1 LUFS, 15 cuts/min, median_motion 3.682, frozen 0.0**) aur craft bar ch3 **7/7 PASS**. Dobara na ho isliye `tests/test_ch3_cinema_fps.py` (7 tests) har engine ka default uske bar se compare karta hai.
+
+**Do aur galtiyan is run mein pakdi gayin (khud ki):**
+- 60 fps ka pehla render **1080×1920 = 12.34 MB** tha → repo ka apna **`snapshot_budget_gate` RED** (`max_file_bytes 10,000,000`, oversized 1). Ab canvas `CH3_CINEMA_WIDTH/HEIGHT = 720×1280` → **7.37 MB**, gate **ok**, bar phir bhi **7/7**.
+- `tests/test_adhura_audit.py` suite mein RED hui kyunki **stale gitignored `reports/adhura-audit.json`** purane checkout ke state files se compare ho raha tha. Fix: setUpClass ab har run par auditor dobara chalata hai (fixture nahi, asli output).
+- **`git checkout` ki aadat ka permanent ilaaj:** `tests/test_ch3_cinema_fps.py` ab fps **aur** canvas dono ko bar/budget se compare karta hai.
+
+**Gates:** sweep **123 found → 88 PASS / 3 FAIL** (wahi teen purane owner-gated: `av_review_freshness_gate`, `ch2_review_board`, `channel_kit_lane_gate`) • `agent_registration_gate` **PASS** • `agent_authority_gate` **PASS (80)** • `agent_guard` **PASS** • `hygiene_gate` **ok** • `snapshot_budget_gate` **ok** • poora suite **5,563 passed / 0 failed / 96 skipped / 10,331 subtests (1,384.9 s)** = `SUITE_GREEN`.
+
+**Evidence:** `state/agent-registration-20261225.json` (before/after, per-agent 46 rows with artifacts), `state/ch3-cinema-60fps-20261225.json` (revert history + bar measurement).
+
+**Imaandaari:** registration ka matlab "agent registered + bounded + evidence" hai, **autonomous execution ka dawa nahi** (`execution_scope=REGISTRATION_AND_BOUNDS_ONLY_NOT_INDEPENDENT_AGENT_EXECUTION`); 322-role roster target hierarchy hi rehta hai (presence ≠ execution). Publish band, koi score cell forge nahi kiya.

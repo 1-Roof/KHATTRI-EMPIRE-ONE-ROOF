@@ -593,7 +593,17 @@ def produce_first_asset(
 
 
 CH3_TTS_VOICE = "kokoro_onnx:am_michael"
-CH3_CINEMA_FPS = 24
+# The channel craft bar for CH3 demands fps_min 60 (config/channel-craft-bars.json).
+# A blanket `git checkout scripts/ch3_asset_render_engine.py` in run 39 silently
+# dropped the 60 fps patch and put this back to 24; the constant is paired with
+# tests/test_ch3_cinema_fps.py so a revert cannot pass quietly again.
+CH3_CINEMA_FPS = 60
+# 1080x1920 at 60 fps produced a 12.34 MB daily file and tripped the repo's own
+# snapshot_budget_gate (max_file_bytes 10,000,000). 720x1280 keeps the vertical
+# short legible at the craft-bar rate and stays inside the budget the repo enforces
+# on every generated file -- measured, not assumed: 7.37 MB at 60 fps, ch3 bar 7/7.
+CH3_CINEMA_WIDTH = 720
+CH3_CINEMA_HEIGHT = 1280
 CH3_FONT_CANDIDATES = (
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
@@ -1959,8 +1969,8 @@ def render_ch3_cinema_short(
     draft: dict[str, Any],
     out_path: Path,
     *,
-    width: int = DEFAULT_WIDTH,
-    height: int = DEFAULT_HEIGHT,
+    width: int = CH3_CINEMA_WIDTH,
+    height: int = CH3_CINEMA_HEIGHT,
     fps: int = CH3_CINEMA_FPS,
     enable_tts: bool = True,
     require_tts: bool | None = None,
