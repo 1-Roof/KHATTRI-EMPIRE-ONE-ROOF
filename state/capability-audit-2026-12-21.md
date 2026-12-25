@@ -19,7 +19,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --1 | Quality bars and minimum standards | PRESENT_UNVERIFIED | matched 9x e.g. empire_capability_audit.py:116 |
 | --2 | Quality and capability tiers | PRESENT_UNVERIFIED | exists: config/ultimate-extreme-god-tier.json |
 | --3 | Production, review, publishing gates | WORKING | 70 gate/lock modules present incl. quality_mandate_gate, publish_lock_publisher |
-| --4 | Guards against unsafe actions | PARTIAL | pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.00s |
+| --4 | Guards against unsafe actions | PARTIAL | pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.01s |
 | --5 | Publishing, trading, security locks | PARTIAL | publish-lock field locked=None; trading_stance paper-only + owner_go gate present |
 | --6 | Owner rules and channel-specific directions | PRESENT_UNVERIFIED | exists: docs/OWNER-COMPLETE-DIRECTION-2026-12-20.md |
 | --7 | Explicit bans | PRESENT_UNVERIFIED | exists: config/mistake-rules.json |
@@ -36,7 +36,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --18 | Evidence trails for important actions | PRESENT_UNVERIFIED | exists: state/mistake-ledger.jsonl |
 | --19 | Decision records and reasoning | PRESENT_UNVERIFIED | exists: docs/REJECTION-ROOT-CAUSE-2026-12-20.md |
 | --20 | Clear responsibility for each duty | PRESENT_UNVERIFIED | exists: docs/ONE-ROOF-HIERARCHY.md |
-| --21 | Verified agent handoffs | PRESENT_UNVERIFIED | matched 104x e.g. ch1_owner_control_handoff.py:2 |
+| --21 | Verified agent handoffs | PRESENT_UNVERIFIED | matched 105x e.g. ch1_owner_control_handoff.py:2 |
 | --22 | Escalation of genuinely unresolved blockers | PRESENT_UNVERIFIED | exists: docs/QUALITY-MANDATE-ENFORCEMENT-AUDIT.md |
 | --23 | Learning from mistakes and preserving lessons | PARTIAL | pytest tests/test_mistake_ledger.py: no tests ran in 0.00s |
 | --24 | Retrieval of the latest owner direction | WORKING | 3 cross-session retrieval files present; this audit itself ran after re-send (retrieval worked) |
@@ -62,7 +62,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --44 | Least-privilege access | PRESENT_UNVERIFIED | exists: config/owner-publish-lock.json |
 | --45 | Intended-use licence verification | PRESENT_UNVERIFIED | exists: docs/rights/canon.md |
 | --46 | Asset source and rights provenance | PRESENT_UNVERIFIED | exists: docs/rights/ |
-| --47 | Version history and preservation | WORKING | git history intact: b13db07d fix(master-brain): wire agent_zero_leak_gate into coverage map (governance_policy: zero_leak/leak token). Coverage 374->3 |
+| --47 | Version history and preservation | WORKING | git history intact: ea9b183e fix(dispatch+coverage): master_control excludes own dispatch receipt files from worktree-clean check (no self-penalty, no |
 | --48 | Protection of approved originals | PRESENT_UNVERIFIED | matched 19x e.g. autocut.py:60 |
 | --49 | Copy-based creative work | PRESENT_UNVERIFIED | matched 7x e.g. ch1_ep001_probe.py:2 |
 | --50 | Detection of character/direction drift | PARTIAL | 5 drift/continuity modules; behavioral detection depth UNVERIFIED (T3 lesson applies) |
@@ -118,7 +118,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --25 | Avoidance of endless retries/duplicate uploads/notifications | PRESENT_UNVERIFIED | matched 26x e.g. ch1_telegram_unlist_gate.py:109 |
 | --26 | Impact analysis before shared-system changes | PRESENT_UNVERIFIED | matched 12x e.g. build_ch3_nasa_free.py:34 |
 | --27 | Compatibility checks for channels/dependencies | WORKING | agent_guard registry/kit-sync compatibility tests: 5 passed |
-| --28 | Tests for changed + related paths | PARTIAL | pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.31s |
+| --28 | Tests for changed + related paths | PARTIAL | pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.25s |
 | --29 | Reversible changes / verified rollback | WORKING | all work committed per-change on session branch (rebase+push verified each turn); copies rule protects originals |
 | --30 | Staged/limited-scope rollout | PRESENT_UNVERIFIED | matched 194x e.g. agent_guard.py:19 |
 | --31 | Verification after deployment | PARTIAL | pytest tests/test_chhota_clean_verify.py: no tests ran in 0.00s |

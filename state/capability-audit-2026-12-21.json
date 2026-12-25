@@ -46,7 +46,7 @@
       "name": "Guards against unsafe actions",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.00s"
+      "evidence": "pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.01s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -182,7 +182,7 @@
       "name": "Verified agent handoffs",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 104x e.g. ch1_owner_control_handoff.py:2"
+      "evidence": "matched 105x e.g. ch1_owner_control_handoff.py:2"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -390,7 +390,7 @@
       "name": "Version history and preservation",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "git history intact: b13db07d fix(master-brain): wire agent_zero_leak_gate into coverage map (governance_policy: zero_leak|leak token). Coverage 374->375/375, dispatch 7/7 PASS, zero binding gaps. Own new-bot galti caught + fixed."
+      "evidence": "git history intact: ea9b183e fix(dispatch+coverage): master_control excludes own dispatch receipt files from worktree-clean check (no self-penalty, no fragmentation); add handoff token to governance_policy coverage map so agent_handoff_gate is bound (376/376). Remove stale duplicate evidence files. Dispatch 7/7 restored."
     },
     {
       "checklist": "CHECKLIST-1",
@@ -838,7 +838,7 @@
       "name": "Tests for changed + related paths",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.31s"
+      "evidence": "pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.25s"
     },
     {
       "checklist": "CHECKLIST-2",
