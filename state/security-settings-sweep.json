@@ -44,11 +44,11 @@
   "code_scanning_alert_details": [],
   "code_scanning_alerts_by_rule": {},
   "secret_scanning_open_alerts": "unavailable_to_workflow_token",
-  "code_scanning_analyses": 337,
+  "code_scanning_analyses": 349,
   "code_scanning_tools": [
     "CodeQL"
   ],
-  "latest_analysis_at": "2026-12-24T21:08:29Z",
+  "latest_analysis_at": "2026-12-25T00:28:09Z",
   "active_rulesets": [
     "main-protection"
   ],
