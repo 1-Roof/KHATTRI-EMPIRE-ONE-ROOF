@@ -125,20 +125,25 @@ class TestPrivateLedger(unittest.TestCase):
         root = Path(self.tmp.name)
         self.bare = root / "origin.git"
         self.work = root / "work"
+        # The scoped runner sets GIT_ALLOW_PROTOCOL='' (no transports at all),
+        # which also blocks this test's local clone/push; a real publish job
+        # runs with the default protocol policy, so mirror that here.
+        env = mock.patch.dict(os.environ, {
+            "PRIVATE_WORKSPACE_ORIGIN": str(self.bare),
+            "PUBLISH_LEDGER_ROOT": str(self.work),
+            "GITHUB_RUN_ID": "4242",
+            "GIT_ALLOW_PROTOCOL": "file",
+        })
+        env.start(); self.addCleanup(env.stop)
         import subprocess
         def git(*args, cwd):
-            subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True)
+            subprocess.run(["git", "-c", "protocol.file.allow=always", *args],
+                           cwd=cwd, check=True, capture_output=True)
         git("init", "-q", "-b", "main", "--bare", str(self.bare), cwd=root)
         git("clone", "-q", str(self.bare), str(self.work), cwd=root)
         git("-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-q",
             "--allow-empty", "-m", "base", cwd=self.work)
         git("push", "-q", "origin", "HEAD:main", cwd=self.work)
-        env = mock.patch.dict(os.environ, {
-            "PRIVATE_WORKSPACE_ORIGIN": str(self.bare),
-            "PUBLISH_LEDGER_ROOT": str(self.work),
-            "GITHUB_RUN_ID": "4242",
-        })
-        env.start(); self.addCleanup(env.stop)
 
     def record_path(self):
         digest = hashlib.sha256(b"private-video").hexdigest()

@@ -192,7 +192,7 @@ def _write_local(path: str, record: dict[str, Any], blob: str | None) -> str:
             raise _Retry("local ledger commit failed")
     elif staged.returncode != 0:
         raise _Retry("local ledger diff failed")
-    if _git(["push", "-q", "origin", "HEAD:main"], root).returncode != 0:
+    if _git(["-c", "protocol.file.allow=always", "push", "-q", "origin", "HEAD:main"], root).returncode != 0:
         raise _Retry("local ledger push to private origin failed")
     return hashlib.sha256(data).hexdigest()
 
