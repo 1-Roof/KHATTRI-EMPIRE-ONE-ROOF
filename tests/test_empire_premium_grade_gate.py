@@ -211,8 +211,11 @@ class PremiumGradeGateTests(unittest.TestCase):
 
         pending, failures = voice_audition_registry_gate.evaluate()
         self.assertFalse(failures)
-        self.assertEqual(pending["state"], "FULL_CAST_IDENTITY_LOCK_AUDITIONS_PENDING")
-        self.assertEqual(pending["takes_verified"], 0)
+        # Professor locked-identity take is bound: preservation verifies,
+        # but verified_exact_take_roles stays [] below, so the cast still
+        # cannot pass -- auditions verified is not cast complete.
+        self.assertEqual(pending["state"], "AUDITIONS_VERIFIED")
+        self.assertEqual(pending["takes_verified"], 1)
         self.assertEqual(pending["verified_exact_take_roles"], [])
         roles = sorted(pending["roles"])
         episode = {"episode": "tb-s01e01"}
