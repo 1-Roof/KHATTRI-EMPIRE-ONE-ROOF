@@ -99,7 +99,12 @@
     ]
    ]
   },
-  "ci_artifact_secret_gate": {
+    "agent_zero_leak_gate": {
+      "kind": "run",
+      "args": [["--record"]],
+      "proves": "no personal data/credentials/private-accounting/private-Drive content public; public side copy-resistant (PolyForm Strict); test vectors proven as detection proof, not leaks; private creative media gap reported fail-closed with owner-gated blocker"
+    },
+    "ci_artifact_secret_gate": {
    "kind": "elsewhere",
    "why": "Needs a pull request's exact commit; control-plane.yml runs it on every pull request."
   },
