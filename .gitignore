@@ -45,6 +45,12 @@ ch3/production/voiceover/*
 # readiness gate resolves video_path on disk), so it ships with the
 # manifest the same way IG's does. ~16-28 MB, regenerated every run.
 !ch3/production/rendered/CH3-DAILY-LATEST.mp4
+# Facebook's committed first-post manifest declares this exact clip + its
+# sidecar captions (the FB quality/readiness gates bind to these paths), so
+# they ship with the manifest the same way IG/CH3 first assets do. 1.55 MB,
+# 60 s, 1280x720, regenerable from the CH2 EP01 preview release.
+!facebook/production/rendered/FB-FIRST-POST.mp4
+!facebook/production/rendered/FB-FIRST-POST.srt
 
 # Local encrypted owner vault and transient secret intake; never commit or artifact.
 .secure/

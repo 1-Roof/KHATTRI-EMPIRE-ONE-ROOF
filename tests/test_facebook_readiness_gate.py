@@ -12,21 +12,25 @@ class TestFacebookReadinessGate(unittest.TestCase):
     def test_current_repo_state_reflects_the_real_milestones_met_so_far(self):
         # As of 2026-11-30 the system autonomously decided Facebook's content
         # strategy, and built its quality gate, content pipeline and
-        # cross-post integration engine, but has not yet promoted a draft to
-        # the first-post manifest (blocked on CH2's real rights clearance).
+        # cross-post integration engine; the first-post milestone stayed open
+        # until a real rights-cleared CH2 clip produced a first-post manifest.
+        # On 2026-12-25 (Run 14) that clip was rendered from the committed CH2
+        # EP01 preview release (facebook/production/first-post-manifest.json),
+        # so the readiness gate now legitimately reports 100/100 — the
+        # manifest is production proof only; publish stays owner-locked.
         report = gate.evaluate(gate.ROOT)
         self.assertEqual(report["channel"], "Facebook")
-        self.assertFalse(report["ok"])
+        self.assertTrue(report["ok"])
         self.assertEqual(report["possible"], 100)
-        self.assertEqual(report["earned"], 80)
-        self.assertEqual(report["state"], "IN_PROGRESS")
+        self.assertEqual(report["earned"], 100)
+        self.assertEqual(report["state"], "GOD_TIER_100")
         self.assertEqual(len(report["score_lines"]), 5)
         passed = {line["name"]: line["earned"] for line in report["score_lines"]}
         self.assertEqual(passed["Facebook page_strategy_decided"], 20)
         self.assertEqual(passed["Facebook content_pipeline_engine"], 20)
         self.assertEqual(passed["Facebook crosspost_integration_engine"], 20)
         self.assertEqual(passed["Facebook quality_gate"], 20)
-        self.assertEqual(passed["Facebook first_post_ready"], 0)
+        self.assertEqual(passed["Facebook first_post_ready"], 20)
 
     def test_score_rises_only_when_real_evidence_files_appear(self):
         with tempfile.TemporaryDirectory() as tmp:

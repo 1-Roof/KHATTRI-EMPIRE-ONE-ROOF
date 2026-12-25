@@ -1,0 +1,88 @@
+{
+  "schema": "FACEBOOK_FIRST_POST_DRAFT_V1",
+  "slot_id": "FB-FIRST-POST",
+  "generated_by": "arena_run14_first_post_from_ch2_ep01",
+  "draft_placeholder": false,
+  "source_channel": "CH2",
+  "source_asset": "toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
+  "source_segment": {
+    "offset_seconds": 180,
+    "duration_seconds": 60,
+    "note": "EP01 preview release ka 180s-240s segment; audio +30dB mastered, keyframe har 1s (QC seek-freeze fix), 1280x720."
+  },
+  "source_rights_cleared": true,
+  "source_rights_note": "Source CH2 ki apni original in-house production hai (EP01 preview release); koi third-party asset istemal nahi hua. CH2 par public release ki owner approval abhi pending hai; ye draft publish authorize nahi karta.",
+  "source_qc_state": "pass",
+  "source_qc_receipt": {
+    "gate": "ch2_render_technical_qc.evaluate_channel_media_qc",
+    "verdict": "PASS_CHANNEL_MEDIA_QC",
+    "ok": true,
+    "failures": [],
+    "audio_stats": {
+      "mean_volume_db": -16.7,
+      "max_volume_db": 0.0,
+      "integrated_lufs": -14.7
+    },
+    "motion_and_depth": {
+      "sampled_frames": 4,
+      "interframe_motion_variance": 30.4,
+      "avg_interframe_motion": 10.778,
+      "scene_diversity_variance": 46.337,
+      "depth_contrast_std": 38.787,
+      "static_stretch_seconds": 0.0,
+      "freeze_events": 0,
+      "detector": "ffmpeg-freezedetect",
+      "noise": "0.001",
+      "min_event_sec": 1.0,
+      "measured": true
+    },
+    "picture_variety": {
+      "ok": true,
+      "sampled": 240,
+      "distinct_pictures": 8,
+      "duration_seconds": 60.0
+    },
+    "rendered_sha256": "5fb4f5644bbc7ec7b1bf9da5142a6b8a2bfdbae147c91d5214ba23f1bfa8c12c",
+    "measured_at_utc": "2026-12-25T06:45:52Z"
+  },
+  "rendered_video_path": "facebook/production/rendered/FB-FIRST-POST.mp4",
+  "rendered_sha256": "5fb4f5644bbc7ec7b1bf9da5142a6b8a2bfdbae147c91d5214ba23f1bfa8c12c",
+  "rendered_size_bytes": 1551006,
+  "rendered_duration_seconds": 60,
+  "rendered_resolution": "1280x720",
+  "captions_attached": true,
+  "captions_srt_path": "facebook/production/rendered/FB-FIRST-POST.srt",
+  "captions_srt_sha256": "d2b81d3a37d50629a3400432e9b6193086a67f3fc9fb93f3038771781e7ce051",
+  "captions_source": "toonbaazi/production/episodes/tb-s01e01/active-subtitles.srt (180s offset par rebased, 5 cues)",
+  "subtitle_text": "Golu: Prank hai toh bol de. Hurt main\ncrowd ke baad ho jaunga.\nKhattri: Kal tum dono ki chhe chai ka bill\ndispute kar raha tha.\nRocky: Privacy issue mein accounts mat la.\nGolu: Main special nahi tha.\nKhattri: Message special nahi tha. Tera\nanswer tha.",
+  "studio_brand": "TOONBAAZI",
+  "page_post_hook": "Pyaar maanga tha… democracy on ho gayi?! 😂 Toonbaazi EP01 ka scene dekho!",
+  "muted_hook": "Pyaar maanga tha… democracy on ho gayi?! 😂 Toonbaazi EP01 ka scene dekho!",
+  "page_post_text": "Toonbaazi ka pehla chhota scene Facebook par! 🎬 Golu ne bola — 'Maine pyaar maanga tha, democracy kisne on kar di?' 😂 Teen dost, ek café, aur ek chhoti si baat jo itni badi ban gayi. Poora episode jald aa raha hai — page follow kar lo taaki kuch miss na ho! Disclosure: ye clip AI-generated visuals aur AI-assisted awaazon ke saath banaya gaya hai.",
+  "description": "Toonbaazi (CH2) Episode 1 ka 60-second clip, asal dialogues aur captions ke saath. AI-generated visuals aur AI-assisted awaazein istemal hui hain — ye disclosure Facebook policy ke mutabik diya gaya hai.",
+  "publish_authorized": false,
+  "publish_lock_note": "Publish LOCKED hai (owner GO pending). Ye draft sirf production-proof hai; kuch post nahi hua.",
+  "visual_text_gate": {
+    "ok": true,
+    "failures": [],
+    "scanned_fields": 2,
+    "disclosure_surfaces": [
+      "caption",
+      "description",
+      "metadata"
+    ],
+    "watermark_policy": "CHANNEL_BRANDING_ONLY",
+    "premium_cinematic_style_configured": true,
+    "raster_ocr_claimed": false,
+    "scope": "declared renderer-owned text and subtitle layers only; rendered raster media is not OCR-verified",
+    "authorizes_publish": false
+  },
+  "premium_graded": true,
+  "premium_score": 100,
+  "premium_gate": {
+    "gate": "empire_premium_grade_gate.py --channel Facebook",
+    "verdict": "PREMIUM_100",
+    "score": 100,
+    "criteria": "base pass 30/30, muted hook 25/25, source rights 20/20, disclosure 15/15, post text 10/10"
+  }
+}

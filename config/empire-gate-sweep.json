@@ -164,7 +164,7 @@
   "facebook_quality_gate": {
    "args": [
     [
-     "facebook/production/drafts/FB-DRAFT-001.json"
+     "facebook/production/drafts/FB-FIRST-POST.json"
     ]
    ]
   },
@@ -205,7 +205,7 @@
   "mobile_ui_safe_zone_gate": {
    "args": [
     [
-     "facebook/production/drafts/FB-DRAFT-001.json"
+     "facebook/production/drafts/FB-FIRST-POST.json"
     ],
     [
      "instagram/production/drafts/IG-DRAFT-001.json"
