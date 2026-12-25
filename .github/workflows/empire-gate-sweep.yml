@@ -88,6 +88,7 @@ jobs:
       - name: Fetch the EP01 release render from private Drive (md5-verified)
         env:
           GOOGLE_DRIVE_SA_JSON: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
+          DRIVE_OAUTH_TOKEN: ${{ secrets.DRIVE_OAUTH_TOKEN }}
           GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
         run: |
           python3 -m pip install --quiet --disable-pip-version-check "cryptography>=42"

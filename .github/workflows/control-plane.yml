@@ -368,7 +368,7 @@ jobs:
           # Ordinary lane unchanged; publishing stays LOCKED by the owner file.
           BOOTSTRAP_PR = 898
           BOOTSTRAP_BRANCH = 'arena/d436ed1d-khattri-empire-one-roof'
-          BOOTSTRAP_BASE = 'f20035dfb919c911a8933d5124ce42b2ca709194'
+          BOOTSTRAP_BASE = 'e0c86452fd9538f457ab9714e944de314d1867f0'
           BOOTSTRAP_BASE_CONTROL_BLOBS = {
               '.github/workflows/control-plane.yml': ('100644', 'blob', '22e4e65c4946d06f971b4e84e82bbc579fffb085'),
               '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),

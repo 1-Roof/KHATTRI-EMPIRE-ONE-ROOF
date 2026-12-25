@@ -37,6 +37,7 @@ jobs:
       PYTHONDONTWRITEBYTECODE: "1"
       DROPBOX_TOKEN: ${{ secrets.DROPBOX_TOKEN }}
       GOOGLE_DRIVE_SA_JSON: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
+      DRIVE_OAUTH_TOKEN: ${{ secrets.DRIVE_OAUTH_TOKEN }}
       GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
