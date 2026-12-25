@@ -1052,3 +1052,77 @@ class PaintedPlateLibraryTests(unittest.TestCase):
         self.assertGreater(diff[620:].mean(), 0.75)   # the sea moves
         # The headland and ship above the sea are not bent or shifted.
         self.assertLess((diff[450:530] > 12).mean(), 0.05)
+
+
+def _frame_hashes(ffmpeg: str, video: Path, w: int = 120, h: int = 213) -> list[str]:
+    import subprocess as _sp
+    raw = _sp.run([ffmpeg, "-i", str(video), "-vf", f"scale={w}:{h},format=gray",
+                   "-f", "rawvideo", "-"], capture_output=True, timeout=300)
+    fs = w * h
+    data = raw.stdout
+    return [hashlib.sha256(data[i * fs:(i + 1) * fs]).hexdigest()[:12]
+            for i in range(len(data) // fs)]
+
+
+class CinemaFps60Tests(unittest.TestCase):
+    """Run 47: asli 60fps. The cinema renderer draws every frame from
+    continuous time, so fps=60 must yield 60 genuinely distinct pictures
+    per second -- measured on the encoded file, not the parameters."""
+
+    def test_fps_resolution_order(self):
+        import os
+        engine = _engine()
+        saved = os.environ.pop("CH3_RENDER_FPS", None)
+        try:
+            self.assertEqual(engine._ch3_resolve_fps(None, engine.CH3_CINEMA_FPS), 24)
+            self.assertEqual(engine._ch3_resolve_fps(60, 24), 60)
+            os.environ["CH3_RENDER_FPS"] = "60"
+            self.assertEqual(engine._ch3_resolve_fps(None, 24), 60)
+            self.assertEqual(engine._ch3_resolve_fps(30, 24), 30)  # explicit wins
+            os.environ["CH3_RENDER_FPS"] = "garbage"
+            self.assertEqual(engine._ch3_resolve_fps(None, 24), 24)
+            os.environ["CH3_RENDER_FPS"] = "999"
+            self.assertEqual(engine._ch3_resolve_fps(None, 24), 24)
+        finally:
+            if saved is None:
+                os.environ.pop("CH3_RENDER_FPS", None)
+            else:
+                os.environ["CH3_RENDER_FPS"] = saved
+
+    def test_cinema_render_at_60fps_is_fully_distinct(self):
+        import subprocess as _sp
+        import tempfile
+
+        engine = _engine()
+        if not engine._ffmpeg_exe():
+            raise unittest.SkipTest("ffmpeg unavailable")
+        draft = {
+            "shots": [
+                {"narration": "The signal arrived before dawn over the valley",
+                 "caption": "Signal before dawn", "beat": "brief-one",
+                 "on_screen": "SIGNAL BEFORE DAWN"},
+                {"narration": "Instruments recorded a pattern no one expected",
+                 "caption": "Pattern recorded", "beat": "brief-two",
+                 "on_screen": "PATTERN RECORDED"},
+            ],
+            "edition_index": 1,
+            "topic_id": "fps60-proof",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "ch3-60.mp4"
+            result = engine.render_ch3_cinema_short(
+                draft, out, width=240, height=426, fps=60,
+                enable_tts=False, require_tts=False,
+            )
+            self.assertTrue(result["ok"], result)
+            self.assertEqual(result["fps"], 60)
+            self.assertEqual(result["frames"], 480)  # no-TTS fallback: 2 shots x 4s
+            ffmpeg = engine._ffmpeg_exe()
+            probe = _sp.run([ffmpeg, "-i", str(out)], capture_output=True, text=True, timeout=120)
+            self.assertIn("60 fps", probe.stderr, probe.stderr[-400:])
+            hashes = _frame_hashes(ffmpeg, out)
+            self.assertEqual(len(hashes), 480)
+            distinct = sum(1 for a, b in zip(hashes, hashes[1:]) if a != b)
+            # Locally measured 479/479 (100%); 95% floor leaves encoder headroom
+            # while still failing any duplicated-frame upsample.
+            self.assertGreaterEqual(distinct / (len(hashes) - 1), 0.95)

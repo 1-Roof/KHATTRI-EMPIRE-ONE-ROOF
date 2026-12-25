@@ -41,6 +41,27 @@ SECONDS_PER_POST = 6.0
 DEFAULT_WIDTH = 1080
 DEFAULT_HEIGHT = 1920
 DEFAULT_FPS = 24
+IG_FPS_MAX = 120
+
+
+def _ig_resolve_fps(fps: int | None) -> int:
+    """Resolve render fps: explicit arg wins, then IG_RENDER_FPS env, then 24.
+
+    Run 47: asli 60fps path. render_cinema_reel draws every frame from
+    continuous time t (Ken Burns banned fail-closed in this engine), so
+    fps=60 is genuine 60Hz sampling, no duplicated frames. Invalid values
+    fall through; default behavior unchanged (24).
+    """
+    for raw in (fps, os.environ.get("IG_RENDER_FPS")):
+        if raw is None:
+            continue
+        try:
+            val = int(raw)
+        except (TypeError, ValueError):
+            continue
+        if 1 <= val <= IG_FPS_MAX:
+            return val
+    return DEFAULT_FPS
 DEFAULT_TTS_VOICE = "en-US-AvaMultilingualNeural"
 
 THEMES: dict[str, dict[str, tuple[int, int, int]]] = {
@@ -979,7 +1000,7 @@ def render_cinema_reel(
     root: Path = ROOT,
     width: int = DEFAULT_WIDTH,
     height: int = DEFAULT_HEIGHT,
-    fps: int = DEFAULT_FPS,
+    fps: int | None = None,
     enable_tts: bool = True,
     require_tts: bool | None = None,
     seconds_per_shot: float = 4.2,
@@ -987,6 +1008,7 @@ def render_cinema_reel(
     """Render a multi-shot 9:16 Cinema Reel MP4 with neural voiceover + real AI visuals."""
     import hashlib
 
+    fps = _ig_resolve_fps(fps)
     ffmpeg = _ffmpeg_exe()
     if not ffmpeg:
         return {"ok": False, "reason": "ffmpeg_unavailable"}

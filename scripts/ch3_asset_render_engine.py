@@ -352,7 +352,7 @@ def render_shots_video(
     audio_wav_path: Path | None = None,
     width: int = DEFAULT_WIDTH,
     height: int = DEFAULT_HEIGHT,
-    fps: int = DEFAULT_FPS,
+    fps: int | None = None,
     seconds_per_shot: float = SECONDS_PER_SHOT,
 ) -> dict[str, Any]:
     """Render the draft's shots to a real MP4 at out_path.
@@ -361,6 +361,7 @@ def render_shots_video(
     file, it reports failure instead so callers can log and refuse to mark
     the milestone met.
     """
+    fps = _ch3_resolve_fps(fps, DEFAULT_FPS)
     ffmpeg = _ffmpeg_exe()
     if not ffmpeg:
         return {"ok": False, "reason": "ffmpeg_unavailable"}
@@ -589,6 +590,32 @@ def produce_first_asset(
 
 CH3_TTS_VOICE = "kokoro_onnx:am_michael"
 CH3_CINEMA_FPS = 24
+CH3_FPS_MAX = 120
+
+
+def _ch3_resolve_fps(fps: int | None, default: int) -> int:
+    """Resolve render fps: explicit arg wins, then CH3_RENDER_FPS env, then default.
+
+    Owner direction (Run 47): asli 60fps chahiye saboot ke saath, jhootha claim
+    nahi. Both CH3 renderers draw every frame from continuous time t (cinema:
+    _ch3_cinema_frame(t, progress, cues); shots: per-frame scene draw), so
+    fps=60 samples the same animation at 60Hz with no duplicated frames.
+    Invalid/out-of-range values fall through to the next source, so a bad env
+    can never break the daily lane (default behavior unchanged: cinema 24,
+    shots 12).
+    """
+    import os as _os
+
+    for raw in (fps, _os.environ.get("CH3_RENDER_FPS")):
+        if raw is None:
+            continue
+        try:
+            val = int(raw)
+        except (TypeError, ValueError):
+            continue
+        if 1 <= val <= CH3_FPS_MAX:
+            return val
+    return default
 CH3_FONT_CANDIDATES = (
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
@@ -1956,7 +1983,7 @@ def render_ch3_cinema_short(
     *,
     width: int = DEFAULT_WIDTH,
     height: int = DEFAULT_HEIGHT,
-    fps: int = CH3_CINEMA_FPS,
+    fps: int | None = None,
     enable_tts: bool = True,
     require_tts: bool | None = None,
     exact_voice_id: str | None = None,
@@ -1966,6 +1993,7 @@ def render_ch3_cinema_short(
     import tempfile
     import wave
 
+    fps = _ch3_resolve_fps(fps, CH3_CINEMA_FPS)
     ffmpeg = _ffmpeg_exe()
     if not ffmpeg:
         return {"ok": False, "reason": "ffmpeg_unavailable"}
@@ -2372,6 +2400,7 @@ def produce_daily_short(
     out_video: Path | None = None,
     root: Path = ROOT,
     enable_tts: bool = True,
+    fps: int | None = None,
 ) -> dict[str, Any]:
     import os
 
@@ -2412,6 +2441,7 @@ def produce_daily_short(
         enable_tts=enable_tts,
         exact_voice_id=expected_voice_id,
         root=root,
+        fps=fps,
     )
     if not render.get("ok"):
         return {"ok": False, "reason": "render_failed", "render_error": render}
@@ -2514,6 +2544,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--cinema", action="store_true")
     parser.add_argument("--out", default=None)
     parser.add_argument("--no-tts", action="store_true")
+    parser.add_argument("--fps", type=int, default=None, help="Render fps (default: CH3_RENDER_FPS env or 24)")
     args = parser.parse_args(raw_argv)
 
     if args.cinema:
@@ -2521,6 +2552,7 @@ def main(argv: list[str] | None = None) -> int:
             Path(args.draft_path),
             out_video=Path(args.out) if args.out else None,
             enable_tts=not args.no_tts,
+            fps=args.fps,
         )
     else:
         result = produce_first_asset(Path(args.draft_path))
