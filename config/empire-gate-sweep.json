@@ -1,299 +1,303 @@
 {
- "schema": "EMPIRE_GATE_SWEEP_RULES_V1",
- "note": "Every gate, lock and check is found automatically and run without arguments. Only the exceptions are listed here. A script that is not run must say why; 'unwired' counts against all_pass.",
- "rules": {
-  "audio_intelligibility_gate": {
-   "kind": "elsewhere",
-   "why": "Needs a video file; the A/V job of empire-gate-sweep.yml runs it on each lane's latest video."
-  },
-  "av_auto_review": {
-   "kind": "elsewhere",
-   "why": "Needs a video file; the A/V job of empire-gate-sweep.yml runs it on each lane's latest video."
-  },
-  "av_five_round_review": {
-   "kind": "retired",
-   "why": "One-time script tied to one old file; replaced by av_auto_review.py."
-  },
-  "av_full_video_review_gate": {
-   "kind": "elsewhere",
-   "why": "Needs a video file; the A/V job of empire-gate-sweep.yml runs it on each lane's latest video."
-  },
-  "av_review_agent": {
-   "kind": "elsewhere",
-   "why": "Needs a video file; the A/V job of empire-gate-sweep.yml runs it on each lane's latest video."
-  },
-  "build_active_animatic_review": {
-   "kind": "tool",
-   "why": "Builds a page or picture for review; it decides nothing."
-  },
-  "build_animatic_review": {
-   "kind": "tool",
-   "why": "Builds a page or picture for review; it decides nothing."
-  },
-  "ch1_dispatch_continuity_gate": {
-   "kind": "retired",
-   "why": "Compares two staged journal copies during a CH1 move; no move is planned."
-  },
-  "ch1_telegram_publish_gate": {
-   "kind": "elsewhere",
-   "why": "Reads the owner's Telegram tap; ch1-daily-produce.yml and the approval poller run it."
-  },
-  "ch2_control_gate": {
-   "lock_text": "external_publish_authorized is false",
-   "proves": "CH2 publishing is refused"
-  },
-  "ch2_publish_authority_gate": {
-   "lock_text": "external_publish_authorized is false",
-   "proves": "CH2 publishing is refused"
-  },
-  "ch2_quality_gate_runner": {
-   "kind": "elsewhere",
-   "why": "Takes longer than ten minutes; ch2-daily-produce.yml runs it in full on every CH2 cycle and is red while CH2 is blocked."
-  },
-  "ch2_render_technical_qc": {
-   "kind": "elsewhere",
-   "why": "Needs a rendered video; the CH1, CH3 and Instagram producer lanes run it on every render."
-  },
-  "ch2_telegram_clip_gate": {
-   "kind": "elsewhere",
-   "why": "Sends a sample clip to Telegram; ch2-master-release.yml runs it."
-  },
-  "ch3_fact_check_gate": {
-   "args": [
-    [
-     "ch3/production/daily/CH3-DAILY-LATEST.json"
-    ]
-   ]
-  },
-  "ch3_independent_review_handoff": {
-   "args": [
-    [
-     "ch3/production/daily/CH3-DAILY-LATEST.json"
-    ]
-   ]
-  },
-  "ch3_quality_gate": {
-   "args": [
-    [
-     "ch3/production/daily/CH3-DAILY-LATEST.json"
-    ]
-   ]
-  },
-  "channel_kit_lane_gate": {
-   "args": [
-    [
-     "--channel",
-     "CH2"
-    ],
-    [
-     "--channel",
-     "CH3"
-    ],
-    [
-     "--channel",
-     "Instagram"
-    ],
-    [
-     "--channel",
-     "Facebook"
-    ]
-   ]
-  },
-  "ci_artifact_secret_gate": {
-   "kind": "elsewhere",
-   "why": "Needs a pull request's exact commit; control-plane.yml runs it on every pull request."
-  },
-  "dense_review_grids": {
-   "kind": "tool",
-   "why": "Builds a page or picture for review; it decides nothing."
-  },
-  "dp_banner_gate": {
-   "args": [
-    [
-     "channel1-dark-v3/branding/unfortunately-human-banner-youtube-2560x1440.png",
-     "youtube",
-     "banner",
-     "--declared-json",
-     "{\"no_ai_watermark\":true,\"brand_name\":\"Unfortunately Human\",\"brand_name_exact\":true,\"character_canon_match\":true}"
-    ],
-    [
-     "channel-kits/ch2/branding/channel-banner.png",
-     "youtube",
-     "banner",
-     "--declared-json",
-     "{\"no_ai_watermark\":true,\"brand_name\":\"Toonbaazi\",\"brand_name_exact\":true,\"character_canon_match\":true}"
-    ],
-    [
-     "channel-kits/ch2/branding/profile-picture.png",
-     "youtube",
-     "dp",
-     "--declared-json",
-     "{\"no_ai_watermark\":true,\"brand_name\":\"Toonbaazi\",\"brand_name_exact\":true,\"character_canon_match\":true}"
-    ],
-    [
-     "channel-kits/ch3/branding/channel-banner-starlit-alternate.png",
-     "youtube",
-     "banner",
-     "--declared-json",
-     "{\"no_ai_watermark\":true,\"brand_name\":\"Starlit Beyond Orbit\",\"brand_name_exact\":true,\"character_canon_match\":true}"
-    ],
-    [
-     "channel-kits/instagram/branding/profile-picture.png",
-     "instagram",
-     "dp",
-     "--declared-json",
-     "{\"no_ai_watermark\":true,\"brand_name\":\"Memory Flix\",\"brand_name_exact\":true,\"character_canon_match\":true}"
-    ]
-   ]
-  },
-  "empire_premium_grade_gate": {
-   "kind": "elsewhere",
-   "why": "Needs a video file; the A/V job of empire-gate-sweep.yml runs it on each lane's latest video."
-  },
-  "ep01_stage_score": {
-   "args": [
-    [
-     "--verify"
-    ]
-   ]
-  },
-  "exact_head_control_review": {
-   "kind": "tool",
-   "why": "Library module: other scripts import it, it has no check of its own to run."
-  },
-  "facebook_quality_gate": {
-   "args": [
-    [
-     "facebook/production/drafts/FB-FIRST-POST.json"
-    ]
-   ]
-  },
-  "final_output_checklist": {
-   "kind": "elsewhere",
-   "why": "Needs a video file; the A/V job of empire-gate-sweep.yml runs it on each lane's latest video."
-  },
-  "fix_ch3_av_gate": {
-   "kind": "retired",
-   "why": "One-time script tied to one old file; replaced by av_auto_review.py."
-  },
-  "fix_ep01_av_gate": {
-   "kind": "retired",
-   "why": "One-time script tied to one old file; replaced by av_auto_review.py."
-  },
-  "git_transport_preflight": {
-   "kind": "elsewhere",
-   "why": "Needs a pull request's exact commit; control-plane.yml runs it on every pull request."
-  },
-  "hygiene_gate": {
-   "first": true
-  },
-  "instagram_quality_gate": {
-   "args": [
-    [
-     "instagram/production/drafts/IG-DRAFT-001.json"
-    ]
-   ]
-  },
-  "language_reason_gate": {
-   "kind": "elsewhere",
-   "why": "Needs a video file; the A/V job of empire-gate-sweep.yml runs it on each lane's latest video."
-  },
-  "main_scoped_audit": {
-   "kind": "elsewhere",
-   "why": "Needs a pull request's exact commit; control-plane.yml runs it on every pull request."
-  },
-  "mobile_ui_safe_zone_gate": {
-   "args": [
-    [
-     "facebook/production/drafts/FB-FIRST-POST.json"
-    ],
-    [
-     "instagram/production/drafts/IG-DRAFT-001.json"
-    ]
-   ]
-  },
-  "owner_memory_lock": {
-   "args": [
-    [
-     "--verify"
-    ]
-   ]
-  },
-  "owner_publish_lock": {
-   "args": [
-    [
-     "ch1"
-    ],
-    [
-     "ch2"
-    ],
-    [
-     "ch3"
-    ],
-    [
-     "instagram"
-    ],
-    [
-     "facebook"
-    ]
-   ],
-   "exit": 1,
-   "proves": "publishing is refused on all five lanes"
-  },
-  "publish_guard": {
-   "kind": "elsewhere",
-   "why": "Runs inside every publish step; publishing is locked."
-  },
-  "published_content_review": {
-   "kind": "tool",
-   "why": "Library module: other scripts import it, it has no check of its own to run."
-  },
-  "release_gate": {
-   "kind": "elsewhere",
-   "why": "Runs only when a release is asked for (ch2-master-release.yml); publishing is locked."
-  },
-  "render_owner_voice_theme_preview": {
-   "kind": "tool",
-   "why": "Builds a page or picture for review; it decides nothing."
-  },
-  "reviewed_checkout": {
-   "kind": "tool",
-   "why": "Library module: other scripts import it, it has no check of its own to run."
-  },
-  "secret_review_context": {
-   "kind": "tool",
-   "why": "Library module: other scripts import it, it has no check of its own to run."
-  },
-  "secret_review_scope": {
-   "kind": "tool",
-   "why": "Library module: other scripts import it, it has no check of its own to run."
-  },
-  "snapshot_budget_gate": {
-   "first": true
-  },
-  "storage_hygiene_gate": {
-   "first": true
-  },
-  "test_guardian_fixtures": {
-   "kind": "tool",
-   "why": "Test helper; the test suite runs it."
-  },
-  "toonbaazi_channel_lock": {
-   "args": [
-    [
-     "--verify"
-    ]
-   ]
-  },
-  "ultimate_workboard_gate": {
-   "before": [
-    "ultimate_status",
-    "build_ultimate_workboard"
-   ]
-  },
-  "wick_guard": {
-   "kind": "tool",
-   "why": "Library module: other scripts import it, it has no check of its own to run."
+  "schema": "EMPIRE_GATE_SWEEP_RULES_V1",
+  "note": "Every gate, lock and check is found automatically and run without arguments. Only the exceptions are listed here. A script that is not run must say why; 'unwired' counts against all_pass.",
+  "rules": {
+    "audio_intelligibility_gate": {
+      "kind": "elsewhere",
+      "why": "Needs a video file; the A/V job of empire-gate-sweep.yml runs it on each lane's latest video."
+    },
+    "av_auto_review": {
+      "kind": "elsewhere",
+      "why": "Needs a video file; the A/V job of empire-gate-sweep.yml runs it on each lane's latest video."
+    },
+    "av_five_round_review": {
+      "kind": "retired",
+      "why": "One-time script tied to one old file; replaced by av_auto_review.py."
+    },
+    "av_full_video_review_gate": {
+      "kind": "elsewhere",
+      "why": "Needs a video file; the A/V job of empire-gate-sweep.yml runs it on each lane's latest video."
+    },
+    "av_review_agent": {
+      "kind": "elsewhere",
+      "why": "Needs a video file; the A/V job of empire-gate-sweep.yml runs it on each lane's latest video."
+    },
+    "build_active_animatic_review": {
+      "kind": "tool",
+      "why": "Builds a page or picture for review; it decides nothing."
+    },
+    "build_animatic_review": {
+      "kind": "tool",
+      "why": "Builds a page or picture for review; it decides nothing."
+    },
+    "ch1_dispatch_continuity_gate": {
+      "kind": "retired",
+      "why": "Compares two staged journal copies during a CH1 move; no move is planned."
+    },
+    "ch1_telegram_publish_gate": {
+      "kind": "elsewhere",
+      "why": "Reads the owner's Telegram tap; ch1-daily-produce.yml and the approval poller run it."
+    },
+    "ch2_control_gate": {
+      "lock_text": "external_publish_authorized is false",
+      "proves": "CH2 publishing is refused"
+    },
+    "ch2_publish_authority_gate": {
+      "lock_text": "external_publish_authorized is false",
+      "proves": "CH2 publishing is refused"
+    },
+    "ch2_quality_gate_runner": {
+      "kind": "elsewhere",
+      "why": "Takes longer than ten minutes; ch2-daily-produce.yml runs it in full on every CH2 cycle and is red while CH2 is blocked."
+    },
+    "ch2_render_technical_qc": {
+      "kind": "elsewhere",
+      "why": "Needs a rendered video; the CH1, CH3 and Instagram producer lanes run it on every render."
+    },
+    "ch2_telegram_clip_gate": {
+      "kind": "elsewhere",
+      "why": "Sends a sample clip to Telegram; ch2-master-release.yml runs it."
+    },
+    "ch3_fact_check_gate": {
+      "args": [
+        [
+          "ch3/production/daily/CH3-DAILY-LATEST.json"
+        ]
+      ]
+    },
+    "ch3_independent_review_handoff": {
+      "args": [
+        [
+          "ch3/production/daily/CH3-DAILY-LATEST.json"
+        ]
+      ]
+    },
+    "ch3_quality_gate": {
+      "args": [
+        [
+          "ch3/production/daily/CH3-DAILY-LATEST.json"
+        ]
+      ]
+    },
+    "channel_kit_lane_gate": {
+      "args": [
+        [
+          "--channel",
+          "CH2"
+        ],
+        [
+          "--channel",
+          "CH3"
+        ],
+        [
+          "--channel",
+          "Instagram"
+        ],
+        [
+          "--channel",
+          "Facebook"
+        ]
+      ]
+    },
+    "ci_artifact_secret_gate": {
+      "kind": "elsewhere",
+      "why": "Needs a pull request's exact commit; control-plane.yml runs it on every pull request."
+    },
+    "dense_review_grids": {
+      "kind": "tool",
+      "why": "Builds a page or picture for review; it decides nothing."
+    },
+    "dp_banner_gate": {
+      "args": [
+        [
+          "channel1-dark-v3/branding/unfortunately-human-banner-youtube-2560x1440.png",
+          "youtube",
+          "banner",
+          "--declared-json",
+          "{\"no_ai_watermark\":true,\"brand_name\":\"Unfortunately Human\",\"brand_name_exact\":true,\"character_canon_match\":true}"
+        ],
+        [
+          "channel-kits/ch2/branding/channel-banner.png",
+          "youtube",
+          "banner",
+          "--declared-json",
+          "{\"no_ai_watermark\":true,\"brand_name\":\"Toonbaazi\",\"brand_name_exact\":true,\"character_canon_match\":true}"
+        ],
+        [
+          "channel-kits/ch2/branding/profile-picture.png",
+          "youtube",
+          "dp",
+          "--declared-json",
+          "{\"no_ai_watermark\":true,\"brand_name\":\"Toonbaazi\",\"brand_name_exact\":true,\"character_canon_match\":true}"
+        ],
+        [
+          "channel-kits/ch3/branding/channel-banner-starlit-alternate.png",
+          "youtube",
+          "banner",
+          "--declared-json",
+          "{\"no_ai_watermark\":true,\"brand_name\":\"Starlit Beyond Orbit\",\"brand_name_exact\":true,\"character_canon_match\":true}"
+        ],
+        [
+          "channel-kits/instagram/branding/profile-picture.png",
+          "instagram",
+          "dp",
+          "--declared-json",
+          "{\"no_ai_watermark\":true,\"brand_name\":\"Memory Flix\",\"brand_name_exact\":true,\"character_canon_match\":true}"
+        ]
+      ]
+    },
+    "empire_premium_grade_gate": {
+      "kind": "elsewhere",
+      "why": "Needs a video file; the A/V job of empire-gate-sweep.yml runs it on each lane's latest video."
+    },
+    "ep01_stage_score": {
+      "args": [
+        [
+          "--verify"
+        ]
+      ]
+    },
+    "exact_head_control_review": {
+      "kind": "tool",
+      "why": "Library module: other scripts import it, it has no check of its own to run."
+    },
+    "facebook_quality_gate": {
+      "args": [
+        [
+          "facebook/production/drafts/FB-FIRST-POST.json"
+        ]
+      ]
+    },
+    "final_output_checklist": {
+      "kind": "elsewhere",
+      "why": "Needs a video file; the A/V job of empire-gate-sweep.yml runs it on each lane's latest video."
+    },
+    "fix_ch3_av_gate": {
+      "kind": "retired",
+      "why": "One-time script tied to one old file; replaced by av_auto_review.py."
+    },
+    "fix_ep01_av_gate": {
+      "kind": "retired",
+      "why": "One-time script tied to one old file; replaced by av_auto_review.py."
+    },
+    "git_transport_preflight": {
+      "kind": "elsewhere",
+      "why": "Needs a pull request's exact commit; control-plane.yml runs it on every pull request."
+    },
+    "hygiene_gate": {
+      "first": true
+    },
+    "instagram_quality_gate": {
+      "args": [
+        [
+          "instagram/production/drafts/IG-DRAFT-001.json"
+        ]
+      ]
+    },
+    "language_reason_gate": {
+      "kind": "elsewhere",
+      "why": "Needs a video file; the A/V job of empire-gate-sweep.yml runs it on each lane's latest video."
+    },
+    "main_scoped_audit": {
+      "kind": "elsewhere",
+      "why": "Needs a pull request's exact commit; control-plane.yml runs it on every pull request."
+    },
+    "mobile_ui_safe_zone_gate": {
+      "args": [
+        [
+          "facebook/production/drafts/FB-FIRST-POST.json"
+        ],
+        [
+          "instagram/production/drafts/IG-DRAFT-001.json"
+        ]
+      ]
+    },
+    "owner_memory_lock": {
+      "args": [
+        [
+          "--verify"
+        ]
+      ]
+    },
+    "owner_publish_lock": {
+      "args": [
+        [
+          "ch1"
+        ],
+        [
+          "ch2"
+        ],
+        [
+          "ch3"
+        ],
+        [
+          "instagram"
+        ],
+        [
+          "facebook"
+        ]
+      ],
+      "exit": 1,
+      "proves": "publishing is refused on all five lanes"
+    },
+    "publish_guard": {
+      "kind": "elsewhere",
+      "why": "Runs inside every publish step; publishing is locked."
+    },
+    "published_content_review": {
+      "kind": "tool",
+      "why": "Library module: other scripts import it, it has no check of its own to run."
+    },
+    "release_gate": {
+      "kind": "elsewhere",
+      "why": "Runs only when a release is asked for (ch2-master-release.yml); publishing is locked."
+    },
+    "render_owner_voice_theme_preview": {
+      "kind": "tool",
+      "why": "Builds a page or picture for review; it decides nothing."
+    },
+    "reviewed_checkout": {
+      "kind": "tool",
+      "why": "Library module: other scripts import it, it has no check of its own to run."
+    },
+    "secret_review_context": {
+      "kind": "tool",
+      "why": "Library module: other scripts import it, it has no check of its own to run."
+    },
+    "secret_review_scope": {
+      "kind": "tool",
+      "why": "Library module: other scripts import it, it has no check of its own to run."
+    },
+    "snapshot_budget_gate": {
+      "first": true
+    },
+    "storage_hygiene_gate": {
+      "first": true
+    },
+    "test_guardian_fixtures": {
+      "kind": "tool",
+      "why": "Test helper; the test suite runs it."
+    },
+    "toonbaazi_channel_lock": {
+      "args": [
+        [
+          "--verify"
+        ]
+      ]
+    },
+    "ultimate_workboard_gate": {
+      "before": [
+        "ultimate_status",
+        "build_ultimate_workboard"
+      ]
+    },
+    "wick_guard": {
+      "kind": "tool",
+      "why": "Library module: other scripts import it, it has no check of its own to run."
+    },
+    "instagram_slideshow_gate": {
+      "kind": "elsewhere",
+      "why": "Needs a video file; instagram-daily-produce.yml runs it on the rendered reel (with --control) before any publish step."
+    }
   }
- }
 }

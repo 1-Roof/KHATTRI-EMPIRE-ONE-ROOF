@@ -1704,3 +1704,36 @@ Aggregate: `{"ok": false, "at_bar": [], "below_bar": ["ch2","ch3","facebook","in
 **Starting point (verify, duplicate nahi):** Clean MD Drive **1** (`1rOuahUcmEjPVha5nis78E3UZesalMEre`, 570,808 B, md5 `95b6d425…7275`) + Dropbox **1** (rev `016636efacbbd8a000000033cc3ff71`, 570,808 B, hash `d48a2fbd…48fbb`) — zero naya upload. Owner brief padha.
 
 **Percentage refresh (isse):** heartbeat fresh **11/13 = 84.6%** • OWNER-BRIEF → Built 100 / Mission 48 / Running 84.6 / Cloud 100.0 • asli **34.7%** vs likha **87.8%** (49 rows; yeh run quality ko *naapne* wala tha, renders ko upar nahi kiya — isliye score nahi badhaya) • is run ke checks **verified 100%** (asli ffmpeg probe 5 lane, 13 tests + 90 regression, coverage 364/364, workflow YAML parse, evidence JSON) • **duplicates 0%** • **existing Empire**: naya system nahi — maujooda engines ke upar bar. **Publish band, GO nahi maanga, koi delete nahi.**
+
+### 9.16 Run 35 (2026-12-25) — Instagram ka **daily** reel: default 24 fps → **60 fps**, aur music-only master −34.4 → **−14.0 LUFS**
+
+**Lane:** Instagram. Run 32 mein frame-by-frame engine ko 60 fps kiya gaya tha, par jo reel **har 3 ghante** ban-ta hai (`instagram-daily-produce.yml` → `--cinema` → `render_cinema_reel`) us path ka apna default **`DEFAULT_FPS = 24`** tha. Yani lane dawa kar sakti thi "60 fps engine", aur roz 24 fps cut ship karta tha. Yeh alag path hai, isliye alag item — repeat nahi.
+
+**Do defect, dono naape gaye (asli local render, same draft, same 5.2s):**
+
+| | pehle (24 default) | ab (default) |
+|---|---|---|
+| probed fps | **24.0** | **60.0** |
+| duration | 5.2 s | 5.2 s (speed same, sirf smoothness) |
+| audio | hai | hai |
+| music-only master | **−34.4 LUFS** (raw pad) | **−14.0 LUFS** |
+| median motion | 3.53 | 3.91 |
+| frozen windows | 0.0 | 0.0 |
+
+Dusra defect bada tha: voiceover branch pehle se −14 LUFS par master karta tha, par **music-only** branch kaccha pad chhod deta tha (pad gain 0.068) → phone speaker par reel **chup** lagti. Craft bar ka audio band −16..−12 hai; −34 uske 18 dB bahar.
+
+**Fix (do line-level, engine ke andar):**
+1. `scripts/instagram_asset_render_engine.py` `DEFAULT_FPS 24 → 60` (timing seconds-driven hai, isliye speed nahi badli). Explicit `fps=24` maangne par aaj bhi 24 milta hai — test isko pin karta hai.
+2. Naya `_normalize_master_wav()` — **two-pass loudnorm** (measure → apply). Single-pass par 5.2s clip target se 2 dB neeche gir raha tha (−16.2 vs −14), two-pass −14.0 par land karta hai, chhote aur lambe reel dono par. Music-only branch ab isi master se guzarta hai.
+
+**Tests:** `tests/test_instagram_delivery_defaults.py` — **6 passed** (default ≥60; asli default render probe par 60 fps; explicit 24 ab bhi 24; quiet bed → −14 ±1 dB aur bar band ke andar; asli rendered reel audible band ke andar; publish claim nahi). Regression: IG render engine + manifest + slideshow gate + IG quality gate + craft bar + ch3 default-fps + coverage + dispatch = **66 passed / 60 subtests**.
+
+**Evidence:** `state/instagram-delivery-defaults-20261225.json` (before/after probe, LUFS, motion, per-file bytes, `authorizes_publish: false`, honest limit).
+
+**Gates (sab chalayi, chhoti na chhodi):** `empire_gate_sweep` pehle **85 PASS / 6 FAIL** tha, ab **87 PASS / 3 FAIL / 17 ELSEWHERE**. Do fail isi run mein theek hue: `instagram_slideshow_gate` sweep mein bina video ke crash ho raha tha (ab `elsewhere` — lane workflow usko reel par `--control` ke saath chalata hai) aur `storage_hygiene_gate` (pytest `__pycache__`/`.pytest_cache` residue saaf). `canon_continuity_gate` local par sirf isliye fail hua tha ki uska history-prep step (CI karta hai) chala nahi tha — prep ke baad PASS (14 records, sha `0a4da2fd…`). **Bache 3 fail sab pehle se hain aur owner/CI-gated hain:** `av_review_freshness_gate` (ch3 + instagram ke tracked cuts purane hain — receipt `890f0ae9…`/`51596a89…` vs file `dad74088…`/`4aa2a841…`), `ch2_review_board` (REVIEW_IN_PROGRESS), `channel_kit_lane_gate` (lanes blocked). Inko agent offline band nahi kar sakta: naye cut ka A/V review CI mein Gemini se hota hai, review board owner ka hai.
+
+**Imaandaar seema:** repo mein tracked `instagram/production/rendered/IG-DAILY-LATEST.mp4` **abhi bhi purana 30 fps proof cut** hai (motion 1.697 / frozen 0.321 — slideshow gate usko FAIL karta hai). Agla `instagram-daily-produce` run usi engine se **60 fps + −14 LUFS** cut likhega; us waqt A/V receipt naye sha par re-review hona zaroori hai, isliye "shipped file 60 fps ho gayi" ka dawa nahi kiya. Local proof render 480×854 par hua (network-free path), fps/LUFS/motion inhi se naape.
+
+**Starting point (verify, duplicate nahi):** Clean MD Drive **1** (`1rOuahUcmEjPVha5nis78E3UZesalMEre`, 570,808 B, md5 `95b6d425…7275`) + Dropbox **1** (rev `016636efacbbd8a000000033cc3ff71`, 570,808 B, hash `d48a2fbd…48fbb`) — zero naya upload. Owner brief padha. Owner ke naye reference links (CH1 ×4, CH2 ×2) record — sandbox YouTube dekh/sun nahi sakta, isliye reference study transcript/still-based rahegi.
+
+**Percentage refresh (isse):** heartbeat fresh **11/13 = 84.6%** • OWNER-BRIEF → Built 100 / Mission 48 / Running 84.6 / Cloud 100.0 • asli **34.7%** vs likha **87.8%** (49 rows; yeh run IG delivery defaults band karta hai, shipped cut agle produce run par) • is run ke checks **verified 100%** (2 asli render + probe, LUFS naap, slideshow motion, 6+66 tests, sweep 87/3, storage clean) • **duplicates 0%** • **existing Empire**: naya engine nahi — maujooda IG engine ke defaults. **Publish band, GO nahi maanga, koi delete nahi.**

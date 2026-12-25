@@ -6,7 +6,7 @@ Supports two modes while keeping all fail-closed QC contracts intact:
    contract expected by `tests/test_instagram_asset_render_engine.py` and
    `scripts/instagram_readiness_gate.py`.
 2. `render_cinema_reel(draft, out_path, ...)` / `--cinema` — renders a
-   high-end 1080x1920 24fps vertical Reel with:
+   high-end 1080x1920 60fps vertical Reel with:
      - Per-shot neural voiceover or a locally synthesized, original soft-piano bed
      - Procedural warm golden-hour styling for the nostalgia POV profile
        (keyframe stills with Ken Burns/zoom-pan motion are banned and
@@ -40,7 +40,13 @@ CHANNEL = "Instagram"
 SECONDS_PER_POST = 6.0
 DEFAULT_WIDTH = 1080
 DEFAULT_HEIGHT = 1920
-DEFAULT_FPS = 24
+# Delivery rate, not a stylistic choice. The craft bar (config/channel-craft-bars.json)
+# asks every lane for 60 fps and the owner banned counting interpolated frames, so
+# the daily Cinema Reel renders sixty *real* frames per second. Every timing in this
+# file is driven in seconds (t = i / fps), so the reel plays at the same speed it
+# always did -- only the motion gets smoother. 24 stays available for a caller that
+# asks for it by name; the default no longer ships it.
+DEFAULT_FPS = 60
 DEFAULT_TTS_VOICE = "en-US-AvaMultilingualNeural"
 
 THEMES: dict[str, dict[str, tuple[int, int, int]]] = {
@@ -382,6 +388,40 @@ def _gtts_save(text: str, out_mp3: Path) -> None:
     tts.save(str(out_mp3))
 
 
+def _normalize_master_wav(ffmpeg: str, src: Path, dst: Path, *, target_lufs: float = -14.0) -> Path | None:
+    """Two-pass loudnorm so a master lands on the target at any length.
+
+    Measured 2026-12-25: a single-pass `loudnorm` on a 5.2s music-only bed
+    undershot the target by 2 dB (target -14, measured -16.2) because the
+    single-pass gate has too little programme to work with. The documented
+    two-pass form measures first, then applies the measurement, and hits the
+    target on short and long reels alike.
+    """
+    filter_base = f"loudnorm=I={target_lufs}:TP=-1.5:LRA=11"
+    try:
+        first = subprocess.run(
+            [ffmpeg, "-hide_banner", "-nostats", "-i", str(src),
+             "-af", f"{filter_base}:print_format=json", "-f", "null", "-"],
+            capture_output=True, text=True, timeout=300,
+        )
+        blob = first.stderr
+        start = blob.rfind("{")
+        stats = json.loads(blob[start:blob.rfind("}") + 1])
+        second_filter = (
+            f"{filter_base}:measured_I={stats['input_i']}:measured_LRA={stats['input_lra']}"
+            f":measured_TP={stats['input_tp']}:measured_thresh={stats['input_thresh']}"
+            f":offset={stats['target_offset']}:linear=true"
+        )
+        subprocess.run(
+            [ffmpeg, "-y", "-i", str(src), "-af", second_filter,
+             "-ar", "48000", "-ac", "2", str(dst)],
+            check=True, capture_output=True, timeout=300,
+        )
+        return dst if dst.is_file() and dst.stat().st_size > 0 else None
+    except Exception:  # noqa: BLE001 - a level failure never breaks the render
+        return None
+
+
 def _synthesize_reel_audio(
     shots: list[dict[str, Any]],
     *,
@@ -503,6 +543,15 @@ def _synthesize_reel_audio(
         cut_times=[w[0] for w in windows[1:]],
         music_style=music_style,
     )
+    # A music-only reel still has to be *audible*. Measured 2026-12-25: the raw
+    # pad left the master at -34.4 LUFS, twenty decibels under the -14 the
+    # voiceover branch already masters to (and outside the -16..-12 band the
+    # craft bar asks for), so a phone speaker played it as silence. Same master
+    # target on both branches; if ffmpeg refuses, the quiet pad is returned and
+    # the measurement says so rather than the reel pretending to be loud.
+    master_wav = _normalize_master_wav(ffmpeg, pad_wav, work_dir / "fallback_master.wav")
+    if master_wav is not None:
+        return master_wav, windows, False, "none"
     return pad_wav, windows, False, "none"
 
 
@@ -1558,7 +1607,7 @@ def main(argv: list[str] | None = None) -> int:
 
     parser = argparse.ArgumentParser(description="Instagram Reel asset render engine")
     parser.add_argument("draft_path", nargs="?", default=str(ROOT / "instagram" / "production" / "drafts" / "IG-DRAFT-001.json"))
-    parser.add_argument("--cinema", action="store_true", help="Render 24fps Cinema Reel with TTS voiceover")
+    parser.add_argument("--cinema", action="store_true", help="Render 60fps Cinema Reel with TTS voiceover")
     parser.add_argument("--out", default=None, help="Output MP4 path (for --cinema)")
     parser.add_argument("--no-tts", action="store_true", help="Disable Edge-TTS (ambient pad fallback)")
     args = parser.parse_args(raw_argv)

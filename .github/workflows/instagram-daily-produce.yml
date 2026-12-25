@@ -3,7 +3,7 @@ name: Instagram Reels daily autopilot (fail-closed)
 # 24/7 end-to-end Instagram Reels pipeline:
 #   1. instagram_content_pipeline.py --daily (rotates high-CPM topics without repeats)
 #   2. instagram_readiness_gate.py + instagram_quality_gate.py (disclosed AI enforced)
-#   3. instagram_asset_render_engine.py --cinema (1080x1920 24fps + Edge-TTS + kinetic captions)
+#   3. instagram_asset_render_engine.py --cinema (1080x1920 60fps + Edge-TTS + kinetic captions)
 #   4. instagram_graph_publish.py (direct Meta Resumable Upload when authorized)
 
 on:
@@ -202,7 +202,7 @@ jobs:
           python3 scripts/empire_free_gpu_bridge.py --prepare --channel instagram --draft "$DRAFT_PATH" > runtime/instagram-autopilot/gpu-bridge.json
           cat runtime/instagram-autopilot/gpu-bridge.json
 
-      - name: Render 1080x1920 24fps Cinema Reel with neural voiceover (self-heal retry + strict QC + dedup)
+      - name: Render 1080x1920 60fps Cinema Reel with neural voiceover (self-heal retry + strict QC + dedup)
         id: render_dedup
         if: steps.gates.outputs.ready == 'true' && steps.direction.outputs.render_enabled == 'true'
         run: |
