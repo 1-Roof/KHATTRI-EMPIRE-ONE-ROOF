@@ -1375,6 +1375,14 @@ class ScopedMetadataTests(unittest.TestCase):
             'scripts/ch3_independent_review_handoff.py',
             'tests/test_ch3_independent_review_handoff.py',
         }
+        expected_changes |= {
+            # Bootstrap #858: Run 14 Facebook first post.
+            'facebook/production/drafts/FB-FIRST-POST.json',
+            'facebook/production/first-post-manifest.json',
+            'facebook/production/rendered/FB-FIRST-POST.mp4',
+            'facebook/production/rendered/FB-FIRST-POST.srt',
+            'tests/test_facebook_readiness_gate.py',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.
