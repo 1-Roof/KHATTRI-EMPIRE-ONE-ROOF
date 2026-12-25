@@ -54,16 +54,16 @@ CONTROL_PATHS = frozenset({
 # Single-use bootstrap. Only this exact pull_request identity may update scoped
 # controls and the identity-bearing files listed below.
 #
-# Re-pinned for PR #853: FreeAI proof reads the home page for the no-card promise.
+# Re-pinned for PR #854: Honest workboard score, three tool checks, rollback and token plans.
 # No control loosening; publishing stays LOCKED by the owner file.
-BOOTSTRAP_PR = 853
+BOOTSTRAP_PR = 854
 BOOTSTRAP_BRANCH = 'arena/d436ed1d-khattri-empire-one-roof'
-BOOTSTRAP_BASE = '3cab0fc7c8420ec599a2c9da0540ce51f9a0e075'
+BOOTSTRAP_BASE = 'e9b072b091110f1320f7bb7117ddafa451520ca8'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', '1db76ad7a449bd4c26fbb107f831ae67cf79ac88'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '1c71ec577a8423dd26988ad74f9d1f8fecbc6322'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', '042b18e438c1b0e8a1caaabf69773af9dac7ea5c'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', '74e7151144303b5ad379cf9301e58cae9101bf5e'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '42c89b162f3f0134a9c963af5b886845e36c8fe1'),
     'config/scoped-pr-test-support.json': ('100644', 'blob', 'b556f2a04b10fd3220bbd924f8d085065b7292e0'),
 }

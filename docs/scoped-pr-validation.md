@@ -619,3 +619,10 @@ Pinned to PR #853, branch `arena/d436ed1d-khattri-empire-one-roof`, exact base
 `3cab0fc7c8420ec599a2c9da0540ce51f9a0e075`. FreeAI proof reads the home page for the no-card promise.
 It adds 0 scoped path(s): .
 No publish, protected-read or history authority is added.
+
+## Bootstrap #854 — honest workboard and tool checks
+
+Pinned to PR #854, branch `arena/d436ed1d-khattri-empire-one-roof`, exact base
+`e9b072b091110f1320f7bb7117ddafa451520ca8`. Honest workboard score, three tool checks, rollback and token plans.
+It adds 0 scoped path(s): .
+No publish, protected-read or history authority is added.
