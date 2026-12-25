@@ -126,6 +126,40 @@ class ProductionScoreboardTests(unittest.TestCase):
                 self.assertEqual(ch3["only_owner_can_clear"], "agent")
                 self.assertFalse(ch3["publish_authorized"])
 
+    def test_instagram_blocker_follows_produced_evidence_not_static_text(self):
+        def _ig_files(root: Path, *, placeholder: bool, gate: dict | None) -> None:
+            media = root / "instagram" / "production" / "rendered" / "IG-DAILY-LATEST.mp4"
+            media.parent.mkdir(parents=True, exist_ok=True)
+            media.write_bytes(b"fake-render")
+            _write(root / "instagram" / "production" / "drafts" / "IG-DAILY-LATEST.json", {
+                "topic_id": "ig-healing-paperboat-01",
+                "draft_placeholder": placeholder,
+            })
+            if gate is not None:
+                _write(root / "instagram" / "production" / "evidence" / "IG-PAPERBOAT-01-av-gate.json", gate)
+
+        cases = [
+            ("no evidence keeps static text", False, None, None,
+             "independent IG content not produced yet"),
+            ("placeholder draft is not production", True, None, "skip",
+             "independent IG content not produced yet"),
+            ("produced without viewing gate", False, None, "skip",
+             "cleared A/V pass not recorded"),
+            ("produced but viewing failed", False, {"verdict": "FAIL_VIEWING"}, "gate",
+             "A/V viewing failed (sound unheard"),
+        ]
+        for name, placeholder, gate, mode, expected in cases:
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                root = self._root(Path(tmp))
+                if mode is not None:
+                    _ig_files(root, placeholder=placeholder, gate=gate)
+                with mock.patch.object(sb, "_run_ultimate", return_value={}):
+                    score = sb.build(root)
+                ig = next(row for row in score["lanes"] if row["lane"] == "INSTAGRAM")
+                self.assertIn(expected, ig["blocker"])
+                self.assertEqual(ig["only_owner_can_clear"], "agent")
+                self.assertFalse(ig["publish_authorized"])
+
 
 if __name__ == "__main__":
     unittest.main()

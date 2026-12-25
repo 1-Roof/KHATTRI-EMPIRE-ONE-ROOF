@@ -173,6 +173,53 @@ def _ch3_feed_blocker(root: Path) -> str:
             "missing/invalid and independent source/fact-check remain unverified")
 
 
+def _instagram_content_blocker(root: Path) -> str:
+    """Evidence-driven Instagram blocker, checked at build time.
+
+    Same disease as the old CH3 line: the static text claims independent
+    IG content is "not produced yet", but the canonical IG render plus its
+    bound non-placeholder draft are committed proof that production
+    happened. Production is NOT clearance: the A/V viewing gate for this
+    topic verdicts FAIL_VIEWING (sound never heard, reference-match needs
+    work) and the rights ledger is an empty unverified template. When
+    the produced-evidence pair exists, name what really remains;
+    otherwise keep the static text. A FAIL viewing verdict always wins
+    over a recorded pass — a lane needs a cleared pass, not an average.
+    Only the exact canonical candidate names count (the CH2 master rule).
+    """
+    static = LANE_BLOCKERS["instagram"]["blocker"]
+    media = root / "instagram" / "production" / "rendered" / "IG-DAILY-LATEST.mp4"
+    draft_path = root / "instagram" / "production" / "drafts" / "IG-DAILY-LATEST.json"
+    try:
+        if not media.is_file() or media.stat().st_size == 0:
+            return static
+        draft = json.loads(draft_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return static
+    if not isinstance(draft, dict) or draft.get("draft_placeholder") is not False \
+            or not str(draft.get("topic_id") or ""):
+        return static
+    verdicts: list[str] = []
+    evidence_dir = root / "instagram" / "production" / "evidence"
+    gates = sorted(evidence_dir.glob("*-av-gate.json")) if evidence_dir.is_dir() else []
+    for gate in gates:
+        try:
+            data = json.loads(gate.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        verdict = str(data.get("verdict") or "") if isinstance(data, dict) else ""
+        if verdict:
+            verdicts.append(verdict)
+    if "FAIL_VIEWING" in verdicts:
+        return ("independent IG content produced; A/V viewing failed (sound unheard, "
+                "reference-match needs work), rights unverified, publish GO pending")
+    if verdicts:
+        return ("independent IG content produced and A/V viewing recorded; rights "
+                "unverified, publish GO pending")
+    return ("independent IG content produced; cleared A/V pass not recorded, "
+            "rights unverified, publish GO pending")
+
+
 VIDEO_SUFFIXES = (".mp4", ".mov", ".mkv", ".webm")
 
 
@@ -309,6 +356,8 @@ def build(root: Path = ROOT, *, generated_at: str | None = None) -> dict[str, An
         row["only_owner_can_clear"] = extra.get("who", "agent")
         if str(row.get("lane", "")).upper() == "CH3":
             row["blocker"] = _ch3_feed_blocker(root)
+        elif str(row.get("lane", "")).upper() == "INSTAGRAM":
+            row["blocker"] = _instagram_content_blocker(root)
     media = ch2_master_media(root)
     review = ch2_review_counts(root)
     lanes_blocked = blocked_lane_count()
