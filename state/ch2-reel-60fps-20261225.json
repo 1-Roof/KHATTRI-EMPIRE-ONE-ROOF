@@ -1,0 +1,82 @@
+{
+  "schema": "CH2_REEL_60FPS_RECEIPT_V1",
+  "generated_at_utc": "2026-12-25T23:05:00Z",
+  "what": "CH2 got a real 60 fps variety reel and the slideshow problem got measured instead of guessed.",
+  "defects_found": [
+    {
+      "defect": "the tracked CH2 sample was stale at 24 fps",
+      "evidence": "toonbaazi/output/tb-s01e01/tb-s01e01-sample-20s-RELEASE.mp4 probed 24.0 fps / 20.17 s while scripts/ch2_video_assembler.py DEFAULT_FPS = 60",
+      "fix": "re-rendered at 60 fps through the same assembler"
+    },
+    {
+      "defect": "a 35 s sample showed four 10-11 s holds from one scene",
+      "evidence": "--sample-clip --sample-seconds 35 --plan-only: 4 shots, 6.86 cuts/min, 4 keyframes",
+      "fix": "new --sample-shots N: N shots spread across the plan, each an equal slice of --sample-seconds; 12 shots at 35 s -> 20.55 cuts/min, 12 distinct keyframes"
+    }
+  ],
+  "reel": {
+    "path": "toonbaazi/output/tb-s01e01/tb-s01e01-sample-35s-60FPS-REEL.mp4",
+    "shot_ids": [
+      "S01-A",
+      "S02-B",
+      "S03-B",
+      "S04-C",
+      "S06-A",
+      "S07-B",
+      "S08-B",
+      "S09-C",
+      "S11-A",
+      "S12-B",
+      "S13-B",
+      "S14-C"
+    ],
+    "facts": {
+      "fps": 60.0,
+      "duration_seconds": 36.3,
+      "width": 1920,
+      "height": 1080,
+      "has_audio": true,
+      "integrated_lufs": -13.6,
+      "median_motion": 4.292,
+      "p10_motion": 2.71,
+      "frozen_window_ratio": 0.0,
+      "depth_contrast_std": 42.98,
+      "cuts_per_minute": 20.55,
+      "size_mb": 8.22,
+      "motion_verdict": "PASS"
+    },
+    "render": [
+      "PYTHONPATH=. python scripts/ch2_video_assembler.py --sample-clip --sample-seconds 35 --sample-shots 12 --fps 60 --out toonbaazi/output/tb-s01e01/tb-s01e01-sample-35s-60FPS-REEL.mp4",
+      "delivery encode: libx264 crf 26 preset medium, audio copy (14.94 MB -> 8.22 MB), re-measured after the encode"
+    ]
+  },
+  "honest_gap": {
+    "distinct_pictures_at_gate_scale": {
+      "sampled": 36,
+      "distinct_pictures": 5,
+      "threshold": 26.0,
+      "tool": "scripts/ch2_video_assembler._distinct_pictures"
+    },
+    "why": "every scene of tb-s01e01 is the same cafe set, so even twelve different authored keyframes collapse to five distinct pictures once each frame is shrunk to 8x8 grey. The reel is alive (motion PASS, frozen 0.0) but the picture variety is limited by the art, not by the frame rate or the cut rate.",
+    "next_lever": "new sets/angles per scene (art authoring), or accept a single-location limited series and stop calling variety a motion problem"
+  },
+  "why_ch2_is_still_below_bar": {
+    "bar_artifact": "toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
+    "measured": {
+      "fps": 24.0,
+      "duration_seconds": 449.04,
+      "size_mb": 36.63,
+      "cuts_per_minute": 5.61
+    },
+    "blocker": "the bar scores the 449 s EP01 preview. Re-rendering it at 60 fps is a ~2.3 h rebuild that produces roughly 90 MB, and scripts/snapshot_budget_gate.py refuses any changed file over 10,000,000 bytes. A 5:30 episode at 60 fps cannot be both at the bar rate and inside the repo's own size rule; the owner has to choose (split the artifact, or raise the budget for this one file). Nothing was faked to dodge this.",
+    "artifact_is_not_tracked": "git ls-files shows toonbaazi/output only holds evidence JSON, not the mp4s: the preview is produced by the lane (CI), not committed. So the 10 MB rule blocks *committing* a 60 fps rebuild, not producing one in CI; locally the same rebuild is ~2.3 h of render. Either way this sandbox cannot both render and commit it, and faking the bar number was not an option."
+  },
+  "guards": [
+    "tests/test_ch2_sample_reel.py (10 tests: reel plan shape, cut bar, length, plan membership, clamping, delivery rate, tracked reel fps/size/length)"
+  ],
+  "not_claimed": [
+    "no publish: authorizes_publish stays false",
+    "the reel is a review sample, not the episode; the ch2 bar still scores the preview",
+    "no voice was synthesized in this render (audio came from the lane's existing cue mix)"
+  ]
+}

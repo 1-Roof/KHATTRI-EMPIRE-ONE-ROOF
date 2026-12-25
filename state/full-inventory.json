@@ -4947,8 +4947,8 @@
       "status": "LIVE",
       "tests": [
         "test_analytics_import_safety.py",
-        "test_ch3_cinema_fps.py",
-        "test_instagram_rate_and_motion.py"
+        "test_ch2_sample_reel.py",
+        "test_ch3_cinema_fps.py"
       ]
     },
     {

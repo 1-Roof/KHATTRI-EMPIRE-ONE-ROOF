@@ -62,7 +62,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --44 | Least-privilege access | PRESENT_UNVERIFIED | exists: config/owner-publish-lock.json |
 | --45 | Intended-use licence verification | PRESENT_UNVERIFIED | exists: docs/rights/canon.md |
 | --46 | Asset source and rights provenance | PRESENT_UNVERIFIED | exists: docs/rights/ |
-| --47 | Version history and preservation | WORKING | git history intact: d2e7a1bb Register all 46 running channel agents + restore CH3 60 fps (run 40) |
+| --47 | Version history and preservation | WORKING | git history intact: e98aa704 Run 41 gates in the audit doc: suite 5,575 green, sweep 88/3, plus the two suite honesty fixes |
 | --48 | Protection of approved originals | PRESENT_UNVERIFIED | matched 19x e.g. autocut.py:60 |
 | --49 | Copy-based creative work | PRESENT_UNVERIFIED | matched 7x e.g. ch1_ep001_probe.py:2 |
 | --50 | Detection of character/direction drift | PARTIAL | 5 drift/continuity modules; behavioral detection depth UNVERIFIED (T3 lesson applies) |

@@ -390,7 +390,7 @@
       "name": "Version history and preservation",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "git history intact: d2e7a1bb Register all 46 running channel agents + restore CH3 60 fps (run 40)"
+      "evidence": "git history intact: e98aa704 Run 41 gates in the audit doc: suite 5,575 green, sweep 88/3, plus the two suite honesty fixes"
     },
     {
       "checklist": "CHECKLIST-1",

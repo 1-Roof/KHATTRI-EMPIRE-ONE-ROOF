@@ -199,6 +199,7 @@ def build_render_plan(
     *,
     sample_clip: bool = False,
     sample_seconds: int = SAMPLE_CLIP_MAX_SECONDS,
+    sample_shots: int | None = None,
 ) -> dict[str, Any]:
     ep_dir = episode_dir.resolve()
     plan_doc = _load_json(ep_dir / "active-animatic-plan.json")
@@ -243,6 +244,25 @@ def build_render_plan(
     entries: list[dict[str, Any]] = []
     total_dur = 0
 
+    # A showreel sample: N shots spread across the whole episode, each given an
+    # equal slice of the requested seconds. The default sample walks the plan in
+    # order, so a 35s cut showed four 10-11s holds of one scene -- four distinct
+    # pictures, which is exactly the "slideshow" the owner keeps rejecting. This
+    # mode shows the episode's real variety instead, and never invents a shot:
+    # every entry comes from the plan, with its own keyframe and its own cues.
+    plan_shots = list(plan_doc.get("shots") or [])
+    reel_ids: list[str] = []
+    reel_seconds: float | None = None
+    if sample_shots and sample_clip and plan_shots:
+        wanted = max(1, min(int(sample_shots), len(plan_shots)))
+        if wanted == 1:
+            picks = [0]
+        else:
+            step = (len(plan_shots) - 1) / (wanted - 1)
+            picks = sorted({int(round(i * step)) for i in range(wanted)})
+        reel_ids = [str(plan_shots[i].get("id") or f"SHOT-{i}") for i in picks]
+        reel_seconds = float(sample_seconds) / len(reel_ids)
+
     if not sample_clip and title_card_rel and (ROOT / str(title_card_rel)).is_file():
         entries.append(
             {
@@ -270,10 +290,15 @@ def build_render_plan(
         start = int(shot.get("start") or 0)
         end = int(shot.get("end") or start)
         dur = max(1, end - start)
-        if sample_clip and total_dur >= sample_seconds:
-            break
-        if sample_clip and total_dur + dur > sample_seconds:
-            dur = max(1, sample_seconds - total_dur)
+        if reel_ids:
+            if sid not in reel_ids:
+                continue
+            dur = round(max(0.5, float(reel_seconds or 1.0)), 2)
+        else:
+            if sample_clip and total_dur >= sample_seconds:
+                break
+            if sample_clip and total_dur + dur > sample_seconds:
+                dur = max(1, sample_seconds - total_dur)
 
         shot_cues = list(shot.get("cues") or [])
         dialogue_lines: list[dict[str, str]] = []
@@ -313,6 +338,7 @@ def build_render_plan(
         "schema": "CH2_VIDEO_ASSEMBLER_PLAN_V3",
         "episode": str(plan_doc.get("episode") or ep_dir.name),
         "sample_clip_mode": sample_clip,
+        "sample_reel_shots": len(reel_ids) if reel_ids else 0,
         "resolution": f"{DEFAULT_WIDTH}x{DEFAULT_HEIGHT}",
         "fps": DEFAULT_FPS,
         "total_duration_seconds": total_dur,
@@ -1186,6 +1212,7 @@ def render_mp4(
     *,
     sample_clip: bool = False,
     sample_seconds: int = SAMPLE_CLIP_MAX_SECONDS,
+    sample_shots: int | None = None,
     rehearsal_tts: bool = False,
     engine: str = "auto",
     width: int = DEFAULT_WIDTH,
@@ -1201,13 +1228,15 @@ def render_mp4(
             "ok": False,
             "reason": f"animation_engine_unavailable:{exc}",
             "animation_engine": None,
-            "plan": build_render_plan(ep_dir, sample_clip=sample_clip, sample_seconds=sample_seconds),
+            "plan": build_render_plan(ep_dir, sample_clip=sample_clip,
+                                      sample_seconds=sample_seconds, sample_shots=sample_shots),
             "honesty_boundaries": {
                 "claims_rendered_mp4": False,
                 "authorizes_publish": False,
             },
         }
-    plan = build_render_plan(ep_dir, sample_clip=sample_clip, sample_seconds=sample_seconds)
+    plan = build_render_plan(ep_dir, sample_clip=sample_clip, sample_seconds=sample_seconds,
+                             sample_shots=sample_shots)
     full_plan = build_render_plan(ep_dir, sample_clip=False) if sample_clip else plan
     ffmpeg = _ffmpeg_exe()
     if not ffmpeg:
@@ -1667,6 +1696,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--episode", default=DEFAULT_EPISODE)
     parser.add_argument("--sample-clip", action="store_true", help="Assemble short sample clip only")
     parser.add_argument("--sample-seconds", type=int, default=SAMPLE_CLIP_MAX_SECONDS, help="Target sample clip duration in seconds")
+    parser.add_argument("--sample-shots", type=int, default=None,
+                        help="With --sample-clip: show this many shots spread across the episode, each an "
+                             "equal slice of --sample-seconds (a variety showreel, not the episode)")
     parser.add_argument("--fps", type=int, default=DEFAULT_FPS, help="Target render FPS (default 60, the channel craft bar)")
     parser.add_argument("--rehearsal-tts", action="store_true", help="Use edge-tts rehearsal fallback for unrecorded cues")
     parser.add_argument(
@@ -1685,7 +1717,9 @@ def main(argv: list[str] | None = None) -> int:
         plan = (
             plan_expanded_cuts(ep_dir)
             if args.expanded
-            else build_render_plan(ep_dir, sample_clip=args.sample_clip, sample_seconds=args.sample_seconds)
+            else build_render_plan(ep_dir, sample_clip=args.sample_clip,
+                                   sample_seconds=args.sample_seconds,
+                                   sample_shots=args.sample_shots)
         )
         print(json.dumps(plan, indent=2))
         return 0
@@ -1702,6 +1736,7 @@ def main(argv: list[str] | None = None) -> int:
         out,
         sample_clip=args.sample_clip,
         sample_seconds=args.sample_seconds,
+        sample_shots=args.sample_shots,
         rehearsal_tts=args.rehearsal_tts,
         engine=args.engine,
         fps=max(8, int(args.fps)),

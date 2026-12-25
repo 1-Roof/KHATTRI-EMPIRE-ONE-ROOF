@@ -1949,3 +1949,33 @@ Yani CH2 **code se nahi, evidence se** band hai: teen gate, teeno owner/human. I
 **Suite ke do imaandaar fix (is run mein milay):** `tests/test_ultimate_workboard.py` ka era map ab **(38 stale / 48 fresh)** pair cover karta hai — sandbox mein 6-hourly CI receipt expire hone se status 38 aata hai, board 48 (fresh era); dono ek hi era hain, aur koi teesra number fail karega. `tests/test_owner_pairing.py` mein `bridge_pair` ka argparse refusal ab crash (`SystemExit: 2`) nahi, **data** (rc + stderr) banta hai.
 
 📊 Note: git history is shallow in a fresh sandbox; `git fetch --unshallow` ke bina `test_ci_checkout_scope` aur `test_recovery_delta_gate` fail hote hain (woh `INITIAL_HEAD` ke commits maangte hain) — ye environment ki baat hai, code ki nahi.
+
+---
+
+## 9.23 — Run 42 (2026-12-25): CH2 ka 60 fps variety reel + slideshow ka asli measurement
+
+**Owner ka pending item:** CH2 "slideshow jaisa" lagta hai — ab gina hua, andaaza nahi.
+
+**Do defect mile:**
+1. **Tracked CH2 sample stale tha** — `tb-s01e01-sample-20s-RELEASE.mp4` **24 fps / 20.17 s** jabki assembler ka `DEFAULT_FPS = 60` (IG wali hi bug).
+2. **35 s sample mein sirf 4 shots** — `--sample-clip --sample-seconds 35` plan ko order mein chalta tha, isliye 35 s mein **chaar 10-11 s holds** = **6.86 cuts/min, 4 keyframes**.
+
+**Fix:** naya `--sample-shots N` — poore episode se N shots, har ek ko `sample_seconds/N` hissa; har shot plan se hi aata hai (apna keyframe + apne cues), kuch invent nahi hota. 12 shots @35 s → **20.55 cuts/min, 12 distinct keyframes**.
+
+| measured (new reel) | value |
+|---|---|
+| fps | **60.0** |
+| duration | 36.3 s |
+| cuts/min | **20.55** |
+| median_motion / p10 | **4.292 / 2.71** (verdict **PASS**) |
+| frozen windows | **0.0** |
+| LUFS | −13.6 |
+| size | **8.22 MB** (14.94 MB se crf 26 delivery encode; encode ke baad dobara maapa) |
+
+**Asli baat (chhupayi nahi):** 12 alag authored keyframes bhi gate ke apne 8×8 grey scale par **5 distinct pictures** hi dete hain — kyunki poori EP01 **ek hi café set** hai. Yani variety ki deewar **art** hai, frame rate ya cut rate nahi. Reel zinda hai (motion PASS, frozen 0.0) par visual variety set ki kami se limited hai.
+
+**CH2 ab bhi bar se neeche kyun hai (asli blocker, measure kiya):** bar `tb-s01e01-EP01-PREVIEW-RELEASE.mp4` ko score karta hai (ye file **tracked nahi** — `git ls-files toonbaazi/output` sirf evidence JSON rakhta hai, video lane/CI banati hai) — woh **449 s / 24 fps / 36.63 MB / 5.61 cuts/min** hai. 60 fps rebuild ≈ **2.3 ghante** aur ≈ **90 MB**, aur repo ka apna `snapshot_budget_gate` kisi bhi badle hue file ko **10,000,000 bytes** se bada hone nahi deta. 5:30 episode 60 fps par = bar rate + repo budget dono ek saath possible nahi. Owner ko chunna hoga (artifact split, ya is ek file ke liye budget), aur maine number forge karke isse dodge nahi kiya.
+
+**Guards:** `tests/test_ch2_sample_reel.py` — 10 tests (reel plan shape, cut bar, length, plan membership, clamping, delivery rate, tracked reel fps/size/length; aur ye bhi ki 35 s reel episode-length window ko satisfy **na** kare).
+
+**Evidence:** `state/ch2-reel-60fps-20261225.json`.
