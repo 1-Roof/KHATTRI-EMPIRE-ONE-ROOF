@@ -51,11 +51,14 @@ class VoiceAuditionRegistryTests(unittest.TestCase):
                 )
                 self.assertEqual(report["takes_verified"], 0)
 
-    def test_current_registry_preserves_identity_truth_without_audio_claim(self):
+    def test_current_registry_preserves_identity_truth_with_bound_professor_audition(
+        self,
+    ):
         report, fail = evaluate(ROOT)
         self.assertFalse(fail)
-        self.assertEqual(report["state"], "FULL_CAST_IDENTITY_LOCK_AUDITIONS_PENDING")
-        self.assertEqual(report["takes_present"], 0)
+        self.assertEqual(report["state"], "AUDITIONS_VERIFIED")
+        self.assertEqual(report["takes_present"], 1)
+        self.assertEqual(report["takes_verified"], 1)
         self.assertEqual(report["verified_exact_take_roles"], [])
         self.assertEqual(report["roles"]["GOLU"], "OWNER_CONFIRMED_LOCKED")
         self.assertEqual(report["roles"]["KHATTRI"], "OWNER_CONFIRMED_LOCKED")
@@ -71,6 +74,16 @@ class VoiceAuditionRegistryTests(unittest.TestCase):
         )
         self.assertIn("full cast identity is locked", registry["truth"])
         self.assertIn("Exact takes and rights remain pending", registry["truth"])
+        # The single bound take is the locked PROFESSOR audition recording:
+        # identity-selected only, rights/consent unverified, and it does not
+        # claim the role's exact_take_id (exact takes stay pending).
+        take = registry["takes"][0]
+        self.assertEqual(take["role"], "PROFESSOR")
+        self.assertEqual(take["voice_id"], "voice-08")
+        self.assertEqual(take["owner_decision"], "IDENTITY_SELECTED")
+        self.assertEqual(take["consent_state"], "UNVERIFIED")
+        self.assertEqual(take["commercial_rights_state"], "UNVERIFIED")
+        self.assertIsNone(registry["roles"]["PROFESSOR"]["exact_take_id"])
 
     def fixture(self, temp, voice="voice-12"):
         root = Path(temp)
@@ -123,6 +136,39 @@ class VoiceAuditionRegistryTests(unittest.TestCase):
     def test_rejected_auto_voice_cannot_enter_registry(self):
         with tempfile.TemporaryDirectory() as temp:
             root = self.fixture(temp, voice="voice-06")
+            report, fail = evaluate(root)
+        self.assertTrue(any("rejected voice invalid" in x for x in fail))
+        self.assertEqual(report["state"], "BLOCKED")
+
+    def test_locked_ai_tts_identity_take_allowed_but_other_rejected_ids_blocked(
+        self,
+    ):
+        # PROFESSOR voice-08 sits in the legacy rejected list, which belongs
+        # to an earlier audition round's numbering space. As the role's
+        # locked AI-TTS identity it may be registered; any other rejected
+        # id for that same role stays invalid.
+        with tempfile.TemporaryDirectory() as temp:
+            root = self.fixture(temp)
+            p = (
+                root
+                / "toonbaazi/production/episodes/tb-s01e01/voice-audition-registry.json"
+            )
+            reg = json.loads(p.read_text())
+            reg["takes"][0].update(role="PROFESSOR", voice_id="voice-08")
+            p.write_text(json.dumps(reg))
+            report, fail = evaluate(root)
+        self.assertFalse(fail)
+        self.assertEqual(report["state"], "AUDITIONS_VERIFIED")
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = self.fixture(temp)
+            p = (
+                root
+                / "toonbaazi/production/episodes/tb-s01e01/voice-audition-registry.json"
+            )
+            reg = json.loads(p.read_text())
+            reg["takes"][0].update(role="PROFESSOR", voice_id="voice-06")
+            p.write_text(json.dumps(reg))
             report, fail = evaluate(root)
         self.assertTrue(any("rejected voice invalid" in x for x in fail))
         self.assertEqual(report["state"], "BLOCKED")

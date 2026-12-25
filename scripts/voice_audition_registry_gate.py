@@ -167,12 +167,24 @@ def evaluate(root: Path = ROOT) -> tuple[dict, list[str]]:
             fail.append(f"take {i} id missing or duplicate")
         else:
             seen.add(tid)
+        # The flat REJECTED list belongs to an earlier audition round's
+        # numbering space (see registry rejected_voice_ids_note). A take
+        # using a role's locked AI-TTS identity (PROFESSOR voice-08) gets
+        # the same exception the identity check above applies; any other
+        # rejected id — including a different rejected id for that same
+        # AI role — stays invalid.
+        locked_ai_identity = (
+            isinstance(role, str)
+            and roles.get(role, {}).get("voice_source") == "AI_TTS_GENERATED"
+            and isinstance(voice, str)
+            and voice == roles.get(role, {}).get("identity_voice_id")
+        )
         if (
             not isinstance(role, str)
             or role not in ROLES
             or not isinstance(voice, str)
             or not voice.strip()
-            or voice in REJECTED
+            or (voice in REJECTED and not locked_ai_identity)
         ):
             fail.append(f"take {i} role or rejected voice invalid")
         if (
