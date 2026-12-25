@@ -639,6 +639,7 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     # Bootstrap #857: Run 13 CH3 handoff wired.
     'scripts/ch3_independent_review_handoff.py',
     'tests/test_ch3_independent_review_handoff.py',    'docs/EMPIRE-AUDIT-STATUS.md',
+    'scripts/public_private_boundary_audit.py',
 
 })
 
@@ -1463,7 +1464,8 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'tests/test_facebook_readiness_gate.py',
     # Bootstrap #857: Run 13 CH3 handoff wired.
     'scripts/ch3_independent_review_handoff.py',
-    'tests/test_ch3_independent_review_handoff.py',
+    'tests/test_ch3_independent_review_handoff.py',    'scripts/public_private_boundary_audit.py',
+
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.
