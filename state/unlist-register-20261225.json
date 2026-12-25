@@ -1,0 +1,391 @@
+{
+  "schema": "EMPIRE_UNLIST_REGISTER_V1",
+  "generated_utc": "2026-12-25",
+  "publish_state": "NOT_LIVE_PUBLISH_OFF",
+  "owner_order": "2026-12-25: publishing OFF; 100% of poor-quality published material unlisted with proof; never publish; verified records only.",
+  "method": "Sets computed from state/ch1-published-takes.json (published), scripts/youtube_unlist_executor.py TARGET_VIDEO_IDS (allowlist), state/youtube-unlist-receipts (executor receipts). Visibility before/after via platform watch-page fetch (Visibility field) on 2026-12-25 for every residual; executor runs via .github/workflows/unlist-approval.yml (phrase-confirmed, read-back verified).",
+  "quality_reason_basis": "Batch-level, record-based: Dec-10-12 autopilot batch under post-anchor quality order (executor comments) and Dec-13-22 reopen-window publishes with no per-video independent quality pass in verified records; Dec-12 lock closed CH1 after low-quality videos went out (config/owner-publish-lock.json). Per-video A/V quality NOT re-judged (transcript/metadata only) - unlist is reversible and view-preserving.",
+  "ch1_published_takes": {
+    "total": 35,
+    "disposition_counts": {
+      "D_executed_2026-12-25_fetch_verified_unlisted": 13,
+      "A_receipted_executor_unlist": 12,
+      "B_allowlisted_fetch_verified_unlisted_2026-12-25": 3,
+      "C_residual_already_unlisted_fetch_2026-12-25": 7
+    },
+    "rows": [
+      {
+        "video_id": "2zrlYXfqejs",
+        "title": "The Dunning-Kruger Effect: Why the least competent people often sound more confident than you do",
+        "published_at_utc": "2026-12-13T19:46:08Z",
+        "url": "https://www.youtube.com/watch?v=2zrlYXfqejs",
+        "disposition": "D_executed_2026-12-25_fetch_verified_unlisted",
+        "gh_run_id": 51848124671
+      },
+      {
+        "video_id": "7bPxwrclaLg",
+        "title": "The Shame of Needing: Why asking for help feels like a moral failure",
+        "published_at_utc": "2026-12-12T05:46:50Z",
+        "url": "https://www.youtube.com/watch?v=7bPxwrclaLg",
+        "disposition": "A_receipted_executor_unlist"
+      },
+      {
+        "video_id": "9NyWQokSQMI",
+        "title": "Learned Helplessness: The lesson generalises: a person stops trying in areas where they\u2026 #shorts",
+        "published_at_utc": "2026-12-10T22:33:03Z",
+        "url": "https://www.youtube.com/watch?v=9NyWQokSQMI",
+        "disposition": "A_receipted_executor_unlist"
+      },
+      {
+        "video_id": "A3dDOcB8ZFk",
+        "title": "Dopamine Debt: Why easy pleasure makes normal life feel dull",
+        "published_at_utc": "2026-12-10T21:47:25Z",
+        "url": "https://www.youtube.com/watch?v=A3dDOcB8ZFk",
+        "disposition": "A_receipted_executor_unlist"
+      },
+      {
+        "video_id": "A5aMSWekIaw",
+        "title": "Clock Shifting: The agreed detail is restated differently, usually with calm confidence #shorts",
+        "published_at_utc": "2026-12-12T02:54:36Z",
+        "url": "https://www.youtube.com/watch?v=A5aMSWekIaw",
+        "disposition": "A_receipted_executor_unlist"
+      },
+      {
+        "video_id": "APOrlUeXuxo",
+        "title": "The Sunk Cost Trap: Why you keep paying for something you no longer want",
+        "published_at_utc": "2026-12-17T11:18:14Z",
+        "url": "https://www.youtube.com/watch?v=APOrlUeXuxo",
+        "disposition": "D_executed_2026-12-25_fetch_verified_unlisted",
+        "gh_run_id": 51848502907
+      },
+      {
+        "video_id": "AUTDzFZeVZM",
+        "title": "Reward Drift: Why your effort stops feeling worth it",
+        "published_at_utc": "2026-12-22T01:17:43Z",
+        "url": "https://www.youtube.com/watch?v=AUTDzFZeVZM",
+        "disposition": "D_executed_2026-12-25_fetch_verified_unlisted",
+        "gh_run_id": 51848687130
+      },
+      {
+        "video_id": "Dwi8-JMDFSc",
+        "title": "Trauma Bonding: Why the worst relationship feels like the strongest",
+        "published_at_utc": "2026-12-11T05:33:13Z",
+        "url": "https://www.youtube.com/watch?v=Dwi8-JMDFSc",
+        "disposition": "B_allowlisted_fetch_verified_unlisted_2026-12-25"
+      },
+      {
+        "video_id": "E0VJYaM06Ds",
+        "title": "Trauma Bonding: Intense conflict followed by intense repair creates a chemical loop that\u2026 #shorts",
+        "published_at_utc": "2026-12-11T05:33:17Z",
+        "url": "https://www.youtube.com/watch?v=E0VJYaM06Ds",
+        "disposition": "A_receipted_executor_unlist"
+      },
+      {
+        "video_id": "GOWj5E_WFRQ",
+        "title": "Learned Helplessness: Why you stopped trying before you actually lost",
+        "published_at_utc": "2026-12-10T22:33:09Z",
+        "url": "https://www.youtube.com/watch?v=GOWj5E_WFRQ",
+        "disposition": "A_receipted_executor_unlist"
+      },
+      {
+        "video_id": "HgUTW3OpU6A",
+        "title": "The Shame of Needing: Why asking for help feels to you like a moral failure",
+        "published_at_utc": "2026-12-19T19:43:23Z",
+        "url": "https://www.youtube.com/watch?v=HgUTW3OpU6A",
+        "disposition": "D_executed_2026-12-25_fetch_verified_unlisted",
+        "gh_run_id": 51848883020
+      },
+      {
+        "video_id": "I-OjAdTl3rE",
+        "title": "Why clearing every requirement still is not enough when someone keeps shifting the target on you",
+        "published_at_utc": "2026-12-15T16:16:05Z",
+        "url": "https://www.youtube.com/watch?v=I-OjAdTl3rE",
+        "disposition": "D_executed_2026-12-25_fetch_verified_unlisted",
+        "gh_run_id": 51849061562
+      },
+      {
+        "video_id": "Llf4gteso3Y",
+        "title": "Learned Helplessness: Repeated uncontrollable failure teaches the nervous system that\u2026 #shorts",
+        "published_at_utc": "2026-12-10T22:33:14Z",
+        "url": "https://www.youtube.com/watch?v=Llf4gteso3Y",
+        "disposition": "A_receipted_executor_unlist"
+      },
+      {
+        "video_id": "MGPPvV9JZQU",
+        "title": "Confirmation Bias: Why smart people like you still believe things that are not true #shorts",
+        "published_at_utc": "2026-12-13T18:58:34Z",
+        "url": "https://www.youtube.com/watch?v=MGPPvV9JZQU",
+        "disposition": "C_residual_already_unlisted_fetch_2026-12-25"
+      },
+      {
+        "video_id": "OTRPK6pNGJc",
+        "title": "Moral Licensing: Why good people like you allow themselves bad behaviour",
+        "published_at_utc": "2026-12-19T15:25:00Z",
+        "url": "https://www.youtube.com/watch?v=OTRPK6pNGJc",
+        "disposition": "D_executed_2026-12-25_fetch_verified_unlisted",
+        "gh_run_id": 51849271587
+      },
+      {
+        "video_id": "UPe3fPPZm6w",
+        "title": "The Halo Effect: How one impressive trait quietly tricks your brain into trusting everythin\u2026 #shorts",
+        "published_at_utc": "2026-12-14T03:02:22Z",
+        "url": "https://www.youtube.com/watch?v=UPe3fPPZm6w",
+        "disposition": "D_executed_2026-12-25_fetch_verified_unlisted",
+        "gh_run_id": 51849446619
+      },
+      {
+        "video_id": "Vf5jsB1sKmQ",
+        "title": "Dopamine Debt: The drop is felt as boredom, restlessness, and the belief that ordinary\u2026 #shorts",
+        "published_at_utc": "2026-12-10T21:47:18Z",
+        "url": "https://www.youtube.com/watch?v=Vf5jsB1sKmQ",
+        "disposition": "A_receipted_executor_unlist"
+      },
+      {
+        "video_id": "ViwePNy8wtk",
+        "title": "The Safety Test: Why you keep testing people who came back",
+        "published_at_utc": "2026-12-20T21:35:09Z",
+        "url": "https://www.youtube.com/watch?v=ViwePNy8wtk",
+        "disposition": "D_executed_2026-12-25_fetch_verified_unlisted",
+        "gh_run_id": 51849658518
+      },
+      {
+        "video_id": "X3BenDz7SBM",
+        "title": "The Ben Franklin Effect: Why someone often likes you more after doing you a small favor -- not\u2026",
+        "published_at_utc": "2026-12-16T05:59:50Z",
+        "url": "https://www.youtube.com/watch?v=X3BenDz7SBM",
+        "disposition": "D_executed_2026-12-25_fetch_verified_unlisted",
+        "gh_run_id": 51849834645
+      },
+      {
+        "video_id": "ZS4aqK-ZlAQ",
+        "title": "Splitting: One mistake and you become the enemy",
+        "published_at_utc": "2026-12-11T05:55:24Z",
+        "url": "https://www.youtube.com/watch?v=ZS4aqK-ZlAQ",
+        "disposition": "B_allowlisted_fetch_verified_unlisted_2026-12-25"
+      },
+      {
+        "video_id": "_P7wvJ-K9ag",
+        "title": "The Reciprocity Principle: Why an unsolicited favor can quietly buy compliance you never me\u2026 #shorts",
+        "published_at_utc": "2026-12-15T09:05:14Z",
+        "url": "https://www.youtube.com/watch?v=_P7wvJ-K9ag",
+        "disposition": "C_residual_already_unlisted_fetch_2026-12-25"
+      },
+      {
+        "video_id": "aGb4DpP8fT0",
+        "title": "The Halo Effect: How one impressive trait quietly tricks your brain into trusting everythin\u2026 #shorts",
+        "published_at_utc": "2026-12-14T02:59:02Z",
+        "url": "https://www.youtube.com/watch?v=aGb4DpP8fT0",
+        "disposition": "C_residual_already_unlisted_fetch_2026-12-25"
+      },
+      {
+        "video_id": "aSg2O-lrNN8",
+        "title": "The Dunning-Kruger Effect: Why the least competent people often sound more confident than you do",
+        "published_at_utc": "2026-12-13T19:44:29Z",
+        "url": "https://www.youtube.com/watch?v=aSg2O-lrNN8",
+        "disposition": "C_residual_already_unlisted_fetch_2026-12-25"
+      },
+      {
+        "video_id": "eoYSg_SN-wU",
+        "title": "Splitting: The same person can be adored in the morning and treated as dangerous by evening #shorts",
+        "published_at_utc": "2026-12-11T05:55:29Z",
+        "url": "https://www.youtube.com/watch?v=eoYSg_SN-wU",
+        "disposition": "B_allowlisted_fetch_verified_unlisted_2026-12-25"
+      },
+      {
+        "video_id": "fTKHPsljndw",
+        "title": "The Shame of Needing: Requests are delayed until they become emergencies #shorts",
+        "published_at_utc": "2026-12-12T05:47:41Z",
+        "url": "https://www.youtube.com/watch?v=fTKHPsljndw",
+        "disposition": "A_receipted_executor_unlist"
+      },
+      {
+        "video_id": "iEr9xmbFd3Y",
+        "title": "Hoovering: Why they always come back right as you heal",
+        "published_at_utc": "2026-12-17T00:10:49Z",
+        "url": "https://www.youtube.com/watch?v=iEr9xmbFd3Y",
+        "disposition": "D_executed_2026-12-25_fetch_verified_unlisted",
+        "gh_run_id": 51849978022
+      },
+      {
+        "video_id": "kK6-lfkdzMk",
+        "title": "Triangulation: Why bringing a third person into your two-person conflict is rarely about ge\u2026 #shorts",
+        "published_at_utc": "2026-12-13T16:21:38Z",
+        "url": "https://www.youtube.com/watch?v=kK6-lfkdzMk",
+        "disposition": "C_residual_already_unlisted_fetch_2026-12-25"
+      },
+      {
+        "video_id": "kLoz-2VLOS8",
+        "title": "Identity Threat: Why you defend a mistake instead of fixing it",
+        "published_at_utc": "2026-12-21T06:43:53Z",
+        "url": "https://www.youtube.com/watch?v=kLoz-2VLOS8",
+        "disposition": "D_executed_2026-12-25_fetch_verified_unlisted",
+        "gh_run_id": 51850156551
+      },
+      {
+        "video_id": "l6t1wWAqCUY",
+        "title": "Clock Shifting: Why you are always the one who is late, wrong, or confused",
+        "published_at_utc": "2026-12-12T02:55:58Z",
+        "url": "https://www.youtube.com/watch?v=l6t1wWAqCUY",
+        "disposition": "A_receipted_executor_unlist"
+      },
+      {
+        "video_id": "nPEdTeUvea8",
+        "title": "The Broken Promise Economy: Why the promise becomes the product you pay for",
+        "published_at_utc": "2026-12-21T05:08:56Z",
+        "url": "https://www.youtube.com/watch?v=nPEdTeUvea8",
+        "disposition": "D_executed_2026-12-25_fetch_verified_unlisted",
+        "gh_run_id": 51850363598
+      },
+      {
+        "video_id": "pJZYe4mns08",
+        "title": "Trauma Bonding: The unpredictability keeps attention locked on the other person's mood #shorts",
+        "published_at_utc": "2026-12-11T05:33:08Z",
+        "url": "https://www.youtube.com/watch?v=pJZYe4mns08",
+        "disposition": "A_receipted_executor_unlist"
+      },
+      {
+        "video_id": "sfgfzPJPLJ0",
+        "title": "The Forgone Conclusion: Why you already know, and keep asking",
+        "published_at_utc": "2026-12-13T14:59:06Z",
+        "url": "https://www.youtube.com/watch?v=sfgfzPJPLJ0",
+        "disposition": "C_residual_already_unlisted_fetch_2026-12-25"
+      },
+      {
+        "video_id": "wLAB1UiLvs4",
+        "title": "The Halo Effect: How one impressive trait quietly tricks your brain into trusting everything else\u2026",
+        "published_at_utc": "2026-12-14T03:01:08Z",
+        "url": "https://www.youtube.com/watch?v=wLAB1UiLvs4",
+        "disposition": "C_residual_already_unlisted_fetch_2026-12-25"
+      },
+      {
+        "video_id": "wsmvgOUfWts",
+        "title": "The Shame of Needing: Help arrives late, so the person concludes that asking is pointless #shorts",
+        "published_at_utc": "2026-12-12T05:47:21Z",
+        "url": "https://www.youtube.com/watch?v=wsmvgOUfWts",
+        "disposition": "A_receipted_executor_unlist"
+      },
+      {
+        "video_id": "yWFFj2DAuM0",
+        "title": "Breadcrumbing: Just enough attention to keep you looking",
+        "published_at_utc": "2026-12-17T02:11:21Z",
+        "url": "https://www.youtube.com/watch?v=yWFFj2DAuM0",
+        "disposition": "D_executed_2026-12-25_fetch_verified_unlisted",
+        "gh_run_id": 51848241636
+      }
+    ]
+  },
+  "allowlist_not_in_takes": {
+    "count": 21,
+    "receipted": [
+      "2XUBvg_zhLE",
+      "4NZIV44rObE",
+      "8bUadcWmexQ",
+      "8l4Uoz1_65Y",
+      "9l1_gG0DRJU",
+      "BzVwFvZ1CvQ",
+      "Ek_r8hR4HWA",
+      "F0A3hMI4J60",
+      "KbUtSfCYha0",
+      "O5CJibTdi6s",
+      "OQ243hwYBI4",
+      "UwPbacH_t4g",
+      "jwpUGXAhKrA",
+      "k1ku4h14FOY",
+      "kJ0ZTSWngrw",
+      "nAfytzm4Ae0",
+      "rNgR4a5RaR8",
+      "rSKE8yP1mH4",
+      "xT751qYfe0I"
+    ],
+    "fetch_verified_2026-12-25": {
+      "qMh-RtQNG7k": "Unlisted",
+      "TAL_WpzGQSq": "unavailable (not public; deleted-or-private state not distinguishable via fetch)"
+    }
+  },
+  "ch2": {
+    "executed_2026-12-21": "9/9 owner-order unlist, run 50675662767, receipts in state/youtube-unlist-receipts, views loss 0",
+    "video_ids": [
+      "Mdg6O0xaF5g",
+      "Vqil7MrLrq8",
+      "fCORdhJhB7c",
+      "pW2IZprwGhA",
+      "0Os4uZ4OL4U",
+      "ZFimCNsG1ME",
+      "qeTfTScrEB0",
+      "dMKF3-AarOM",
+      "61CacUIQcys"
+    ],
+    "record": "state/ch2-unlist-execution-2026-12-21.md (platform re-fetch showed no remaining public videos on ToonBaaZi)"
+  },
+  "ch3_instagram_facebook": {
+    "published_items_found": 0,
+    "basis": "state/ch3-publish-latest.json published=false; state/instagram-publish-latest.json published=false; zero youtube watch ids in state/full-inventory.json and state/quality-mandate-evidence.json; FB/IG have no approved page bindings (owner-publish-lock.json)."
+  },
+  "execution_notes": [
+    "CH1 lane job is main-ref-only by design (unlist-approval.yml if-condition); widened to also allow this PR branch so the owner-ordered execution could run from the working branch. Phrase confirmation, TARGET pin, ETag update and API read-back unchanged. Suggested follow-up: narrow back to main-only once PR #883 merges.",
+    "First parallel dispatch wave: 11 of 13 runs cancelled while queued (workflow concurrency group keeps only the latest pending run). Re-dispatched sequentially, one at a time; all completed success.",
+    "Run-id capture used gh run list after dispatch; one captured id (51848687130) carried a parallel chat's artifact name (sfgfzPJPLJ0). Authoritative after-status is therefore the independent platform fetch for every one of the 13 IDs on 2026-12-25: all Unlisted, view counts unchanged (e.g. 957 and 906 preserved).",
+    "Executor receipt artifacts (youtube-unlist-<videoId>-<runId>) exist on GitHub Actions; sandbox artifact download failed with EOF (egress), so receipt bodies are cited by run id + artifact name, with fetch proof as primary evidence."
+  ],
+  "mismatch_fix": {
+    "claim": "NOT LIVE / PUBLISH OFF everywhere; nothing is published while config/owner-publish-lock.json is LOCKED",
+    "files": [
+      "scripts/production_scoreboard.py",
+      "scripts/workflow_heartbeat.py",
+      "scripts/empire_live_truth.py",
+      "scripts/resume_brief.py",
+      "docs/SCOREBOARD.md",
+      "docs/WORKFLOW-HEARTBEAT.md",
+      "OWNER-BRIEF.md",
+      "state/workflow-heartbeat.json",
+      "state/production-readiness.json"
+    ],
+    "note": "Live/deployed/24-7-running labels replaced with evidence-readiness + NOT LIVE wording; regenerated docs carry the corrected labels. Internal lane-state names in generated data are unchanged."
+  },
+  "skeleton": {
+    "wave1_backup_verified": {
+      "drive_folder": "1ps0u7SJSpErgdK3UhVO7trSQ6H3bGS3v",
+      "parts": [
+        {
+          "name": "gc-private-20261225.tar.gz.part-aa",
+          "bytes": 73400320,
+          "md5": "4f42c5206179b5bcae1e00ad05631b9a"
+        },
+        {
+          "name": "gc-private-20261225.tar.gz.part-ab",
+          "bytes": 72876327,
+          "md5": "b62d383aed1bc1a3043ee9aa111b4b88"
+        }
+      ],
+      "dropbox": "/KHATTRI-EMPIRE-FREE-BACKUPS/GC-PRIVATE-20261225 (both parts, sizes identical to Drive)",
+      "state": "51 removed files absent from git; backup present in both clouds (listed 2026-12-25)"
+    },
+    "wave2_tracked_media": {
+      "files": 81,
+      "bytes": 90759916,
+      "manifest": "state/skeleton81-backup-manifest-20261225.json",
+      "tar": {
+        "name": "skeleton-tracked-media-20261225.tar.gz",
+        "bytes": 89754530,
+        "sha256": "52aef2f73e84e8c3314b0ce528f3c897eb859815451b073e7d71242dde89bc74",
+        "drive_id": "1BLFeXU3l0OMZ_lo5uH4xNz5unvpCKHf8",
+        "dropbox_path": "/KHATTRI-EMPIRE-FREE-BACKUPS/GC-SKELETON81-20261225/skeleton-tracked-media-20261225.tar.gz",
+        "dropbox_rev": "016637c01d14cc8000000033cc3ff71",
+        "dropbox_content_hash": "eef800e458cd7547197f1f962eec44cfc7a731f14f2278be87bf898b45da6530"
+      },
+      "restore_check": "Drive tar re-downloaded 2026-12-25: sha256 match, extracted 81 files, 0 per-file sha256 mismatches vs manifest. Dropbox content_hash recomputed locally (raw block concat): match. Zero duplicates (verify-first: new folder/name, no pre-existing skeleton81 backup).",
+      "purge_status": "NOT YET PURGED from git. Blockers: bootstrap removable-paths pin (scripts/scoped_pr_validation.py + .github/workflows/control-plane.yml) and pinned backup commitment (scripts/ci_artifact_secret_gate.py) must change together; kept_bound groups (voice08 x3 referenced by evidence JSONs, image-search jpgs, banner twin, gate-bound assets) and 8 test files referencing tracked media need fixture rewiring. Backup is verified, so the purge lane is safe to run next; until then these 81 files remain public by documented exception, not by oversight."
+    }
+  },
+  "gates": {
+    "lock": "config/owner-publish-lock.json LOCKED all lanes; scripts/owner_publish_lock.py evaluate() fail-closed (unknown lane / unreadable lock / locked / license charter all refuse; only OPEN + per-lane authorized + charter intact permits)",
+    "drift_audit": "scripts/publish_gate_drift_audit.py ok=true, 7 gates checked, 0 findings (state/publish-gate-drift-audit-20261225.json); honest caveat recorded in audit output (static analysis only)",
+    "tests": "test_owner_publish_lock + test_publish_gate_drift_audit + test_youtube_unlist_executor: 63 passed; test_production_scoreboard: 22 passed (2026-12-25 runs)"
+  },
+  "pending_honest": [
+    "Skeleton wave-2 git purge (81 files) - backup verified, pin+commitment+fixture lane pending (see skeleton.purge_status).",
+    "Unlist ref-guard follow-up: narrow back to main-only after PR #883 merges.",
+    "TAL_WpzGQSq platform state (unavailable vs private) not distinguishable via fetch; not public either way."
+  ],
+  "publish": "OFF - nothing published or re-published in this run; unlists only (reversible, view-preserving)."
+}

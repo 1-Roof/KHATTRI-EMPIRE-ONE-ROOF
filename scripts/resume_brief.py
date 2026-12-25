@@ -121,8 +121,8 @@ def render() -> str:
         "|---|---|---|",
         f"| 🏗️ Built | **{pct(n['built'])}** | code, tests, gates ready? |",
         f"| 🎯 Mission | **{pct(n['mission'])}** | is the business goal reached? |",
-        f"| ⚡ Running 24/7 (workflows) | **{pct(n['cloud_lanes_24h'])}** | do lanes run without the laptop? |",
-        f"| ☁️ Cloud service image | **{pct(n['cloud_service'])}** | is the deployed container current? |",
+        f"| ⚡ Lane readiness (workflows) — NOT LIVE (publish OFF) | **{pct(n['cloud_lanes_24h'])}** | do lanes run without the laptop? |",
+        f"| ☁️ Cloud service image | **{pct(n['cloud_service'])}** | is the cloud service image current? (service check only — NOT LIVE / publish OFF) |",
         "",
         "Built-vs-running is not a contradiction: one counts code that exists, the other counts "
         "work that actually happened without you. **The running numbers are the honest ones.**",

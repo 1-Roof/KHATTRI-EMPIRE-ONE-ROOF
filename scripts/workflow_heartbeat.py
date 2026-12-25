@@ -9,7 +9,7 @@ lanes, using evidence that already exists in the repo:
   * its last run succeeded                           -> proven
   * a fresh state file or receipt from that lane     -> proven again
 
-A lane is LIVE only when wired AND its last recorded run passed AND its state
+A lane counts as evidence-ready (NOT LIVE) only when wired AND its last recorded run passed AND its state
 file is fresh. Anything less is reported as WIRED-IDLE or BLOCKED. No
 optimism, no rounding up.
 
@@ -188,8 +188,8 @@ def render(doc: dict) -> str:
         f"Generated `{doc['generated_at_utc']}`  ·  "
         f"**{doc['lanes_passed']}/{doc['lanes_total']} lanes with fresh evidence (NOT LIVE — publish OFF) = {doc['percent']}%**",
         "",
-        "A lane is LIVE only if its scheduled workflow exists **and** its own state file is "
-        "fresher than 24 hours. Scheduled but silent is not live.",
+        "A lane counts as evidence-ready (NOT LIVE — publish OFF) only if its scheduled workflow exists **and** its own state file is "
+        "fresher than 24 hours. Scheduled but silent is not ready. Nothing here is published or live.",
         "",
         "| Lane | Status | Last evidence |",
         "|---|---|---|",

@@ -1,0 +1,413 @@
+{
+ "schema": "SKELETON_TRACKED_MEDIA_BACKUP_V1",
+ "source_commit": "2826c816",
+ "files": [
+  {
+   "path": "ch3/assets/plates/climate_ocean.jpg",
+   "bytes": 391864,
+   "sha256": "2c788be368c996f852649fbabbe40309379c521b74beddfe44f47913c088c116"
+  },
+  {
+   "path": "ch3/assets/plates/data_desk.jpg",
+   "bytes": 308010,
+   "sha256": "e6feb4ada7e01aedf3b3c5ed53080b3c5099ea6bc59c318b14500fae00838ecd"
+  },
+  {
+   "path": "ch3/assets/plates/earth_orbit.jpg",
+   "bytes": 389945,
+   "sha256": "3f90d3e361cd07e3d22087b8bbefb0323043effb4b3e4fc366c3ffadd76bfddb"
+  },
+  {
+   "path": "ch3/assets/plates/galaxy.jpg",
+   "bytes": 580472,
+   "sha256": "932c9e73e8fe2de6a1c17e675a535e00064d050d314b68f33e585bf14116bbbc"
+  },
+  {
+   "path": "ch3/assets/plates/mars.jpg",
+   "bytes": 459951,
+   "sha256": "327e8fbc42fba6329a3c54056af5e13b544f087c6d40075d0774eb7e92ac5ca7"
+  },
+  {
+   "path": "ch3/assets/plates/mission_control.jpg",
+   "bytes": 268566,
+   "sha256": "6f24589683888403142751fede291978bb7be677cd08a5090bd60ccf8eb866ec"
+  },
+  {
+   "path": "ch3/assets/plates/moon_base.jpg",
+   "bytes": 432832,
+   "sha256": "9116ebb0e346adfa790c6aca5f837fdd070176c076394a14ae440df82a763fe2"
+  },
+  {
+   "path": "ch3/assets/plates/rocket_launch.jpg",
+   "bytes": 392256,
+   "sha256": "bba68cc25dc84d53a5f6dbeb2edcb2ada286b2f40f2b2acae845eb6e03eda653"
+  },
+  {
+   "path": "ch3/assets/plates/science_lab.jpg",
+   "bytes": 318329,
+   "sha256": "73520a79d42f149f5b02fd405f36ffe8439ffd8f9f667e22653e04d171af454a"
+  },
+  {
+   "path": "ch3/assets/plates/server_room.jpg",
+   "bytes": 399336,
+   "sha256": "2281153f2d35529b99542d459fae19189d603f09463c37f5dc981470eed57bbb"
+  },
+  {
+   "path": "ch3/production/rendered/CH3-DAILY-LATEST.mp4",
+   "bytes": 1063979,
+   "sha256": "dad74088057673dfc1db05e30d70ef89317c91aeb7c7f80e4fe099f9abc0d2a4"
+  },
+  {
+   "path": "channel-kits/ch2/branding/channel-banner.png",
+   "bytes": 273685,
+   "sha256": "3215154b855c628571bb8e0cd02b0cc759ed961b7b21568e7da9e27a150bee85"
+  },
+  {
+   "path": "channel-kits/ch2/branding/profile-picture.png",
+   "bytes": 159584,
+   "sha256": "572c6e67c7b58be02b8fa3880906c9e83ad974365f684c921465f2bde99a7ebd"
+  },
+  {
+   "path": "channel-kits/ch3/branding/channel-banner-starlit-alternate.png",
+   "bytes": 305637,
+   "sha256": "fc55d7a8f44e7b77e09c27bbba8e166c56f69b66ba7c47ab2b60e1e352bc5446"
+  },
+  {
+   "path": "channel-kits/ch3/branding/channel-banner.png",
+   "bytes": 1685740,
+   "sha256": "00b440bbdb215c53526b4f3ec8be7d233f017828ac9bc9805b7bd82a1cda96ff"
+  },
+  {
+   "path": "channel-kits/ch3/branding/profile-picture-starlit-alternate.png",
+   "bytes": 179414,
+   "sha256": "792b3c39aab5374aee81b9d925937109290ee18b61aa9f28507e02c5090e4fda"
+  },
+  {
+   "path": "channel-kits/ch3/branding/profile-picture.png",
+   "bytes": 1179358,
+   "sha256": "9d2ab71950e0f184daf3bbe52e02017c99c9246aeb718fd6f3c3a709b6c739ab"
+  },
+  {
+   "path": "channel-kits/facebook/branding/channel-banner.png",
+   "bytes": 285786,
+   "sha256": "c06f46b4920ccd0425a0119ba9562decbfc4e041010784192438e902be92e9ec"
+  },
+  {
+   "path": "channel-kits/facebook/branding/profile-picture.png",
+   "bytes": 172713,
+   "sha256": "5efc88fdd8eabd8be8fec6fcf3ba3b859dc3e90982588166f856c1a2f1c47cab"
+  },
+  {
+   "path": "channel-kits/instagram/branding/profile-picture.png",
+   "bytes": 1136672,
+   "sha256": "755fda2d4048aafa32c4e891540464d90fd09f2eb625dc5fec36622a2ae03254"
+  },
+  {
+   "path": "channel1-dark-v3/branding/unfortunately-human-banner-youtube-2560x1440.png",
+   "bytes": 2762315,
+   "sha256": "46c73407544fbbc582385189c00412d20fdd0fbe1d5ecf8037238f9719e7bab7"
+  },
+  {
+   "path": "channel1-dark-v3/branding/unfortunately-human-banner.png",
+   "bytes": 2795426,
+   "sha256": "0734c9b3f0c14b241ea31645501c57d37e30df24f13116c509622f322b31c87c"
+  },
+  {
+   "path": "channel1-dark-v3/branding/unfortunately-human-profile-800.png",
+   "bytes": 905146,
+   "sha256": "64ba36581ac9e131abc93ee9d2fd500b729c89f3f12c445225753f218378bb86"
+  },
+  {
+   "path": "channel1-dark-v3/branding/unfortunately-human-profile.png",
+   "bytes": 2502816,
+   "sha256": "4f3e0823eb82d280b1cf80dca03f6ab45c773477ca6654b09af7af01b2b0068c"
+  },
+  {
+   "path": "facebook/production/rendered/FB-FIRST-POST.mp4",
+   "bytes": 1783767,
+   "sha256": "c7a30554c96ff7ad6be6e338b287242a03576a321192912510c1093d8bd9d36a"
+  },
+  {
+   "path": "image-search/hardtoonz-animation-character-design-sty-1.jpg",
+   "bytes": 25174,
+   "sha256": "a281ac3c419b2555f5b7226d44d95830d4cfae98d4673408adbf1af862f00ab9"
+  },
+  {
+   "path": "image-search/not-your-type-animation-youtube-channel--1.jpg",
+   "bytes": 11530,
+   "sha256": "e6c624ca322321728023c2df96599c29f8949ade1d9a4b0834fc8dc315b5fa3a"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-healing-paperboat-01/a1.jpg",
+   "bytes": 342260,
+   "sha256": "e7fecbad40604dbb92e4f7aa558ce21c663537bbb95951b9d40c4e817b4716ce"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-healing-paperboat-01/a2.jpg",
+   "bytes": 232889,
+   "sha256": "32dad13569a1cf96afe3c9cbe19ab4dbf2c54ba29cce2b0ceb500eafd8e98419"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-healing-paperboat-01/a3.jpg",
+   "bytes": 241302,
+   "sha256": "5190c96fb65952659ed05d986fd680fb9273e76ffeef891d9a5f4e0e7e876f3a"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-healing-paperboat-01/a4.jpg",
+   "bytes": 238034,
+   "sha256": "5658e71a21b8cb96fae42c34883a33621bd491ced0649e05a817a5172fe5d9b3"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-healing-paperboat-01/b1.jpg",
+   "bytes": 565108,
+   "sha256": "3e68cec02a69c51f9f9284d50ca9bc43c6efe742e15575daf787a3f1ed2de6a9"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-healing-paperboat-01/b2.jpg",
+   "bytes": 394488,
+   "sha256": "2d70e394f49d8e44b320b9caed88ee8080b8d1fe3e863adcfe361e181b4cb33e"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-healing-paperboat-01/b3.jpg",
+   "bytes": 419008,
+   "sha256": "b17563f052db4fa0b8256b212e256128f275bf37108a65418306cd254df764fc"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-healing-paperboat-01/b4.jpg",
+   "bytes": 391278,
+   "sha256": "ee16f0ffee737f97433d4b7eb02001f42fb91ffbc3729e1aa853b69118dda93a"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-nostalgia-powercut-01/d1.mp3",
+   "bytes": 18199,
+   "sha256": "c07ca8c17915987de390896adf96f97295612181041c06ba4397c96a12c7cbea"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-nostalgia-powercut-01/d2.mp3",
+   "bytes": 17154,
+   "sha256": "6f480cb8434c865065b8c266e72b0b653b4305094a18e815ce9f4da6c27d8395"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-nostalgia-powercut-01/d3.mp3",
+   "bytes": 20289,
+   "sha256": "1093ecad3314cd1a5f805e0ab95e15eecad30ffbdc284f90463645aa8fd2ad3c"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-nostalgia-powercut-01/s1.jpg",
+   "bytes": 277365,
+   "sha256": "7a7e9cf2150ea39e6e98d0b7a6298b96e5ee53eb8f8d82075fbff1e964249b78"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-nostalgia-powercut-01/s2.jpg",
+   "bytes": 317073,
+   "sha256": "1546e857c8cc0741cbfda132358f1f56d006f5fa53998e9562adfbd3b86db86d"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-nostalgia-powercut-01/s3.jpg",
+   "bytes": 256803,
+   "sha256": "e073bedb89da5f6e00fa355d97a4736bce37accfc4b279b31b833b38b659b334"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-nostalgia-powercut-01/s4.jpg",
+   "bytes": 354242,
+   "sha256": "4b0168b95b6cc803ea5aaf1fae159afae8f01828221ff28535b7ae83e23b9182"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-nostalgia-powercut-01/s5.jpg",
+   "bytes": 361812,
+   "sha256": "8a07b0ab924034179af1c0fd5fd4ff67567df54239571bb05ef9af9c96a93d54"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-relation-lastseat-01/d1.mp3",
+   "bytes": 13183,
+   "sha256": "4bf7068767b68c7d4356e03eeec357628a08f3124ac52a6bb134298dcfda645f"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-relation-lastseat-01/d2.mp3",
+   "bytes": 23423,
+   "sha256": "7ba6b7dcbc791912e7b3a7ac2ac4fbf805c726a114b998ab82d9a2b0ccd91da5"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-relation-lastseat-01/d3.mp3",
+   "bytes": 23423,
+   "sha256": "d1bc3ca3523e8f9a14f6f18db140e900110f92325b6fcd3c9fe27407ff3bb437"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-relation-lastseat-01/s1.jpg",
+   "bytes": 227258,
+   "sha256": "dc46fb446c232f60b4d3e699aceb9613a8dcbb39f244eb6aacce79b05c7417ef"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-relation-lastseat-01/s2.jpg",
+   "bytes": 247134,
+   "sha256": "70d3d6328157a47a2422096fad769c7378b706608f40f0f6f589f3868fac206c"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-relation-lastseat-01/s3.jpg",
+   "bytes": 275987,
+   "sha256": "04f7f1974f7fbbf1f4ab580034f2e11c4ef0edff6f6745b7b3a7fe2266c9a6a5"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-relation-lastseat-01/s4.jpg",
+   "bytes": 229256,
+   "sha256": "f922a87156d0ad3c5406fddfc3e2c56e67337f5e1fe0be1d88b99f39038cf231"
+  },
+  {
+   "path": "instagram/production/keyframes/ig-relation-lastseat-01/s5.jpg",
+   "bytes": 267901,
+   "sha256": "40715d848a8e3d9fc923d4ed5aab61f41be943610d96d72da833d47542488f8d"
+  },
+  {
+   "path": "instagram/production/rendered/IG-DAILY-LATEST.mp4",
+   "bytes": 1523638,
+   "sha256": "4aa2a8413a9ef08c3e71f28ef29752223090f364a31d69843631c08f45cfcc5e"
+  },
+  {
+   "path": "proposed-banners/deeptrace-premium-banner.png",
+   "bytes": 1685740,
+   "sha256": "00b440bbdb215c53526b4f3ec8be7d233f017828ac9bc9805b7bd82a1cda96ff"
+  },
+  {
+   "path": "samples/owner-voice-theme-side-by-side.png",
+   "bytes": 123114,
+   "sha256": "b45431bb07c1397b3ca0b21229dc8d65a6e461e69a450dd7e55d3b2b3a458511"
+  },
+  {
+   "path": "state/ch1-frame-evidence/strip-1.jpg",
+   "bytes": 18030,
+   "sha256": "6e2623e8292f7586e3f02377cb4b13576e022c116d69b5ae36158deed81eeab4"
+  },
+  {
+   "path": "state/ch1-frame-evidence/strip-2.jpg",
+   "bytes": 45406,
+   "sha256": "0ad28e9ce54df1618256c77f3e690d51473184d81e2c9d832b8efe7debdb5961"
+  },
+  {
+   "path": "state/ch1-frame-evidence/strip-3.jpg",
+   "bytes": 50233,
+   "sha256": "9395dcc6ef36b65682c38e91cdb49f5b4b30385d4b20375cbd0d9dac4ac36576"
+  },
+  {
+   "path": "state/ch3-frame-evidence/latest.jpg",
+   "bytes": 86545,
+   "sha256": "7da81af0dead27a44a6b3bff22095145c77a6b8b92b49566252d8cca402b56f7"
+  },
+  {
+   "path": "state/ch3-frame-evidence/source-first-frame.jpg",
+   "bytes": 181499,
+   "sha256": "a5df41e5edeaf37c375844a3d7997d635197f51a7d87820b39d01bd0e9e6bb66"
+  },
+  {
+   "path": "toonbaazi/branding/toonbaazi-banner.png",
+   "bytes": 8759536,
+   "sha256": "9374d8f298cfbd33f8b04c009766e6bff566f061856c9009bc58c35ced8a8a1a"
+  },
+  {
+   "path": "toonbaazi/branding/toonbaazi-profile.png",
+   "bytes": 2710774,
+   "sha256": "7cae31e844798dd88667bc96ddec791932fa75cd06c361f3eb34ffcd55577365"
+  },
+  {
+   "path": "toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
+   "bytes": 36626993,
+   "sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f"
+  },
+  {
+   "path": "toonbaazi/output/tb-s01e01/tb-s01e01-sample-20s-RELEASE.mp4",
+   "bytes": 10089558,
+   "sha256": "dc41ac6e8a0ac2ab4969aacc92808fe9cbb0b7a1bb36c6e4d24d3bcc78703590"
+  },
+  {
+   "path": "toonbaazi/output/tb-s01e01/voice-auditions/PROFESSOR-voice08-audition.mp3",
+   "bytes": 49581,
+   "sha256": "c2a0539ae5e0a2aefc2e7dd0f50d93ef2530dd54fc9813970fd45b2dc51e7c09"
+  },
+  {
+   "path": "toonbaazi/production/episodes/tb-s01e01/table-read-samples/S01-001.mp3",
+   "bytes": 19149,
+   "sha256": "4d4bb8d8745c37d5fb54e139f65fd52c76ed1dc62cb4cd03ddb767681387edd3"
+  },
+  {
+   "path": "toonbaazi/production/episodes/tb-s01e01/table-read-samples/S02-003.mp3",
+   "bytes": 3021,
+   "sha256": "aaf6ab44be8711762aa5babd4994db14d8b7f54e5d59ca485319aaeddf5b14a6"
+  },
+  {
+   "path": "toonbaazi/production/episodes/tb-s01e01/table-read-samples/S02-004.mp3",
+   "bytes": 3405,
+   "sha256": "d9dfa2f0de0dec45885234a3ece41586ab76827440e16c11e1c901a3847255e1"
+  },
+  {
+   "path": "toonbaazi/production/episodes/tb-s01e01/table-read-samples/S03-001.mp3",
+   "bytes": 2637,
+   "sha256": "c68dd0cbdfc90439494bc254a42ec0927ceccb95b738e2e9bc117de1219da6cd"
+  },
+  {
+   "path": "toonbaazi/production/episodes/tb-s01e01/table-read-samples/S03-005.mp3",
+   "bytes": 9261,
+   "sha256": "61ac0c54e14f163a47a081c50e0c00ec23138a739f19f5670f260ef8fc341b7a"
+  },
+  {
+   "path": "toonbaazi/production/episodes/tb-s01e01/table-read-samples/S08-001.mp3",
+   "bytes": 13869,
+   "sha256": "ce67a51108028c74fb6b66ef9b2c0469d90b5883058c47788dcf72b5e0b25618"
+  },
+  {
+   "path": "toonbaazi/production/episodes/tb-s01e01/table-read-samples/S11-001.mp3",
+   "bytes": 27981,
+   "sha256": "2ba32907982ba7eb327b4efae3971bd84bfcabab6f2380a7416c1374d1739bf6"
+  },
+  {
+   "path": "toonbaazi/production/episodes/tb-s01e01/table-read-samples/S11-003.mp3",
+   "bytes": 30861,
+   "sha256": "e3a5c5d4b308afadbd04fb4090e91e686cf7ce5df7d8b7320841f531224fc1b7"
+  },
+  {
+   "path": "toonbaazi/production/episodes/tb-s01e01/voice-auditions/PROFESSOR-voice02-audition.mp3",
+   "bytes": 152364,
+   "sha256": "7772caa7f3f7f1ed673e42e85deaabfafcce401ddf888d28332d9409c78045b7"
+  },
+  {
+   "path": "toonbaazi/production/episodes/tb-s01e01/voice-auditions/PROFESSOR-voice03-audition.mp3",
+   "bytes": 57069,
+   "sha256": "85cecf159b2620540e7e5b8b2d4c435eb3083c798284ef97f5a0f30ad886f1a3"
+  },
+  {
+   "path": "toonbaazi/production/episodes/tb-s01e01/voice-auditions/PROFESSOR-voice04-audition.mp3",
+   "bytes": 95103,
+   "sha256": "b643f48334ddac5afa445e152072ad995e93df26b89b3ca2ebfc989662becf7c"
+  },
+  {
+   "path": "toonbaazi/production/episodes/tb-s01e01/voice-auditions/PROFESSOR-voice05-audition.mp3",
+   "bytes": 120599,
+   "sha256": "4272d4798199bbd1b89465de81f753180311aed376f1b5faa3d6ee6af93f8815"
+  },
+  {
+   "path": "toonbaazi/production/episodes/tb-s01e01/voice-auditions/PROFESSOR-voice08-audition.mp3",
+   "bytes": 49581,
+   "sha256": "c2a0539ae5e0a2aefc2e7dd0f50d93ef2530dd54fc9813970fd45b2dc51e7c09"
+  },
+  {
+   "path": "toonbaazi/production/episodes/tb-s01e01/voice-references/GOLU-voice22-locked.mp3",
+   "bytes": 300346,
+   "sha256": "615c3453ac8a95e27bb1dcc433cb7d030c861dda6c26a9a3260ddaf87de82273"
+  },
+  {
+   "path": "toonbaazi/production/episodes/tb-s01e01/voice-references/KHATTRI-voice25-locked.mp3",
+   "bytes": 302227,
+   "sha256": "6e690f11b895d0ed0c8cb79ecad0a1f044aaede75d924a7df5dd1fbb1cdec64b"
+  },
+  {
+   "path": "toonbaazi/production/episodes/tb-s01e01/voice-references/PROFESSOR-voice08-locked.mp3",
+   "bytes": 49581,
+   "sha256": "c2a0539ae5e0a2aefc2e7dd0f50d93ef2530dd54fc9813970fd45b2dc51e7c09"
+  },
+  {
+   "path": "toonbaazi/production/episodes/tb-s01e01/voice-references/ROCKY-voice55-locked.mp3",
+   "bytes": 647043,
+   "sha256": "c57c6de1e244fbe96d2029235e4d001edc4ca807b26494641ba40bcac226c469"
+  }
+ ],
+ "file_count": 81,
+ "total_bytes": 90759916
+}
