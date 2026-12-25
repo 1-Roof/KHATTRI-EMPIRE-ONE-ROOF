@@ -2408,6 +2408,17 @@ class ScopedMetadataTests(unittest.TestCase):
             'toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4',
             'toonbaazi/output/tb-s01e01/tb-s01e01-sample-20s-RELEASE.mp4',
             'facebook/production/rendered/FB-FIRST-POST.mp4',
+            'image-search/hardtoonz-animation-character-design-sty-1.jpg',
+            'image-search/not-your-type-animation-youtube-channel--1.jpg',
+            'samples/owner-voice-theme-side-by-side.png',
+            'toonbaazi/production/episodes/tb-s01e01/voice-auditions/PROFESSOR-voice02-audition.mp3',
+            'toonbaazi/production/episodes/tb-s01e01/voice-auditions/PROFESSOR-voice03-audition.mp3',
+            'toonbaazi/production/episodes/tb-s01e01/voice-auditions/PROFESSOR-voice04-audition.mp3',
+            'toonbaazi/production/episodes/tb-s01e01/voice-auditions/PROFESSOR-voice05-audition.mp3',
+            'toonbaazi/production/episodes/tb-s01e01/voice-references/GOLU-voice22-locked.mp3',
+            'toonbaazi/production/episodes/tb-s01e01/voice-references/KHATTRI-voice25-locked.mp3',
+            'toonbaazi/production/episodes/tb-s01e01/voice-references/PROFESSOR-voice08-locked.mp3',
+            'toonbaazi/production/episodes/tb-s01e01/voice-references/ROCKY-voice55-locked.mp3',
         }))
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.
