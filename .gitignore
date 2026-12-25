@@ -81,6 +81,8 @@ live-readiness.json
 !.claude/skills/empire/
 !.claude/skills/ponytail/
 !.claude/skills/humanizer/
+!.claude/skills/ch2-anime-fight-direction/
+!.claude/skills/faceless-story-hooks/
 
 # Session-scratch and local-only material: investigation notes, the
 # owner-actions tracker, regenerable render keyframes, sample pulls and

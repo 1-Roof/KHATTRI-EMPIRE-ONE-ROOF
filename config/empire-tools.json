@@ -470,6 +470,22 @@
       "pin": "1.11.7",
       "sha256": "b8188deb7f65b1297570bfff213e8e891538895ecf7719018e89810132c7372f",
       "proof": true
+    },
+    {
+      "id": "freeai",
+      "name": "FreeAI coding agent (388 model listings, 63 providers)",
+      "status": "available",
+      "why": "free and no card, unlimited after a free sign-in; but its API needs the owner's own account token and some free providers may train on prompts, so scheduled agents do not call it, and no secret or private prompt ever goes to it",
+      "licence": "free tier; each provider's own terms apply",
+      "proof": true
+    },
+    {
+      "id": "digen",
+      "name": "Digen AI video agent and its Open Skills",
+      "status": "refused",
+      "why": "the skill texts are public and their techniques are adapted into Empire's own local skills, but running them on Digen costs credits after the signup allowance and free exports carry a watermark with no commercial rights, so no Empire video is made there",
+      "licence": "platform terms: free exports watermarked, no commercial rights",
+      "proof": false
     }
   ]
 }
