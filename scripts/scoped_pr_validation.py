@@ -54,16 +54,16 @@ CONTROL_PATHS = frozenset({
 # Single-use bootstrap. Only this exact pull_request identity may update scoped
 # controls and the identity-bearing files listed below.
 #
-# Re-pinned for PR #849: The canon gate reads past commits that do not hold the registry.
+# Re-pinned for PR #850: Thumbnail lock, red-video isolation and a private home for publish records.
 # No control loosening; publishing stays LOCKED by the owner file.
-BOOTSTRAP_PR = 849
+BOOTSTRAP_PR = 850
 BOOTSTRAP_BRANCH = 'arena/d436ed1d-khattri-empire-one-roof'
-BOOTSTRAP_BASE = '7d7f807406aaf97c68de63340cf44ba65a5ec779'
+BOOTSTRAP_BASE = 'a8d7477bee7efc99b4b4df44f958ab5bbc39bf8e'
 BOOTSTRAP_BASE_CONTROL_BLOBS = {
-    '.github/workflows/control-plane.yml': ('100644', 'blob', 'ce7abbf88113683014fa3f40077459bfe181fca2'),
+    '.github/workflows/control-plane.yml': ('100644', 'blob', '4f632b045f8cba5676f14a4e408f29a112279820'),
     '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
     '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-    'scripts/scoped_pr_validation.py': ('100644', 'blob', '2d27b1f3523c55418c1a01ead0650f87be30810a'),
+    'scripts/scoped_pr_validation.py': ('100644', 'blob', 'd86569ecca3d05e5151f6d41b9a7895bd334958c'),
     'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '42c89b162f3f0134a9c963af5b886845e36c8fe1'),
     'config/scoped-pr-test-support.json': ('100644', 'blob', 'b556f2a04b10fd3220bbd924f8d085065b7292e0'),
 }
@@ -606,6 +606,9 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     # Bootstrap #849: the canon gate.
     'scripts/canon_continuity_gate.py',
     'tests/test_canon_continuity_gate.py',
+    # Bootstrap #850: thumbnail lock and the private ledger.
+    'scripts/channel_thumbnail_toolkit.py',
+    'tests/test_channel_thumbnail_toolkit.py',
 })
 
 # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
@@ -1378,6 +1381,9 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     # Bootstrap #849: the canon gate.
     'scripts/canon_continuity_gate.py',
     'tests/test_canon_continuity_gate.py',
+    # Bootstrap #850: thumbnail lock and the private ledger.
+    'scripts/channel_thumbnail_toolkit.py',
+    'tests/test_channel_thumbnail_toolkit.py',
 })
 # Names are used only for tree metadata and absence/alias checks, not for blob
 # reads. Unknown historical aliases cannot be ruled out by this list.

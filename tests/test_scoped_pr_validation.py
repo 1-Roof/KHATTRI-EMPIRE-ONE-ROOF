@@ -1342,6 +1342,11 @@ class ScopedMetadataTests(unittest.TestCase):
             'scripts/canon_continuity_gate.py',
             'tests/test_canon_continuity_gate.py',
         }
+        expected_changes |= {
+            # Bootstrap #850: thumbnail lock and the private ledger.
+            'scripts/channel_thumbnail_toolkit.py',
+            'tests/test_channel_thumbnail_toolkit.py',
+        }
         self.assertEqual(scoped.BOOTSTRAP_ALLOWED_CHANGES, expected_changes)
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.
