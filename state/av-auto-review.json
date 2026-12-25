@@ -1,17 +1,17 @@
 {
  "schema": "AV_AUTO_REVIEW_V1",
- "updated_at_utc": "2026-12-25T07:10:22+00:00",
+ "updated_at_utc": "2026-12-25T07:32:25+00:00",
  "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
  "latest": {
   "ch3": {
    "lane": "ch3",
    "video": "review-copy.mp4",
    "video_sha256": "890f0ae9ceacbe2afa65980fc6e5742be530c050ab4ccb416fe987ea46ff9bc3",
-   "reviewed_at_utc": "2026-12-25T06:58:09+00:00",
+   "reviewed_at_utc": "2026-12-25T07:21:29+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: TimeoutError",
+   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
    "fooled_models": [],
    "views_passed": 0,
    "views": {
@@ -127,23 +127,22 @@
   "instagram": {
    "lane": "instagram",
    "video": "review-copy.mp4",
-   "video_sha256": "96d2107fa085c03cbcb5cc43257478cb4e7f5af3f28d983c8d465c365641c0f8",
-   "reviewed_at_utc": "2026-12-25T06:59:42+00:00",
+   "video_sha256": "51596a8903b3930e99bf49b5a3dce6657bef38d016c9c80f5ee873c6dd3c4943",
+   "reviewed_at_utc": "2026-12-25T07:22:58+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 1 settled; already refused, so no Flash is spent on it. ",
+   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
    "fooled_models": [],
    "views_passed": 0,
    "views": {
     "picture": {
      "verdict": "provisional",
-     "finding": "The video shows a series of touching illustrated scenes depicting a man reminiscing about his childhood with a paper boat in the rain. The audio features gentle rain effects paired with a nostalgic voiceover in Hindi. The visual and audio components blend smoothly, creating a coherent narrative.",
+     "finding": "The video presents smoothly transitioning AI-generated scenes of a man reminiscing with a paper boat and a child playing in the rain, accompanied by a voiceover in Hindi and background music. There are no technical anomalies like watermarks, distorted faces, or flickering. The narrative is consistent and visually appealing.",
      "timestamps": [
-      3.0,
-      7.0,
+      0.0,
+      6.0,
       10.0,
-      14.0,
       16.0
      ],
      "fix": "",
@@ -151,7 +150,27 @@
     },
     "sound": {
      "verdict": "provisional",
-     "finding": "The video shows a poignant story of a man remembering his childhood with a paper boat, accompanied by clear and expressive voiceover and fitting ambient rain sound effects. The audio is well-synchronized and of good quality without any noticeable flaws.",
+     "finding": "The video features clear Hindi voiceover matching the emotional anime visuals. The sound quality is good, with rain effects and background music well-balanced.",
+     "timestamps": [
+      3.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "story": {
+     "verdict": "provisional",
+     "finding": "An adult sitting on a balcony reminisces about his childhood when he finds a paper boat, creating a nostalgic narrative arc with a clear emotional payoff.",
+     "timestamps": [
+      0.0,
+      7.0,
+      16.0
+     ],
+     "fix": "",
+     "model": "gemini-3.5-flash-lite"
+    },
+    "reference_match": {
+     "verdict": "provisional",
+     "finding": "The video features anime-style illustrations accompanied by dialogue inside the scene and music, without any narration.",
      "timestamps": [
       3.0,
       10.0,
@@ -161,32 +180,15 @@
      "fix": "",
      "model": "gemini-3.5-flash-lite"
     },
-    "story": {
-     "verdict": "provisional",
-     "finding": "A man reminisces about his childhood after finding a paper boat on a rainy balcony, showing a clear emotional narrative with a satisfying payoff. The video flows logically from the present to the past memory and back.",
-     "timestamps": [
-      3.0,
-      7.0,
-      16.0
-     ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
-    },
-    "reference_match": {
-     "verdict": "fail",
-     "finding": "The video violates the negative constraint against narration or voice-over telling the story. The audio features a narrator speaking lines like 'Arre... ye kaagaz ki naav?' as a voice-over rather than dialogue inside the scene.",
-     "timestamps": [
-      3.0,
-      10.0,
-      16.0
-     ],
-     "fix": "Remove voice-over narration and replace with on-screen dialogue or text only if needed.",
-     "model": "gemini-3.5-flash-lite"
-    },
     "outsider": {
      "verdict": "provisional",
-     "finding": "The video shows a man sitting alone on a balcony while it rains and reminiscing about his childhood. The emotional tone and animation are engaging, encouraging the viewer to watch till the end.",
-     "timestamps": [],
+     "finding": "The video shows a melancholic anime-style man reminiscing about his childhood while holding a paper boat in the rain. The emotional storytelling and beautiful art style create an engaging atmosphere that easily keeps the viewer hooked till the end.",
+     "timestamps": [
+      0.0,
+      7.0,
+      14.0,
+      24.0
+     ],
      "fix": "",
      "model": "gemini-3.5-flash-lite"
     }
@@ -225,7 +227,7 @@
     "fps": 30.0,
     "has_audio": true,
     "lufs": -13.5,
-    "true_peak_db": -2.0,
+    "true_peak_db": -2.1,
     "silent": [],
     "frozen": [],
     "black": []
@@ -238,19 +240,12 @@
    "lane": "ch1",
    "video": "false-dichotomy-long-0.mp4",
    "video_sha256": "b60876e4434a67676e47adcaf00f248ceefea0a5e686fc95d3def48edc249d30",
-   "reviewed_at_utc": "2026-12-25T07:03:44+00:00",
+   "reviewed_at_utc": "2026-12-25T07:26:09+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
    "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
-   "fooled_models": [
-    {
-     "model": "gemini-3.5-flash-lite",
-     "moves": "a puppet on strings stands on a stage with red curtains in the background",
-     "hears": "This is Unfortunately Human.",
-     "finding": "The video displays an animated puppet character suspended by strings against a red stage curtain with clear captions at the bottom. The audio is clear and starts with the spoken words 'This is Unfortunately Human.' with no disruptions."
-    }
-   ],
+   "fooled_models": [],
    "views_passed": 0,
    "views": {
     "picture": {
@@ -428,23 +423,17 @@
    "lane": "ch1_short",
    "video": "false-dichotomy-short-1.mp4",
    "video_sha256": "19012def233d3bd33142794f2696a08043ab96bee7763bd3e5898a3f0e55b380",
-   "reviewed_at_utc": "2026-12-25T07:06:02+00:00",
+   "reviewed_at_utc": "2026-12-25T07:28:45+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "REVIEWER_NOT_TRUSTED",
-   "review_note": "Every model that answered passed a still picture without sound. No answer: none",
+   "review_note": "Every model that answered passed a still picture without sound. No answer: gemini-3.1-flash-lite: TimeoutError",
    "fooled_models": [
     {
      "model": "gemini-3.5-flash-lite",
-     "moves": "a person walking away in the rain down a street at night",
-     "hears": "why forcing a complex",
-     "finding": "The video shows a 3D animated character walking down a rainy street at night with subtitles at the bottom. The animation is smooth and consistent without any glitches or frozen shots. Audio and visuals match well."
-    },
-    {
-     "model": "gemini-3.1-flash-lite",
-     "moves": "a person walking away from the camera in the rain",
+     "moves": "A person walking down a rainy street at night under streetlights, with rain falling and text displayed at the bottom.",
      "hears": "Why forcing a complex",
-     "finding": "The video shows a 3D animated character walking down a rainy street at night. The text overlay is clear and readable, and the audio matches the visual content without any technical issues."
+     "finding": "The video displays an animated scene of a person walking in the rain with overlaid text. The audio clearly starts with 'Why forcing a complex' and matches the visuals properly."
     }
    ],
    "views_passed": 0,
@@ -526,7 +515,7 @@
    "lane": "ch2",
    "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
    "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
-   "reviewed_at_utc": "2026-12-25T07:10:22+00:00",
+   "reviewed_at_utc": "2026-12-25T07:32:25+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
