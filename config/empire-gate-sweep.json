@@ -99,6 +99,11 @@
     ]
    ]
   },
+    "agent_publish_safety_lock_gate": {
+      "kind": "run",
+      "args": [["--record"]],
+      "proves": "Publish taala PROVED: owner-publish-lock LOCKED all 5 lanes, KHATTRI charter intact, owner GO NOT_GIVEN (publish/upload/live impossible without owner GO), every channel gate fail-closed, publishers call lock before any call, SUPREME V1 handoff locks hold, count 46=6 channel+40 workers fixed in one place, 322+200 duties/gates/tiers wired zero orphan"
+    },
     "agent_brain_free_execution_gate": {
       "kind": "run",
       "args": [["--record"]],

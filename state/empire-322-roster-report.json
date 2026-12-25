@@ -1,0 +1,15 @@
+{
+  "schema": "EMPIRE_322_ROSTER_REPORT_V1",
+  "generated_at_utc": "2026-12-25T23:31:54.654816Z",
+  "ok": true,
+  "roles": 322,
+  "orchestrators": [
+    "content_pipeline_orchestrator",
+    "engineering_security_orchestrator",
+    "master_control_orchestrator",
+    "sovereign_council",
+    "trading_paper_orchestrator"
+  ],
+  "problems": [],
+  "truth": "roster presence alone is not operational execution; ACTIVE means live in the hierarchy (assigned, gated, receipted), never simulated expertise"
+}

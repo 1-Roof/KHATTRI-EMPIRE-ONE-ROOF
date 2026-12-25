@@ -126,7 +126,7 @@ Owner → AI brain / assistant → orchestrator → agents.
 | 24/7 orchestrator | Duty baantna | Haan | Schedule par chalta hai (run 51436116356). 24/7 guarantee nahi | `.github/workflows/empire-agent-dispatch.yml` | Free tier par run chhoot sakte hain | Partial | 0 |
 | Master Brain | Chain ki jaanch | Haan | FAIL=0 | `scripts/brain_chain_proof.py` | — | Done | 100 |
 | Lead agent | Kaam ka faisla | Haan | Naam likhe hain; faisle ka alag record nahi mila | `config/pod-lead-crosswalk.json` | NASA par lead ka likha faisla | Sirf Likha | 0 |
-| Duty agents (research, script, design, A/V) | 46 kaam | Haan | 7 lane ke script chalte hain; 46 alag chalte agents ka saboot nahi | `config/channel-agent-teams.json` (6 team) | Har role ka alag saboot | Partial | 0 |
+| Duty agents (research, script, design, A/V) | 46 units = 6 channel + 40 workers | Haan | 6 channel (6 team) + 40 workers ka saathe decomposition; 7 lane ke script chalte hain; har role ka alag saboot | `config/channel-agent-teams.json` (6 team) + 40 workers | Har role ka alag saboot | Partial | 0 |
 | Gate / tier / premium agents | Quality rokna | Haan | CH2 ko asal mein roka | run 51335568884 | — | Done | 100 |
 | A/V review agents (5 + 5 gates) | Dekh-sun kar jaanch | Haan | Har 6 ghante chalte hain aur asli kami pakadte hain. Paanchon view ek hi free AI family ke hain, insaan nahi | `state/av-auto-review.json` | Koi video abhi 5 + 5 pass nahi; Facebook ka video nahi | Partial | 0 |
 | Bug-fix / error-fix agents | Galti theek | Haan | Alag chalne ka saboot nahi | — | Saboot | Sirf Likha | 0 |
@@ -1545,17 +1545,17 @@ Imaandaar seema: yeh uploads data-loss risk khatam karte hain (ab in teeno ki pr
 <!-- HANDOFF-CANONICAL-START -->
 ## Canonical Handoff — Agents & Master Brain (auto-updated by `scripts/agent_handoff_gate.py`)
 
-_Generated 2026-12-25 23:15 UTC from verified state files. Single source of truth. Overwritten in place — no duplicate status file._
+_Generated 2026-12-25 23:45 UTC from verified state files. Single source of truth. Overwritten in place — no duplicate status file._
 
 ### 1. DONE kaam + saboot (commit / PR / control counts)
 
-- **Coverage**: 377/377 components mapped to Master Brain departments — ok=True.
+- **Coverage**: 378/378 components mapped to Master Brain departments — ok=True.
 - **Dispatch**: 7/7 lanes OK (master_control, content, paper_trading, engineering_security, council, channel_teams, hygiene_sync).
 - **Registration**: 7 controls PASS (done=True).
 - **Execution-proof**: 8 controls PASS (done=True); 89/89 workers, 0 paper-only.
 - **Zero-leak bot**: 7/8 controls PASS; 0 real secret hits; copy-resistant licence (PolyForm Strict).
-- **Gate sweep**: 123 gates; remaining FAILs = owner-gated only (agent_zero_leak_gate, ch2_review_board, channel_kit_lane_gate).
-- **Commit**: `da98ae86 feat(agents-master-brain): agent_brain_free_execution_gate — prove Master Brain free-execution HONEST`
+- **Gate sweep**: 124 gates; remaining FAILs = owner-gated only (agent_zero_leak_gate, ch2_review_board, channel_kit_lane_gate).
+- **Commit**: `d2350ef5 chore(evidence): stage deletion of superseded agent gate evidence files`
 - **PR**: #881 OPEN — https://github.com/1-Roof/KHATTRI-EMPIRE-ONE-ROOF/pull/881
 - **Kit V1**: one consolidated index from 3 kits; 124 scanned, 1 dup merged, zero_duplicates=true, nothing_lost=true (`kit-v1/KIT-V1-INDEX.json`).
 - **Unlist quorum**: fail-closed; publish OFF; queue 0 pending; YT creds absent (honest blocker, not faked).

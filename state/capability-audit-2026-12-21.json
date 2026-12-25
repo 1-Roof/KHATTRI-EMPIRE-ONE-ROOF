@@ -38,7 +38,7 @@
       "name": "Production, review, publishing gates",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "71 gate/lock modules present incl. quality_mandate_gate, publish_lock_publisher"
+      "evidence": "73 gate/lock modules present incl. quality_mandate_gate, publish_lock_publisher"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -46,7 +46,7 @@
       "name": "Guards against unsafe actions",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.00s"
+      "evidence": "pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.01s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -182,7 +182,7 @@
       "name": "Verified agent handoffs",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 107x e.g. ch1_owner_control_handoff.py:2"
+      "evidence": "matched 114x e.g. ch1_owner_control_handoff.py:2"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -390,7 +390,7 @@
       "name": "Version history and preservation",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "git history intact: da98ae86 feat(agents-master-brain): agent_brain_free_execution_gate — prove Master Brain free-execution HONEST"
+      "evidence": "git history intact: d2350ef5 chore(evidence): stage deletion of superseded agent gate evidence files"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -702,7 +702,7 @@
       "name": "Timeouts for hanging actions",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 397x e.g. archive_provenance_gate.py:25"
+      "evidence": "matched 398x e.g. archive_provenance_gate.py:25"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -726,7 +726,7 @@
       "name": "Controlled concurrency",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 1850x e.g. agent_authority_gate.py:5"
+      "evidence": "matched 1903x e.g. agent_authority_gate.py:5"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -926,7 +926,7 @@
       "name": "Character identity/expression consistency",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_continuity_character_agent.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_continuity_character_agent.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-2",

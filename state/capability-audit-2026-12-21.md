@@ -18,8 +18,8 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 |---|------|--------|----------|
 | --1 | Quality bars and minimum standards | PRESENT_UNVERIFIED | matched 9x e.g. empire_capability_audit.py:116 |
 | --2 | Quality and capability tiers | PRESENT_UNVERIFIED | exists: config/ultimate-extreme-god-tier.json |
-| --3 | Production, review, publishing gates | WORKING | 71 gate/lock modules present incl. quality_mandate_gate, publish_lock_publisher |
-| --4 | Guards against unsafe actions | PARTIAL | pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.00s |
+| --3 | Production, review, publishing gates | WORKING | 73 gate/lock modules present incl. quality_mandate_gate, publish_lock_publisher |
+| --4 | Guards against unsafe actions | PARTIAL | pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.01s |
 | --5 | Publishing, trading, security locks | PARTIAL | publish-lock field locked=None; trading_stance paper-only + owner_go gate present |
 | --6 | Owner rules and channel-specific directions | PRESENT_UNVERIFIED | exists: docs/OWNER-COMPLETE-DIRECTION-2026-12-20.md |
 | --7 | Explicit bans | PRESENT_UNVERIFIED | exists: config/mistake-rules.json |
@@ -36,7 +36,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --18 | Evidence trails for important actions | PRESENT_UNVERIFIED | exists: state/mistake-ledger.jsonl |
 | --19 | Decision records and reasoning | PRESENT_UNVERIFIED | exists: docs/REJECTION-ROOT-CAUSE-2026-12-20.md |
 | --20 | Clear responsibility for each duty | PRESENT_UNVERIFIED | exists: docs/ONE-ROOF-HIERARCHY.md |
-| --21 | Verified agent handoffs | PRESENT_UNVERIFIED | matched 107x e.g. ch1_owner_control_handoff.py:2 |
+| --21 | Verified agent handoffs | PRESENT_UNVERIFIED | matched 114x e.g. ch1_owner_control_handoff.py:2 |
 | --22 | Escalation of genuinely unresolved blockers | PRESENT_UNVERIFIED | exists: docs/QUALITY-MANDATE-ENFORCEMENT-AUDIT.md |
 | --23 | Learning from mistakes and preserving lessons | PARTIAL | pytest tests/test_mistake_ledger.py: no tests ran in 0.00s |
 | --24 | Retrieval of the latest owner direction | WORKING | 3 cross-session retrieval files present; this audit itself ran after re-send (retrieval worked) |
@@ -62,7 +62,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --44 | Least-privilege access | PRESENT_UNVERIFIED | exists: config/owner-publish-lock.json |
 | --45 | Intended-use licence verification | PRESENT_UNVERIFIED | exists: docs/rights/canon.md |
 | --46 | Asset source and rights provenance | PRESENT_UNVERIFIED | exists: docs/rights/ |
-| --47 | Version history and preservation | WORKING | git history intact: da98ae86 feat(agents-master-brain): agent_brain_free_execution_gate — prove Master Brain free-execution HONEST |
+| --47 | Version history and preservation | WORKING | git history intact: d2350ef5 chore(evidence): stage deletion of superseded agent gate evidence files |
 | --48 | Protection of approved originals | PRESENT_UNVERIFIED | matched 19x e.g. autocut.py:60 |
 | --49 | Copy-based creative work | PRESENT_UNVERIFIED | matched 7x e.g. ch1_ep001_probe.py:2 |
 | --50 | Detection of character/direction drift | PARTIAL | 5 drift/continuity modules; behavioral detection depth UNVERIFIED (T3 lesson applies) |
@@ -101,10 +101,10 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --8 | Evidence-based handoff/continuation after interruptions | WORKING | session-memory handoff discipline verified this session: interrupted turns resumed exact pending state (render process continued; no rebuild) |
 | --9 | Identification of stale/abandoned/deferred tasks | PRESENT_UNVERIFIED | exists: scripts/adhura_audit.py |
 | --10 | Automatic reassignment where authorized | NA | Single-agent sandbox — no agent pool to reassign; covered by monitoring/handoff duty |
-| --11 | Timeouts for hanging actions | PRESENT_UNVERIFIED | matched 397x e.g. archive_provenance_gate.py:25 |
+| --11 | Timeouts for hanging actions | PRESENT_UNVERIFIED | matched 398x e.g. archive_provenance_gate.py:25 |
 | --12 | Safe cancellation/cleanup of interrupted work | PRESENT_UNVERIFIED | matched 147x e.g. analytics_import.py:151 |
 | --13 | Checkpoints for long work to resume | PARTIAL | audio bed cached pre-encode in rig; frame-level checkpointing not implemented (render restart = full re-run) |
-| --14 | Controlled concurrency | PRESENT_UNVERIFIED | matched 1850x e.g. agent_authority_gate.py:5 |
+| --14 | Controlled concurrency | PRESENT_UNVERIFIED | matched 1903x e.g. agent_authority_gate.py:5 |
 | --15 | Resource limits | PRESENT_UNVERIFIED | exists: config/owner-intervention-budget.json |
 | --16 | Detection of partial/corrupt outputs | PARTIAL | decode-verification step used on every delivery encode (v23/v3/v4 deliveries all decode-verified before upload) |
 | --17 | Safe handling of service/network failures | PRESENT_UNVERIFIED | matched 80x e.g. autonomy_control_gate.py:66 |
@@ -129,7 +129,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --36 | Avoidance of broad cleanup/deletion without evidence | WORKING | deletions this session limited to owner-ordered rejected deliveries w/ receipts; UNLIST!=DELETE enforced in unlist executor (refuses delete verbs) |
 | --37 | Audience/channel identity checks before production | PRESENT_UNVERIFIED | exists: config/ch3-content-direction.json |
 | --38 | Story/emotional-continuity checks across video | MISSING | absent: runtime/ig-memory-flix/reel-the-visit/PRODUCTION-PACKAGE.md |
-| --39 | Character identity/expression consistency | PARTIAL | pytest tests/test_continuity_character_agent.py: no tests ran in 0.01s |
+| --39 | Character identity/expression consistency | PARTIAL | pytest tests/test_continuity_character_agent.py: no tests ran in 0.00s |
 | --40 | Scene-to-scene continuity (clothes/props/light) | PARTIAL | CANON_WARDROBE/HAIR/FACE constants enforce cross-scene identity in rig; per-frame drift scan UNVERIFIED |
 | --41 | Detection of visual artifacts/clipping/flicker/crop | PARTIAL | dense-grid AV review at >=324px used for v3/v4/v5 (probe jpgs); automated flicker detector MISSING — review = sampled frames (T4 limit documented) |
 | --42 | Action readability at platform size | WORKING | review policy enforces >=324px grids after 150px-thumbnail misjudgment lesson (v2); 9:16 IG safe-zone framing in rig camera system |
