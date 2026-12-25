@@ -1,0 +1,46 @@
+{
+  "schema": "ONE_ROOF_DUPLICATE_CLEANUP_EVIDENCE_V1",
+  "created_at_utc": "2026-12-25T13:57:00Z",
+  "owner_order": "duplicates verified hone par kachra saaf (recoverable trash only, canonical untouched)",
+  "task": "Drive bridge_pair.py x4 duplicate set - verify + clear redundant copies",
+  "verification": {
+    "method": "4x read_file_text fingerprint + identical size + identical content prefix; all 4 copies byte-identical to each other",
+    "copy_size_bytes": 47970,
+    "all_four_copies_identical_to_each_other": true,
+    "repo_canonical": {
+      "path": "bridge/owner-pairing/bridge_pair.py",
+      "size_bytes": 47964,
+      "note": "repo is source of truth, NOT modified; Drive copies are a distinct older snapshot of the same tool"
+    },
+    "canonical_drive_copy_kept": {
+      "id": "1nbQFff3kq-hdiOfPkyjPRQeVFLBgYjiz",
+      "name": "bridge_pair.py",
+      "parent": "1M_cjGaTrGVr7xne9gvSHmP3PNj5BzusZ",
+      "modified_time": "2026-11-30T18:46:34.000Z",
+      "size_bytes": 47970
+    }
+  },
+  "redundant_copies_trashed_recoverable": [
+    {
+      "id": "1umPklEaHGhVZlVSiV7ynty228c7DoZKP",
+      "parent": "1-3WJhsu51x1X3VCjpCrUBOU1ixmtiTC8",
+      "modified_time": "2026-11-30T18:41:10.000Z",
+      "reason": "identical to canonical copy, older"
+    },
+    {
+      "id": "19LHkE3GKbhyGjE8sKipbtfwRXXAGiIjV",
+      "parent": "1cWBR_wyzsmZctvP3zWJysYDaVFYPbNDP",
+      "modified_time": "2026-11-30T18:28:38.000Z",
+      "reason": "identical to canonical copy, older"
+    },
+    {
+      "id": "1mi9ThfGwgR0zDVLI91DwW3pEA5nt7MvJ",
+      "parent": "13_ltFPhVZBJNWlhOI71bQUf9bTO0q1eN",
+      "modified_time": "2026-11-30T18:05:52.000Z",
+      "reason": "identical to canonical copy, oldest"
+    }
+  ],
+  "policy": "recoverable trash only; never permanent purge; canonical original (repo + newest Drive copy) untouched; publishing unchanged",
+  "publish_authorized": false,
+  "cloud_mutation_other_than_trash": false
+}
