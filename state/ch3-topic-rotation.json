@@ -1,7 +1,7 @@
 {
   "schema": "CH3_TOPIC_ROTATION_V1",
-  "edition_index": 95,
-  "last_url": "https://phys.org/news/2026-12-massive-galaxies-stars-billion-years.html",
+  "edition_index": 96,
+  "last_url": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-breaks-own-quasar-record-by-40-million-years",
   "used_urls": [
     "https://science.nasa.gov/image-article/apod-2011-october-8-messengers-first-day-2/",
     "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o?at_medium=RSS&at_campaign=rss",
@@ -98,8 +98,9 @@
     "https://www.space.com/space-exploration/satellites/what-were-doing-is-truly-revolutionary-air-breathing-low-orbiting-satellites-could-help-solve-spaces-sustainability-crisis",
     "https://phys.org/news/2026-12-astronauts-christmas-eve-spacewalk-iss.html",
     "https://phys.org/news/2026-12-jwst-bazaar-group-early-galaxies.html",
-    "https://phys.org/news/2026-12-massive-galaxies-stars-billion-years.html"
+    "https://phys.org/news/2026-12-massive-galaxies-stars-billion-years.html",
+    "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-breaks-own-quasar-record-by-40-million-years"
   ],
-  "updated_at": "2026-12-25T01:54:19+00:00",
+  "updated_at": "2026-12-25T08:35:25+00:00",
   "last_theme": "space"
 }

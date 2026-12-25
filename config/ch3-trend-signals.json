@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "3cd5519ceb50-1",
-      "topic": "Two massive galaxies had already stopped forming stars less than a billion #Shorts",
-      "observed_at_utc": "2026-12-25T01:54:19+00:00",
-      "source_url": "https://phys.org/news/2026-12-massive-galaxies-stars-billion-years.html",
+      "signal_id": "4f521822d9fd-1",
+      "topic": "Euclid breaks own quasar record by 40 million years #Shorts",
+      "observed_at_utc": "2026-12-25T08:35:25+00:00",
+      "source_url": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-breaks-own-quasar-record-by-40-million-years",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "3cd5519ceb50e67d74a38dee7d6001f94662f0b8b27340b158c306582f22e983",
+      "snapshot_sha256": "4f521822d9fda49683dc290d4fe831d3eab0e77002bca9709289db152f47ceea",
       "evidence_state": "hash_bound_snapshot"
     },
     {

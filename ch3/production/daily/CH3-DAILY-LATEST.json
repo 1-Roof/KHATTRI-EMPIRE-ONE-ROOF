@@ -1,42 +1,42 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "3cd5519ceb50",
-  "edition_index": 95,
-  "title": "Two massive galaxies had already stopped forming stars less than a billion #Shorts",
-  "source_headline": "Two massive galaxies had already stopped forming stars less than a billion years after the B",
-  "source_domain": "PHYS.ORG",
+  "topic_id": "4f521822d9fd",
+  "edition_index": 96,
+  "title": "Euclid breaks own quasar record by 40 million years #Shorts",
+  "source_headline": "Euclid breaks own quasar record by 40 million years",
+  "source_domain": "ESA.INT",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-25T01:54:19+00:00",
+  "generated_at": "2026-12-25T08:35:25+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "Have you ever looked up and wondered: Two massive galaxies had already stopped forming stars less?",
-  "logline": "AI-assisted Starlit Beyond Orbit story based on primary-source reporting from Phys.org on: Two massive galaxies had already stopped forming stars less than a billion. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "Have you ever looked up and wondered: Two massive galaxies had already stopped forming stars less?\n\nThe James Webb Space Telescope (JWST) has been discovering many bright galaxies that appear to be forming stars vigorously just a few hundred million years after the Big Bang. On the other hand, it has found that some early galaxies have stopped forming stars.\n\nSource: https://phys.org/news/2026-12-massive-galaxies-stars-billion-years.html\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
+  "hook": "If you could drift past Earth, would you see: Euclid breaks own quasar record by 40 million years?",
+  "logline": "AI-assisted Starlit Beyond Orbit story based on primary-source reporting from ESA on: Euclid breaks own quasar record by 40 million years. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "If you could drift past Earth, would you see: Euclid breaks own quasar record by 40 million years?\n\nThe European Space Agency’s Euclid space telescope has discovered the most distant quasar to date: a rare 360 million-sun-mass galactic core seen just 630 million years after the Big Bang. The discovery breaks Euclid’s own previous record, announced only a few months ago[1.1], by peering back in time an additional 40 million years.\n\nSource: https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-breaks-own-quasar-record-by-40-million-years\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "Two massive galaxies had already stopped forming stars less than a billion #Shorts",
-    "hook": "Have you ever looked up and wondered: Two massive galaxies had already stopped forming stars less?",
-    "caption": "Have you ever looked up and wondered: Two massive galaxies had already stopped forming stars less?\n\nThe James Webb Space Telescope (JWST) has been discovering many bright galaxies that appear to be forming stars vigorously just a few hundred million years after the Big Bang. On the other hand, it has found that some early galaxies have stopped forming stars.\n\nSource: https://phys.org/news/2026-12-massive-galaxies-stars-billion-years.html\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "galaxies",
+    "seo_title": "Euclid breaks own quasar record by 40 million years #Shorts",
+    "hook": "If you could drift past Earth, would you see: Euclid breaks own quasar record by 40 million years?",
+    "caption": "If you could drift past Earth, would you see: Euclid breaks own quasar record by 40 million years?\n\nThe European Space Agency’s Euclid space telescope has discovered the most distant quasar to date: a rare 360 million-sun-mass galactic core seen just 630 million years after the Big Bang. The discovery breaks Euclid’s own previous record, announced only a few months ago[1.1], by peering back in time an additional 40 million years.\n\nSource: https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-breaks-own-quasar-record-by-40-million-years\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "million",
     "search_terms": [
-      "galaxies",
-      "forming",
-      "stars",
-      "stopped",
-      "Two",
-      "massive",
-      "already",
-      "less",
+      "million",
+      "years",
+      "Euclid",
+      "breaks",
+      "quasar",
+      "record",
       "Space",
-      "ever",
-      "looked",
-      "wondered"
+      "drift",
+      "past",
+      "Earth",
+      "see",
+      "European"
     ],
     "hashtags": [
       "#Shorts",
@@ -46,7 +46,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "45bb8debbf7209503e83d815e2cfcf0d638adbccd5c304ce710f23a9e27b41b0",
+    "source_sha256": "11d20a8cd4caf9951e8a218781534376e50d3b6771d77b8c9ec58da2e745c252",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -66,38 +66,38 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "TWO MASSIVE GALAXIES HAD ALREADY STOPPED FORMING STARS LESS",
-      "caption": "Have you ever looked up and wondered: Two massive galaxies had already stopped forming stars less?",
-      "narration": "Have you ever looked up and wondered: Two massive galaxies had already stopped forming stars less?",
-      "image_prompt": "Dramatic documentary opening shot visualizing Two massive galaxies had already stopped forming stars less than a billion, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "Two massive galaxies had already stopped forming stars less than a billion"
+      "on_screen": "EUCLID BREAKS OWN QUASAR RECORD BY 40 MILLION YEARS",
+      "caption": "If you could drift past Earth, would you see: Euclid breaks own quasar record by 40 million years?",
+      "narration": "If you could drift past Earth, would you see: Euclid breaks own quasar record by 40 million years?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Euclid breaks own quasar record by 40 million years, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Euclid breaks own quasar record by 40 million years"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "THE JAMES WEBB SPACE TELESCOPE JWST",
-      "caption": "The James Webb Space Telescope (JWST) has been discovering many bright galaxies that appear to be forming stars vigorously just a few hundred million years after the Big Bang.",
-      "narration": "The James Webb Space Telescope (JWST) has been discovering many bright galaxies that appear to be forming stars vigorously just a few hundred million years after the Big Bang.",
-      "image_prompt": "Close-up visual scene depicting The James Webb Space Telescope (JWST) has been discovering many bright galaxies that appear to be forming stars vigorously just a few hundred million years after the Big Bang., crisp modern science and technology documentary photography",
-      "editorial_query": "Two massive galaxies had already stopped forming stars less than a billion The James Webb Space Telescope (JWST) has been discovering many bright galaxies that appear to be forming stars vigorously just a few hundred million years after the Big Bang."
+      "on_screen": "THE EUROPEAN SPACE AGENCY’S EUCLID SPACE",
+      "caption": "The European Space Agency’s Euclid space telescope has discovered the most distant quasar to date: a rare 360 million-sun-mass galactic core seen just 630 million years after the Big Bang.",
+      "narration": "The European Space Agency’s Euclid space telescope has discovered the most distant quasar to date: a rare 360 million-sun-mass galactic core seen just 630 million years after the Big Bang.",
+      "image_prompt": "Close-up visual scene depicting The European Space Agency’s Euclid space telescope has discovered the most distant quasar to date: a rare 360 million-sun-mass galactic core seen just 630 million years after the Big Bang., crisp modern science and technology documentary photography",
+      "editorial_query": "Euclid breaks own quasar record by 40 million years The European Space Agency’s Euclid space telescope has discovered the most distant quasar to date: a rare 360 million-sun-mass galactic core seen just 630 million years after the Big Bang."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "ON THE OTHER HAND",
-      "caption": "On the other hand, it has found that some early galaxies have stopped forming stars.",
-      "narration": "On the other hand, it has found that some early galaxies have stopped forming stars.",
-      "image_prompt": "Wide atmospheric documentary frame showing On the other hand, it has found that some early galaxies have stopped forming stars., high contrast natural lighting, 8k",
-      "editorial_query": "Two massive galaxies had already stopped forming stars less than a billion On the other hand, it has found that some early galaxies have stopped forming stars."
+      "on_screen": "THE DISCOVERY BREAKS EUCLID’S OWN PREVIOUS",
+      "caption": "The discovery breaks Euclid’s own previous record, announced only a few months ago[1.1], by peering back in time an additional 40 million years.",
+      "narration": "The discovery breaks Euclid’s own previous record, announced only a few months ago[1.1], by peering back in time an additional 40 million years.",
+      "image_prompt": "Wide atmospheric documentary frame showing The discovery breaks Euclid’s own previous record, announced only a few months ago[1.1], by peering back in time an additional 40 million years., high contrast natural lighting, 8k",
+      "editorial_query": "Euclid breaks own quasar record by 40 million years The discovery breaks Euclid’s own previous record, announced only a few months ago[1.1], by peering back in time an additional 40 million years."
     },
     {
       "shot_id": 4,
       "beat": "impact",
       "on_screen": "SOURCE LINKED BELOW",
-      "caption": "This comes from Phys.org. The original is linked in the description.",
-      "narration": "This comes from Phys.org. The original is linked in the description.",
-      "image_prompt": "Futuristic cinematic perspective on Two massive galaxies had already stopped forming stars less than a billion, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "Two massive galaxies had already stopped forming stars less than a billion This comes from Phys.org. The original is linked in the description."
+      "caption": "This comes from ESA. The original is linked in the description.",
+      "narration": "This comes from ESA. The original is linked in the description.",
+      "image_prompt": "Futuristic cinematic perspective on Euclid breaks own quasar record by 40 million years, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "Euclid breaks own quasar record by 40 million years This comes from ESA. The original is linked in the description."
     },
     {
       "shot_id": 5,
@@ -105,8 +105,8 @@
       "on_screen": "NO GUESSING",
       "caption": "Beyond this, the source we read falls silent. Anything more would be a guess.",
       "narration": "Beyond this, the source we read falls silent. Anything more would be a guess.",
-      "image_prompt": "Detailed macro analytical lens on Two massive galaxies had already stopped forming stars less than a billion, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "Two massive galaxies had already stopped forming stars less than a billion Beyond this, the source we read falls silent. Anything more would be a guess."
+      "image_prompt": "Detailed macro analytical lens on Euclid breaks own quasar record by 40 million years, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Euclid breaks own quasar record by 40 million years Beyond this, the source we read falls silent. Anything more would be a guess."
     },
     {
       "shot_id": 6,
@@ -114,8 +114,8 @@
       "on_screen": "STARLIT BEYOND ORBIT",
       "caption": "Keep looking up. Follow Starlit Beyond Orbit for the next story from the dark.",
       "narration": "Keep looking up. Follow Starlit Beyond Orbit for the next story from the dark.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Two massive galaxies had already stopped forming stars less than a billion, cinematic 9:16",
-      "editorial_query": "Two massive galaxies had already stopped forming stars less than a billion Have you ever looked up and wondered: Two massive galaxies had already stopped forming stars less?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Euclid breaks own quasar record by 40 million years, cinematic 9:16",
+      "editorial_query": "Euclid breaks own quasar record by 40 million years If you could drift past Earth, would you see: Euclid breaks own quasar record by 40 million years?"
     }
   ],
   "voice_roles": [
@@ -128,17 +128,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "Two massive galaxies had already stopped forming stars less than a billion",
-        "url": "https://phys.org/news/2026-12-massive-galaxies-stars-billion-years.html",
-        "captured_at_utc": "2026-12-25T01:54:19+00:00",
-        "snapshot_text": "Two massive galaxies had already stopped forming stars less than a billion years after the B — The James Webb Space Telescope (JWST) has been discovering many bright galaxies that appear to be forming stars vigorously just a few hundred million years after the Big Bang. On the other hand, it has found that some early galaxies have stopped forming stars. (Reported via Phys.org Space: https://phys.org/news/2026-12-massive-galaxies-stars-billion-years.html)",
-        "content_sha256": "3cd5519ceb50e67d74a38dee7d6001f94662f0b8b27340b158c306582f22e983"
+        "title": "Euclid breaks own quasar record by 40 million years",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-breaks-own-quasar-record-by-40-million-years",
+        "captured_at_utc": "2026-12-25T08:35:25+00:00",
+        "snapshot_text": "Euclid breaks own quasar record by 40 million years — The European Space Agency’s Euclid space telescope has discovered the most distant quasar to date: a rare 360 million-sun-mass galactic core seen just 630 million years after the Big Bang. The discovery breaks Euclid’s own previous record, announced only a few months ago[1.1], by peering back in time an additional 40 million years. (Reported via ESA Science: https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-breaks-own-quasar-record-by-40-million-years)",
+        "content_sha256": "4f521822d9fda49683dc290d4fe831d3eab0e77002bca9709289db152f47ceea"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "The James Webb Space Telescope (JWST) has been discovering many bright galaxies that appear to be forming stars vigorously just a few hundred million years after the Big Bang. On the other hand, it has found that some early galaxies have stopped forming stars.",
+        "text": "The European Space Agency’s Euclid space telescope has discovered the most distant quasar to date: a rare 360 million-sun-mass galactic core seen just 630 million years after the Big Bang. The discovery breaks Euclid’s own previous record, announced only a few months ago[1.1], by peering back in time an additional 40 million years.",
         "source_ids": [
           "SRC-LIVE-001"
         ]
