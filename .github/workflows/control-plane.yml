@@ -366,22 +366,16 @@ jobs:
           #
           # Re-pinned for PR #854: Honest workboard score, three tool checks, rollback and token plans.
           # No control loosening; publishing stays LOCKED by the owner file.
-          BOOTSTRAP_PR = 855
+          BOOTSTRAP_PR = 856
           BOOTSTRAP_BRANCH = 'arena/d436ed1d-khattri-empire-one-roof'
-          BOOTSTRAP_BASE = '751e202a6a5caf4e76939534b383d6404493154a'
+          BOOTSTRAP_BASE = '9a8d44cdb4b16946c04fff600e8fdf29728529c6'
           BOOTSTRAP_BASE_CONTROL_BLOBS = {
-              '.github/workflows/control-plane.yml': ('100644', 'blob', 'baa66c999485f14e433aefda2ca91c43d6f963b5'),
+              '.github/workflows/control-plane.yml': ('100644', 'blob', '6d099e7aab028d23384576c0bcc7e20ed5dbff3c'),
               '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
               '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-              'scripts/scoped_pr_validation.py': ('100644', 'blob', '9492e923f40c9ec2780a566f9ebf6ec05fa565b8'),
+              'scripts/scoped_pr_validation.py': ('100644', 'blob', 'fbfc09c430064a8304c9ded4f0ffdc36d18fb749'),
               'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '42c89b162f3f0134a9c963af5b886845e36c8fe1'),
-              'config/scoped-pr-test-support.json': ('100644', 'blob', 'b556f2a04b10fd3220bbd924f8d085065b7292e0'),
-              'channel-kits/instagram/branding/profile-picture.png': ('100644', 'blob', '50f61966b406eb8fb97d73e38f5b0de1d839f91f'),
-              'config/canon-continuity-registry.json': ('100644', 'blob', 'ffea83f516ded264d36185bf1a7d903ef2c4087e'),
-              'config/strict-line-progression.json': ('100644', 'blob', 'a87f3c1ed6332f75bd39664575689aaaf67f37f6'),
-              'kit-source-v11.23/app/config/canon-continuity-registry.json': ('100644', 'blob', 'ffea83f516ded264d36185bf1a7d903ef2c4087e'),
-              'kit-source-v11.23/app/config/strict-line-progression.json': ('100644', 'blob', 'a87f3c1ed6332f75bd39664575689aaaf67f37f6'),
-              'kit-source-v11.23/app/toonbaazi/production/episodes/tb-s01e01/voice-casting-lock.json': ('100644', 'blob', '6c3f074bbe758650791c6b20ba8947e279a817ee'),
+              'config/scoped-pr-test-support.json': ('100644', 'blob', 'c9f6755cfb833eaa37a6100997b39cdc897eb85a'),
           }
           BOOTSTRAP_ALLOWED_CHANGES = frozenset({
               'config/channel-kit-registry.json',
