@@ -302,6 +302,10 @@
   "empire_audit_recount": {
    "kind": "tool",
    "why": "Read-only sections 1-4 status recount (Run 42 council): header-driven Status-column counts for docs/EMPIRE-AUDIT-STATUS.md with fail-loud exit on unknown status. Inventoried as a measurement tool, not a pass/fail gate."
+  },
+  "agent_registration_audit": {
+   "kind": "tool",
+   "why": "Read-only registration completeness tripwire (Run 44): team duties backed by existing artifacts, named agents referenced, workflows mentioned in config, empire skills referenced, roster ids unique. Presence is inventoried; execution proof lives in state/agent-registration-audit.json lane runs."
   }
  }
 }

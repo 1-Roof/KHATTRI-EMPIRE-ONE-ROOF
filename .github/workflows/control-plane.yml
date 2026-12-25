@@ -364,16 +364,16 @@ jobs:
           # Single-use bootstrap. Only this exact pull_request identity may update scoped
           # controls and the identity-bearing files listed below.
           #
-          # Re-pinned for PR #888: Council run record + canonical recount tool (3 new scoped paths).
+          # Re-pinned for PR #890: agent registration audit + duty flip (3 new scoped paths).
           # Ordinary lane unchanged; publishing stays LOCKED by the owner file.
-          BOOTSTRAP_PR = 888
+          BOOTSTRAP_PR = 890
           BOOTSTRAP_BRANCH = 'arena/d436ed1d-khattri-empire-one-roof'
-          BOOTSTRAP_BASE = '4f55c6381016da8e89adf0ce7f2c2c837cc06e87'
+          BOOTSTRAP_BASE = 'f8100dbea7feabf34ea76c9ae5e38c11a2c639b9'
           BOOTSTRAP_BASE_CONTROL_BLOBS = {
-              '.github/workflows/control-plane.yml': ('100644', 'blob', '65e6403990a9f95a17cc8484c04865f765f8e620'),
+              '.github/workflows/control-plane.yml': ('100644', 'blob', 'ce486f8adb3c9b49dcde7980e179559499755bb5'),
               '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
               '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-              'scripts/scoped_pr_validation.py': ('100644', 'blob', 'f66e177c80c7c83daad6a8d2fd4cab45666f7e89'),
+              'scripts/scoped_pr_validation.py': ('100644', 'blob', '2139cc2ad565d8f4891a9d64b52ab2b8c7de436d'),
               'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '42c89b162f3f0134a9c963af5b886845e36c8fe1'),
               'config/scoped-pr-test-support.json': ('100644', 'blob', 'c9f6755cfb833eaa37a6100997b39cdc897eb85a'),
           }
@@ -1455,6 +1455,9 @@ jobs:
               'scripts/empire_audit_recount.py',
               'tests/test_empire_audit_recount.py',
               'state/council-record-2026-12-25.json',
+              'scripts/agent_registration_audit.py',
+              'tests/test_agent_registration_audit.py',
+              'state/agent-registration-audit.json',
 
           })
 
@@ -2787,6 +2790,9 @@ jobs:
               'scripts/empire_audit_recount.py',
               'tests/test_empire_audit_recount.py',
               'state/council-record-2026-12-25.json',
+              'scripts/agent_registration_audit.py',
+              'tests/test_agent_registration_audit.py',
+              'state/agent-registration-audit.json',
 
           })
           # Names are used only for tree metadata and absence/alias checks, not for blob
@@ -5398,6 +5404,9 @@ jobs:
                                           'scripts/empire_audit_recount.py',
                                           'tests/test_empire_audit_recount.py',
                                           'state/council-record-2026-12-25.json',
+                                          'scripts/agent_registration_audit.py',
+                                          'tests/test_agent_registration_audit.py',
+                                          'state/agent-registration-audit.json',
               # END MAIN SCOPED PATHS
           )
           def fail(msg):
