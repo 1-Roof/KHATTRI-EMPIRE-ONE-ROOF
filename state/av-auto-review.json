@@ -1,13 +1,13 @@
 {
  "schema": "AV_AUTO_REVIEW_V1",
- "updated_at_utc": "2026-12-25T04:53:28+00:00",
+ "updated_at_utc": "2026-12-25T05:21:38+00:00",
  "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
  "latest": {
   "ch3": {
    "lane": "ch3",
    "video": "review-copy.mp4",
    "video_sha256": "890f0ae9ceacbe2afa65980fc6e5742be530c050ab4ccb416fe987ea46ff9bc3",
-   "reviewed_at_utc": "2026-12-25T04:39:43+00:00",
+   "reviewed_at_utc": "2026-12-25T05:09:52+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
@@ -128,7 +128,7 @@
    "lane": "instagram",
    "video": "review-copy.mp4",
    "video_sha256": "96d2107fa085c03cbcb5cc43257478cb4e7f5af3f28d983c8d465c365641c0f8",
-   "reviewed_at_utc": "2026-12-25T04:41:33+00:00",
+   "reviewed_at_utc": "2026-12-25T05:11:26+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
@@ -238,7 +238,7 @@
    "lane": "ch1",
    "video": "moving-the-goalposts-long-0.mp4",
    "video_sha256": "370f0d29cd8b8da1b31a80e8b63da4edd6faadf8204b6eed0b95837f57a82d0f",
-   "reviewed_at_utc": "2026-12-25T04:45:48+00:00",
+   "reviewed_at_utc": "2026-12-25T05:15:06+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
@@ -455,7 +455,7 @@
    "lane": "ch1_short",
    "video": "moving-the-goalposts-short-1.mp4",
    "video_sha256": "f262fdfe03599335be192105a405019835e198a21163b5efbd5b6296d229d941",
-   "reviewed_at_utc": "2026-12-25T04:48:23+00:00",
+   "reviewed_at_utc": "2026-12-25T05:17:19+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "REVIEWER_NOT_TRUSTED",
@@ -463,9 +463,9 @@
    "fooled_models": [
     {
      "model": "gemini-3.5-flash-lite",
-     "moves": "an animated character stands in the rain on a street with streetlights",
-     "hears": "Why clearing every requirement",
-     "finding": "The video shows an animated character standing in the rain under streetlights with subtitles at the bottom. The audio is clear and starts immediately with the spoken words corresponding to the text."
+     "moves": "an animated character stands in the rain on a street with streetlights while text appears on the screen",
+     "hears": "why clearing every requirement",
+     "finding": "The video shows an animated person standing in the rain at night under streetlights. Captions display on screen corresponding to the narration."
     },
     {
      "model": "gemini-3.1-flash-lite",
@@ -549,7 +549,7 @@
    "lane": "ch2",
    "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
    "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
-   "reviewed_at_utc": "2026-12-25T04:53:28+00:00",
+   "reviewed_at_utc": "2026-12-25T05:21:38+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
