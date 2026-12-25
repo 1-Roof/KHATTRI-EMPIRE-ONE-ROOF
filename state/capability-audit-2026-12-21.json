@@ -2,10 +2,11 @@
   "generated": "2026-12-21",
   "total_items": 150,
   "counts": {
-    "PRESENT_UNVERIFIED": 74,
-    "WORKING": 27,
-    "PARTIAL": 40,
+    "PRESENT_UNVERIFIED": 71,
+    "WORKING": 28,
+    "PARTIAL": 38,
     "BLOCKED": 8,
+    "MISSING": 4,
     "NA": 1
   },
   "rules": [
@@ -21,7 +22,7 @@
       "name": "Quality bars and minimum standards",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 4x e.g. oos_verifier.py:29"
+      "evidence": "matched 8x e.g. empire_capability_audit.py:116"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -37,7 +38,7 @@
       "name": "Production, review, publishing gates",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "61 gate/lock modules present incl. quality_mandate_gate, publish_lock_publisher"
+      "evidence": "68 gate/lock modules present incl. quality_mandate_gate, publish_lock_publisher"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -45,7 +46,7 @@
       "name": "Guards against unsafe actions",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -109,7 +110,7 @@
       "name": "Genuinely independent reviews",
       "probe": "exec",
       "status": "PARTIAL",
-      "evidence": "11 round markers + 9 evidence refs in REVIEW-5ROUNDS.md; genuine independence UNVERIFIED (single reviewer) - per direction: category names != independent rounds"
+      "evidence": "0 round markers + 0 evidence refs in REVIEW-5ROUNDS.md; genuine independence UNVERIFIED (single reviewer) - per direction: category names != independent rounds"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -117,7 +118,7 @@
       "name": "Audits of implementation and evidence",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_premium_audit.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_premium_audit.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -125,7 +126,7 @@
       "name": "Realistic pass and fail tests",
       "probe": "exec",
       "status": "PARTIAL",
-      "evidence": "25 passing tests across 4 safety modules incl. realistic fail-closed cases"
+      "evidence": "28 passing tests across 4 safety modules incl. realistic fail-closed cases"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -181,7 +182,7 @@
       "name": "Verified agent handoffs",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 43x e.g. ch1_owner_control_handoff.py:2"
+      "evidence": "matched 65x e.g. ch1_owner_control_handoff.py:2"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -197,7 +198,7 @@
       "name": "Learning from mistakes and preserving lessons",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_mistake_ledger.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_mistake_ledger.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -213,7 +214,7 @@
       "name": "Detection and resolution of conflicting directions",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "7 NASA-topic signals marked EXCLUDED_BY_OWNER_DIRECTION with reason (conflict resolved 2026-12-21)"
+      "evidence": "6 NASA-topic signals marked EXCLUDED_BY_OWNER_DIRECTION with reason (conflict resolved 2026-12-21)"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -245,7 +246,7 @@
       "name": "Retesting after fixes",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_chhota_clean_verify.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_chhota_clean_verify.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -253,7 +254,7 @@
       "name": "Safe rollback of unsuitable changes",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 143x e.g. archive_provenance_gate.py:2"
+      "evidence": "matched 139x e.g. archive_provenance_gate.py:2"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -333,7 +334,7 @@
       "name": "Dependency and impact checks",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 62x e.g. agent_authority_gate.py:10"
+      "evidence": "matched 66x e.g. agent_authority_gate.py:10"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -341,7 +342,7 @@
       "name": "Secret scanning",
       "probe": "exec",
       "status": "PARTIAL",
-      "evidence": "git secret-scan on scripts/+config/: 2 candidate files (needs manual review if >0)"
+      "evidence": "git secret-scan on scripts/+config/: 3 candidate files (needs manual review if >0)"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -389,7 +390,7 @@
       "name": "Version history and preservation",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "git history intact: 6dbe9fe REJECTION ROOT-CAUSE analysis (v3+v4 flat-vector rejection, review-process failure, MUST-FIX A1-A6 criteria) + mistake-ledger entry (cross-session lesson) [skip ci]"
+      "evidence": "git history intact: 581fd934 FIX galti: (1) creative-agents.json restore to CH2 22-team (was wrongly synced to 75); agent_guard + registration-integrity use subset check; (2) worker inspector hardcoded 22 -> dynamic registry match; (3) architecture-map agent inventory snapshot refreshed 34->87 [skip ci] [skip render]"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -397,7 +398,7 @@
       "name": "Protection of approved originals",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 16x e.g. autocut.py:60"
+      "evidence": "matched 19x e.g. autocut.py:60"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -405,7 +406,7 @@
       "name": "Copy-based creative work",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 3x e.g. empire_capability_audit.py:239"
+      "evidence": "matched 7x e.g. ch1_ep001_probe.py:2"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -413,7 +414,7 @@
       "name": "Detection of character/direction drift",
       "probe": "exec",
       "status": "PARTIAL",
-      "evidence": "4 drift/continuity modules; behavioral detection depth UNVERIFIED (T3 lesson applies)"
+      "evidence": "5 drift/continuity modules; behavioral detection depth UNVERIFIED (T3 lesson applies)"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -444,8 +445,8 @@
       "id": 54,
       "name": "Comparison of new work vs rejected/prior versions",
       "probe": "exec",
-      "status": "PARTIAL",
-      "evidence": "regression grids present: ['/tmp/v4-full-0.jpg']; v5 side-by-side pending render completion"
+      "status": "MISSING",
+      "evidence": "regression grids present: []; v5 side-by-side pending render completion"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -517,7 +518,7 @@
       "name": "Fail-closed behavior when evidence missing",
       "probe": "test",
       "status": "WORKING",
-      "evidence": "pytest tests/test_autonomous_unlist_quorum.py: 25 passed on real paths"
+      "evidence": "pytest tests/test_autonomous_unlist_quorum.py: 28 passed on real paths"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -549,7 +550,7 @@
       "name": "Detection and recovery of stuck work",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 118x e.g. autonomous_unlist_quorum.py:164"
+      "evidence": "matched 149x e.g. autonomous_unlist_quorum.py:182"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -588,8 +589,8 @@
       "id": 72,
       "name": "Truthful reporting of completed/blocked/unverified",
       "probe": "exec",
-      "status": "PARTIAL",
-      "evidence": "2 docs carry explicit BLOCKED/UNVERIFIED sections (no fake-green policy)"
+      "status": "WORKING",
+      "evidence": "7 docs carry explicit BLOCKED/UNVERIFIED sections (no fake-green policy)"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -597,7 +598,7 @@
       "name": "Real-money trading lock until owner GO",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_trading_stance.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_trading_stance.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -605,7 +606,7 @@
       "name": "Separation of paper/read-only from live trading",
       "probe": "exec",
       "status": "PARTIAL",
-      "evidence": "exec probe error: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/youtube-uploader/scripts/trading_stance.py'"
+      "evidence": "exec probe error: FileNotFoundError: [Errno 2] No such file or directory: '/home/user/KHATTRI-EMPIRE-ONE-ROOF/scripts/trading_stance.py'"
     },
     {
       "checklist": "CHECKLIST-1",
@@ -645,7 +646,7 @@
       "name": "Dependency mapping before changes",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 54x e.g. agent_authority_gate.py:10"
+      "evidence": "matched 56x e.g. agent_authority_gate.py:10"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -701,7 +702,7 @@
       "name": "Timeouts for hanging actions",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 312x e.g. archive_provenance_gate.py:25"
+      "evidence": "matched 386x e.g. archive_provenance_gate.py:25"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -709,7 +710,7 @@
       "name": "Safe cancellation/cleanup of interrupted work",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 127x e.g. analytics_import.py:151"
+      "evidence": "matched 145x e.g. analytics_import.py:151"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -725,7 +726,7 @@
       "name": "Controlled concurrency",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 1579x e.g. agent_authority_gate.py:5"
+      "evidence": "matched 1728x e.g. agent_authority_gate.py:5"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -749,7 +750,7 @@
       "name": "Safe handling of service/network failures",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 74x e.g. autonomy_control_gate.py:66"
+      "evidence": "matched 79x e.g. autonomy_control_gate.py:66"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -765,7 +766,7 @@
       "name": "Recovery from failed deployments/interrupted sync",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 108x e.g. build_master_workboard.py:40"
+      "evidence": "matched 113x e.g. build_master_workboard.py:40"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -773,7 +774,7 @@
       "name": "Testing of recovery procedures",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_autonomous_backup_recovery_restore.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_autonomous_backup_recovery_restore.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -805,7 +806,7 @@
       "name": "Platform rate/upload limit handling",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 79x e.g. brain_chain_proof.py:51"
+      "evidence": "matched 83x e.g. av_auto_review.py:137"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -813,7 +814,7 @@
       "name": "Avoidance of endless retries/duplicate uploads/notifications",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 22x e.g. ch1_telegram_unlist_gate.py:109"
+      "evidence": "matched 26x e.g. ch1_telegram_unlist_gate.py:109"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -821,7 +822,7 @@
       "name": "Impact analysis before shared-system changes",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 9x e.g. ch2_2d_rig_engine.py:142"
+      "evidence": "matched 11x e.g. build_ch3_nasa_free.py:34"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -829,15 +830,15 @@
       "name": "Compatibility checks for channels/dependencies",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "agent_guard registry/kit-sync compatibility tests: 6 passed"
+      "evidence": "agent_guard registry/kit-sync compatibility tests: 5 passed"
     },
     {
       "checklist": "CHECKLIST-2",
       "id": 28,
       "name": "Tests for changed + related paths",
       "probe": "test",
-      "status": "WORKING",
-      "evidence": "pytest tests/test_agent_guard.py: 6 passed on real paths"
+      "status": "PARTIAL",
+      "evidence": "pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.29s"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -853,7 +854,7 @@
       "name": "Staged/limited-scope rollout",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 190x e.g. agent_guard.py:19"
+      "evidence": "matched 192x e.g. agent_guard.py:19"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -861,7 +862,7 @@
       "name": "Verification after deployment",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_chhota_clean_verify.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_chhota_clean_verify.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -893,7 +894,7 @@
       "name": "Protection of unmerged work/branches/ongoing tasks",
       "probe": "exec",
       "status": "WORKING",
-      "evidence": "session branch 'arena/b03435d7-youtube-uploader' intact; brand-dirt stash preserved untouched (owner rule)"
+      "evidence": "session branch 'arena/e976ad5c-khattri-empire-one-roof' intact; brand-dirt stash preserved untouched (owner rule)"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -916,8 +917,8 @@
       "id": 38,
       "name": "Story/emotional-continuity checks across video",
       "probe": "file",
-      "status": "PRESENT_UNVERIFIED",
-      "evidence": "exists: runtime/ig-memory-flix/reel-the-visit/PRODUCTION-PACKAGE.md"
+      "status": "MISSING",
+      "evidence": "absent: runtime/ig-memory-flix/reel-the-visit/PRODUCTION-PACKAGE.md"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -925,7 +926,7 @@
       "name": "Character identity/expression consistency",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_continuity_character_agent.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_continuity_character_agent.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -956,16 +957,16 @@
       "id": 43,
       "name": "Pacing, silence, transitions, ending review",
       "probe": "file",
-      "status": "PRESENT_UNVERIFIED",
-      "evidence": "exists: runtime/ig-memory-flix/reel-the-visit/REVIEW-5ROUNDS.md"
+      "status": "MISSING",
+      "evidence": "absent: runtime/ig-memory-flix/reel-the-visit/REVIEW-5ROUNDS.md"
     },
     {
       "checklist": "CHECKLIST-2",
       "id": 44,
       "name": "Music/lyrics/SFX emotional suitability review",
       "probe": "file",
-      "status": "PRESENT_UNVERIFIED",
-      "evidence": "exists: runtime/ig-memory-flix/reel-the-visit/REVIEW-5ROUNDS.md"
+      "status": "MISSING",
+      "evidence": "absent: runtime/ig-memory-flix/reel-the-visit/REVIEW-5ROUNDS.md"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -1021,15 +1022,15 @@
       "name": "Verification findings fixed and retested",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_rejection_learning.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_rejection_learning.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-2",
       "id": 52,
       "name": "Learning record linking rejection->root cause->changes->results",
       "probe": "exec",
-      "status": "PARTIAL",
-      "evidence": "0 ledger entries with root_cause+lesson+blocked_patterns; rejection-learning tests enforce retrieval"
+      "status": "WORKING",
+      "evidence": "1 ledger entries with root_cause+lesson+blocked_patterns; rejection-learning tests enforce retrieval"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -1045,7 +1046,7 @@
       "name": "Licence-expiry/permission-change checks",
       "probe": "grep_code",
       "status": "PRESENT_UNVERIFIED",
-      "evidence": "matched 67x e.g. ch1_daily_autopilot.py:1967"
+      "evidence": "matched 68x e.g. ch1_daily_autopilot.py:1991"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -1053,7 +1054,7 @@
       "name": "Separation public vs confidential (keys/personal)",
       "probe": "exec",
       "status": "PARTIAL",
-      "evidence": "git secret scan (key/token patterns): 17 hits"
+      "evidence": "git secret scan (key/token patterns): 18 hits"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -1061,7 +1062,7 @@
       "name": "Safe handling of credentials and logs",
       "probe": "exec",
       "status": "PARTIAL",
-      "evidence": "git scan for GitHub tokens: 17 hits (credential paths gitignored per platform)"
+      "evidence": "git scan for GitHub tokens: 18 hits (credential paths gitignored per platform)"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -1157,7 +1158,7 @@
       "name": "Detection of owner-direction conflicts, escalate only if unavoidable",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_sticky_note_conflict_resolution.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_sticky_note_conflict_resolution.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -1173,7 +1174,7 @@
       "name": "Tracking claimed fixes remain effective later",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_mistake_ledger.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_mistake_ledger.py: no tests ran in 0.00s"
     },
     {
       "checklist": "CHECKLIST-2",
@@ -1213,7 +1214,7 @@
       "name": "Real-money trading lock preserved",
       "probe": "test",
       "status": "PARTIAL",
-      "evidence": "pytest tests/test_owner_go_status_gate.py: no tests ran in 0.01s"
+      "evidence": "pytest tests/test_owner_go_status_gate.py: no tests ran in 0.00s"
     }
   ]
 }

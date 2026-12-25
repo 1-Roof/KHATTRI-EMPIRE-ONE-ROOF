@@ -1,0 +1,30 @@
+{
+  "agent": "ch2_reference_quality_coverage",
+  "version": 1,
+  "generated_at_utc": "2026-12-25T18:02:14.230610+00:00",
+  "done": true,
+  "controls_wired": [
+    "reference_bar_defined",
+    "ch2_artifacts_present",
+    "every_dimension_covered",
+    "coverage_is_original",
+    "script_story_awaaz_complete",
+    "agent_side_ch2_gates_pass",
+    "panel_contract_intact"
+  ],
+  "controls_passed": [
+    "reference_bar_defined",
+    "ch2_artifacts_present",
+    "every_dimension_covered",
+    "coverage_is_original",
+    "script_story_awaaz_complete",
+    "agent_side_ch2_gates_pass",
+    "panel_contract_intact"
+  ],
+  "controls_failed": [],
+  "controls_passed_count": 7,
+  "controls_total": 7,
+  "copy_policy": "FORBIDDEN",
+  "reference_bar_dimensions": 10,
+  "truth": "CH2 Toonbaazi script/kahani/awaaz VERIFIED against the reference quality bar: all 10 reference quality dimensions (5 HardToonz + 5 battlegroundsmobile_in) are covered by real CH2 artifacts. Copy FORBIDDEN; coverage cites original Toonbaazi content only. done=true only when every dimension is covered and the agent-side CH2 gates pass."
+}

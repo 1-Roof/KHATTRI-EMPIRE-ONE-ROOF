@@ -110,7 +110,7 @@
         },
         {
           "id": "ch1_av_reference_study",
-          "duty": "CH1 A/V reference study: dekh-sun ke seekhne CH1 references ka A/V quality — duration (kitne minute), audio/awaaz clarity, style, overall. Absorb QUALITY, never copy content. Feed the learned A/V bar into CH1 quality gates.",
+          "duty": "A/V reference study: dekh-sun ke seekhne references ka A/V quality - duration, audio, style, overall. Absorb QUALITY, never copy.",
           "live_artifacts": [
             "scripts/reference_study_agent.py"
           ]
@@ -368,7 +368,7 @@
         },
         {
           "id": "ch2_av_reference_study",
-          "duty": "CH2 A/V reference study: dekh-sun ke seekhne HardToonz + battlegroundsmobile_in references ka A/V quality — duration, audio/awaaz, style, overall. Absorb QUALITY, never copy. Feed the learned A/V bar into CH2 quality gates.",
+          "duty": "CH2 A/V reference study: dekh-sun ke seekhne HardToonz+BGMI ka A/V quality - duration, audio, style, overall. Absorb QUALITY, never copy.",
           "live_artifacts": [
             "scripts/ch2_toonbaazi_reference_quality.py"
           ]

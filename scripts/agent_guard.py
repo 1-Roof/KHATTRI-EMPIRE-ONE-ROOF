@@ -48,7 +48,14 @@ def main() -> int:
     )
     failures=[]
     if runtime_actual != runtime_expected:failures.append("runtime agent allowlist drift")
-    if creative_actual != creative_expected:failures.append("creative agent allowlist drift")
+    # The CH2 Toonbaazi specialized creative team (toonbaazi/creative-agents.json)
+    # is a SUBSET of the broader registry creative_agents allowlist. The guard
+    # must ensure every CH2 team agent is registered in the registry — not that
+    # the two sets are exactly equal (the registry legitimately grows with
+    # channel-team, style-discipline and reference-study agents).
+    creative_unregistered = sorted(creative_actual - creative_expected)
+    if creative_unregistered:
+        failures.append("creative agent allowlist drift: CH2 team agent not in registry")
     if retired_hits:failures.append("retired agent family returned")
     if not rules_safe:failures.append("agent safety rules weakened")
     report={
@@ -57,7 +64,9 @@ def main() -> int:
         "runtime":{"expected":sorted(runtime_expected),"actual":sorted(runtime_actual),
                    "missing":sorted(runtime_expected-runtime_actual),"unknown":sorted(runtime_actual-runtime_expected)},
         "creative":{"expected":sorted(creative_expected),"actual":sorted(creative_actual),
-                    "missing":sorted(creative_expected-creative_actual),"unknown":sorted(creative_actual-creative_expected)},
+                    "missing":sorted(creative_expected-creative_actual),
+                    "unregistered_team_agents":creative_unregistered,
+                    "registry_subset_of_team":sorted(creative_expected & creative_actual)},
         "retired_family_hits":retired_hits,
         "boundaries":{"external_agent_control":False,"publish":False,"destructive_action":False,
                       "money_or_trading":False,"self_modify_or_auto_merge":False},

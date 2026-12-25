@@ -1,0 +1,41 @@
+{
+  "schema": "KHATTRI_SUPERPOWERS_GSD_PUBLIC_SAFETY_JAANCH_V1",
+  "generated_at_utc": "2026-12-25T16:26:29+00:00",
+  "ok": false,
+  "done": false,
+  "superpowers": {
+    "scan": "public_surface_scan blocks new credential/PII leaks",
+    "classify": "content_safety_checks classifies fearbait/diagnostic bans",
+    "block": "unattended_safety_gate blocks unattended mutation",
+    "prove": "1-2-4-8-16 ladder + master control panel prove control-plane integrity"
+  },
+  "gsd": "bounded sequential verification: every layer runs, none skipped, one failure halts",
+  "controls_wired": [
+    "public_surface_scan",
+    "unattended_safety_gate",
+    "content_safety_checks",
+    "ladder_1_2_4_8_16",
+    "master_control_panel_gate"
+  ],
+  "controls_passed": [
+    "unattended_safety_gate",
+    "content_safety_checks",
+    "ladder_1_2_4_8_16",
+    "master_control_panel_gate"
+  ],
+  "controls_failed": [
+    "public_surface_scan"
+  ],
+  "controls_total": 5,
+  "controls_passed_count": 4,
+  "honesty_boundaries": {
+    "downloads_third_party": false,
+    "authorizes_publish": false,
+    "deletes_or_mutates": false,
+    "accesses_credentials": false,
+    "unattended_mutation": false,
+    "gate_skipped": false
+  },
+  "truth": "Superpowers+GSD public safety jaanch runs all wired safety layers. done=true only when every layer passes; one failure halts the jaanch and blocks main-merge. No owner content/rights/human reviewer/scope-pin needed.",
+  "content_sha256": "0a9dd556411dc1f03eb05ab6578a10ec36c70a87cd14379aa1c34cbd981e9862"
+}

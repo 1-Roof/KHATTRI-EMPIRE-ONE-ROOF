@@ -641,8 +641,14 @@ def produce(
     """
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "")
-    if not dry_run and not (token and chat_id):
-        return {"ok": False, "reason": "TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set"}
+    # DECOUPLED: video production (script -> voice -> render -> premium QC) must
+    # NOT be blocked by Telegram credentials. The approval send is fail-soft:
+    # when token/chat_id are absent, every render is still produced and graded,
+    # and the approval request is recorded as skipped (telegram_creds_absent)
+    # rather than failing the whole produce cycle. This was the galti that
+    # stalled "video banane wala" and "bhejane wala" whenever Telegram creds
+    # were not set in the runner environment.
+    telegram_creds_present = bool(token and chat_id)
 
     scripts_result = script_writer.run(
         ROOT,
@@ -981,6 +987,32 @@ def produce(
             if review_only:
                 review_copies.append({"video_sha256": video_sha256, "kind": kind, "title": meta["title"]})
                 continue
+            # Fail-soft: when Telegram creds are absent in the runner, the video
+            # is still fully produced and graded, and the approval send is
+            # recorded as SKIPPED (not a failure). The manifest pending entry is
+            # still saved so the video is available the moment creds land. This
+            # decouples "video banane wala" from "bhejane wala": production no
+            # longer stalls because the send channel is unconfigured.
+            if not telegram_creds_present:
+                approval_failures.append({
+                    "video_sha256": video_sha256,
+                    "kind": kind,
+                    "reason": "telegram_creds_absent",
+                    "diagnosis": "telegram_creds_absent",
+                })
+                manifest["pending"][video_sha256] = {
+                    "video_path": str(video_path.relative_to(ROOT)),
+                    "draft_qc_path": str(draft_qc_path.relative_to(ROOT)),
+                    "title": meta["title"],
+                    "description": meta["description"],
+                    "tags": meta["tags"],
+                    "narration_text": script["narration_text"],
+                    "kind": kind,
+                    "topic_id": scripts_result["topic_id"],
+                    "actual_voice_id": actual_voice_id,
+                    "voice_receipt_path": str(voice_receipt.relative_to(ROOT)),
+                }
+                continue
             asked = approval_gate.request_approval(
                 token, chat_id,
                 video_sha256=video_sha256,
@@ -1024,12 +1056,17 @@ def produce(
         _save_manifest(manifest)
     # An undelivered approval button is fatal: the owner cannot approve a video
     # that never reached them. A locked run asks for nothing, so it cannot fail here.
-    if approval_failures:
+    # `telegram_creds_absent` is fail-soft (production still succeeded); only a
+    # real send failure against a present credential is fatal.
+    real_send_failures = [f for f in approval_failures if f.get("reason") != "telegram_creds_absent"]
+    if real_send_failures:
         reason = "telegram_approval_request_failed"
+    elif approval_failures:
+        reason = "produced_telegram_creds_absent"
     else:
         reason = "review_copies_only_owner_lock" if review_only else "produced"
     return {
-        "ok": not approval_failures,
+        "ok": not real_send_failures,
         "reason": reason,
         "dry_run": dry_run,
         "topic_id": scripts_result["topic_id"],

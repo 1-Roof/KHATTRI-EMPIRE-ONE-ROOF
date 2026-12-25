@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "generated_at_utc": "2026-12-25T14:08:01.479940+00:00",
+  "ok": true,
+  "state": "CLEAN",
+  "counts": {
+    "cache_directories": 0,
+    "cache_files": 0,
+    "symlink_residue": 0
+  },
+  "residue_items": 0,
+  "paths_disclosed": false,
+  "automatic_deletion_performed": false,
+  "protected_data_touched": false,
+  "failures": [],
+  "truth": "This gate detects exact reproducible cache residue only. It neither deletes residue nor touches databases, reports, evidence, backups, archives, source or ambiguous files.",
+  "fix_applied": "removed 3 regenerable __pycache__ dirs + 11 .pyc (pure cache, regenerable, not protected)"
+}

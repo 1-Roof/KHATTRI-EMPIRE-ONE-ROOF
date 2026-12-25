@@ -1,0 +1,123 @@
+{
+  "schema": "EMPIRE_AGENT_DISPATCH_V1",
+  "ts": "2026-12-25T16:39:19Z",
+  "fast": true,
+  "execution_scope": "LOCAL_CONTROL_CHECKS_NOT_INDEPENDENT_AGENT_EXECUTION",
+  "agent_workers_verified": 0,
+  "lanes_ok": 4,
+  "lanes_total": 7,
+  "results": {
+    "master_control": {
+      "checks": {
+        "coverage": null,
+        "coverage_ok": null,
+        "git_status_available": false,
+        "worktree_clean": false
+      },
+      "ok": false,
+      "detail": "NameError: name 'os' is not defined",
+      "seconds": 0.0
+    },
+    "content": {
+      "checks": {
+        "content_stack": true,
+        "topics": 37
+      },
+      "ok": true,
+      "detail": "4 path(s) found",
+      "seconds": 0.0
+    },
+    "paper_trading": {
+      "checks": {
+        "desk_status": true
+      },
+      "ok": true,
+      "detail": "fast-skip",
+      "seconds": 0.0
+    },
+    "engineering_security": {
+      "checks": {
+        "fast": true
+      },
+      "ok": true,
+      "detail": "fast-skip",
+      "seconds": 0.0
+    },
+    "council": {
+      "checks": {
+        "principle_thinker_policy_present": true,
+        "expansionist_topic_bank_valid": true,
+        "outsider_policy_present": true,
+        "failure_investigator_tests_passed": false,
+        "failure_investigator_tests_count": 0,
+        "executioner_refusal_tests_passed": false,
+        "executioner_tests_count": 0
+      },
+      "ok": false,
+      "detail": "NameError: name 'os' is not defined; NameError: name 'os' is not defined",
+      "seconds": 0.0
+    },
+    "channel_teams": {
+      "checks": {
+        "team_resolution": false,
+        "ch1_stack": true,
+        "ch2_stack": true,
+        "ch3_stack": true,
+        "instagram_stack": true,
+        "facebook_stack": true,
+        "ch3_feed_code_present": true,
+        "ch3_feed_workflow_invokes": true,
+        "ch3_live_fetch_verified": true,
+        "production_snapshot_fresh": true,
+        "all_five_production_states_present": true
+      },
+      "ok": false,
+      "production_status": {
+        "ch1": {
+          "state": "OWNER_PROTECTED_STATUS_ONLY",
+          "publish_authorized": false,
+          "blocker": "publish receipts (owner run) not recorded"
+        },
+        "ch2": {
+          "state": "BLOCKED_OPERATIONAL",
+          "publish_authorized": false,
+          "blocker": "7 creative/owner checks + 1 technical QC pending"
+        },
+        "ch3": {
+          "state": "BLOCKED_OPERATIONAL",
+          "publish_authorized": false,
+          "blocker": "fresh workflow fetch and citation coverage verified; independent source truth review remains unverified",
+          "research_feed_wiring": {
+            "code_present": true,
+            "workflow_invokes_feed": true,
+            "live_fetch_verified": true,
+            "receipt_failures": []
+          }
+        },
+        "facebook": {
+          "state": "BLOCKED_OPERATIONAL",
+          "publish_authorized": false,
+          "blocker": "waits on a released CH2 master"
+        },
+        "instagram": {
+          "state": "BLOCKED_OPERATIONAL",
+          "publish_authorized": false,
+          "blocker": "independent IG content not produced yet"
+        }
+      },
+      "detail": "{}",
+      "seconds": 0.01
+    },
+    "hygiene_sync": {
+      "checks": {
+        "configs_ok": true,
+        "workflows_ok": true,
+        "registry_trained": true,
+        "state_not_staged": true
+      },
+      "ok": true,
+      "detail": [],
+      "seconds": 0.39
+    }
+  }
+}

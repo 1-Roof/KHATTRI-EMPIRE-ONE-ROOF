@@ -1,0 +1,28 @@
+{
+  "agent": "agent_duty_wiring",
+  "version": 1,
+  "generated_at_utc": "2026-12-25T17:42:59.107000+00:00",
+  "done": true,
+  "controls_wired": [
+    "unassigned_agents_found",
+    "ch2_creative_team_wired",
+    "runtime_agents_wired",
+    "duties_complete",
+    "artifacts_exist",
+    "no_unassigned_agent",
+    "panel_contract_intact"
+  ],
+  "controls_passed": [
+    "unassigned_agents_found",
+    "ch2_creative_team_wired",
+    "runtime_agents_wired",
+    "duties_complete",
+    "artifacts_exist",
+    "no_unassigned_agent",
+    "panel_contract_intact"
+  ],
+  "controls_failed": [],
+  "controls_passed_count": 7,
+  "controls_total": 7,
+  "truth": "Every registered+bounded agent now carries a duty + live_artifacts in a channel team: 22 CH2 Toonbaazi specialized creative team agents wired into CH2_TOONBAAZI (duty from owns + must_produce), 12 shared One Roof runtime agents wired into SHARED_ONE_ROOF. No agent is registered without a duty. Master Control Panel contract left intact."
+}
