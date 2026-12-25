@@ -165,13 +165,13 @@ Owner → AI brain / assistant → orchestrator → agents.
 - [x] **Guarantee surety (10-file delete list)** — Run 21 (25 Dec) poori: 10/10 files ke code/workflow/test references 0; HEAD blob = backup commit `069fe82b` blob (10/10 SAME); Drive+Dropbox filename searches — 9/10 kahin nahi, `OVERALL-AUTO-AUDIT-STATUS.md` dono cloud mein sirf alag-size purani copy (Drive 1,085 B / Dropbox 1,288 B vs repo 19,458 B), repo blob ki doosri copy nahi (backup tar mein hai). Cloud duplicate pairs (#3/#4) ki surety alag se waise hi hai
 - [x] **Quarantine** — skip (rename RENAMED-blocked; copy owner-rule ke khilaf); history+backup preserve bytes (Run 34). Purani line nahi rahi: Sync apne folder ki file dobara bana deta hai, isliye GO ke baad sync folder wali copy rakhni hai aur doosri quarantine karni hai. Run 21–22 plan (10-file list): pehle ek gated PR mein 10 files quarantine folder mein move, phir alag checker pass, phir delete — yeh paths ordinary scoped PR ke bahar hain (Run 19 `OWNER-BRIEF.md` fail precedent), isliye yeh step ordinary docs PR mein nahi hoga
 - [x] **Checker alag** — fresh packet pass (Run 33) + is PR ki CI absence-check (Run 34). Purana 'baaki' note: Run 22: poore tracked tree par `git grep` se 10/10 candidates ke references 0 (status doc chhod kar) — repo-side absence-safety saboot poora; CI absence-check (scoped-pr + full-tests) delete wale gated PR par hoga
-- [x] **Owner GO rule update** — 25 Dec 2026 (Run 21): owner ne kaha — delete verified hote hi agents khud karein, alag GO ka wait nahi, alag se mat poochho. Shartein waise hi laagu: fresh backup + restore test + surety + quarantine + alag checker. Quarantine aur checker abhi baaki hain, isliye final delete pending
+- [x] **Owner GO rule update** — 25 Dec 2026 (Run 21): owner ne kaha — delete verified hote hi agents khud karein, alag GO ka wait nahi, alag se mat poochho. Shartein waise hi laagu: fresh backup + restore test + surety + quarantine + alag checker. 10-file list Run 34 se delete ho gaya; Row 1 banner bootstrap lane ke liye ready hai, history item alag GO par hai
 
-Repo-side kuch delete nahi hua (gated PR flow baaki hai); cloud extras rows 3-4 mein 2026-12-25 ko recoverable trash ho gaye. `AGENTS.md` = `CLAUDE.md` aur CH3 ke 2 draft jaan-boojh kar ek jaise hain, inhe safai mein mat ginna.
+Repo-side 10-file delete list Run 34 (2026-12-25, ca4b5a6b, bootstrap PR #878) se delete ho chuki hai — bytes git history + Drive backup mein preserved; cloud extras rows 3-4 mein 2026-12-25 ko recoverable trash ho gaye. `AGENTS.md` = `CLAUDE.md` aur CH3 ke 2 draft jaan-boojh kar ek jaise hain, inhe safai mein mat ginna.
 
 | # | Duplicate | Asli copy | Extra copy | Fresh backup | Guarantee surety | Quarantine | Checker | Owner GO | Final delete |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | CH3 banner | `channel-kits/ch3/branding/channel-banner.png` | `proposed-banners/deeptrace-premium-banner.png` | Haan | Hash barabar | Nahi | Nahi | Nahi | Pending |
+| 1 | CH3 banner | `channel-kits/ch3/branding/channel-banner.png` | `proposed-banners/deeptrace-premium-banner.png` | Haan | Hash barabar (sha256 `00b440bb…`, blob = backup commit `069fe82b`); code refs 0 (2026-12-25 re-verified) | Haan (skip-rule: history+backup preserve bytes) | Haan (local absence re-verified; CI absence-check bootstrap PR par hoga) | Haan (25 Dec rule) | Ready — pinned bootstrap lane pending |
 | 2 | PROFESSOR voice08 | `…/voice-references/PROFESSOR-voice08-locked.mp3` | `…/voice-auditions/PROFESSOR-voice08-audition.mp3` | Haan | Hash barabar; audition record bhi hai | Nahi | Nahi | Nahi | Pending |
 | 3 | Drive EP01 + 20 s sample | Drive folder `1ps0u7SJSpErgdK3UhVO7trSQ6H3bGS3v` | Drive sync folder `1uq4h_nQxzrhWU5opYs84MmPjQVOyVSyw` | Haan (repo tar mein) | Sync ne dobara banayi; md5 canonical se barabar | Haan (cloud trash 2026-12-25, recoverable) | Haan (post-verify: sync folder 0 active, canonical 8 files md5 same) | Haan (25 Dec rule) | Done (cloud trash; sync dobara bana sakta hai) |
 | 4 | Dropbox EP01 + 20 s sample | `/KHATTRI-EMPIRE-ONE-ROOF` | `/Apps/1-Roof/KHATTRI-EMPIRE-ONE-ROOF` | Haan (repo tar mein) | Sync ne dobara banayi; content_hash canonical se barabar | Haan (Dropbox trash 2026-12-25, recoverable 30d) | Haan (post-verify: app folder 0 entries, canonical hashes same) | Haan (25 Dec rule) | Done (cloud trash; sync dobara bana sakta hai) |
@@ -183,6 +183,8 @@ Repo-side kuch delete nahi hua (gated PR flow baaki hai); cloud extras rows 3-4 
 **Duplicates:** upar ki 4 jodi.
 
 **Delete verified hote hi** (fresh backup + restore test + surety + quarantine + alag checker pass) — owner rule update 25 Dec 2026 (Run 21); alag GO ka wait nahi. Kisi program, workflow ya test mein naam nahi hona chahiye. Backup: 23 Dec wala Drive tar, git blob hash barabar; restore test run 51715078327 pass
+
+Status (2026-12-25): pehli 4 rows ki 10 files Run 34 (ca4b5a6b, bootstrap PR #878) se delete ho chuki hain — bytes git history + Drive backup `EMPIRE-FRESH-BACKUP-2026-12-23` mein preserved, revert se wapas aate hain. Aakhri row (history ke 248 CH3 videos, 1.26 GB) alag GO par hai.
 
 | File | Size | Kyun |
 |---|---|---|

@@ -1,0 +1,62 @@
+{
+  "schema": "ONE_ROOF_DUPLICATE_CLEANUP_BACKUP_V1",
+  "round": "repo-delete-lane-verification",
+  "created_at_utc": "2026-12-25T15:48:17+00:00",
+  "owner_order": "Duplicate safai karo, backup ke baad. Asli kabhi mat hatao, sirf extra copy hatao. (owner order 2026-12-23; rule update 2026-12-25: delete verified hote hi agents khud karein \u2014 sanctioned delete-lane rules apply)",
+  "policy": "Repo deletions only via the pinned bootstrap delete lane; ordinary PRs cannot delete (scripts/scoped_pr_validation.py BOOTSTRAP_REMOVABLE_PATHS). Bytes must be preserved in git history + Drive backup before any delete.",
+  "already_deleted_by_run34": {
+    "commit": "ca4b5a6bb87b0ab02f59c5a79173c4bac83fb659",
+    "commit_date_utc": "2026-12-25T13:58:31Z",
+    "vehicle": "bootstrap PR #878 (BOOTSTRAP_REMOVABLE_PATHS single-use pin)",
+    "files": [
+      "proposed-dps/deeptrace-premium-dp.png",
+      "image-search/hardtoonz-animation-character-design-sty-2.jpg",
+      "image-search/hardtoonz-animation-character-design-sty-3.jpg",
+      "image-search/not-your-type-animation-youtube-channel--2.jpg",
+      "image-search/not-your-type-animation-youtube-channel--3.jpg",
+      "toonbaazi/colab/agent_secret_setter.ipynb",
+      "toonbaazi/colab/meta_iphone_token.ipynb",
+      "OVERALL-AUTO-AUDIT-STATUS.md",
+      "EXACT-HEAD-CONTROL-REVIEW-ATTESTATION.md",
+      "PINNED-PATH-POLICY-REVIEW-VERIFIED-METADATA.md"
+    ],
+    "bytes_preserved": "git history (blobs present at backup commit 069fe82b, spot-verified 2026-12-25) + Drive backup EMPIRE-FRESH-BACKUP-2026-12-23; restore test run 51715078327 pass (audit doc saboot #20). Revert of ca4b5a6b restores exactly.",
+    "re_verified_20261225": "git ls-files: all 10 absent at HEAD; git log --diff-filter=D attributes deletions to ca4b5a6b (Run 34)"
+  },
+  "ready_pending_bootstrap_lane": [
+    {
+      "path": "proposed-banners/deeptrace-premium-banner.png",
+      "size_bytes": 1685740,
+      "duplicate_of": "channel-kits/ch3/branding/channel-banner.png",
+      "sha256": "00b440bbdb215c53526b4f3ec8be7d233f017828ac9bc9805b7bd82a1cda96ff",
+      "identity_proof": "sha256 equal on both paths (verified 2026-12-25); git blob 4d291f935775b306e3c469d65b681bc8a4733023 identical at HEAD and backup commit 069fe82b",
+      "code_refs": "0 in scripts/tests/workflows/config (only docs/EMPIRE-AUDIT-STATUS.md and cleanup manifests mention the path)",
+      "blocker": "BOOTSTRAP_REMOVABLE_PATHS is single-use pinned to bootstrap PR #878 (scripts/scoped_pr_validation.py:646-665). This branch's PR is not that pinned identity; re-pinning from an ordinary PR would defeat the lane design. Evidence is complete and ready for the next owner-pinned bootstrap delete PR.",
+      "action_this_run": "none (sealed ready, not deleted)"
+    }
+  ],
+  "kept_bound": [
+    "PROFESSOR voice08 copies x3 \u2014 referenced by toonbaazi/output/tb-s01e01/evidence/voice-take-inventory.sha256.json, voice-audition-registry.json, voice-casting-lock.json (audit row 2 stays Pending)",
+    "image-search -1 jpgs (2 files) \u2014 referenced by a script per audit doc",
+    "PINNED-PATH-POLICY-REVIEW-PACKET.md \u2014 referenced by config/empire-army-training-registry.json",
+    "canonical twin channel-kits/ch3/branding/channel-banner.png and all other gate-bound assets"
+  ],
+  "cloud_refill_recheck": {
+    "checked_at_utc": "2026-12-25T15:48:17+00:00",
+    "drive_auto_sync_active_files": 0,
+    "dropbox_app_folder_active_files": 0,
+    "note": "Safai from manifest 20261225 still holds; auto-sync has not refilled the extras"
+  },
+  "history_rewrite_left_for_separate_go": "248 old CH3 videos inside git history (1.26 GB) \u2014 audit doc requires separate owner GO with restore test first. Untouched.",
+  "post_action_verification": {
+    "gate_sweep": "87 PASS / 2 FAIL (honest owner-pending pair: ch2_review_board, channel_kit_lane_gate)",
+    "scoreboard_percent": {
+      "build": 100,
+      "mission": 55,
+      "live": 94.7
+    },
+    "production_gate": "1 verified / 6 pending human-review rows, failures []",
+    "repo_files_deleted_this_run": 0,
+    "repo_files_deleted_by_run34_prior": 10
+  }
+}
