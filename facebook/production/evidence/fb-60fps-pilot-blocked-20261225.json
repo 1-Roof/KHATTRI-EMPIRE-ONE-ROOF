@@ -1,0 +1,16 @@
+{
+  "schema": "empire-fps-proof/v1",
+  "lane": "Facebook (CH2-derived)",
+  "date": "2026-12-25",
+  "claim_status": "blocked_by_design_no_fabricated_pilot",
+  "finding": "scripts/facebook_asset_render_engine.py render_facebook_variant has NO fps parameter. Facebook output fps is inherited from the source clip, and the engine only accepts the hash-verified tracked CH2 final (tb-s01e01), whose measured fps is 24 (EP01 V2 master ffprobe 24 fps, sha256 d1afcd63d41e5496187a7dabb21d667b9ffe6f1d72585ddbf53a01f00abc58aa).",
+  "forbidden_shortcut_rejected": "Re-encoding/upconverting the 24fps source to a 60fps container (fps filter / frame duplication / interpolation relabel) would fabricate frames. Owner rule: 24 ko 60 bolna bilkul nahi. Refused.",
+  "unblock_path": [
+    "1. Render the tracked CH2 final natively at fps=60 (rig path proven 2026-12-25: toonbaazi/production/evidence/ch2-60fps-rig-pilot-proof-20261225.json).",
+    "2. Point the FB eligibility/hash gate at that genuine 60fps final.",
+    "3. FB variant then inherits true 60fps; re-prove with ffprobe + packet count + distinctness before any claim."
+  ],
+  "pilot_rendered": false,
+  "measured_fps_claim": null,
+  "publish": "none attempted; publish lock unchanged (LOCKED, publish OFF)"
+}

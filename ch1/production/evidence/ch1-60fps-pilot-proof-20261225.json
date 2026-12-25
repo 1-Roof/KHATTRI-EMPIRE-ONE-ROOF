@@ -1,0 +1,38 @@
+{
+  "schema": "empire-fps-proof/v1",
+  "lane": "CH1 Unfortunately Human",
+  "date": "2026-12-25",
+  "claim_status": "native_60fps_timeline_pilot_proven_with_boundaries",
+  "code_change": {
+    "file": "scripts/ch1_video_assembler.py",
+    "changes": [
+      "assemble_video(..., fps=None) validated override (int 1-240, bool rejected, AssemblyError otherwise); None keeps legacy default (24 at >=700px min-side, else 8)",
+      "CLI --fps override added"
+    ],
+    "production_default": "unchanged (24 / 8) — 60 is available via parameter, not yet the CH1 default"
+  },
+  "pilot": {
+    "entrypoint": "assemble_video(Path('/tmp/ch1-60.wav'), text, Path('/tmp/ch1-60-pilot.mp4'), size=(540,960), fps=60)",
+    "audio_input": "scratch synthetic 220Hz sine, 6.00s (pipeline-timing proof, not a dialogue render)",
+    "text_input": "2 sentences (2 scenes, 4 chunks)",
+    "engine_result": {"ok": true, "fps": 60, "duration_seconds": 6.0, "chunks": 4, "scenes": 2, "drawings_per_second": 12.0, "size": [540, 960]},
+    "ffprobe": "h264 High yuv420p 540x960, 60 fps / 60 tbr, Duration 00:00:06.00, aac stereo 48kHz",
+    "packet_frames_decoded": 360,
+    "bytes": 362016,
+    "sha256": "35af9a3fcebdb4d6964452a8fe7ceda55fe4cb53629f4846b580dc8159eaa243"
+  },
+  "distinctness": {
+    "method": "consecutive frame pairs 1/60s apart: md5 distinctness + grayscale mean|diff| / identical-pixel %",
+    "pairs": [
+      {"t_seconds": 0.5, "distinct_md5": true, "mean_abs_diff": 0.0031, "identical_px_percent": 99.785},
+      {"t_seconds": 2.0, "distinct_md5": true, "mean_abs_diff": 0.0078, "identical_px_percent": 99.374},
+      {"t_seconds": 4.5, "distinct_md5": true, "mean_abs_diff": 0.012, "identical_px_percent": 99.119}
+    ],
+    "sampled_md5_unique": "6/6"
+  },
+  "honest_boundaries": [
+    "CH1 animates at 12 drawings/second (SECONDS_PER_DRAWING hold style); at fps=60 each drawing is held for 5 timeline frames. Consecutive frames are bit-distinct (per-frame grain/encode variation) but visually near-identical between drawing changes (identical_px 99.1-99.8%).",
+    "This receipt proves the engine generates and encodes a genuine 60fps timeline (360 packets for 6.00s, no container relabel, no frame duplication filter). It does NOT claim 60 unique drawings per second.",
+    "No publish attempted; publish lock unchanged (LOCKED, publish OFF)."
+  ]
+}

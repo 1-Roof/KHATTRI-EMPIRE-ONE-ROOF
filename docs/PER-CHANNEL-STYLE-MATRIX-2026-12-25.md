@@ -11,19 +11,21 @@ measured renders. This matrix records that re-verification.
 
 | Channel | Style (owner decision) | Engine in repo | Measured fps (proof source) |
 |---|---|---|---|
-| CH1 Unfortunately Human | Dark psychological memory piece; chiaroscuro metaphor visuals, binaural suspense bed | `scripts/ch1_video_assembler.py` | **24 fps** — code constant `fps = 24` (line 1582); 60 fps was a standards-doc claim, retired 2026-12-25 |
-| CH2 Toonbaazi | Hand-drawn-feel 2D, bold ink, flat cel, gesture-first comedy-thriller (V4 painted keyframes + rig + neural clips) | `scripts/ch2_video_assembler.py` + `scripts/ch2_2d_rig_engine.py` | **24 fps** — `DEFAULT_FPS = 24`; EP01 V2 master ffprobe 24 fps, sha256 `d1afcd63…c58aa` (see `toonbaazi/output/tb-s01e01/evidence/v2-render-receipt-20261225.json`) |
-| CH3 Starlit Beyond Orbit | Painted 2D environments + dimensional characters; indigo/cyan with warm accent | `scripts/ch3_asset_render_engine.py` | **24 fps production** — cinema path `CH3_CINEMA_FPS = 24` via `produce_daily_short`; existing pilot ffprobe 24 fps (540x960, 39.6s) and fresh pilot render proof 2026-12-25. Legacy `render_shots_video` default was 12 — aligned to 24 on 2026-12-25. **Native 60 fps path proven same day:** `produce_daily_short(..., fps=60)` pilot ffprobe-confirmed 60 fps with 1440 distinct frames; production default remains 24 |
-| Instagram Memory Flix | 2.5D painterly flat-cel multiplane, never 3D-CGI (style example, not mandate) | `scripts/ig_2_5d_engine.py` | **24 fps** — `FPS = 24` code constant (line 27) |
-| Facebook | Platform-native vertical cutdowns of CH2 renders (muted-autoplay first) | `scripts/facebook_asset_render_engine.py` | **No fps constant in code** — output fps = source clip fps (CH2 measured 24) |
+| CH1 Unfortunately Human | Dark psychological memory piece; chiaroscuro metaphor visuals, binaural suspense bed | `scripts/ch1_video_assembler.py` | **24 fps** — code constant `fps = 24` (line 1582); 60 fps was a standards-doc claim, retired 2026-12-25. **Native 60fps timeline pilot proven 2026-12-25** via new validated `fps` parameter (360 packets / 6.00s; 12 drawings/sec limited animation — `ch1/production/evidence/ch1-60fps-pilot-proof-20261225.json`); production default remains 24/8 |
+| CH2 Toonbaazi | Hand-drawn-feel 2D, bold ink, flat cel, gesture-first comedy-thriller (V4 painted keyframes + rig + neural clips) | `scripts/ch2_video_assembler.py` + `scripts/ch2_2d_rig_engine.py` | **24 fps** — `DEFAULT_FPS = 24`; EP01 V2 master ffprobe 24 fps, sha256 `d1afcd63…c58aa` (see `toonbaazi/output/tb-s01e01/evidence/v2-render-receipt-20261225.json`). **Rig 60fps pilot proven 2026-12-25**: single-unit `render_rigged_segment(fps=60)` — 418 packets / 6.97s, distinct frames (`toonbaazi/production/evidence/ch2-60fps-rig-pilot-proof-20261225.json`); production `DEFAULT_FPS` remains 24 |
+| CH3 Starlit Beyond Orbit | Painted 2D environments + dimensional characters; indigo/cyan with warm accent | `scripts/ch3_asset_render_engine.py` | **24 fps production** — cinema path `CH3_CINEMA_FPS = 24` via `produce_daily_short`; existing pilot ffprobe 24 fps (540x960, 39.6s) and fresh pilot render proof 2026-12-25. Legacy `render_shots_video` default was 12 — aligned to 24 on 2026-12-25. **Native 60 fps path proven same day:** `produce_daily_short(..., fps=60)` pilot ffprobe-confirmed 60 fps with 1440 distinct frames; **production default flipped to 60 on 2026-12-25** (`CH3_CINEMA_FPS = 60`, `DEFAULT_FPS = 60`); default-path proof render byte-identical to the explicit fps=60 pilot (`ch3/production/evidence/ch3-60fps-default-flip-proof-20261225.json`) |
+| Instagram Memory Flix | 2.5D painterly flat-cel multiplane, never 3D-CGI (style example, not mandate) | `scripts/ig_2_5d_engine.py` | **24 fps** — `FPS = 24` code constant (production default unchanged). **`render(fps=60)` pilot proven 2026-12-25**: 360 frames / 6.00s decode-verified, strong per-frame distinctness (`instagram/production/evidence/ig-60fps-pilot-proof-20261225.json`) |
+| Facebook | Platform-native vertical cutdowns of CH2 renders (muted-autoplay first) | `scripts/facebook_asset_render_engine.py` | **No fps constant in code** — output fps = source clip fps (CH2 measured 24). **60fps pilot honestly blocked 2026-12-25**: no fps parameter exists; upconversion refused; unblocks once a genuine native-60 CH2 final exists (`facebook/production/evidence/fb-60fps-pilot-blocked-20261225.json`) |
 
 Audio standard across channels: **-14 LUFS** integrated (measured on EP01 V2:
 exactly -14.0 by strict QC). That claim is proven; the fps claims were not.
 
 ## Retired unverified claims (corrected 2026-12-25)
 
-No code path in this repository renders 60 fps, invokes NVENC, or applies
-RIFE interpolation. Verified by code read + grep, then corrected:
+At the start of 2026-12-25 no code path in this repository rendered 60 fps, invoked NVENC, or applied
+RIFE interpolation (verified by code read + grep, then corrected below). Native 60 fps paths were
+subsequently built and pilot-proven per lane the same day (see lane rows and evidence receipts);
+NVENC and RIFE interpolation remain uninvoked:
 
 - `ch2_neural_animate.py` — RIFE was **presence-probed only** (`rife_installed`
   file check), never invoked. Docstring title corrected; honesty boundary added.
@@ -63,7 +65,7 @@ Already honest before this sweep (left untouched): `docs/EMPIRE-AUDIT-STATUS.md`
 Per the repo's own honesty standard (`docs/EMPIRE-AUDIT-STATUS.md`): a
 frame-by-frame measured pilot — ffprobe fps on a real output file produced by
 the claimed path — before any 60 fps / RIFE / NVENC wording may return.
-Targets may stay in standards documents only when labeled `target_*`. This standard was met for the CH3 cinema path on 2026-12-25 (native 60 fps render, distinct frames); every other lane still requires its own pilot before any 60 fps claim.
+Targets may stay in standards documents only when labeled `target_*`. This standard was met for the CH3 cinema path on 2026-12-25 (native 60 fps render, distinct frames; production default then flipped to 60 with byte-identical proof). CH1 (60fps timeline at 12 drawings/sec), CH2 rig, and IG pilots were measured the same day; Facebook remains blocked by design until a genuine 60fps CH2 final exists. Every lane claim stays scoped to exactly what its receipt proves.
 
 ## Proof index
 
@@ -73,3 +75,4 @@ Targets may stay in standards documents only when labeled `target_*`. This stand
 - Code constants: `scripts/ch1_video_assembler.py:1582`, `scripts/ch2_video_assembler.py` (`DEFAULT_FPS`), `scripts/ch3_asset_render_engine.py` (`CH3_CINEMA_FPS=24`, `DEFAULT_FPS=24`), `scripts/ig_2_5d_engine.py:27`
 - CH3 fps pilot proof 2026-12-25: `ch3/production/evidence/ch3-fps-pilot-proof-20261225.json`
 - CH3 native 60 fps pilot proof 2026-12-25: `ch3/production/evidence/ch3-60fps-pilot-proof-20261225.json` (ffprobe 60 fps, 1440 frames, consecutive-frame distinctness measured)
+- 2026-12-25 sixty-fps round: CH3 default-flip proof (`ch3-60fps-default-flip-proof-20261225.json`), CH1 pilot, CH2 rig pilot, IG pilot proofs, FB blocked receipt (paths in lane rows above)

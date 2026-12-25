@@ -45,7 +45,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CHANNEL = "CH3"
 DEFAULT_WIDTH = 1080
 DEFAULT_HEIGHT = 1920
-DEFAULT_FPS = 24  # production fps (cinema path CH3_CINEMA_FPS); legacy shots renderer aligned 2026-12-25 so no render path defaults to 12. Viseme window 0.08s (~12.5 cues/s) still resolves every ~2 frames at 24 fps.
+DEFAULT_FPS = 60  # production fps flipped to 60 on owner order 2026-12-25 (cinema path CH3_CINEMA_FPS; legacy shots renderer aligned so no path defaults lower). Viseme window 0.08s (~12.5 cues/s) resolves every ~5 frames at 60 fps.
 SECONDS_PER_SHOT = 6.0
 
 if __package__ in (None, ""):
@@ -588,7 +588,7 @@ def produce_first_asset(
 
 
 CH3_TTS_VOICE = "kokoro_onnx:am_michael"
-CH3_CINEMA_FPS = 24
+CH3_CINEMA_FPS = 60
 CH3_FONT_CANDIDATES = (
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",

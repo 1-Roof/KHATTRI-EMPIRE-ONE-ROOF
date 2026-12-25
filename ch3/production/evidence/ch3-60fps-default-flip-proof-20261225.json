@@ -1,0 +1,29 @@
+{
+  "schema": "empire-fps-proof/v1",
+  "lane": "CH3 Starlit Beyond Orbit",
+  "date": "2026-12-25",
+  "claim_status": "production_default_flipped_24_to_60_and_proven",
+  "code_change": {
+    "file": "scripts/ch3_asset_render_engine.py",
+    "changes": [
+      "CH3_CINEMA_FPS: 24 -> 60",
+      "DEFAULT_FPS: 24 -> 60"
+    ],
+    "note": "Earlier same day the legacy 12fps default had been aligned to 24 (commit 994e2b86); the explicit fps=60 pilot path was proven in commit de47fb2c. This flip makes 60 the production default."
+  },
+  "proof_render": {
+    "entrypoint": "produce_daily_short(CH3-DAILY-LATEST.json, out, enable_tts=False) called with NO fps argument (production default path)",
+    "engine_report": {"ok": true, "render_fps": 60, "render_frames": 1440, "duration_seconds": 24.0},
+    "ffprobe": "h264 High yuv420p 1080x1920, 60 fps / 60 tbr, Duration 00:00:24.00",
+    "packet_frames_decoded": 1440,
+    "bytes": 12340362,
+    "sha256": "74a9190967f21f661610fdbcaf810a4dd3ed25f9e81493066a564c52fec137d6",
+    "byte_identical_to_explicit_fps60_pilot": true,
+    "determinism_note": "Output bytes are identical (same sha256) to the explicit fps=60 pilot in ch3-60fps-pilot-proof-20261225.json, proving the flipped default drives the exact same native-60 render path."
+  },
+  "distinctness": "Inherited from the byte-identical pilot proof: consecutive 1/60s pairs distinct (mean|diff| 0.1181 / 0.3974 / 0.0299 at t=2/10/20s; identical_px 93.900% / 81.733% / 98.665%); 27/27 sampled frames unique md5. See ch3-60fps-pilot-proof-20261225.json.",
+  "boundaries": [
+    "TTS disabled in this scratch proof render (enable_tts=False); tracked repo pilot untouched.",
+    "No publish attempted; publish lock unchanged (LOCKED, publish OFF)."
+  ]
+}

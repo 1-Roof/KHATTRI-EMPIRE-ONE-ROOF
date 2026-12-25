@@ -1,0 +1,35 @@
+{
+  "schema": "empire-fps-proof/v1",
+  "lane": "CH2 Toonbaazi",
+  "date": "2026-12-25",
+  "claim_status": "native_60fps_rig_pilot_proven_with_boundaries",
+  "code_change": "none required — scripts/ch2_2d_rig_engine.py render_rigged_segment already accepted fps=DEFAULT_FPS; pilot passed fps=60 explicitly. CH2 production DEFAULT_FPS remains 24.",
+  "pilot": {
+    "entrypoint": "render_rigged_segment(ffmpeg, episode_dir=toonbaazi/production/episodes/tb-s01e01, unit, audio_wav, mouth_cues=[], ..., fps=60, is_first=True, is_last=True)",
+    "inputs": {
+      "keyframe": "single frame extracted at t=5s from the EP01 V2 delivery master (Drive tb-s01e01-FINAL-RENDER-V2-720p.mp4, sha256 da119d9eb39ae688f92f5d81523a081a040cdaaf9cd3f18437a84bb69e4a3b62)",
+      "audio": "Drive S01-001.wav (id 1CVixpyMOsyMjdlvfVTpZ491hpHQVc2Yj, 334158 bytes, md5 83cb7e39b8a66331d4c75cd1f0008f9b, 6.96s) — real episode voice, staging copy only",
+      "mouth_cues": "[] empty in this pilot (see boundaries)"
+    },
+    "engine_result": "rig2d_keyframe_puppet_ok",
+    "ffprobe": "h264 High yuv420p 1280x720, 60 fps / 60 tbr, Duration 00:00:06.97",
+    "packet_frames_decoded": 418,
+    "bytes": 3129184,
+    "sha256": "7ceadb763f4d977c99e103fac88f33e31d9ca0ed6791525ff52dd853f81a5c5a"
+  },
+  "distinctness": {
+    "method": "consecutive frame pairs 1/60s apart: md5 distinctness + grayscale mean|diff| / identical-pixel %",
+    "pairs": [
+      {"t_seconds": 1.0, "distinct_md5": true, "mean_abs_diff": 0.2757, "identical_px_percent": 89.276},
+      {"t_seconds": 3.0, "distinct_md5": true, "mean_abs_diff": 0.4606, "identical_px_percent": 82.582},
+      {"t_seconds": 5.5, "distinct_md5": true, "mean_abs_diff": 0.3303, "identical_px_percent": 87.151}
+    ],
+    "sampled_md5_unique": "6/6"
+  },
+  "honest_boundaries": [
+    "Single-unit rig pilot (one keyframe + one voice line), not a full-episode 60fps re-render. The tracked EP01 V2 master remains 24fps.",
+    "Mouth cues were empty for this pilot, so lip motion is not exercised; the measured per-frame change comes from the rig puppet layer motion generated at fps=60 (418 packets for 6.97s).",
+    "CH2 production default DEFAULT_FPS=24 unchanged; 60 proven via the existing fps parameter.",
+    "No publish attempted; publish lock unchanged (LOCKED, publish OFF)."
+  ]
+}

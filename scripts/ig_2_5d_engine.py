@@ -124,7 +124,7 @@ SCENES = {
 }
 
 
-def render(scene: str, src: str, out: str, seconds: float, seed: int) -> None:
+def render(scene: str, src: str, out: str, seconds: float, seed: int, fps: int = FPS) -> None:
     cfg = SCENES[scene]
     base_img = to_canvas(Image.open(src))
     base = np.asarray(base_img).astype(np.float32)
@@ -147,7 +147,7 @@ def render(scene: str, src: str, out: str, seconds: float, seed: int) -> None:
     far_rgb = np.asarray(Image.fromarray(base.astype(np.uint8)).filter(
         ImageFilter.GaussianBlur(3.2))).astype(np.float32)  # depth-of-field on far plane
 
-    n_frames = int(round(seconds * FPS))
+    n_frames = int(round(seconds * fps))
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     try:
         import imageio_ffmpeg
@@ -156,7 +156,7 @@ def render(scene: str, src: str, out: str, seconds: float, seed: int) -> None:
         ffmpeg = shutil.which("ffmpeg") or "ffmpeg"
     proc = subprocess.Popen(
         [ffmpeg, "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-         "-r", str(FPS), "-i", "-", "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+         "-r", str(fps), "-i", "-", "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p",
          "-crf", "17", "-preset", "medium", "-movflags", "+faststart", out],
         stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
@@ -173,7 +173,7 @@ def render(scene: str, src: str, out: str, seconds: float, seed: int) -> None:
     sp_ph = sp_rng.uniform(0, 1, 13)
 
     for i in range(n_frames):
-        t = i / FPS
+        t = i / fps
         # multiplane arc camera: slow sinusoidal drift = parallax depth (no zoom-pan!)
         camx = 30.0 * math.sin(2 * math.pi * 0.085 * t) + 11.0 * math.sin(2 * math.pi * 0.041 * t + 1.2)
         camy = 13.0 * math.sin(2 * math.pi * 0.062 * t + 0.4)
@@ -291,7 +291,7 @@ def render(scene: str, src: str, out: str, seconds: float, seed: int) -> None:
                          capture_output=True, text=True)
     if chk.returncode != 0 or not os.path.exists(out) or os.path.getsize(out) < 10000:
         raise SystemExit(f"OUTPUT UNVERIFIED (decode rc={chk.returncode}) — do not deliver")
-    print(f"OK {out} 2.5D multiplane | {W}x{H} {n_frames}f {seconds}s @{FPS}fps seed={seed} [decode-verified]")
+    print(f"OK {out} 2.5D multiplane | {W}x{H} {n_frames}f {seconds}s @{fps}fps seed={seed} [decode-verified]")
 
 
 def main() -> None:
@@ -301,8 +301,9 @@ def main() -> None:
     ap.add_argument("output")
     ap.add_argument("--seconds", type=float, default=7.0)
     ap.add_argument("--seed", type=int, default=11)
+    ap.add_argument("--fps", type=int, default=FPS)
     args = ap.parse_args()
-    render(args.scene, args.input, args.output, args.seconds, args.seed)
+    render(args.scene, args.input, args.output, args.seconds, args.seed, fps=args.fps)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,36 @@
+{
+  "schema": "empire-fps-proof/v1",
+  "lane": "Instagram Memory Flix",
+  "date": "2026-12-25",
+  "claim_status": "native_60fps_pilot_proven",
+  "code_change": {
+    "file": "scripts/ig_2_5d_engine.py",
+    "changes": [
+      "render(..., fps=FPS) parameter plumbed to frame count (n_frames), ffmpeg -r output rate, and per-frame timestamp t=i/fps; default remains FPS=24",
+      "CLI --fps override added"
+    ],
+    "production_default": "FPS=24 unchanged — 60 proven via parameter"
+  },
+  "pilot": {
+    "entrypoint": "render(scene='rain', src='instagram/production/keyframes/ig-healing-paperboat-01/a1.jpg', out='/tmp/ig-60-pilot.mp4', seconds=6, seed=11, fps=60)",
+    "engine_self_report": "OK /tmp/ig-60-pilot.mp4 2.5D multiplane | 1080x1920 360f 6s @60fps seed=11 [decode-verified]",
+    "ffprobe": "h264 High yuv420p 1080x1920, 60 fps / 60 tbr, Duration 00:00:06.00",
+    "packet_frames_decoded": 360,
+    "bytes": 10596191,
+    "sha256": "97b022dafb5e3e11fe4eda66a6aca0041dd737cea6eaf7c78d298353c05eb3a3"
+  },
+  "distinctness": {
+    "method": "consecutive frame pairs 1/60s apart: md5 distinctness + grayscale mean|diff| / identical-pixel %",
+    "pairs": [
+      {"t_seconds": 1.0, "distinct_md5": true, "mean_abs_diff": 2.9436, "identical_px_percent": 52.895},
+      {"t_seconds": 3.0, "distinct_md5": true, "mean_abs_diff": 3.0087, "identical_px_percent": 48.674},
+      {"t_seconds": 5.0, "distinct_md5": true, "mean_abs_diff": 3.3378, "identical_px_percent": 45.735}
+    ],
+    "sampled_md5_unique": "6/6"
+  },
+  "honest_boundaries": [
+    "True per-frame 2.5D multiplane motion generated at 60fps (mean|diff| ~3.0 grey levels between consecutive frames — the strongest distinctness of the four lanes piloted 2026-12-25).",
+    "Scene polygons in ig_2_5d_engine are coordinate-bound to the 1188x881 keyframe sources; pilot used the matched existing 'rain' keyframe a1.jpg only.",
+    "No publish attempted; publish lock unchanged (LOCKED, publish OFF)."
+  ]
+}

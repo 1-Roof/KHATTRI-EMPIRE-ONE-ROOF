@@ -1569,6 +1569,7 @@ def assemble_video(
     narration_text: str,
     out_path: Path,
     size: tuple[int, int] = LONG_SIZE,
+    fps: int | None = None,
 ) -> dict[str, Any]:
     if not audio_path.exists():
         raise AssemblyError(f"audio file not found: {audio_path}")
@@ -1579,7 +1580,9 @@ def assemble_video(
     duration = max(1.0, probe_duration_seconds(audio_path))
     width, height = size
     is_vertical = height > width
-    fps = 24 if min(width, height) >= 700 else 8
+    if fps is not None and (not isinstance(fps, int) or isinstance(fps, bool) or not 1 <= fps <= 240):
+        raise AssemblyError("fps must be an int between 1 and 240")
+    fps = fps if fps is not None else (24 if min(width, height) >= 700 else 8)
 
     scenes = _split_scenes(cleaned, is_vertical=is_vertical)
     scene_weights = [max(4.0, float(len(s.split()))) for s in scenes]
@@ -1727,12 +1730,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--text-file", required=True)
     parser.add_argument("--out", required=True)
     parser.add_argument("--orientation", choices=("long", "short"), default="long")
+    parser.add_argument("--fps", type=int, default=None, help="Render fps override (default: 24 at >=700px, else 8)")
     args = parser.parse_args(argv)
 
     text = Path(args.text_file).read_text(encoding="utf-8")
     size = LONG_SIZE if args.orientation == "long" else SHORT_SIZE
     try:
-        result = assemble_video(Path(args.audio), text, Path(args.out), size=size)
+        result = assemble_video(Path(args.audio), text, Path(args.out), size=size, fps=args.fps)
     except AssemblyError as exc:
         print(json.dumps({"ok": False, "reason": str(exc)}))
         return 1

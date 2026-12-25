@@ -33,7 +33,7 @@ engine = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(engine)
 
 # Keep every render in this test file small and fast: tiny frame size, low
-# fps, short shots. The production defaults (1080x1920 @ 24fps cinema) are exercised
+# fps, short shots. The production defaults (1080x1920 @ 60fps cinema since the 2026-12-25 flip) are exercised
 # separately by hand against the real repo, not in the hot test-suite path.
 TINY_KW = dict(width=64, height=96, fps=4, seconds_per_shot=0.5)
 
