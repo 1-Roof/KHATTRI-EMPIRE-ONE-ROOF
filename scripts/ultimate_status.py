@@ -233,13 +233,21 @@ def main() -> int:
     audit_wiring = doctor.get("automation_evidence", {}).get("main_audit")
     schedule_observed = type(audit_wiring) is dict and audit_wiring.get("six_hour_schedule_configured") is True
     toonbaazi_ok, _ = run([sys.executable, str(ROOT / "scripts/toonbaazi_validate.py")])
+    restore_verifier_ok, restore_verifier = run_json_check(
+        'restore_receipt_verifier.py',
+        lambda r: type(r.get('restore_ready')) is bool and r.get('state') in ('PASS', 'BLOCKED'))
+    # Scoped restore proof lives in the verifier child (doctor structure +
+    # freshness + full-entry open). A self-asserted doctor field never counts
+    # on its own; a missing or crashed verifier fails closed to False.
+    restore_ready = bool(restore_verifier_ok and restore_verifier.get('restore_ready') is True
+                         and restore_verifier.get('state') == 'PASS')
     child_results = {
         'hygiene': hygiene_ok, 'agent guard': agent_guard_ok, 'production gate': production_gate_ok,
         'evidence readiness': evidence_readiness_ok, 'animatic preflight': animatic_preflight_ok,
         'packaging preflight': packaging_preflight_ok, 'design-brief preflight': design_brief_preflight_ok,
         'episode preflight': ep01_active_preflight_ok, 'team scorecard': team_scorecard_ok,
         'CH1 control gate': ch1_gate_ok, 'owner status': status_ok, 'doctor': doctor_ok,
-        'Toonbaazi validator': toonbaazi_ok,
+        'Toonbaazi validator': toonbaazi_ok, 'restore verifier': restore_verifier_ok,
     }
     failed_children = [name for name, passed in child_results.items() if passed is not True]
 
@@ -294,9 +302,8 @@ def main() -> int:
     toonbaazi_ready = (status_ok and production_gate_ok
                        and status.get("toonbaazi", {}).get("release_ready") is True
                        and production_gate.get("release_ready") is True)
-    # This legacy orchestrator has no verifier for provider origin or restore
-    # operations. A freshly printed self-assertion is not independent proof.
-    restore_ready = False
+    # restore_ready was derived from the verifier child above; it stays
+    # False unless that child produced a usable PASS in this invocation.
 
     # Granular active-revision score: visible progress without turning pending evidence into success.
     ch1_checks=ch1_gate.get("checks",{})
@@ -463,14 +470,20 @@ def main() -> int:
         },
         "recovery": {
             "scoped_restore_verified":restore_ready,
-            "scope":(doctor["restore_receipt"].get("scope") if doctor["restore_receipt"].get("scope")
-                     == "scoped-project-backup-restore-not-full-disaster-recovery" else None),
-            "source_provider":(doctor["restore_receipt"].get("source_provider") if doctor["restore_receipt"].get("source_provider")
-                               in ("google_drive", "dropbox") else None),
+            "verifier_state":restore_verifier.get("state") if restore_verifier_ok else None,
+            "scope":(restore_verifier.get("scope") if restore_verifier_ok
+                     and restore_verifier.get("scope") == "scoped-project-backup-restore-not-full-disaster-recovery" else None),
+            "source_provider":(restore_verifier.get("source_provider") if restore_verifier_ok
+                               and restore_verifier.get("source_provider") in ("google_drive", "dropbox") else None),
             "receipt_metadata_is_self_asserted":True,
-            "archive_test_passed":None,
+            "archive_test_passed":(restore_verifier.get("archive_test_passed") if restore_verifier_ok else None),
             "full_disaster_recovery_proven":False,
-            "truth":"No independently authenticated restore proof is available; local receipt fields are self-asserted.",
+            "truth":("Scoped restore performed and receipted: provider artifact downloaded, "
+                     "hashes verified against provider metadata, every archive entry opened "
+                     "and CRC-tested. Receipt fields remain self-asserted (no provider "
+                     "signature); full disaster recovery is not proven."
+                     if restore_ready else
+                     "No independently authenticated restore proof is available; local receipt fields are self-asserted."),
         },
         "backend": {
             "workflows": workflows,

@@ -127,6 +127,9 @@ def invoke_synthetic(doctor_result, child_results=None, unsafe_report_target=Non
                 return doctor_result
             if child_results and name in child_results:
                 return child_results[name]
+            if name == 'restore_receipt_verifier.py':
+                return True, json.dumps({'state': 'BLOCKED', 'restore_ready': False,
+                                         'archive_test_passed': None})
             if name == 'toonbaazi_validate.py':
                 return True, 'private synthetic child stdout'
             return True, json.dumps(fake_inputs[child_reports[name]])
@@ -134,7 +137,8 @@ def invoke_synthetic(doctor_result, child_results=None, unsafe_report_target=Non
         if real_children:
             scripts = root / 'scripts'
             scripts.mkdir()
-            for name in (*child_reports, 'owner_doctor.py', 'toonbaazi_validate.py'):
+            for name in (*child_reports, 'owner_doctor.py', 'toonbaazi_validate.py',
+                         'restore_receipt_verifier.py'):
                 success, output = run([sys.executable, str(scripts / name)])
                 (scripts / name).write_text(
                     'import sys\nsys.stdout.write(' + repr(output) + ')\nsys.exit(' +
@@ -194,6 +198,20 @@ class UltimateDoctorFreshnessTests(unittest.TestCase):
         self.assertFalse(report['recovery']['scoped_restore_verified'])
         self.assertFalse(report['mission_checks']['real_restore_proven'])
         self.assertIn('audit execution UNVERIFIED', text)
+
+    def test_verifier_pass_alone_proves_scoped_restore(self):
+        verifier = {'state': 'PASS', 'restore_ready': True, 'archive_test_passed': True,
+                    'scope': 'scoped-project-backup-restore-not-full-disaster-recovery',
+                    'source_provider': 'google_drive', 'fresh': True}
+        code, report, _text = invoke_synthetic(
+            (True, json.dumps(synthetic_doctor())),
+            {'restore_receipt_verifier.py': (True, json.dumps(verifier))})
+        self.assertEqual(code, 0)
+        self.assertTrue(report['recovery']['scoped_restore_verified'])
+        self.assertEqual(report['recovery']['verifier_state'], 'PASS')
+        self.assertTrue(report['mission_checks']['real_restore_proven'])
+        self.assertNotIn('real owner-data restore proof is unavailable',
+                         report['blockers'])
 
     def test_ch1_local_receipt_claim_is_not_independent_live_control(self):
         local_gate = {'failures': [], 'readonly_control_ready': True, 'activation_ready': False,

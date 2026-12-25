@@ -1,14 +1,14 @@
 # Scoreboard — one page, no black boxes
 
-Generated: `2026-12-25T14:50:39+00:00`
+Generated: `2026-12-25T15:37:56+00:00`
 
 ## Three numbers, three different questions
 
 | Number | Value | What it answers |
 |---|---|---|
 | 🏗️ Build health | **100%** | code, gates, tests theek hain? |
-| 🎯 Mission | **48%** | business goal pura hua? |
-| ⚡ Live 24/7 | **89.5%** | kitni lanes bina laptop chali aur pass hui? (free schedule, guarantee nahi) |
+| 🎯 Mission | **55%** | business goal pura hua? |
+| ⚡ Live 24/7 | **94.7%** | kitni lanes bina laptop chali aur pass hui? (free schedule, guarantee nahi) |
 
 Numbers alag hain kyunki sawaal alag hain. Koi bhi number doosre ko replace nahi karta.
 
@@ -61,14 +61,13 @@ CH2 review: **8/15** checks pass · master videos in repo: **0**
 | backend | 10 | 10 |
 | ch1 | 14 | 30 |
 | toonbaazi | 21 | 50 |
-| recovery | 3 | 10 |
+| recovery | 10 | 10 |
 
 ## Blockers (verbatim from the verifier)
 
 - independent live CH1 owner control is unverified; a local receipt gate is an owner assertion
 - CH1 customization activation is not authorized or proven; read-only evidence grants no write access
 - Toonbaazi needs final render, rights, lip-sync/QC and owner approval
-- real owner-data restore proof is unavailable
 - unsafe Drive bridge was recoverably trashed; whether any bundled credential was ever activated remains unverified
 
 ---

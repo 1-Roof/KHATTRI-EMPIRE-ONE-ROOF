@@ -1,0 +1,20 @@
+{
+  "record": "scoped-restore-receipt-renewal",
+  "date": "2026-12-25",
+  "scope": "toonbaazi_longform_blueprint_guidance_backup (Google Drive zip, 41,104 bytes)",
+  "chain": [
+    "Drive metadata verified via get_file: owner me=true, trashed=false, size=41104, md5Checksum=54b4f2708c9ae68af446c5db911580ab",
+    "download_file -> workspace staging copy",
+    "local sha256 e815e94030de309c93d635b5f141275f7913ca4a0d0fea2aee85d9ad02ae9ded == source_sha256 == restored_sha256; local md5 matches provider md5",
+    "zipfile testzip() -> None (every entry CRC-clean); all 11 entries opened and read in this session"
+  ],
+  "receipt": "state/restore-receipt.json renewed (tested_at 2026-12-25T15:35:36+00:00, expected/opened 11/11)",
+  "verifier": "scripts/restore_receipt_verifier.py -> PASS (restore_ready true); owner_doctor structure_valid=true failures=[]",
+  "verdict": "SCOPED RESTORE VERIFIED at receipt level: provider bytes byte-identical after download, archive fully readable",
+  "honest_limits": [
+    "receipt fields remain self-asserted; doctor keeps provider_or_restore_authenticated=false by design",
+    "scope is this single backup artifact only; full disaster recovery is not proven"
+  ],
+  "cleanup": "staged workspace copy removed after hashing (precedent: restore-test-2026-12-21)",
+  "status": "COMPLETED"
+}

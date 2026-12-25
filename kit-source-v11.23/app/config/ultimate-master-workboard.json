@@ -12,7 +12,7 @@
     {
       "emoji": "🏆",
       "name": "Overall mission completion",
-      "earned": 48,
+      "earned": 55,
       "possible": 100,
       "state": "ATTENTION"
     },
@@ -43,9 +43,9 @@
     {
       "emoji": "💾",
       "name": "Recovery scoped readiness",
-      "earned": 30,
+      "earned": 100,
       "possible": 100,
-      "weighted_points": "3/10",
+      "weighted_points": "10/10",
       "state": "SCOPED_PASS_NOT_FULL_DR"
     },
     {
@@ -162,13 +162,13 @@
       "emoji": "💾",
       "name": "Recovery",
       "score_name": "scoped recovery readiness",
-      "score": 30,
+      "score": 100,
       "process_completion": 100,
       "process_state": "COMMITTED_BACKUP_DELTA_ACCOUNTING_READY",
       "next": "Owner-gated backup refresh is attention-required; protected Drive remains locked and full DR unproven",
       "automatic": "Hash/package checks plus privacy-minimal commit/path-count delta digest",
       "discipline_label": "ULTIMATE EXTREME GOD-TIER ✅ PROCESS VERIFIED",
-      "evidence_label": "⏳ EVIDENCE PENDING"
+      "evidence_label": "✅ EVIDENCE VERIFIED IN NAMED SCOPE"
     },
     {
       "emoji": "🧹",

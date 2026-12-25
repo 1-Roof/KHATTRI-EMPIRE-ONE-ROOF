@@ -3,7 +3,6 @@
     "independent live CH1 owner control is unverified; a local receipt gate is an owner assertion",
     "CH1 customization activation is not authorized or proven; read-only evidence grants no write access",
     "Toonbaazi needs final render, rights, lip-sync/QC and owner approval",
-    "real owner-data restore proof is unavailable",
     "unsafe Drive bridge was recoverably trashed; whether any bundled credential was ever activated remains unverified"
   ],
   "build_failed_checks": [],
@@ -38,7 +37,7 @@
     "state": "ONE_ROOF_CONTRACTS_VALID_NOT_LIVE",
     "total": 10
   },
-  "generated_at_utc": "2026-12-25T14:50:39+00:00",
+  "generated_at_utc": "2026-12-25T15:37:56+00:00",
   "lane_states": {
     "ch1": "OWNER_PROTECTED_STATUS_ONLY",
     "ch2": "BLOCKED_PRODUCTION_NOT_READY",
@@ -134,7 +133,7 @@
       "possible": 30
     },
     "recovery": {
-      "earned": 3,
+      "earned": 10,
       "possible": 10
     },
     "toonbaazi": {
@@ -150,8 +149,8 @@
   },
   "numbers": {
     "build_percent": 100,
-    "live_24x7_percent": 89.5,
-    "mission_percent": 48
+    "live_24x7_percent": 94.7,
+    "mission_percent": 55
   },
   "numbers_stale_from": {},
   "publish_authorized": false,
