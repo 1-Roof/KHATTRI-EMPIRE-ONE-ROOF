@@ -1,0 +1,34 @@
+{
+  "schema": "COUNCIL_RECORD_V1",
+  "generated_at_utc": "2026-12-25T16:44:34Z",
+  "problem": "Status recount of docs/EMPIRE-AUDIT-STATUS.md sections 1-4 is hand-rolled every run and keeps miscounting (repeated failure: the Run 39 exact-Status-column lesson regressed in the next hand-count).",
+  "trigger": "Council protocol trigger met: same mistake recurring / fix keeps regressing (.claude/skills/council-five-views).",
+  "views": {
+    "investigator": "Evidence chain: grep for 'Sirf Likha' in scripts/ and tests/ returns zero files - no canonical recount exists, so each run hand-rolls the sections 1-4 count. Observed failure this run: a first-match-any-cell parser produced 50 rows / Missing 6 / 38.0% / 88.0%. Root causes in docs/EMPIRE-AUDIT-STATUS.md: the section-2 header row has a column literally named 'Missing', and the Facebook row has 'Missing' in its Video-60FPS cell while its Status is Partial. Hand-read Status columns give the truth: 49 rows, Done 19 / Partial 24 / Sirf Likha 2 / Missing 4.",
+    "principle_thinker": "The asli percentage is the Empire's headline truth metric, quoted to the owner every run. Recomputing it with throwaway code violates single-source-of-truth: the counting rule must live in one tested place. It must also fail closed - an unknown status value must error, never be guessed. The document's own headers are the spec, so the Status column is found by header name per section, not by position or text search.",
+    "expansionist": "Options ranked by safety x effort x permanence: (c) header-driven recount script - self-describing, survives column moves, unit-testable [chosen]. (b) hardcoded column indices per section - works today, brittle tomorrow. (d) manual read every run - accurate but unrepeatable and unverifiable. (a) do nothing - already recurred; rejected.",
+    "outsider": "An outsider sees an audit document whose own percentages cannot be reproduced by anyone except the agent that quoted them. The section-2 column named 'Missing' makes any text-search counter structurally wrong forever. Numbers carried in chat memory are a telephone game; a script returns the same numbers from any checkout.",
+    "executioner": "Built scripts/empire_audit_recount.py (standard library only, read-only, header-driven Status column, exact status vocabulary, exit 2 on any unknown value or missing section) plus tests/test_empire_audit_recount.py including a regression test for the section-2 trap, and registered the gate-sweep tool rule (kind=tool). Verification is end-to-end, not tests-green alone: script output on the live document must equal the hand-read ground truth before and after the Council row flip."
+  },
+  "decision": "Option (c): one canonical header-driven recount tool; flip the Council row only after the tool reproduces hand-read ground truth.",
+  "alternatives_rejected": [
+    "hardcoded column indices (brittle)",
+    "manual read every run (unrepeatable, unverifiable)",
+    "do nothing (guaranteed recurrence)"
+  ],
+  "action": [
+    "scripts/empire_audit_recount.py",
+    "tests/test_empire_audit_recount.py",
+    "config/empire-gate-sweep.json (kind=tool rule)"
+  ],
+  "verification": [
+    "pre-flip live-doc recount equals hand-read truth 19/24/2/4 = 38.8/91.8",
+    "post-flip recount 20/23/2/4 = 40.8/91.8",
+    "section-2 Missing-column trap regression test",
+    "unknown status fails loud with exit 2"
+  ],
+  "limitations": [
+    "One executor ran all five views sequentially in a single session (separation by mandate, not five independent agents); view texts are recorded verbatim so the reasoning stays auditable."
+  ],
+  "publish_authorized": false
+}
