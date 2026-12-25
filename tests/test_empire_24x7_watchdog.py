@@ -207,8 +207,9 @@ class Empire24x7WatchdogTests(unittest.TestCase):
         # (2026-12-08: the tier was correctly withheld to SOLID at 80 when the
         # declared render was absent; the withholding protection itself is
         # pinned by test_declared_video_path_must_exist_or_the_milestone_is_withheld
-        # in tests/test_ch3_readiness_gate.py.) CH1/CH2/Instagram/Facebook
-        # expectations below are unchanged.
+        # in tests/test_ch3_readiness_gate.py.) CH1/CH2/Instagram
+        # expectations below are unchanged; Facebook updated 2026-12-25
+        # (Run 14) at its own assert below.
         self.assertEqual(pillars["CH3"]["tier"], "GOD TIER")
         self.assertEqual(pillars["CH3"]["percent"], 100)
         # 2026-12-21 (owner ghatiya-delete): rejected first-post artifacts
@@ -223,8 +224,12 @@ class Empire24x7WatchdogTests(unittest.TestCase):
         # against its measured QC receipt (2026-12-17).
         self.assertEqual(pillars["CH2"]["percent"], 77)
         self.assertEqual(pillars["CH2"]["level"], "L3 SOLID")
-        self.assertEqual(pillars["Facebook"]["tier"], "SOLID")
-        self.assertEqual(pillars["Facebook"]["percent"], 80)
+        # 2026-12-25 (Run 14): a real first post was produced from the
+        # committed CH2 EP01 preview release (rendered clip + QC-pass draft
+        # + first-post manifest on disk), so the honest tier is GOD TIER
+        # at 100. Publishing remains locked (GO pending).
+        self.assertEqual(pillars["Facebook"]["tier"], "GOD TIER")
+        self.assertEqual(pillars["Facebook"]["percent"], 100)
         self.assertEqual(pillars["Trading"]["level"], "L0 LOCKED")
         prog = snap["sovereign_intel"]["empire_progress"]
         self.assertGreaterEqual(prog["overall_pct"], 90)
