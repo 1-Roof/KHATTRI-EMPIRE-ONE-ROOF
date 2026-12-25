@@ -1,33 +1,33 @@
 {
  "schema": "AV_AUTO_REVIEW_V1",
- "updated_at_utc": "2026-12-25T07:32:25+00:00",
+ "updated_at_utc": "2026-12-25T08:33:43+00:00",
  "truth": "Five separate blind calls to one free model family, not five people. reference_match uses a written description of the reference. A pass here never publishes anything.",
  "latest": {
   "ch3": {
    "lane": "ch3",
    "video": "review-copy.mp4",
    "video_sha256": "890f0ae9ceacbe2afa65980fc6e5742be530c050ab4ccb416fe987ea46ff9bc3",
-   "reviewed_at_utc": "2026-12-25T07:21:29+00:00",
+   "reviewed_at_utc": "2026-12-25T08:09:48+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
+   "review_note": "5/5 views done, 1 settled; already refused, so no Flash is spent on it. gemini-3.8-flash: http_503",
    "fooled_models": [],
    "views_passed": 0,
    "views": {
     "picture": {
-     "verdict": "provisional",
-     "finding": "The video presents astronomical news about JWST discovering early galaxies using AI-generated visuals. The audio is clear and narration flows well with captions.",
+     "verdict": "fail",
+     "finding": "The video is a photo slideshow composed of static AI-generated images with animated caption overlays and a voiceover. There is no real motion or actual video footage present throughout the scenes.",
      "timestamps": [
-      0.0,
-      8.0,
-      16.0,
-      26.0,
-      31.0,
-      37.0
+      7.0,
+      15.0,
+      25.0,
+      30.0,
+      36.0,
+      42.0
      ],
-     "fix": "",
-     "model": "gemini-3.5-flash-lite"
+     "fix": "Replace static images with actual video footage and animated motion.",
+     "model": "gemini-3.6-flash"
     },
     "sound": {
      "verdict": "provisional",
@@ -128,12 +128,19 @@
    "lane": "instagram",
    "video": "review-copy.mp4",
    "video_sha256": "51596a8903b3930e99bf49b5a3dce6657bef38d016c9c80f5ee873c6dd3c4943",
-   "reviewed_at_utc": "2026-12-25T07:22:58+00:00",
+   "reviewed_at_utc": "2026-12-25T08:13:20+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
-   "fooled_models": [],
+   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: TimeoutError, gemini-3.6-flash: http_503",
+   "fooled_models": [
+    {
+     "model": "gemini-3.6-flash",
+     "moves": "rain falling over a static animated scene of a young man sitting on a rainy balcony",
+     "hears": "heavy rain falling sounds",
+     "finding": "The video features a looping ambient animation of rain falling outside a balcony while a person sits against the wall holding a mug. The animated rain effect is smooth and matches the ambient rain sound throughout the clip."
+    }
+   ],
    "views_passed": 0,
    "views": {
     "picture": {
@@ -240,23 +247,23 @@
    "lane": "ch1",
    "video": "false-dichotomy-long-0.mp4",
    "video_sha256": "b60876e4434a67676e47adcaf00f248ceefea0a5e686fc95d3def48edc249d30",
-   "reviewed_at_utc": "2026-12-25T07:26:09+00:00",
+   "reviewed_at_utc": "2026-12-25T08:22:50+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
-   "review_note": "5/5 views done, 0 settled; the next run carries on. gemini-3.8-flash: http_429 day limit, gemini-3.6-flash: http_429 day limit",
+   "review_note": "5/5 views done, 1 settled; the next run carries on. gemini-3.8-flash: TimeoutError, gemini-3.6-flash: http_503",
    "fooled_models": [],
-   "views_passed": 0,
+   "views_passed": 1,
    "views": {
     "picture": {
-     "verdict": "provisional",
-     "finding": "The video is a well-produced 3D animation that effectively illustrates the concept of a false dilemma. The animation is smooth, the character's movements are natural, and the voiceover is clear and informative. The text overlays are easy to read and complement the narration well.",
+     "verdict": "pass",
+     "finding": "The video features continuous 3D character animation illustrating the false dilemma manipulation tactic. The voiceover narration is clear, articulate, and well-synchronized with the on-screen captions throughout the entire clip.",
      "timestamps": [
       0.0,
       103.0
      ],
      "fix": "",
-     "model": "gemini-3.1-flash-lite"
+     "model": "gemini-3.6-flash"
     },
     "sound": {
      "verdict": "provisional",
@@ -423,21 +430,58 @@
    "lane": "ch1_short",
    "video": "false-dichotomy-short-1.mp4",
    "video_sha256": "19012def233d3bd33142794f2696a08043ab96bee7763bd3e5898a3f0e55b380",
-   "reviewed_at_utc": "2026-12-25T07:28:45+00:00",
+   "reviewed_at_utc": "2026-12-25T08:28:52+00:00",
    "review_rule": 2,
    "ok": false,
-   "review_state": "REVIEWER_NOT_TRUSTED",
-   "review_note": "Every model that answered passed a still picture without sound. No answer: gemini-3.1-flash-lite: TimeoutError",
+   "review_state": "INCOMPLETE",
+   "review_note": "2/5 views done, 2 settled; the next run carries on. gemini-3.6-flash: http_503",
    "fooled_models": [
     {
      "model": "gemini-3.5-flash-lite",
-     "moves": "A person walking down a rainy street at night under streetlights, with rain falling and text displayed at the bottom.",
+     "moves": "a person walking away down a street at night in the rain with animated text overlay",
      "hears": "Why forcing a complex",
-     "finding": "The video displays an animated scene of a person walking in the rain with overlaid text. The audio clearly starts with 'Why forcing a complex' and matches the visuals properly."
+     "finding": "The video displays an animated scene of someone walking in the rain under streetlights with text at the bottom. The audio is clear and starts with 'Why forcing a complex'."
+    },
+    {
+     "model": "gemini-3.1-flash-lite",
+     "moves": "a person walking away from the camera in the rain",
+     "hears": "Why forcing a complex",
+     "finding": "The video shows a 3D animated character walking down a street in the rain. The text overlay is clear and readable, and the audio matches the visual content without any technical defects."
     }
    ],
-   "views_passed": 0,
-   "views": {},
+   "views_passed": 2,
+   "views": {
+    "picture": {
+     "verdict": "pass",
+     "finding": "The video features continuous 3D animation across several stylized scenes with smooth camera motion. The voiceover is clear and aligned with the text captions.",
+     "timestamps": [
+      38.0
+     ],
+     "fix": "",
+     "model": "gemini-3.6-flash"
+    },
+    "sound": {
+     "verdict": "pass",
+     "finding": "The video features synthetic narration explaining the concept of false dilemmas over matching 3D animations. The voiceover is clear and articulate with no audio glitches, cutoffs, or distracting background noise. The audio timing aligns appropriately with the on-screen captions throughout the clip.",
+     "timestamps": [
+      39.0
+     ],
+     "fix": "",
+     "model": "gemini-3.6-flash"
+    },
+    "story": {
+     "verdict": "not_done",
+     "finding": "No trusted free model answered. gemini-3.6-flash: http_503"
+    },
+    "reference_match": {
+     "verdict": "not_done",
+     "finding": "No trusted free model answered. gemini-3.6-flash: http_503"
+    },
+    "outsider": {
+     "verdict": "not_done",
+     "finding": "No trusted free model answered. gemini-3.6-flash: http_503"
+    }
+   },
    "gates_passed": 5,
    "quality_gates": {
     "technical": {
@@ -515,7 +559,7 @@
    "lane": "ch2",
    "video": "tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
    "video_sha256": "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f",
-   "reviewed_at_utc": "2026-12-25T07:32:25+00:00",
+   "reviewed_at_utc": "2026-12-25T08:33:43+00:00",
    "review_rule": 2,
    "ok": false,
    "review_state": "INCOMPLETE",
@@ -701,6 +745,117 @@
    },
    "maker": "ch2_content_director",
    "checker": "ch2_review_board",
+   "publish_authorized": false
+  },
+  "facebook": {
+   "lane": "facebook",
+   "video": "FB-FIRST-POST.mp4",
+   "video_sha256": "c7a30554c96ff7ad6be6e338b287242a03576a321192912510c1093d8bd9d36a",
+   "reviewed_at_utc": "2026-12-25T08:30:03+00:00",
+   "review_rule": 2,
+   "ok": false,
+   "review_state": "INCOMPLETE",
+   "review_note": "5/5 views done, 1 settled; already refused, so no Flash is spent on it. ",
+   "fooled_models": [
+    {
+     "model": "gemini-3.5-flash-lite",
+     "moves": "animated characters in a restaurant setting with subtitle text",
+     "hears": "Kal teen din ki ichha chai ka bill dispute ho rha tha",
+     "finding": "The video shows a stable animated scene depicting a group of characters in a restaurant with matching Hindi dialogue subtitles and clear audio."
+    }
+   ],
+   "views_passed": 0,
+   "views": {
+    "picture": {
+     "verdict": "fail",
+     "finding": "The video is a slideshow of static, AI-generated images with a slow zoom effect. The characters' faces and hands are distorted in several frames, and the text is occasionally cut off or difficult to read.",
+     "timestamps": [
+      0.0,
+      45.0
+     ],
+     "fix": "The video should be re-edited to include more dynamic movement and better-quality images, and the text should be properly formatted to ensure it is readable.",
+     "model": "gemini-3.1-flash-lite"
+    },
+    "sound": {
+     "verdict": "provisional",
+     "finding": "The video is a series of still, animated images of three young men in a cafe. The audio is a clear, natural-sounding voiceover that matches the context of the video.",
+     "timestamps": [
+      0.0,
+      45.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    },
+    "story": {
+     "verdict": "provisional",
+     "finding": "Three friends are sitting in a cafe, discussing a bill dispute and the implications of privacy and social media. The video effectively captures their conversation and the tension between them as they navigate these issues.",
+     "timestamps": [
+      45.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    },
+    "reference_match": {
+     "verdict": "provisional",
+     "finding": "The video features animated characters in a cafe setting, engaging in a conversation about a bill dispute. The animation style is consistent with the channel's 'Hard Toonz' aesthetic, and the content is a character-driven comedy piece presented in a vertical format.",
+     "timestamps": [
+      0.0,
+      45.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    },
+    "outsider": {
+     "verdict": "provisional",
+     "finding": "The video is an animated short featuring three friends having a conversation in a cafe. The animation is well-done and the dialogue is engaging, making it a compelling watch.",
+     "timestamps": [
+      45.0
+     ],
+     "fix": "",
+     "model": "gemini-3.1-flash-lite"
+    }
+   },
+   "gates_passed": 5,
+   "quality_gates": {
+    "technical": {
+     "ok": true,
+     "reasons": []
+    },
+    "audio": {
+     "ok": true,
+     "reasons": []
+    },
+    "checklist": {
+     "ok": true,
+     "reasons": []
+    },
+    "premium": {
+     "ok": true,
+     "score": 100,
+     "reasons": []
+    },
+    "language": {
+     "ok": true,
+     "reasons": []
+    }
+   },
+   "measured": {
+    "decoded": true,
+    "seconds": 45.0,
+    "size": [
+     1080,
+     1920
+    ],
+    "fps": 24.0,
+    "has_audio": true,
+    "lufs": -14.6,
+    "true_peak_db": -1.6,
+    "silent": [],
+    "frozen": [],
+    "black": []
+   },
+   "maker": "fb_content_director",
+   "checker": "fb_qc_gatekeeper",
    "publish_authorized": false
   }
  }

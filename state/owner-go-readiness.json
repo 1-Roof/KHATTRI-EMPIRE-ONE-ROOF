@@ -1,6 +1,6 @@
 {
  "schema": "OWNER_GO_READINESS_V1",
- "checked_at_utc": "2026-12-25T07:32:57+00:00",
+ "checked_at_utc": "2026-12-25T08:34:20+00:00",
  "go_record": "NOT_GIVEN",
  "ready": false,
  "may_ask_owner": false,
@@ -31,19 +31,18 @@
   "five_av_reviews_pass_on_every_lane": {
    "ok": false,
    "open": [
-    "ch1=0",
-    "ch1_short=0",
+    "ch1=1",
+    "ch1_short=2",
     "ch2=0",
     "ch3=0",
     "instagram=0",
-    "facebook=no review"
+    "facebook=0"
    ]
   },
   "five_quality_gates_pass_on_every_lane": {
    "ok": false,
    "open": [
-    "ch2=1",
-    "facebook=no review"
+    "ch2=1"
    ]
   },
   "every_login_healthy": {
