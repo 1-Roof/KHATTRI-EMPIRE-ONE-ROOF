@@ -585,10 +585,24 @@ class PaintedReelRoutingTests(unittest.TestCase):
 
     def test_only_topics_with_painted_stills_reach_the_rotation(self):
         bank = json.loads((ROOT / "config" / "instagram-topic-bank.json").read_text(encoding="utf-8"))
-        ids = [t["id"] for t in instagram_content_pipeline._rotation_topics(bank["topics"], ROOT)]
-        self.assertIn(self.TOPIC, ids)
-        for tid in ids:
-            self.assertIsNotNone(ig_engine().painted_scenes_path(ROOT, tid), tid)
+        # Skeleton wave-2 (2026-12-25): painted stills live in the verified
+        # private backup; stand in tmp stills so routing is tested without
+        # repo media (scenes.json itself is tracked skeleton config).
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            dest = root / instagram_content_pipeline.IDENTITY_TOPICS_REL
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes((ROOT / instagram_content_pipeline.IDENTITY_TOPICS_REL).read_bytes())
+            folder = root / "instagram" / "production" / "keyframes" / self.TOPIC
+            folder.mkdir(parents=True)
+            scenes = json.loads((ROOT / "instagram/production/keyframes" / self.TOPIC / "scenes.json").read_text(encoding="utf-8"))
+            (folder / "scenes.json").write_text(json.dumps(scenes), encoding="utf-8")
+            for scene in scenes:
+                (folder / scene["frame"]).write_bytes(b"\x00\x00\x00\x18ftypmp42")
+            ids = [t["id"] for t in instagram_content_pipeline._rotation_topics(bank["topics"], root)]
+            self.assertIn(self.TOPIC, ids)
+            for tid in ids:
+                self.assertIsNotNone(ig_engine().painted_scenes_path(root, tid), tid)
 
     def test_missing_still_or_odd_topic_id_is_not_ready(self):
         engine = ig_engine()
@@ -613,7 +627,10 @@ class PaintedReelRoutingTests(unittest.TestCase):
             gate = mock.Mock()
             gate.evaluate_asset.return_value = {"ok": True}
             pick = {"instagram_quality_gate.py": gate, "ch2_render_technical_qc.py": qc}
+            # Skeleton wave-2: painted stills are in the private backup; the
+            # routing check is pointed at a tmp scenes.json stand-in.
             with mock.patch.object(engine, "_load_sibling", side_effect=pick.__getitem__), \
+                    mock.patch.object(engine, "painted_scenes_path", return_value=Path(tmp) / "scenes.json"), \
                     mock.patch.object(engine, "render_painted_reel", return_value={"ok": True}) as painted, \
                     mock.patch.object(engine, "render_cinema_reel") as cinema:
                 res = engine.produce_cinema_post(draft, out_video=Path(tmp) / "o.mp4", enable_tts=False)
@@ -626,6 +643,9 @@ class DialogueMixTests(unittest.TestCase):
     def test_every_painted_reel_moves_and_its_people_speak(self):
         from scripts.ig_framebyframe_engine import SPEAKERS
 
+        # Skeleton wave-2: a frame absent from the public skeleton must be
+        # accounted for in the verified private backup manifest.
+        backup = {f["path"] for f in json.loads((ROOT / "state/skeleton81-backup-manifest-20261225.json").read_text(encoding="utf-8"))["files"]}
         for story in sorted((ROOT / "instagram/production/keyframes").glob("*/scenes.json")):
             scenes = json.loads(story.read_text(encoding="utf-8"))
             with self.subTest(story.parent.name):
@@ -633,7 +653,7 @@ class DialogueMixTests(unittest.TestCase):
                 self.assertGreaterEqual(len(lines), 2)
                 self.assertTrue(all(v["speaker"] in SPEAKERS for v in lines))
                 self.assertTrue(all(s.get("sway") for s in scenes), "a painting may not stand still")
-                self.assertTrue(all((story.parent / s["frame"]).is_file() for s in scenes))
+                self.assertTrue(all((story.parent / s["frame"]).is_file() or f"instagram/production/keyframes/{story.parent.name}/{s['frame']}" in backup for s in scenes))
 
     def test_land_passes_the_window_and_the_people_stay(self):
         import importlib.util
@@ -738,6 +758,8 @@ class DialogueMixTests(unittest.TestCase):
         from scripts import ig_framebyframe_engine as engine
 
         folder = ROOT / "instagram/production/keyframes/ig-healing-paperboat-01"
+        if not (folder / "b2.jpg").is_file():
+            self.skipTest("painted boat still is in the verified private skeleton backup (state/skeleton81-backup-manifest-20261225.json); restore it to run this pixel test")
         scene = next(s for s in json.loads((folder / "scenes.json").read_text(encoding="utf-8")) if s["frame"] == "b2.jpg")
         boat = engine._Afloat(scene["float"], folder, scene["hold"])
         pose = np.asarray(engine._load(folder / "b2.jpg"), dtype=np.float32)

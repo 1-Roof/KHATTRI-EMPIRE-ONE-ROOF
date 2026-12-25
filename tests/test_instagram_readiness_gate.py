@@ -27,19 +27,24 @@ class TestInstagramReadinessGate(unittest.TestCase):
         # (instagram/production/drafts/IG-DAILY-LATEST.json) and a manifest
         # declaring both. first_post_ready is therefore honestly met (100).
         # NOT published: publishing stays locked behind the owner GO.
+        # UPDATE 2026-12-25 (skeleton wave-2): the declared first-post render
+        # IG-DAILY-LATEST.mp4 moved to the verified private backup
+        # (state/skeleton81-backup-manifest-20261225.json), so the gate
+        # honestly withholds first_post_ready in the public skeleton
+        # (80, IN_PROGRESS). Restore the render and it is earned again.
         report = gate.evaluate(gate.ROOT)
         self.assertEqual(report["channel"], "Instagram")
-        self.assertTrue(report["ok"])
+        self.assertFalse(report["ok"])
         self.assertEqual(report["possible"], 100)
-        self.assertEqual(report["earned"], 100)
-        self.assertEqual(report["state"], "GOD_TIER_100")
+        self.assertEqual(report["earned"], 80)
+        self.assertEqual(report["state"], "IN_PROGRESS")
         self.assertEqual(len(report["score_lines"]), 5)
         passed = {line["name"]: line["earned"] for line in report["score_lines"]}
         self.assertEqual(passed["Instagram persona_strategy_decided"], 20)
         self.assertEqual(passed["Instagram content_pipeline_engine"], 20)
         self.assertEqual(passed["Instagram posting_automation_engine"], 20)
         self.assertEqual(passed["Instagram quality_gate"], 20)
-        self.assertEqual(passed["Instagram first_post_ready"], 20)
+        self.assertEqual(passed["Instagram first_post_ready"], 0)
 
     def test_score_rises_only_when_real_evidence_files_appear(self):
         with tempfile.TemporaryDirectory() as tmp:

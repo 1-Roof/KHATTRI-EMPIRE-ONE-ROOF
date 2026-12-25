@@ -1147,31 +1147,13 @@ class ScopedMetadataTests(unittest.TestCase):
         }
         expected_changes |= {
             # Bootstrap #800: CH3 plates, CH2 mouth rig, A/V gate, Instagram topics.
-            'ch3/assets/plates/climate_ocean.jpg',
-            'ch3/assets/plates/data_desk.jpg',
-            'ch3/assets/plates/earth_orbit.jpg',
-            'ch3/assets/plates/galaxy.jpg',
-            'ch3/assets/plates/mars.jpg',
-            'ch3/assets/plates/mission_control.jpg',
-            'ch3/assets/plates/moon_base.jpg',
             'ch3/assets/plates/plates.json',
-            'ch3/assets/plates/rocket_launch.jpg',
-            'ch3/assets/plates/science_lab.jpg',
-            'ch3/assets/plates/server_room.jpg',
             'config/channel-agent-teams.json',
             'config/instagram-memory-flix-topics.json',
             'docs/STYLE-REF-LEARNINGS.md',
             'instagram/production/drafts/IG-DRAFT-001.json',
             'instagram/production/evidence/IG-PAPERBOAT-01-av-gate.json',
             'instagram/production/evidence/IG-PAPERBOAT-01-viewing.json',
-            'instagram/production/keyframes/ig-healing-paperboat-01/a1.jpg',
-            'instagram/production/keyframes/ig-healing-paperboat-01/a2.jpg',
-            'instagram/production/keyframes/ig-healing-paperboat-01/a3.jpg',
-            'instagram/production/keyframes/ig-healing-paperboat-01/a4.jpg',
-            'instagram/production/keyframes/ig-healing-paperboat-01/b1.jpg',
-            'instagram/production/keyframes/ig-healing-paperboat-01/b2.jpg',
-            'instagram/production/keyframes/ig-healing-paperboat-01/b3.jpg',
-            'instagram/production/keyframes/ig-healing-paperboat-01/b4.jpg',
             'instagram/production/keyframes/ig-healing-paperboat-01/scenes.json',
             'scripts/av_full_video_review_gate.py',
             'scripts/ch2_2d_rig_engine.py',
@@ -1205,17 +1187,7 @@ class ScopedMetadataTests(unittest.TestCase):
         expected_changes |= {
             # Bootstrap #806: painted stills and scene plans for the window-seat
             # and power-cut Instagram topics.
-            'instagram/production/keyframes/ig-nostalgia-powercut-01/s1.jpg',
-            'instagram/production/keyframes/ig-nostalgia-powercut-01/s2.jpg',
-            'instagram/production/keyframes/ig-nostalgia-powercut-01/s3.jpg',
-            'instagram/production/keyframes/ig-nostalgia-powercut-01/s4.jpg',
-            'instagram/production/keyframes/ig-nostalgia-powercut-01/s5.jpg',
             'instagram/production/keyframes/ig-nostalgia-powercut-01/scenes.json',
-            'instagram/production/keyframes/ig-relation-lastseat-01/s1.jpg',
-            'instagram/production/keyframes/ig-relation-lastseat-01/s2.jpg',
-            'instagram/production/keyframes/ig-relation-lastseat-01/s3.jpg',
-            'instagram/production/keyframes/ig-relation-lastseat-01/s4.jpg',
-            'instagram/production/keyframes/ig-relation-lastseat-01/s5.jpg',
             'instagram/production/keyframes/ig-relation-lastseat-01/scenes.json',
         }
         expected_changes |= {
@@ -1225,16 +1197,6 @@ class ScopedMetadataTests(unittest.TestCase):
             'scripts/empire_agent_dispatch_cycle.py',
             'tests/test_empire_agent_cycle.py',
             'tests/test_empire_mistake_ledger.py',
-        }
-        expected_changes |= {
-            # Bootstrap #815: in-scene dialogue clips for the painted
-            # window-seat and power-cut Instagram topics.
-            'instagram/production/keyframes/ig-nostalgia-powercut-01/d1.mp3',
-            'instagram/production/keyframes/ig-nostalgia-powercut-01/d2.mp3',
-            'instagram/production/keyframes/ig-nostalgia-powercut-01/d3.mp3',
-            'instagram/production/keyframes/ig-relation-lastseat-01/d1.mp3',
-            'instagram/production/keyframes/ig-relation-lastseat-01/d2.mp3',
-            'instagram/production/keyframes/ig-relation-lastseat-01/d3.mp3',
         }
         expected_changes |= {
             # Bootstrap #820: tests that already failed on main.
@@ -1362,12 +1324,9 @@ class ScopedMetadataTests(unittest.TestCase):
         }
         expected_changes |= {
             # Bootstrap #855: DP declarations, Golu migration, IG first post, ECC.
-            'channel-kits/ch2/branding/profile-picture.png',
-            'channel-kits/instagram/branding/profile-picture.png',
             'config/canon-continuity-registry.json',
             'config/strict-line-progression.json',
             'instagram/production/drafts/IG-DAILY-LATEST.json',
-            'instagram/production/rendered/IG-DAILY-LATEST.mp4',
             'kit-source-v11.23/app/config/canon-continuity-registry.json',
             'kit-source-v11.23/app/config/strict-line-progression.json',
             'kit-source-v11.23/app/toonbaazi/production/episodes/tb-s01e01/voice-casting-lock.json',
@@ -1387,7 +1346,6 @@ class ScopedMetadataTests(unittest.TestCase):
             # Bootstrap #858: Run 14 Facebook first post.
             'facebook/production/drafts/FB-FIRST-POST.json',
             'facebook/production/first-post-manifest.json',
-            'facebook/production/rendered/FB-FIRST-POST.mp4',
             'facebook/production/rendered/FB-FIRST-POST.srt',
             'tests/test_facebook_readiness_gate.py',
         }

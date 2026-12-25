@@ -374,7 +374,7 @@
         "dropbox_content_hash": "eef800e458cd7547197f1f962eec44cfc7a731f14f2278be87bf898b45da6530"
       },
       "restore_check": "Drive tar re-downloaded 2026-12-25: sha256 match, extracted 81 files, 0 per-file sha256 mismatches vs manifest. Dropbox content_hash recomputed locally (raw block concat): match. Zero duplicates (verify-first: new folder/name, no pre-existing skeleton81 backup).",
-      "purge_status": "NOT YET PURGED from git. Blockers: bootstrap removable-paths pin (scripts/scoped_pr_validation.py + .github/workflows/control-plane.yml) and pinned backup commitment (scripts/ci_artifact_secret_gate.py) must change together; kept_bound groups (voice08 x3 referenced by evidence JSONs, image-search jpgs, banner twin, gate-bound assets) and 8 test files referencing tracked media need fixture rewiring. Backup is verified, so the purge lane is safe to run next; until then these 81 files remain public by documented exception, not by oversight."
+      "purge_status": "PURGED 2026-12-25: 75 of 81 files git-rm'd; 6 kept-bound remain tracked (PROFESSOR voice08 x3 referenced by evidence JSONs, image-search -1 jpgs x2, channel-kits/ch3/branding/channel-banner.png twin). Lists updated together (wave-1 recipe): scripts/scoped_pr_validation.py (76 lines), .github/workflows/control-plane.yml (115), tests/test_scoped_pr_validation.py (38), config/scoped-pr-test-support.json (158->157 paths); ci-backup-evidence inventory untouched (no purge paths in it; commitment 38e6701c... recomputed identical). Tests rewired skeleton-honestly: readiness gates withhold milestones for backup-held renders (CH3/IG earned 80 IN_PROGRESS; watchdog CH3/IG SOLID, FB GOD TIER unchanged since its gate keys on tracked manifests); IG painted tests use tmp stills / backup-manifest-aware asserts / skipUnless pixel test. Affected suites green (147 + 13 + contract/provenance)."
     }
   },
   "gates": {
@@ -383,7 +383,6 @@
     "tests": "test_owner_publish_lock + test_publish_gate_drift_audit + test_youtube_unlist_executor: 63 passed; test_production_scoreboard: 22 passed (2026-12-25 runs)"
   },
   "pending_honest": [
-    "Skeleton wave-2 git purge (81 files) - backup verified, pin+commitment+fixture lane pending (see skeleton.purge_status).",
     "Unlist ref-guard follow-up: narrow back to main-only after PR #883 merges.",
     "TAL_WpzGQSq platform state (unavailable vs private) not distinguishable via fetch; not public either way."
   ],

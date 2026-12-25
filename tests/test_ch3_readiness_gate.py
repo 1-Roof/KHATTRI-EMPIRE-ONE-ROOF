@@ -31,22 +31,30 @@ class TestCh3ReadinessGate(unittest.TestCase):
         # still exact and still fail if the roster of met milestones moves.
         # test_declared_video_path_must_exist_or_the_milestone_is_withheld
         # below still pins the specific lie this gate used to accept.
+        #
+        # UPDATE 2026-12-25 (skeleton wave-2): the declared render
+        # CH3-DAILY-LATEST.mp4 moved to the verified private backup
+        # (state/skeleton81-backup-manifest-20261225.json) and out of the
+        # public skeleton repo, so the gate honestly withholds the
+        # first_asset milestone here (80, IN_PROGRESS) -- exactly the
+        # protection this test was written for. Restore the render from
+        # backup and the milestone is earned again.
         report = gate.evaluate(gate.ROOT)
         self.assertEqual(report["channel"], "CH3")
-        self.assertTrue(
+        self.assertFalse(
             report["ok"],
-            "CH3's declared render exists on disk, is non-empty, and is verified by the gate",
+            "In the public skeleton the declared render lives in the verified private backup, so the gate withholds the milestone",
         )
         self.assertEqual(report["possible"], 100)
-        self.assertEqual(report["earned"], 100)
-        self.assertEqual(report["state"], "GOD_TIER_100")
+        self.assertEqual(report["earned"], 80)
+        self.assertEqual(report["state"], "IN_PROGRESS")
         self.assertEqual(len(report["score_lines"]), 5)
         passed = {line["name"]: line["earned"] for line in report["score_lines"]}
         self.assertEqual(passed["CH3 content_direction_decided"], 20)
         self.assertEqual(passed["CH3 trend_research_engine"], 20)
         self.assertEqual(passed["CH3 decision_engine"], 20)
         self.assertEqual(passed["CH3 quality_gate"], 20)
-        self.assertEqual(passed["CH3 first_asset_produced"], 20)
+        self.assertEqual(passed["CH3 first_asset_produced"], 0)
 
     def test_declared_video_path_must_exist_or_the_milestone_is_withheld(self):
         """A manifest naming a render that was never produced is not evidence."""

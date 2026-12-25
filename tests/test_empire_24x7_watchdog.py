@@ -210,15 +210,20 @@ class Empire24x7WatchdogTests(unittest.TestCase):
         # in tests/test_ch3_readiness_gate.py.) CH1/CH2/Instagram
         # expectations below are unchanged; Facebook updated 2026-12-25
         # (Run 14) at its own assert below.
-        self.assertEqual(pillars["CH3"]["tier"], "GOD TIER")
-        self.assertEqual(pillars["CH3"]["percent"], 100)
+        # UPDATE 2026-12-25 (skeleton wave-2): declared render moved to the
+        # verified private backup; CH3 gate honestly withholds the milestone
+        # in the public skeleton -> SOLID at 80 (see test_ch3_readiness_gate).
+        self.assertEqual(pillars["CH3"]["tier"], "SOLID")
+        self.assertEqual(pillars["CH3"]["percent"], 80)
         # 2026-12-21 (owner ghatiya-delete): rejected first-post artifacts
         # deleted -> first_post_ready honestly unmet -> SOLID at 80.
         # 2026-12-25: a real drawn-keyframe first post was produced again
         # (decode-verified render + QC-pass draft + manifest), so the honest
         # tier is GOD TIER at 100. Publishing remains locked (GO pending).
-        self.assertEqual(pillars["Instagram"]["tier"], "GOD TIER")
-        self.assertEqual(pillars["Instagram"]["percent"], 100)
+        # Skeleton wave-2 (2026-12-25): first-post render in private backup;
+        # IG gate withholds first_post_ready in the skeleton -> SOLID at 80.
+        self.assertEqual(pillars["Instagram"]["tier"], "SOLID")
+        self.assertEqual(pillars["Instagram"]["percent"], 80)
         self.assertEqual(pillars["CH2"]["tier"], "SOLID")
         # 8/15 review checks after render_technical_qc closed deterministically
         # against its measured QC receipt (2026-12-17).
@@ -228,6 +233,10 @@ class Empire24x7WatchdogTests(unittest.TestCase):
         # committed CH2 EP01 preview release (rendered clip + QC-pass draft
         # + first-post manifest on disk), so the honest tier is GOD TIER
         # at 100. Publishing remains locked (GO pending).
+        # Skeleton wave-2 (2026-12-25): FB-FIRST-POST.mp4 moved to the
+        # verified private backup, but the FB gate keys on its tracked
+        # manifests, so the tier honestly stays GOD TIER at 100 here
+        # (verified against gate output, not assumed).
         self.assertEqual(pillars["Facebook"]["tier"], "GOD TIER")
         self.assertEqual(pillars["Facebook"]["percent"], 100)
         self.assertEqual(pillars["Trading"]["level"], "L0 LOCKED")

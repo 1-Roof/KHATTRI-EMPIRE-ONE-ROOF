@@ -43,7 +43,7 @@ View counts unchanged before→after (e.g. 957→957, 906→906). First parallel
 
 - Wave-1 backup verified in both clouds: Drive `gc-private-20261225.tar.gz.part-aa/ab` (73,400,320 / 72,876,327 bytes) and Dropbox `/KHATTRI-EMPIRE-FREE-BACKUPS/GC-PRIVATE-20261225/` (sizes identical). The 51 removed files are absent from git.
 - Wave-2 tracked media (81 files, 90,759,916 bytes) backed up verified: tar `skeleton-tracked-media-20261225.tar.gz` (sha256 `52aef2f7…bc74`) in Drive (id `1BLFeXU3l0OMZ_lo5uH4xNz5unvpCKHf8`) and Dropbox (`GC-SKELETON81-20261225/`, content_hash recomputed-match). Restore check: Drive copy re-downloaded, extracted, **0/81 sha256 mismatches**. Manifest: `state/skeleton81-backup-manifest-20261225.json`. Zero duplicates (new folder/tar, verify-first).
-- **Not yet purged from git (honest pending):** the bootstrap removable-paths pin + pinned backup commitment must change together, kept-bound evidence/gate files and 8 test files referencing tracked media need fixture rewiring. Backup is verified, so the purge lane is safe next; until then these 81 files are public by documented exception. Licence: PolyForm Strict 1.0.0 (`LICENSE`).
+- **Purged 2026-12-25 (wave-2 executed):** 75 of 81 files removed from git; the 6 kept-bound files remain tracked (PROFESSOR voice08 x3 referenced by evidence JSONs, image-search `-1` jpgs x2, `channel-kits/ch3/branding/channel-banner.png` twin). Pin/lists/fixtures updated together (wave-1 recipe): `scripts/scoped_pr_validation.py`, `.github/workflows/control-plane.yml`, `tests/test_scoped_pr_validation.py`, `config/scoped-pr-test-support.json`; ci-backup-evidence inventory untouched (commitment unchanged). Tests rewired skeleton-honestly — readiness gates now honestly withhold milestones whose renders live in the private backup (CH3/IG 80 IN_PROGRESS; watchdog CH3/IG SOLID; FB unchanged GOD TIER as its gate keys on tracked manifests); IG painted tests use tmp stills / backup-aware asserts / a skipUnless pixel test. Affected suites: 147 passed + provenance/control 13 passed. Licence: PolyForm Strict 1.0.0 (`LICENSE`). Remaining public media = the 6 kept-bound files above, by documented exception.
 
 ## 5. Video & Delivery gates (this lane)
 
@@ -53,6 +53,6 @@ View counts unchanged before→after (e.g. 957→957, 906→906). First parallel
 
 ## Pending (exact)
 
-1. Skeleton wave-2 git purge (81 files) — backup verified; pin/commitment/fixture lane.
+1. ~~Skeleton wave-2 git purge~~ — DONE 2026-12-25 (75 purged, 6 kept-bound tracked; see §4).
 2. Narrow unlist ref-guard back to main-only after PR #883 merges.
 3. `TAL_WpzGQSq` shows unavailable (deleted-or-private indistinguishable via fetch); not public either way.
