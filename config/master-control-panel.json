@@ -117,21 +117,6 @@
       "dynamic_loading_enabled": false,
       "plugins_enabled_by_default": false,
       "cross_pillar_inputs_default": false
-    },
-    "reference_study": {
-      "contract": "config/reference-study-brain-contract.json",
-      "agents": [
-        "ch1_reference_study_agent",
-        "ch2_reference_study_agent"
-      ],
-      "channel_teams": [
-        "CH1_UNFORTUNATELY_HUMAN",
-        "CH2_TOONBAAZI"
-      ],
-      "live_artifact": "scripts/reference_study_agent.py",
-      "copy_policy": "FORBIDDEN",
-      "learning_target": "absorb reference QUALITY, produce apna original",
-      "duty": "Reference-study agents study owner references bariki to absorb quality and own the original-creation discipline; no copy, no download, no publish."
     }
   },
   "cloud_roles": {

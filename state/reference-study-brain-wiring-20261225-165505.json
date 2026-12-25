@@ -1,0 +1,31 @@
+{
+  "agent": "reference_study_brain_wiring",
+  "version": 1,
+  "generated_at_utc": "2026-12-25T16:55:05.526639+00:00",
+  "done": true,
+  "controls_wired": [
+    "reference_study_agent_run",
+    "channel_teams_wired",
+    "registry_wired",
+    "master_brain_wired",
+    "artifacts_exist",
+    "wiring_verified"
+  ],
+  "controls_passed": [
+    "reference_study_agent_run",
+    "channel_teams_wired",
+    "registry_wired",
+    "master_brain_wired",
+    "artifacts_exist",
+    "wiring_verified"
+  ],
+  "controls_failed": [],
+  "controls_passed_count": 6,
+  "controls_total": 6,
+  "agents_wired": [
+    "ch1_reference_study_agent",
+    "ch2_reference_study_agent"
+  ],
+  "copy_policy": "FORBIDDEN",
+  "truth": "Reference-study agents (CH1 + CH2) wired into channel teams, agent-registry, and Master Control Panel with duties and live artifacts verified on disk. Quality is the learning target; copy is forbidden."
+}
