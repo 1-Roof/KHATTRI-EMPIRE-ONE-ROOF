@@ -4,6 +4,7 @@ auto-unlist plan actually wires real source files into content review."""
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 from scripts import ghatiya_auto_unlist_agent as agent
@@ -11,7 +12,12 @@ from scripts import library_media_fetch as fetch
 from scripts import published_content_review as pcr
 
 ROOT = Path(__file__).resolve().parents[1]
-REAL_MP4 = ROOT / "toonbaazi" / "output" / "tb-s01e01" / "tb-s01e01-sample-20s-RELEASE.mp4"
+# Run 51: release media lives in private Drive storage; CI fetches it into the
+# repo path before the suite runs (scripts/drive_media_fetch.py). Local runs
+# can point EMPIRE_SAMPLE_MP4 at the fetched copy. The fixture assert below
+# stays fail-closed: no real file, no pass.
+REAL_MP4 = Path(os.environ.get("EMPIRE_SAMPLE_MP4")
+                or ROOT / "toonbaazi" / "output" / "tb-s01e01" / "tb-s01e01-sample-20s-RELEASE.mp4")
 
 
 def test_fetch_rejects_invalid_ids() -> None:

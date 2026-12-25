@@ -1,0 +1,24 @@
+{
+  "record": "storage-cleaning duty assignment",
+  "run": 51,
+  "recorded_at_utc": "2026-12-25T21:47:55Z",
+  "authority": "Owner order Run 51: GO given for private storage, minimal public skeleton, poor-quality unlisting, and verified deletion of poor-quality OLD videos. Publish/live/deploy GO NOT given; publish stays OFF.",
+  "assigned_agent": "integrity_agent",
+  "registry_source": "config/agent-registry.json (v2, mode exact-allowlist-fail-closed), runtime_agents list",
+  "why_this_agent": "integrity_agent is the registered boundary/integrity guardian; verified-delete auditing is an integrity duty. The 322-role roster (config/empire-322-agent-roster.json) has no storage/backup/archive pod (verified by keyword scan, 0 roles), so the duty is assigned by record to an existing registered agent. The roster itself is Agents-lane property and is not edited here (no cross-lane clash).",
+  "duty": "Storage cleaning: keep repo/Drive/Dropbox free of verified poor-quality old video files and stale duplicates, by verified records only.",
+  "permitted_actions": [
+    "List a poor-quality old video file only from verified records: exact path/ID, hash, size, quality-failure reason.",
+    "Confirm the file is not needed or reused anywhere (repo references, lane queues, registers, cloud mirrors inventoried first).",
+    "Require a fresh verified private backup (counts + md5s + restore spot-check) before any removal.",
+    "On full proof, delete the file from repo, Drive and Dropbox; keep only a metadata audit record (ID/hash/reason/date).",
+    "Report before/after counts and freed bytes with hashes."
+  ],
+  "hard_limits": [
+    "Delete NOTHING good, unverified, or still-referenced.",
+    "Deleted material is never reused and never left stuck in queues or registers.",
+    "Publish stays OFF: never publish or re-publish anything; poor-quality published items stay unlisted.",
+    "Private accounts and ledger are handled privately; no personal data or credentials in public records."
+  ],
+  "run_51_execution": "See state/poor-quality-deletion-audit-2026-12-25.json: verified file candidates = 0, so 0 files deleted this run. The 2 release mp4s removed from the public repo this run are a skeleton SHIFT (private Drive copies md5-verified before removal), not poor-quality deletions."
+}

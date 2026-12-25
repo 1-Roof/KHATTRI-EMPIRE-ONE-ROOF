@@ -76,7 +76,14 @@ jobs:
           done < <(find toonbaazi/output ch1/production ch2/production -name '*-RELEASE.mp4' -print0 2>/dev/null)
           echo "files_found=$found failed=$failed"
           if [ "$found" -eq 0 ]; then
-            echo "::error::No release renders found; cloud sync cannot be reported as successful"
-            exit 1
+            # Run 51 skeleton: no release renders in the public repo by design.
+            # Verify the private Drive copies (md5, fail-closed) instead of
+            # failing on an empty public tree; Dropbox already mirrors the
+            # skeleton/gc private tars.
+            echo "No release renders in the public skeleton; verifying the private Drive copies"
+            python3 -B scripts/drive_media_fetch.py \
+              --file tb-s01e01-EP01-PREVIEW-RELEASE.mp4="$RUNNER_TEMP/verify/tb-s01e01-EP01-PREVIEW-RELEASE.mp4" \
+              --file tb-s01e01-sample-20s-RELEASE.mp4="$RUNNER_TEMP/verify/tb-s01e01-sample-20s-RELEASE.mp4"
+            exit $?
           fi
           exit $failed

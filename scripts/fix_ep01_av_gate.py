@@ -17,13 +17,19 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CANONICAL = ROOT / "toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4"
+# Run 51: the public repo is a minimal skeleton; the canonical render lives in
+# private Drive storage and CI fetches it into the workspace first
+# (scripts/drive_media_fetch.py). EP01_CANONICAL_PATH overrides the location;
+# the sha256 pin and the write-refusals below stay fail-closed either way.
+CANONICAL = Path(os.environ.get("EP01_CANONICAL_PATH")
+                 or ROOT / "toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4")
 CANONICAL_SHA = "74af04be260395d6764a9c435c57c7454a84db5039344dca525c2125753d949f"
 SPEED = 1.36  # 449.04 / 1.36 = 330.18s, inside CH2 315-345s
 
