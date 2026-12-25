@@ -126,6 +126,8 @@ class MainScopedAuditTests(unittest.TestCase):
             root = Path(tmp)
             out_file = root / 'github_output.txt'
             out_file.write_text('', encoding='utf-8')
+            script_file = root / 'precheckout-main.sh'
+            script_file.write_text(shell, encoding='utf-8')
             ref_file = root / 'ref.json'
             ref_file.write_text(json.dumps({'ref': 'refs/heads/main', 'object': {'type': 'commit', 'sha': sha}}))
             gh = root / 'gh'
@@ -149,7 +151,7 @@ class MainScopedAuditTests(unittest.TestCase):
                 'GITHUB_OUTPUT': str(out_file),
                 'GH_TOKEN': 'fixture-token',
             }
-            res = subprocess.run(['bash', '-e', '-c', shell], cwd=tmp, env=env, capture_output=True, text=True)
+            res = subprocess.run(['bash', '-e', str(script_file)], cwd=tmp, env=env, capture_output=True, text=True)
             self.assertEqual(res.returncode, 0, res.stderr)
             emitted = out_file.read_text(encoding='utf-8')
             self.assertIn('sparse_paths<<SCOPED_MAIN_PATHS_END\n', emitted)
@@ -157,18 +159,18 @@ class MainScopedAuditTests(unittest.TestCase):
 
             # Fail closed on non-main ref
             bad_env = dict(env, GITHUB_REF='refs/heads/other')
-            bad_res = subprocess.run(['bash', '-e', '-c', shell], cwd=tmp, env=bad_env, capture_output=True, text=True)
+            bad_res = subprocess.run(['bash', '-e', str(script_file)], cwd=tmp, env=bad_env, capture_output=True, text=True)
             self.assertNotEqual(bad_res.returncode, 0)
 
             # Fail closed on stale live main ref
             ref_file.write_text(json.dumps({'ref': 'refs/heads/main', 'object': {'type': 'commit', 'sha': 'f' * 40}}))
-            stale_res = subprocess.run(['bash', '-e', '-c', shell], cwd=tmp, env=env, capture_output=True, text=True)
+            stale_res = subprocess.run(['bash', '-e', str(script_file)], cwd=tmp, env=env, capture_output=True, text=True)
             self.assertNotEqual(stale_res.returncode, 0)
 
             # Fail closed on STOP kill switch
             ref_file.write_text(json.dumps({'ref': 'refs/heads/main', 'object': {'type': 'commit', 'sha': sha}}))
             stop_env = dict(env, CONTROL_PLANE_STOP='1')
-            stop_res = subprocess.run(['bash', '-e', '-c', shell], cwd=tmp, env=stop_env, capture_output=True, text=True)
+            stop_res = subprocess.run(['bash', '-e', str(script_file)], cwd=tmp, env=stop_env, capture_output=True, text=True)
             self.assertNotEqual(stop_res.returncode, 0)
 
 

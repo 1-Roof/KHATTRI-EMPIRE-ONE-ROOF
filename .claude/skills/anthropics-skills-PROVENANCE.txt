@@ -1,0 +1,26 @@
+Provenance: Anthropic official skills collection, vendored Run 45 (2026-12-25).
+
+Source: github.com/anthropics/skills @ main 719bc4d770751e89b8937629f83a2f87bcdef070
+Tarball (codeload) sha256: c2aa27d32076ab42c7ab186eb26f16f67b5145a4b92a6be53c87af10094a7835
+
+Vendored: 18 skill directories under .claude/skills/ (476 files):
+academy-guide, algorithmic-art, brand-guidelines, canvas-design, claude-api,
+discernment-nudge, docx, frontend-design, internal-comms, mcp-builder, pdf,
+pptx, skill-creator, slack-gif-creator, theme-factory, web-artifacts-builder,
+webapp-testing, xlsx.
+
+Excluded: doc-coauthoring (1 file upstream, carries NO license file or terms;
+not redistributed in this public repository without a license); and
+web-artifacts-builder/scripts/shadcn-components.tar.gz (archive suffix is
+outside this repository scope policy for vendored paths).
+
+Licenses: Apache-2.0 per skill (each directory ships its own LICENSE.txt);
+bundled fonts under SIL Open Font License (per-font OFL texts in canvas-fonts);
+third-party component notices in anthropics-THIRD-PARTY-NOTICES.md.
+
+Safety audit (Run 45, greps + context reads over 81 executables): no embedded
+credentials; env key reads only in user-invoked probe scripts with no-print
+handling; network only in those probes (own key) and localhost LibreOffice
+socket shim; destructive calls limited to own build outputs and temp files;
+shell invocation only for user-supplied local commands. Skills are inert
+until an operator invokes them; nothing auto-runs them.

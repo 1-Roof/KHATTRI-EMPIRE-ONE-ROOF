@@ -1,6 +1,6 @@
 {
   "schema": "PUBLIC_SURFACE_ALLOWLIST_V1",
-  "updated_utc": "2026-12-18T23:59:00Z",
+  "updated_utc": "2026-12-25T17:49:31Z",
   "truth": "This is the honest disclosure inventory of the PUBLIC repository. Every entry acknowledges something already visible in the tracked tree; nothing here is a credential. New findings fail scripts/public_surface_scan.py until added here with a reason. Presence only -- values are never stored in this file, only sha256 digests where an exact text is acknowledged. RESOLVED 2026-12-18: the two Gmail-address exposures were redacted (mask + sha256 binding; notebook switched to the GitHub noreply identity) and their allowlist acknowledgements removed -- the gate now enforces their absence.",
   "entries": [
     {
@@ -129,7 +129,173 @@
       "reason": "Detector pattern table literal for the R1 project-number gate; not secret material (identifiers only).",
       "acknowledged_by": "2026-12-18 R1 public-surface gate extension"
     },
-    {"path": ".claude/gsd/get-shit-done/templates/user-setup.md", "type": "email", "sha256": "97af051a28d9808c72ba34c39e22223ddd0d9166eab7eb13dd6621228976e0e3", "reason": "Vendored GSD template example: placeholder test-email address inside a curl example; no real address. Run 40 vendored install.", "acknowledged_by": "2026-12-25 Run 40 vendored-install acknowledgement"},
-    {"path": ".claude/gsd/get-shit-done/workflows/manager.md", "type": "aadhaar_formatted", "sha256": "7000ed13707612acc1d10f14eb7c7803c4540997f2c0eb73b111dc16b768aed3", "reason": "Vendored GSD workflow text: an SDK fix version trio matches the 4-4-4 digit shape; not an identity document number. Run 40 vendored install.", "acknowledged_by": "2026-12-25 Run 40 vendored-install acknowledgement"}
+    {
+      "path": ".claude/gsd/get-shit-done/templates/user-setup.md",
+      "type": "email",
+      "sha256": "97af051a28d9808c72ba34c39e22223ddd0d9166eab7eb13dd6621228976e0e3",
+      "reason": "Vendored GSD template example: placeholder test-email address inside a curl example; no real address. Run 40 vendored install.",
+      "acknowledged_by": "2026-12-25 Run 40 vendored-install acknowledgement"
+    },
+    {
+      "path": ".claude/gsd/get-shit-done/workflows/manager.md",
+      "type": "aadhaar_formatted",
+      "sha256": "7000ed13707612acc1d10f14eb7c7803c4540997f2c0eb73b111dc16b768aed3",
+      "reason": "Vendored GSD workflow text: an SDK fix version trio matches the 4-4-4 digit shape; not an identity document number. Run 40 vendored install.",
+      "acknowledged_by": "2026-12-25 Run 40 vendored-install acknowledgement"
+    },
+    {
+      "path": ".claude/skills/anthropics-THIRD-PARTY-NOTICES.md",
+      "type": "email",
+      "sha256": "310811914674960e9dd9d54203006b4a456da5d84c813a3fcf96b4553487a874",
+      "reason": "Vendored font license text (SIL OFL): the font author public copyright contact printed in the license header; upstream public text, not a private inbox.",
+      "acknowledged_by": "2026-12-25 Run 45 vendored-skills acknowledgement"
+    },
+    {
+      "path": ".claude/skills/anthropics-THIRD-PARTY-NOTICES.md",
+      "type": "email",
+      "sha256": "3cdcd7dafe6cff7ecc82b4e234501aa0a3ed524beabb3b751041d881a4d3c33c",
+      "reason": "Vendored font license text (SIL OFL): the font author public copyright contact printed in the license header; upstream public text, not a private inbox.",
+      "acknowledged_by": "2026-12-25 Run 45 vendored-skills acknowledgement"
+    },
+    {
+      "path": ".claude/skills/anthropics-THIRD-PARTY-NOTICES.md",
+      "type": "email",
+      "sha256": "3e621839e293ee4c51a31e74e589a884182f91c7901267ac05ac5882634417d1",
+      "reason": "Vendored font license text (SIL OFL): the font author public copyright contact printed in the license header; upstream public text, not a private inbox.",
+      "acknowledged_by": "2026-12-25 Run 45 vendored-skills acknowledgement"
+    },
+    {
+      "path": ".claude/skills/anthropics-THIRD-PARTY-NOTICES.md",
+      "type": "email",
+      "sha256": "5523beb5ccf1f687b37682fba1344e59228c1e6a64c66f4444d61450cac2d829",
+      "reason": "Vendored font license text (SIL OFL): the font author public copyright contact printed in the license header; upstream public text, not a private inbox.",
+      "acknowledged_by": "2026-12-25 Run 45 vendored-skills acknowledgement"
+    },
+    {
+      "path": ".claude/skills/canvas-design/canvas-fonts/ArsenalSC-OFL.txt",
+      "type": "email",
+      "sha256": "3e621839e293ee4c51a31e74e589a884182f91c7901267ac05ac5882634417d1",
+      "reason": "Vendored font license text (SIL OFL): the font author public copyright contact printed in the license header; upstream public text, not a private inbox.",
+      "acknowledged_by": "2026-12-25 Run 45 vendored-skills acknowledgement"
+    },
+    {
+      "path": ".claude/skills/canvas-design/canvas-fonts/EricaOne-OFL.txt",
+      "type": "email",
+      "sha256": "3cdcd7dafe6cff7ecc82b4e234501aa0a3ed524beabb3b751041d881a4d3c33c",
+      "reason": "Vendored font license text (SIL OFL): the font author public copyright contact printed in the license header; upstream public text, not a private inbox.",
+      "acknowledged_by": "2026-12-25 Run 45 vendored-skills acknowledgement"
+    },
+    {
+      "path": ".claude/skills/canvas-design/canvas-fonts/Italiana-OFL.txt",
+      "type": "email",
+      "sha256": "5523beb5ccf1f687b37682fba1344e59228c1e6a64c66f4444d61450cac2d829",
+      "reason": "Vendored font license text (SIL OFL): the font author public copyright contact printed in the license header; upstream public text, not a private inbox.",
+      "acknowledged_by": "2026-12-25 Run 45 vendored-skills acknowledgement"
+    },
+    {
+      "path": ".claude/skills/canvas-design/canvas-fonts/PoiretOne-OFL.txt",
+      "type": "email",
+      "sha256": "310811914674960e9dd9d54203006b4a456da5d84c813a3fcf96b4553487a874",
+      "reason": "Vendored font license text (SIL OFL): the font author public copyright contact printed in the license header; upstream public text, not a private inbox.",
+      "acknowledged_by": "2026-12-25 Run 45 vendored-skills acknowledgement"
+    },
+    {
+      "path": ".claude/skills/claude-api/php/claude-api/tool-use.md",
+      "type": "email",
+      "sha256": "d6fec37df5cef58aa9aa6ba356e75412eb56d5b9d467db794fec9e75666f2ec6",
+      "reason": "Vendored upstream documentation worked example: a sample address used to illustrate the API, not a real inbox.",
+      "acknowledged_by": "2026-12-25 Run 45 vendored-skills acknowledgement"
+    },
+    {
+      "path": ".claude/skills/claude-api/php/managed-agents/README.md",
+      "type": "secret_literal",
+      "sha256": "14366c5d4ac62428bccf32afab0817e7df63b4c18a4fdd1cc079b01427195496",
+      "reason": "Vendored upstream SDK README configuration illustration: a sample key value shown as a constructor argument example; not a real credential.",
+      "acknowledged_by": "2026-12-25 Run 45 vendored-skills acknowledgement"
+    },
+    {
+      "path": ".claude/skills/claude-api/python/claude-api/README.md",
+      "type": "secret_literal",
+      "sha256": "690c1d4ce5a6704fbbe6c47238c11b88a4065416a1d97b42602b481999ec2a70",
+      "reason": "Vendored upstream SDK README configuration illustration: a sample key value shown as a constructor argument example; not a real credential.",
+      "acknowledged_by": "2026-12-25 Run 45 vendored-skills acknowledgement"
+    },
+    {
+      "path": ".claude/skills/claude-api/python/claude-api/tool-use.md",
+      "type": "email",
+      "sha256": "4b8a41afc013d26249f4fa54a5935f9598948f5b0cdd19cf4f645d777824fe9a",
+      "reason": "Vendored upstream documentation worked example: a sample address used to illustrate the API, not a real inbox.",
+      "acknowledged_by": "2026-12-25 Run 45 vendored-skills acknowledgement"
+    },
+    {
+      "path": ".claude/skills/claude-api/python/managed-agents/README.md",
+      "type": "secret_literal",
+      "sha256": "690c1d4ce5a6704fbbe6c47238c11b88a4065416a1d97b42602b481999ec2a70",
+      "reason": "Vendored upstream SDK README configuration illustration: a sample key value shown as a constructor argument example; not a real credential.",
+      "acknowledged_by": "2026-12-25 Run 45 vendored-skills acknowledgement"
+    },
+    {
+      "path": ".claude/skills/claude-api/ruby/claude-api/README.md",
+      "type": "secret_literal",
+      "sha256": "3f036761d9d5ada0384fb2da596d14fc65346f36b7cc3be5bfb2dfc0ef1deecf",
+      "reason": "Vendored upstream SDK README configuration illustration: a sample key value shown as a constructor argument example; not a real credential.",
+      "acknowledged_by": "2026-12-25 Run 45 vendored-skills acknowledgement"
+    },
+    {
+      "path": ".claude/skills/claude-api/ruby/managed-agents/README.md",
+      "type": "secret_literal",
+      "sha256": "3f036761d9d5ada0384fb2da596d14fc65346f36b7cc3be5bfb2dfc0ef1deecf",
+      "reason": "Vendored upstream SDK README configuration illustration: a sample key value shown as a constructor argument example; not a real credential.",
+      "acknowledged_by": "2026-12-25 Run 45 vendored-skills acknowledgement"
+    },
+    {
+      "path": ".claude/skills/claude-api/typescript/claude-api/README.md",
+      "type": "secret_literal",
+      "sha256": "08c45143debd763ad78d30949213d9bfe618e30720175740a78c32132e510d2b",
+      "reason": "Vendored upstream SDK README configuration illustration: a sample key value shown as a constructor argument example; not a real credential.",
+      "acknowledged_by": "2026-12-25 Run 45 vendored-skills acknowledgement"
+    },
+    {
+      "path": ".claude/skills/claude-api/typescript/claude-api/tool-use.md",
+      "type": "email",
+      "sha256": "4b8a41afc013d26249f4fa54a5935f9598948f5b0cdd19cf4f645d777824fe9a",
+      "reason": "Vendored upstream documentation worked example: a sample address used to illustrate the API, not a real inbox.",
+      "acknowledged_by": "2026-12-25 Run 45 vendored-skills acknowledgement"
+    },
+    {
+      "path": ".claude/skills/claude-api/typescript/managed-agents/README.md",
+      "type": "secret_literal",
+      "sha256": "08c45143debd763ad78d30949213d9bfe618e30720175740a78c32132e510d2b",
+      "reason": "Vendored upstream SDK README configuration illustration: a sample key value shown as a constructor argument example; not a real credential.",
+      "acknowledged_by": "2026-12-25 Run 45 vendored-skills acknowledgement"
+    },
+    {
+      "path": ".claude/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+      "type": "aadhaar_formatted",
+      "sha256": "a082cc662bd6e8e8b1f6eae76bb40972214a9d74b515fb24dfec85bef24dd5a4",
+      "reason": "Vendored ISO OpenXML schema: an example digit grouping inside schema documentation matches the identity-number shape; example data, not an identity number.",
+      "acknowledged_by": "2026-12-25 Run 45 vendored-skills acknowledgement"
+    },
+    {
+      "path": ".claude/skills/mcp-builder/reference/node_mcp_server_v2.md",
+      "type": "email",
+      "sha256": "4b2d8785b49bad23638b17d8db76857a79bf79441241a78a97d88cc64bbf766e",
+      "reason": "Vendored upstream documentation worked example: a sample address used to illustrate the API, not a real inbox.",
+      "acknowledged_by": "2026-12-25 Run 45 vendored-skills acknowledgement"
+    },
+    {
+      "path": ".claude/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+      "type": "aadhaar_formatted",
+      "sha256": "a082cc662bd6e8e8b1f6eae76bb40972214a9d74b515fb24dfec85bef24dd5a4",
+      "reason": "Vendored ISO OpenXML schema: an example digit grouping inside schema documentation matches the identity-number shape; example data, not an identity number.",
+      "acknowledged_by": "2026-12-25 Run 45 vendored-skills acknowledgement"
+    },
+    {
+      "path": ".claude/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+      "type": "aadhaar_formatted",
+      "sha256": "a082cc662bd6e8e8b1f6eae76bb40972214a9d74b515fb24dfec85bef24dd5a4",
+      "reason": "Vendored ISO OpenXML schema: an example digit grouping inside schema documentation matches the identity-number shape; example data, not an identity number.",
+      "acknowledged_by": "2026-12-25 Run 45 vendored-skills acknowledgement"
+    }
   ]
 }
