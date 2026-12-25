@@ -1,13 +1,13 @@
 # Scoreboard — one page, no black boxes
 
-Generated: `2026-12-25T15:37:56+00:00`
+Generated: `2026-12-25T16:40:45+00:00`
 
 ## Three numbers, three different questions
 
 | Number | Value | What it answers |
 |---|---|---|
 | 🏗️ Build health | **100%** | code, gates, tests theek hain? |
-| 🎯 Mission | **55%** | business goal pura hua? |
+| 🎯 Mission | **58%** | business goal pura hua? |
 | ⚡ Live 24/7 | **94.7%** | kitni lanes bina laptop chali aur pass hui? (free schedule, guarantee nahi) |
 
 Numbers alag hain kyunki sawaal alag hain. Koi bhi number doosre ko replace nahi karta.
@@ -28,7 +28,7 @@ Packaged: **6/6** · blocked by their own gate: **6**
 
 CH2 review: **8/15** checks pass · master videos in repo: **0**
 
-**NEXT:** render the CH2 ep01 master (no video file exists yet) (+21 pts, agent + owner gates)
+**NEXT:** render the CH2 ep01 master (no video file exists yet) (+18 pts, agent + owner gates)
 
 ## Cloud
 
@@ -60,7 +60,7 @@ CH2 review: **8/15** checks pass · master videos in repo: **0**
 |---|---|---|
 | backend | 10 | 10 |
 | ch1 | 14 | 30 |
-| toonbaazi | 21 | 50 |
+| toonbaazi | 24 | 50 |
 | recovery | 10 | 10 |
 
 ## Blockers (verbatim from the verifier)

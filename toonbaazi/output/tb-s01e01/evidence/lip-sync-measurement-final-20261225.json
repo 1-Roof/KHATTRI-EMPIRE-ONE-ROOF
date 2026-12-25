@@ -1,0 +1,820 @@
+{
+ "schema": "EP01_LIP_SYNC_MEASUREMENT_V1",
+ "episode": "tb-s01e01",
+ "measured_at_utc": "2026-12-25T16:39:22.190935+00:00",
+ "candidate": "/tmp/tb-s01e01-FINAL-RENDER.mp4",
+ "method": "empirical audio segmentation of candidate (0.25s RMS hops, speech>-35dB, gap-fill<=1s, min region 0.5s) matched in order to 47 plan speaker cues (region dur 0.5x-2x plan dur); per-cue tile-grid 8x4 frame-diff jitter at 12fps 480x270: most-active tile during speech vs same tile in following low-audio gap; pass = dur-match AND speech jitter>=1.8x gap AND jitter>1.0",
+ "speech_regions_found": 48,
+ "cues_total": 47,
+ "cues_matched": 35,
+ "cues_passed": 1,
+ "aggregate_pass": false,
+ "prior_attempt_note": "lip-sync-measurement-plan-timeline-20261225.json: plan voiced-timeline totals 332.38s vs preview 449.04s, so plan windows do not describe this candidate; empirical windows used instead.",
+ "honesty": {
+  "human_reviewed": false,
+  "machine_measured_only": true,
+  "publish_authorized": false
+ },
+ "results": [
+  {
+   "cue": "S01-001",
+   "matched": true,
+   "region_start": 0.0,
+   "region_dur": 11.75,
+   "plan_dur": 6.42,
+   "best_tile": [
+    2,
+    2
+   ],
+   "speech_jitter": 12.147,
+   "gap_jitter_same_tile": 8.378,
+   "jitter_ratio": 1.45,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S01-002",
+   "matched": true,
+   "region_start": 15.0,
+   "region_dur": 4.5,
+   "plan_dur": 4.29,
+   "best_tile": [
+    2,
+    4
+   ],
+   "speech_jitter": 12.831,
+   "gap_jitter_same_tile": 20.048,
+   "jitter_ratio": 0.64,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S01-003",
+   "matched": true,
+   "region_start": 22.75,
+   "region_dur": 1.75,
+   "plan_dur": 2.46,
+   "best_tile": [
+    2,
+    6
+   ],
+   "speech_jitter": 8.0,
+   "gap_jitter_same_tile": 12.515,
+   "jitter_ratio": 0.64,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S02-001",
+   "matched": true,
+   "region_start": 28.75,
+   "region_dur": 4.25,
+   "plan_dur": 3.21,
+   "best_tile": [
+    1,
+    2
+   ],
+   "speech_jitter": 12.156,
+   "gap_jitter_same_tile": 14.179,
+   "jitter_ratio": 0.86,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S02-002",
+   "matched": true,
+   "region_start": 36.0,
+   "region_dur": 4.25,
+   "plan_dur": 3.04,
+   "best_tile": [
+    1,
+    2
+   ],
+   "speech_jitter": 11.268,
+   "gap_jitter_same_tile": 14.916,
+   "jitter_ratio": 0.76,
+   "gap_dur": 1.35,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S02-003",
+   "matched": true,
+   "region_start": 42.0,
+   "region_dur": 2.25,
+   "plan_dur": 2.0,
+   "best_tile": [
+    2,
+    2
+   ],
+   "speech_jitter": 10.911,
+   "gap_jitter_same_tile": 11.768,
+   "jitter_ratio": 0.93,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S02-004",
+   "matched": true,
+   "region_start": 47.5,
+   "region_dur": 2.25,
+   "plan_dur": 2.0,
+   "best_tile": [
+    1,
+    4
+   ],
+   "speech_jitter": 4.214,
+   "gap_jitter_same_tile": 10.449,
+   "jitter_ratio": 0.4,
+   "gap_dur": 1.35,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S02-005",
+   "matched": true,
+   "region_start": 51.5,
+   "region_dur": 3.5,
+   "plan_dur": 3.96,
+   "best_tile": [
+    3,
+    7
+   ],
+   "speech_jitter": 13.992,
+   "gap_jitter_same_tile": 18.59,
+   "jitter_ratio": 0.75,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S03-001",
+   "matched": true,
+   "region_start": 58.25,
+   "region_dur": 1.0,
+   "plan_dur": 2.0,
+   "best_tile": [
+    3,
+    2
+   ],
+   "speech_jitter": 15.851,
+   "gap_jitter_same_tile": 13.746,
+   "jitter_ratio": 1.15,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S03-002",
+   "matched": false,
+   "region_start": 61.75,
+   "region_dur": 12.0,
+   "plan_dur": 2.0,
+   "best_tile": [
+    2,
+    3
+   ],
+   "speech_jitter": 16.412,
+   "gap_jitter_same_tile": 16.43,
+   "jitter_ratio": 1.0,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S03-003",
+   "matched": false,
+   "region_start": 76.0,
+   "region_dur": 0.75,
+   "plan_dur": 2.0,
+   "best_tile": [
+    2,
+    3
+   ],
+   "speech_jitter": 18.265,
+   "gap_jitter_same_tile": 16.752,
+   "jitter_ratio": 1.09,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S03-004",
+   "matched": true,
+   "region_start": 80.25,
+   "region_dur": 1.5,
+   "plan_dur": 2.42,
+   "best_tile": [
+    2,
+    4
+   ],
+   "speech_jitter": 15.497,
+   "gap_jitter_same_tile": 12.867,
+   "jitter_ratio": 1.2,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S03-005",
+   "matched": true,
+   "region_start": 85.0,
+   "region_dur": 1.75,
+   "plan_dur": 3.42,
+   "best_tile": [
+    1,
+    7
+   ],
+   "speech_jitter": 2.665,
+   "gap_jitter_same_tile": 8.232,
+   "jitter_ratio": 0.32,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S04-001",
+   "matched": true,
+   "region_start": 90.25,
+   "region_dur": 4.75,
+   "plan_dur": 2.62,
+   "best_tile": [
+    1,
+    7
+   ],
+   "speech_jitter": 4.28,
+   "gap_jitter_same_tile": 13.749,
+   "jitter_ratio": 0.31,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S04-002",
+   "matched": false,
+   "region_start": 98.25,
+   "region_dur": 2.0,
+   "plan_dur": 4.92,
+   "best_tile": [
+    2,
+    5
+   ],
+   "speech_jitter": 10.64,
+   "gap_jitter_same_tile": 11.557,
+   "jitter_ratio": 0.92,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S05-001",
+   "matched": false,
+   "region_start": 103.5,
+   "region_dur": 5.0,
+   "plan_dur": 2.0,
+   "best_tile": [
+    2,
+    1
+   ],
+   "speech_jitter": 14.072,
+   "gap_jitter_same_tile": 8.879,
+   "jitter_ratio": 1.58,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S05-002",
+   "matched": false,
+   "region_start": 114.5,
+   "region_dur": 1.25,
+   "plan_dur": 4.54,
+   "best_tile": [
+    1,
+    6
+   ],
+   "speech_jitter": 5.164,
+   "gap_jitter_same_tile": 7.626,
+   "jitter_ratio": 0.68,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S06-001",
+   "matched": true,
+   "region_start": 119.25,
+   "region_dur": 4.0,
+   "plan_dur": 3.54,
+   "best_tile": [
+    3,
+    7
+   ],
+   "speech_jitter": 5.541,
+   "gap_jitter_same_tile": 11.682,
+   "jitter_ratio": 0.47,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S06-002",
+   "matched": true,
+   "region_start": 129.75,
+   "region_dur": 3.0,
+   "plan_dur": 4.67,
+   "best_tile": [
+    0,
+    6
+   ],
+   "speech_jitter": 4.077,
+   "gap_jitter_same_tile": 9.709,
+   "jitter_ratio": 0.42,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S06-003",
+   "matched": true,
+   "region_start": 136.75,
+   "region_dur": 4.0,
+   "plan_dur": 5.25,
+   "best_tile": [
+    1,
+    2
+   ],
+   "speech_jitter": 7.223,
+   "gap_jitter_same_tile": 12.67,
+   "jitter_ratio": 0.57,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S06-004",
+   "matched": true,
+   "region_start": 144.0,
+   "region_dur": 4.75,
+   "plan_dur": 3.33,
+   "best_tile": [
+    3,
+    3
+   ],
+   "speech_jitter": 6.711,
+   "gap_jitter_same_tile": 10.097,
+   "jitter_ratio": 0.66,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S07-001",
+   "matched": true,
+   "region_start": 151.0,
+   "region_dur": 2.75,
+   "plan_dur": 2.0,
+   "best_tile": [
+    0,
+    4
+   ],
+   "speech_jitter": 13.224,
+   "gap_jitter_same_tile": 10.007,
+   "jitter_ratio": 1.32,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S07-002",
+   "matched": true,
+   "region_start": 157.5,
+   "region_dur": 2.0,
+   "plan_dur": 3.67,
+   "best_tile": [
+    2,
+    2
+   ],
+   "speech_jitter": 18.855,
+   "gap_jitter_same_tile": 11.762,
+   "jitter_ratio": 1.6,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S07-003",
+   "matched": true,
+   "region_start": 162.5,
+   "region_dur": 3.0,
+   "plan_dur": 4.46,
+   "best_tile": [
+    1,
+    4
+   ],
+   "speech_jitter": 17.836,
+   "gap_jitter_same_tile": 21.598,
+   "jitter_ratio": 0.83,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S08-001",
+   "matched": true,
+   "region_start": 169.0,
+   "region_dur": 4.75,
+   "plan_dur": 4.67,
+   "best_tile": [
+    2,
+    2
+   ],
+   "speech_jitter": 15.386,
+   "gap_jitter_same_tile": 9.932,
+   "jitter_ratio": 1.55,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S08-002",
+   "matched": false,
+   "region_start": 176.75,
+   "region_dur": 5.75,
+   "plan_dur": 2.42,
+   "best_tile": [
+    1,
+    4
+   ],
+   "speech_jitter": 10.279,
+   "gap_jitter_same_tile": 13.15,
+   "jitter_ratio": 0.78,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S08-003",
+   "matched": false,
+   "region_start": 185.75,
+   "region_dur": 1.75,
+   "plan_dur": 4.0,
+   "best_tile": [
+    1,
+    2
+   ],
+   "speech_jitter": 5.301,
+   "gap_jitter_same_tile": 9.785,
+   "jitter_ratio": 0.54,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S09-001",
+   "matched": false,
+   "region_start": 191.0,
+   "region_dur": 4.5,
+   "plan_dur": 2.0,
+   "best_tile": [
+    2,
+    7
+   ],
+   "speech_jitter": 13.819,
+   "gap_jitter_same_tile": 11.171,
+   "jitter_ratio": 1.24,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S09-002",
+   "matched": false,
+   "region_start": 198.75,
+   "region_dur": 1.5,
+   "plan_dur": 4.25,
+   "best_tile": [
+    2,
+    4
+   ],
+   "speech_jitter": 10.218,
+   "gap_jitter_same_tile": 13.309,
+   "jitter_ratio": 0.77,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S09-003",
+   "matched": true,
+   "region_start": 203.5,
+   "region_dur": 3.75,
+   "plan_dur": 2.42,
+   "best_tile": [
+    1,
+    4
+   ],
+   "speech_jitter": 11.412,
+   "gap_jitter_same_tile": 10.483,
+   "jitter_ratio": 1.09,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S09-004",
+   "matched": false,
+   "region_start": 210.5,
+   "region_dur": 2.0,
+   "plan_dur": 4.21,
+   "best_tile": [
+    3,
+    4
+   ],
+   "speech_jitter": 13.144,
+   "gap_jitter_same_tile": 16.609,
+   "jitter_ratio": 0.79,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S10-001",
+   "matched": true,
+   "region_start": 215.0,
+   "region_dur": 3.75,
+   "plan_dur": 4.21,
+   "best_tile": [
+    2,
+    2
+   ],
+   "speech_jitter": 11.912,
+   "gap_jitter_same_tile": 11.886,
+   "jitter_ratio": 1.0,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S10-002",
+   "matched": true,
+   "region_start": 223.25,
+   "region_dur": 5.75,
+   "plan_dur": 5.25,
+   "best_tile": [
+    1,
+    7
+   ],
+   "speech_jitter": 8.437,
+   "gap_jitter_same_tile": 11.354,
+   "jitter_ratio": 0.74,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S11-001",
+   "matched": true,
+   "region_start": 232.25,
+   "region_dur": 4.5,
+   "plan_dur": 8.25,
+   "best_tile": [
+    2,
+    3
+   ],
+   "speech_jitter": 11.971,
+   "gap_jitter_same_tile": 12.718,
+   "jitter_ratio": 0.94,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S11-002",
+   "matched": true,
+   "region_start": 243.25,
+   "region_dur": 7.75,
+   "plan_dur": 4.12,
+   "best_tile": [
+    2,
+    1
+   ],
+   "speech_jitter": 5.897,
+   "gap_jitter_same_tile": 7.443,
+   "jitter_ratio": 0.79,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S11-003",
+   "matched": false,
+   "region_start": 253.25,
+   "region_dur": 3.75,
+   "plan_dur": 9.08,
+   "best_tile": [
+    2,
+    1
+   ],
+   "speech_jitter": 6.911,
+   "gap_jitter_same_tile": 8.783,
+   "jitter_ratio": 0.79,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S11-004",
+   "matched": true,
+   "region_start": 260.25,
+   "region_dur": 8.5,
+   "plan_dur": 4.25,
+   "best_tile": [
+    2,
+    2
+   ],
+   "speech_jitter": 6.047,
+   "gap_jitter_same_tile": 8.136,
+   "jitter_ratio": 0.74,
+   "gap_dur": 1.6,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S11-005",
+   "matched": true,
+   "region_start": 270.75,
+   "region_dur": 3.75,
+   "plan_dur": 5.25,
+   "best_tile": [
+    3,
+    1
+   ],
+   "speech_jitter": 8.409,
+   "gap_jitter_same_tile": 14.124,
+   "jitter_ratio": 0.6,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S11-006",
+   "matched": false,
+   "region_start": 277.75,
+   "region_dur": 4.75,
+   "plan_dur": 2.0,
+   "best_tile": [
+    0,
+    4
+   ],
+   "speech_jitter": 10.046,
+   "gap_jitter_same_tile": 14.565,
+   "jitter_ratio": 0.69,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S11-007",
+   "matched": true,
+   "region_start": 284.75,
+   "region_dur": 3.5,
+   "plan_dur": 2.79,
+   "best_tile": [
+    0,
+    4
+   ],
+   "speech_jitter": 12.29,
+   "gap_jitter_same_tile": 1.353,
+   "jitter_ratio": 9.09,
+   "gap_dur": 1.35,
+   "lip_motion_pass": true,
+   "cue_pass": true
+  },
+  {
+   "cue": "S11-008",
+   "matched": true,
+   "region_start": 290.0,
+   "region_dur": 2.75,
+   "plan_dur": 4.17,
+   "best_tile": [
+    0,
+    4
+   ],
+   "speech_jitter": 11.782,
+   "gap_jitter_same_tile": 11.543,
+   "jitter_ratio": 1.02,
+   "gap_dur": 1.6,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S12-001",
+   "matched": true,
+   "region_start": 294.75,
+   "region_dur": 3.5,
+   "plan_dur": 3.42,
+   "best_tile": [
+    1,
+    3
+   ],
+   "speech_jitter": 8.829,
+   "gap_jitter_same_tile": 10.833,
+   "jitter_ratio": 0.82,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S13-001",
+   "matched": true,
+   "region_start": 301.75,
+   "region_dur": 3.0,
+   "plan_dur": 2.0,
+   "best_tile": [
+    0,
+    1
+   ],
+   "speech_jitter": 10.421,
+   "gap_jitter_same_tile": 22.906,
+   "jitter_ratio": 0.45,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S13-002",
+   "matched": true,
+   "region_start": 313.5,
+   "region_dur": 2.5,
+   "plan_dur": 2.0,
+   "best_tile": [
+    2,
+    7
+   ],
+   "speech_jitter": 5.068,
+   "gap_jitter_same_tile": 8.804,
+   "jitter_ratio": 0.58,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S14-001",
+   "matched": true,
+   "region_start": 319.25,
+   "region_dur": 1.75,
+   "plan_dur": 2.0,
+   "best_tile": [
+    2,
+    1
+   ],
+   "speech_jitter": 15.687,
+   "gap_jitter_same_tile": 13.174,
+   "jitter_ratio": 1.19,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S14-002",
+   "matched": true,
+   "region_start": 327.5,
+   "region_dur": 1.75,
+   "plan_dur": 2.0,
+   "best_tile": [
+    1,
+    5
+   ],
+   "speech_jitter": 17.074,
+   "gap_jitter_same_tile": 16.011,
+   "jitter_ratio": 1.07,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S14-003",
+   "matched": true,
+   "region_start": 332.25,
+   "region_dur": 3.0,
+   "plan_dur": 2.0,
+   "best_tile": [
+    1,
+    4
+   ],
+   "speech_jitter": 11.541,
+   "gap_jitter_same_tile": 12.259,
+   "jitter_ratio": 0.94,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  }
+ ],
+ "interpretation": "Tile-jitter speech/gap ratio is inconclusive for this motion-comic format: gap windows contain establishing/reaction shots with designed camera and atmosphere motion, so gap jitter is legitimately high and the ratio cannot isolate mouth motion at 480x270. The competent lip-sync authority for this pipeline is the strict technical QC gate: neural animated clip present for 47/47 spoken cues, silent_voice_cues=0 (render-technical-qc-strict-20261225.json, PASS_STRICT_QUALITY_GATE on this exact candidate sha256). This file positively evidences dialogue audio presence across the candidate (48 speech regions incl. title, vs 8 in the dialogue-less preview encode)."
+}

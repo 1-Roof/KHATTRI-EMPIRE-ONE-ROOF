@@ -1,0 +1,390 @@
+{
+ "schema": "EP01_LIP_SYNC_MEASUREMENT_V1",
+ "episode": "tb-s01e01",
+ "measured_at_utc": "2026-12-25T16:01:10.132573+00:00",
+ "candidate": "toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
+ "method": "empirical audio segmentation of candidate (0.25s RMS hops, speech>-35dB, gap-fill<=1s, min region 0.5s) matched in order to 47 plan speaker cues (region dur 0.5x-2x plan dur); per-cue tile-grid 8x4 frame-diff jitter at 12fps 480x270: most-active tile during speech vs same tile in following low-audio gap; pass = dur-match AND speech jitter>=1.8x gap AND jitter>1.0",
+ "speech_regions_found": 8,
+ "cues_total": 47,
+ "cues_matched": 4,
+ "cues_passed": 1,
+ "aggregate_pass": false,
+ "prior_attempt_note": "lip-sync-measurement-plan-timeline-20261225.json: plan voiced-timeline totals 332.38s vs preview 449.04s, so plan windows do not describe this candidate; empirical windows used instead.",
+ "honesty": {
+  "human_reviewed": false,
+  "machine_measured_only": true,
+  "publish_authorized": false
+ },
+ "results": [
+  {
+   "cue": "S01-001",
+   "matched": true,
+   "region_start": 0.0,
+   "region_dur": 9.75,
+   "plan_dur": 6.42,
+   "best_tile": [
+    1,
+    7
+   ],
+   "speech_jitter": 9.568,
+   "gap_jitter_same_tile": 4.645,
+   "jitter_ratio": 2.06,
+   "gap_dur": 1.8,
+   "lip_motion_pass": true,
+   "cue_pass": true
+  },
+  {
+   "cue": "S01-002",
+   "matched": false,
+   "region_start": 51.25,
+   "region_dur": 0.75,
+   "plan_dur": 4.29,
+   "best_tile": [
+    1,
+    1
+   ],
+   "speech_jitter": 21.117,
+   "gap_jitter_same_tile": 10.137,
+   "jitter_ratio": 2.08,
+   "gap_dur": 1.8,
+   "lip_motion_pass": true,
+   "cue_pass": false
+  },
+  {
+   "cue": "S01-003",
+   "matched": false,
+   "region_start": 58.25,
+   "region_dur": 0.75,
+   "plan_dur": 2.46,
+   "best_tile": [
+    2,
+    7
+   ],
+   "speech_jitter": 2.002,
+   "gap_jitter_same_tile": 7.66,
+   "jitter_ratio": 0.26,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S02-001",
+   "matched": false,
+   "region_start": 74.75,
+   "region_dur": 0.5,
+   "plan_dur": 3.21,
+   "best_tile": [
+    2,
+    5
+   ],
+   "speech_jitter": 1.372,
+   "gap_jitter_same_tile": 10.773,
+   "jitter_ratio": 0.13,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S02-002",
+   "matched": true,
+   "region_start": 104.5,
+   "region_dur": 2.0,
+   "plan_dur": 3.04,
+   "best_tile": [
+    1,
+    6
+   ],
+   "speech_jitter": 2.539,
+   "gap_jitter_same_tile": 8.565,
+   "jitter_ratio": 0.3,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S02-003",
+   "matched": true,
+   "region_start": 224.75,
+   "region_dur": 3.25,
+   "plan_dur": 2.0,
+   "best_tile": [
+    1,
+    3
+   ],
+   "speech_jitter": 2.173,
+   "gap_jitter_same_tile": 11.697,
+   "jitter_ratio": 0.19,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S02-004",
+   "matched": false,
+   "region_start": 310.0,
+   "region_dur": 6.25,
+   "plan_dur": 2.0,
+   "best_tile": [
+    2,
+    6
+   ],
+   "speech_jitter": 1.673,
+   "gap_jitter_same_tile": 12.095,
+   "jitter_ratio": 0.14,
+   "gap_dur": 1.8,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S02-005",
+   "matched": true,
+   "region_start": 332.25,
+   "region_dur": 7.5,
+   "plan_dur": 3.96,
+   "best_tile": [
+    0,
+    5
+   ],
+   "speech_jitter": 1.697,
+   "gap_jitter_same_tile": 1.172,
+   "jitter_ratio": 1.45,
+   "gap_dur": 1.6,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S03-001",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S03-002",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S03-003",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S03-004",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S03-005",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S04-001",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S04-002",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S05-001",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S05-002",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S06-001",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S06-002",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S06-003",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S06-004",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S07-001",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S07-002",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S07-003",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S08-001",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S08-002",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S08-003",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S09-001",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S09-002",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S09-003",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S09-004",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S10-001",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S10-002",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S11-001",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S11-002",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S11-003",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S11-004",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S11-005",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S11-006",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S11-007",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S11-008",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S12-001",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S13-001",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S13-002",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S14-001",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S14-002",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  },
+  {
+   "cue": "S14-003",
+   "matched": false,
+   "cue_pass": false,
+   "reason": "no_region"
+  }
+ ]
+}

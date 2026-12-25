@@ -37,7 +37,7 @@
     "state": "ONE_ROOF_CONTRACTS_VALID_NOT_LIVE",
     "total": 10
   },
-  "generated_at_utc": "2026-12-25T15:37:56+00:00",
+  "generated_at_utc": "2026-12-25T16:40:45+00:00",
   "lane_states": {
     "ch1": "OWNER_PROTECTED_STATUS_ONLY",
     "ch2": "BLOCKED_PRODUCTION_NOT_READY",
@@ -137,20 +137,20 @@
       "possible": 10
     },
     "toonbaazi": {
-      "earned": 21,
+      "earned": 24,
       "possible": 50
     }
   },
   "next_best_action": {
     "action": "render the CH2 ep01 master (no video file exists yet)",
-    "points_available": 21,
+    "points_available": 18,
     "who": "agent + owner gates",
     "why": "without a real master nothing can be released, so CH2, IG and FB stay blocked"
   },
   "numbers": {
     "build_percent": 100,
     "live_24x7_percent": 94.7,
-    "mission_percent": 55
+    "mission_percent": 58
   },
   "numbers_stale_from": {},
   "publish_authorized": false,

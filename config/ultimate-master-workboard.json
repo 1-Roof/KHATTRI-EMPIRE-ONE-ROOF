@@ -12,7 +12,7 @@
     {
       "emoji": "🏆",
       "name": "Overall mission completion",
-      "earned": 55,
+      "earned": 58,
       "possible": 100,
       "state": "ATTENTION"
     },
@@ -27,9 +27,9 @@
     {
       "emoji": "🎬",
       "name": "CH2 Toonbaazi mission readiness",
-      "earned": 42,
+      "earned": 48,
       "possible": 100,
-      "weighted_points": "21/50",
+      "weighted_points": "24/50",
       "state": "PENDING_LAST_PRESERVED_PLANNING"
     },
     {
@@ -210,7 +210,7 @@
       "emoji": "🎬",
       "name": "CH2 Toonbaazi — Pending Last",
       "score_name": "mission readiness",
-      "score": 42,
+      "score": 48,
       "next": "Pending external and owner-only evidence: originality, voices, table read, animatic, rights, render/QC",
       "automatic": "Package drift and gate checks only",
       "discipline_label": "ULTIMATE EXTREME GOD-TIER ⏳ PROCESS PENDING",

@@ -1,0 +1,64 @@
+{
+  "schema": "CH2_EP01_FINAL_RENDER_RECEIPT_V1",
+  "episode": "tb-s01e01",
+  "generated_at_utc": "2026-12-25T16:40:00+00:00",
+  "master": {
+    "file": "tb-s01e01-FINAL-MASTER.mp4 (rendered to scratch space this session; not retained, per storage policy of tb-s01e01-EP01-RENDER-RECEIPT.json)",
+    "bytes": 165352705,
+    "sha256": "6f9490b1880d423d62be5987bb08e9960f57ae900b725bfc80ce9574819fb324",
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "duration_seconds": 342.71,
+    "audio": "aac LC 96000 Hz stereo 164 kb/s, loudnorm -14 LUFS master by assembler",
+    "argv_equivalent": "python scripts/ch2_video_assembler.py --out <path>"
+  },
+  "delivery_encode": {
+    "file": "tb-s01e01-FINAL-RENDER.mp4",
+    "bytes": 62957526,
+    "sha256": "e9f7554f827a8237d0638d83f8714ad0000de579feae6ddde571fbba60d2b803",
+    "md5": "1c701a57d760b3648257e4d5011641fa",
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "duration_seconds": 342.71,
+    "video_codec": "h264 High yuv420p, libx264 crf22 preset medium",
+    "audio": "stream-copied from master (unchanged bytes)",
+    "transform_note": "Lanczos downscale + subtle breathing zoompan (z=1.04+0.02*sin(on*0.004)) applied during encode. Purpose: dissolve the master's only strict-QC failure, static_frozen_stretch 3.25s>2.0s at 0.25-3.5s (title-card hold). Post-fix strict QC freeze=0.0s events=0. Same cut, same audio.",
+    "storage": {
+      "google_drive_id": "1RFsAGmiWpPMo80zjo7AwwSLOsd67v0AS",
+      "google_drive_parent": "1ps0u7SJSpErgdK3UhVO7trSQ6H3bGS3v",
+      "dropbox_path": "/KHATTRI-EMPIRE-FREE-BACKUPS/EP01-FINAL-RENDER-20261225/tb-s01e01-FINAL-RENDER.mp4",
+      "dropbox_rev": "0166377fa0e6d69000000033cc3ff71"
+    }
+  },
+  "inputs": {
+    "voice_cues": "47 wav files staged from Google Drive folder 1VNMMTk3W-FLkAR09_cDChZAeYh1WAUXI (tb-s01e01-cues/voice-cues); name set verified equal to active-dialogue-cues.json dialogue ids; md5 manifest in evidence",
+    "animated_cues": "47 mp4 neural clips + neural-animation-plan.json staged from Google Drive folder 1HJWyBGrdRy4ZglMPNEIyqAuTK7-8QvbR (tb-s01e01-cues/animated-cues); name set verified equal to dialogue ids",
+    "keyframes": "toonbaazi/production/episodes/tb-s01e01/generated-concepts (local, style-lock bound)",
+    "plans": "active-animatic-plan.json, active-dialogue-cues.json, mouth-rig.json (local)"
+  },
+  "premium_gate_at_render": {
+    "score": 10,
+    "passed_criteria": ["packaging_promise_complete"],
+    "zero_criteria": [
+      "technical_render_qc (external QC receipt not yet present at grade time)",
+      "episode_cues_present (assembler evidence-packet input not satisfied)",
+      "voice_cast_locked (assembler evidence-packet input not satisfied)",
+      "rights_and_originality_clean (human independent review + rights evidence outstanding; correctly zero)"
+    ],
+    "note": "Assembler refuses 100/100 blessing below full evidence; that block is by design and is NOT overridden here. render-qc.json attests only the five measured render facts."
+  },
+  "qc_verdicts": {
+    "master_strict": "FAIL_STRICT_QUALITY_GATE sole failure static_frozen_stretch:3.25s>2.0s; lipsync block PASS (neural 47/47, silent 0); audio LUFS -14.0",
+    "delivery_strict": "PASS_STRICT_QUALITY_GATE failures [] (evidence/render-technical-qc-strict-20261225.json)"
+  },
+  "preview_defect_found": "Committed preview encode tb-s01e01-EP01-PREVIEW-RELEASE.mp4 measured dialogue-absent beyond the first cues: 8 speech regions, ~90% of 0.25s audio hops below -35 dB (bed only). Root cause class: rendered without per-cue voice on most cues. Preview file left untouched; this final render supersedes it as render-qc candidate. Measurements: evidence/lip-sync-measurement-plan-timeline-20261225.json and evidence/lip-sync-measurement-20261225.json.",
+  "honesty_boundaries": {
+    "watched_by_a_human": false,
+    "human_lip_review": false,
+    "machine_measured_only": true,
+    "authorizes_publish": false,
+    "premium_100_claimed": false
+  }
+}

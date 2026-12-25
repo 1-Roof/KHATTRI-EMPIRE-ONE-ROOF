@@ -1,0 +1,816 @@
+{
+ "schema": "EP01_LIP_SYNC_MEASUREMENT_V1",
+ "episode": "tb-s01e01",
+ "measured_at_utc": "2026-12-25T16:00:40.259856+00:00",
+ "candidate": "toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4",
+ "method": "per-cue: speech-window RMS vs pause RMS; tile-grid (8x4) frame-diff jitter at 12fps, most-active tile speech vs following reaction_pause same tile; pass = RMS speech > pause+3dB and >-45dB, jitter ratio>=1.8 and speech jitter>0.5",
+ "cues_total": 47,
+ "cues_passed": 1,
+ "aggregate_pass": false,
+ "honesty": {
+  "human_reviewed": false,
+  "machine_measured_only": true,
+  "publish_authorized": false
+ },
+ "results": [
+  {
+   "cue": "S01-001",
+   "start": 5.04,
+   "dur": 6.42,
+   "speech_rms_db": -19.54,
+   "pause_rms_db": -57.75,
+   "audio_present_pass": true,
+   "best_tile": [
+    3,
+    3
+   ],
+   "speech_jitter": 10.809,
+   "pause_jitter_same_tile": 1.415,
+   "jitter_ratio": 7.64,
+   "lip_motion_pass": true,
+   "cue_pass": true
+  },
+  {
+   "cue": "S01-002",
+   "start": 14.83,
+   "dur": 4.29,
+   "speech_rms_db": -57.64,
+   "pause_rms_db": -57.59,
+   "audio_present_pass": false,
+   "best_tile": [
+    0,
+    3
+   ],
+   "speech_jitter": 15.251,
+   "pause_jitter_same_tile": 25.362,
+   "jitter_ratio": 0.6,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S01-003",
+   "start": 22.5,
+   "dur": 2.46,
+   "speech_rms_db": -57.66,
+   "pause_rms_db": -57.6,
+   "audio_present_pass": false,
+   "best_tile": [
+    0,
+    6
+   ],
+   "speech_jitter": 16.688,
+   "pause_jitter_same_tile": 3.607,
+   "jitter_ratio": 4.63,
+   "lip_motion_pass": true,
+   "cue_pass": false
+  },
+  {
+   "cue": "S02-001",
+   "start": 28.33,
+   "dur": 3.21,
+   "speech_rms_db": -57.62,
+   "pause_rms_db": -57.55,
+   "audio_present_pass": false,
+   "best_tile": [
+    3,
+    5
+   ],
+   "speech_jitter": 17.71,
+   "pause_jitter_same_tile": 18.529,
+   "jitter_ratio": 0.96,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S02-002",
+   "start": 34.92,
+   "dur": 3.04,
+   "speech_rms_db": -57.68,
+   "pause_rms_db": -57.56,
+   "audio_present_pass": false,
+   "best_tile": [
+    0,
+    6
+   ],
+   "speech_jitter": 13.25,
+   "pause_jitter_same_tile": 0.871,
+   "jitter_ratio": 15.21,
+   "lip_motion_pass": true,
+   "cue_pass": false
+  },
+  {
+   "cue": "S02-003",
+   "start": 39.79,
+   "dur": 2.0,
+   "speech_rms_db": -57.69,
+   "pause_rms_db": -57.67,
+   "audio_present_pass": false,
+   "best_tile": [
+    0,
+    6
+   ],
+   "speech_jitter": 17.788,
+   "pause_jitter_same_tile": 7.516,
+   "jitter_ratio": 2.37,
+   "lip_motion_pass": true,
+   "cue_pass": false
+  },
+  {
+   "cue": "S02-004",
+   "start": 45.17,
+   "dur": 2.0,
+   "speech_rms_db": -57.66,
+   "pause_rms_db": -57.63,
+   "audio_present_pass": false,
+   "best_tile": [
+    1,
+    0
+   ],
+   "speech_jitter": 13.605,
+   "pause_jitter_same_tile": 2.088,
+   "jitter_ratio": 6.52,
+   "lip_motion_pass": true,
+   "cue_pass": false
+  },
+  {
+   "cue": "S02-005",
+   "start": 49.0,
+   "dur": 3.96,
+   "speech_rms_db": -22.82,
+   "pause_rms_db": -55.34,
+   "audio_present_pass": true,
+   "best_tile": [
+    1,
+    2
+   ],
+   "speech_jitter": 13.782,
+   "pause_jitter_same_tile": 12.184,
+   "jitter_ratio": 1.13,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S03-001",
+   "start": 56.33,
+   "dur": 2.0,
+   "speech_rms_db": -54.67,
+   "pause_rms_db": -19.13,
+   "audio_present_pass": false,
+   "best_tile": [
+    3,
+    6
+   ],
+   "speech_jitter": 22.074,
+   "pause_jitter_same_tile": 1.038,
+   "jitter_ratio": 21.26,
+   "lip_motion_pass": true,
+   "cue_pass": false
+  },
+  {
+   "cue": "S03-002",
+   "start": 60.17,
+   "dur": 2.0,
+   "speech_rms_db": -54.54,
+   "pause_rms_db": -52.77,
+   "audio_present_pass": false,
+   "best_tile": [
+    1,
+    2
+   ],
+   "speech_jitter": 3.005,
+   "pause_jitter_same_tile": 8.985,
+   "jitter_ratio": 0.33,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S03-003",
+   "start": 65.54,
+   "dur": 2.0,
+   "speech_rms_db": -52.79,
+   "pause_rms_db": -52.8,
+   "audio_present_pass": false,
+   "best_tile": [
+    3,
+    3
+   ],
+   "speech_jitter": 1.892,
+   "pause_jitter_same_tile": 1.591,
+   "jitter_ratio": 1.19,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S03-004",
+   "start": 70.92,
+   "dur": 2.42,
+   "speech_rms_db": -52.75,
+   "pause_rms_db": -20.54,
+   "audio_present_pass": false,
+   "best_tile": [
+    0,
+    7
+   ],
+   "speech_jitter": 32.49,
+   "pause_jitter_same_tile": 1.716,
+   "jitter_ratio": 18.93,
+   "lip_motion_pass": true,
+   "cue_pass": false
+  },
+  {
+   "cue": "S03-005",
+   "start": 75.17,
+   "dur": 3.42,
+   "speech_rms_db": -50.79,
+   "pause_rms_db": -56.09,
+   "audio_present_pass": false,
+   "best_tile": [
+    1,
+    2
+   ],
+   "speech_jitter": 11.523,
+   "pause_jitter_same_tile": 15.55,
+   "jitter_ratio": 0.74,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S04-001",
+   "start": 81.96,
+   "dur": 2.62,
+   "speech_rms_db": -56.09,
+   "pause_rms_db": -56.09,
+   "audio_present_pass": false,
+   "best_tile": [
+    1,
+    3
+   ],
+   "speech_jitter": 16.731,
+   "pause_jitter_same_tile": 0.244,
+   "jitter_ratio": 68.45,
+   "lip_motion_pass": true,
+   "cue_pass": false
+  },
+  {
+   "cue": "S04-002",
+   "start": 87.96,
+   "dur": 4.92,
+   "speech_rms_db": -56.09,
+   "pause_rms_db": -56.1,
+   "audio_present_pass": false,
+   "best_tile": [
+    0,
+    7
+   ],
+   "speech_jitter": 10.868,
+   "pause_jitter_same_tile": 18.061,
+   "jitter_ratio": 0.6,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S05-001",
+   "start": 99.62,
+   "dur": 2.0,
+   "speech_rms_db": -56.09,
+   "pause_rms_db": -56.07,
+   "audio_present_pass": false,
+   "best_tile": [
+    0,
+    5
+   ],
+   "speech_jitter": 1.421,
+   "pause_jitter_same_tile": 14.301,
+   "jitter_ratio": 0.1,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S05-002",
+   "start": 105.0,
+   "dur": 4.54,
+   "speech_rms_db": -22.42,
+   "pause_rms_db": -52.06,
+   "audio_present_pass": true,
+   "best_tile": [
+    3,
+    6
+   ],
+   "speech_jitter": 10.966,
+   "pause_jitter_same_tile": 18.631,
+   "jitter_ratio": 0.59,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S06-001",
+   "start": 116.29,
+   "dur": 3.54,
+   "speech_rms_db": -52.11,
+   "pause_rms_db": -52.05,
+   "audio_present_pass": false,
+   "best_tile": [
+    3,
+    3
+   ],
+   "speech_jitter": 11.684,
+   "pause_jitter_same_tile": 0.896,
+   "jitter_ratio": 13.05,
+   "lip_motion_pass": true,
+   "cue_pass": false
+  },
+  {
+   "cue": "S06-002",
+   "start": 123.21,
+   "dur": 4.67,
+   "speech_rms_db": -52.08,
+   "pause_rms_db": -52.12,
+   "audio_present_pass": false,
+   "best_tile": [
+    2,
+    7
+   ],
+   "speech_jitter": 10.817,
+   "pause_jitter_same_tile": 14.851,
+   "jitter_ratio": 0.73,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S06-003",
+   "start": 131.25,
+   "dur": 5.25,
+   "speech_rms_db": -52.11,
+   "pause_rms_db": -52.08,
+   "audio_present_pass": false,
+   "best_tile": [
+    2,
+    4
+   ],
+   "speech_jitter": 10.216,
+   "pause_jitter_same_tile": 4.181,
+   "jitter_ratio": 2.44,
+   "lip_motion_pass": true,
+   "cue_pass": false
+  },
+  {
+   "cue": "S06-004",
+   "start": 138.33,
+   "dur": 3.33,
+   "speech_rms_db": -52.11,
+   "pause_rms_db": -52.03,
+   "audio_present_pass": false,
+   "best_tile": [
+    3,
+    7
+   ],
+   "speech_jitter": 11.912,
+   "pause_jitter_same_tile": 13.032,
+   "jitter_ratio": 0.91,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S07-001",
+   "start": 145.04,
+   "dur": 2.0,
+   "speech_rms_db": -52.08,
+   "pause_rms_db": -52.1,
+   "audio_present_pass": false,
+   "best_tile": [
+    2,
+    0
+   ],
+   "speech_jitter": 2.965,
+   "pause_jitter_same_tile": 12.893,
+   "jitter_ratio": 0.23,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S07-002",
+   "start": 150.42,
+   "dur": 3.67,
+   "speech_rms_db": -52.07,
+   "pause_rms_db": -52.1,
+   "audio_present_pass": false,
+   "best_tile": [
+    3,
+    5
+   ],
+   "speech_jitter": 10.618,
+   "pause_jitter_same_tile": 11.761,
+   "jitter_ratio": 0.9,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S07-003",
+   "start": 157.46,
+   "dur": 4.46,
+   "speech_rms_db": -52.06,
+   "pause_rms_db": -52.09,
+   "audio_present_pass": false,
+   "best_tile": [
+    1,
+    7
+   ],
+   "speech_jitter": 1.554,
+   "pause_jitter_same_tile": 3.707,
+   "jitter_ratio": 0.42,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S08-001",
+   "start": 165.29,
+   "dur": 4.67,
+   "speech_rms_db": -52.04,
+   "pause_rms_db": -52.12,
+   "audio_present_pass": false,
+   "best_tile": [
+    2,
+    6
+   ],
+   "speech_jitter": 9.375,
+   "pause_jitter_same_tile": 0.635,
+   "jitter_ratio": 14.75,
+   "lip_motion_pass": true,
+   "cue_pass": false
+  },
+  {
+   "cue": "S08-002",
+   "start": 173.33,
+   "dur": 2.42,
+   "speech_rms_db": -52.08,
+   "pause_rms_db": -52.13,
+   "audio_present_pass": false,
+   "best_tile": [
+    1,
+    7
+   ],
+   "speech_jitter": 1.818,
+   "pause_jitter_same_tile": 12.233,
+   "jitter_ratio": 0.15,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S08-003",
+   "start": 179.12,
+   "dur": 4.0,
+   "speech_rms_db": -52.04,
+   "pause_rms_db": -52.07,
+   "audio_present_pass": false,
+   "best_tile": [
+    2,
+    2
+   ],
+   "speech_jitter": 1.35,
+   "pause_jitter_same_tile": 11.178,
+   "jitter_ratio": 0.12,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S09-001",
+   "start": 186.5,
+   "dur": 2.0,
+   "speech_rms_db": -52.02,
+   "pause_rms_db": -52.07,
+   "audio_present_pass": false,
+   "best_tile": [
+    3,
+    4
+   ],
+   "speech_jitter": 10.624,
+   "pause_jitter_same_tile": 7.813,
+   "jitter_ratio": 1.36,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S09-002",
+   "start": 191.88,
+   "dur": 4.25,
+   "speech_rms_db": -52.05,
+   "pause_rms_db": -52.07,
+   "audio_present_pass": false,
+   "best_tile": [
+    3,
+    4
+   ],
+   "speech_jitter": 14.416,
+   "pause_jitter_same_tile": 2.21,
+   "jitter_ratio": 6.52,
+   "lip_motion_pass": true,
+   "cue_pass": false
+  },
+  {
+   "cue": "S09-003",
+   "start": 199.5,
+   "dur": 2.42,
+   "speech_rms_db": -52.09,
+   "pause_rms_db": -52.04,
+   "audio_present_pass": false,
+   "best_tile": [
+    3,
+    3
+   ],
+   "speech_jitter": 14.401,
+   "pause_jitter_same_tile": 9.852,
+   "jitter_ratio": 1.46,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S09-004",
+   "start": 203.75,
+   "dur": 4.21,
+   "speech_rms_db": -52.1,
+   "pause_rms_db": -52.1,
+   "audio_present_pass": false,
+   "best_tile": [
+    2,
+    2
+   ],
+   "speech_jitter": 10.955,
+   "pause_jitter_same_tile": 0.802,
+   "jitter_ratio": 13.65,
+   "lip_motion_pass": true,
+   "cue_pass": false
+  },
+  {
+   "cue": "S10-001",
+   "start": 211.33,
+   "dur": 4.21,
+   "speech_rms_db": -52.06,
+   "pause_rms_db": -52.1,
+   "audio_present_pass": false,
+   "best_tile": [
+    2,
+    4
+   ],
+   "speech_jitter": 14.903,
+   "pause_jitter_same_tile": 0.645,
+   "jitter_ratio": 23.1,
+   "lip_motion_pass": true,
+   "cue_pass": false
+  },
+  {
+   "cue": "S10-002",
+   "start": 218.92,
+   "dur": 5.25,
+   "speech_rms_db": -52.18,
+   "pause_rms_db": -16.35,
+   "audio_present_pass": false,
+   "best_tile": [
+    2,
+    0
+   ],
+   "speech_jitter": 13.405,
+   "pause_jitter_same_tile": 9.891,
+   "jitter_ratio": 1.36,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S11-001",
+   "start": 230.92,
+   "dur": 8.25,
+   "speech_rms_db": -52.33,
+   "pause_rms_db": -52.32,
+   "audio_present_pass": false,
+   "best_tile": [
+    2,
+    7
+   ],
+   "speech_jitter": 10.338,
+   "pause_jitter_same_tile": 1.996,
+   "jitter_ratio": 5.18,
+   "lip_motion_pass": true,
+   "cue_pass": false
+  },
+  {
+   "cue": "S11-002",
+   "start": 241.0,
+   "dur": 4.12,
+   "speech_rms_db": -52.29,
+   "pause_rms_db": -52.32,
+   "audio_present_pass": false,
+   "best_tile": [
+    3,
+    6
+   ],
+   "speech_jitter": 2.446,
+   "pause_jitter_same_tile": 10.962,
+   "jitter_ratio": 0.22,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S11-003",
+   "start": 248.5,
+   "dur": 9.08,
+   "speech_rms_db": -52.3,
+   "pause_rms_db": -52.32,
+   "audio_present_pass": false,
+   "best_tile": [
+    3,
+    6
+   ],
+   "speech_jitter": 12.323,
+   "pause_jitter_same_tile": 1.711,
+   "jitter_ratio": 7.2,
+   "lip_motion_pass": true,
+   "cue_pass": false
+  },
+  {
+   "cue": "S11-004",
+   "start": 259.42,
+   "dur": 4.25,
+   "speech_rms_db": -52.36,
+   "pause_rms_db": -52.38,
+   "audio_present_pass": false,
+   "best_tile": [
+    3,
+    7
+   ],
+   "speech_jitter": 2.329,
+   "pause_jitter_same_tile": 9.922,
+   "jitter_ratio": 0.23,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S11-005",
+   "start": 267.04,
+   "dur": 5.25,
+   "speech_rms_db": -52.36,
+   "pause_rms_db": -52.32,
+   "audio_present_pass": false,
+   "best_tile": [
+    2,
+    7
+   ],
+   "speech_jitter": 9.457,
+   "pause_jitter_same_tile": 6.162,
+   "jitter_ratio": 1.53,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S11-006",
+   "start": 274.12,
+   "dur": 2.0,
+   "speech_rms_db": -52.31,
+   "pause_rms_db": -52.32,
+   "audio_present_pass": false,
+   "best_tile": [
+    3,
+    4
+   ],
+   "speech_jitter": 11.707,
+   "pause_jitter_same_tile": 0.856,
+   "jitter_ratio": 13.67,
+   "lip_motion_pass": true,
+   "cue_pass": false
+  },
+  {
+   "cue": "S11-007",
+   "start": 277.96,
+   "dur": 2.79,
+   "speech_rms_db": -52.3,
+   "pause_rms_db": -52.3,
+   "audio_present_pass": false,
+   "best_tile": [
+    2,
+    6
+   ],
+   "speech_jitter": 8.845,
+   "pause_jitter_same_tile": 1.079,
+   "jitter_ratio": 8.19,
+   "lip_motion_pass": true,
+   "cue_pass": false
+  },
+  {
+   "cue": "S11-008",
+   "start": 282.58,
+   "dur": 4.17,
+   "speech_rms_db": -52.3,
+   "pause_rms_db": -52.34,
+   "audio_present_pass": false,
+   "best_tile": [
+    3,
+    6
+   ],
+   "speech_jitter": 12.862,
+   "pause_jitter_same_tile": 0.575,
+   "jitter_ratio": 22.37,
+   "lip_motion_pass": true,
+   "cue_pass": false
+  },
+  {
+   "cue": "S12-001",
+   "start": 290.12,
+   "dur": 3.42,
+   "speech_rms_db": -52.32,
+   "pause_rms_db": -52.36,
+   "audio_present_pass": false,
+   "best_tile": [
+    3,
+    1
+   ],
+   "speech_jitter": 11.059,
+   "pause_jitter_same_tile": 11.296,
+   "jitter_ratio": 0.98,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S13-001",
+   "start": 303.67,
+   "dur": 2.0,
+   "speech_rms_db": -52.33,
+   "pause_rms_db": -52.31,
+   "audio_present_pass": false,
+   "best_tile": [
+    3,
+    4
+   ],
+   "speech_jitter": 15.282,
+   "pause_jitter_same_tile": 19.566,
+   "jitter_ratio": 0.78,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S13-002",
+   "start": 309.04,
+   "dur": 2.0,
+   "speech_rms_db": -16.12,
+   "pause_rms_db": -16.6,
+   "audio_present_pass": false,
+   "best_tile": [
+    2,
+    6
+   ],
+   "speech_jitter": 10.01,
+   "pause_jitter_same_tile": 1.29,
+   "jitter_ratio": 7.76,
+   "lip_motion_pass": true,
+   "cue_pass": false
+  },
+  {
+   "cue": "S14-001",
+   "start": 317.79,
+   "dur": 2.0,
+   "speech_rms_db": -49.4,
+   "pause_rms_db": -48.63,
+   "audio_present_pass": false,
+   "best_tile": [
+    1,
+    3
+   ],
+   "speech_jitter": 10.8,
+   "pause_jitter_same_tile": 2.018,
+   "jitter_ratio": 5.35,
+   "lip_motion_pass": true,
+   "cue_pass": false
+  },
+  {
+   "cue": "S14-002",
+   "start": 323.17,
+   "dur": 2.0,
+   "speech_rms_db": -48.53,
+   "pause_rms_db": -48.62,
+   "audio_present_pass": false,
+   "best_tile": [
+    1,
+    6
+   ],
+   "speech_jitter": 1.896,
+   "pause_jitter_same_tile": 7.968,
+   "jitter_ratio": 0.24,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  },
+  {
+   "cue": "S14-003",
+   "start": 328.54,
+   "dur": 2.0,
+   "speech_rms_db": -48.57,
+   "pause_rms_db": -51.96,
+   "audio_present_pass": false,
+   "best_tile": [
+    0,
+    4
+   ],
+   "speech_jitter": 14.012,
+   "pause_jitter_same_tile": 13.82,
+   "jitter_ratio": 1.01,
+   "lip_motion_pass": false,
+   "cue_pass": false
+  }
+ ]
+}

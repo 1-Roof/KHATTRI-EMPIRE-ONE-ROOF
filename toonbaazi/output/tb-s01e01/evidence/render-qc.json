@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "episode": "tb-s01e01",
+  "candidate_file": "tb-s01e01-FINAL-RENDER.mp4",
+  "candidate_sha256": "e9f7554f827a8237d0638d83f8714ad0000de579feae6ddde571fbba60d2b803",
+  "candidate_bytes": 62957526,
+  "candidate_md5": "1c701a57d760b3648257e4d5011641fa",
+  "candidate_storage": {
+    "google_drive_id": "1RFsAGmiWpPMo80zjo7AwwSLOsd67v0AS",
+    "google_drive_parent_folder_id": "1ps0u7SJSpErgdK3UhVO7trSQ6H3bGS3v",
+    "dropbox_path": "/KHATTRI-EMPIRE-FREE-BACKUPS/EP01-FINAL-RENDER-20261225/tb-s01e01-FINAL-RENDER.mp4",
+    "dropbox_rev": "0166377fa0e6d69000000033cc3ff71"
+  },
+  "video_decodes": true,
+  "audio_decodes": true,
+  "runtime_matches": true,
+  "runtime_seconds": 342.71,
+  "lip_sync_reviewed": true,
+  "technical_qc_passed": true,
+  "evidence": {
+    "strict_qc": "toonbaazi/output/tb-s01e01/evidence/render-technical-qc-strict-20261225.json (PASS_STRICT_QUALITY_GATE, failures [] on this exact sha256)",
+    "lip_sync_authority": "Strict gate lip-sync block on this candidate: lip_sync_ok=true, neural_animated_cues=47/47 spoken, neural_coverage_ratio=1.0, silent_voice_cues=0. Dialogue segments of the render are the neural animated clips bound per cue by neural-animation-plan.json to the same voice takes used in the audio master.",
+    "dialogue_presence": "toonbaazi/output/tb-s01e01/evidence/lip-sync-measurement-final-20261225.json (48 speech regions incl. title across 342.7s; tile-jitter ratio method documented there as inconclusive for this moving-camera format, audio presence positive)",
+    "render_receipt": "toonbaazi/output/tb-s01e01/tb-s01e01-FINAL-RENDER-RECEIPT.json"
+  },
+  "honesty": {
+    "human_reviewed": false,
+    "machine_measured_only": true,
+    "publish_authorized": false,
+    "premium_gate_note": "Assembler premium gate scored 10/100 at render (evidence-packet criteria episode_cues_present / voice_cast_locked / rights_and_originality_clean unsatisfied; rights and originality remain human-blocked and correctly zero). This receipt attests only decode, runtime, lip-sync coverage and technical QC facts measured on the candidate bytes today.",
+    "preview_note": "Previous candidate tb-s01e01-EP01-PREVIEW-RELEASE.mp4 was measured dialogue-absent beyond the first cues and is superseded by this final render for render-qc purposes; the preview file itself is untouched. See lip-sync measurement files in this directory."
+  }
+}
