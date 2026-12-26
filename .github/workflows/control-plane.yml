@@ -744,6 +744,7 @@ jobs:
               'tests/test_publish_guard_lanes.py',
               # Bootstrap #799: a cloud login that lasts, and the whole suite on every PR.
               '.github/workflows/pr-full-tests.yml',
+              '.github/workflows/ch3-plates-seed.yml',
               'scripts/cloud_sync_setup.py',
               'scripts/pr_full_tests.py',
               'tests/test_cloud_sync_setup.py',
@@ -2605,6 +2606,7 @@ jobs:
               'tests/test_publish_guard_lanes.py',
               # Bootstrap #799: a cloud login that lasts, and the whole suite on every PR.
               '.github/workflows/pr-full-tests.yml',
+              '.github/workflows/ch3-plates-seed.yml',
               'scripts/cloud_sync_setup.py',
               'scripts/pr_full_tests.py',
               'tests/test_cloud_sync_setup.py',
@@ -5108,6 +5110,7 @@ jobs:
                                           '.github/workflows/one-roof-dropbox-sync.yml',
                                           '.github/workflows/one-roof-live-snapshot.yml',
                                           '.github/workflows/pr-full-tests.yml',
+                                          '.github/workflows/ch3-plates-seed.yml',
                                           '.github/workflows/private-workspace.yml',
                                           '.github/workflows/public-surface-gate.yml',
                                           '.github/workflows/security-safety-sweep.yml',

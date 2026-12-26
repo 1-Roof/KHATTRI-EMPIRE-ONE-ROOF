@@ -434,6 +434,7 @@ BOOTSTRAP_ALLOWED_CHANGES = frozenset({
     'tests/test_publish_guard_lanes.py',
     # Bootstrap #799: a cloud login that lasts, and the whole suite on every PR.
     '.github/workflows/pr-full-tests.yml',
+    '.github/workflows/ch3-plates-seed.yml',
     'scripts/cloud_sync_setup.py',
     'scripts/pr_full_tests.py',
     'tests/test_cloud_sync_setup.py',
@@ -2295,6 +2296,7 @@ SCOPED_PATHS = frozenset({              '.github/workflows/empire-auto-ops.yml',
     'tests/test_publish_guard_lanes.py',
     # Bootstrap #799: a cloud login that lasts, and the whole suite on every PR.
     '.github/workflows/pr-full-tests.yml',
+    '.github/workflows/ch3-plates-seed.yml',
     'scripts/cloud_sync_setup.py',
     'scripts/pr_full_tests.py',
     'tests/test_cloud_sync_setup.py',
