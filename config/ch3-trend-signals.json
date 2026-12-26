@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "fb1eb124eecc-1",
-      "topic": "January full moon 2027: When, where and how to see the Wolf Moon #Shorts",
-      "observed_at_utc": "2026-12-26T17:40:09+00:00",
-      "source_url": "https://www.space.com/stargazing/january-full-moon-2027-when-where-and-how-to-see-the-wolf-moon",
+      "signal_id": "a382162bc482-1",
+      "topic": "Cosmic dust's journey from near the sun to interstellar space #Shorts",
+      "observed_at_utc": "2026-12-26T17:52:27+00:00",
+      "source_url": "https://phys.org/news/2026-12-cosmic-journey-sun-interstellar-space.html",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "fb1eb124eecc7774311a46150b92682b68a53fc8fe392dcd1eabc52971dd8066",
+      "snapshot_sha256": "a382162bc4823eae86055f38a25dfb05f4469337d3a2db822fc22ad8b2564815",
       "evidence_state": "hash_bound_snapshot"
     },
     {

@@ -1,42 +1,42 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "fb1eb124eecc",
-  "edition_index": 108,
-  "title": "January full moon 2027: When, where and how to see the Wolf Moon #Shorts",
-  "source_headline": "January full moon 2027: When, where and how to see the Wolf Moon",
-  "source_domain": "SPACE.COM",
+  "topic_id": "a382162bc482",
+  "edition_index": 109,
+  "title": "Cosmic dust's journey from near the sun to interstellar space #Shorts",
+  "source_headline": "Cosmic dust's journey from near the sun to interstellar space",
+  "source_domain": "PHYS.ORG",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-26T17:40:09+00:00",
+  "generated_at": "2026-12-26T17:52:27+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "If you could drift past Earth, would you see: January full moon 2027: When, where and how to see the Wolf Moon?",
-  "logline": "AI-assisted Starlit Beyond Orbit story based on primary-source reporting from Space.com on: January full moon 2027: When, where and how to see the Wolf Moon. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "If you could drift past Earth, would you see: January full moon 2027: When, where and how to see the Wolf Moon?\n\nYour guide to January's full Wolf Moon, from peak times to skywatching highlights.\n\nSource: https://www.space.com/stargazing/january-full-moon-2027-when-where-and-how-to-see-the-wolf-moon\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
+  "hook": "What is the dark sky telling you: Cosmic dust's journey from near the sun to interstellar space?",
+  "logline": "AI-assisted Starlit Beyond Orbit story based on primary-source reporting from Phys.org on: Cosmic dust's journey from near the sun to interstellar space. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What is the dark sky telling you: Cosmic dust's journey from near the sun to interstellar space?\n\nASTERISC, the second 3U CubeSat mission of the Planetary Exploration Research Center (PERC) at Chiba Institute of Technology, successfully detected dust particles in Earth orbit using a film-type dust detector we developed. The detected particles are consistent with β-meteoroids—dust particles driven outward by solar radiation pressure an\n\nSource: https://phys.org/news/2026-12-cosmic-journey-sun-interstellar-space.html\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "January full moon 2027: When, where and how to see the Wolf Moon #Shorts",
-    "hook": "If you could drift past Earth, would you see: January full moon 2027: When, where and how to see the Wolf Moon?",
-    "caption": "If you could drift past Earth, would you see: January full moon 2027: When, where and how to see the Wolf Moon?\n\nYour guide to January's full Wolf Moon, from peak times to skywatching highlights.\n\nSource: https://www.space.com/stargazing/january-full-moon-2027-when-where-and-how-to-see-the-wolf-moon\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "moon",
+    "seo_title": "Cosmic dust's journey from near the sun to interstellar space #Shorts",
+    "hook": "What is the dark sky telling you: Cosmic dust's journey from near the sun to interstellar space?",
+    "caption": "What is the dark sky telling you: Cosmic dust's journey from near the sun to interstellar space?\n\nASTERISC, the second 3U CubeSat mission of the Planetary Exploration Research Center (PERC) at Chiba Institute of Technology, successfully detected dust particles in Earth orbit using a film-type dust detector we developed. The detected particles are consistent with β-meteoroids—dust particles driven outward by solar radiation pressure an\n\nSource: https://phys.org/news/2026-12-cosmic-journey-sun-interstellar-space.html\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "dust",
     "search_terms": [
-      "moon",
-      "full",
-      "see",
-      "Wolf",
-      "January",
-      "drift",
-      "past",
-      "Earth",
-      "guide",
-      "January's",
-      "peak",
-      "times"
+      "dust",
+      "particles",
+      "space",
+      "detected",
+      "Cosmic",
+      "dust's",
+      "journey",
+      "near",
+      "sun",
+      "interstellar",
+      "orbit",
+      "dark"
     ],
     "hashtags": [
       "#Shorts",
@@ -46,7 +46,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "db16d7d8c6bce889b001eaeb979e66aa01cead2ee4703c059c5b5f4e98b4de95",
+    "source_sha256": "aae31f4bdf41fb0271897a261a4f832bd915d0df292796e1eb91222ebd892f90",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -66,29 +66,29 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "JANUARY FULL MOON 2027: WHEN, WHERE AND HOW TO SEE THE WOLF MOON",
-      "caption": "If you could drift past Earth, would you see: January full moon 2027: When, where and how to see the Wolf Moon?",
-      "narration": "If you could drift past Earth, would you see: January full moon 2027: When, where and how to see the Wolf Moon?",
-      "image_prompt": "Dramatic documentary opening shot visualizing January full moon 2027: When, where and how to see the Wolf Moon, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "January full moon 2027: When, where and how to see the Wolf Moon"
+      "on_screen": "COSMIC DUST'S JOURNEY FROM NEAR THE SUN TO INTERSTELLAR SPACE",
+      "caption": "What is the dark sky telling you: Cosmic dust's journey from near the sun to interstellar space?",
+      "narration": "What is the dark sky telling you: Cosmic dust's journey from near the sun to interstellar space?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Cosmic dust's journey from near the sun to interstellar space, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Cosmic dust's journey from near the sun to interstellar space"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "YOUR GUIDE TO JANUARY'S FULL WOLF",
-      "caption": "Your guide to January's full Wolf Moon, from peak times to skywatching highlights.",
-      "narration": "Your guide to January's full Wolf Moon, from peak times to skywatching highlights.",
-      "image_prompt": "Close-up visual scene depicting Your guide to January's full Wolf Moon, from peak times to skywatching highlights., crisp modern science and technology documentary photography",
-      "editorial_query": "January full moon 2027: When, where and how to see the Wolf Moon Your guide to January's full Wolf Moon, from peak times to skywatching highlights."
+      "on_screen": "ASTERISC THE SECOND 3U CUBESAT MISSION",
+      "caption": "ASTERISC, the second 3U CubeSat mission of the Planetary Exploration Research Center (PERC) at Chiba Institute of Technology, successfully detected dust particles in Earth orbit using a film-type dust detector we developed.",
+      "narration": "ASTERISC, the second 3U CubeSat mission of the Planetary Exploration Research Center (PERC) at Chiba Institute of Technology, successfully detected dust particles in Earth orbit using a film-type dust detector we developed.",
+      "image_prompt": "Close-up visual scene depicting ASTERISC, the second 3U CubeSat mission of the Planetary Exploration Research Center (PERC) at Chiba Institute of Technology, successfully detected dust particles in Earth orbit using a film-type dust detector we developed., crisp modern science and technology documentary photography",
+      "editorial_query": "Cosmic dust's journey from near the sun to interstellar space ASTERISC, the second 3U CubeSat mission of the Planetary Exploration Research Center (PERC) at Chiba Institute of Technology, successfully detected dust particles in Earth orbit using a film-type dust detector we developed."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
       "on_screen": "SOURCE LINKED BELOW",
-      "caption": "This comes from Space.com. The original is linked in the description.",
-      "narration": "This comes from Space.com. The original is linked in the description.",
-      "image_prompt": "Wide atmospheric documentary frame showing This comes from Space.com. The original is linked in the description., high contrast natural lighting, 8k",
-      "editorial_query": "January full moon 2027: When, where and how to see the Wolf Moon This comes from Space.com. The original is linked in the description."
+      "caption": "This comes from Phys.org. The original is linked in the description.",
+      "narration": "This comes from Phys.org. The original is linked in the description.",
+      "image_prompt": "Wide atmospheric documentary frame showing This comes from Phys.org. The original is linked in the description., high contrast natural lighting, 8k",
+      "editorial_query": "Cosmic dust's journey from near the sun to interstellar space This comes from Phys.org. The original is linked in the description."
     },
     {
       "shot_id": 4,
@@ -96,8 +96,8 @@
       "on_screen": "NO GUESSING",
       "caption": "Beyond this, the source we read falls silent. Anything more would be a guess.",
       "narration": "Beyond this, the source we read falls silent. Anything more would be a guess.",
-      "image_prompt": "Futuristic cinematic perspective on January full moon 2027: When, where and how to see the Wolf Moon, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "January full moon 2027: When, where and how to see the Wolf Moon Beyond this, the source we read falls silent. Anything more would be a guess."
+      "image_prompt": "Futuristic cinematic perspective on Cosmic dust's journey from near the sun to interstellar space, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "Cosmic dust's journey from near the sun to interstellar space Beyond this, the source we read falls silent. Anything more would be a guess."
     },
     {
       "shot_id": 5,
@@ -105,8 +105,8 @@
       "on_screen": "READ THE ORIGINAL",
       "caption": "This video has not been independently fact-checked, so read the original before you share it.",
       "narration": "This video has not been independently fact-checked, so read the original before you share it.",
-      "image_prompt": "Detailed macro analytical lens on January full moon 2027: When, where and how to see the Wolf Moon, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "January full moon 2027: When, where and how to see the Wolf Moon This video has not been independently fact-checked, so read the original before you share it."
+      "image_prompt": "Detailed macro analytical lens on Cosmic dust's journey from near the sun to interstellar space, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Cosmic dust's journey from near the sun to interstellar space This video has not been independently fact-checked, so read the original before you share it."
     },
     {
       "shot_id": 6,
@@ -114,8 +114,8 @@
       "on_screen": "STARLIT BEYOND ORBIT",
       "caption": "Keep looking up. Follow Starlit Beyond Orbit for the next story from the dark.",
       "narration": "Keep looking up. Follow Starlit Beyond Orbit for the next story from the dark.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing January full moon 2027: When, where and how to see the Wolf Moon, cinematic 9:16",
-      "editorial_query": "January full moon 2027: When, where and how to see the Wolf Moon If you could drift past Earth, would you see: January full moon 2027: When, where and how to see the Wolf Moon?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Cosmic dust's journey from near the sun to interstellar space, cinematic 9:16",
+      "editorial_query": "Cosmic dust's journey from near the sun to interstellar space What is the dark sky telling you: Cosmic dust's journey from near the sun to interstellar space?"
     }
   ],
   "voice_roles": [
@@ -128,17 +128,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "January full moon 2027: When, where and how to see the Wolf Moon",
-        "url": "https://www.space.com/stargazing/january-full-moon-2027-when-where-and-how-to-see-the-wolf-moon",
-        "captured_at_utc": "2026-12-26T17:40:09+00:00",
-        "snapshot_text": "January full moon 2027: When, where and how to see the Wolf Moon — Your guide to January's full Wolf Moon, from peak times to skywatching highlights. (Reported via Space.com: https://www.space.com/stargazing/january-full-moon-2027-when-where-and-how-to-see-the-wolf-moon)",
-        "content_sha256": "fb1eb124eecc7774311a46150b92682b68a53fc8fe392dcd1eabc52971dd8066"
+        "title": "Cosmic dust's journey from near the sun to interstellar space",
+        "url": "https://phys.org/news/2026-12-cosmic-journey-sun-interstellar-space.html",
+        "captured_at_utc": "2026-12-26T17:52:27+00:00",
+        "snapshot_text": "Cosmic dust's journey from near the sun to interstellar space — ASTERISC, the second 3U CubeSat mission of the Planetary Exploration Research Center (PERC) at Chiba Institute of Technology, successfully detected dust particles in Earth orbit using a film-type dust detector we developed. The detected particles are consistent with β-meteoroids—dust particles driven outward by solar radiation pressure an (Reported via Phys.org Space: https://phys.org/news/2026-12-cosmic-journey-sun-interstellar-space.html)",
+        "content_sha256": "a382162bc4823eae86055f38a25dfb05f4469337d3a2db822fc22ad8b2564815"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "Your guide to January's full Wolf Moon, from peak times to skywatching highlights.",
+        "text": "ASTERISC, the second 3U CubeSat mission of the Planetary Exploration Research Center (PERC) at Chiba Institute of Technology, successfully detected dust particles in Earth orbit using a film-type dust detector we developed. The detected particles are consistent with β-meteoroids—dust particles driven outward by solar radiation pressure an",
         "source_ids": [
           "SRC-LIVE-001"
         ]
