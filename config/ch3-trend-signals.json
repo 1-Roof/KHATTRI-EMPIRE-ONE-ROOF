@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "f9cc2b0ef2aa-1",
-      "topic": "Two intensely star-forming galaxies confirmed in the universe's first billion #Shorts",
-      "observed_at_utc": "2026-12-26T01:22:38+00:00",
-      "source_url": "https://phys.org/news/2026-12-intensely-star-galaxies-universe-billion.html",
+      "signal_id": "5f72f889ec8e-1",
+      "topic": "China's delayed uncrewed moon mission scheduled for 2027 #Shorts",
+      "observed_at_utc": "2026-12-26T01:49:55+00:00",
+      "source_url": "https://phys.org/news/2026-12-china-delayed-uncrewed-moon-mission.html",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "f9cc2b0ef2aacd74a0926b29a284dfae39692a60eb73a5d3bd0587fb6275324e",
+      "snapshot_sha256": "5f72f889ec8eaf6333c25510bc28d5d5b07678e5f8a256ada9fa67ab2ee0959e",
       "evidence_state": "hash_bound_snapshot"
     },
     {
