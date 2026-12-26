@@ -654,12 +654,6 @@
       "status": "OK",
       "ts": 1797710722.429126
     },
-    "75ba0aa1ee2c5ebf1ba0a3fe": {
-      "event": "100% L5 GOD TIER \u2022 Reel",
-      "lane": "INSTAGRAM",
-      "status": "OK",
-      "ts": 1796590806.641575
-    },
     "773f139de7b73da116deb189": {
       "event": "100% L5 GOD TIER \u2022 Upload",
       "lane": "CH3",
@@ -749,6 +743,12 @@
       "lane": "CH3",
       "status": "OK",
       "ts": 1797684039.482797
+    },
+    "8b16f007c58e50f2cdd7937d": {
+      "event": "Pipeline Error",
+      "lane": "CH3 (STARLIT BEYOND ORBIT)",
+      "status": "ERROR",
+      "ts": 1798248071.210492
     },
     "8d2b38c3b70b41cdcc3b2f6a": {
       "event": "Pipeline Error",
