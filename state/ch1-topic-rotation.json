@@ -1,6 +1,5 @@
 {
   "used_topic_ids": [
-    "sunk-cost",
     "trauma-attachment",
     "splitting",
     "forced-teamwork",
@@ -82,6 +81,7 @@
     "hoovering",
     "breadcrumbing",
     "dopamine-debt",
-    "learned-helplessness"
+    "learned-helplessness",
+    "sunk-cost"
   ]
 }
