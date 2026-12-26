@@ -1,8 +1,8 @@
 {
   "schema": "EMPIRE_AI_BRAIN_PROOF_V1",
-  "observed_at_utc": "2026-12-26T06:22:33.596911+00:00",
+  "observed_at_utc": "2026-12-26T09:42:34.528186+00:00",
   "question": "Reply with exactly one word: GREEN",
-  "latency_seconds": 9.7,
+  "latency_seconds": 3.57,
   "result": {
     "answered": true,
     "answer": "GREEN",
@@ -80,31 +80,31 @@
       "id": "gemini",
       "state": "ANSWERED",
       "model": "gemini-3.5-flash-lite",
-      "latency_seconds": 2.44
+      "latency_seconds": 0.43
     },
     {
       "id": "groq",
       "state": "FAILED",
       "reason": "no_candidate_model_answered: openai/gpt-oss-120b: http_401:{\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n | openai/gpt-oss-20b: http_401:{\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n | qwen/qwen3.8-2",
-      "latency_seconds": 0.35
+      "latency_seconds": 0.13
     },
     {
       "id": "huggingface",
       "state": "FAILED",
       "reason": "no_candidate_model_answered: HuggingFaceTB/SmolLM3-3B: http_400:{\"error\":{\"message\":\"The requested model 'HuggingFaceTB/SmolLM3-3B' is not supported by any provider you have enabled.\",\"type\":\"invalid_request_error\",\"param\":\"model\",\"code\":\"model_not_supported\"}} | google/gemma-2-2b-it: http_400:{\"err",
-      "latency_seconds": 0.77
+      "latency_seconds": 0.94
     },
     {
       "id": "qwen_local",
       "state": "ANSWERED",
       "model": "Qwen2.5-1.5B-Instruct (this runner, no key)",
-      "latency_seconds": 0.49
+      "latency_seconds": 0.46
     },
     {
       "id": "freellmapi",
       "state": "ANSWERED",
       "model": "auto:balanced",
-      "latency_seconds": 2.11
+      "latency_seconds": 1.21
     }
   ],
   "failover": {
