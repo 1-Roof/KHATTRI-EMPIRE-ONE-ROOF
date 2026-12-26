@@ -1,7 +1,7 @@
 {
   "schema": "CH3_TOPIC_ROTATION_V1",
-  "edition_index": 101,
-  "last_url": "https://phys.org/news/2026-12-asteroid-samples-earth-mercury-outer.html",
+  "edition_index": 102,
+  "last_url": "https://phys.org/news/2026-12-early-universe-machines-theoretical.html",
   "used_urls": [
     "https://science.nasa.gov/image-article/apod-2011-october-8-messengers-first-day-2/",
     "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o?at_medium=RSS&at_campaign=rss",
@@ -104,8 +104,9 @@
     "https://www.esa.int/articles/about-us/directorates/science/seven-spacecraft-observatory-to-study-plasma-universe",
     "https://phys.org/news/2026-12-giant-galaxies-popcorn-radio-images.html",
     "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-lays-the-foundation-for-its-best-ever-3d-map-of-the-universe",
-    "https://phys.org/news/2026-12-asteroid-samples-earth-mercury-outer.html"
+    "https://phys.org/news/2026-12-asteroid-samples-earth-mercury-outer.html",
+    "https://phys.org/news/2026-12-early-universe-machines-theoretical.html"
   ],
-  "updated_at": "2026-12-25T19:03:44+00:00",
+  "updated_at": "2026-12-26T00:09:36+00:00",
   "last_theme": "space"
 }

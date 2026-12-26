@@ -1,42 +1,42 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "1937255bfc3c",
-  "edition_index": 101,
-  "title": "Asteroid samples suggest half of Earth's mercury came from the outer solar #Shorts",
-  "source_headline": "Asteroid samples suggest half of Earth's mercury came from the outer solar system",
+  "topic_id": "72b8278c0d12",
+  "edition_index": 102,
+  "title": "The early universe may have created its own time machines, according to a new #Shorts",
+  "source_headline": "The early universe may have created its own time machines, according to a new theoretical mo",
   "source_domain": "PHYS.ORG",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-25T19:03:44+00:00",
+  "generated_at": "2026-12-26T00:09:36+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "Have you ever looked up and wondered: Asteroid samples suggest half of Earth's mercury came from the outer?",
-  "logline": "AI-assisted Starlit Beyond Orbit story based on primary-source reporting from Phys.org on: Asteroid samples suggest half of Earth's mercury came from the outer solar. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "Have you ever looked up and wondered: Asteroid samples suggest half of Earth's mercury came from the outer?\n\nMost of the rock that built Earth came from the inner solar system. Yet material from much farther out could have supplied roughly half of Earth's mercury, new simulations suggest.\n\nSource: https://phys.org/news/2026-12-asteroid-samples-earth-mercury-outer.html\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
+  "hook": "If you could drift past Earth, would you see: The early universe may have created its own time machines, according?",
+  "logline": "AI-assisted Starlit Beyond Orbit story based on primary-source reporting from Phys.org on: The early universe may have created its own time machines, according to a new. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "If you could drift past Earth, would you see: The early universe may have created its own time machines, according?\n\nTime travel is a staple of science fiction, and while it may seem an impossibility, that hasn't stopped theoretical physicists from investigating the conditions under which it might be possible. And one of those physicists is Jaime Mendoza Hernández of the University of Guadalajara in Mexico. He has developed a theoretical model that sugg\n\nSource: https://phys.org/news/2026-12-early-universe-machines-theoretical.html\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "Asteroid samples suggest half of Earth's mercury came from the outer solar #Shorts",
-    "hook": "Have you ever looked up and wondered: Asteroid samples suggest half of Earth's mercury came from the outer?",
-    "caption": "Have you ever looked up and wondered: Asteroid samples suggest half of Earth's mercury came from the outer?\n\nMost of the rock that built Earth came from the inner solar system. Yet material from much farther out could have supplied roughly half of Earth's mercury, new simulations suggest.\n\nSource: https://phys.org/news/2026-12-asteroid-samples-earth-mercury-outer.html\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "suggest",
+    "seo_title": "The early universe may have created its own time machines, according to a new #Shorts",
+    "hook": "If you could drift past Earth, would you see: The early universe may have created its own time machines, according?",
+    "caption": "If you could drift past Earth, would you see: The early universe may have created its own time machines, according?\n\nTime travel is a staple of science fiction, and while it may seem an impossibility, that hasn't stopped theoretical physicists from investigating the conditions under which it might be possible. And one of those physicists is Jaime Mendoza Hernández of the University of Guadalajara in Mexico. He has developed a theoretical model that sugg\n\nSource: https://phys.org/news/2026-12-early-universe-machines-theoretical.html\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "may",
     "search_terms": [
-      "suggest",
-      "half",
-      "Earth's",
-      "mercury",
-      "came",
-      "Asteroid",
-      "samples",
-      "outer",
-      "solar",
-      "ever",
-      "looked",
-      "wondered"
+      "may",
+      "time",
+      "theoretical",
+      "physicists",
+      "early",
+      "universe",
+      "machines",
+      "according",
+      "science",
+      "drift",
+      "past",
+      "Earth"
     ],
     "hashtags": [
       "#Shorts",
@@ -46,7 +46,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "fc88ac128b0e970a4aa8b4aab5f7220543f883a14b03d9e4dcc89e62e46bb489",
+    "source_sha256": "fa54611837fe798596ede5ee9831a0bc21af297adcada431268e8857319bc7e0",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -66,29 +66,29 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "ASTEROID SAMPLES SUGGEST HALF OF EARTH'S MERCURY CAME FROM THE OUTER",
-      "caption": "Have you ever looked up and wondered: Asteroid samples suggest half of Earth's mercury came from the outer?",
-      "narration": "Have you ever looked up and wondered: Asteroid samples suggest half of Earth's mercury came from the outer?",
-      "image_prompt": "Dramatic documentary opening shot visualizing Asteroid samples suggest half of Earth's mercury came from the outer solar, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "Asteroid samples suggest half of Earth's mercury came from the outer solar"
+      "on_screen": "THE EARLY UNIVERSE MAY HAVE CREATED ITS OWN TIME MACHINES, ACCORDING",
+      "caption": "If you could drift past Earth, would you see: The early universe may have created its own time machines, according?",
+      "narration": "If you could drift past Earth, would you see: The early universe may have created its own time machines, according?",
+      "image_prompt": "Dramatic documentary opening shot visualizing The early universe may have created its own time machines, according to a new, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "The early universe may have created its own time machines, according to a new"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "MOST OF THE ROCK THAT BUILT",
-      "caption": "Most of the rock that built Earth came from the inner solar system.",
-      "narration": "Most of the rock that built Earth came from the inner solar system.",
-      "image_prompt": "Close-up visual scene depicting Most of the rock that built Earth came from the inner solar system., crisp modern science and technology documentary photography",
-      "editorial_query": "Asteroid samples suggest half of Earth's mercury came from the outer solar Most of the rock that built Earth came from the inner solar system."
+      "on_screen": "TIME TRAVEL IS A STAPLE",
+      "caption": "Time travel is a staple of science fiction, and while it may seem an impossibility, that hasn't stopped theoretical physicists from investigating the conditions under which it might be possible.",
+      "narration": "Time travel is a staple of science fiction, and while it may seem an impossibility, that hasn't stopped theoretical physicists from investigating the conditions under which it might be possible.",
+      "image_prompt": "Close-up visual scene depicting Time travel is a staple of science fiction, and while it may seem an impossibility, that hasn't stopped theoretical physicists from investigating the conditions under which it might be possible., crisp modern science and technology documentary photography",
+      "editorial_query": "The early universe may have created its own time machines, according to a new Time travel is a staple of science fiction, and while it may seem an impossibility, that hasn't stopped theoretical physicists from investigating the conditions under which it might be possible."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "YET MATERIAL FROM MUCH FARTHER OUT",
-      "caption": "Yet material from much farther out could have supplied roughly half of Earth's mercury, new simulations suggest.",
-      "narration": "Yet material from much farther out could have supplied roughly half of Earth's mercury, new simulations suggest.",
-      "image_prompt": "Wide atmospheric documentary frame showing Yet material from much farther out could have supplied roughly half of Earth's mercury, new simulations suggest., high contrast natural lighting, 8k",
-      "editorial_query": "Asteroid samples suggest half of Earth's mercury came from the outer solar Yet material from much farther out could have supplied roughly half of Earth's mercury, new simulations suggest."
+      "on_screen": "AND ONE OF THOSE PHYSICISTS",
+      "caption": "And one of those physicists is Jaime Mendoza Hernández of the University of Guadalajara in Mexico.",
+      "narration": "And one of those physicists is Jaime Mendoza Hernández of the University of Guadalajara in Mexico.",
+      "image_prompt": "Wide atmospheric documentary frame showing And one of those physicists is Jaime Mendoza Hernández of the University of Guadalajara in Mexico., high contrast natural lighting, 8k",
+      "editorial_query": "The early universe may have created its own time machines, according to a new And one of those physicists is Jaime Mendoza Hernández of the University of Guadalajara in Mexico."
     },
     {
       "shot_id": 4,
@@ -96,8 +96,8 @@
       "on_screen": "SOURCE LINKED BELOW",
       "caption": "This comes from Phys.org. The original is linked in the description.",
       "narration": "This comes from Phys.org. The original is linked in the description.",
-      "image_prompt": "Futuristic cinematic perspective on Asteroid samples suggest half of Earth's mercury came from the outer solar, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "Asteroid samples suggest half of Earth's mercury came from the outer solar This comes from Phys.org. The original is linked in the description."
+      "image_prompt": "Futuristic cinematic perspective on The early universe may have created its own time machines, according to a new, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "The early universe may have created its own time machines, according to a new This comes from Phys.org. The original is linked in the description."
     },
     {
       "shot_id": 5,
@@ -105,8 +105,8 @@
       "on_screen": "NO GUESSING",
       "caption": "Beyond this, the source we read falls silent. Anything more would be a guess.",
       "narration": "Beyond this, the source we read falls silent. Anything more would be a guess.",
-      "image_prompt": "Detailed macro analytical lens on Asteroid samples suggest half of Earth's mercury came from the outer solar, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "Asteroid samples suggest half of Earth's mercury came from the outer solar Beyond this, the source we read falls silent. Anything more would be a guess."
+      "image_prompt": "Detailed macro analytical lens on The early universe may have created its own time machines, according to a new, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "The early universe may have created its own time machines, according to a new Beyond this, the source we read falls silent. Anything more would be a guess."
     },
     {
       "shot_id": 6,
@@ -114,8 +114,8 @@
       "on_screen": "STARLIT BEYOND ORBIT",
       "caption": "Keep looking up. Follow Starlit Beyond Orbit for the next story from the dark.",
       "narration": "Keep looking up. Follow Starlit Beyond Orbit for the next story from the dark.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Asteroid samples suggest half of Earth's mercury came from the outer solar, cinematic 9:16",
-      "editorial_query": "Asteroid samples suggest half of Earth's mercury came from the outer solar Have you ever looked up and wondered: Asteroid samples suggest half of Earth's mercury came from the outer?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing The early universe may have created its own time machines, according to a new, cinematic 9:16",
+      "editorial_query": "The early universe may have created its own time machines, according to a new If you could drift past Earth, would you see: The early universe may have created its own time machines, according?"
     }
   ],
   "voice_roles": [
@@ -128,17 +128,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "Asteroid samples suggest half of Earth's mercury came from the outer solar",
-        "url": "https://phys.org/news/2026-12-asteroid-samples-earth-mercury-outer.html",
-        "captured_at_utc": "2026-12-25T19:03:44+00:00",
-        "snapshot_text": "Asteroid samples suggest half of Earth's mercury came from the outer solar system — Most of the rock that built Earth came from the inner solar system. Yet material from much farther out could have supplied roughly half of Earth's mercury, new simulations suggest. (Reported via Phys.org Space: https://phys.org/news/2026-12-asteroid-samples-earth-mercury-outer.html)",
-        "content_sha256": "1937255bfc3c054feda4f21c6450c5d6152afffbf82e315e7a027f5f61f629cf"
+        "title": "The early universe may have created its own time machines, according to a new",
+        "url": "https://phys.org/news/2026-12-early-universe-machines-theoretical.html",
+        "captured_at_utc": "2026-12-26T00:09:36+00:00",
+        "snapshot_text": "The early universe may have created its own time machines, according to a new theoretical mo — Time travel is a staple of science fiction, and while it may seem an impossibility, that hasn't stopped theoretical physicists from investigating the conditions under which it might be possible. And one of those physicists is Jaime Mendoza Hernández of the University of Guadalajara in Mexico. He has developed a theoretical model that sugg (Reported via Phys.org Space: https://phys.org/news/2026-12-early-universe-machines-theoretical.html)",
+        "content_sha256": "72b8278c0d12773b9e8d7817e76bb91e938dc59bfec8f7b192e687ee91a21430"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "Most of the rock that built Earth came from the inner solar system. Yet material from much farther out could have supplied roughly half of Earth's mercury, new simulations suggest.",
+        "text": "Time travel is a staple of science fiction, and while it may seem an impossibility, that hasn't stopped theoretical physicists from investigating the conditions under which it might be possible. And one of those physicists is Jaime Mendoza Hernández of the University of Guadalajara in Mexico. He has developed a theoretical model that sugg",
         "source_ids": [
           "SRC-LIVE-001"
         ]

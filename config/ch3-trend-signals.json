@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "1937255bfc3c-1",
-      "topic": "Asteroid samples suggest half of Earth's mercury came from the outer solar #Shorts",
-      "observed_at_utc": "2026-12-25T19:03:44+00:00",
-      "source_url": "https://phys.org/news/2026-12-asteroid-samples-earth-mercury-outer.html",
+      "signal_id": "72b8278c0d12-1",
+      "topic": "The early universe may have created its own time machines, according to a new #Shorts",
+      "observed_at_utc": "2026-12-26T00:09:36+00:00",
+      "source_url": "https://phys.org/news/2026-12-early-universe-machines-theoretical.html",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "1937255bfc3c054feda4f21c6450c5d6152afffbf82e315e7a027f5f61f629cf",
+      "snapshot_sha256": "72b8278c0d12773b9e8d7817e76bb91e938dc59bfec8f7b192e687ee91a21430",
       "evidence_state": "hash_bound_snapshot"
     },
     {
