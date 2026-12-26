@@ -55,6 +55,9 @@ def main() -> int:
     if out == CANONICAL.resolve() or out.is_relative_to((ROOT / "ch3/production/rendered").resolve()):
         print(json.dumps({"ok": False, "error": "refuse to overwrite or add to ch3/production/rendered"}))
         return 2
+    if not CANONICAL.is_file():
+        print(json.dumps({"ok": False, "error": "canonical source missing in skeleton repo (private backup; restore required before use)"}))
+        return 2
     if sha256(CANONICAL) != CANONICAL_SHA:
         print(json.dumps({"ok": False, "error": "canonical source hash drift; aborting"}))
         return 2

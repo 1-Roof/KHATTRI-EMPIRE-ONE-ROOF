@@ -1688,3 +1688,15 @@ Result: **hold** — aage koi delete nahi jab tak B-definition + PR merge owner 
 2. GO par delivery run se **pehle** purged media restore: Drive tar `1BLFeXU3l0OMZ_lo5uH4xNz5unvpCKHf8` download → sha256 verify (`52aef2f7…bc74`) → extract → manifest 81/81 verify (is run ki drill se proven steps).
 3. PR #883 owner scope-pin + merge; turant baad unlist ref-guard main-only wapas.
 4. TELEGRAM one-time grant; Facebook Page binding + cleared clip + GO.
+
+### 9.17 Gate B guard audit (Video & Delivery runnable refs) — 2 kamiyan fixed (2026-12-25)
+
+**Method:** manifest 81 ko git tree se dobara milaaya — purged **75** + kept-in-tree **6** (channel-banner, 2× image-search jpg, voice08 ×3). Purged paths ke runnable references (scripts/tests/config/workflows) **19 files** mein mile; har video-lane reference ko context ke saath classify kiya (guarded kya hai, bare read kahan hai).
+
+**Guarded by design (context padhke verified, koi badlav nahi):** ch2 provenance ledger (`is_file` → None + missing WARNING, crash nahi) · ch2 control gate (branding `is_file` → BLOCKED + failure) · channel-kit gate (safe-path None → honest gap) · production scoreboard (OSError → static blocker) · dp_banner_gate (`file_missing` fail) · av_auto_review (`ap.error` clean exit) · produce workflows (rendered mp4 unke **outputs** hain, fresh bante hain; ffmpeg `if`/`|| true` ke andar) · tests (synthetic fixture strings/comments, repo files read nahi karte).
+
+**Kamiyan fixed (2):**
+1. **`scripts/fix_ch3_av_gate.py` crash-on-missing:** canonical mp4 absent par `sha256()` FileNotFoundError traceback deta tha. Ab pehle `is_file` guard — clean JSON `{"ok": false, "error": "canonical source missing in skeleton repo (private backup; restore required before use)"}` rc=2 (run karke proof; sweep config mein ye script "retired" hai, manual runs ke liye contract ab saaf hai).
+2. **`empire-gate-sweep.yml` A/V lane wiring:** facebook lane purged repo path (`FB-FIRST-POST.mp4`) par call hota tha jabki download step use `$RUNNER_TEMP/av/facebook` mein fresh artifact laata hai (ch1/ch3/instagram waise hi karte the) — facebook ko bhi artifact dir par align kiya. ch2 EP01 preview call ab existence-guarded hai: file ho to review, warna explicit "restore required" notice (EP01 fixed release asset hai, daily-produce loop mein nahi aata — backup se restore hoga, fake download nahi).
+
+**Proof:** fix_ch3 run = clean JSON rc2 · workflow YAML parses · bash -n rc0 · tests **185 passed / 644 subtests** (watchdog, workflow-yaml-strict, production-scoreboard, ch3-readiness, supreme-audit, scoped-pr). Gate B ki definition (strict 0-refs vs restore-guarded) ab bhi owner-side hai; agent-side guard claim video lane ke runnable refs par independently verify ho gaya — unguarded crashes ab **0**. Publish OFF unchanged; owner-gated chain wahi (§9.16).
