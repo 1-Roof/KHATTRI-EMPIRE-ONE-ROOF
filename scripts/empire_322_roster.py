@@ -171,7 +171,9 @@ def lane_bar_ref(mapping: dict[str, Any], slug: str) -> dict[str, str]:
     row = mapping["platforms"][slug]
     return {
         "bar": row["bars"]["platform_bar"],
-        "tier_ref": "config/platform-plan-mapping.json#universal.tier_ladder",
+        # Each lane points at ITS OWN tier list, not at the universal ladder: trading's
+        # tier is the Canon L0 lock, so a generic reference would be a mismatch.
+        "tier_ref": f"config/platform-plan-mapping.json#platforms.{slug}.tiers",
         "plan_kaam": row["plan"]["kaam"],
     }
 
@@ -246,7 +248,9 @@ def build_roster(root: Path = ROOT) -> dict[str, Any]:
 
 def write_roster(root: Path = ROOT) -> dict[str, Any]:
     roster = build_roster(root)
-    text = json.dumps(roster, indent=2, ensure_ascii=False) + "\n"
+    # Single line on purpose: this file is read by tooling, not by people, and the
+    # tracked shape stays one line so a one-field change stays a one-line diff.
+    text = json.dumps(roster, ensure_ascii=False) + "\n"
     (root / "config" / "empire-322-agent-roster.json").write_text(text, encoding="utf-8")
     (root / "docs" / "ONE-ROOF-HIERARCHY.md").write_text(render_doc(roster), encoding="utf-8")
     return roster
@@ -387,6 +391,21 @@ def verify(root: Path = ROOT, *, write_report: bool = True) -> dict[str, Any]:
             problems.append(f"plan-mapping slug missing: {slug}")
     if "PREMIUM_100" not in mapping.get("universal", {}).get("tier_bar", ""):
         problems.append("tier bar reference missing from plan-mapping")
+    # Every tier_ref must actually resolve to a non-empty node in the file it names.
+    for ref in sorted({r.get("tier_ref", "") for r in roles}):
+        node: Any = mapping
+        path = ref.split("#", 1)[1] if "#" in ref else ""
+        for part in [p for p in path.replace("[", ".").replace("]", "").split(".") if p]:
+            if isinstance(node, dict) and part in node:
+                node = node[part]
+            elif isinstance(node, list) and part.isdigit() and int(part) < len(node):
+                node = node[int(part)]
+            else:
+                problems.append(f"tier_ref does not resolve: {ref}")
+                node = None
+                break
+        if node is not None and (not node or node in ({}, [])):
+            problems.append(f"tier_ref resolves to nothing: {ref}")
 
     report = {
         "schema": "EMPIRE_322_ROSTER_REPORT_V1",

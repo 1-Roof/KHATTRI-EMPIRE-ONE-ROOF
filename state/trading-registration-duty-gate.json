@@ -1,0 +1,92 @@
+{
+ "schema": "TRADING_REGISTRATION_DUTY_GATE_V1",
+ "ok": true,
+ "failures": [],
+ "checks": {
+  "duties": {
+   "ok": true,
+   "failures": [],
+   "trading_roles": 72,
+   "tier_refs": {
+    "config/platform-plan-mapping.json#platforms.TRADING.tiers": 72
+   }
+  },
+  "lock": {
+   "ok": true,
+   "failures": [],
+   "workflow": "non-ch1-channel-kit-operations.yml",
+   "job": "trading_lock"
+  },
+  "no_broker": {
+   "ok": true,
+   "failures": [],
+   "registered_integrations": [
+    "dropbox",
+    "github",
+    "google_drive",
+    "instagram",
+    "youtube"
+   ]
+  },
+  "paper_evidence": {
+   "ok": true,
+   "failures": [],
+   "ledger_entries": 7,
+   "bars": 251
+  },
+  "name_fence": {
+   "ok": true,
+   "failures": []
+  },
+  "publish": {
+   "ok": true,
+   "failures": []
+  }
+ },
+ "registrations": [
+  {
+   "platform": "youtube",
+   "mode": "official_api",
+   "state": "OWNER_GATED",
+   "next_step": "owner adds the account/secrets (YT_CREDENTIALS, YT_TOKENS_MAIN, EXPECTED_CHANNEL_ID) in GitHub Secrets; agent verifies names only"
+  },
+  {
+   "platform": "instagram",
+   "mode": "meta_graph_api",
+   "state": "OWNER_GATED",
+   "next_step": "owner adds the account/secrets (META_ACCESS_TOKEN, META_IG_USER_ID) in GitHub Secrets; agent verifies names only"
+  },
+  {
+   "platform": "dropbox",
+   "mode": "official_api_or_arena_connector",
+   "state": "OWNER_GATED",
+   "next_step": "owner adds the account/secrets (DROPBOX_TOKEN) in GitHub Secrets; agent verifies names only"
+  },
+  {
+   "platform": "google_drive",
+   "mode": "official_api_or_arena_connector",
+   "state": "OWNER_GATED",
+   "next_step": "owner adds the account/secrets (GOOGLE_APPLICATION_CREDENTIALS) in GitHub Secrets; agent verifies names only"
+  },
+  {
+   "platform": "github",
+   "mode": "actions",
+   "state": "CONNECTED",
+   "next_step": "live"
+  },
+  {
+   "platform": "trading_broker_or_exchange",
+   "mode": "none",
+   "state": "OWNER_GATED",
+   "next_step": "no broker/exchange registration exists by design (Canon L0). To open one the owner must give a separate explicit GO, create the account outside this repo, and keep the credential outside the repo; the agent then verifies the name only and never the value"
+  }
+ ],
+ "owner_gated": [
+  "dropbox",
+  "google_drive",
+  "instagram",
+  "trading_broker_or_exchange",
+  "youtube"
+ ],
+ "truth": "This gate verifies in-repo duties, locks, tiers and the absence of any live trading registration. It cannot create or verify an account, so every account stays OWNER_GATED with the next step written down."
+}

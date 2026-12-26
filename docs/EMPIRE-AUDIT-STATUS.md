@@ -1130,7 +1130,7 @@ Yeh appendix repo ki asli cheezon se usi samay generate ki gayi hai (scripts/wor
 
 ### 9.4 Agents — 322 Roster (config/empire-322-agent-roster.json se verified)
 
-Roles total **322**: ch1_unfortunately_human 50, ch2_toonbaazi 50, ch3_deeptrace 50, facebook_video 50, instagram_reels 50, trading_desk 72. Har role ke paas `plan_kaam` (kaam), `gates`, `authority_limits`, `bar`, `tier_ref` (sab ka `config/platform-plan-mapping.json#universal.tier_ladder`) bhare hue hain — khaali plan_kaam/gates wale roles: 0. Roster mein activation_state sab ke **ACTIVE** hain, lekin roster ki apni truth-line hai: "roster presence alone is not operational execution" — aur lane states (state files) ke hisaab se trading LOCKED_CANON aur CH2 BLOCKED_OPERATIONAL hai, isliye "roster ACTIVE" aur "live chal raha hai" ek hi baat nahi hai. Iske alawa named-agent registry (config/agent-registry.json): runtime 12 + creative 22 = 34 named agents (authority-matrix ke 34 se cross-match).
+Roles total **322**: ch1_unfortunately_human 50, ch2_toonbaazi 50, ch3_deeptrace 50, facebook_video 50, instagram_reels 50, trading_desk 72. Har role ke paas `plan_kaam` (kaam), `gates`, `authority_limits`, `bar`, `tier_ref` (har lane apni tier list point karta hai, run 44 §9.25C mein universal se lane-specific kiya gaya) bhare hue hain — khaali plan_kaam/gates wale roles: 0. Roster mein activation_state sab ke **ACTIVE** hain, lekin roster ki apni truth-line hai: "roster presence alone is not operational execution" — aur lane states (state files) ke hisaab se trading LOCKED_CANON aur CH2 BLOCKED_OPERATIONAL hai, isliye "roster ACTIVE" aur "live chal raha hai" ek hi baat nahi hai. Iske alawa named-agent registry (config/agent-registry.json): runtime 12 + creative 22 = 34 named agents (authority-matrix ke 34 se cross-match).
 
 | Role | Lane / Pod | Plan kaam (short) | Gates # | State |
 |---|---|---|---|---|
@@ -2047,3 +2047,74 @@ Archive count handoff mein likh diya gaya (90 / 1 / 2 / 8) — naya document nah
 - **Suite run 2 = GREEN** (1017.6 s, wahi sha): **5691 total / 5595 passed / 0 failed / 96 skipped / 10331 subtests** → receipt `state/empire-test-suite-receipt.json`.
 - **Gate sweep**: **87 PASS / 4 FAIL / 0 UNWIRED / 17 ELSEWHERE / 4 RETIRED / 11 TOOL** (`state/empire-gate-sweep.json`). Chaar FAIL, sab honest: `av_review_freshness_gate` (stale receipts), `ch2_review_board` (7 human checks), `channel_kit_lane_gate` (owner/human blockers, section C), aur `storage_hygiene_gate` (suite ke `__pycache__`/`.pytest_cache` residue) — residue saaf kiya, gate dobara chalaya → PASS.
 - **Hygiene**: sweep ke side-effect rewrites (workboard, dashboard, FREE-TOOL-CHAINS, premium-audit, capability-audit, dependency-baseline, free-tool-fallback) **revert** kiye — sirf is run ke 5 modify + 2 naye files commit hue, koi unrelated file sweep-in nahi. Galti se `rm` hue 18 purane tracked `state/agent-dispatch-*.json` **git se wapas** laaye gaye.
+
+## 9.25 — Run 44 (2026-12-26): registration/duties/tiers + trading platforms verified, 2-chat review, level ladder
+
+Order: "Saara verified confirm kamiyan registration duties trading platforms done karvao ... duties/gates/tiers 100%, zero orphan/mismatch ...
+Do not invent verified status, credentials or accounts ... Level 1 se last level kitna tak hai ... Review 2 chats wala kaam ... 6 chatsmein
+sabse zyada kaam konsi chat ka hai aur mismatch kahan hai ... 6 mein 1 chat konsi saara kaam done karva sakti hai."
+
+### A. Levels — Level 1 se last Level 16 tak (5 stage, evidence se)
+Source: `docs/EMPIRE-DIRECTION.md` lines 560–564 (Stage 1–5) + `config/empire-universal-tier-bar-architecture.json#powers_of_two_operational_ladder.cadence_ladder_1_2_4_8_16`.
+
+| Level | Stage | Target (verbatim se) |
+|---|---|---|
+| **Level 1** | Stage 1 | 1 Anchor Master Release / week per lane — craft foundation, 10X polish, zero-defect gate |
+| **Level 2** | Stage 2 | 2 scheduled releases / week per lane — return rhythm, dedup test-proved |
+| **Level 4** | Stage 3 | 4 releases / week — 1 long-form + 3 native shorts/reels |
+| **Level 8** | Stage 4 | 8 releases / week across YouTube + Instagram + Facebook |
+| **Level 16** | Stage 5 | 16 cross-platform syndicated releases / week — full 322-agent pipeline throughput |
+
+Level ladder **1 → 16 (5 levels)**. Uske saath alag ladder bhi documented hai (confusion na ho):
+verification layers **1/2/4/8/16** (specialist → dual scan → quad mesh → octa council → 16-point hash seal),
+backoff ladder **1/2/4/8/16 s**, aur quality **tiers 4**: T1 Sovereign Platinum (100/100 PREMIUM_100) → T2 Production Gold (85–99) →
+T3 Staging Silver (70–84) → T4 Reject. Plan-mapping ka "tier_ladder" 4 named tiers hai: Master Luxury · God Tier / L5 · Ultimate Extreme
+God-Tier · Tier 1 Sovereign Platinum (PREMIUM_100). **In teen cheezon ko mix nahi kiya**: Level = cadence, Tier = quality grade, Layer = check depth.
+
+### B. Trading platforms — registration duties verified from evidence (naya gate)
+Naya fail-closed gate: `scripts/trading_registration_duty_gate.py` (sweep khud discover karta hai — 124 gates, `UNWIRED 0`) + `tests/test_trading_registration_duty_gate.py` (13 tests). Ye **values kabhi nahi padhta**, account nahi kholta, network call nahi karta.
+
+| check | kya prove hua | evidence |
+|---|---|---|
+| `duties` | trading_desk ke **72/72 roles**: duty bhara, `canon_l0_real_money_lock` + `paper_read_only_no_order_path` gates, `no_real_money_authority` + `no_money_or_trading_authority` limits, `paper_read_only_automation` backing, **tier_ref resolve hota hai** aur wahi node "Canon L0 locked" kehta hai | `config/empire-322-agent-roster.json`, `config/platform-plan-mapping.json` |
+| `lock` | `canon-execution-lock.json`: live_access/agent_access/credentials_in_repo = false; `non-ch1-channel-kit-operations.yml` ka job `trading_lock` — **no `actions/checkout`, no `secrets.`, no `contents: write`, `permissions: {}`** | workflow lines 319–331 |
+| `no_broker` | koi broker/exchange/trading integration registered nahi; `scripts/` mein koi broker SDK import nahi (ccxt/kiteconnect/alpaca/binance/ib_insync = 0) | `config/integrations.json`, `scripts/*.py` scan |
+| `paper_evidence` | desk paper kaam dikhata hai AUR wahi file kehti hai ki order nahi jaata: `paper_only true`, `places_no_orders true`, `real_money_authorized false`, data fresh (251 bars, stale 1 din), ledger **7 entries**, koi `order_id/fill_price` field nahi | `state/trading-paper-monitor.json`, `state/trading-paper-ledger.jsonl` |
+| `name_fence` | `scoped_pr_validation.py` ab bhi `trading|finance|money|bank|jarvis` ban karta hai, owner-authorized exceptions **exactly 2** | `scripts/scoped_pr_validation.py:676–689` |
+| `publish` | owner publish lock **LOCKED** | `config/owner-publish-lock.json` |
+
+**Registration rows (5 owner-gated, 1 connected) — invented kuch nahi:**
+| platform | state | exact next step (owner) |
+|---|---|---|
+| youtube | **OWNER_GATED** | account + `YT_CREDENTIALS`, `YT_TOKENS_MAIN`, `EXPECTED_CHANNEL_ID` GitHub Secrets mein; agent sirf names verify karta hai |
+| instagram | **OWNER_GATED** | `META_ACCESS_TOKEN`, `META_IG_USER_ID` |
+| dropbox | **OWNER_GATED** | `DROPBOX_TOKEN` |
+| google_drive | **OWNER_GATED** | `GOOGLE_APPLICATION_CREDENTIALS` |
+| **trading broker/exchange** | **OWNER_GATED** | **koi broker/exchange registration by-design nahi hai (Canon L0)**; kholna ho to alag explicit GO + account repo ke bahar + credential repo ke bahar; agent sirf name verify karega, value kabhi nahi |
+| github | CONNECTED | `GITHUB_TOKEN` (Actions) |
+
+### C. Registration / duties / tiers — 100%, zero orphan, aur ek asli kami fix hui
+- **Roster 322/322** (`empire_322_roster.py --verify` → `roles 322, problems []`), **named channel agents 46/46** (`agent_registration_gate` → discovered/registered/verified/bounded 46, orphans **0**, unregistered **0**), **workforce 200** (36 + 164).
+- **Kami jo mili aur fix hui (mismatch, guess nahi):** saare 322 roles ka `tier_ref` `…json#universal.tier_ladder` tha — matlab trading roles bhi generic universal ladder point kar rahe the jabki trading lane ka tier **Canon L0 locked** hai. Ab har lane apni hi tier list point karta hai (`#platforms.<LANE>.tiers`) → **322 tier_ref badle, ek bhi aur field nahi** (JSON key-by-key diff: exactly 322 `tier_ref`, 0 others). `--verify` ab pointer **resolve** hona bhi check karta hai (pehle sirf string compare tha).
+- Coverage verifier: **367/367 components covered**, 0 uncovered.
+- Trading roster ka receipt bhi real hai: `state/trading-paper-monitor.json` (251 bars) + 7 ledger entries — par ye **paper** hai, live edge nahi; monitor khud kehta hai `best_of_n_is_not_a_live_edge: true`.
+
+### D. 2 chats ka review kaam — evidence se (Chat 2 Repo + Chat 3 Video)
+Handoff (§9.24) mein merge/review pending wahi do chats the: **Chat 2 · Repo** (PR #899) aur **Chat 3 · Video** (PR #883).
+
+| chat | review verdict (evidence) | exact owner next step |
+|---|---|---|
+| **Chat 2 · Repo** | **PR #899 = MERGED** `be52ba48` (23:04:19Z); `git merge-base --is-ancestor` → main par maujood; main ab Run 52–54 (§9.14–§9.16) tak aage badh chuki hai. Hamare doc ki "pending CI + merge" line **stale thi — is run mein correct ki gayi** | kuch nahi (merge ho gaya); baaki pending = 14 media shift + delete GO |
+| **Chat 3 · Video** | **PR #883 = OPEN, NOT merge-ready**: 258 files / 45 commits (+8770/−1237), head `e81c0cb2`, check `scoped-target-metadata` **FAILURE** (job 160347536830, step "Revalidate live scoped metadata on a clean runner", 23:31:57Z), base main aage badh chuki (mergeStateStatus **DIRTY**), publish lock head par bhi **LOCKED** | merge se pehle: rebase on main + control-plane dobara, ya 258-file PR ko chhote scoped PRs mein todo (deny-by-default scope guard bada diff reject karta hai) |
+
+### E. "6 chats" vs evidence — mismatch, aur kaam ka wazan
+- **Evidence: 4 chats** (Chat 1 Agents · Chat 2 Repo · Chat 3 Video · Chat 4 Channels) + **90 archived chats** (`grep -c "Chat [0-9]"` = Chat 1 ×1, Chat 3 ×3; main ki §9.14 bhi "4 chats" likhti hai). Owner ne 6 chats bole — **repo mein 6 ka koi record nahi**. Zero-guessing: do extra chats ke naam main invent nahi karunga; agar wo asli hain to unka handoff likha hi nahi gaya (gap #1).
+- **Sabse zyada kaam (measured, guess nahi):** **Chat 2 · Repo** — mere base `aa06aaf` ke baad main par **155 commits / 1100 files / +270,043 lines** (merged #899 + Run 50–54). Second: **Chat 1 · Agents** PR #881 (116 files, 70 commits, +14,147) — open. **Chat 3 · Video** #883 (258 files, 45 commits, +8,770) — open. **Chat 4 · Channels** (ye chat) 16 commits / 94 files / +11,428.
+- **Mismatch kahan hai (4 exact):** (1) owner kehta 6 chats, repo 4 record karta hai; (2) hamare handoff mein PR #899 "pending", GitHub par merged; (3) ye branch main se **155 commits peeche** hai (base `aa06aaf`), isliye yahan ke numbers main ke §9.14–§9.16 se takra sakte hain; (4) Video chat ka "quality 93 passed" sahi hai par uska PR abhi **merge-ready nahi** (upar D).
+- **Kaunsi 1 chat saara kaam karva sakti hai:** **Chat 4 · Channels** sabse nazdeek hai (lane gates + counts + dono handoff docs uske paas hain), lekin **aadha kaam owner-side hai**: 7 CH2 human checks, CH3 independent fact-check, IG publisher binding, 14-media delete GO, PR #883 merge decision, CH2 60 fps rebuild (~2.3 h lane/CI). Isliye sach ye hai: **1 chat poora kaam agent-side karva sakti hai, par owner clicks ke bina 100% possible nahi** — aur wo clicks list upar exact hain.
+
+### F. Is run ke gates/suite (fresh, honest)
+- **Suite: GREEN** — **5704 total / 5608 passed / 0 failed / 96 skipped / 10331 subtests** (1047 s, sha `5de82658`) → `state/empire-test-suite-receipt.json`. Pehli baar `tests/test_trading_registration_duty_gate.py` (13 tests) bhi isi suite mein chale.
+- **Gate sweep: 124 gates found — 88 PASS / 4 FAIL / 0 UNWIRED / 17 ELSEWHERE / 4 RETIRED / 11 TOOL** (`state/empire-gate-sweep.json`). Naya `trading_registration_duty_gate` **PASS**. Chaar FAIL wahi purane, sab owner/human ya freshness: `av_review_freshness_gate` (STALE_RECEIPTS_PRESENT), `ch2_review_board` (7 human checks), `channel_kit_lane_gate` (4 channel owner blockers), `storage_hygiene_gate` (suite ke `__pycache__` residue) — residue saaf karne ke baad gate **PASS**.
+- Registration gate: **46/46 registered + bounded, orphans 0, unregistered 0**. Roster: **322 roles, problems []**. Coverage: **367/367 covered**.
+- Sweep ke side-effect rewrites (workboard, dashboard, kit-source, FREE-TOOL-CHAINS, FULL-INVENTORY, premium-audit, capability-audit, dependency-baseline, free-tool-fallback) **revert** kiye — sirf is run ke files commit hue.

@@ -154,15 +154,17 @@ def render() -> str:
         workforce = [f"- workforce counts unreadable: {type(exc).__name__}"]
     out += [
         "",
-        "## Handoff — 4 chats, one scope each (as of 2026-12-25; detail in `docs/EMPIRE-AUDIT-STATUS.md` §9.24)",
+        "## Handoff — 4 chats, one scope each (as of 2026-12-26; detail in `docs/EMPIRE-AUDIT-STATUS.md` §9.24–§9.25)",
         "",
         "- **Chat 1 · Agents** — registry/roster/duties. PR #881 (`d8b6d004`), agent pending NONE. "
         "322 roster roles, 200 workforce, 46 named channel agents (6 managers + 40 workers) all registered and bounded.",
         "- **Chat 2 · Repo** — repo shift + CI/merge. §9.14, Gate A 6/6, 28 media of which 14 shifted; "
         "60 heavy tracked files (249.9 MB) hashed in `state/repo-heavy-asset-manifest-20261225.json`. "
-        "Pending: PR #899 CI + merge (owner), 14 media shift + delete GO (owner).",
+        "PR #899 is MERGED (be52ba48 on main, checked 2026-12-26) — the old 'pending merge' line is gone. "
+        "Pending: 14 media shift + delete GO (owner).",
         "- **Chat 3 · Video** — render/audio quality. PR #883 (`f48d7b76`), quality 93 passed, agent pending NONE. "
-        "Pending: PR #883 merge scope (owner).",
+        "Review verdict 2026-12-26: NOT merge-ready — 258 files / 45 commits, `scoped-target-metadata` FAILURE on "
+        "head `e81c0cb2`, base moved (mergeStateStatus DIRTY), publish lock still LOCKED. Owner next step: rebase or split.",
         "- **Chat 4 · Channels** — CH1–FB craft bar + lane gates. ch3 and Instagram 7/7 at bar; CH2 6/7 "
         "(only fps 60 missing, needs a ~2.3 h lane/CI rebuild); CH2 60 fps reel committed at 8.22 MB. "
         "Pending: 7 CH2 human review checks, CH3 independent fact-check, Instagram publisher binding, "
