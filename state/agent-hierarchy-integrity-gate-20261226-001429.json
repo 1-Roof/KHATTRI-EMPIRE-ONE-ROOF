@@ -1,0 +1,174 @@
+{
+  "controls": [
+    {
+      "detail": {
+        "canon_lock_present": true,
+        "owner_only_gates_recorded": true,
+        "role": "Sovereign Owner",
+        "truth": "L1 Sovereign Owner is the sole final authority; owner-only gates (real-money GO, publish flip, line progression) recorded in the hierarchy and enforced by the canon lock."
+      },
+      "gate_id": "level_1_owner_authority",
+      "ok": true
+    },
+    {
+      "detail": {
+        "authority_covers": [
+          "orchestration",
+          "gates",
+          "dedup",
+          "state",
+          "sync"
+        ],
+        "role": "One Roof Sovereign Core",
+        "truth": "L2 One Roof Core role + authority recorded (24/7 orchestration, fail-closed gates, dedup, state persistence, cross-channel sync)."
+      },
+      "gate_id": "level_2_one_roof_core",
+      "ok": true
+    },
+    {
+      "detail": {
+        "orchestrators": {
+          "content_pipeline_orchestrator": {
+            "impls": 8,
+            "missing": [],
+            "state": "LIVE"
+          },
+          "engineering_security_orchestrator": {
+            "impls": 5,
+            "missing": [],
+            "state": "LIVE"
+          },
+          "master_control_orchestrator": {
+            "impls": 3,
+            "missing": [],
+            "state": "LIVE"
+          },
+          "sovereign_council": {
+            "impls": 5,
+            "missing": [],
+            "state": "LIVE"
+          },
+          "trading_paper_orchestrator": {
+            "impls": 2,
+            "missing": [],
+            "state": "LIVE_PAPER_ONLY"
+          }
+        },
+        "sovereign_council_pillars": 5,
+        "truth": "All 5 L3 orchestrators present, each with real implementation files on disk; 5 sovereign-council pillars. Nothing skipped."
+      },
+      "gate_id": "level_3_orchestrators",
+      "ok": true
+    },
+    {
+      "detail": {
+        "by_lane": {
+          "ch1_unfortunately_human": 50,
+          "ch2_toonbaazi": 50,
+          "ch3_deeptrace": 50,
+          "facebook_video": 50,
+          "instagram_reels": 50,
+          "trading_desk": 72
+        },
+        "by_lane_sum": 322,
+        "by_orchestrator": {
+          "content_pipeline_orchestrator": 250,
+          "trading_paper_orchestrator": 72
+        },
+        "by_orchestrator_sum": 322,
+        "roster_roles_total": 322,
+        "target_roles_total": 322,
+        "truth": "L4: 322 roster roles = target 322; by_lane (6 lanes) + by_orchestrator (2) both reconcile to 322. Zero mismatch."
+      },
+      "gate_id": "level_4_specialists_total",
+      "ok": true
+    },
+    {
+      "detail": {
+        "actual_bounded": 89,
+        "actual_creative": 77,
+        "actual_runtime": 12,
+        "kami_fixed": "totals corrected: creative 22->77, bounded 34->89 (was stale)",
+        "totals_block": {
+          "agents": 89,
+          "agents_bounded_here": 89,
+          "creative_agents": 77,
+          "elastic_workforce_ceiling": 200,
+          "runtime_agents": 12,
+          "target_agents": 36
+        },
+        "truth": "Matrix totals match the ACTUAL agents list (runtime=12, creative=77, bounded=89, agents=89). The stale-total kami is fixed and proved."
+      },
+      "gate_id": "authority_totals_match",
+      "ok": true
+    },
+    {
+      "detail": {
+        "defined_tiers": [
+          "analyst",
+          "guard",
+          "lead",
+          "maker",
+          "operator",
+          "support",
+          "worker"
+        ],
+        "kami_fixed": "support + worker tiers added to the tiers dict (were used but undefined)",
+        "truth": "Every tier used by an agent is defined (7 tiers). The undefined-tier kami is fixed and proved.",
+        "undefined_tiers": [],
+        "used_tiers": {
+          "analyst": 2,
+          "guard": 7,
+          "lead": 8,
+          "maker": 15,
+          "operator": 8,
+          "support": 7,
+          "worker": 42
+        }
+      },
+      "gate_id": "all_tiers_defined",
+      "ok": true
+    },
+    {
+      "detail": {
+        "agents_checked": 89,
+        "deny_violations": [],
+        "forbidden_block_complete": true,
+        "truth": "NO agent holds publish/trade/spend/secrets=True across all 89 agents. Deny-only enforced; forbidden block complete."
+      },
+      "gate_id": "deny_only_no_violation",
+      "ok": true
+    },
+    {
+      "detail": {
+        "matrix_agents": 89,
+        "matrix_agents_not_in_registry": [],
+        "orphan_roles": [],
+        "registry_agents": 89,
+        "registry_agents_not_in_matrix": [],
+        "roster_roles_checked": 322,
+        "truth": "Every 322 roster role is bound (orchestrator+tier_ref+gates); the 89 named agents match registry<->matrix exactly. Zero orphan, zero mismatch."
+      },
+      "gate_id": "zero_orphan_zero_mismatch",
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "lane": "agents_master_brain_hierarchy",
+  "lead": "agent_hierarchy_integrity_gate",
+  "ok": true,
+  "run_at": "2026-12-26T00:14:29.465149+00:00",
+  "schema": "AGENT_HIERARCHY_INTEGRITY_GATE_V1",
+  "state": "AGENT_HIERARCHY_INTEGRITY_PROVED",
+  "summary": {
+    "controls_passed_count": 8,
+    "controls_total": 8,
+    "kamian_fixed": [
+      "stale authority totals (creative 22->77, bounded 34->89)",
+      "undefined tiers (support + worker added to tiers dict)"
+    ],
+    "ok": true,
+    "result": "AGENT_HIERARCHY_INTEGRITY_PROVED",
+    "truth": "Hierarchy integrity PROVED Level 1 to last level: L1 owner authority, L2 One Roof Core, all 5 L3 orchestrators with real implementations, L4 322 roles reconciled, authority totals match reality (89 agents), all 7 tiers defined, deny-only enforced (no publish/trade/spend/secrets), zero orphan zero mismatch. Two kami fixed and proved: stale totals + undefined tiers."
+  }
+}

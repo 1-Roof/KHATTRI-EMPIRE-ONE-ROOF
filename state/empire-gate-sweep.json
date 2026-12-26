@@ -1,9 +1,9 @@
 {
  "schema": "EMPIRE_GATE_SWEEP_V1",
- "generated_at_utc": "2026-12-25T23:55:43+00:00",
- "found": 125,
+ "generated_at_utc": "2026-12-26T00:15:24+00:00",
+ "found": 126,
  "counts": {
-  "PASS": 91,
+  "PASS": 92,
   "FAIL": 3,
   "UNWIRED": 0,
   "ELSEWHERE": 16,
@@ -15,19 +15,19 @@
   {
    "gate": "adhura_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.3,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
    "gate": "agent_authority_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
    "gate": "agent_brain_free_execution_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 1.4,
+   "seconds": 1.3,
    "proves": "Master Brain free-execution status proven HONEST: all 5 free providers probed (WIRED_NO_KEY, no key in env), keyless local runner (llama.cpp/Qwen) attempted with bounded probe to allowed hosts (TLS-blocked, recorded not faked), brain=WIRED_NOT_EXECUTING, free tier only, no credentials leaked",
    "verdict": "PASS"
   },
@@ -40,8 +40,15 @@
   {
    "gate": "agent_handoff_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.3,
+   "seconds": 0.2,
    "proves": "one canonical handoff overwritten in place in docs/EMPIRE-AUDIT-STATUS.md; no duplicate status file; content from verified state; publish OFF; 4->3->2 chat map",
+   "verdict": "PASS"
+  },
+  {
+   "gate": "agent_hierarchy_integrity_gate",
+   "lane": "SHARED_ONE_ROOF",
+   "seconds": 0.1,
+   "proves": "Agent hierarchy integrity PROVED Level 1 to last level: L1 owner authority, L2 One Roof Core, all 5 L3 orchestrators with real implementations, L4 322 roles reconciled, authority totals match reality (89 agents), all 7 tiers defined, deny-only enforced, zero orphan zero mismatch. Two kami fixed: stale totals + undefined tiers",
    "verdict": "PASS"
   },
   {
@@ -54,14 +61,14 @@
   {
    "gate": "agent_trading_registration_duties_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "proves": "Trading-platform registration duties PROVED from evidence: 72 trading roles registered+bound, all 9 gates bound to real enforcement, receipt sources exist, paper-only lock (REAL_MONEY_ORDER_PATH_EXISTS=False) deny-only authority, market warehouse registered+accumulating, real money owner-gated no in-repo creds, zero orphan, tiers wired",
    "verdict": "PASS"
   },
   {
    "gate": "agent_zero_leak_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 23.4,
+   "seconds": 22.7,
    "proves": "no personal data/credentials/private-accounting/private-Drive content public; public side copy-resistant (PolyForm Strict); test vectors proven as detection proof, not leaks; private creative media gap reported fail-closed with owner-gated blocker",
    "verdict": "FAIL",
    "reason": "--record exit=1: drive_private_not_committed: {\"vault_credential_files_tracked\": [], \"private_accounting_files_tracked\": [], \"vault_content_clean\": true, \"private_creative_media_tracked\": [\"ch3/production/rendered/CH3-DAILY-LATEST.mp4\", \"facebook/production/rendered/FB-FIRST-POST.mp4\",",
@@ -77,7 +84,7 @@
   {
    "gate": "animatic_qc_review_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
@@ -179,13 +186,13 @@
   {
    "gate": "ch1_v10_package_gate",
    "lane": "CH1_UNFORTUNATELY_HUMAN",
-   "seconds": 0.2,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
    "gate": "ch2_automated_animatic_qc",
    "lane": "CH2_TOONBAAZI",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -198,7 +205,7 @@
   {
    "gate": "ch2_prevoice_board_gate",
    "lane": "CH2_TOONBAAZI",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -280,7 +287,7 @@
   {
    "gate": "channel_kit_lane_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.4,
+   "seconds": 0.5,
    "verdict": "FAIL",
    "reason": "--channel CH2 exit=0: BLOCKED_PRODUCTION_NOT_READY | --channel CH3 exit=0: BLOCKED_INDEPENDENT_FACT_CHECK | --channel Instagram exit=0: BLOCKED_PUBLISHER_BINDING_OR_AUTHORIZATION | --channel Facebook exit=0: BLOCKED_NO_VERIFIED_CH2_RELEASE",
    "maker": "one_roof_core",
@@ -307,7 +314,7 @@
   {
    "gate": "creative_lineage_preflight",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -337,7 +344,7 @@
   {
    "gate": "disaster_recovery_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
@@ -349,19 +356,19 @@
   {
    "gate": "empire_10x_quality_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
    "gate": "empire_capability_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 12.3,
+   "seconds": 11.6,
    "verdict": "PASS"
   },
   {
    "gate": "empire_direction_validator",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -439,7 +446,7 @@
   {
    "gate": "free_local_preflight",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 31.7,
+   "seconds": 30.8,
    "verdict": "PASS"
   },
   {
@@ -457,7 +464,7 @@
   {
    "gate": "hygiene_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -523,7 +530,7 @@
   {
    "gate": "overall_empire_score",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 52.3,
+   "seconds": 52.0,
    "verdict": "PASS"
   },
   {
@@ -541,38 +548,38 @@
   {
    "gate": "owner_priority_loyalty_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
    "gate": "owner_publish_lock",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.3,
+   "seconds": 0.2,
    "proves": "publishing is refused on all five lanes",
    "verdict": "PASS"
   },
   {
    "gate": "packaging_preflight",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
    "gate": "pillar_security_contract_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
    "gate": "platform_policy_review_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.2,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
    "gate": "pre_ch2_line_gate",
    "lane": "CH2_TOONBAAZI",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -584,19 +591,19 @@
   {
    "gate": "production_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.2,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
    "gate": "publish_exposure_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
    "gate": "publish_gate_drift_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 2.9,
+   "seconds": 2.7,
    "verdict": "PASS"
   },
   {
@@ -662,13 +669,13 @@
   {
    "gate": "season2_treatment_lock",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
    "gate": "season_evolution_lock",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -686,13 +693,13 @@
   {
    "gate": "series_blueprint_score",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
    "gate": "snapshot_budget_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.2,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -710,19 +717,19 @@
   {
    "gate": "strict_line_progression_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
    "gate": "supreme_v1_system_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.3,
    "verdict": "PASS"
   },
   {
    "gate": "table_read_review_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
@@ -734,7 +741,7 @@
   {
    "gate": "toonbaazi_channel_lock",
    "lane": "CH2_TOONBAAZI",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -746,7 +753,7 @@
   {
    "gate": "ultimate_workboard_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 1.7,
+   "seconds": 2.2,
    "verdict": "PASS"
   },
   {

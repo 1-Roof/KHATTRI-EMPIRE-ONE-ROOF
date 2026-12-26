@@ -99,6 +99,11 @@
     ]
    ]
   },
+    "agent_hierarchy_integrity_gate": {
+      "kind": "run",
+      "args": [["--record"]],
+      "proves": "Agent hierarchy integrity PROVED Level 1 to last level: L1 owner authority, L2 One Roof Core, all 5 L3 orchestrators with real implementations, L4 322 roles reconciled, authority totals match reality (89 agents), all 7 tiers defined, deny-only enforced, zero orphan zero mismatch. Two kami fixed: stale totals + undefined tiers"
+    },
     "agent_trading_registration_duties_gate": {
       "kind": "run",
       "args": [["--record"]],

@@ -18,7 +18,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 |---|------|--------|----------|
 | --1 | Quality bars and minimum standards | PRESENT_UNVERIFIED | matched 9x e.g. empire_capability_audit.py:116 |
 | --2 | Quality and capability tiers | PRESENT_UNVERIFIED | exists: config/ultimate-extreme-god-tier.json |
-| --3 | Production, review, publishing gates | WORKING | 74 gate/lock modules present incl. quality_mandate_gate, publish_lock_publisher |
+| --3 | Production, review, publishing gates | WORKING | 75 gate/lock modules present incl. quality_mandate_gate, publish_lock_publisher |
 | --4 | Guards against unsafe actions | PARTIAL | pytest tests/test_agents_and_tools_mandate.py: no tests ran in 0.00s |
 | --5 | Publishing, trading, security locks | PARTIAL | publish-lock field locked=None; trading_stance paper-only + owner_go gate present |
 | --6 | Owner rules and channel-specific directions | PRESENT_UNVERIFIED | exists: docs/OWNER-COMPLETE-DIRECTION-2026-12-20.md |
@@ -62,7 +62,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --44 | Least-privilege access | PRESENT_UNVERIFIED | exists: config/owner-publish-lock.json |
 | --45 | Intended-use licence verification | PRESENT_UNVERIFIED | exists: docs/rights/canon.md |
 | --46 | Asset source and rights provenance | PRESENT_UNVERIFIED | exists: docs/rights/ |
-| --47 | Version history and preservation | WORKING | git history intact: bf401095 chore(evidence): stage deletion of superseded agent gate evidence files |
+| --47 | Version history and preservation | WORKING | git history intact: cc6cac66 chore(evidence): stage deletion of superseded agent gate evidence files |
 | --48 | Protection of approved originals | PRESENT_UNVERIFIED | matched 19x e.g. autocut.py:60 |
 | --49 | Copy-based creative work | PRESENT_UNVERIFIED | matched 7x e.g. ch1_ep001_probe.py:2 |
 | --50 | Detection of character/direction drift | PARTIAL | 5 drift/continuity modules; behavioral detection depth UNVERIFIED (T3 lesson applies) |
@@ -104,7 +104,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --11 | Timeouts for hanging actions | PRESENT_UNVERIFIED | matched 398x e.g. archive_provenance_gate.py:25 |
 | --12 | Safe cancellation/cleanup of interrupted work | PRESENT_UNVERIFIED | matched 147x e.g. analytics_import.py:151 |
 | --13 | Checkpoints for long work to resume | PARTIAL | audio bed cached pre-encode in rig; frame-level checkpointing not implemented (render restart = full re-run) |
-| --14 | Controlled concurrency | PRESENT_UNVERIFIED | matched 1920x e.g. agent_authority_gate.py:5 |
+| --14 | Controlled concurrency | PRESENT_UNVERIFIED | matched 1931x e.g. agent_authority_gate.py:5 |
 | --15 | Resource limits | PRESENT_UNVERIFIED | exists: config/owner-intervention-budget.json |
 | --16 | Detection of partial/corrupt outputs | PARTIAL | decode-verification step used on every delivery encode (v23/v3/v4 deliveries all decode-verified before upload) |
 | --17 | Safe handling of service/network failures | PRESENT_UNVERIFIED | matched 80x e.g. autonomy_control_gate.py:66 |
@@ -118,7 +118,7 @@ Probe-based; presence != working; missing evidence = UNVERIFIED/BLOCKED.
 | --25 | Avoidance of endless retries/duplicate uploads/notifications | PRESENT_UNVERIFIED | matched 28x e.g. ch1_telegram_unlist_gate.py:109 |
 | --26 | Impact analysis before shared-system changes | PRESENT_UNVERIFIED | matched 12x e.g. build_ch3_nasa_free.py:34 |
 | --27 | Compatibility checks for channels/dependencies | WORKING | agent_guard registry/kit-sync compatibility tests: 5 passed |
-| --28 | Tests for changed + related paths | PARTIAL | pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.34s |
+| --28 | Tests for changed + related paths | PARTIAL | pytest tests/test_agent_guard.py: 5 failed, 5 passed, 46 subtests passed in 0.22s |
 | --29 | Reversible changes / verified rollback | WORKING | all work committed per-change on session branch (rebase+push verified each turn); copies rule protects originals |
 | --30 | Staged/limited-scope rollout | PRESENT_UNVERIFIED | matched 194x e.g. agent_guard.py:19 |
 | --31 | Verification after deployment | PARTIAL | pytest tests/test_chhota_clean_verify.py: no tests ran in 0.00s |

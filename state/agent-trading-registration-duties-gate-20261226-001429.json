@@ -1,0 +1,178 @@
+{
+  "controls": [
+    {
+      "detail": {
+        "active": 72,
+        "no_gates": [],
+        "no_orchestrator": [],
+        "no_tier_ref": [],
+        "orchestrator_all": "trading_paper_orchestrator",
+        "target_trading_roles": 72,
+        "trading_roles_total": 72
+      },
+      "gate_id": "trading_roles_registered",
+      "ok": true
+    },
+    {
+      "detail": {
+        "enforcement": {
+          "canon_l0_real_money_lock": {
+            "exists": true,
+            "kind": "lock",
+            "target": "scripts/trading_paper_desk.py#REAL_MONEY_ORDER_PATH_EXISTS=False"
+          },
+          "ci_secret_scan": {
+            "exists": true,
+            "kind": "workflow",
+            "target": ".github/workflows/control-plane.yml"
+          },
+          "owner_authorized_name_fence_exceptions_only": {
+            "exists": true,
+            "kind": "script",
+            "target": "scripts/scoped_pr_validation.py"
+          },
+          "paper_read_only_no_order_path": {
+            "exists": true,
+            "kind": "lock",
+            "target": "scripts/trading_paper_desk.py#REAL_MONEY_ORDER_PATH_EXISTS=False"
+          },
+          "premium_100_output_checklist": {
+            "exists": true,
+            "kind": "script",
+            "target": "scripts/empire_premium_grade_gate.py"
+          },
+          "public_surface_scan": {
+            "exists": true,
+            "kind": "script",
+            "target": "scripts/public_surface_scan.py"
+          },
+          "scoped_pr_validation": {
+            "exists": true,
+            "kind": "script",
+            "target": "scripts/scoped_pr_validation.py"
+          },
+          "universal_bans": {
+            "exists": true,
+            "kind": "policy_enforced",
+            "target": "config/platform-plan-mapping.json#universal_bans"
+          },
+          "visible_text_ai_ban": {
+            "exists": true,
+            "kind": "script",
+            "target": "scripts/visible_text_ai_ban.py"
+          }
+        },
+        "gates_expected": [
+          "canon_l0_real_money_lock",
+          "ci_secret_scan",
+          "owner_authorized_name_fence_exceptions_only",
+          "paper_read_only_no_order_path",
+          "premium_100_output_checklist",
+          "public_surface_scan",
+          "scoped_pr_validation",
+          "universal_bans",
+          "visible_text_ai_ban"
+        ],
+        "gates_missing_on_roles": [],
+        "truth": "All 9 trading gates are present on trading roles AND bound to real enforcement (script/CI workflow/policy-enforced-by-checklist/lock). No phantom gate."
+      },
+      "gate_id": "gates_bound_to_enforcement",
+      "ok": true
+    },
+    {
+      "detail": {
+        "receipt_sources": {
+          "state/market-warehouse.jsonl": {
+            "bytes": 499213,
+            "exists": true
+          },
+          "state/trading-go-ping.json": {
+            "bytes": 55,
+            "exists": true
+          },
+          "state/trading-paper-ledger.jsonl": {
+            "bytes": 4493,
+            "exists": true
+          },
+          "state/trading-paper-monitor.json": {
+            "bytes": 3806,
+            "exists": true
+          }
+        },
+        "truth": "Every trading receipt-source file exists on disk."
+      },
+      "gate_id": "receipt_sources_exist",
+      "ok": true
+    },
+    {
+      "detail": {
+        "deny_only_limits": [
+          "no_delete_authority",
+          "no_money_or_trading_authority",
+          "no_publish_authority",
+          "no_real_money_authority",
+          "no_self_approval",
+          "no_self_modify_or_auto_merge"
+        ],
+        "real_money_order_path_exists_false": true,
+        "roles_missing_deny_limits": [],
+        "truth": "Trading is paper-only: REAL_MONEY_ORDER_PATH_EXISTS=False, no order path, every trading role carries the deny-only authority limits."
+      },
+      "gate_id": "paper_only_lock",
+      "ok": true
+    },
+    {
+      "detail": {
+        "sync_script_wired": true,
+        "truth": "Market-data warehouse registered and accumulating (rows > 0); sync script wired for the 1000-OOS / 50-forward verification target.",
+        "verification_target": "1000 OOS + 50 forward closes",
+        "warehouse_exists": true,
+        "warehouse_rows": 3491
+      },
+      "gate_id": "market_warehouse_registered",
+      "ok": true
+    },
+    {
+      "detail": {
+        "canon_l0_real_money_lock_present": true,
+        "in_repo_credential_account_files": [],
+        "owner_gated_next_step": "Owner-only: real-money trading requires the owner's separate explicit GO (canon L0 lock). No live trading account or credential exists in-repo by design. Next step: owner grants a separate real-money GO in a reviewed change before any live account is considered; agents do not create or invent credentials/accounts.",
+        "truth": "Real money is OWNER-GATED (canon L0 lock); no in-repo credential or account exists (honest, not invented). Exact next step recorded."
+      },
+      "gate_id": "owner_gated_real_money",
+      "ok": true
+    },
+    {
+      "detail": {
+        "roles_missing_plan_bar_receipt": [],
+        "roles_with_nonexistent_receipt_source": [],
+        "truth": "Every trading role has a plan_kaam, bar, and receipt_source; receipt sources resolve to real files. Zero orphan duties."
+      },
+      "gate_id": "duties_zero_orphan",
+      "ok": true
+    },
+    {
+      "detail": {
+        "roles_tier_ref_mismatch": [],
+        "truth": "Every trading role's tier_ref resolves to the universal tier ladder; tiers wired, zero mismatch.",
+        "universal_tier_ladder_keys": "unknown"
+      },
+      "gate_id": "tiers_wired",
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "lane": "trading_platform_registration",
+  "lead": "agent_trading_registration_duties_gate",
+  "ok": true,
+  "run_at": "2026-12-26T00:14:29.513727+00:00",
+  "schema": "AGENT_TRADING_REGISTRATION_DUTIES_GATE_V1",
+  "state": "TRADING_REGISTRATION_DUTIES_PROVED",
+  "summary": {
+    "controls_passed_count": 8,
+    "controls_total": 8,
+    "ok": true,
+    "result": "TRADING_REGISTRATION_DUTIES_PROVED",
+    "truth": "Trading-platform registration duties PROVED from evidence: 72 trading roles registered and bound, all 9 gates bound to real enforcement, every receipt source exists, paper-only lock (REAL_MONEY_ORDER_PATH_EXISTS=False) with deny-only authority, market warehouse registered and accumulating, real money owner-gated (no in-repo credentials/accounts), zero orphan duties, tiers wired zero mismatch."
+  }
+}
