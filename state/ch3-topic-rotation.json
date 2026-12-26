@@ -1,7 +1,7 @@
 {
   "schema": "CH3_TOPIC_ROTATION_V1",
-  "edition_index": 104,
-  "last_url": "https://phys.org/news/2026-12-china-delayed-uncrewed-moon-mission.html",
+  "edition_index": 105,
+  "last_url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
   "used_urls": [
     "https://science.nasa.gov/image-article/apod-2011-october-8-messengers-first-day-2/",
     "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o?at_medium=RSS&at_campaign=rss",
@@ -107,8 +107,9 @@
     "https://phys.org/news/2026-12-asteroid-samples-earth-mercury-outer.html",
     "https://phys.org/news/2026-12-early-universe-machines-theoretical.html",
     "https://phys.org/news/2026-12-intensely-star-galaxies-universe-billion.html",
-    "https://phys.org/news/2026-12-china-delayed-uncrewed-moon-mission.html"
+    "https://phys.org/news/2026-12-china-delayed-uncrewed-moon-mission.html",
+    "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond"
   ],
-  "updated_at": "2026-12-26T01:49:55+00:00",
+  "updated_at": "2026-12-26T09:55:45+00:00",
   "last_theme": "space"
 }

@@ -6,7 +6,7 @@
     {
       "signal_id": "4201cb4a58b5-1",
       "topic": "Gaia unveils two-billion-star map of our galaxy and beyond #Shorts",
-      "observed_at_utc": "2026-12-26T06:22:43+00:00",
+      "observed_at_utc": "2026-12-26T09:55:45+00:00",
       "source_url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "4201cb4a58b51baaa7dff0708248acfb847604dd357185260d4590aea2b9deb2",
@@ -28,7 +28,7 @@
       "source_url": "https://science.nasa.gov/image-article/apod-2026-december-23-the-missing-corpse-in-snr-g156-25-7/",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "c013e8ab915ff8397e4acd9781a1175894a32315e45b2a4ffbb347d78f2c8e39",
-      "evidence_state": "hash_bound_snapshot"
+      "evidence_state": "stale_freshness_window_passed"
     },
     {
       "signal_id": "0e44baed4225-1",
