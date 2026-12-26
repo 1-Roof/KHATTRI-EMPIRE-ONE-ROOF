@@ -44,7 +44,19 @@ def main():
         from ch1_owner_receipt_gate import evaluate as receipt_evaluate
     receipt, receipt_fail = receipt_evaluate(ROOT)
     ch1_score = by_name.get("CH1 Owner Control", {}).get("score")
-    if ch1_score != 47 and not (ch1_score == 83 and not receipt_fail and receipt.get("state") == "VERIFIED_READ_ONLY_OWNER_CONTROL"):
+    # The honest unverified CH1 score is the live status-breakdown percentage
+    # (the same source the workboard builder uses), not the pre-purge frozen
+    # 47. The verified 83 branch is unchanged. A missing or invalid breakdown
+    # fails closed instead of falling back to any constant.
+    try:
+        _status = json.loads((ROOT / "reports/ultimate-status.json").read_text(encoding="utf-8"))
+        _ch1 = _status["mission_breakdown"]["ch1"]
+        live_ch1 = round(100 * _ch1["earned"] / _ch1["possible"])
+    except (OSError, ValueError, KeyError, TypeError, ZeroDivisionError):
+        live_ch1 = None
+    if live_ch1 is None:
+        failures.append("CH1 readiness unverifiable: live status breakdown unavailable")
+    elif ch1_score != live_ch1 and not (ch1_score == 83 and not receipt_fail and receipt.get("state") == "VERIFIED_READ_ONLY_OWNER_CONTROL"):
         failures.append("CH1 readiness was inflated")
     if by_name.get("Rights and Security", {}).get("score") is not None:
         failures.append("rights clearance was fabricated")

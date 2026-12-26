@@ -1632,3 +1632,14 @@ Result: **hold** — aage koi delete nahi jab tak B-definition + PR merge owner 
 - Tar sha256 `52aef2f7…bc74` (§9.11 chain) + restore-check 0/81 mismatch pehle verified. **Koi file khoyi nahi**: 81 files (75 purged + 6 kept-bound) dono clouds par preserved.
 
 **4) Archive chats:** sirf Empire-related handoffs is doc mein hain (§9.5–9.13 chain); beech wali unrelated archive entries is run mein nahi li gayin, chats merge nahi kiye gaye. Baaki pending wahi owner-gated list (§9.10). Publish OFF.
+
+### 9.14 Post-purge full-suite end-to-end confirmation (2026-12-25)
+
+**Kaam:** purge fallout (`b641f2d9`) ke baad ab tak sirf spot reruns hue the — is run mein poora suite (384 test files) end-to-end chalaya, ek hi baar mein.
+
+**Pehli run (adhura env):** 5222 passed, 15 failed, 125 skipped, 137 errors. Classification: 137 errors + 11 failures sirf missing environment the — reset venv mein `pyyaml` (collection error) aur `imageio_ffmpeg`/`ffmpeg` nahi the. Env pura kiya (pip: pyyaml, imageio-ffmpeg; ffmpeg exe PATH par) — saare env wale failures/errors gayab, `test_empire_auto_updater` bhi pass (wahi env-dependent tha).
+
+**Sirf 3 genuine failures bache — `test_pre_ch2_line_gate`:** Root cause: `scripts/pre_ch2_line_gate.py` purane frozen CH1 score **47** ko hi honest-unverified maanta tha, lekin skeleton wave-2 (`b641f2d9`) ne builder ka frozen-47 override hata diya tha to board ka CH1 score builder ke live source (`reports/ultimate-status.json` mission_breakdown: **0/30**) se aata hai — gate use jhoothe "CH1 readiness was inflated" se fail kar raha tha.
+**Fix (sakhti barkarar, kamzor nahi):** gate ab expected unverified score builder ke hi source se derive karta hai (live breakdown %); verified **83** branch waise hi hai; breakdown missing/invalid ho to fail-closed ("unverifiable"). Test bhi live % derive karke assert karta hai (koi hardcoded constant nahi). **Negative proof:** bina receipt board score 83 → gate rc1 `CH1 readiness was inflated` ✓ — upar ki taraf inflation ab bhi pakdi jati hai.
+
+**Final full run (pure env): EXIT 0 — 5489 passed, 103 skipped, 3 xfailed, 10123 subtests passed (18m11s), 0 failed, 0 errors.** Post-purge full suite ab end-to-end green record hai; optional bg confirmation pending khatm. Publish OFF unchanged.
