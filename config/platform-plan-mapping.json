@@ -205,7 +205,7 @@
       "plan": {
         "kaam": "Coordinated research, strategies, market monitoring, risk checks, paper ledger aur journal",
         "gate": "Paper/read-only lock -> risk checks -> monitoring -> verified reporting",
-        "agent_work": "72 trading roles target; existing duties aur safeguards reuse (322 roles = target architecture only)"
+        "agent_work": "72 trading roles registered in roster (target 72/72, paper-only); duties aur safeguards reuse — Canon L0 locked, real-money orders owner GO only"
       },
       "bars": {
         "platform_bar": "Strong research, risk, security, testing aur honest simulated reporting",

@@ -103,10 +103,10 @@
       "agents": 72,
       "scripts_tests": "5+ trading scripts / 4+ test files + trading_paper_desk 12/12",
       "training_sops": [
-        "config/trading_canon.json",
-        "state/trading-master-do-dont.jsonl",
-        "delta_lab.json strategies",
-        "TRADING-MISSION-HUB (Drive, v15)"
+        "Drive TRADING-CANON-SHA256SUMS-2026-12-19 + TRADING-CANON-trading_paper_desk-2026-12-19.py (Drive canon docs, 2026-12-19)",
+        "config/canon-execution-lock.json (trading lock) + config/platform-plan-mapping.json#platforms.TRADING",
+        "delta_lab.json strategies (Drive file, 2026-11-30)",
+        "TRADING-MISSION-HUB (Drive doc, modified 2026-12-19)"
       ],
       "security_guard": "canon_l0_real_money_lock + risk_ladder + no_real_money_authority",
       "data_guard": "PRIVATE-DELTA backups (B3+B4, sha-verified) + code private",
@@ -212,7 +212,7 @@
       "agents": "alert dispatcher",
       "scripts_tests": "ch1/ch2 telegram gates + telegram connector (plain-text fallback proven)",
       "training_sops": [
-        "docs/TRADING-READINESS-MISSION-1000-OOS-50-FORWARD.md"
+        "state/trading-paper-monitor.json (readiness-line source) + config/platform-plan-mapping.json#platforms.TRADING"
       ],
       "security_guard": "telegram gates (publish + unlist)",
       "data_guard": "no secrets in messages; no credential echo",

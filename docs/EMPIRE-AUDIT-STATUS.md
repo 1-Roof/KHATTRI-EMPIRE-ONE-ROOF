@@ -1643,3 +1643,28 @@ Result: **hold** — aage koi delete nahi jab tak B-definition + PR merge owner 
 **Fix (sakhti barkarar, kamzor nahi):** gate ab expected unverified score builder ke hi source se derive karta hai (live breakdown %); verified **83** branch waise hi hai; breakdown missing/invalid ho to fail-closed ("unverifiable"). Test bhi live % derive karke assert karta hai (koi hardcoded constant nahi). **Negative proof:** bina receipt board score 83 → gate rc1 `CH1 readiness was inflated` ✓ — upar ki taraf inflation ab bhi pakdi jati hai.
 
 **Final full run (pure env): EXIT 0 — 5489 passed, 103 skipped, 3 xfailed, 10123 subtests passed (18m11s), 0 failed, 0 errors.** Post-purge full suite ab end-to-end green record hai; optional bg confirmation pending khatm. Publish OFF unchanged.
+
+### 9.15 Trading-platform registrations — evidence verification + kamiyan fixed (2026-12-25)
+
+**Scope:** TRADING platform registration + trading_desk ke 72 roster roles. Publish OFF, paper-only, real-money Canon L0 locked — is run mein koi external account/credential invent ya claim nahi kiya gaya.
+
+**Verified (evidence se):**
+- **Platform registration (1/1):** `config/platform-plan-mapping.json#platforms.TRADING` field-complete hai — plan.kaam/gate/agent_work, bars.platform_bar + 4 bans, tiers (Canon L0 locked), references, status, pending_work, enforcement evidence **3/3 files exist** (scoped_pr_validation, trading_paper_desk, uska test). Duty/bar text roster se exact match.
+- **Roster roles 72/72:** har role mein duty (plan_kaam), 9 gates, tier_ref (`universal.tier_ladder`, target exist), bar, 6 authority limits (no_real_money_authority + no_money_or_trading_authority samet, roster deny_only list se exact) — missing **0**.
+- **Pods vs target architecture:** market_data 12 / quant 18 / risk 12 / paper 12 / performance 10 / compliance 8 = **72, target se exact match, mismatch 0**.
+- **Orchestrator:** hierarchy level_3 `trading_paper_orchestrator` LIVE_PAPER_ONLY, implementations 2/2 exist. **Manager:** channel teams `trading_desk_manager` duty present, live_artifacts 3/3 exist.
+- **Gates 9/9 canonical homes:** canon_l0_real_money_lock (canon-execution-lock + `trading_lock` job, non-ch1 workflow, empty permissions), ci_secret_scan (ci_artifact_secret_gate), name_fence exceptions (scoped_pr FORBIDDEN_NAMES), paper_read_only_no_order_path (desk mein order path nahi + monitor places_no_orders), premium_100 (final_output_checklist), public_surface_scan (boundary audit), scoped_pr_validation, universal_bans (mapping universal), visible_text_ai_ban (premium/FB gates).
+- **Receipt:** `state/trading-paper-monitor.json` fresh 2026-12-25 — paper_only:true, places_no_orders:true, real_money_authorized:false, status ok (^GSPC, 251 bars). Global deny bhi: agent-registry `agent_money_or_trading_permission: false`.
+
+**Kamiyan fixed (3, in-repo):**
+1. Army registry trading_desk SOPs dangling the — `config/trading_canon.json` aur `state/trading-master-do-dont.jsonl` kabhi exist nahi kiye (git history all-refs khaali; Drive search mein bhi nahi mile). Drive-verified homes lagaye: TRADING-CANON docs (2026-12-19), delta_lab.json (Drive, 2026-11-30), TRADING-MISSION-HUB (Drive doc, modified 2026-12-19) + canon-lock/platform refs.
+2. telegram_alerts SOP `docs/TRADING-READINESS-MISSION-1000-OOS-50-FORWARD.md` dangling (kabhi exist nahi) → monitor + platform-mapping refs.
+3. TRADING agent_work `(322 roles = target architecture only)` roster totals (target 322 = roster 322) se mismatch → "registered in roster (target 72/72, paper-only)" wording. Dangling refs ab **0**.
+
+**Owner-gated (exact next steps, kuch invent nahi):**
+1. **Delta real account** — owner KYC registration + separate explicit GO; credentials repo mein kabhi nahi aayenge (GO ke baad env-secret path). Next: owner account khole + GO de.
+2. **Binance real account + GO** — same process.
+3. **Canon L0 unlock** — owner GO bina nahi; `trading_lock` job empty-permissions hi rahega.
+4. **Paper bars pending** — 1000 OOS closes / 50 forward closes / 14-day track abhi met NAHI (evidence: 251 bars) — koi verified claim nahi kiya.
+
+**Gates:** trading+roster+registry+platform set **130 passed / 784 subtests**; scoped-PR + public-surface **36 passed / 595 subtests**. Publish OFF unchanged.
