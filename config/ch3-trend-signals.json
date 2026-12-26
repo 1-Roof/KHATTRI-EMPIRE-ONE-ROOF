@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "8ff833074bdb-1",
-      "topic": "Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup #Shorts",
-      "observed_at_utc": "2026-12-26T15:40:21+00:00",
-      "source_url": "https://www.space.com/stargazing/dont-miss-the-moon-jupiter-and-mars-complete-a-stunning-celestial-lineup-on-dec-26-27",
+      "signal_id": "fb1eb124eecc-1",
+      "topic": "January full moon 2027: When, where and how to see the Wolf Moon #Shorts",
+      "observed_at_utc": "2026-12-26T17:40:09+00:00",
+      "source_url": "https://www.space.com/stargazing/january-full-moon-2027-when-where-and-how-to-see-the-wolf-moon",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "8ff833074bdbd685a5e634b32fcd4a78e1bd0978f2f1a48afbeb9b99bc1b8566",
+      "snapshot_sha256": "fb1eb124eecc7774311a46150b92682b68a53fc8fe392dcd1eabc52971dd8066",
       "evidence_state": "hash_bound_snapshot"
     },
     {
