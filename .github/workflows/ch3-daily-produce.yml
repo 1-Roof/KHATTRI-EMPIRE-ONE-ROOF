@@ -187,6 +187,18 @@ jobs:
         if: steps.gates.outputs.ready == 'true'
         run: python3 -B scripts/ch3_nasa_ban_gate.py
 
+      - name: Fetch the painted plate library from private Drive (md5-verified)
+        if: steps.gates.outputs.ready == 'true'
+        env:
+          GOOGLE_DRIVE_SA_JSON: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
+          DRIVE_OAUTH_TOKEN: ${{ secrets.DRIVE_OAUTH_TOKEN }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet --disable-pip-version-check "cryptography>=42"
+          python3 -B scripts/drive_media_fetch.py --file skeleton-tracked-media-20261225.tar.gz=.skeleton-media.tar.gz
+          tar -xzf .skeleton-media.tar.gz -C . ch3/assets/plates/climate_ocean.jpg ch3/assets/plates/data_desk.jpg ch3/assets/plates/earth_orbit.jpg ch3/assets/plates/galaxy.jpg ch3/assets/plates/mars.jpg ch3/assets/plates/mission_control.jpg ch3/assets/plates/moon_base.jpg ch3/assets/plates/rocket_launch.jpg ch3/assets/plates/science_lab.jpg ch3/assets/plates/server_room.jpg
+
       - name: Auto-wire Free GPU Bridge for CH3 frames (falls back to 10x CPU Forensic Cinema)
         if: steps.gates.outputs.ready == 'true'
         env:

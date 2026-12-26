@@ -1147,17 +1147,7 @@ class ScopedMetadataTests(unittest.TestCase):
         }
         expected_changes |= {
             # Bootstrap #800: CH3 plates, CH2 mouth rig, A/V gate, Instagram topics.
-            'ch3/assets/plates/climate_ocean.jpg',
-            'ch3/assets/plates/data_desk.jpg',
-            'ch3/assets/plates/earth_orbit.jpg',
-            'ch3/assets/plates/galaxy.jpg',
-            'ch3/assets/plates/mars.jpg',
-            'ch3/assets/plates/mission_control.jpg',
-            'ch3/assets/plates/moon_base.jpg',
             'ch3/assets/plates/plates.json',
-            'ch3/assets/plates/rocket_launch.jpg',
-            'ch3/assets/plates/science_lab.jpg',
-            'ch3/assets/plates/server_room.jpg',
             'config/channel-agent-teams.json',
             'config/instagram-memory-flix-topics.json',
             'docs/STYLE-REF-LEARNINGS.md',
@@ -2419,6 +2409,16 @@ class ScopedMetadataTests(unittest.TestCase):
             'toonbaazi/production/episodes/tb-s01e01/voice-references/KHATTRI-voice25-locked.mp3',
             'toonbaazi/production/episodes/tb-s01e01/voice-references/PROFESSOR-voice08-locked.mp3',
             'toonbaazi/production/episodes/tb-s01e01/voice-references/ROCKY-voice55-locked.mp3',
+            'ch3/assets/plates/climate_ocean.jpg',
+            'ch3/assets/plates/data_desk.jpg',
+            'ch3/assets/plates/earth_orbit.jpg',
+            'ch3/assets/plates/galaxy.jpg',
+            'ch3/assets/plates/mars.jpg',
+            'ch3/assets/plates/mission_control.jpg',
+            'ch3/assets/plates/moon_base.jpg',
+            'ch3/assets/plates/rocket_launch.jpg',
+            'ch3/assets/plates/science_lab.jpg',
+            'ch3/assets/plates/server_room.jpg',
         }))
         # GitHub pages changed files at PAGE_SIZE, so a bootstrap over 100 paths must
         # be served in pages here too; a single oversized page is itself refused.
