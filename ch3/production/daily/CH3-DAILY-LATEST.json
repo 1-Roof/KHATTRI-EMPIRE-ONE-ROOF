@@ -1,42 +1,42 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "4201cb4a58b5",
-  "edition_index": 105,
-  "title": "Gaia unveils two-billion-star map of our galaxy and beyond #Shorts",
-  "source_headline": "Gaia unveils two-billion-star map of our galaxy and beyond",
+  "topic_id": "b42a65df012d",
+  "edition_index": 106,
+  "title": "Watch live: Gaia releases its largest-ever goldmine of cosmic data #Shorts",
+  "source_headline": "Watch live: Gaia releases its largest-ever goldmine of cosmic data",
   "source_domain": "ESA.INT",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-26T09:55:45+00:00",
+  "generated_at": "2026-12-26T10:39:06+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "If you could drift past Earth, would you see: Gaia unveils two-billion-star map of our galaxy and beyond?",
-  "logline": "AI-assisted Starlit Beyond Orbit story based on primary-source reporting from ESA on: Gaia unveils two-billion-star map of our galaxy and beyond. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "If you could drift past Earth, would you see: Gaia unveils two-billion-star map of our galaxy and beyond?\n\nESA's Milky Way-mapper, Gaia, has released an extraordinary goldmine of cosmic data: half the observations gathered over the mission’s 11-year lifetime. It reveals thousands of new possible exoplanets and the greatest number of ‘dormant’ black holes ever found lurking around other\n\nSource: https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
+  "hook": "What is the dark sky telling you: Watch live: Gaia releases its largest-ever goldmine of cosmic data?",
+  "logline": "AI-assisted Starlit Beyond Orbit story based on primary-source reporting from ESA on: Watch live: Gaia releases its largest-ever goldmine of cosmic data. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "What is the dark sky telling you: Watch live: Gaia releases its largest-ever goldmine of cosmic data?\n\nJoin the European Space Agency and Gaia mission representatives on Wednesday 2 December for the unveiling of Gaia Data Release 4, the mission’s first principal data release.\n\nSource: https://www.esa.int/articles/about-us/directorates/science/gaia/watch-live-gaia-releases-its-largest-ever-goldmine-of-cosmic-data\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "Gaia unveils two-billion-star map of our galaxy and beyond #Shorts",
-    "hook": "If you could drift past Earth, would you see: Gaia unveils two-billion-star map of our galaxy and beyond?",
-    "caption": "If you could drift past Earth, would you see: Gaia unveils two-billion-star map of our galaxy and beyond?\n\nESA's Milky Way-mapper, Gaia, has released an extraordinary goldmine of cosmic data: half the observations gathered over the mission’s 11-year lifetime. It reveals thousands of new possible exoplanets and the greatest number of ‘dormant’ black holes ever found lurking around other\n\nSource: https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
+    "seo_title": "Watch live: Gaia releases its largest-ever goldmine of cosmic data #Shorts",
+    "hook": "What is the dark sky telling you: Watch live: Gaia releases its largest-ever goldmine of cosmic data?",
+    "caption": "What is the dark sky telling you: Watch live: Gaia releases its largest-ever goldmine of cosmic data?\n\nJoin the European Space Agency and Gaia mission representatives on Wednesday 2 December for the unveiling of Gaia Data Release 4, the mission’s first principal data release.\n\nSource: https://www.esa.int/articles/about-us/directorates/science/gaia/watch-live-gaia-releases-its-largest-ever-goldmine-of-cosmic-data\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
     "primary_keyword": "Gaia",
     "search_terms": [
       "Gaia",
-      "beyond",
-      "unveils",
-      "two-billion-star",
-      "map",
-      "galaxy",
-      "drift",
-      "past",
-      "Earth",
-      "see",
-      "ESA's",
-      "Milky"
+      "data",
+      "Release",
+      "Watch",
+      "live",
+      "releases",
+      "largest-ever",
+      "goldmine",
+      "cosmic",
+      "Space",
+      "dark",
+      "sky"
     ],
     "hashtags": [
       "#Shorts",
@@ -46,7 +46,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "298eb9fed4406c721ac26b4d6ec78e9961799ae8429ef98969e6061983077795",
+    "source_sha256": "a87db75f7dbf0045e0272361632ba2767456b28729f3cccd92c862da1d8ef776",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -66,47 +66,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "GAIA UNVEILS TWO-BILLION-STAR MAP OF OUR GALAXY AND BEYOND",
-      "caption": "If you could drift past Earth, would you see: Gaia unveils two-billion-star map of our galaxy and beyond?",
-      "narration": "If you could drift past Earth, would you see: Gaia unveils two-billion-star map of our galaxy and beyond?",
-      "image_prompt": "Dramatic documentary opening shot visualizing Gaia unveils two-billion-star map of our galaxy and beyond, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "Gaia unveils two-billion-star map of our galaxy and beyond"
+      "on_screen": "WATCH LIVE: GAIA RELEASES ITS LARGEST-EVER GOLDMINE OF COSMIC DATA",
+      "caption": "What is the dark sky telling you: Watch live: Gaia releases its largest-ever goldmine of cosmic data?",
+      "narration": "What is the dark sky telling you: Watch live: Gaia releases its largest-ever goldmine of cosmic data?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Watch live: Gaia releases its largest-ever goldmine of cosmic data, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Watch live: Gaia releases its largest-ever goldmine of cosmic data"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "ESA'S MILKY WAY-MAPPER GAIA HAS RELEASED",
-      "caption": "ESA's Milky Way-mapper, Gaia, has released an extraordinary goldmine of cosmic data: half the observations gathered over the mission’s 11-year lifetime.",
-      "narration": "ESA's Milky Way-mapper, Gaia, has released an extraordinary goldmine of cosmic data: half the observations gathered over the mission’s 11-year lifetime.",
-      "image_prompt": "Close-up visual scene depicting ESA's Milky Way-mapper, Gaia, has released an extraordinary goldmine of cosmic data: half the observations gathered over the mission’s 11-year lifetime., crisp modern science and technology documentary photography",
-      "editorial_query": "Gaia unveils two-billion-star map of our galaxy and beyond ESA's Milky Way-mapper, Gaia, has released an extraordinary goldmine of cosmic data: half the observations gathered over the mission’s 11-year lifetime."
+      "on_screen": "JOIN THE EUROPEAN SPACE AGENCY",
+      "caption": "Join the European Space Agency and Gaia mission representatives on Wednesday 2 December for the unveiling of Gaia Data Release 4, the mission’s first principal data release.",
+      "narration": "Join the European Space Agency and Gaia mission representatives on Wednesday 2 December for the unveiling of Gaia Data Release 4, the mission’s first principal data release.",
+      "image_prompt": "Close-up visual scene depicting Join the European Space Agency and Gaia mission representatives on Wednesday 2 December for the unveiling of Gaia Data Release 4, the mission’s first principal data release., crisp modern science and technology documentary photography",
+      "editorial_query": "Watch live: Gaia releases its largest-ever goldmine of cosmic data Join the European Space Agency and Gaia mission representatives on Wednesday 2 December for the unveiling of Gaia Data Release 4, the mission’s first principal data release."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "IT REVEALS THOUSANDS OF NEW POSSIBLE",
-      "caption": "It reveals thousands of new possible exoplanets and the greatest number of ‘dormant’ black holes ever found lurking around other.",
-      "narration": "It reveals thousands of new possible exoplanets and the greatest number of ‘dormant’ black holes ever found lurking around other.",
-      "image_prompt": "Wide atmospheric documentary frame showing It reveals thousands of new possible exoplanets and the greatest number of ‘dormant’ black holes ever found lurking around other., high contrast natural lighting, 8k",
-      "editorial_query": "Gaia unveils two-billion-star map of our galaxy and beyond It reveals thousands of new possible exoplanets and the greatest number of ‘dormant’ black holes ever found lurking around other."
+      "on_screen": "SOURCE LINKED BELOW",
+      "caption": "This comes from ESA. The original is linked in the description.",
+      "narration": "This comes from ESA. The original is linked in the description.",
+      "image_prompt": "Wide atmospheric documentary frame showing This comes from ESA. The original is linked in the description., high contrast natural lighting, 8k",
+      "editorial_query": "Watch live: Gaia releases its largest-ever goldmine of cosmic data This comes from ESA. The original is linked in the description."
     },
     {
       "shot_id": 4,
       "beat": "impact",
-      "on_screen": "SOURCE LINKED BELOW",
-      "caption": "This comes from ESA. The original is linked in the description.",
-      "narration": "This comes from ESA. The original is linked in the description.",
-      "image_prompt": "Futuristic cinematic perspective on Gaia unveils two-billion-star map of our galaxy and beyond, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "Gaia unveils two-billion-star map of our galaxy and beyond This comes from ESA. The original is linked in the description."
+      "on_screen": "NO GUESSING",
+      "caption": "Beyond this, the source we read falls silent. Anything more would be a guess.",
+      "narration": "Beyond this, the source we read falls silent. Anything more would be a guess.",
+      "image_prompt": "Futuristic cinematic perspective on Watch live: Gaia releases its largest-ever goldmine of cosmic data, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "Watch live: Gaia releases its largest-ever goldmine of cosmic data Beyond this, the source we read falls silent. Anything more would be a guess."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "NO GUESSING",
-      "caption": "Beyond this, the source we read falls silent. Anything more would be a guess.",
-      "narration": "Beyond this, the source we read falls silent. Anything more would be a guess.",
-      "image_prompt": "Detailed macro analytical lens on Gaia unveils two-billion-star map of our galaxy and beyond, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "Gaia unveils two-billion-star map of our galaxy and beyond Beyond this, the source we read falls silent. Anything more would be a guess."
+      "on_screen": "READ THE ORIGINAL",
+      "caption": "This video has not been independently fact-checked, so read the original before you share it.",
+      "narration": "This video has not been independently fact-checked, so read the original before you share it.",
+      "image_prompt": "Detailed macro analytical lens on Watch live: Gaia releases its largest-ever goldmine of cosmic data, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Watch live: Gaia releases its largest-ever goldmine of cosmic data This video has not been independently fact-checked, so read the original before you share it."
     },
     {
       "shot_id": 6,
@@ -114,8 +114,8 @@
       "on_screen": "STARLIT BEYOND ORBIT",
       "caption": "Keep looking up. Follow Starlit Beyond Orbit for the next story from the dark.",
       "narration": "Keep looking up. Follow Starlit Beyond Orbit for the next story from the dark.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Gaia unveils two-billion-star map of our galaxy and beyond, cinematic 9:16",
-      "editorial_query": "Gaia unveils two-billion-star map of our galaxy and beyond If you could drift past Earth, would you see: Gaia unveils two-billion-star map of our galaxy and beyond?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Watch live: Gaia releases its largest-ever goldmine of cosmic data, cinematic 9:16",
+      "editorial_query": "Watch live: Gaia releases its largest-ever goldmine of cosmic data What is the dark sky telling you: Watch live: Gaia releases its largest-ever goldmine of cosmic data?"
     }
   ],
   "voice_roles": [
@@ -128,17 +128,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "Gaia unveils two-billion-star map of our galaxy and beyond",
-        "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
-        "captured_at_utc": "2026-12-26T09:55:45+00:00",
-        "snapshot_text": "Gaia unveils two-billion-star map of our galaxy and beyond — ESA's Milky Way-mapper, Gaia, has released an extraordinary goldmine of cosmic data: half the observations gathered over the mission’s 11-year lifetime. It reveals thousands of new possible exoplanets and the greatest number of ‘dormant’ black holes ever found lurking around other (Reported via ESA Science: https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond)",
-        "content_sha256": "4201cb4a58b51baaa7dff0708248acfb847604dd357185260d4590aea2b9deb2"
+        "title": "Watch live: Gaia releases its largest-ever goldmine of cosmic data",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/watch-live-gaia-releases-its-largest-ever-goldmine-of-cosmic-data",
+        "captured_at_utc": "2026-12-26T10:39:06+00:00",
+        "snapshot_text": "Watch live: Gaia releases its largest-ever goldmine of cosmic data — Join the European Space Agency and Gaia mission representatives on Wednesday 2 December for the unveiling of Gaia Data Release 4, the mission’s first principal data release. (Reported via ESA Science: https://www.esa.int/articles/about-us/directorates/science/gaia/watch-live-gaia-releases-its-largest-ever-goldmine-of-cosmic-data)",
+        "content_sha256": "b42a65df012d769094c1fbcb717d4e87704421dfb184ffd32ac0a35ae5202150"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "ESA's Milky Way-mapper, Gaia, has released an extraordinary goldmine of cosmic data: half the observations gathered over the mission’s 11-year lifetime. It reveals thousands of new possible exoplanets and the greatest number of ‘dormant’ black holes ever found lurking around other",
+        "text": "Join the European Space Agency and Gaia mission representatives on Wednesday 2 December for the unveiling of Gaia Data Release 4, the mission’s first principal data release.",
         "source_ids": [
           "SRC-LIVE-001"
         ]

@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "4201cb4a58b5-1",
-      "topic": "Gaia unveils two-billion-star map of our galaxy and beyond #Shorts",
-      "observed_at_utc": "2026-12-26T09:55:45+00:00",
-      "source_url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
+      "signal_id": "b42a65df012d-1",
+      "topic": "Watch live: Gaia releases its largest-ever goldmine of cosmic data #Shorts",
+      "observed_at_utc": "2026-12-26T10:39:06+00:00",
+      "source_url": "https://www.esa.int/articles/about-us/directorates/science/gaia/watch-live-gaia-releases-its-largest-ever-goldmine-of-cosmic-data",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "4201cb4a58b51baaa7dff0708248acfb847604dd357185260d4590aea2b9deb2",
+      "snapshot_sha256": "b42a65df012d769094c1fbcb717d4e87704421dfb184ffd32ac0a35ae5202150",
       "evidence_state": "hash_bound_snapshot"
     },
     {
@@ -19,7 +19,7 @@
       "source_url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
       "snapshot_sha256": "bc091505f69a041ccffea0b33dd76fdfa30cc4a1fa1e2250eea8d41bfabf9bdf",
-      "evidence_state": "hash_bound_snapshot"
+      "evidence_state": "stale_freshness_window_passed"
     },
     {
       "signal_id": "c013e8ab915f-1",
