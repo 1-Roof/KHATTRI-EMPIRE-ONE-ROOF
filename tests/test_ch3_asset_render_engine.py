@@ -698,6 +698,12 @@ class VideoBrollFrameTests(unittest.TestCase):
         if not ffmpeg:
             self.skipTest("ffmpeg unavailable")
         tmp = Path(_tempfile.mkdtemp())
+        # Run 56: painted plates moved to private Drive storage and
+        # CI points CH3_PLATES_DIR at the fetched copy. This test
+        # proves the library-absent contract (every beat anime),
+        # so the override must not leak in.
+        import os
+        _plates_override = os.environ.pop("CH3_PLATES_DIR", None)
         try:
             captured: list[dict] = []
 
@@ -738,6 +744,8 @@ class VideoBrollFrameTests(unittest.TestCase):
             # The cinematic photo plate stays a photo-context-only path.
             self.assertEqual(cinematic_calls, [], cinematic_calls)
         finally:
+            if _plates_override is not None:
+                os.environ["CH3_PLATES_DIR"] = _plates_override
             shutil.rmtree(tmp, ignore_errors=True)
 
     def test_cinematic_backdrop_is_topic_matched_and_distinct(self):
@@ -1034,10 +1042,19 @@ class PaintedPlateLibraryTests(unittest.TestCase):
         # whole words only: "said"/"paid" must not count as "AI"
 
     def test_missing_library_is_empty_not_an_error(self):
+        import os
         import tempfile
 
-        with tempfile.TemporaryDirectory() as tmp:
-            self.assertEqual(self.engine._ch3_plate_library(Path(tmp)), {})
+        # The CI fetched-copy override must not leak into the
+        # missing-library contract (Run 56: plates live in private
+        # Drive storage; CH3_PLATES_DIR points at the fetched copy).
+        override = os.environ.pop("CH3_PLATES_DIR", None)
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                self.assertEqual(self.engine._ch3_plate_library(Path(tmp)), {})
+        finally:
+            if override is not None:
+                os.environ["CH3_PLATES_DIR"] = override
 
     def test_plate_moves_locally_without_camera_travel(self):
         import numpy as np

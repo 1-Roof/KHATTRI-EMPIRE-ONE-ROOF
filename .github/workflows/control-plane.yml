@@ -366,14 +366,14 @@ jobs:
           #
           # Re-pinned for PR #892: duplicates safai complete (voice08 audition copy removed via
           # Ordinary lane unchanged; publishing stays LOCKED by the owner file.
-          BOOTSTRAP_PR = 902
+          BOOTSTRAP_PR = 903
           BOOTSTRAP_BRANCH = 'arena/d436ed1d-khattri-empire-one-roof'
-          BOOTSTRAP_BASE = '73187fd8723b8eab0722d9cfa6f092f5337096c3'
+          BOOTSTRAP_BASE = 'a7fb923cbc713b467775ddda5e4854ce5682f769'
           BOOTSTRAP_BASE_CONTROL_BLOBS = {
-              '.github/workflows/control-plane.yml': ('100644', 'blob', '2b8d76dba753cba0870ef6a376efddc784c9f3c9'),
+              '.github/workflows/control-plane.yml': ('100644', 'blob', 'c4993f007bdb5e7b52962edf1d63a5b3fe3a8a1f'),
               '.github/workflows/envcheck.yml': ('100644', 'blob', '3e7b113aa245e5b086ee752ebad4e8ecf093693d'),
               '.github/workflows/upload.yml': ('100644', 'blob', '1a360105b128714564b8a039b4e4ae48ff294a18'),
-              'scripts/scoped_pr_validation.py': ('100644', 'blob', 'c8aade61c1074e69bf4f46d9092ec0f38680edf7'),
+              'scripts/scoped_pr_validation.py': ('100644', 'blob', 'c669e954103bdfd8e89a5241cee7755844b5d1c3'),
               'config/ci-secret-scan-requirements.txt': ('100644', 'blob', '42c89b162f3f0134a9c963af5b886845e36c8fe1'),
               'config/scoped-pr-test-support.json': ('100644', 'blob', 'c9f6755cfb833eaa37a6100997b39cdc897eb85a'),
           }
@@ -749,17 +749,7 @@ jobs:
               'tests/test_cloud_sync_setup.py',
               'tests/test_pr_full_tests.py',
               # Bootstrap #800: CH3 plates, CH2 mouth rig, A/V gate, Instagram topics.
-              'ch3/assets/plates/climate_ocean.jpg',
-              'ch3/assets/plates/data_desk.jpg',
-              'ch3/assets/plates/earth_orbit.jpg',
-              'ch3/assets/plates/galaxy.jpg',
-              'ch3/assets/plates/mars.jpg',
-              'ch3/assets/plates/mission_control.jpg',
-              'ch3/assets/plates/moon_base.jpg',
               'ch3/assets/plates/plates.json',
-              'ch3/assets/plates/rocket_launch.jpg',
-              'ch3/assets/plates/science_lab.jpg',
-              'ch3/assets/plates/server_room.jpg',
               'config/channel-agent-teams.json',
               'config/instagram-memory-flix-topics.json',
               'docs/STYLE-REF-LEARNINGS.md',
@@ -1981,6 +1971,16 @@ jobs:
               'toonbaazi/production/episodes/tb-s01e01/voice-references/KHATTRI-voice25-locked.mp3',
               'toonbaazi/production/episodes/tb-s01e01/voice-references/PROFESSOR-voice08-locked.mp3',
               'toonbaazi/production/episodes/tb-s01e01/voice-references/ROCKY-voice55-locked.mp3',
+              'ch3/assets/plates/climate_ocean.jpg',
+              'ch3/assets/plates/data_desk.jpg',
+              'ch3/assets/plates/earth_orbit.jpg',
+              'ch3/assets/plates/galaxy.jpg',
+              'ch3/assets/plates/mars.jpg',
+              'ch3/assets/plates/mission_control.jpg',
+              'ch3/assets/plates/moon_base.jpg',
+              'ch3/assets/plates/rocket_launch.jpg',
+              'ch3/assets/plates/science_lab.jpg',
+              'ch3/assets/plates/server_room.jpg',
           })
 
           # One-PR exception: owner-authorized PR #790 paths; excluded from ordinary PR authorization.
@@ -2610,17 +2610,7 @@ jobs:
               'tests/test_cloud_sync_setup.py',
               'tests/test_pr_full_tests.py',
               # Bootstrap #800: CH3 plates, CH2 mouth rig, A/V gate, Instagram topics.
-              'ch3/assets/plates/climate_ocean.jpg',
-              'ch3/assets/plates/data_desk.jpg',
-              'ch3/assets/plates/earth_orbit.jpg',
-              'ch3/assets/plates/galaxy.jpg',
-              'ch3/assets/plates/mars.jpg',
-              'ch3/assets/plates/mission_control.jpg',
-              'ch3/assets/plates/moon_base.jpg',
               'ch3/assets/plates/plates.json',
-              'ch3/assets/plates/rocket_launch.jpg',
-              'ch3/assets/plates/science_lab.jpg',
-              'ch3/assets/plates/server_room.jpg',
               'config/channel-agent-teams.json',
               'config/instagram-memory-flix-topics.json',
               'docs/STYLE-REF-LEARNINGS.md',
@@ -5172,17 +5162,7 @@ jobs:
                                           'bridge/ch1-verifier/remove.ps1',
                                           'bridge/ch1-verifier/verifier.ps1',
                                           'bridge/owner-pairing/bridge_pair.py',
-                                          'ch3/assets/plates/climate_ocean.jpg',
-                                          'ch3/assets/plates/data_desk.jpg',
-                                          'ch3/assets/plates/earth_orbit.jpg',
-                                          'ch3/assets/plates/galaxy.jpg',
-                                          'ch3/assets/plates/mars.jpg',
-                                          'ch3/assets/plates/mission_control.jpg',
-                                          'ch3/assets/plates/moon_base.jpg',
                                           'ch3/assets/plates/plates.json',
-                                          'ch3/assets/plates/rocket_launch.jpg',
-                                          'ch3/assets/plates/science_lab.jpg',
-                                          'ch3/assets/plates/server_room.jpg',
                                           'ch3/production/first-asset-manifest.json',
                                           'channel-kits/ch2/branding/profile-picture.png',
                                           'channel-kits/ch2/kit.json',

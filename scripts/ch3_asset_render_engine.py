@@ -36,6 +36,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import math
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -1535,8 +1536,11 @@ PLATE_LIBRARY_REL = "ch3/assets/plates"
 
 
 def _ch3_plate_library(root: Path) -> dict[str, dict[str, Any]]:
-    """Painted topic plates committed with the repo; {} when absent or bad."""
-    base = Path(root) / PLATE_LIBRARY_REL
+    """Painted topic plates (private Drive storage since Run 56; the
+    CH3_PLATES_DIR env override wins, else root/ch3/assets/plates);
+    {} when absent or bad."""
+    override = os.environ.get("CH3_PLATES_DIR")
+    base = Path(override) if override else Path(root) / PLATE_LIBRARY_REL
     try:
         doc = json.loads((base / "plates.json").read_text(encoding="utf-8"))
         return {
