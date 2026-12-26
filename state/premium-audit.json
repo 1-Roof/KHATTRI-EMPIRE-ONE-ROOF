@@ -6,54 +6,6 @@
    "ok": true,
    "score": 100,
    "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-22T21:15:21.634856+00:00",
-   "subject": "sunk-cost-fallacy-long-0",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/sunk-cost-fallacy-long-0.mp4",
-    "shots": 8,
-    "distinct_source_images": 8,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-22T21:17:43.932462+00:00",
-   "subject": "sunk-cost-fallacy-short-1",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/sunk-cost-fallacy-short-1.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
-   "graded_at_utc": "2026-12-22T21:20:15.262227+00:00",
-   "subject": "sunk-cost-fallacy-short-2",
-   "failed_criteria": [],
-   "slideshow": {
-    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/sunk-cost-fallacy-short-2.mp4",
-    "shots": 5,
-    "distinct_source_images": 5,
-    "images_per_shot": 1.0,
-    "reuse_suspected": false
-   }
-  },
-  {
-   "channel": "CH1",
-   "ok": true,
-   "score": 100,
-   "verdict": "PREMIUM_100",
    "graded_at_utc": "2026-12-22T21:27:54.631087+00:00",
    "subject": "foot-in-the-door-long-0",
    "failed_criteria": [],
@@ -2703,7 +2655,55 @@
     "images_per_shot": 1.0,
     "reuse_suspected": false
    }
+  },
+  {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-26T05:28:25.004353+00:00",
+   "subject": "dopamine-debt-long-0",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/dopamine-debt-long-0.mp4",
+    "shots": 16,
+    "distinct_source_images": 16,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
+  },
+  {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-26T05:32:55.788747+00:00",
+   "subject": "dopamine-debt-short-1",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/dopamine-debt-short-1.mp4",
+    "shots": 7,
+    "distinct_source_images": 7,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
+  },
+  {
+   "channel": "CH1",
+   "ok": true,
+   "score": 100,
+   "verdict": "PREMIUM_100",
+   "graded_at_utc": "2026-12-26T05:36:45.454011+00:00",
+   "subject": "dopamine-debt-short-2",
+   "failed_criteria": [],
+   "slideshow": {
+    "video": "/home/runner/work/KHATTRI-EMPIRE-ONE-ROOF/KHATTRI-EMPIRE-ONE-ROOF/runtime/ch1-autopilot/video/dopamine-debt-short-2.mp4",
+    "shots": 7,
+    "distinct_source_images": 7,
+    "images_per_shot": 1.0,
+    "reuse_suspected": false
+   }
   }
  ],
- "updated_at_utc": "2026-12-26T02:04:28.851205+00:00"
+ "updated_at_utc": "2026-12-26T05:36:45.454957+00:00"
 }
