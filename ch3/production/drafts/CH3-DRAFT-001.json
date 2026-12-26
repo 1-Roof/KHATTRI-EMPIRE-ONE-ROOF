@@ -1,42 +1,42 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "b42a65df012d",
-  "edition_index": 106,
-  "title": "Watch live: Gaia releases its largest-ever goldmine of cosmic data #Shorts",
-  "source_headline": "Watch live: Gaia releases its largest-ever goldmine of cosmic data",
-  "source_domain": "ESA.INT",
+  "topic_id": "8ff833074bdb",
+  "edition_index": 107,
+  "title": "Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup #Shorts",
+  "source_headline": "Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup tonight",
+  "source_domain": "SPACE.COM",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-26T10:39:06+00:00",
+  "generated_at": "2026-12-26T15:40:21+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "What is the dark sky telling you: Watch live: Gaia releases its largest-ever goldmine of cosmic data?",
-  "logline": "AI-assisted Starlit Beyond Orbit story based on primary-source reporting from ESA on: Watch live: Gaia releases its largest-ever goldmine of cosmic data. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "What is the dark sky telling you: Watch live: Gaia releases its largest-ever goldmine of cosmic data?\n\nJoin the European Space Agency and Gaia mission representatives on Wednesday 2 December for the unveiling of Gaia Data Release 4, the mission’s first principal data release.\n\nSource: https://www.esa.int/articles/about-us/directorates/science/gaia/watch-live-gaia-releases-its-largest-ever-goldmine-of-cosmic-data\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
+  "hook": "Have you ever looked up and wondered: Don't miss the moon, Jupiter and Mars complete a stunning celestial?",
+  "logline": "AI-assisted Starlit Beyond Orbit story based on primary-source reporting from Space.com on: Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "Have you ever looked up and wondered: Don't miss the moon, Jupiter and Mars complete a stunning celestial?\n\nThe gas giant Jupiter and the waning moon will meet for a gorgeous rendezvous overnight on Dec. 26-27.\n\nSource: https://www.space.com/stargazing/dont-miss-the-moon-jupiter-and-mars-complete-a-stunning-celestial-lineup-on-dec-26-27\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "Watch live: Gaia releases its largest-ever goldmine of cosmic data #Shorts",
-    "hook": "What is the dark sky telling you: Watch live: Gaia releases its largest-ever goldmine of cosmic data?",
-    "caption": "What is the dark sky telling you: Watch live: Gaia releases its largest-ever goldmine of cosmic data?\n\nJoin the European Space Agency and Gaia mission representatives on Wednesday 2 December for the unveiling of Gaia Data Release 4, the mission’s first principal data release.\n\nSource: https://www.esa.int/articles/about-us/directorates/science/gaia/watch-live-gaia-releases-its-largest-ever-goldmine-of-cosmic-data\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "Gaia",
+    "seo_title": "Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup #Shorts",
+    "hook": "Have you ever looked up and wondered: Don't miss the moon, Jupiter and Mars complete a stunning celestial?",
+    "caption": "Have you ever looked up and wondered: Don't miss the moon, Jupiter and Mars complete a stunning celestial?\n\nThe gas giant Jupiter and the waning moon will meet for a gorgeous rendezvous overnight on Dec. 26-27.\n\nSource: https://www.space.com/stargazing/dont-miss-the-moon-jupiter-and-mars-complete-a-stunning-celestial-lineup-on-dec-26-27\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "moon",
     "search_terms": [
-      "Gaia",
-      "data",
-      "Release",
-      "Watch",
-      "live",
-      "releases",
-      "largest-ever",
-      "goldmine",
-      "cosmic",
-      "Space",
-      "dark",
-      "sky"
+      "moon",
+      "Jupiter",
+      "Don't",
+      "miss",
+      "Mars",
+      "complete",
+      "stunning",
+      "celestial",
+      "ever",
+      "looked",
+      "wondered",
+      "gas"
     ],
     "hashtags": [
       "#Shorts",
@@ -46,7 +46,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "a87db75f7dbf0045e0272361632ba2767456b28729f3cccd92c862da1d8ef776",
+    "source_sha256": "b8f9acb4a9731b1f50184e93ebf20d804356316faed16d65b0f9dc2a7e27ef23",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -66,29 +66,29 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "WATCH LIVE: GAIA RELEASES ITS LARGEST-EVER GOLDMINE OF COSMIC DATA",
-      "caption": "What is the dark sky telling you: Watch live: Gaia releases its largest-ever goldmine of cosmic data?",
-      "narration": "What is the dark sky telling you: Watch live: Gaia releases its largest-ever goldmine of cosmic data?",
-      "image_prompt": "Dramatic documentary opening shot visualizing Watch live: Gaia releases its largest-ever goldmine of cosmic data, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "Watch live: Gaia releases its largest-ever goldmine of cosmic data"
+      "on_screen": "DON'T MISS THE MOON, JUPITER AND MARS COMPLETE A STUNNING CELESTIAL",
+      "caption": "Have you ever looked up and wondered: Don't miss the moon, Jupiter and Mars complete a stunning celestial?",
+      "narration": "Have you ever looked up and wondered: Don't miss the moon, Jupiter and Mars complete a stunning celestial?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "JOIN THE EUROPEAN SPACE AGENCY",
-      "caption": "Join the European Space Agency and Gaia mission representatives on Wednesday 2 December for the unveiling of Gaia Data Release 4, the mission’s first principal data release.",
-      "narration": "Join the European Space Agency and Gaia mission representatives on Wednesday 2 December for the unveiling of Gaia Data Release 4, the mission’s first principal data release.",
-      "image_prompt": "Close-up visual scene depicting Join the European Space Agency and Gaia mission representatives on Wednesday 2 December for the unveiling of Gaia Data Release 4, the mission’s first principal data release., crisp modern science and technology documentary photography",
-      "editorial_query": "Watch live: Gaia releases its largest-ever goldmine of cosmic data Join the European Space Agency and Gaia mission representatives on Wednesday 2 December for the unveiling of Gaia Data Release 4, the mission’s first principal data release."
+      "on_screen": "THE GAS GIANT JUPITER",
+      "caption": "The gas giant Jupiter and the waning moon will meet for a gorgeous rendezvous overnight on Dec. 26-27.",
+      "narration": "The gas giant Jupiter and the waning moon will meet for a gorgeous rendezvous overnight on Dec. 26-27.",
+      "image_prompt": "Close-up visual scene depicting The gas giant Jupiter and the waning moon will meet for a gorgeous rendezvous overnight on Dec. 26-27., crisp modern science and technology documentary photography",
+      "editorial_query": "Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup The gas giant Jupiter and the waning moon will meet for a gorgeous rendezvous overnight on Dec. 26-27."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
       "on_screen": "SOURCE LINKED BELOW",
-      "caption": "This comes from ESA. The original is linked in the description.",
-      "narration": "This comes from ESA. The original is linked in the description.",
-      "image_prompt": "Wide atmospheric documentary frame showing This comes from ESA. The original is linked in the description., high contrast natural lighting, 8k",
-      "editorial_query": "Watch live: Gaia releases its largest-ever goldmine of cosmic data This comes from ESA. The original is linked in the description."
+      "caption": "This comes from Space.com. The original is linked in the description.",
+      "narration": "This comes from Space.com. The original is linked in the description.",
+      "image_prompt": "Wide atmospheric documentary frame showing This comes from Space.com. The original is linked in the description., high contrast natural lighting, 8k",
+      "editorial_query": "Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup This comes from Space.com. The original is linked in the description."
     },
     {
       "shot_id": 4,
@@ -96,8 +96,8 @@
       "on_screen": "NO GUESSING",
       "caption": "Beyond this, the source we read falls silent. Anything more would be a guess.",
       "narration": "Beyond this, the source we read falls silent. Anything more would be a guess.",
-      "image_prompt": "Futuristic cinematic perspective on Watch live: Gaia releases its largest-ever goldmine of cosmic data, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "Watch live: Gaia releases its largest-ever goldmine of cosmic data Beyond this, the source we read falls silent. Anything more would be a guess."
+      "image_prompt": "Futuristic cinematic perspective on Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup Beyond this, the source we read falls silent. Anything more would be a guess."
     },
     {
       "shot_id": 5,
@@ -105,8 +105,8 @@
       "on_screen": "READ THE ORIGINAL",
       "caption": "This video has not been independently fact-checked, so read the original before you share it.",
       "narration": "This video has not been independently fact-checked, so read the original before you share it.",
-      "image_prompt": "Detailed macro analytical lens on Watch live: Gaia releases its largest-ever goldmine of cosmic data, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "Watch live: Gaia releases its largest-ever goldmine of cosmic data This video has not been independently fact-checked, so read the original before you share it."
+      "image_prompt": "Detailed macro analytical lens on Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup This video has not been independently fact-checked, so read the original before you share it."
     },
     {
       "shot_id": 6,
@@ -114,8 +114,8 @@
       "on_screen": "STARLIT BEYOND ORBIT",
       "caption": "Keep looking up. Follow Starlit Beyond Orbit for the next story from the dark.",
       "narration": "Keep looking up. Follow Starlit Beyond Orbit for the next story from the dark.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Watch live: Gaia releases its largest-ever goldmine of cosmic data, cinematic 9:16",
-      "editorial_query": "Watch live: Gaia releases its largest-ever goldmine of cosmic data What is the dark sky telling you: Watch live: Gaia releases its largest-ever goldmine of cosmic data?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup, cinematic 9:16",
+      "editorial_query": "Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup Have you ever looked up and wondered: Don't miss the moon, Jupiter and Mars complete a stunning celestial?"
     }
   ],
   "voice_roles": [
@@ -128,17 +128,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "Watch live: Gaia releases its largest-ever goldmine of cosmic data",
-        "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/watch-live-gaia-releases-its-largest-ever-goldmine-of-cosmic-data",
-        "captured_at_utc": "2026-12-26T10:39:06+00:00",
-        "snapshot_text": "Watch live: Gaia releases its largest-ever goldmine of cosmic data — Join the European Space Agency and Gaia mission representatives on Wednesday 2 December for the unveiling of Gaia Data Release 4, the mission’s first principal data release. (Reported via ESA Science: https://www.esa.int/articles/about-us/directorates/science/gaia/watch-live-gaia-releases-its-largest-ever-goldmine-of-cosmic-data)",
-        "content_sha256": "b42a65df012d769094c1fbcb717d4e87704421dfb184ffd32ac0a35ae5202150"
+        "title": "Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup",
+        "url": "https://www.space.com/stargazing/dont-miss-the-moon-jupiter-and-mars-complete-a-stunning-celestial-lineup-on-dec-26-27",
+        "captured_at_utc": "2026-12-26T15:40:21+00:00",
+        "snapshot_text": "Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup tonight — The gas giant Jupiter and the waning moon will meet for a gorgeous rendezvous overnight on Dec. 26-27. (Reported via Space.com: https://www.space.com/stargazing/dont-miss-the-moon-jupiter-and-mars-complete-a-stunning-celestial-lineup-on-dec-26-27)",
+        "content_sha256": "8ff833074bdbd685a5e634b32fcd4a78e1bd0978f2f1a48afbeb9b99bc1b8566"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "Join the European Space Agency and Gaia mission representatives on Wednesday 2 December for the unveiling of Gaia Data Release 4, the mission’s first principal data release.",
+        "text": "The gas giant Jupiter and the waning moon will meet for a gorgeous rendezvous overnight on Dec. 26-27.",
         "source_ids": [
           "SRC-LIVE-001"
         ]

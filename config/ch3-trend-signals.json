@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "b42a65df012d-1",
-      "topic": "Watch live: Gaia releases its largest-ever goldmine of cosmic data #Shorts",
-      "observed_at_utc": "2026-12-26T10:39:06+00:00",
-      "source_url": "https://www.esa.int/articles/about-us/directorates/science/gaia/watch-live-gaia-releases-its-largest-ever-goldmine-of-cosmic-data",
+      "signal_id": "8ff833074bdb-1",
+      "topic": "Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup #Shorts",
+      "observed_at_utc": "2026-12-26T15:40:21+00:00",
+      "source_url": "https://www.space.com/stargazing/dont-miss-the-moon-jupiter-and-mars-complete-a-stunning-celestial-lineup-on-dec-26-27",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "b42a65df012d769094c1fbcb717d4e87704421dfb184ffd32ac0a35ae5202150",
+      "snapshot_sha256": "8ff833074bdbd685a5e634b32fcd4a78e1bd0978f2f1a48afbeb9b99bc1b8566",
       "evidence_state": "hash_bound_snapshot"
     },
     {
