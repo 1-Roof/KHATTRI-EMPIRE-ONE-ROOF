@@ -165,7 +165,8 @@ def render() -> str:
         "- **Chat 3 · Video** — render/audio quality. PR #883 (`f48d7b76`), quality 93 passed, agent pending NONE. "
         "Review verdict 2026-12-26: NOT merge-ready — 258 files / 45 commits, `scoped-target-metadata` FAILURE on "
         "head `e81c0cb2`, base moved (mergeStateStatus DIRTY), publish lock still LOCKED. Owner next step: rebase or split.",
-        "- **Chat 4 · Channels** — CH1–FB craft bar + lane gates. ch3 and Instagram 7/7 at bar; CH2 6/7 "
+        "- **Chat 4 · Channels** — CH1–FB craft bar + lane gates. **ch3, Instagram and Facebook 7/7 at bar** "
+        "(Facebook rebuilt 2026-12-26 as a 6-shot 60 fps native cut, 6.46 MB); CH2 6/7 "
         "(only fps 60 missing, needs a ~2.3 h lane/CI rebuild); CH2 60 fps reel committed at 8.22 MB. "
         "Pending: 7 CH2 human review checks, CH3 independent fact-check, Instagram publisher binding, "
         "Facebook verified CH2 release, CH1 artifact (needs a voice).",

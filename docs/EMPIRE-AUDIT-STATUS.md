@@ -2118,3 +2118,24 @@ Handoff (§9.24) mein merge/review pending wahi do chats the: **Chat 2 · Repo**
 - **Gate sweep: 124 gates found — 88 PASS / 4 FAIL / 0 UNWIRED / 17 ELSEWHERE / 4 RETIRED / 11 TOOL** (`state/empire-gate-sweep.json`). Naya `trading_registration_duty_gate` **PASS**. Chaar FAIL wahi purane, sab owner/human ya freshness: `av_review_freshness_gate` (STALE_RECEIPTS_PRESENT), `ch2_review_board` (7 human checks), `channel_kit_lane_gate` (4 channel owner blockers), `storage_hygiene_gate` (suite ke `__pycache__` residue) — residue saaf karne ke baad gate **PASS**.
 - Registration gate: **46/46 registered + bounded, orphans 0, unregistered 0**. Roster: **322 roles, problems []**. Coverage: **367/367 covered**.
 - Sweep ke side-effect rewrites (workboard, dashboard, kit-source, FREE-TOOL-CHAINS, FULL-INVENTORY, premium-audit, capability-audit, dependency-baseline, free-tool-fallback) **revert** kiye — sirf is run ke files commit hue.
+
+## 9.26 — Run 45 (2026-12-26): Facebook lane asli kaam — 6-shot 60 fps native cut, bar par 5/7 → 7/7
+
+Order: "Sirf channel wala pending kaam karo. Ek run = ek kaam done saboot ke saath." Is run ka **ek** kaam: Facebook ka craft-bar gap.
+
+### Kaam (asli render, koi config jhol nahi)
+- Purana `facebook/production/rendered/FB-FIRST-POST.mp4` = **24 fps, single re-frame** → bar par `fps 24 < 60` aur `cut_density None` (5/7).
+- Naya cut (same EP01 preview ka wahi 180–225 s window, same 4 asli episode subtitle cues): **6 hard cuts har 7.5 s par**, vertical 9:16 center crop 405x720 → **1080x1920** lanczos, **60 fps** (`minterpolate mi_mode=blend` se 24 fps source par — **2 of every 5 frames blend hain, naya content nahi: ye draft mein likha hai, chhupaya nahi**), audio `loudnorm` → measured **−14.1 LUFS**, 4 cues burned in at their rebased times.
+- File: 44.6 s, **6,456,892 bytes (6.46 MB, ≤10 MB snapshot budget)**, sha256 `bede399e…b97b8f05`. Draft `facebook/production/drafts/FB-FIRST-POST.json` mein **`shots` array** (6, source + output times), naya sha/size/duration/fps, aur `rebuilt_2026_12_26` block (old sha `c7a30554…`, measured facts) — guess kuch nahi.
+
+### Saboot (gates, fresh)
+| gate | pehle | ab |
+|---|---|---|
+| `channel_craft_bar` facebook | BELOW_BAR **5/7** (fps 24, cuts None) | **PASS 7/7** — fps **60.0**, median_motion **12.088**, p10 4.26, frozen **0.0**, **−14.1 LUFS**, 44.6 s, **8.07 cuts/min** |
+| `empire_premium_grade_gate --channel Facebook` | — | **PREMIUM_100 100/100**, failures [] |
+| `facebook_quality_gate` | — | **ok true**, failures [] |
+| `facebook_readiness_gate` | — | **ok true** |
+| craft bar at-bar channels | 2/5 (ch3, instagram) | **3/5 (ch3, instagram, facebook)** |
+| targeted tests (facebook ×3, overall score truth, final output checklist, craft bar) | — | **61 passed, 3 subtests** |
+
+Naya receipt: `state/channel-craft-bar-20261226.json`. Publish OFF (`authorizes_publish: false`), kuch publish nahi hua. CH2 ab bhi **6/7** hai — sirf fps 60, jo lane/CI render job hai (~2.3 h), is run mein haath nahi lagaya.

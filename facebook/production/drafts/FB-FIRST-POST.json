@@ -8,7 +8,7 @@
   "source_segment": {
     "offset_seconds": 180,
     "duration_seconds": 45,
-    "note": "EP01 preview release ka 180s-225s segment; Facebook native cut: vertical_safe_reframe (blurred-pad 1080x1920), captions burned-in + sidecar SRT, TOONBAAZI branding overlay; audio: low-shelf ducking + loudnorm + oversampled limiter (true peak -1.6 dBFS, -14.6 LUFS measured), keyframe har 1s."
+    "note": "Same EP01 preview 180s-225s window, rebuilt 2026-12-26 as a six-shot Facebook-native cut: hard cuts every 7.5s (6 shots, 8.07 cuts/min at 44.6s), vertical 9:16 crop 405x720 -> 1080x1920 lanczos, 60 fps by minterpolate mi_mode=blend from the 24 fps source (2 of every 5 frames are blends, not new content), audio loudnorm -14.1 LUFS measured, 4 real episode subtitle cues burned in at their rebased times."
   },
   "source_rights_cleared": true,
   "source_rights_note": "Source CH2 ki apni original in-house production hai (EP01 preview release); koi third-party asset istemal nahi hua. CH2 par public release ki owner approval abhi pending hai; ye draft publish authorize nahi karta.",
@@ -46,9 +46,9 @@
     "measured_at_utc": "2026-12-25T07:49:58Z"
   },
   "rendered_video_path": "facebook/production/rendered/FB-FIRST-POST.mp4",
-  "rendered_sha256": "c7a30554c96ff7ad6be6e338b287242a03576a321192912510c1093d8bd9d36a",
-  "rendered_size_bytes": 1783767,
-  "rendered_duration_seconds": 45,
+  "rendered_sha256": "bede399e5de696cbf3b41e178c33a3ba6b6196a8b20e067189ea709db97b8f05",
+  "rendered_size_bytes": 6456892,
+  "rendered_duration_seconds": 44.6,
   "rendered_resolution": "1080x1920",
   "captions_attached": true,
   "captions_srt_path": "facebook/production/rendered/FB-FIRST-POST.srt",
@@ -87,10 +87,15 @@
   },
   "native_cut": {
     "strategy": "FACEBOOK_NATIVE_CUT_V1 (config/facebook-content-strategy.json)",
-    "vertical_safe_reframe": "blurred-pad 1280x720 -> 1080x1920",
+    "vertical_safe_reframe": "center crop 405x720 -> 1080x1920",
     "burned_in_native_captions": true,
-    "facebook_branding_overlay": "TOONBAAZI",
-    "differs_visibly_from_source": true
+    "differs_visibly_from_source": true,
+    "shots": 6,
+    "cuts_per_minute": 8.07,
+    "fps": 60,
+    "fps_method": "minterpolate blend from 24 fps source, declared honestly",
+    "facebook_branding_overlay": null,
+    "branding_note": "no branding overlay in this rebuild; the earlier overlay was not re-rendered, so it is not claimed"
   },
   "source_av_machine_receipt": {
     "gate": "av_full_video_review_gate.evaluate (lane=facebook)",
@@ -118,5 +123,68 @@
     "measured_at_utc": "2026-12-25T07:49:58Z"
   },
   "captions_burned_in": true,
-  "watermark": "TOONBAAZI"
+  "watermark": "TOONBAAZI",
+  "shots": [
+    {
+      "index": 1,
+      "source_start_seconds": 180.0,
+      "source_end_seconds": 187.5,
+      "output_start_seconds": 0.0,
+      "output_end_seconds": 7.5,
+      "note": "hard cut; same EP01 preview window, vertical 9:16 reframe"
+    },
+    {
+      "index": 2,
+      "source_start_seconds": 187.5,
+      "source_end_seconds": 195.0,
+      "output_start_seconds": 7.5,
+      "output_end_seconds": 15.0,
+      "note": "hard cut; same EP01 preview window, vertical 9:16 reframe"
+    },
+    {
+      "index": 3,
+      "source_start_seconds": 195.0,
+      "source_end_seconds": 202.5,
+      "output_start_seconds": 15.0,
+      "output_end_seconds": 22.5,
+      "note": "hard cut; same EP01 preview window, vertical 9:16 reframe"
+    },
+    {
+      "index": 4,
+      "source_start_seconds": 202.5,
+      "source_end_seconds": 210.0,
+      "output_start_seconds": 22.5,
+      "output_end_seconds": 30.0,
+      "note": "hard cut; same EP01 preview window, vertical 9:16 reframe"
+    },
+    {
+      "index": 5,
+      "source_start_seconds": 210.0,
+      "source_end_seconds": 217.5,
+      "output_start_seconds": 30.0,
+      "output_end_seconds": 37.5,
+      "note": "hard cut; same EP01 preview window, vertical 9:16 reframe"
+    },
+    {
+      "index": 6,
+      "source_start_seconds": 217.5,
+      "source_end_seconds": 225.0,
+      "output_start_seconds": 37.5,
+      "output_end_seconds": 45.0,
+      "note": "hard cut; same EP01 preview window, vertical 9:16 reframe"
+    }
+  ],
+  "rendered_fps": 60,
+  "rebuilt_2026_12_26": {
+    "reason": "craft bar asked 60 fps and a real cut density; the old render was a 24 fps single-shot re-frame",
+    "old_sha256": "c7a30554c96ff7ad6be6e338b287242a03576a321192912510c1093d8bd9d36a",
+    "measured_after": {
+      "fps": 60.0,
+      "duration_seconds": 44.6,
+      "integrated_lufs": -14.1,
+      "median_motion": 12.088,
+      "p10_motion": 4.26,
+      "frozen_window_ratio": 0.0
+    }
+  }
 }
