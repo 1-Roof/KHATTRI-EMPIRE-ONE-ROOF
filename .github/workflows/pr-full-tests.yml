@@ -40,6 +40,21 @@ jobs:
           pytest-xdist==3.9.0 numpy==2.4.6 cryptography==51.0.1
       # Run 51 skeleton: release renders live only in private Drive storage.
       # Fetch them (md5-verified, fail-closed) so media tests run on real files.
+      - name: Seed painted plates to private Drive if absent (Run 56, idempotent)
+        env:
+          GOOGLE_DRIVE_SA_JSON: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}
+          DRIVE_OAUTH_TOKEN: ${{ secrets.DRIVE_OAUTH_TOKEN }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+        run: |
+          set -euo pipefail
+          mkdir -p .plates-seed
+          for n in climate_ocean data_desk earth_orbit galaxy mars mission_control moon_base rocket_launch science_lab server_room; do
+            git show "2d31c11f518045f2930386e8161c4b97ff20eb0d:ch3/assets/plates/$n.jpg" > ".plates-seed/$n.jpg"
+          done
+          for f in .plates-seed/*.jpg; do
+            python3 -B scripts/one_roof_cloud_sync.py --drive --file "$f"
+          done
+
       - name: Fetch private release media from Drive
         env:
           GOOGLE_DRIVE_SA_JSON: ${{ secrets.GOOGLE_DRIVE_SA_JSON }}

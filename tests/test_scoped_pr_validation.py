@@ -1140,7 +1140,6 @@ class ScopedMetadataTests(unittest.TestCase):
             # Bootstrap #799 registers only the cloud-sync setup, the
             # full-suite PR gate and their tests.
             '.github/workflows/pr-full-tests.yml',
-            '.github/workflows/ch3-plates-seed.yml',
             'scripts/cloud_sync_setup.py',
             'scripts/pr_full_tests.py',
             'tests/test_cloud_sync_setup.py',
