@@ -1,6 +1,8 @@
 {
   "schema": "WATCHDOG_HEARTBEAT_V1",
-  "fingerprint": "bc9851b954c4",
-  "failed_workflows": [],
-  "last_heartbeat_utc": "2026-12-26T12:00:05+00:00"
+  "fingerprint": "d1ccbb1bc022",
+  "failed_workflows": [
+    "ch2-daily-produce.yml"
+  ],
+  "last_heartbeat_utc": "2026-12-26T12:01:41+00:00"
 }
