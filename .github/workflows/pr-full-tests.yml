@@ -49,8 +49,16 @@ jobs:
           python3 -B scripts/drive_media_fetch.py \
             --file tb-s01e01-EP01-PREVIEW-RELEASE.mp4=toonbaazi/output/tb-s01e01/tb-s01e01-EP01-PREVIEW-RELEASE.mp4 \
             --file tb-s01e01-sample-20s-RELEASE.mp4=toonbaazi/output/tb-s01e01/tb-s01e01-sample-20s-RELEASE.mp4 \
-            --file skeleton-tracked-media-20261225.tar.gz=.skeleton-media.tar.gz
-          tar -xzf .skeleton-media.tar.gz -C . ch3/assets/plates/climate_ocean.jpg ch3/assets/plates/data_desk.jpg ch3/assets/plates/earth_orbit.jpg ch3/assets/plates/galaxy.jpg ch3/assets/plates/mars.jpg ch3/assets/plates/mission_control.jpg ch3/assets/plates/moon_base.jpg ch3/assets/plates/rocket_launch.jpg ch3/assets/plates/science_lab.jpg ch3/assets/plates/server_room.jpg
+            --file climate_ocean.jpg=ch3/assets/plates/climate_ocean.jpg \
+            --file data_desk.jpg=ch3/assets/plates/data_desk.jpg \
+            --file earth_orbit.jpg=ch3/assets/plates/earth_orbit.jpg \
+            --file galaxy.jpg=ch3/assets/plates/galaxy.jpg \
+            --file mars.jpg=ch3/assets/plates/mars.jpg \
+            --file mission_control.jpg=ch3/assets/plates/mission_control.jpg \
+            --file moon_base.jpg=ch3/assets/plates/moon_base.jpg \
+            --file rocket_launch.jpg=ch3/assets/plates/rocket_launch.jpg \
+            --file science_lab.jpg=ch3/assets/plates/science_lab.jpg \
+            --file server_room.jpg=ch3/assets/plates/server_room.jpg
           # pr_full_tests.py runs each pass in a fresh checkout, which never
           # sees untracked fetched files. Point the media tests at the fetched
           # copies in this workspace instead (identical bytes to the base tree).

@@ -196,8 +196,17 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install --quiet --disable-pip-version-check "cryptography>=42"
-          python3 -B scripts/drive_media_fetch.py --file skeleton-tracked-media-20261225.tar.gz=.skeleton-media.tar.gz
-          tar -xzf .skeleton-media.tar.gz -C . ch3/assets/plates/climate_ocean.jpg ch3/assets/plates/data_desk.jpg ch3/assets/plates/earth_orbit.jpg ch3/assets/plates/galaxy.jpg ch3/assets/plates/mars.jpg ch3/assets/plates/mission_control.jpg ch3/assets/plates/moon_base.jpg ch3/assets/plates/rocket_launch.jpg ch3/assets/plates/science_lab.jpg ch3/assets/plates/server_room.jpg
+          python3 -B scripts/drive_media_fetch.py \
+            --file climate_ocean.jpg=ch3/assets/plates/climate_ocean.jpg \
+            --file data_desk.jpg=ch3/assets/plates/data_desk.jpg \
+            --file earth_orbit.jpg=ch3/assets/plates/earth_orbit.jpg \
+            --file galaxy.jpg=ch3/assets/plates/galaxy.jpg \
+            --file mars.jpg=ch3/assets/plates/mars.jpg \
+            --file mission_control.jpg=ch3/assets/plates/mission_control.jpg \
+            --file moon_base.jpg=ch3/assets/plates/moon_base.jpg \
+            --file rocket_launch.jpg=ch3/assets/plates/rocket_launch.jpg \
+            --file science_lab.jpg=ch3/assets/plates/science_lab.jpg \
+            --file server_room.jpg=ch3/assets/plates/server_room.jpg
 
       - name: Auto-wire Free GPU Bridge for CH3 frames (falls back to 10x CPU Forensic Cinema)
         if: steps.gates.outputs.ready == 'true'
