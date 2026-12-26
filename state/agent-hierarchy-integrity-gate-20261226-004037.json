@@ -157,7 +157,7 @@
   "lane": "agents_master_brain_hierarchy",
   "lead": "agent_hierarchy_integrity_gate",
   "ok": true,
-  "run_at": "2026-12-26T00:14:29.465149+00:00",
+  "run_at": "2026-12-26T00:40:37.604331+00:00",
   "schema": "AGENT_HIERARCHY_INTEGRITY_GATE_V1",
   "state": "AGENT_HIERARCHY_INTEGRITY_PROVED",
   "summary": {

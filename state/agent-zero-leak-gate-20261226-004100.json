@@ -18,7 +18,7 @@
     },
     {
       "detail": {
-        "files_scanned": 1758,
+        "files_scanned": 1760,
         "real_hit_examples": [],
         "real_hits": 0
       },
@@ -148,13 +148,13 @@
   "lane": "agents_master_brain",
   "lead": "agent_zero_leak_gate",
   "ok": false,
-  "run_at": "2026-12-26T00:14:52.181226+00:00",
+  "run_at": "2026-12-26T00:41:00.223084+00:00",
   "schema": "AGENT_ZERO_LEAK_GATE_V1",
   "state": "LEAK_OR_GAP_FOUND",
   "summary": {
     "controls_passed_count": 7,
     "controls_total": 8,
-    "files_scanned": 1758,
+    "files_scanned": 1760,
     "ok": false,
     "real_secret_hits": 0,
     "result": "LEAK_OR_GAP_FOUND",

@@ -1,7 +1,7 @@
 {
   "agent": "agent_registration_integrity",
   "version": 1,
-  "generated_at_utc": "2026-12-25T17:22:39.781798+00:00",
+  "generated_at_utc": "2026-12-26T00:39:16.367568+00:00",
   "done": true,
   "controls_wired": [
     "team_agents_collected",

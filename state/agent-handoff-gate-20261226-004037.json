@@ -2,7 +2,7 @@
   "controls": [
     {
       "detail": {
-        "commit": "cc6cac66 chore(evidence): stage deletion",
+        "commit": "23fa8598 chore(evidence): stage deletion",
         "coverage": 380,
         "dispatch": "7/7",
         "sweep_total": 126
@@ -77,7 +77,7 @@
   "lane": "agents_master_brain",
   "lead": "agent_handoff_gate",
   "ok": true,
-  "run_at": "2026-12-26T00:14:29.513040+00:00",
+  "run_at": "2026-12-26T00:40:37.647279+00:00",
   "schema": "AGENT_HANDOFF_UPDATER_V1",
   "state": "HANDOFF_UPDATED",
   "summary": {

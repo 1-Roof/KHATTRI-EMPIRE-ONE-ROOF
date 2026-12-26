@@ -1,0 +1,124 @@
+{
+  "schema": "EMPIRE_AGENT_DISPATCH_V1",
+  "ts": "2026-12-26T00:41:44Z",
+  "fast": false,
+  "execution_scope": "LOCAL_CONTROL_CHECKS_NOT_INDEPENDENT_AGENT_EXECUTION",
+  "agent_workers_verified": 87,
+  "lanes_ok": 7,
+  "lanes_total": 7,
+  "results": {
+    "master_control": {
+      "checks": {
+        "coverage": 380,
+        "coverage_ok": true,
+        "git_status_available": true,
+        "worktree_clean": false
+      },
+      "ok": true,
+      "detail": "{\n  \"ok\": true,\n  \"departments\": 23,\n  \"components_scanned\": 380,\n  \"covered\": 380\n}\n",
+      "seconds": 0.07
+    },
+    "content": {
+      "checks": {
+        "content_stack": true,
+        "topics": 37
+      },
+      "ok": true,
+      "detail": "4 path(s) found",
+      "seconds": 0.0
+    },
+    "paper_trading": {
+      "checks": {
+        "desk_status": true
+      },
+      "ok": true,
+      "detail": "",
+      "seconds": 0.02
+    },
+    "engineering_security": {
+      "checks": {
+        "tests_passed": 0,
+        "compile": true
+      },
+      "ok": true,
+      "detail": ".........................                                              [100%]\n",
+      "seconds": 0.34
+    },
+    "council": {
+      "checks": {
+        "principle_thinker_policy_present": true,
+        "expansionist_topic_bank_valid": true,
+        "outsider_policy_present": true,
+        "failure_investigator_tests_passed": true,
+        "failure_investigator_tests_count": 4,
+        "executioner_refusal_tests_passed": true,
+        "executioner_tests_count": 28
+      },
+      "ok": true,
+      "detail": "....                                                                     [100%]\n4 passed in 0.05s\n; ............................                                                                 [100%]\n28 passed, 52 subtests passed in 0.21s\n",
+      "seconds": 0.63
+    },
+    "channel_teams": {
+      "checks": {
+        "team_resolution": true,
+        "ch1_stack": true,
+        "ch2_stack": true,
+        "ch3_stack": true,
+        "instagram_stack": true,
+        "facebook_stack": true,
+        "ch3_feed_code_present": true,
+        "ch3_feed_workflow_invokes": true,
+        "ch3_live_fetch_verified": true,
+        "production_snapshot_fresh": true,
+        "all_five_production_states_present": true
+      },
+      "ok": true,
+      "production_status": {
+        "ch1": {
+          "state": "OWNER_PROTECTED_STATUS_ONLY",
+          "publish_authorized": false,
+          "blocker": "publish receipts (owner run) not recorded"
+        },
+        "ch2": {
+          "state": "BLOCKED_OPERATIONAL",
+          "publish_authorized": false,
+          "blocker": "7 creative/owner checks + 1 technical QC pending"
+        },
+        "ch3": {
+          "state": "BLOCKED_OPERATIONAL",
+          "publish_authorized": false,
+          "blocker": "fresh workflow fetch and citation coverage verified; independent source truth review remains unverified",
+          "research_feed_wiring": {
+            "code_present": true,
+            "workflow_invokes_feed": true,
+            "live_fetch_verified": true,
+            "receipt_failures": []
+          }
+        },
+        "facebook": {
+          "state": "BLOCKED_OPERATIONAL",
+          "publish_authorized": false,
+          "blocker": "waits on a released CH2 master"
+        },
+        "instagram": {
+          "state": "BLOCKED_OPERATIONAL",
+          "publish_authorized": false,
+          "blocker": "independent IG content not produced yet"
+        }
+      },
+      "detail": "{}",
+      "seconds": 0.04
+    },
+    "hygiene_sync": {
+      "checks": {
+        "configs_ok": true,
+        "workflows_ok": true,
+        "registry_trained": true,
+        "state_not_staged": true
+      },
+      "ok": true,
+      "detail": [],
+      "seconds": 0.34
+    }
+  }
+}

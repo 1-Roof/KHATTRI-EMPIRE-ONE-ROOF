@@ -165,7 +165,7 @@
   "lane": "trading_platform_registration",
   "lead": "agent_trading_registration_duties_gate",
   "ok": true,
-  "run_at": "2026-12-26T00:14:29.513727+00:00",
+  "run_at": "2026-12-26T00:40:37.673775+00:00",
   "schema": "AGENT_TRADING_REGISTRATION_DUTIES_GATE_V1",
   "state": "TRADING_REGISTRATION_DUTIES_PROVED",
   "summary": {

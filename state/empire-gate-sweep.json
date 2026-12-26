@@ -1,6 +1,6 @@
 {
  "schema": "EMPIRE_GATE_SWEEP_V1",
- "generated_at_utc": "2026-12-26T00:15:24+00:00",
+ "generated_at_utc": "2026-12-26T00:41:32+00:00",
  "found": 126,
  "counts": {
   "PASS": 92,
@@ -27,7 +27,7 @@
   {
    "gate": "agent_brain_free_execution_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 1.3,
+   "seconds": 1.4,
    "proves": "Master Brain free-execution status proven HONEST: all 5 free providers probed (WIRED_NO_KEY, no key in env), keyless local runner (llama.cpp/Qwen) attempted with bounded probe to allowed hosts (TLS-blocked, recorded not faked), brain=WIRED_NOT_EXECUTING, free tier only, no credentials leaked",
    "verdict": "PASS"
   },
@@ -54,21 +54,21 @@
   {
    "gate": "agent_publish_safety_lock_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.3,
+   "seconds": 0.2,
    "proves": "Publish taala PROVED: owner-publish-lock LOCKED all 5 lanes, KHATTRI charter intact, owner GO NOT_GIVEN (publish/upload/live impossible without owner GO), every channel gate fail-closed, publishers call lock before any call, SUPREME V1 handoff locks hold, count 46=6 channel+40 workers fixed in one place, 322+200 duties/gates/tiers wired zero orphan",
    "verdict": "PASS"
   },
   {
    "gate": "agent_trading_registration_duties_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "proves": "Trading-platform registration duties PROVED from evidence: 72 trading roles registered+bound, all 9 gates bound to real enforcement, receipt sources exist, paper-only lock (REAL_MONEY_ORDER_PATH_EXISTS=False) deny-only authority, market warehouse registered+accumulating, real money owner-gated no in-repo creds, zero orphan, tiers wired",
    "verdict": "PASS"
   },
   {
    "gate": "agent_zero_leak_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 22.7,
+   "seconds": 22.6,
    "proves": "no personal data/credentials/private-accounting/private-Drive content public; public side copy-resistant (PolyForm Strict); test vectors proven as detection proof, not leaks; private creative media gap reported fail-closed with owner-gated blocker",
    "verdict": "FAIL",
    "reason": "--record exit=1: drive_private_not_committed: {\"vault_credential_files_tracked\": [], \"private_accounting_files_tracked\": [], \"vault_content_clean\": true, \"private_creative_media_tracked\": [\"ch3/production/rendered/CH3-DAILY-LATEST.mp4\", \"facebook/production/rendered/FB-FIRST-POST.mp4\",",
@@ -84,7 +84,7 @@
   {
    "gate": "animatic_qc_review_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.2,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -205,7 +205,7 @@
   {
    "gate": "ch2_prevoice_board_gate",
    "lane": "CH2_TOONBAAZI",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -338,13 +338,13 @@
   {
    "gate": "design_brief_preflight",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
    "gate": "disaster_recovery_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.2,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -362,7 +362,7 @@
   {
    "gate": "empire_capability_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 11.6,
+   "seconds": 11.3,
    "verdict": "PASS"
   },
   {
@@ -488,7 +488,7 @@
   {
    "gate": "laptop_bridge_contract_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.2,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -530,7 +530,7 @@
   {
    "gate": "overall_empire_score",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 52.0,
+   "seconds": 51.5,
    "verdict": "PASS"
   },
   {
@@ -603,7 +603,7 @@
   {
    "gate": "publish_gate_drift_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 2.7,
+   "seconds": 2.6,
    "verdict": "PASS"
   },
   {
@@ -621,7 +621,7 @@
   {
    "gate": "recovery_delta_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.3,
+   "seconds": 0.4,
    "verdict": "PASS"
   },
   {
@@ -639,7 +639,7 @@
   {
    "gate": "resume_ledger_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.9,
+   "seconds": 0.8,
    "verdict": "PASS"
   },
   {
@@ -663,7 +663,7 @@
   {
    "gate": "season1_upgrade_lock",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -693,13 +693,13 @@
   {
    "gate": "series_blueprint_score",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
    "gate": "snapshot_budget_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.1,
+   "seconds": 0.2,
    "verdict": "PASS"
   },
   {
@@ -717,19 +717,19 @@
   {
    "gate": "strict_line_progression_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.2,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
    "gate": "supreme_v1_system_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.3,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
    "gate": "table_read_review_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.2,
+   "seconds": 0.1,
    "verdict": "PASS"
   },
   {
@@ -753,7 +753,7 @@
   {
    "gate": "ultimate_workboard_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 2.2,
+   "seconds": 1.9,
    "verdict": "PASS"
   },
   {

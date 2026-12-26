@@ -1,7 +1,7 @@
 {
   "agent": "agent_duty_wiring",
   "version": 1,
-  "generated_at_utc": "2026-12-25T17:42:59.107000+00:00",
+  "generated_at_utc": "2026-12-26T00:39:16.404043+00:00",
   "done": true,
   "controls_wired": [
     "unassigned_agents_found",
