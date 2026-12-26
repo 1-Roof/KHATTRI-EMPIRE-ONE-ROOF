@@ -1668,3 +1668,23 @@ Result: **hold** — aage koi delete nahi jab tak B-definition + PR merge owner 
 4. **Paper bars pending** — 1000 OOS closes / 50 forward closes / 14-day track abhi met NAHI (evidence: 251 bars) — koi verified claim nahi kiya.
 
 **Gates:** trading+roster+registry+platform set **130 passed / 784 subtests**; scoped-PR + public-surface **36 passed / 595 subtests**. Publish OFF unchanged.
+
+### 9.16 Publish-GO se pehle ki agent-side taiyaari — post-purge restore drill PASS (2026-12-25)
+
+**Gap jo band hua:** §9.12 mein Gate B ke liye "saare restore-guarded (tests green)" saboot tha — lekin guarded tests file absent par skip ho jaate hain; purge ke **baad** asal restore kabhi drill nahi hua tha (purana 0/81 backup banne ke time ka tha). Owner GO se pehle delivery media waapis aana chahiye — yehi is run ka ek asli kaam tha, fresh evidence ke saath.
+
+**Drill (is run mein, end-to-end):**
+- Tar Drive se fresh download kiya (connector staging): size **89,754,530 B exact**, sha256 `52aef2f73e84e8c3314b0ce528f3c897eb859815451b073e7d71242dde89bc74` record se **exact match**, 81 entries.
+- `/tmp` mein extract karke `state/skeleton81-backup-manifest-20261225.json` ke har entry se sha256+size verify: **81/81 match** (jpg 35/35 · mp3 24/24 · **mp4 5/5** · png 17/17), mismatches **0**.
+- Restored mp4 delivery masters: `CH3-DAILY-LATEST.mp4`, `FB-FIRST-POST.mp4`, `IG-DAILY-LATEST.mp4`, `tb-s01e01-EP01-PREVIEW-RELEASE.mp4` (36,626,993 B), `tb-s01e01-sample-20s-RELEASE.mp4`.
+- Repo skeleton intact: drill sirf `/tmp` mein hua — git tree mein tracked mp4 ab bhi **0**, total tracked media **6 kept-bound** hi hai; purged paths wapas git mein nahi aaye. Drill artifacts cleanup kar diye (staged tar bhi hata diya).
+
+**Gate B evidence update:** restore-guarded refs (§9.12) + ab **restore-working proof** (81/81) — dono saath hain. B ki definition (strict 0-refs vs restore-guarded) ab bhi owner-side exact faisla baaki hai; koi guard code nahi toda gaya.
+
+**Lock fresh:** `owner_publish_lock.evaluate()` is run mein 5/5 lanes `LOCKED_BY_OWNER` — Publish OFF unchanged, koi badlav nahi.
+
+**Owner-gated exact next steps (Publish GO chain — agent fake nahi karega):**
+1. Owner publish GO → lane-wise lock flip (sirf owner; `config/owner-publish-lock.json`). Tab tak delivery blocked-by-design.
+2. GO par delivery run se **pehle** purged media restore: Drive tar `1BLFeXU3l0OMZ_lo5uH4xNz5unvpCKHf8` download → sha256 verify (`52aef2f7…bc74`) → extract → manifest 81/81 verify (is run ki drill se proven steps).
+3. PR #883 owner scope-pin + merge; turant baad unlist ref-guard main-only wapas.
+4. TELEGRAM one-time grant; Facebook Page binding + cleared clip + GO.
