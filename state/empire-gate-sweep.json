@@ -1,6 +1,6 @@
 {
  "schema": "EMPIRE_GATE_SWEEP_V1",
- "generated_at_utc": "2026-12-26T06:34:26+00:00",
+ "generated_at_utc": "2026-12-26T13:41:18+00:00",
  "found": 123,
  "counts": {
   "PASS": 87,
@@ -105,13 +105,13 @@
   {
    "gate": "canon_continuity_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.3,
+   "seconds": 0.4,
    "verdict": "PASS"
   },
   {
    "gate": "ch1_control_gate",
    "lane": "CH1_UNFORTUNATELY_HUMAN",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "verdict": "PASS"
   },
   {
@@ -329,7 +329,7 @@
   {
    "gate": "empire_capability_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 9.8,
+   "seconds": 8.9,
    "verdict": "PASS"
   },
   {
@@ -413,7 +413,7 @@
   {
    "gate": "free_local_preflight",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 28.0,
+   "seconds": 26.4,
    "verdict": "PASS"
   },
   {
@@ -497,7 +497,7 @@
   {
    "gate": "overall_empire_score",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 32.1,
+   "seconds": 34.3,
    "verdict": "PASS"
   },
   {
@@ -521,7 +521,7 @@
   {
    "gate": "owner_publish_lock",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.3,
+   "seconds": 0.2,
    "proves": "publishing is refused on all five lanes",
    "verdict": "PASS"
   },
@@ -576,7 +576,7 @@
   {
    "gate": "publish_gate_drift_audit",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 2.3,
+   "seconds": 2.1,
    "verdict": "PASS"
   },
   {
@@ -672,7 +672,7 @@
   {
    "gate": "snapshot_budget_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 1.1,
+   "seconds": 1.0,
    "verdict": "PASS"
   },
   {
@@ -690,7 +690,7 @@
   {
    "gate": "strict_line_progression_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 0.7,
+   "seconds": 0.5,
    "verdict": "PASS"
   },
   {
@@ -726,7 +726,7 @@
   {
    "gate": "ultimate_workboard_gate",
    "lane": "SHARED_ONE_ROOF",
-   "seconds": 1.5,
+   "seconds": 1.4,
    "verdict": "PASS"
   },
   {
