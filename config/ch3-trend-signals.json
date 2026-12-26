@@ -4,12 +4,12 @@
   "feed_state": "LIVE_SOURCE_ATTRIBUTED",
   "signals": [
     {
-      "signal_id": "5f72f889ec8e-1",
-      "topic": "China's delayed uncrewed moon mission scheduled for 2027 #Shorts",
-      "observed_at_utc": "2026-12-26T01:49:55+00:00",
-      "source_url": "https://phys.org/news/2026-12-china-delayed-uncrewed-moon-mission.html",
+      "signal_id": "4201cb4a58b5-1",
+      "topic": "Gaia unveils two-billion-star map of our galaxy and beyond #Shorts",
+      "observed_at_utc": "2026-12-26T06:22:43+00:00",
+      "source_url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
       "snapshot_path": "ch3/production/daily/CH3-DAILY-LATEST.json",
-      "snapshot_sha256": "5f72f889ec8eaf6333c25510bc28d5d5b07678e5f8a256ada9fa67ab2ee0959e",
+      "snapshot_sha256": "4201cb4a58b51baaa7dff0708248acfb847604dd357185260d4590aea2b9deb2",
       "evidence_state": "hash_bound_snapshot"
     },
     {

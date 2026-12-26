@@ -1,42 +1,42 @@
 {
   "slot_id": "CH3-DAILY-LATEST",
-  "topic_id": "5f72f889ec8e",
-  "edition_index": 104,
-  "title": "China's delayed uncrewed moon mission scheduled for 2027 #Shorts",
-  "source_headline": "China's delayed uncrewed moon mission scheduled for 2027",
-  "source_domain": "PHYS.ORG",
+  "topic_id": "4201cb4a58b5",
+  "edition_index": 105,
+  "title": "Gaia unveils two-billion-star map of our galaxy and beyond #Shorts",
+  "source_headline": "Gaia unveils two-billion-star map of our galaxy and beyond",
+  "source_domain": "ESA.INT",
   "generated_by": "ch3_live_feed_v1",
-  "generated_at": "2026-12-26T01:49:55+00:00",
+  "generated_at": "2026-12-26T06:22:43+00:00",
   "draft_placeholder": false,
   "duration_seconds": 36.0,
   "duration_source": "estimated_from_shot_count_and_renderer_constant",
   "duration_seconds_estimated": true,
-  "hook": "Have you ever looked up and wondered: China's delayed uncrewed moon mission scheduled for 2027?",
-  "logline": "AI-assisted Starlit Beyond Orbit story based on primary-source reporting from Phys.org on: China's delayed uncrewed moon mission scheduled for 2027. Source coverage is provided; factual accuracy still needs independent review.",
-  "caption": "Have you ever looked up and wondered: China's delayed uncrewed moon mission scheduled for 2027?\n\nA Chinese uncrewed lunar mission meant to advance efforts to land a crew on the moon is scheduled for next year, Beijing's human spaceflight agency said Thursday, after the original launch was delayed.\n\nSource: https://phys.org/news/2026-12-china-delayed-uncrewed-moon-mission.html\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
+  "hook": "If you could drift past Earth, would you see: Gaia unveils two-billion-star map of our galaxy and beyond?",
+  "logline": "AI-assisted Starlit Beyond Orbit story based on primary-source reporting from ESA on: Gaia unveils two-billion-star map of our galaxy and beyond. Source coverage is provided; factual accuracy still needs independent review.",
+  "caption": "If you could drift past Earth, would you see: Gaia unveils two-billion-star map of our galaxy and beyond?\n\nESA's Milky Way-mapper, Gaia, has released an extraordinary goldmine of cosmic data: half the observations gathered over the mission’s 11-year lifetime. It reveals thousands of new possible exoplanets and the greatest number of ‘dormant’ black holes ever found lurking around other\n\nSource: https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
   "caption_seo": {
     "schema": "CAPTION_SEO_PACKAGE_V1",
     "channel_id": "CH3",
     "profile_id": "CH3_RESEARCH_DESK_YOUTUBE_SEO_V1",
     "platform": "YouTube Shorts",
     "locale": "en-IN",
-    "seo_title": "China's delayed uncrewed moon mission scheduled for 2027 #Shorts",
-    "hook": "Have you ever looked up and wondered: China's delayed uncrewed moon mission scheduled for 2027?",
-    "caption": "Have you ever looked up and wondered: China's delayed uncrewed moon mission scheduled for 2027?\n\nA Chinese uncrewed lunar mission meant to advance efforts to land a crew on the moon is scheduled for next year, Beijing's human spaceflight agency said Thursday, after the original launch was delayed.\n\nSource: https://phys.org/news/2026-12-china-delayed-uncrewed-moon-mission.html\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
-    "primary_keyword": "delayed",
+    "seo_title": "Gaia unveils two-billion-star map of our galaxy and beyond #Shorts",
+    "hook": "If you could drift past Earth, would you see: Gaia unveils two-billion-star map of our galaxy and beyond?",
+    "caption": "If you could drift past Earth, would you see: Gaia unveils two-billion-star map of our galaxy and beyond?\n\nESA's Milky Way-mapper, Gaia, has released an extraordinary goldmine of cosmic data: half the observations gathered over the mission’s 11-year lifetime. It reveals thousands of new possible exoplanets and the greatest number of ‘dormant’ black holes ever found lurking around other\n\nSource: https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond\nProduced by Starlit Beyond Orbit using disclosed AI narration and automated source logging.\n#Shorts #StarlitBeyondOrbit #Space #Science #Cosmos\n\nWhat would you check next? Share your question below.",
+    "primary_keyword": "Gaia",
     "search_terms": [
-      "delayed",
-      "uncrewed",
-      "moon",
-      "mission",
-      "scheduled",
-      "China's",
-      "ever",
-      "looked",
-      "wondered",
-      "Chinese",
-      "lunar",
-      "meant"
+      "Gaia",
+      "beyond",
+      "unveils",
+      "two-billion-star",
+      "map",
+      "galaxy",
+      "drift",
+      "past",
+      "Earth",
+      "see",
+      "ESA's",
+      "Milky"
     ],
     "hashtags": [
       "#Shorts",
@@ -46,7 +46,7 @@
     ],
     "cta": "What would you check next? Share your question below.",
     "source_channel": "CH3",
-    "source_sha256": "8277d72965ffaf328f9f8ca549a2d105feba965fb024c78df06448ae84e5645e",
+    "source_sha256": "298eb9fed4406c721ac26b4d6ec78e9961799ae8429ef98969e6061983077795",
     "source_based_terms_only": true,
     "viral_outcome_guaranteed": false,
     "external_trend_data_used": false,
@@ -66,47 +66,47 @@
     {
       "shot_id": 1,
       "beat": "hook",
-      "on_screen": "CHINA'S DELAYED UNCREWED MOON MISSION SCHEDULED FOR 2027",
-      "caption": "Have you ever looked up and wondered: China's delayed uncrewed moon mission scheduled for 2027?",
-      "narration": "Have you ever looked up and wondered: China's delayed uncrewed moon mission scheduled for 2027?",
-      "image_prompt": "Dramatic documentary opening shot visualizing China's delayed uncrewed moon mission scheduled for 2027, cinematic editorial photography, moody studio lighting",
-      "editorial_query": "China's delayed uncrewed moon mission scheduled for 2027"
+      "on_screen": "GAIA UNVEILS TWO-BILLION-STAR MAP OF OUR GALAXY AND BEYOND",
+      "caption": "If you could drift past Earth, would you see: Gaia unveils two-billion-star map of our galaxy and beyond?",
+      "narration": "If you could drift past Earth, would you see: Gaia unveils two-billion-star map of our galaxy and beyond?",
+      "image_prompt": "Dramatic documentary opening shot visualizing Gaia unveils two-billion-star map of our galaxy and beyond, cinematic editorial photography, moody studio lighting",
+      "editorial_query": "Gaia unveils two-billion-star map of our galaxy and beyond"
     },
     {
       "shot_id": 2,
       "beat": "discovery",
-      "on_screen": "A CHINESE UNCREWED LUNAR MISSION MEANT",
-      "caption": "A Chinese uncrewed lunar mission meant to advance efforts to land a crew on the moon is scheduled for next year, Beijing's human spaceflight agency said Thursday, after the original launch was delayed.",
-      "narration": "A Chinese uncrewed lunar mission meant to advance efforts to land a crew on the moon is scheduled for next year, Beijing's human spaceflight agency said Thursday, after the original launch was delayed.",
-      "image_prompt": "Close-up visual scene depicting A Chinese uncrewed lunar mission meant to advance efforts to land a crew on the moon is scheduled for next year, Beijing's human spaceflight agency said Thursday, after the original launch was delayed., crisp modern science and technology documentary photography",
-      "editorial_query": "China's delayed uncrewed moon mission scheduled for 2027 A Chinese uncrewed lunar mission meant to advance efforts to land a crew on the moon is scheduled for next year, Beijing's human spaceflight agency said Thursday, after the original launch was delayed."
+      "on_screen": "ESA'S MILKY WAY-MAPPER GAIA HAS RELEASED",
+      "caption": "ESA's Milky Way-mapper, Gaia, has released an extraordinary goldmine of cosmic data: half the observations gathered over the mission’s 11-year lifetime.",
+      "narration": "ESA's Milky Way-mapper, Gaia, has released an extraordinary goldmine of cosmic data: half the observations gathered over the mission’s 11-year lifetime.",
+      "image_prompt": "Close-up visual scene depicting ESA's Milky Way-mapper, Gaia, has released an extraordinary goldmine of cosmic data: half the observations gathered over the mission’s 11-year lifetime., crisp modern science and technology documentary photography",
+      "editorial_query": "Gaia unveils two-billion-star map of our galaxy and beyond ESA's Milky Way-mapper, Gaia, has released an extraordinary goldmine of cosmic data: half the observations gathered over the mission’s 11-year lifetime."
     },
     {
       "shot_id": 3,
       "beat": "breakdown",
-      "on_screen": "SOURCE LINKED BELOW",
-      "caption": "This comes from Phys.org. The original is linked in the description.",
-      "narration": "This comes from Phys.org. The original is linked in the description.",
-      "image_prompt": "Wide atmospheric documentary frame showing This comes from Phys.org. The original is linked in the description., high contrast natural lighting, 8k",
-      "editorial_query": "China's delayed uncrewed moon mission scheduled for 2027 This comes from Phys.org. The original is linked in the description."
+      "on_screen": "IT REVEALS THOUSANDS OF NEW POSSIBLE",
+      "caption": "It reveals thousands of new possible exoplanets and the greatest number of ‘dormant’ black holes ever found lurking around other.",
+      "narration": "It reveals thousands of new possible exoplanets and the greatest number of ‘dormant’ black holes ever found lurking around other.",
+      "image_prompt": "Wide atmospheric documentary frame showing It reveals thousands of new possible exoplanets and the greatest number of ‘dormant’ black holes ever found lurking around other., high contrast natural lighting, 8k",
+      "editorial_query": "Gaia unveils two-billion-star map of our galaxy and beyond It reveals thousands of new possible exoplanets and the greatest number of ‘dormant’ black holes ever found lurking around other."
     },
     {
       "shot_id": 4,
       "beat": "impact",
-      "on_screen": "NO GUESSING",
-      "caption": "Beyond this, the source we read falls silent. Anything more would be a guess.",
-      "narration": "Beyond this, the source we read falls silent. Anything more would be a guess.",
-      "image_prompt": "Futuristic cinematic perspective on China's delayed uncrewed moon mission scheduled for 2027, dramatic depth of field, rich atmospheric color",
-      "editorial_query": "China's delayed uncrewed moon mission scheduled for 2027 Beyond this, the source we read falls silent. Anything more would be a guess."
+      "on_screen": "SOURCE LINKED BELOW",
+      "caption": "This comes from ESA. The original is linked in the description.",
+      "narration": "This comes from ESA. The original is linked in the description.",
+      "image_prompt": "Futuristic cinematic perspective on Gaia unveils two-billion-star map of our galaxy and beyond, dramatic depth of field, rich atmospheric color",
+      "editorial_query": "Gaia unveils two-billion-star map of our galaxy and beyond This comes from ESA. The original is linked in the description."
     },
     {
       "shot_id": 5,
       "beat": "perspective",
-      "on_screen": "READ THE ORIGINAL",
-      "caption": "This video has not been independently fact-checked, so read the original before you share it.",
-      "narration": "This video has not been independently fact-checked, so read the original before you share it.",
-      "image_prompt": "Detailed macro analytical lens on China's delayed uncrewed moon mission scheduled for 2027, sleek dark studio lighting, editorial cinematography",
-      "editorial_query": "China's delayed uncrewed moon mission scheduled for 2027 This video has not been independently fact-checked, so read the original before you share it."
+      "on_screen": "NO GUESSING",
+      "caption": "Beyond this, the source we read falls silent. Anything more would be a guess.",
+      "narration": "Beyond this, the source we read falls silent. Anything more would be a guess.",
+      "image_prompt": "Detailed macro analytical lens on Gaia unveils two-billion-star map of our galaxy and beyond, sleek dark studio lighting, editorial cinematography",
+      "editorial_query": "Gaia unveils two-billion-star map of our galaxy and beyond Beyond this, the source we read falls silent. Anything more would be a guess."
     },
     {
       "shot_id": 6,
@@ -114,8 +114,8 @@
       "on_screen": "STARLIT BEYOND ORBIT",
       "caption": "Keep looking up. Follow Starlit Beyond Orbit for the next story from the dark.",
       "narration": "Keep looking up. Follow Starlit Beyond Orbit for the next story from the dark.",
-      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing China's delayed uncrewed moon mission scheduled for 2027, cinematic 9:16",
-      "editorial_query": "China's delayed uncrewed moon mission scheduled for 2027 Have you ever looked up and wondered: China's delayed uncrewed moon mission scheduled for 2027?"
+      "image_prompt": "Minimalist dark research desk overlooking glowing starfield or skyline representing Gaia unveils two-billion-star map of our galaxy and beyond, cinematic 9:16",
+      "editorial_query": "Gaia unveils two-billion-star map of our galaxy and beyond If you could drift past Earth, would you see: Gaia unveils two-billion-star map of our galaxy and beyond?"
     }
   ],
   "voice_roles": [
@@ -128,17 +128,17 @@
     "sources": [
       {
         "source_id": "SRC-LIVE-001",
-        "title": "China's delayed uncrewed moon mission scheduled for 2027",
-        "url": "https://phys.org/news/2026-12-china-delayed-uncrewed-moon-mission.html",
-        "captured_at_utc": "2026-12-26T01:49:55+00:00",
-        "snapshot_text": "China's delayed uncrewed moon mission scheduled for 2027 — A Chinese uncrewed lunar mission meant to advance efforts to land a crew on the moon is scheduled for next year, Beijing's human spaceflight agency said Thursday, after the original launch was delayed. (Reported via Phys.org Space: https://phys.org/news/2026-12-china-delayed-uncrewed-moon-mission.html)",
-        "content_sha256": "5f72f889ec8eaf6333c25510bc28d5d5b07678e5f8a256ada9fa67ab2ee0959e"
+        "title": "Gaia unveils two-billion-star map of our galaxy and beyond",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
+        "captured_at_utc": "2026-12-26T06:22:43+00:00",
+        "snapshot_text": "Gaia unveils two-billion-star map of our galaxy and beyond — ESA's Milky Way-mapper, Gaia, has released an extraordinary goldmine of cosmic data: half the observations gathered over the mission’s 11-year lifetime. It reveals thousands of new possible exoplanets and the greatest number of ‘dormant’ black holes ever found lurking around other (Reported via ESA Science: https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond)",
+        "content_sha256": "4201cb4a58b51baaa7dff0708248acfb847604dd357185260d4590aea2b9deb2"
       }
     ],
     "claims": [
       {
         "claim_id": "CLAIM-LIVE-001",
-        "text": "A Chinese uncrewed lunar mission meant to advance efforts to land a crew on the moon is scheduled for next year, Beijing's human spaceflight agency said Thursday, after the original launch was delayed.",
+        "text": "ESA's Milky Way-mapper, Gaia, has released an extraordinary goldmine of cosmic data: half the observations gathered over the mission’s 11-year lifetime. It reveals thousands of new possible exoplanets and the greatest number of ‘dormant’ black holes ever found lurking around other",
         "source_ids": [
           "SRC-LIVE-001"
         ]
