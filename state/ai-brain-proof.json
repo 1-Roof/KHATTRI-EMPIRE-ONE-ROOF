@@ -1,8 +1,8 @@
 {
   "schema": "EMPIRE_AI_BRAIN_PROOF_V1",
-  "observed_at_utc": "2026-12-25T18:54:23.589721+00:00",
+  "observed_at_utc": "2026-12-26T01:02:51.439409+00:00",
   "question": "Reply with exactly one word: GREEN",
-  "latency_seconds": 3.77,
+  "latency_seconds": 4.76,
   "result": {
     "answered": true,
     "answer": "GREEN",
@@ -80,13 +80,13 @@
       "id": "gemini",
       "state": "ANSWERED",
       "model": "gemini-3.5-flash-lite",
-      "latency_seconds": 0.46
+      "latency_seconds": 1.28
     },
     {
       "id": "groq",
       "state": "FAILED",
       "reason": "no_candidate_model_answered: openai/gpt-oss-120b: http_401:{\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n | openai/gpt-oss-20b: http_401:{\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n | qwen/qwen3.8-2",
-      "latency_seconds": 0.14
+      "latency_seconds": 0.13
     },
     {
       "id": "huggingface",
@@ -98,13 +98,13 @@
       "id": "qwen_local",
       "state": "ANSWERED",
       "model": "Qwen2.5-1.5B-Instruct (this runner, no key)",
-      "latency_seconds": 0.4
+      "latency_seconds": 0.43
     },
     {
       "id": "freellmapi",
       "state": "FAILED",
       "reason": "http_429:{\"error\":{\"message\":\"1 key is paused by provider free limits and comes back in about 24 hours. Add keys from more providers in Keys.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\",\"retryAtMs\"",
-      "latency_seconds": 1.57
+      "latency_seconds": 1.73
     }
   ],
   "failover": {
